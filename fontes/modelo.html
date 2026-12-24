@@ -42,8 +42,8 @@ dialog{padding:0;margin:auto;width:min(720px,calc(100vw - 48px));max-width:none;
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgb(8 14 20/.45)}
 #cab{display:flex;gap:8px;align-items:flex-start;padding:14px 14px 10px 26px;border-bottom:1px solid var(--linha)}
-#trilha{flex:1;display:flex;flex-wrap:wrap;font-size:14px;color:var(--suave);padding-top:6px}
-#trilha button{border:0;background:none;padding:3px 0;color:var(--suave);text-align:left;line-height:1.4}#trilha button:hover{color:var(--tinta);text-decoration:underline}
+#trilha{flex:1;display:flex;flex-wrap:wrap;font-size:13px;color:var(--suave);padding-top:10px}
+#trilha button{border:0;background:none;padding:2px 0;color:var(--suave);text-align:left;line-height:1.4}#trilha button:hover{color:var(--tinta);text-decoration:underline}
 #trilha button:not(:last-child)::after{content:"›";display:inline-block;margin:0 7px;text-decoration:none}
 #fechar{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center}#fechar:hover{background:var(--fundo)}
 #corpo{overflow:auto;overscroll-behavior:contain;padding:18px 26px 26px;flex:1}
@@ -66,8 +66,7 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
  #cab{padding:10px 10px 8px 18px}#corpo{padding:16px 18px 22px}#corpo h1{font-size:26px}#acoes{padding-left:18px;padding-right:18px}#acoes button{flex:1;padding:0 10px}
  #busca{font-size:16px}#pe span:not(#progresso){display:none}
 }
-.patente{display:flex;align-items:center;gap:8px;font-weight:650;margin:4px 0 8px}.patente img{width:40px;height:40px}
-.motivo{margin-top:-2px!important}
+#corpo h1 img{width:36px;height:36px;margin-left:12px;vertical-align:-6px}
 #patentes .cabp{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 26px;border-bottom:1px solid var(--linha)}
 #patentes h1{flex:1;margin:0;font:600 24px/1.2 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 #fecharPat{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center}#fecharPat:hover{background:var(--fundo)}
@@ -414,11 +413,12 @@ function figura(f){const g=el('figure');g.append(el('figcaption','',f.titulo),..
 function abrir(i){aberto=marcado=i;foco=-1;tela.classList.remove('sobre');const a=ASSUNTOS[i],q=$('corpo');sujo=true;
  $('trilha').replaceChildren(...caminho(i).slice(0,-1).map(p=>botao(ASSUNTOS[p].nome,()=>abrir(p))));
  q.replaceChildren();const h=el('h1','',a.nome);h.id='titulo';q.append(h);
- if(PATENTE[i]){const p=el('p','patente'),im=new Image();im.src=URL_PAT[PATENTE[i]];im.alt='';p.append(im,`Patente ${PATENTE[i]} de 10: ${NOME_PAT[PATENTE[i]][0]}`);q.append(p);if(a.motivo)q.append(el('p','nota motivo',a.motivo))}
+ if(PATENTE[i]){const im=new Image();im.src=URL_PAT[PATENTE[i]];im.alt='Patente '+PATENTE[i]+' de 10';h.append(im)}
  q.append(el('p','frase',a.frase),...a.texto.map(t=>el('p','',t)),...(a.figuras||[]).map(figura));
  if(a.exemplo){q.append(el('h2','','Exemplo'),el('p','',a.exemplo));if(a.criado&&a.novo!==2&&i!==RAIZ)q.append(el('p','nota','Exemplo criado pela IA.'))}
  if(a.duvida)q.append(el('h2','duvida','Vale conferir na anotação'),el('p','',a.duvida));
  if(PAI[i]>=0)q.append(el('h2','',`Por que fica dentro de ${ASSUNTOS[PAI[i]].nome}`),el('p','',a.lugar));
+ if(PATENTE[i]){q.append(el('h2','',`Patente ${PATENTE[i]} de 10: ${NOME_PAT[PATENTE[i]][0]}`));if(a.motivo)q.append(el('p','',a.motivo))}
  if(FILHOS[i].length){const d=el('div','dentro');FILHOS[i].forEach(f=>{const b=botao(ASSUNTOS[f].nome,()=>abrir(f));if(feitos.has(ASSUNTOS[f].id))b.className='ok';b.style.borderColor=cor(f);
   if(PATENTE[f]){const im=new Image();im.src=URL_PAT[PATENTE[f]];im.alt='Patente '+PATENTE[f]+': ';b.prepend(im)}d.append(b)});q.append(el('h2','','O que tem dentro'),d)}
  if(LIGA[i].length){const d=el('div','liga');LIGA[i].forEach(([o,m])=>{const b=botao('',()=>abrir(o));b.append(el('b','',ASSUNTOS[o].nome),el('span','',m));d.append(b)});q.append(el('h2','','Se relaciona com'),d)}
