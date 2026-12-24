@@ -490,6 +490,35 @@ raiz=O que estudo
      l-prod
       l-dur
       l-evals
+       ev-dados=Conjunto de avaliação
+        ev-ref=Casos de referência
+        ev-prod=Casos vindos da produção
+        ev-adv=Casos adversariais
+       ev-aval=Avaliadores
+        ev-codigo=Verificação por código
+        ev-juiz=Juiz LLM
+         ev-rubrica=Rubrica
+         ev-calib=Calibração do juiz
+        ev-humano=Revisão humana
+       ev-alvo=Objeto avaliado
+        ev-final=Resultado final
+        ev-traj=Trajetória
+        ev-tool=Chamadas de ferramenta
+       ev-metr=Métricas do agente
+        ev-sucesso=Taxa de sucesso
+        ev-consist=Consistência entre tentativas
+        ev-custo=Custo e latência
+       ev-momento=Momento da avaliação
+        ev-off=Avaliação offline
+         ev-regr=Eval de regressão
+         ev-capac=Eval de capacidade
+        ev-on=Avaliação online
+         ev-ab=Teste A/B
+         ev-amostra=Amostragem de traces
+       ev-armad=Armadilhas da avaliação
+        ev-satur=Saturação
+        ev-contam=Contaminação
+        ev-hack=Jogar contra o avaliador
       l-perm
       l-hitl
     l-rac
