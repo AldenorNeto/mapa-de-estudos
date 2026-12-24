@@ -33,7 +33,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #onde button:last-child{font-weight:650}#onde button+button::before{content:"›";margin-right:10px;color:var(--suave);font-weight:400}
 #zoom{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
 #zoom button{width:46px;height:46px;border:0;background:none;display:grid;place-items:center}
-#zoom button+button{border-top:1px solid var(--linha)}#zoom button:hover{background:var(--fundo)}
+#zoom button[hidden]{display:none}#zoom button+button{border-top:1px solid var(--linha)}#zoom button:hover{background:var(--fundo)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #pe{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.6;padding:8px 12px;color:var(--suave);pointer-events:none;max-width:calc(100vw - 90px)}
 #pe span{display:block}#pe i{display:inline-block;width:26px;margin-right:7px;vertical-align:middle;border-top:2px dashed currentColor}#pe i.cheia{border-top:4px solid}
@@ -80,6 +80,7 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
  <button id="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <button id="menos" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
  <button id="tudo" aria-label="Ver o mapa inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <button id="instalar" aria-label="Instalar o app" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
 </div>
 <dialog id="modal" class="caixa" aria-labelledby="titulo">
  <div id="cab"><nav id="trilha" aria-label="Caminho até este assunto"></nav><button id="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -419,6 +420,11 @@ function recarregar(versao){
 async function conferirVersao(){
   try{const r=await fetch('versao.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==VERSAO)recarregar(v)}catch{}
 }
+// O botão só aparece quando o navegador deixa instalar (some depois de instalado).
+let convite=null;const botaoInstalar=document.getElementById('instalar');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;botaoInstalar.hidden=false});
+botaoInstalar.addEventListener('click',async()=>{if(!convite)return;const c=convite;convite=null;botaoInstalar.hidden=true;await c.prompt()});
+addEventListener('appinstalled',()=>{convite=null;botaoInstalar.hidden=true});
 if(location.protocol.startsWith('http')){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')conferirVersao()});
   conferirVersao();
