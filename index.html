@@ -83,13 +83,20 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
 .nivel li button:hover{background:var(--fundo)}.nivel li+li{margin-top:4px}
 .nivel li b{font-weight:650}.nivel li small{display:block;color:var(--suave);font-size:13px}.nivel li span{display:block;font-size:15px}
 @media(max-width:640px){#patentes .cabp{padding:10px 10px 8px 18px}#listaPat{padding-left:18px;padding-right:18px}.nivel ul{padding-left:0}.abre{gap:10px}}
-figure{margin:18px 0;padding:14px;border:1px solid var(--linha);border-radius:12px}figcaption{font-weight:700;margin-bottom:12px;line-height:1.35}figure b{display:block;line-height:1.3}figure span{display:block;font-size:14px;color:var(--suave);line-height:1.4}figure ol,figure ul{list-style:none;margin:0;padding:0}figure .nota{margin:10px 0 0}
+figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--linha);border-radius:12px}figcaption{font-weight:700;margin-bottom:12px;line-height:1.35}figure b{display:block;line-height:1.3}figure span{display:block;font-size:14px;color:var(--suave);line-height:1.4}figure ol,figure ul{list-style:none;margin:0;padding:0}figure .nota{margin:10px 0 0}
 .fluxo li{border:2px solid var(--linha);border-radius:10px;padding:9px 12px;text-align:center;position:relative}.fluxo li+li{margin-top:26px}.fluxo li+li::before{content:'↓';position:absolute;top:-27px;left:50%;transform:translateX(-50%);color:var(--suave);font-weight:700}
 .fluxo li.dado{border-style:dashed}.fluxo li.decisao{border-color:var(--latao);border-radius:24px}.fluxo li.decisao b::before{content:'◇ '}.fluxo li.fim{background:var(--fundo);border-color:var(--tinta)}figure .volta{margin:10px 0 0;font-size:14px;text-align:center;color:var(--suave)}
 .comparar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.comparar>div{background:var(--fundo);border-radius:10px;padding:10px 12px}figure .comparar ul{list-style:disc;padding-left:16px;margin-top:6px;font-size:14px;line-height:1.45}
 .camadas li{margin:0 auto 4px;background:var(--fundo);border:1px solid var(--linha);border-radius:8px;padding:8px 10px;text-align:center}
 .barras li{display:grid;grid-template-columns:1fr auto;gap:2px 10px}.barras li+li{margin-top:12px}.barras span{color:var(--tinta)}.barras div{grid-column:1/-1;background:var(--fundo);border-radius:4px;height:12px}.barras i{display:block;height:100%;background:var(--latao);border-radius:0 4px 4px 0}
 .matriz{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}.matriz th{font-size:13px;font-weight:600;color:var(--suave);line-height:1.3}.matriz td:not(:empty){background:var(--fundo);border-radius:8px;padding:8px;text-align:center;border:2px solid transparent}.matriz td.certo{border-color:var(--latao)}.matriz td.erro{border-color:var(--alerta);border-style:dashed}
+.passos{margin:0;padding-left:22px}.passos li{margin-bottom:8px;max-width:64ch}.erros{margin:0;padding-left:20px}.erros li{margin-bottom:6px;max-width:64ch}
+.desafio{border:1px solid var(--linha);border-radius:12px;padding:4px 14px}.desafio summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:650;color:var(--latao)}.desafio p{margin:0 0 12px}
+.partes button{display:grid;grid-template-columns:28px 1fr;gap:0 10px;align-items:center;border-width:2px}.partes img{width:28px;height:28px}.partes .ok b::after{content:" ✓";color:var(--latao)}
+.placar .versoes{display:flex;flex-wrap:wrap;gap:8px}.placar .versoes button{min-height:44px;padding:0 14px;border:1px solid var(--linha);border-radius:10px;background:none;font-weight:600}.placar .versoes [aria-pressed=true]{border-color:var(--latao);color:var(--latao)}
+#corpo .placar .mudanca{margin:10px 0 12px;color:var(--suave);font-size:14px}.placar .linha{display:flex;justify-content:space-between;gap:10px;margin-top:12px;line-height:1.35}.placar .linha b{display:inline}.placar .linha span{display:inline}.placar .casos{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin-top:5px;max-width:480px}
+.placar .casos i{font:700 11px/1 system-ui,sans-serif;aspect-ratio:1;display:grid;place-items:center;border-radius:4px;border:1px solid var(--linha);color:var(--suave)}.placar .casos i.nao{border-color:var(--alerta);color:var(--alerta);background:color-mix(in srgb,var(--alerta) 18%,transparent)}.placar .casos i.piorou{outline:2px solid var(--alerta)}
+#corpo .placar .nota{margin:10px 0 0}#corpo .placar .veredito{margin:14px 0 0;padding:10px 12px;border-radius:10px;background:var(--fundo);font-size:15px}.placar .veredito.nao{color:var(--alerta)}
 </style>
 </head>
 <body>
@@ -1246,7 +1253,7 @@ $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/
 /* ===== ENTENDI ===== */
 const CHAVE='mapa-conhecimento';
 try{const s=localStorage.getItem(CHAVE)||localStorage.getItem('arvore-computacao');feitos=new Set((s?JSON.parse(s):[]).map(i=>i==='n-esp'?'n-cnn':i).filter(i=>POS.has(i)&&POS.get(i)!==RAIZ))}catch{}
-function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.4`}
+function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.5`}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify([...feitos]))}catch{mostrarErro('não consegui salvar o que você marcou como entendido.')}progresso();sujo=true}
 
 /* ===== MODAL ===== */
@@ -1259,23 +1266,39 @@ const TIPOS_FIGURA={
  camadas(f){const o=el('ol','camadas');f.camadas.forEach(([titulo,nota],k)=>{const li=el('li');li.style.width=(f.camadas.length>1?62+38*k/(f.camadas.length-1):100)+'%';li.append(el('b','',titulo),el('span','',nota));o.append(li)});return [o]},
  barras(f){const u=el('ul','barras');f.itens.forEach(([rotulo,valor])=>{const li=el('li'),t=el('div'),b=el('i');b.style.width=Math.max(1,valor/(f.max||100)*100)+'%';t.append(b);li.append(el('span','',rotulo),el('b','',valor+(f.unidade||'')),t);u.append(li)});return [u]},
  matriz(f){const t=el('table','matriz'),h=el('tr');h.append(el('td'),...f.colunas.map(c=>el('th','',c)));t.append(h);f.linhas.forEach((l,k)=>{const r=el('tr');r.append(el('th','',l),...f.celulas[k].map(([tipo,titulo,nota])=>{const c=el('td',tipo);c.append(el('b','',titulo),el('span','',nota));return c}));t.append(r)});return [t]}};
+/* Placar: quem escreve informa acerto (1) e erro (0); as contas e o veredito saem daqui. */
+TIPOS_FIGURA.placar=f=>{const d=el('div','placar'),v=el('div','versoes'),m=el('p','mudanca'),c=el('div'),r=el('p','veredito');r.setAttribute('role','status');
+ const conta=t=>[...t].filter(x=>x==='1').length;
+ const mostrar=n=>{const w=f.versoes[n],ant=f.versoes[n-1];[...v.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===n));m.textContent=w.mudanca;c.replaceChildren();let certos=0,total=0;const falhas=[];
+  w.resultados.forEach((t,j)=>{const g=f.grupos[j],a=conta(t);certos+=a;total+=t.length;if(g.meta!=null&&a/t.length*100<g.meta)falhas.push(`"${g.nome}" ficou abaixo da meta de ${g.meta}%`);
+   const l=el('div','linha'),e=el('div'),k=el('div','casos');e.append(el('b','',g.nome));if(g.caso)e.append(el('span','',' '+g.caso));l.append(e,el('b','',a+'/'+t.length));k.setAttribute('aria-hidden',true);
+   [...t].forEach((x,i)=>k.append(el('i',x==='1'?'':ant&&ant.resultados[j][i]==='1'?'nao piorou':'nao',x==='1'?'✓':'×')));c.append(l,k)});
+  const p=Math.floor(certos/total*100);if(certos/total*100<f.meta)falhas.unshift(`a nota geral ficou abaixo da meta de ${f.meta}%`);r.className='veredito'+(falhas.length?' nao':'');r.textContent=`Nota geral: ${p}%. `+(falhas.length?'Reprovada: '+falhas.join(' e ')+'.':'Aprovada: todas as metas foram batidas.')};
+ f.versoes.forEach((x,n)=>v.append(botao('Versão '+(n+1),()=>mostrar(n))));d.append(v,m,c,el('p','nota','✓ acertou, × errou, × com contorno grosso: acertava na versão anterior.'),r);mostrar(0);return [d]};
 function figura(f){const g=el('figure');g.append(el('figcaption','',f.titulo),...TIPOS_FIGURA[f.tipo](f));if(f.nota)g.append(el('p','nota',f.nota));return g}
 function abrir(i){aberto=marcado=i;foco=-1;tela.classList.remove('sobre');const a=ASSUNTOS[i],q=$('corpo');sujo=true;
  $('trilha').replaceChildren(...caminho(i).slice(0,-1).map(p=>botao(ASSUNTOS[p].nome,()=>abrir(p))));
  q.replaceChildren();const h=el('h1','',a.nome);h.id='titulo';q.append(h);
  if(PATENTE[i]){const im=new Image();im.src=URL_PAT[PATENTE[i]];im.alt='Patente '+PATENTE[i]+' de 10';h.append(im)}
- q.append(el('p','frase',a.frase),...a.texto.map(t=>el('p','',t)),...(a.figuras||[]).map(figura));
- if(a.exemplo){q.append(el('h2','','Exemplo'),el('p','',a.exemplo));if(a.criado&&a.novo!==2&&i!==RAIZ)q.append(el('p','nota','Exemplo criado pela IA.'))}
+ const itens=(t,cl,l)=>{const o=el(t,cl);l.forEach(x=>o.append(el('li','',x)));return o},passos=a.exemplo&&a.exemplo.passos;
+ q.append(el('p','frase',a.frase));if(a.problema)q.append(el('p','',a.problema));
+ if(passos)q.append(el('h2','','Um exemplo do começo ao fim'),el('p','',a.exemplo.cena),itens('ol','passos',passos),el('h2','','O que isso mostra'));
+ q.append(...a.texto.map(t=>el('p','',t)),...(a.figuras||[]).map(figura));
+ if(a.exemplo&&!passos){q.append(el('h2','','Exemplo'),el('p','',a.exemplo));if(a.criado&&a.novo!==2&&i!==RAIZ)q.append(el('p','nota','Exemplo criado pela IA.'))}
+ if(a.erros)q.append(el('h2','','Erros comuns'),itens('ul','erros',a.erros));
+ if(a.comecar)q.append(el('h2','','Por onde começar'),el('p','',a.comecar));
+ if(a.desafio){const d=el('details','desafio');d.append(el('summary','','Ver uma resposta possível'),el('p','',a.desafio.resposta));q.append(el('h2','','Teste o que entendeu'),el('p','',a.desafio.pergunta),d)}
  if(a.duvida)q.append(el('h2','duvida','Vale conferir na anotação'),el('p','',a.duvida));
  if(PAI[i]>=0)q.append(el('h2','',`Por que fica dentro de ${ASSUNTOS[PAI[i]].nome}`),el('p','',a.lugar));
  if(PATENTE[i]){q.append(el('h2','',`Patente ${PATENTE[i]} de 10: ${NOME_PAT[PATENTE[i]][0]}`));if(a.motivo)q.append(el('p','',a.motivo))}
- if(FILHOS[i].length){const d=el('div','dentro');FILHOS[i].forEach(f=>{const b=botao(ASSUNTOS[f].nome,()=>abrir(f));if(feitos.has(ASSUNTOS[f].id))b.className='ok';b.style.borderColor=cor(f);
+ if(FILHOS[i].length){const d=el('div',a.partes?'liga partes':'dentro');FILHOS[i].forEach(f=>{const papel=a.partes&&a.partes[ASSUNTOS[f].id],b=botao(papel?'':ASSUNTOS[f].nome,()=>abrir(f));if(papel){const t=el('div');t.append(el('b','',ASSUNTOS[f].nome),el('span','',papel));b.append(t)}if(feitos.has(ASSUNTOS[f].id))b.className='ok';b.style.borderColor=cor(f);
   if(PATENTE[f]){const im=new Image();im.src=URL_PAT[PATENTE[f]];im.alt='Patente '+PATENTE[f]+': ';b.prepend(im)}d.append(b)});q.append(el('h2','','O que tem dentro'),d)}
  if(LIGA[i].length){const d=el('div','liga');LIGA[i].forEach(([o,m])=>{const b=botao('',()=>abrir(o));b.append(el('b','',ASSUNTOS[o].nome),el('span','',m));d.append(b)});q.append(el('h2','','Se relaciona com'),d)}
  if(i!==RAIZ){q.append(el('h2','','De onde veio'));const p=el('p','nota');
   if(a.fonte.length){p.append(a.fonte.length>1?'Das issues ':'Da issue ');a.fonte.forEach((n,k)=>{if(k)p.append(k===a.fonte.length-1?' e ':', ');const l=el('a','','#'+n);l.href=REPO+n;l.target='_blank';l.rel='noopener';p.append(l)});p.append('.')}
   if(a.novo===1)p.append(' Antes dividia o texto com outro assunto. A IA separou os dois e completou o que faltava.');
   if(a.novo===2)p.append('Assunto criado pela IA ao organizar a hierarquia. Não vem de uma anotação.');
+  if(a.reescrito&&a.novo!==2)p.append(' A IA reescreveu a explicação e criou o exemplo.');
   if(a.pouco&&!a.novo)p.append(' A anotação fala pouco deste assunto, e a IA completou parte do texto.');q.append(p)}
  $('entendi').hidden=i===RAIZ;marcarBotao();q.scrollTop=0;
  if(!modal.open){modal.showModal();try{history.pushState({modal:1},'');naHistoria=true}catch{naHistoria=false}}q.focus({preventScroll:true})}
@@ -1325,7 +1348,7 @@ lerCores();escuro.addEventListener('change',lerCores);medir();ajustar();addEvent
 </script>
 <script>
 /* ===== APP INSTALÁVEL E ATUALIZAÇÃO ===== */
-const VERSAO='2026-12-24.4';
+const VERSAO='2026-12-24.5';
 // Depois de recarregar por versão nova, volta ao mesmo ponto do mapa.
 try{const c=sessionStorage.getItem('mapa-camera');if(c){sessionStorage.removeItem('mapa-camera');setTimeout(()=>{voo=null;Object.assign(cam,JSON.parse(c));sujo=true},100)}}catch{}
 function recarregar(versao){

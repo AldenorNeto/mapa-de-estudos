@@ -7,6 +7,8 @@ Mapa navegável de tudo o que estudo: hierarquia entre os assuntos, texto de lei
   - `arvore.txt`: hierarquia.
   - `patentes.txt`: patente de cada assunto.
   - `motivos.txt`: por que cada assunto tem aquela patente (`id|motivo`).
+  - `paginas/`: uma página em JSON por assunto. Como escrever: `PADRAO.md` e `DIAGRAMAS.md`.
+  - `pagina.js`: prepara e confere uma página. `testar.js`: abre todas e procura defeito, sem print.
   - `modelo.html`: visual e navegação.
 
 Publicado em https://aldenorneto.github.io/mapa-de-estudos/ (repo e página públicos).
