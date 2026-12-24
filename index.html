@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mapa de estudos</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e6eaee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1319" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="robots" content="noindex">
 <meta name="claude:search" content="Mapa de estudos navegável, em forma de grafo com zoom, onde cada assunto abre um texto de leitura. Mostra a hierarquia entre temas e uma patente de importância em cada um.">
 <style>
@@ -1166,7 +1170,7 @@ $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/
 /* ===== ENTENDI ===== */
 const CHAVE='mapa-conhecimento';
 try{const s=localStorage.getItem(CHAVE)||localStorage.getItem('arvore-computacao');feitos=new Set((s?JSON.parse(s):[]).map(i=>i==='n-esp'?'n-cnn':i).filter(i=>POS.has(i)&&POS.get(i)!==RAIZ))}catch{}
-function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos`}
+function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.1`}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify([...feitos]))}catch{mostrarErro('não consegui salvar o que você marcou como entendido.')}progresso();sujo=true}
 
 /* ===== MODAL ===== */
@@ -1216,6 +1220,26 @@ $('busca').addEventListener('keydown',e=>{const bs=[...$('achados').querySelecto
 
 /* ===== INÍCIO ===== */
 lerCores();escuro.addEventListener('change',lerCores);medir();ajustar();addEventListener('resize',ajustar);progresso();requestAnimationFrame(quadro);
+</script>
+<script>
+/* ===== APP INSTALÁVEL E ATUALIZAÇÃO ===== */
+const VERSAO='2026-12-24.1';
+// Depois de recarregar por versão nova, volta ao mesmo ponto do mapa.
+try{const c=sessionStorage.getItem('mapa-camera');if(c){sessionStorage.removeItem('mapa-camera');setTimeout(()=>{voo=null;Object.assign(cam,JSON.parse(c));sujo=true},100)}}catch{}
+function recarregar(versao){
+  // Uma tentativa por versão: nunca recarrega em loop.
+  try{if(sessionStorage.getItem('mapa-recarga')===versao)return;sessionStorage.setItem('mapa-recarga',versao);sessionStorage.setItem('mapa-camera',JSON.stringify(cam))}catch{return}
+  location.reload();
+}
+// O app instalado volta do segundo plano sem buscar a página: confere a versão publicada.
+async function conferirVersao(){
+  try{const r=await fetch('versao.txt',{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(v&&v!==VERSAO)recarregar(v)}catch{}
+}
+if(location.protocol.startsWith('http')){
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')conferirVersao()});
+  conferirVersao();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
 </script>
 </body>
 </html>

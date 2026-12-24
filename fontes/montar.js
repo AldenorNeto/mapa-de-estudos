@@ -19,7 +19,10 @@ let P=JSON.parse(fs.readFileSync(N+'/pontes-base.json','utf8')).filter(p=>!C.TIR
 const m=new Map(A.map(a=>[a.id,a])),anc=(x,y)=>{for(let a=m.get(y);a;a=m.get(a.pai))if(a.id===x)return true;return false},v=new Set();
 for(const [x,y] of P){if(!ids.has(x)||!ids.has(y))e('ponte '+x+y);const k=[x,y].sort().join();if(v.has(k))e('ponte dup '+k);v.add(k);if(anc(x,y)||anc(y,x))e('ponte redundante '+k)}
 for(const a of A){const t=[a.nome,a.frase,...a.texto,a.exemplo,a.lugar||''].join(' ');if(/—|subtemas? segu|filhos|sob (cod|msg|mec|sinc|dist|obs)\b|undefined/.test(t))console.log('ver',a.id,t.match(/.{30}(—|subtemas? segu|filhos|sob (?:cod|msg|mec|sinc|dist|obs)\b|undefined).{20}/)?.[0]);if(a.pai&&!a.lugar)e('lugar '+a.id)}
-const b=fs.readFileSync(N+'/modelo.html','utf8');
+const VERSAO=fs.readFileSync(N+'/versao.txt','utf8').trim(),versionar=t=>t.split('__VERSAO__').join(VERSAO);
+const b=versionar(fs.readFileSync(N+'/modelo.html','utf8'));
+fs.writeFileSync(N+'/../versao.txt',VERSAO+'\n');
+fs.writeFileSync(N+'/../sw.js',versionar(fs.readFileSync(N+'/sw.js','utf8')));
 let saida=b.replace('/*DADOS*/',()=>'const ASSUNTOS=[\n'+A.map(a=>JSON.stringify(a)).join(',\n')+'\n];\nconst PONTES='+JSON.stringify(P).replace(/\],\[/g,'],\n[')+';');
 const js=[...saida.matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1].split('/* ===== DESENHO')[0].replace('"use strict";','').replace('/*POSICOES*/','const POSICOES={};');
 const pos=new Function(js+';const xy=[];for(let i=0;i<T;i++)xy.push(Math.round(X[i]),Math.round(Y[i]));return {de:assinatura,xy}')();
