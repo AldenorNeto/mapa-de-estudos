@@ -8,4 +8,4 @@ Mapa navegável de tudo o que estudo: hierarquia entre os assuntos, texto de lei
   - `patentes.txt`: patente de cada assunto.
   - `modelo.html`: visual e navegação.
 
-Contém anotações pessoais: manter o repositório privado.
+Publicado em https://aldenorneto.github.io/mapa-de-estudos/ (repo e página públicos).
