@@ -1,0 +1,218 @@
+[
+ {
+  "id": "a-versao",
+  "frase": "Estratégia para publicar mudanças de uma API sem quebrar quem já a consome.",
+  "texto": [
+   "Versionar uma API é deixar explícito que a interface pode mudar com o tempo. A forma mais comum é colocar a versão na URL, como /v1 e /v2, e manter as duas funcionando durante uma transição. Mudanças que não quebram nada, como acrescentar um campo opcional na resposta, podem entrar na versão atual.",
+   "Mudanças que quebram o contrato, como remover um campo ou mudar o tipo de um dado, exigem uma nova versão. Os endpoints antigos devem ser marcados como descontinuados, com aviso aos clientes e prazo claro para a migração. Só depois de esgotado o prazo a versão antiga é desligada."
+  ],
+  "exemplo": "Um endpoint GET /v1/pedidos continua respondendo com o formato antigo, enquanto GET /v2/pedidos devolve o campo novo de status.",
+  "criado": true,
+  "lugar": "Versionamento é um dos aspectos do desenho de APIs, porque decide como a interface evolui sem quebrar os clientes.",
+  "fonte": [
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "a-pagina",
+  "frase": "Forma de dividir uma lista grande de resultados em partes menores.",
+  "texto": [
+   "Paginação entrega grandes conjuntos de dados em lotes, em vez de devolver tudo de uma vez. Ela reduz o tempo de resposta, o consumo de memória e o volume trafegado. Sem ela, uma consulta sobre milhões de registros pode travar o servidor e o cliente.",
+   "Há duas abordagens principais. A paginação por offset usa limite e deslocamento, como pular 40 registros, mas fica lenta em tabelas grandes e pode repetir ou perder itens quando os dados mudam. A paginação por cursor guarda a posição do último item visto e busca a partir dela, o que escala melhor e mantém a consistência em listas que mudam."
+  ],
+  "exemplo": "Uma API de pedidos devolve vinte itens e um cursor opaco, que o cliente envia na próxima chamada para receber os vinte seguintes.",
+  "criado": true,
+  "lugar": "Paginação é uma técnica de desenho de APIs, usada para controlar o tamanho das respostas em listas grandes.",
+  "fonte": [
+   55
+  ],
+  "pouco": true
+ },
+ {
+  "id": "b-mongo",
+  "frase": "Banco de documentos JSON, orientado a agregados e com esquema flexível.",
+  "texto": [
+   "MongoDB é um banco NoSQL que guarda dados em documentos no formato BSON, uma variação binária do JSON. Os documentos de uma mesma coleção não precisam ter exatamente a mesma estrutura, o que facilita a evolução do modelo. Cada documento pode conter objetos e listas aninhados.",
+   "A modelagem gira em torno de como o dado é lido. Dados acessados juntos costumam ficar no mesmo documento, e os índices são criados para as consultas reais da aplicação. O Mongo escala horizontalmente por sharding e oferece transações entre vários documentos desde a versão 4.0, com custo maior que o de uma escrita simples."
+  ],
+  "exemplo": "Um cadastro de cliente guarda endereços e telefones dentro do próprio documento, e a tela carrega tudo em uma única leitura.",
+  "criado": true,
+  "lugar": "MongoDB é um dos modelos de banco NoSQL, com documentos no lugar de tabelas e linhas.",
+  "fonte": [
+   55
+  ],
+  "pouco": false,
+  "duvida": "Diz que o Mongo não serve para transações fortes, mas ele tem transações entre vários documentos desde a versão 4.0; o custo é maior, não a falta de suporte."
+ },
+ {
+  "id": "b-embed",
+  "frase": "Escolha entre guardar dados relacionados dentro do documento ou em outro documento.",
+  "texto": [
+   "No MongoDB, dá para aninhar um dado relacionado dentro do documento pai, o que se chama embedding, ou guardar apenas uma referência ao outro documento. O embedding evita uma segunda consulta e deixa a leitura mais rápida, porque tudo chega de uma vez.",
+   "A referência é melhor quando o dado relacionado cresce sem limite, é compartilhado por muitos documentos ou muda com frequência. Documentos têm limite de tamanho, e arrays que crescem sem controle deixam a escrita cara e o documento pesado. A regra prática é embutir o que é lido junto e referenciar o que cresce ou se repete."
+  ],
+  "exemplo": "Os itens de um pedido ficam embutidos no próprio pedido, enquanto o cadastro do cliente é referenciado pelo seu identificador.",
+  "criado": true,
+  "lugar": "Embedding e referência são duas formas de modelar relações, e a escolha entre elas faz parte da modelagem no MongoDB.",
+  "fonte": [
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "b-dynamo",
+  "frase": "Serviço NoSQL gerenciado da AWS, de chave e valor com escala automática.",
+  "texto": [
+   "DynamoDB é um banco NoSQL gerenciado pela AWS. Cada tabela tem uma chave de partição, que decide em qual partição o item é guardado, e uma chave de classificação opcional, que ordena os itens dentro da mesma partição. Essas chaves definem o padrão de acesso.",
+   "O modelo exige pensar nas consultas antes de criar a tabela, porque buscas que não usam a chave de partição tendem a ser caras. O custo é cobrado por capacidade de leitura e escrita, com modo provisionado ou sob demanda. O DynamoDB oferece leitura eventualmente consistente e leitura fortemente consistente, escolhida a cada requisição."
+  ],
+  "exemplo": "Uma tabela de pedidos usa o identificador do cliente como chave de partição e a data do pedido como chave de classificação.",
+  "criado": true,
+  "lugar": "DynamoDB é um dos bancos NoSQL, com modelo de chave e valor e acesso pensado a partir das chaves.",
+  "fonte": [
+   55
+  ],
+  "pouco": true
+ },
+ {
+  "id": "b-cosmos",
+  "frase": "Banco NoSQL multimodelo da Azure, com distribuição global e cinco níveis de consistência.",
+  "texto": [
+   "Azure Cosmos DB é o serviço de banco multimodelo da Azure. Ele aceita diferentes APIs, como a NoSQL nativa, a compatível com MongoDB, Cassandra, Gremlin para grafos e Table. Por isso, uma aplicação que já usa o driver do MongoDB pode apontar para o Cosmos com pouca mudança de código.",
+   "O serviço oferece cinco níveis de consistência, do forte ao eventual, escolhidos por conta ou por requisição. Também replica dados entre regiões com configuração simples. Como os demais serviços gerenciados, cobra por unidades de requisição por segundo, as RU/s, e tem modo provisionado e modo sem servidor."
+  ],
+  "exemplo": "Uma aplicação já escrita com o driver do MongoDB passa a usar o Cosmos DB com API MongoDB, mudando pouco além da string de conexão.",
+  "criado": true,
+  "lugar": "Cosmos DB é um dos bancos NoSQL, aqui como serviço multimodelo da Azure que aceita APIs de outros bancos.",
+  "fonte": [
+   55
+  ],
+  "pouco": false,
+  "duvida": "A afirmação de que o Cosmos é a opção mais popular na prática não tem fonte, e a de que a replicação global é mais forte é uma opinião."
+ },
+ {
+  "id": "g-dominio",
+  "frase": "Organizar o código em módulos por área de negócio, não por tipo técnico.",
+  "texto": [
+   "Organizar por domínio é agrupar o código pelo contexto do negócio, como faturamento, perfil do usuário ou estoque. Cada módulo reúne seus componentes, serviços e estado. Assim, quem mexe em faturamento encontra tudo em um lugar só, em vez de espalhar arquivos por pastas de componentes, serviços e stores.",
+   "A separação por tipo técnico cresce mal, porque uma mudança de regra de negócio costuma tocar vários diretórios. Com módulos, as dependências entre áreas ficam explícitas e surgem contratos claros, como uma interface pública que cada módulo expõe. Isso reduz o acoplamento e facilita dividir o trabalho entre equipes."
+  ],
+  "exemplo": "Um módulo de faturamento contém sua tela, o serviço que chama a API de cobrança e a store de faturas, e expõe apenas uma função pública.",
+  "criado": true,
+  "lugar": "Organização por domínio é uma forma de estruturar a engenharia de software, decidindo como o código se divide entre áreas do negócio.",
+  "fonte": [
+   39,
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "g-legado",
+  "frase": "Melhorar código antigo aos poucos, mantendo o sistema funcionando em produção.",
+  "texto": [
+   "Refatorar um sistema legado é mudar a estrutura interna sem alterar o comportamento que o usuário percebe. O risco está em reescrever tudo de uma vez, o que costuma atrasar, acumular bugs e parar entregas. Por isso, a abordagem mais segura é incremental.",
+   "Antes de mexer, convém criar testes que descrevam o comportamento atual, para ter uma rede de segurança. Depois, cada mudança deve ser pequena, revisada, testada e implantada com impacto controlado, com possibilidade de voltar atrás. Um padrão comum é envolver o legado com novas camadas e migrar partes uma a uma, como no strangler pattern."
+  ],
+  "exemplo": "Uma função de cálculo de frete é coberta por testes, depois reescrita em um módulo novo, e a chamada antiga passa a usar esse módulo aos poucos.",
+  "criado": true,
+  "lugar": "É uma prática da engenharia de software: muda a estrutura de um sistema em uso sem mudar o que ele faz.",
+  "fonte": [
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "g-strang",
+  "frase": "Padrão que substitui um sistema antigo aos poucos, por trás de uma fachada.",
+  "texto": [
+   "O strangler pattern consiste em colocar uma camada de roteamento na frente do sistema antigo. As requisições passam por ela, e cada funcionalidade é reimplementada em um sistema novo e direcionada para lá quando estiver pronta. Com o tempo, o sistema antigo fica sem uso e pode ser desligado.",
+   "O nome vem da figueira estranguladora, que cresce em volta de uma árvore até substituí-la. A vantagem é que a troca acontece sem uma data única de virada, e cada etapa pode ser revertida direcionando a rota de volta ao antigo. O desafio é manter os dois sistemas consistentes enquanto convivem."
+  ],
+  "exemplo": "Um proxy envia as rotas de login para o serviço novo e todas as outras para o sistema antigo, que vai sendo reduzido rota a rota.",
+  "criado": true,
+  "lugar": "O strangler pattern é uma estratégia de refatoração de legado, feita por substituição gradual em vez de reescrita total.",
+  "fonte": [
+   55
+  ],
+  "pouco": true
+ },
+ {
+  "id": "g-teste",
+  "frase": "Prática de escrever código que verifica o próprio sistema de forma repetível.",
+  "texto": [
+   "Testes automatizados são programas que executam o sistema e conferem se o resultado é o esperado. Rodam a cada mudança, dentro do pipeline de integração, e avisam rápido quando algo quebra. Isso dá segurança para refatorar e entregar com frequência.",
+   "Os testes se organizam em níveis, geralmente descritos como uma pirâmide. Na base ficam muitos testes unitários, rápidos e isolados. No meio, os testes de integração verificam a comunicação entre partes. No topo, poucos testes ponta a ponta cobrem fluxos críticos do usuário, porque são lentos e mais frágeis. Vale testar o comportamento visível, e não detalhes internos."
+  ],
+  "exemplo": "Um teste confere que o total do carrinho muda quando um item é removido, sem depender de como o cálculo foi escrito.",
+  "criado": true,
+  "lugar": "É uma das formas de verificação automática de código. O linter lê o código sem executar; o teste executa e confere o resultado.",
+  "fonte": [
+   39,
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "g-unit",
+  "frase": "Teste que verifica uma função ou regra isolada, sem depender de outras partes.",
+  "texto": [
+   "Teste de unidade verifica a menor parte testável do código, como uma função, um cálculo ou um composable do Vue. Dependências externas, como banco ou rede, são substituídas por dublês, para que o teste seja rápido e sempre dê o mesmo resultado.",
+   "Ferramentas comuns no ecossistema Vue são o Vitest, que roda sobre o Vite e é rápido, e o Jest em outros projetos. Esses testes garantem a lógica pura e são baratos de manter. Não convém cobrir com teste de unidade o que depende de integração real, como a resposta de uma API."
+  ],
+  "exemplo": "Uma função que calcula desconto por faixa de valor recebe números de entrada, e o teste confere o resultado esperado para cada faixa.",
+  "criado": true,
+  "lugar": "Teste de unidade é um tipo de teste automatizado, o mais barato e o mais numeroso na base da pirâmide.",
+  "fonte": [
+   39,
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "g-integ",
+  "frase": "Teste que verifica se partes do sistema funcionam juntas, como módulos ou serviços.",
+  "texto": [
+   "Teste de integração confirma que dois ou mais componentes se comunicam corretamente. Pode envolver um serviço com seu banco real, ou um componente com a API que ele consome. Ele pega erros de contrato que os testes unitários não veem, como um campo renomeado.",
+   "Por ser mais lento e depender de infraestrutura, costuma ser menor em quantidade que o teste unitário. Ele garante que o sistema funciona como um todo, enquanto o unitário garante a lógica isolada. O teste de integração fica no meio da pirâmide de testes."
+  ],
+  "exemplo": "Um teste sobe o endpoint de pedidos com um banco de teste e confere se o pedido é gravado e devolvido no formato esperado.",
+  "criado": true,
+  "lugar": "Teste de integração é um nível dos testes automatizados, situado entre o teste unitário e o ponta a ponta.",
+  "fonte": [
+   55
+  ],
+  "pouco": true
+ },
+ {
+  "id": "g-e2e",
+  "frase": "Teste que simula o usuário percorrendo um fluxo inteiro pela interface.",
+  "texto": [
+   "Teste ponta a ponta executa o sistema real, normalmente em um navegador, e segue um fluxo como fazer login até finalizar uma compra. Ferramentas como Cypress e Playwright automatizam esses passos e verificam o que aparece na tela.",
+   "Como são lentos e sensíveis a mudanças na interface, convém limitar os testes ponta a ponta aos fluxos críticos, como cadastro, pagamento e acesso. Esses testes validam que as partes trabalham juntas do ponto de vista do usuário, algo que nenhum teste de unidade faz sozinho."
+  ],
+  "exemplo": "Um teste abre a página de login, entra com um usuário de teste, adiciona um produto ao carrinho e confirma o pedido.",
+  "criado": true,
+  "lugar": "Teste ponta a ponta é um nível dos testes automatizados, no topo da pirâmide, com menos casos e maior alcance.",
+  "fonte": [
+   39,
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "g-sentry",
+  "frase": "Ferramenta que captura erros de produção com contexto para priorizar correções.",
+  "texto": [
+   "Sentry é uma plataforma de monitoramento de erros. Ela captura exceções que acontecem em produção e agrupa ocorrências parecidas, para que um mesmo bug não gere centenas de alertas separados. Cada registro traz a pilha de chamadas e o contexto da execução.",
+   "O contexto inclui o usuário afetado, as ações anteriores e a versão publicada, o que ajuda a reproduzir o problema. Com os dados de impacto, é possível priorizar correções pelo número de usuários atingidos e integrar com canais de alerta. O objetivo é reduzir o tempo médio de recuperação, o MTTR."
+  ],
+  "exemplo": "Uma exceção em produção aparece no painel com a versão, o navegador e os cliques feitos antes do erro, e um alerta vai para o canal da equipe.",
+  "criado": true,
+  "lugar": "Monitoramento de erros é uma parte da observabilidade, voltada a detectar falhas reais em produção.",
+  "fonte": [
+   55
+  ],
+  "pouco": false
+ }
+]

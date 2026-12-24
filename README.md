@@ -1,0 +1,11 @@
+# Mapa de estudos
+
+Mapa navegável de tudo o que estudo: hierarquia entre os assuntos, texto de leitura em cada um e patente de importância (1 a 10).
+
+- `index.html`: a página pronta, em um arquivo só.
+- `fontes/`: o que gera a página. Depois de editar, rode `node fontes/montar.js`.
+  - `arvore.txt`: hierarquia.
+  - `patentes.txt`: patente de cada assunto.
+  - `modelo.html`: visual e navegação.
+
+Contém anotações pessoais: manter o repositório privado.

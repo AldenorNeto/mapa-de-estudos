@@ -1,0 +1,27 @@
+const fs=require('fs'),N=__dirname.replace(/\\/g,'/'),arv=require(N+'/lerarv.js')(N),C=require(N+'/conteudo.js');
+const V=new Map(JSON.parse(fs.readFileSync(N+'/a10.json')).map(a=>[a.id,a]));
+const G=new Map(fs.readFileSync(N+'/lugares.txt','utf8').trim().split(/\r?\n/).map(l=>l.split('|')));
+for(const f of fs.readdirSync(N).filter(f=>/^(ing1|ing2|carr|tec)_\d+\.json$/.test(f)))for(const a of JSON.parse(fs.readFileSync(N+'/'+f,'utf8'))){a.fonte=(a.fonte||[]).map(Number).filter(Boolean);V.set(a.id,a)}
+let erro=0;const e=m=>{erro++;console.log('ERRO',m)};
+for(const [id,ini,novo] of C.TROCA){const a=V.get(id);if(!a){e('troca '+id);continue}let k=0;
+  a.texto=a.texto.map(p=>p.split(/(?<=[.?!]) +(?=[A-ZÁÉÍÓÚÂÊÔÃÕÀ])/).map(s=>{if(s.startsWith(ini)){k++;return novo}return s}).filter(Boolean).join(' ')).filter(Boolean);if(k!==1)e(`troca ${id} "${ini}" ${k}x`)}
+const A=arv.map(({id,nome,pai})=>{let a=V.get(id);
+  if(!a){const n=C.NOVO[id];if(!n){e('sem novo '+id);return}const o=n.de&&V.get(n.de);if(n.de&&!o)e('origem '+n.de);
+    a={id,nome,frase:n.frase,texto:n.texto,exemplo:n.exemplo,criado:n.criado,lugar:n.lugar,fonte:o?o.fonte:[],pouco:o?o.pouco:false,novo:o?1:2}}
+  else{const ed=C.EDIT[id]||{};a={...a,...ed,nome:nome||a.nome};if(G.has(id))a.lugar=G.get(id)}
+  const r={id,pai,nome:a.nome,frase:a.frase,texto:a.texto,exemplo:a.exemplo,lugar:a.lugar,fonte:a.fonte};
+  if(!r.fonte.length&&!r.novo)r.novo=2;for(const k of ['criado','pouco','duvida','novo'])if(a[k])r[k]=a[k];return r}).filter(Boolean);
+for(const k of [...Object.keys(C.EDIT),...Object.keys(C.NOVO),...G.keys()])if(!arv.some(a=>a.id===k))e('id fora '+k);
+const PT=new Map(fs.readFileSync(N+'/patentes.txt','utf8').trim().split(/\r?\n/).flatMap(l=>{const [n,...k]=l.split(/\s+/);return k.map(i=>[i,+n])}));
+for(const a of A){if(PT.has(a.id))a.pat=PT.get(a.id);else if(a.pai)e('sem patente '+a.id)}
+const ids=new Set(A.map(a=>a.id));
+let P=JSON.parse(fs.readFileSync(N+'/pontes-base.json','utf8')).filter(p=>!C.TIRA_PONTE.includes(p[0]+','+p[1])).concat(C.PONTE);
+const m=new Map(A.map(a=>[a.id,a])),anc=(x,y)=>{for(let a=m.get(y);a;a=m.get(a.pai))if(a.id===x)return true;return false},v=new Set();
+for(const [x,y] of P){if(!ids.has(x)||!ids.has(y))e('ponte '+x+y);const k=[x,y].sort().join();if(v.has(k))e('ponte dup '+k);v.add(k);if(anc(x,y)||anc(y,x))e('ponte redundante '+k)}
+for(const a of A){const t=[a.nome,a.frase,...a.texto,a.exemplo,a.lugar||''].join(' ');if(/—|subtemas? segu|filhos|sob (cod|msg|mec|sinc|dist|obs)\b|undefined/.test(t))console.log('ver',a.id,t.match(/.{30}(—|subtemas? segu|filhos|sob (?:cod|msg|mec|sinc|dist|obs)\b|undefined).{20}/)?.[0]);if(a.pai&&!a.lugar)e('lugar '+a.id)}
+const b=fs.readFileSync(N+'/modelo.html','utf8');
+let saida=b.replace('/*DADOS*/',()=>'const ASSUNTOS=[\n'+A.map(a=>JSON.stringify(a)).join(',\n')+'\n];\nconst PONTES='+JSON.stringify(P).replace(/\],\[/g,'],\n[')+';');
+const js=[...saida.matchAll(/<script>([\s\S]*?)<\/script>/g)][1][1].split('/* ===== DESENHO')[0].replace('"use strict";','').replace('/*POSICOES*/','const POSICOES={};');
+const pos=new Function(js+';const xy=[];for(let i=0;i<T;i++)xy.push(Math.round(X[i]),Math.round(Y[i]));return {de:assinatura,xy}')();
+fs.writeFileSync(N+'/../index.html',saida.replace('/*POSICOES*/',()=>'const POSICOES='+JSON.stringify(pos)+';'));
+console.log(A.length,'assuntos',P.length,'ligações, erros',erro);

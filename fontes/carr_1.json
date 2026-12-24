@@ -1,0 +1,314 @@
+[
+ {
+  "id": "carr",
+  "frase": "Área que reúne tudo sobre currículo e entrevistas para conseguir um emprego.",
+  "texto": [
+   "Carreira, no contexto de estudo, é o conjunto de preparo para conquistar e fazer crescer um emprego na área de tecnologia. Ela se divide em dois momentos que se complementam: o documento que apresenta a trajetória profissional, o currículo, e o processo de seleção, em que o candidato conversa com recrutadores e gestores.",
+   "Um currículo bem feito mostra resultados com números e verbos de ação, e uma entrevista bem preparada explica decisões técnicas com clareza. Depois da entrevista vem a análise da proposta e a negociação. Estudar essa área é aprender a contar a própria história de forma objetiva, do jeito que quem contrata precisa ouvir."
+  ],
+  "exemplo": "Uma pessoa atualiza o currículo com seus últimos projetos e treina as respostas da entrevista antes de se candidatar a uma vaga.",
+  "criado": true,
+  "lugar": "Carreira é uma das áreas que você estuda. Trata de conseguir um emprego, e não da técnica em si.",
+  "fonte": [
+   38,
+   39,
+   40,
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "curr",
+  "frase": "Documento que apresenta sua trajetória profissional para recrutadores e processos seletivos.",
+  "texto": [
+   "Currículo é o documento que resume a formação, a experiência e as competências de quem procura vaga. Quem lê, em geral um recrutador, costuma passar poucos minutos em cada candidatura, então o texto precisa ser claro, curto e fácil de percorrer, com as informações mais importantes logo no começo.",
+   "O seu segue seções fixas: resumo, competências, experiência, projeto em destaque, formação, certificações e idiomas. Ele traz uma trajetória de front-end com foco em Vue e React. Os dados de contato ficaram de fora deste mapa."
+  ],
+  "exemplo": "Um currículo com cerca de dez anos de carreira cabe em uma página, com as experiências mais recentes em destaque.",
+  "criado": true,
+  "lugar": "Currículo é uma parte de Carreira, a parte que apresenta a trajetória por escrito.",
+  "fonte": [
+   38
+  ],
+  "pouco": false
+ },
+ {
+  "id": "c-resumo",
+  "frase": "Parágrafo inicial que apresenta quem você é e o que oferece.",
+  "texto": [
+   "O resumo profissional fica no topo e deve dizer o cargo, o tempo de experiência, a área de atuação e o tipo de problema que a pessoa resolve. Como a leitura é rápida, vale usar frases curtas e trocar adjetivos vagos por fatos e tecnologias.",
+   "O seu fala de cerca de seis anos de experiência em aplicações web e mobile, com Vue, React e TypeScript. Cita padronização de projetos, design system, qualidade de código e pipelines de CI/CD, além de análise de como as pessoas usam as telas. É um texto de poucas linhas, sem resultados medidos."
+  ],
+  "exemplo": "Desenvolvedor front-end com experiência em React e Vue, focado em interfaces rápidas e fáceis de manter.",
+  "criado": true,
+  "lugar": "O resumo é uma das seções de Currículo, a que dá o tom de todo o documento.",
+  "fonte": [
+   38
+  ],
+  "pouco": false,
+  "duvida": "O resumo fala em cerca de seis anos, mas as datas da experiência começam em março de 2020, o que dá quase sete anos até hoje; vale conferir e atualizar."
+ },
+ {
+  "id": "c-comp",
+  "frase": "Lista das tecnologias e práticas que você domina, para o leitor encontrar palavras-chave rápido.",
+  "texto": [
+   "A seção de competências técnicas é uma lista curta das tecnologias, linguagens e ferramentas que a pessoa usa com segurança. Ela ajuda recrutadores e sistemas de triagem a encontrar palavras-chave da vaga logo na leitura. Por isso, convém listar só o que a pessoa realmente sabe usar e agrupar por tema, como linguagens, frameworks, testes e infraestrutura.",
+   "A sua é uma lista contínua com TypeScript, JavaScript, Vue 3 com Composition API, Nuxt, React, React Native, Pinia, Tailwind CSS, Storybook, Cypress e Docker, além de CI/CD e APIs da OpenAI. Essa lista ficaria mais legível separada em grupos."
+  ],
+  "exemplo": "Linguagens: TypeScript e JavaScript. Frameworks: Vue 3 e React. Testes: Cypress.",
+  "criado": true,
+  "lugar": "Competências técnicas é uma seção de Currículo, a parte que resume o que a pessoa sabe fazer.",
+  "fonte": [
+   38
+  ],
+  "pouco": false
+ },
+ {
+  "id": "c-exp",
+  "frase": "Histórico de empregos, com cargo, período e entregas de cada um.",
+  "texto": [
+   "Esta seção lista os empregos do mais recente para o mais antigo. Cada um traz o cargo, o período e de três a cinco tópicos que mostram ações e resultados, começando por verbos fortes como implementei, reduzi ou liderei. Empregos muito antigos podem ser resumidos para dar espaço ao que é mais recente.",
+   "O seu currículo apresenta quatro cargos em sequência, de estagiário a analista de front-end, em uma trajetória de cerca de seis anos. Nos cargos mais recentes aparecem um boilerplate para web e mobile, SPAs em Vue 3, uma biblioteca interna de componentes com Storybook, monitoramento de uso e um chat com RAG usando a API da OpenAI."
+  ],
+  "exemplo": "Desenvolvedor front-end: criou uma biblioteca de componentes que passou a ser usada por várias equipes.",
+  "criado": true,
+  "lugar": "Experiência profissional é uma seção de Currículo, a parte que mostra a trajetória em ordem cronológica.",
+  "fonte": [
+   38
+  ],
+  "pouco": false
+ },
+ {
+  "id": "c-proj",
+  "frase": "Um projeto recente que mostra, em detalhes, como você resolve um problema real.",
+  "texto": [
+   "O projeto em destaque é um caso que ganha mais espaço que os outros itens do currículo. Ele deve dizer o problema, as tecnologias, o que a pessoa fez de fato e o que mudou com isso. Quando possível, um link ou demonstração dá mais credibilidade do que uma lista de ferramentas.",
+   "O seu é um assistente de suporte com contexto recuperável, com frontend em Vue 3, Pinia e Vite e backend em Python. Descreve um pipeline que extrai trechos de documentos, guarda em base vetorial, recupera o contexto e envia ao modelo pela API da OpenAI, com cache para respostas repetidas e validação humana em fluxos críticos."
+  ],
+  "exemplo": "Painel de pedidos em Vue, com um texto curto sobre as decisões de arquitetura e um link para a demonstração.",
+  "criado": true,
+  "lugar": "Projeto em destaque é uma seção de Currículo, a parte que aprofunda uma experiência escolhida.",
+  "fonte": [
+   38
+  ],
+  "pouco": false,
+  "duvida": "O projeto cita métricas de uso e testes A/B, mas sem nenhum valor medido; se existirem resultados reais, eles precisam ser colocados no texto."
+ },
+ {
+  "id": "c-form",
+  "frase": "Cursos de graduação ou técnicos concluídos, com instituição, ano e situação.",
+  "texto": [
+   "A formação acadêmica mostra a base de estudo da pessoa. Para quem tem muita experiência, essa seção pode ficar curta, com o curso, a instituição e o ano de conclusão. Se o curso ainda estiver em andamento, convém indicar a previsão de conclusão, para não parecer que já foi concluído.",
+   "O seu currículo traz uma única linha, um bacharelado em Engenharia de Software concluído em 2025. A seção é simples e não precisa de detalhes sobre disciplinas ou trabalho de conclusão."
+  ],
+  "exemplo": "Técnico em Informática, concluído em 2015.",
+  "criado": true,
+  "lugar": "Formação acadêmica é uma seção de Currículo, a parte que registra os estudos formais da pessoa.",
+  "fonte": [
+   38
+  ],
+  "pouco": false
+ },
+ {
+  "id": "c-cert",
+  "frase": "Cursos com certificado que comprovam estudos específicos em uma tecnologia.",
+  "texto": [
+   "Certificações mostram estudos específicos, feitos além da graduação e do trabalho. Vale listar as que têm relação com a vaga, com o nome do curso, a plataforma e o ano. Certificado de curso rápido não substitui experiência, então ele funciona melhor como complemento de projetos e empregos.",
+   "O seu currículo lista três certificações: uma de testes automatizados com Cypress, uma cobrindo Node.js, Vue.js, React e React Native, e uma de TypeScript, todas com plataforma e ano. Elas aparecem como apoio à experiência principal."
+  ],
+  "exemplo": "Curso de TypeScript, concluído em 2023 em uma plataforma de cursos online.",
+  "criado": true,
+  "lugar": "Certificações é uma seção de Currículo, a parte que comprova estudos extras feitos com certificado.",
+  "fonte": [
+   38
+  ],
+  "pouco": false
+ },
+ {
+  "id": "c-idio",
+  "frase": "Idiomas que você fala e o nível de cada um, de forma honesta.",
+  "texto": [
+   "Na seção de idiomas, a pessoa informa cada língua e um nível que consiga comprovar numa conversa, como básico, intermediário, avançado ou fluente. Quando a vaga exige inglês, esse item é lido com atenção, e um nível exagerado costuma ser descoberto logo na primeira conversa. Uma escala conhecida, como o Quadro Europeu de Referência, evita mal-entendidos.",
+   "O seu currículo traz português como nativo e inglês como intermediário. O nível declarado é modesto, e isso precisa bater com o que a pessoa consegue falar na entrevista."
+  ],
+  "exemplo": "Inglês: intermediário, com leitura de documentação técnica e escrita do dia a dia.",
+  "criado": true,
+  "lugar": "Idiomas é uma seção de Currículo, a parte que informa o nível de comunicação em outras línguas.",
+  "fonte": [
+   38
+  ],
+  "pouco": false
+ },
+ {
+  "id": "entr",
+  "frase": "Conversa com a equipe para avaliar se você se encaixa na vaga.",
+  "texto": [
+   "A entrevista de emprego é uma conversa em que a empresa avalia habilidades técnicas, forma de trabalho e alinhamento com o time. Costuma haver mais de uma etapa, com recrutador, gestor e às vezes colegas. Quem se prepara bem organiza a própria história em poucas respostas claras, conhece a vaga e sabe o que perguntar no final.",
+   "O trabalho vai da preparação antes da conversa até a negociação da oferta, passando pelo jeito de estruturar cada resposta."
+  ],
+  "exemplo": "Uma entrevista com a gestora, seguida de duas rodadas técnicas em dias diferentes.",
+  "criado": true,
+  "lugar": "Entrevista de emprego é uma parte de Carreira, o momento de seleção que vem depois do currículo.",
+  "fonte": [
+   39,
+   40,
+   55
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-prep",
+  "frase": "Ações que você faz antes da conversa para chegar seguro e preparado.",
+  "texto": [
+   "A preparação reúne o trabalho feito antes da entrevista. Inclui estudar a empresa e a vaga, separar três ou quatro pontos de conexão entre a experiência e o que a empresa precisa, preparar perguntas para o entrevistador e ter as versões curta e longa da apresentação. Quanto mais cedo começar, menos a conversa depende da memória no momento.",
+   "Os cuidados práticos entram aqui também, como conferir horário, formato e link da chamada e deixar o currículo à mão. A preparação não é decorar respostas, e sim chegar com exemplos organizados que possam ser adaptados a cada pergunta."
+  ],
+  "exemplo": "Ler a descrição da vaga, marcar três tecnologias pedidas e preparar um exemplo para cada uma.",
+  "criado": true,
+  "lugar": "Preparação é uma parte de Entrevista de emprego, a fase que vem antes da conversa.",
+  "fonte": [
+   40
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-check",
+  "frase": "Lista curta de itens para revisar na noite anterior à entrevista.",
+  "texto": [
+   "O checklist da véspera serve para conferir o que já está pronto, sem estudar tudo de novo. Ele reúne a versão curta da apresentação, de três a cinco histórias com resultados, as perguntas que a pessoa fará à empresa e as frases de impacto que pretende usar. Vale também separar roupa, documentos, equipamento e a conexão de internet, para não haver surpresa.",
+   "Também é útil escolher de três a cinco frases de impacto para ativar na conversa, uma para cada competência principal da vaga, e estudar a vaga apontando três pontos de conexão. O objetivo é dormir com a sensação de que o material já está organizado."
+  ],
+  "exemplo": "Revisar em voz alta a apresentação de trinta a quarenta segundos e conferir o link da chamada antes de dormir.",
+  "criado": true,
+  "lugar": "Checklist da véspera é uma parte de Preparação, a revisão final antes da entrevista.",
+  "fonte": [
+   40
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-treino",
+  "frase": "Ensaiar as respostas falando alto e cronometrando, para soar natural na conversa.",
+  "texto": [
+   "Treinar em voz alta faz a resposta sair com clareza, porque ler mentalmente não revela pausas, palavras repetidas e frases longas demais. A prática indicada é cronometrar a apresentação e cada resposta, gravar pelo menos uma vez e ouvir o resultado para ajustar ritmo e clareza.",
+   "Um bom plano divide o treino em duas sessões. A primeira foca na apresentação curta, falada cinco vezes e cronometrada. A segunda foca em perguntas difíceis: seis perguntas comuns respondidas com o método STAR, gravando três delas. O ponto é ouvir a objetividade e checar se os números aparecem nas respostas."
+  ],
+  "exemplo": "Gravar a resposta sobre um conflito com um colega, ouvir a gravação e cortar as frases que não acrescentam nada.",
+  "criado": true,
+  "lugar": "Treino em voz alta é uma parte de Preparação, a prática que vem depois de organizar o conteúdo.",
+  "fonte": [
+   40
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-ctx",
+  "frase": "Ajustar o discurso e as histórias conforme o porte e o momento da empresa.",
+  "texto": [
+   "Empresas diferentes valorizam coisas diferentes. Uma companhia grande, com sistema legado, costuma priorizar previsibilidade, redução de dívida técnica, diplomacia com as áreas de negócio e onboarding rápido de novos devs. Uma empresa em crescimento valoriza produtividade, custo e arquitetura pensada para escala. Uma startup procura adaptabilidade, entregas rápidas e resiliência diante de crises.",
+   "Antes da conversa, a pessoa lê sobre o porte e o momento da empresa e escolhe, entre as próprias histórias, as que mais se encaixam. A ideia não é inventar experiência, e sim destacar o aspecto dela que responde ao que aquele tipo de empresa precisa."
+  ],
+  "exemplo": "Para uma startup, a história de uma entrega feita em poucas semanas, com a decisão de registrar a dívida técnica para depois.",
+  "criado": true,
+  "lugar": "Adaptação ao tipo de empresa é uma parte de Preparação, o ajuste feito com base no contexto da vaga.",
+  "fonte": [
+   40
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-narr",
+  "frase": "Forma organizada de montar cada resposta, com contexto, ação, resultado e fechamento.",
+  "texto": [
+   "Uma boa resposta em entrevista segue uma ordem. Primeiro vem uma manchete curta que diz quem a pessoa é ou o que resolve. Depois, o problema concreto, a ação feita, o resultado com algum número ou efeito observável e, por fim, um gancho que liga a história à vaga. Essa ordem evita respostas soltas e deixa o entrevistador acompanhar o raciocínio.",
+   "Em perguntas sobre situações vividas, o método STAR organiza o mesmo caminho em quatro partes: situação, tarefa, ação e resultado. Regras de corte, como perguntar se a frase melhora a resposta quando removida, ajudam a manter só o que conta."
+  ],
+  "exemplo": "Em um sistema com picos de acesso, a consulta lenta foi refeita e o time passou a ter respostas estáveis. Isso ajuda a equipe de vocês nos próximos picos.",
+  "criado": true,
+  "lugar": "Estrutura das respostas é uma parte de Entrevista de emprego, o modo de falar de cada experiência.",
+  "fonte": [
+   39,
+   40
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-apres",
+  "frase": "Fala inicial de um minuto que resume quem você é e o que resolve.",
+  "texto": [
+   "A apresentação pessoal é a primeira fala da entrevista, quando o entrevistador pede que a pessoa se apresente. Ela precisa ser curta e seguir uma forma fixa: quem você é, em que área atua e há quanto tempo, o problema que costuma resolver e um exemplo concreto. Vale ter duas versões, uma de trinta a quarenta segundos e outra de um a dois minutos.",
+   "A estrutura base é uma frase de cargo e tempo de experiência, uma história com problema, ação e resultado, e um fechamento que liga a experiência à empresa. Os modelos prontos servem de ponto de partida, e os trechos entre colchetes precisam ser trocados por fatos reais."
+  ],
+  "exemplo": "Sou desenvolvedor de software com experiência em sistemas web, focado em resolver problemas de escala.",
+  "criado": true,
+  "lugar": "Apresentação pessoal é uma parte de Estrutura das respostas, a resposta de abertura da entrevista.",
+  "fonte": [
+   40
+  ],
+  "pouco": false
+ },
+ {
+  "id": "e-star",
+  "frase": "Método que organiza uma resposta de experiência em situação, tarefa, ação e resultado.",
+  "texto": [
+   "STAR é a sigla de Situação, Tarefa, Ação e Resultado, uma forma de contar uma experiência em ordem lógica. A situação dá o contexto, a tarefa diz o que precisava ser feito e a ação mostra o que a pessoa fez de fato. O resultado fecha a história com o efeito obtido, de preferência algo que se possa medir ou observar.",
+   "Ele é útil para perguntas que pedem um exemplo passado, porque força a resposta a sair do geral e chegar ao que a pessoa fez. Quem usa o método costuma falar na primeira pessoa, sem diluir a própria participação no trabalho do time."
+  ],
+  "exemplo": "Situação: o build demorava muito. Tarefa: reduzir esse tempo. Ação: separar os testes por etapa. Resultado: o build passou a levar bem menos tempo.",
+  "criado": true,
+  "lugar": "STAR é um método dentro de Estrutura das respostas, a forma de montar cada história.",
+  "fonte": [
+   39
+  ],
+  "pouco": false,
+  "duvida": "A fonte lista três passos e omite a tarefa, e o exemplo com 40% é um número modelo, não um resultado real."
+ },
+ {
+  "id": "e-num",
+  "frase": "Trocar adjetivos por verbos de ação seguidos de um dado concreto.",
+  "texto": [
+   "A regra é trocar cada adjetivo por um verbo de ação e uma evidência. Em vez de dizer que a pessoa é organizada, diz-se que documentou a API e reduziu os chamados de suporte, com o efeito medido. Um verbo forte e um número tornam a fala mais fácil de lembrar e reduzem a dúvida do entrevistador.",
+   "Há frases prontas para cada habilidade, como disciplina, produtividade, análise de performance e liderança. Elas servem de modelo de formato, com números ilustrativos, e não devem ser usadas como se fossem fatos de alguém."
+  ],
+  "exemplo": "Reduzi de [valor antigo] para [valor novo] o tempo de carregamento de uma tela, com o ganho medido em produção.",
+  "criado": true,
+  "lugar": "Verbo e número é um princípio de Estrutura das respostas, a regra de escrever cada frase com prova.",
+  "fonte": [
+   40
+  ],
+  "pouco": false,
+  "duvida": "Os números das frases da issue 40 são modelos e precisam ser trocados por resultados reais da própria pessoa, e nenhum deles pode ser apresentado como conquista dela."
+ },
+ {
+  "id": "e-3c",
+  "frase": "Filtro de três perguntas para decidir o que vale contar na entrevista.",
+  "texto": [
+   "A regra dos 3 C's é um filtro para escolher o que entra na resposta. O primeiro C é competência: a história prova uma habilidade relevante? O segundo é conexão: ela tem relação objetiva com a empresa ou com o produto? O terceiro é contexto: ela responde a alguma objeção, como mobilidade, disponibilidade ou transição de carreira?",
+   "Vale checar os três antes de contar uma história, sobretudo quando ela é pessoal. Quando a história passa no filtro, pode ser contada em poucas frases. Se não passa, o melhor é guardá-la para uma conversa informal depois da contratação."
+  ],
+  "exemplo": "Um hobby que é prática de programação em equipe passa no filtro, porque prova colaboração e tem relação com o trabalho.",
+  "criado": true,
+  "lugar": "A regra dos 3 C's é um princípio de Estrutura das respostas, o filtro do que entra no discurso.",
+  "fonte": [
+   40
+  ],
+  "pouco": false,
+  "duvida": "A regra aparece com exigências diferentes: em um trecho basta um dos três C's, e em outro é preciso passar nos três."
+ },
+ {
+  "id": "e-comp",
+  "frase": "Perguntas sobre como você agiu em situações reais de trabalho, para prever comportamento futuro.",
+  "texto": [
+   "Perguntas comportamentais pedem exemplos de experiências passadas, como lidar com um erro, discordar de uma decisão ou influenciar um time sem ter autoridade formal. A empresa parte do princípio de que o passado ajuda a prever o comportamento futuro, então a resposta deve ser uma história real, com contexto, ação e resultado.",
+   "Esse grupo costuma incluir temas como ponto fraco, motivo da saída, discordância técnica, erro em produção, prioridades, pressão de prazo, liderança, mentoria e perguntas pessoais. Cada tema tem seu modo próprio de resposta, mas todos usam a mesma base de história com decisão e consequência."
+  ],
+  "exemplo": "Conte uma situação em que você precisou entregar algo com prazo curto e como organizou o trabalho.",
+  "criado": true,
+  "lugar": "Perguntas comportamentais é uma parte de Entrevista de emprego, o bloco que avalia atitude e histórico.",
+  "fonte": [
+   40,
+   55
+  ],
+  "pouco": false
+ }
+]

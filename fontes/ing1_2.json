@@ -1,0 +1,184 @@
+[
+ {
+  "id": "i-even",
+  "frase": "Even em perguntas mostra surpresa, frustração ou dúvida do falante.",
+  "texto": [
+   "Em perguntas, even funciona como intensificador e dá um tom de perplexidade, frustração ou descrença. Sem even, a pergunta é neutra; com even, ela soa carregada de emoção. Por exemplo, What's New York even about? pergunta, com certo espanto, o que há de especial na cidade. Essa forma é comum na fala, sobretudo informal.",
+   "A mesma estrutura aparece em What is art even about?, que traz uma dúvida mais filosófica sobre o sentido da arte. O even fica antes de about, onde o falante quer marcar a emoção."
+  ],
+  "exemplo": "What is art even about? (Mas, afinal, qual é a da arte?)",
+  "criado": false,
+  "lugar": "Even em perguntas é um uso do intensificador even, dentro do estudo de perguntas.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-neg",
+  "frase": "Forma de negar uma ação ou afirmação, geralmente com not, n't ou no.",
+  "texto": [
+   "A negação em inglês acontece com not ou com a forma contraída n't. No passado simples, usa-se did not com verbo base, como em He didn't appear. Com o presente, usa-se do ou does, como em I don't have any money. Na negação com have got, a forma muda conforme o registro: you haven't got any money ou you don't have any money.",
+   "Também aparecem negações fixas, como I'm not really into that, que quer dizer não curto muito isso, e It doesn't make much sense, que significa não faz muito sentido. Em frase imperativa, a negação usa don't, como em Don't forget, que significa não esqueça."
+  ],
+  "exemplo": "I'm not really into horror movies. (Não curto muito filmes de terror.)",
+  "criado": false,
+  "lugar": "Negação é uma parte da estrutura da oração, ao lado de perguntas e afirmações.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-cond",
+  "frase": "Oração com if que mostra uma condição e a consequência dela.",
+  "texto": [
+   "Condicionais ligam uma condição, marcada por if, a uma consequência. Na forma mais comum, usa-se o presente na condição e will ou presente na consequência, como em If it fails, that's on you, que significa se falhar, a responsabilidade é sua. A consequência pode ser dramática ou informal, como na expressão I'm doomed, que significa tô ferrado.",
+   "A condição também pode ser reduzida, sem if, como em Configured incorrectly, the system may crash, que significa configurado de forma errada, o sistema pode travar."
+  ],
+  "exemplo": "If she finds out about it, I'm doomed. (Se ela descobrir, tô ferrado.)",
+  "criado": false,
+  "lugar": "Condicional é um tipo de oração, por isso faz parte de Orações.",
+  "fonte": [
+   16
+  ],
+  "pouco": true
+ },
+ {
+  "id": "i-tempor",
+  "frase": "Oração que mostra quando algo acontece, com when, once ou as soon as.",
+  "texto": [
+   "Orações de tempo indicam o momento de uma ação em relação a outra, com conectivos como when, while, once, until e as soon as. Por exemplo, Once deployed, the service becomes immutable mostra que o serviço fica fixo depois do deploy. Também aparece By the time we arrive, it'll be too late, que significa quando finalmente chegarmos, já vai ser tarde demais.",
+   "Também há expressões de tempo com while, como for a while, in a while e a while ago, e com since, como It hasn't been long since. Além disso, as long as pode indicar condição ou duração, e so long pode ser uma despedida."
+  ],
+  "exemplo": "By the time we arrive, it'll be too late. (Quando finalmente chegarmos, já vai ser tarde demais.)",
+  "criado": false,
+  "lugar": "Orações de tempo são um tipo de oração, por isso ficam no grupo de Orações.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-that",
+  "frase": "Palavras que introduzem orações de afirmação ou dúvida, como that, if e whether.",
+  "texto": [
+   "That pode ser omitido depois de verbos como believe e assume sem perda de sentido, como em I believe this approach works. Em frases longas ou formais, é melhor mantê-lo para evitar ambiguidade. If e whether introduzem perguntas indiretas ou alternativas: if é mais informal, e whether é mais formal e aceita alternativas explícitas, como em We need to determine whether the system can scale.",
+   "Por isso, em textos técnicos, whether costuma ser a escolha mais clara. Em conversas, if aparece com mais frequência, como em I don't know if he's coming, que significa não sei se ele está vindo."
+  ],
+  "exemplo": "We need to determine whether the system can scale. (Precisamos determinar se o sistema consegue escalar.)",
+  "criado": false,
+  "lugar": "That, if e whether são conectivos que introduzem orações, por isso fazem parte de Orações.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-reduz",
+  "frase": "Oração encurtada, sem sujeito ou verbo auxiliar, que mantém o mesmo sentido.",
+  "texto": [
+   "Orações reduzidas deixam a frase mais curta e densa, o que é comum em textos técnicos. A oração completa When the system is properly configured, it performs better vira When properly configured, the system performs better. O sujeito e o verbo auxiliar somem, e fica o particípio. Quando o particípio é -ing, a ação é ativa; quando é -ed, o sentido é de estado ou de voz passiva.",
+   "Essa estrutura exige cuidado com o sujeito implícito, que deve ser o mesmo da oração principal. Por isso, When running in production, errors were detected está errado, e a forma certa é When running in production, the system detected errors."
+  ],
+  "exemplo": "When properly configured, the system performs better. (Quando bem configurado, o sistema tem melhor desempenho.)",
+  "criado": false,
+  "lugar": "Orações reduzidas são uma forma de oração, por isso ficam dentro do grupo de Orações.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-prep",
+  "frase": "Palavras como in, at e for que ligam termos a lugar e tempo.",
+  "texto": [
+   "Preposições ligam um termo a outro e indicam lugar, tempo, função ou destinatário. Em inglês, a escolha entre in, at e on segue regras de uso, e não de lógica. Por exemplo, at home indica o lar como ponto, enquanto in the house indica o interior de uma construção. Também se diz at night, in the morning e in marketing, para áreas de trabalho.",
+   "O verbo work mostra bem a diferença. Work in indica área ou local geral, work at indica um ponto específico, work as indica função e work for indica o empregador."
+  ],
+  "exemplo": "She works as a nurse for a hospital. (Ela trabalha como enfermeira em um hospital.)",
+  "criado": false,
+  "lugar": "Preposição é uma classe de palavra da gramática, por isso fica dentro de Gramática.",
+  "fonte": [
+   16,
+   22
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-prepv",
+  "frase": "Verbo com preposição que muda o sentido, como think about e think of.",
+  "texto": [
+   "Muitos verbos ganham sentido diferente conforme a preposição que vem depois. Think about significa refletir sobre algo, como em I'm thinking about changing jobs, e think of significa lembrar ou criar uma ideia, como em I can't think of a better solution. Work on indica desenvolver algo, enquanto work with indica colaborar com alguém ou com uma ferramenta.",
+   "Também há verbos que pedem preposição fixa: agree with indica concordar com uma pessoa, enquanto agree on indica consenso sobre algo. Depend on e rely on indicam dependência, e o significado precisa ser decorado junto com o verbo."
+  ],
+  "exemplo": "I can't think of a better solution. (Não consigo pensar em uma solução melhor.)",
+  "criado": false,
+  "lugar": "Verbo com preposição é um caso do estudo de preposições, porque a preposição muda o sentido.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-one",
+  "frase": "Palavra que substitui um substantivo já citado, como em a new one.",
+  "texto": [
+   "One substitui um substantivo já mencionado, para evitar repetição. Em I need a new one, one retoma o nome que já apareceu, como cadeira ou carro, e a frase em português fica Eu preciso de uma nova. Com adjetivo, one vem depois dele, como em the blue one, que significa o azul. Também funciona com números e comparativos, como em the bigger one.",
+   "O plural ones funciona do mesmo jeito, como em Which ones do you want?, que significa quais você quer."
+  ],
+  "exemplo": "I need a new one. (Eu preciso de uma nova.)",
+  "criado": false,
+  "lugar": "One e ones são palavras que substituem substantivos, um caso da gramática.",
+  "fonte": [
+   16
+  ],
+  "pouco": true
+ },
+ {
+  "id": "i-intens",
+  "frase": "Palavras que reforçam ou suavizam o sentido de adjetivos e advérbios.",
+  "texto": [
+   "Intensificadores aumentam ou diminuem a força de outra palavra. Really, very e pretty reforçam, enquanto sort of e kind of suavizam. Em I'm not really into that, really reforça a recusa, e em It's pretty decent, pretty significa bastante, e não bonito. Esses termos mudam bastante o tom da frase, por isso o contexto indica a força certa.",
+   "Em registro informal, simply e anything at all dão ênfase categórica, como em You simply don't understand anything at all. Essas palavras aparecem mais na fala do que na escrita formal."
+  ],
+  "exemplo": "I'm not really into that. (Não curto muito isso.)",
+  "criado": false,
+  "lugar": "Intensificadores são palavras de gramática que modificam adjetivos e advérbios, por isso ficam dentro dela.",
+  "fonte": [
+   16
+  ],
+  "pouco": false,
+  "duvida": "A frase 'It's sort of very much fits with a broad strain' não é gramatical, e o correto seria 'It kind of fits into a broader trend'."
+ },
+ {
+  "id": "i-such",
+  "frase": "Palavra que reforça qualidades, como em such beauty ou such a good friend.",
+  "texto": [
+   "Such intensifica um substantivo ou uma qualidade, e costuma ter tom elogioso, poético ou crítico. A forma mais comum é such a mais adjetivo mais substantivo, como em such a good friend, que significa um amigo tão bom. Também se usa such mais substantivo direto, como em such beauty, que significa beleza assim, em tom mais formal e poético.",
+   "Such pode vir com algo negativo, como em such nonsense, que significa um absurdo desses. Há ainda a estrutura such was ... that, mais formal, como em such was his confidence, que significa tanta era sua confiança."
+  ],
+  "exemplo": "Why would you do such a thing? (Por que faria uma coisa dessas?)",
+  "criado": false,
+  "lugar": "Such é um intensificador, por isso faz parte dos intensificadores.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ },
+ {
+  "id": "i-conec",
+  "frase": "Expressões que ligam ideias, mostrando contraste, tempo, ênfase ou sequência.",
+  "texto": [
+   "Conectivos ligam ideias entre frases e ajudam o texto a fluir. Há expressões de contraste, como on the other hand, que significa por outro lado, e regardless of, que significa independentemente de. Há as de tempo, como in the meantime, que quer dizer enquanto isso, e as de ênfase, como as a matter of fact, que significa na verdade.",
+   "Também há expressões de resumo e esclarecimento, como in other words, que significa em outras palavras, e to sum up, que significa para resumir. O uso fica mais natural com a prática."
+  ],
+  "exemplo": "On the other hand, it's cheaper. (Por outro lado, é mais barato.)",
+  "criado": true,
+  "lugar": "Conectivos são um grupo de palavras da gramática, usadas para ligar ideias.",
+  "fonte": [
+   16
+  ],
+  "pouco": false
+ }
+]
