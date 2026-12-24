@@ -1,0 +1,68 @@
+{
+ "id": "arq",
+ "frase": "Arquitetura de sistemas decide como um sistema inteiro se divide em partes e quais qualidades ele precisa garantir.",
+ "problema": "Uma loja online cresce de repente. Cada pedido passa por um único programa que faz tudo: vende, cobra e envia. Quando a campanha começa, o programa trava e a loja inteira sai do ar, sem que ninguém saiba qual parte causou o problema.",
+ "exemplo": {
+  "cena": "Uma loja de livros tem um só programa para catálogo, carrinho, pagamento e envio. Na semana da promoção, o pico de acessos derruba tudo, inclusive o catálogo, que nem era o problema.",
+  "passos": [
+   "A equipe percebe que o pagamento consome a maior parte da memória, mas o catálogo também cai junto.",
+   "Separar o catálogo do pagamento em dois sistemas parece resolver, mas o carrinho ainda depende dos dois.",
+   "Antes de cortar mais, a equipe decide quem é dono de cada dado: o carrinho passa a guardar a própria lista de itens.",
+   "Na promoção seguinte, o catálogo continua no ar mesmo com o pagamento lento, e a loja segue vendendo."
+  ]
+ },
+ "explicacao": [
+  "A história mostra que a divisão não é um detalhe de código. Ela decide quem pode falhar sem derrubar os outros. Por isso a primeira pergunta é onde cortar o sistema e quem é dono de cada dado.",
+  "Para cortar bem, é preciso saber o que o sistema precisa garantir além de funcionar. Esses são os atributos de qualidade, como crescer, continuar no ar, responder rápido e custar pouco. Cada um puxa a divisão para um lado.",
+  "Ganhar uma qualidade quase sempre custa outra. Um sistema dividido em muitas partes cresce melhor, mas fica mais caro de operar e mais lento em cada chamada entre elas. Esse preço tem nome: trade-off, e precisa ser escrito, não escondido.",
+  "Nada disso se decide no escuro. Medir o gargalo mostra qual parte limita o todo, e um registro curto de decisão guarda o motivo para quem chegar depois. A IA pode escrever o código, mas a escolha da divisão continua sendo de quem responde pelo resultado."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a loja foi dividida",
+   "passos": [
+    [
+     "passo",
+     "Sistema único",
+     "catálogo, carrinho e pagamento juntos"
+    ],
+    [
+     "passo",
+     "Pagamento separado",
+     "o pico de cobrança não derruba o catálogo"
+    ],
+    [
+     "passo",
+     "Carrinho dono da lista",
+     "cada parte guarda o próprio dado"
+    ],
+    [
+     "fim",
+     "Loja no ar",
+     "mesmo com uma parte lenta"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "arq-qual": "o que o sistema precisa garantir além de funcionar, e que puxa a divisão para um lado ou outro",
+  "arq-front": "onde cortar o sistema e quem é dono de cada dado, para que cada parte mude sem quebrar as outras",
+  "arq-gargalo": "a forma de achar, medindo, a parte que limita o todo antes de mexer em qualquer coisa",
+  "arq-troca": "o preço que cada ganho cobra em outra qualidade, que precisa ser escrito junto com a decisão",
+  "arq-adr": "o registro curto que guarda contexto, decisão, alternativas e consequências para quem vier depois"
+ },
+ "erros": [
+  "Achar que arquitetura é o mesmo que organizar as pastas e camadas do código. Isso é outro assunto.",
+  "Escolher a divisão pela moda de tecnologia, sem olhar a qualidade que o sistema precisa garantir.",
+  "Dividir em muitas partes antes de medir onde está o gargalo."
+ ],
+ "comecar": "Antes de desenhar qualquer divisão, escreva em uma lista as três qualidades que mais importam para o sistema e o número que cada uma precisa atingir.",
+ "desafio": {
+  "pergunta": "A loja quer aguentar dez vezes mais acessos na promoção, mas o custo de operação já está alto. Qual qualidade você coloca na frente e o que aceita perder?",
+  "resposta": "Escalabilidade na frente, com máquinas ligadas só durante a promoção, para o custo fixo não subir. O que se perde é a simplicidade da operação, e isso vai escrito junto com a decisão."
+ },
+ "duvidas": [],
+ "lugar": "Fica dentro de Computação porque a divisão de um sistema inteiro é o estudo de como programas e máquinas trocam informação.",
+ "motivo": "Patente 10 porque quase toda decisão de sistema passa por essa divisão, e errar nela é o mais caro de desfazer."
+}

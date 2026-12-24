@@ -1,0 +1,21 @@
+{
+ "id": "dec-mitig",
+ "frase": "Mitigação é parar o estrago primeiro, antes de achar a causa do problema.",
+ "explicacao": [
+  "Quando um sistema causa dano, cada minuto conta. Achar a causa pode levar horas, e o dano continua enquanto isso. A mitigação corta o dano agora, mesmo sem saber o motivo.",
+  "A boa mitigação é simples e reversível. Desligar uma função, pausar um agente ou voltar para uma versão anterior são exemplos. Ela não precisa ser a correção definitiva, só precisa parar a piora.",
+  "Depois que o dano parou, aí sim o time investiga. Quem mitiga bem ganha tempo para pensar e não corre o risco de apagar pistas com uma correção apressada."
+ ],
+ "exemplo": "Um agente de atendimento começa a dar prazos errados. O time o pausa em dois minutos, sem saber por que ele errou. A investigação começa depois, com o agente parado e os registros preservados.",
+ "erros": [
+  "Corrigir o código às pressas antes de parar o dano, e errar a correção no meio da pressa.",
+  "Achar que pausar é falhar, quando é justamente a ação que mantém o problema pequeno."
+ ],
+ "desafio": {
+  "pergunta": "O agente de atendimento está dando prazos errados, e o time ainda não sabe se o erro vem da regra ou do modelo. Qual é o primeiro passo?",
+  "resposta": "Pausar o agente e preservar os registros. Isso para o dano sem depender da causa, e os registros permitem investigar depois."
+ },
+ "duvidas": [],
+ "lugar": "Fica dentro de Resposta a incidentes porque é a primeira ação de qualquer incidente, antes da análise.",
+ "motivo": "Sem mitigação, o dano cresce enquanto a equipe procura a causa. Por isso é a ação mais urgente."
+}

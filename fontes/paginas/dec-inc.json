@@ -1,0 +1,70 @@
+{
+ "id": "dec-inc",
+ "frase": "Decisão sob incerteza é escolher sem ter toda a informação, ajustando o cuidado ao tamanho do erro possível.",
+ "problema": "Um time precisa trocar a biblioteca de pagamentos antes de uma data fixa. Ninguém sabe ao certo se a nova funciona com todos os cartões. Esperar certeza perde o prazo, mas avançar sem cuidado pode parar as compras de todos.",
+ "exemplo": {
+  "cena": "A equipe troca a biblioteca de pagamentos. O prazo é o fim do mês e faltam testes com alguns bancos. Alguém precisa decidir quanto testar antes de liberar.",
+  "passos": [
+   "O time testa os cartões mais usados, que cobrem a maior parte das compras. Os demais ficam sem teste.",
+   "Se a troca falhar, as compras param. O time conclui que um erro custa caro e pede um plano de volta.",
+   "O plano prevê liberar primeiro para cinco por cento dos clientes. A troca fica ativa só para eles.",
+   "Depois de uma semana sem erro, o time amplia para todos, com a volta ainda disponível por um mês."
+  ]
+ },
+ "explicacao": [
+  "A história mostrou que a certeza não chega a tempo. O time não testou tudo, mas também não ficou parado. Decidiu com a informação que tinha e escolheu o tamanho do passo pelo estrago possível.",
+  "Essa escolha tem duas partes. A primeira é a reversibilidade, que diz quanto custa voltar atrás. Quanto mais caro for voltar, mais cuidado a decisão pede. Esse ponto é tratado em \"Reversibilidade\".",
+  "A segunda é o risco, que junta a chance de dar errado com o tamanho do estrago. Um erro improvável e pequeno pode ser aceito. Um erro provável e grande pede passos pequenos. Isso está em \"Risco de uma decisão\".",
+  "Os dois juntos definem o tamanho do passo. Com volta fácil e risco baixo, avança-se rápido. Com volta cara e risco alto, avança-se devagar e com um plano para recuar."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como escolher o tamanho do passo",
+   "passos": [
+    [
+     "dado",
+     "Mudança pedida",
+     "a troca do pagamento"
+    ],
+    [
+     "decisao",
+     "Dá para voltar atrás fácil?",
+     "se não dá, o passo fica pequeno"
+    ],
+    [
+     "decisao",
+     "O erro seria grave?",
+     "se sim, libera para poucos antes"
+    ],
+    [
+     "passo",
+     "Libera aos poucos",
+     "acompanha antes de ampliar"
+    ],
+    [
+     "fim",
+     "Amplia com volta pronta",
+     "o passo ficou do tamanho do risco"
+    ]
+   ],
+   "volta": "Se algum erro aparecer, volta ao passo anterior."
+  }
+ ],
+ "partes": {
+  "dec-rev": "é o que mostra se um passo pode ser dado sem uma longa análise antes",
+  "dec-risco": "é o que separa o erro que dá para aceitar do que exige passos pequenos"
+ },
+ "erros": [
+  "Esperar certeza total e perder o prazo que importava.",
+  "Avançar com o mesmo tamanho de passo, sem olhar o estrago possível."
+ ],
+ "comecar": "Antes de decidir, escreva o pior erro possível e quanto custa voltar atrás. Essas duas respostas dizem o tamanho do primeiro passo.",
+ "desafio": {
+  "pergunta": "Na semana seguinte, a equipe quer liberar a troca para todos de uma vez, porque o teste com cinco por cento deu certo. Mas um banco pequeno ainda não foi testado. O que você decide?",
+  "resposta": "Não libera tudo de uma vez. Os testes cobriram os bancos mais usados, e falta um que pode falhar sem ser visto. Testa esse banco antes de ampliar, com a volta ainda pronta."
+ },
+ "duvidas": [],
+ "lugar": "Fica dentro de Decisão e responsabilidade porque decidir sem toda a informação é o centro de decidir bem.",
+ "motivo": "Quase toda decisão real é tomada sem toda a informação, por isso ela pesa tanto no resto."
+}

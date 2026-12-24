@@ -1,0 +1,12 @@
+{
+ "id": "arq-adr",
+ "frase": "Um documento curto que guarda por que o sistema foi construído de certo jeito.",
+ "explicacao": [
+  "Seis meses depois, ninguém lembra por que o time usou uma fila em vez de chamar o serviço direto. Sem registro, a decisão vira mistério, e alguém a desfaz sem saber o motivo. Um registro de decisão resolve isso em uma página.",
+  "O registro tem quatro partes: o contexto, que é o problema e as restrições do momento; a decisão, em uma frase; as alternativas descartadas e por quê; e as consequências, boas e ruins. As consequências são a parte que mais falta e a que mais ajuda depois."
+ ],
+ "exemplo": "O time decide usar uma fila entre pedidos e envio. O registro diz: contexto, o envio cai nas horas de pico; decisão, usar fila; descartado, chamada direta com repetição, porque repetir pode cobrar duas vezes; consequência, o cliente espera mais pela confirmação. Um ano depois, um colega quer tirar a fila. Lendo o registro, ele vê o risco.",
+ "duvidas": [],
+ "lugar": "Fica dentro de Arquitetura de sistemas porque registra as escolhas de divisão e de qualidade feitas nesse nível.",
+ "motivo": "Patente 7 porque é um hábito barato que evita perder o raciocínio, mas não muda o sistema sozinho."
+}

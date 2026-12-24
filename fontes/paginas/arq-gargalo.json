@@ -1,0 +1,31 @@
+{
+ "id": "arq-gargalo",
+ "frase": "Achar, medindo, a parte do sistema que limita o desempenho do todo.",
+ "explicacao": [
+  "Um pedido que passa por três etapas de 20, 300 e 40 milissegundos leva cerca de 360 no total. A etapa de 300 manda no tempo. Deixar a de 20 mais rápida quase não muda nada.",
+  "O gargalo se acha medindo, não adivinhando. Meça o tempo de cada etapa com uma carga parecida com o uso real. Depois veja onde a fila cresce, porque é ali que o trabalho se acumula. O que parece lento costuma não ser o problema."
+ ],
+ "exemplo": "Um app de delivery leva 6 segundos para mostrar um restaurante. O time culpa as fotos e passa uma semana nelas. A medição mostra que 5 segundos vão numa consulta ao banco, repetida a cada item da lista. Juntar tudo numa consulta só faz o total cair de 6 para 2 segundos. A semana das fotos rendeu 0,3 segundo. Números inventados para o exemplo.",
+ "duvidas": [],
+ "lugar": "Fica dentro de Arquitetura de sistemas porque o gargalo é uma propriedade do sistema inteiro, não de uma parte isolada.",
+ "motivo": "Patente 8 porque define onde vai o esforço de engenharia, e achar o gargalo errado custa semanas.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde iam os 6 segundos",
+   "unidade": " s",
+   "max": 6,
+   "itens": [
+    [
+     "Consulta ao banco",
+     5
+    ],
+    [
+     "Todo o resto",
+     1
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ]
+}

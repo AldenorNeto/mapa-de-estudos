@@ -1,0 +1,20 @@
+{
+ "id": "arq-custo",
+ "frase": "Custo de operação é o dinheiro necessário para manter o sistema no ar, todo mês, com a carga que ele tem.",
+ "explicacao": [
+  "Custo tem duas partes: o que se paga pelo uso, como máquinas e tráfego, e o que se paga por existir, como cópias ligadas sem ninguém usando. A segunda parte é a que passa despercebida.",
+  "A arquitetura decide quanto dos dois custos é fixo. Um sistema que mantém tudo ligado paga pelo pico o ano inteiro. Um que cresce e encolhe paga pelo que usa, mas exige mais cuidado para escalar."
+ ],
+ "exemplo": "Uma equipe mantém oito servidores o ano inteiro para suportar dois dias de pico. Nos outros 363 dias, seis ficam quase parados. Desligar os ociosos nos dias calmos reduz a conta, se o sistema puder voltar a crescer a tempo. Números inventados para o exemplo.",
+ "erros": [
+  "Olhar só o custo da máquina e esquecer o tráfego e o armazenamento, que crescem junto.",
+  "Cortar cópias para economizar, o que sobe o risco de parar e pode custar mais no fim."
+ ],
+ "desafio": {
+  "pergunta": "A equipe pode manter os oito servidores o ano todo, ou subir e descer conforme a demanda, com um atraso de cinco minutos para ligar. Qual escolhe?",
+  "resposta": "Se o atraso de cinco minutos não quebra o atendimento, subir e descer economiza. Se quebra, a conta fixa é o preço da segurança."
+ },
+ "duvidas": [],
+ "lugar": "Fica dentro de Atributos de qualidade porque o custo também é algo que o sistema precisa garantir.",
+ "motivo": "Patente 7 porque o custo cresce sem aviso quando ninguém o acompanha."
+}
