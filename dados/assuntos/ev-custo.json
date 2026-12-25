@@ -6,11 +6,44 @@
  "lugar": "É uma métrica do agente, a de eficiência.",
  "patente": 6,
  "motivo": "Qualidade que custa demais não se sustenta em um produto.",
- "frase": "Custo e latência medem quanto o agente gasta em dinheiro e tempo para resolver.",
+ "frase": "Custo e latência medem quanto o agente gasta em dinheiro e em tempo para resolver uma tarefa.",
  "explicacao": [
-  "Contam tokens, chamadas de ferramenta, número de passos e duração. Vale medir o custo por tarefa resolvida, porque um modelo barato que falha muito pode sair mais caro."
+  "O custo conta tokens, chamadas de ferramenta e número de passos. A latência conta a duração total, do pedido até a resposta final. Os dois sobem juntos quando o agente dá muitas voltas.",
+  "Vale medir o custo por tarefa resolvida, e não por tentativa. Um modelo barato que falha muito pode sair mais caro no fim, porque cada acerto carrega as falhas que vieram antes."
  ],
- "exemplo": "R$ 0,02 por tentativa com 40% de sucesso custa mais por acerto que R$ 0,04 com 90%.",
+ "exemplo": "O modelo A custa R$ 0,02 por tentativa e acerta 40% das vezes: R$ 0,05 por acerto. O modelo B custa R$ 0,04 e acerta 90%: cerca de R$ 0,044 por acerto. O mais caro por tentativa sai mais barato por acerto. Números inventados para o exemplo.",
+ "erros": [
+  "Comparar só o preço por tentativa e ignorar quantas vezes o agente erra.",
+  "Medir a latência só da primeira resposta, sem contar até a resposta final."
+ ],
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O barato por tentativa sai caro por acerto",
+   "unidade": " centavos",
+   "max": 5,
+   "itens": [
+    [
+     "A, por tentativa",
+     2
+    ],
+    [
+     "B, por tentativa",
+     4
+    ],
+    [
+     "A, por acerto",
+     5
+    ],
+    [
+     "B, por acerto",
+     4.4
+    ]
+   ],
+   "nota": "Números inventados. Por acerto é o preço da tentativa dividido pela taxa: 2 ÷ 0,4 = 5 e 4 ÷ 0,9 = 4,4."
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": [],

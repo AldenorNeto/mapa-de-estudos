@@ -6,15 +6,46 @@
  "lugar": "É um tipo de avaliador, o determinístico.",
  "patente": 7,
  "motivo": "É o avaliador mais confiável e barato, e usa o que você já sabe de testes.",
- "frase": "Verificação por código compara a saída ou o estado do sistema com uma regra exata.",
+ "padrao": true,
+ "frase": "Verificação por código é um programa que compara a saída ou o estado do sistema com uma regra exata.",
  "explicacao": [
-  "Testes que passam, registro que existe no banco, JSON no formato pedido, número dentro da margem. É rápida, barata e dá sempre o mesmo resultado.",
-  "Cuidado com regra rígida demais: exigir o texto exato reprova respostas corretas escritas de outro jeito. Prefira conferir o efeito."
+  "Serve para o que tem resposta certa e fácil de conferir: testes que passam, um registro que existe no banco, um JSON no formato pedido, um número dentro da margem. Essa checagem é rápida, barata e dá sempre o mesmo resultado.",
+  "Cuidado com regra rígida demais. Exigir o texto exato reprova respostas corretas escritas de outro jeito, então prefira conferir o efeito: o que mudou no sistema, e não as palavras usadas."
  ],
- "exemplo": "Depois de \"agende para sexta às 14h\", a verificação lê a agenda e confere data e hora.",
+ "exemplo": "Depois de \"agende para sexta às 14h\", a verificação lê a agenda e confere a data e a hora. Se a reunião caiu na quinta, ela reprova sem precisar ler frase nenhuma.",
+ "erros": [
+  "Exigir que a resposta tenha exatamente as mesmas palavras da regra.",
+  "Usar código para julgar tom ou clareza, que não têm regra exata."
+ ],
+ "desafio": {
+  "pergunta": "A resposta diz \"reunião marcada para sexta, às duas da tarde\". A regra procura o texto \"às 14h\". A resposta deve passar?",
+  "resposta": "Deve passar, porque a data e a hora batem com a agenda. A regra precisa ler a agenda, e não comparar o texto da resposta."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Texto exato contra efeito",
+   "colunas": [
+    [
+     "Texto exato",
+     [
+      "reprova \"às duas da tarde\"",
+      "exige as mesmas palavras"
+     ]
+    ],
+    [
+     "Efeito",
+     [
+      "lê a agenda",
+      "aceita outras palavras certas"
+     ]
+    ]
+   ]
+  }
+ ]
 }

@@ -6,12 +6,23 @@
  "lugar": "É um tipo de avaliador, que usa outro modelo.",
  "patente": 8,
  "motivo": "Permite avaliar o que é aberto em escala, mas só presta com quem sabe os vícios dele.",
+ "padrao": true,
  "frase": "Juiz LLM é um modelo que recebe a saída do agente e um critério, e devolve uma nota com o motivo.",
+ "problema": "Um agente escreve a descrição de um tênis para a vitrine. O texto é bonito e claro, mas diz que o produto é impermeável, e a ficha técnica não diz isso. Nenhum código pega essa frase, e ler todas as descrições não cabe no dia.",
+ "exemplo": {
+  "cena": "O juiz recebe a descrição do agente, a ficha técnica e uma pergunta: a descrição afirma algo que não está na ficha? Ele responde sim ou não e cita o trecho.",
+  "passos": [
+   "O juiz lê a descrição e encontra a frase que diz que o tênis é impermeável.",
+   "Ele procura na ficha técnica algo sobre impermeabilidade e não acha nada.",
+   "Ele responde sim, porque a afirmação não está na ficha, e cita a frase da descrição.",
+   "O motivo vai junto com a nota, e a equipe confere o trecho sem reler a descrição inteira."
+  ]
+ },
  "explicacao": [
-  "Serve para o que o código não mede, como clareza ou fidelidade a uma fonte. Funciona melhor julgando um critério por vez, com passou ou falhou, do que dando nota de 1 a 10.",
-  "Ele tem vícios: tende a preferir respostas longas, a primeira opção apresentada e textos parecidos com os dele. Por isso precisa de rubrica e calibração."
+  "O juiz recebe três coisas: a resposta do agente, a fonte que ela deveria seguir e a rubrica. Com isso, devolve passou ou falhou e o motivo.",
+  "Ele serve para o que o código não mede, como clareza ou fidelidade a uma fonte. Costuma funcionar melhor julgando um critério por vez, com passou ou falhou, do que dando nota de 1 a 10.",
+  "Ele tem vícios: tende a preferir respostas longas, a primeira opção apresentada e textos parecidos com os dele. Por isso precisa de rubrica para dizer o que conta e de calibração para medir se concorda com pessoas."
  ],
- "exemplo": "\"A resposta afirma algo que não está no documento? Responda sim ou não e cite o trecho.\"",
  "figuras": [
   {
    "tipo": "fluxo",
@@ -19,8 +30,8 @@
    "passos": [
     [
      "dado",
-     "Pergunta, resposta e fonte",
-     ""
+     "Descrição e ficha técnica",
+     "o texto e a fonte"
     ],
     [
      "dado",
@@ -38,8 +49,43 @@
      "com o motivo"
     ]
    ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Onde o juiz acerta e onde erra",
+   "colunas": [
+    [
+     "Pega bem",
+     [
+      "clareza do texto",
+      "fidelidade a uma fonte"
+     ]
+    ],
+    [
+     "Erra com",
+     [
+      "respostas longas",
+      "a primeira opção apresentada",
+      "textos parecidos com os dele"
+     ]
+    ]
+   ]
   }
  ],
+ "partes": {
+  "ev-rubrica": "o texto de critérios que o juiz lê antes de julgar cada saída",
+  "ev-calib": "a medida de quanto o juiz concorda com pessoas, feita antes de confiar nele"
+ },
+ "erros": [
+  "Achar que o juiz é neutro, quando ele tende a preferir respostas longas e a primeira opção.",
+  "Pedir nota de 1 a 10 em vez de passou ou falhou por critério.",
+  "Confiar no juiz sem rubrica escrita nem calibração contra pessoas."
+ ],
+ "comecar": "Escolha um critério só, escreva a rubrica com um exemplo de acerto e um de erro, e meça o juiz numa amostra que as pessoas também julgaram.",
+ "desafio": {
+  "pergunta": "Um critério é \"o tom está bom?\". Outro é \"a descrição afirma algo que não está na ficha técnica?\". Qual você entrega ao juiz primeiro?",
+  "resposta": "O segundo. Tem resposta de sim ou não ligada a um trecho, e duas pessoas tendem a dar a mesma. Tom depende de gosto e pede uma rubrica mais detalhada."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

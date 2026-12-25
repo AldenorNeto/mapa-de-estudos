@@ -6,11 +6,48 @@
  "lugar": "É uma métrica do agente, a de qualidade.",
  "patente": 6,
  "motivo": "É a métrica mais direta, fácil de entender e fácil de interpretar mal.",
- "frase": "Taxa de sucesso é a fração dos casos que o agente resolve.",
+ "frase": "Taxa de sucesso é a fração dos casos que o agente resolve do começo ao fim.",
  "explicacao": [
-  "É a primeira métrica a olhar, sempre junto do tamanho do conjunto. Com poucos casos, a diferença de um ou dois acertos pode ser só variação."
+  "É a primeira métrica a olhar, e sempre junto do tamanho do conjunto. Com poucos casos, a diferença de um ou dois acertos pode ser só variação.",
+  "Num conjunto de 50 casos, um acerto a mais ou a menos muda a taxa em 2 pontos. Num conjunto de 500, a mesma diferença muda 0,2 ponto."
  ],
- "exemplo": "43 acertos em 50 casos dão 86%. Um caso a mais ou a menos muda 2 pontos.",
+ "exemplo": "Um agente de suporte acerta 43 dos 50 casos de teste, ou 86%. A versão nova acerta 44, ou 88%. Um caso a mais muda a taxa em 2 pontos, então a diferença pode ser só sorte.",
+ "erros": [
+  "Tirar conclusão de uma diferença de poucos casos sem olhar o tamanho do conjunto.",
+  "Comparar taxas de conjuntos de tamanhos diferentes como se fossem iguais."
+ ],
+ "desafio": {
+  "pergunta": "A versão nova acerta 43 de 50 casos e a antiga acerta 41 de 50. Dá para dizer que a nova é melhor?",
+  "resposta": "Não com certeza. A diferença é de 2 casos, ou 4 pontos, e com 50 casos isso pode ser variação. Rode mais casos antes de decidir."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto um único caso mexe na taxa",
+   "unidade": " pontos",
+   "max": 10,
+   "itens": [
+    [
+     "10 casos",
+     10
+    ],
+    [
+     "50 casos",
+     2
+    ],
+    [
+     "100 casos",
+     1
+    ],
+    [
+     "500 casos",
+     0.2
+    ]
+   ],
+   "nota": "Conta: 100 dividido pelo número de casos. Com 50 casos, cada um vale 2 pontos."
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": [],

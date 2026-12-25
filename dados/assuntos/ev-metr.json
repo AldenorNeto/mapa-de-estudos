@@ -6,11 +6,106 @@
  "lugar": "É a peça que resume as notas do avaliador.",
  "patente": 8,
  "motivo": "É com esses números que se decide publicar uma versão ou voltar atrás.",
- "frase": "Métricas do agente resumem muitas execuções em números que se comparam entre versões.",
+ "frase": "Métricas do agente resumem muitas execuções em números que se comparam entre versões de um mesmo agente.",
  "explicacao": [
-  "Uma nota única esconde troca: a versão nova pode acertar mais e custar o triplo. Acompanhe qualidade, regularidade e custo lado a lado, e separe os resultados por tipo de caso."
+  "Uma nota única esconde troca. A versão nova pode acertar mais e custar muito mais. Para decidir, acompanhe três números lado a lado: a taxa de sucesso, a consistência entre tentativas e o custo com a latência.",
+  "Separe também os resultados por tipo de caso. Um ganho médio pode esconder que os casos fáceis melhoraram e os difíceis pioraram.",
+  "Cada métrica responde uma pergunta. A taxa diz quanto acerta, a consistência diz se o acerto se repete, e o custo diz quanto cada acerto sai. Sem as três, a versão fica sem critério para ser publicada ou desfeita."
  ],
- "exemplo": "Sucesso subiu de 78% para 84%, mas o tempo médio passou de 8 s para 20 s.",
+ "exemplo": {
+  "cena": "Um agente de suporte passa de 30 para 34 acertos em 40 casos, ou de 75% para 85%. O tempo médio por caso passa de 8 s para 20 s. Números inventados para o exemplo.",
+  "passos": [
+   "A equipe celebra a taxa de sucesso, que subiu dez pontos.",
+   "Ao olhar o tempo, vê que cada caso ficou mais de duas vezes mais lento.",
+   "Ao separar por tipo de caso, vê que os 25 casos fáceis foram de 18 para 25 acertos, e os 15 difíceis caíram de 12 para 9.",
+   "Os difíceis são os reembolsos, que envolvem dinheiro. A equipe segura a versão nova e investiga essa queda."
+  ]
+ },
+ "problema": "Uma equipe troca o modelo de um agente de suporte porque a taxa de sucesso subiu. Duas semanas depois, a conta subiu muito e as respostas ficaram lentas. Só a taxa tinha sido olhada, então a troca parecia boa.",
+ "partes": {
+  "ev-sucesso": "a fração de acertos, que só diz algo junto com o tamanho do conjunto",
+  "ev-consist": "a regularidade, que mostra se o acerto se repete quando o mesmo caso é executado de novo",
+  "ev-custo": "o gasto em dinheiro e tempo, que mostra se um acerto a mais vale o preço"
+ },
+ "erros": [
+  "Comparar só a taxa de sucesso e declarar a versão melhor.",
+  "Comparar métricas de versões testadas em conjuntos de tamanhos diferentes.",
+  "Deixar o custo de fora porque ele não aparece no teste de qualidade."
+ ],
+ "comecar": "Escolha um conjunto fixo de casos, rode cada versão nele e registre taxa, consistência, custo e tempo lado a lado antes de decidir.",
+ "desafio": {
+  "pergunta": "Uma terceira versão acerta 32 de 40, dois casos a menos que a segunda. Os reembolsos voltam a 12 acertos em 15 e o tempo cai para 10 s. Qual das três você publica?",
+  "resposta": "A terceira. Ela não perde nos reembolsos em relação à primeira e melhora os casos fáceis, de 18 para 20. A diferença de dois casos para a segunda pode ser sorte. O preço são 2 s a mais que a primeira, que parece aceitável. Antes de publicar, repita os casos para ver se o acerto se mantém."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três números, três perguntas",
+   "colunas": [
+    [
+     "Taxa de sucesso",
+     [
+      "quanto acerta",
+      "só vale com o tamanho do conjunto"
+     ]
+    ],
+    [
+     "Consistência",
+     [
+      "se o acerto se repete",
+      "pass^k para ação que não se desfaz"
+     ]
+    ],
+    [
+     "Custo e latência",
+     [
+      "dinheiro por acerto",
+      "tempo até a resposta final"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "placar",
+   "titulo": "A nota geral sobe e os reembolsos caem",
+   "meta": 80,
+   "grupos": [
+    {
+     "nome": "Prazo de entrega",
+     "caso": "quando chega?"
+    },
+    {
+     "nome": "Nota fiscal",
+     "caso": "segunda via da nota"
+    },
+    {
+     "nome": "Reembolsos",
+     "caso": "devolver o valor certo",
+     "meta": 75
+    }
+   ],
+   "versoes": [
+    {
+     "mudanca": "Primeira versão.",
+     "resultados": [
+      "111111111111000",
+      "1111110000",
+      "111111111111000"
+     ]
+    },
+    {
+     "mudanca": "Modelo novo.",
+     "resultados": [
+      "111111111111111",
+      "1111111111",
+      "111111110010000"
+     ]
+    }
+   ],
+   "nota": "Números inventados. São 40 casos: 15 de prazo, 10 de nota fiscal e 15 de reembolso. Prazo e nota fiscal são os fáceis."
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": [],

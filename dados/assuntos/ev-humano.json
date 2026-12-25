@@ -6,12 +6,21 @@
  "lugar": "É um tipo de avaliador, o que serve de referência.",
  "patente": 6,
  "motivo": "Ler casos à mão mantém o julgamento afiado e calibra os outros avaliadores.",
- "frase": "Revisão humana é uma pessoa lendo saídas e julgando o que funcionou.",
+ "padrao": true,
+ "frase": "Revisão humana é uma pessoa lendo saídas do agente e julgando o que funcionou.",
  "explicacao": [
-  "É cara e lenta, mas é a referência para os outros avaliadores. Ler os registros também mostra falhas que nenhuma métrica previa.",
-  "Vale reservar um tempo fixo para ler casos, mesmo quando as notas estão altas."
+  "É cara e lenta, mas é a referência para os outros avaliadores: o juiz LLM se calibra contra o que as pessoas julgam.",
+  "Ler os registros também mostra falhas que nenhuma métrica previa. Por isso vale reservar um tempo fixo para ler casos, mesmo quando as notas estão altas."
  ],
- "exemplo": "Toda semana alguém lê 20 conversas sorteadas e anota os padrões de erro.",
+ "exemplo": "Toda semana alguém lê 20 conversas sorteadas, um número só ilustrativo, e anota os padrões de erro. Se várias mostram o agente inventando um prazo, o padrão entra na lista de falhas.",
+ "erros": [
+  "Achar que notas altas dispensam a leitura de casos.",
+  "Ler só os casos que a métrica marcou como ruins, e perder o que ela não previu."
+ ],
+ "desafio": {
+  "pergunta": "As notas automáticas estão altas. Você para de ler casos para ganhar tempo?",
+  "resposta": "Não. Notas altas podem esconder falhas que nenhuma métrica previa. Mantenha o tempo fixo de leitura e anote os padrões."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

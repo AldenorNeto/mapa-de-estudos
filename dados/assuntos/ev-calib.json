@@ -6,12 +6,14 @@
  "lugar": "É a etapa que valida o juiz LLM.",
  "patente": 7,
  "motivo": "Sem calibrar, o juiz é só mais uma opinião automática.",
- "frase": "Calibrar o juiz é medir o quanto ele concorda com pessoas antes de confiar nele.",
+ "padrao": true,
+ "frase": "Calibrar o juiz é medir o quanto ele concorda com pessoas numa mesma amostra, antes de confiar nele.",
  "explicacao": [
-  "Pessoas rotulam uma amostra, o juiz julga a mesma amostra e os dois resultados são comparados. Olhar só a porcentagem de concordância engana quando quase tudo passa: veja separadamente os dois tipos de erro.",
-  "Quando divergem, lê-se o motivo dado pelo juiz e ajusta-se a rubrica."
+  "Pessoas rotulam uma amostra de casos, o juiz julga os mesmos casos, e os dois resultados são comparados caso a caso.",
+  "Olhar só a porcentagem de concordância engana quando quase tudo passa. Por isso os dois tipos de erro são contados à parte: aprovar o que as pessoas reprovaram, e reprovar o que elas aprovaram.",
+  "Quando divergem, leia o motivo que o juiz deu e ajuste a rubrica. No exemplo, em 50 casos, o juiz aprova 6 que as pessoas reprovaram. A rubrica ganha a regra que faltava."
  ],
- "exemplo": "Em 50 casos, o juiz aprova 6 que as pessoas reprovaram. A rubrica ganha a regra que faltava.",
+ "exemplo": "Em 50 casos, o juiz aprova 6 que as pessoas reprovaram. A equipe lê o motivo de cada um e percebe que a rubrica não diz que uma resposta sem o prazo falha. A regra entra na rubrica.",
  "figuras": [
   {
    "tipo": "matriz",
@@ -49,9 +51,19 @@
       "os dois reprovam"
      ]
     ]
-   ]
+   ],
+   "nota": "Números inventados para o exemplo: os 6 casos caem na célula de falso positivo."
   }
  ],
+ "erros": [
+  "Olhar só a porcentagem de acerto e não separar os dois tipos de erro.",
+  "Calibrar uma vez e nunca mais, mesmo depois de mudar a rubrica.",
+  "Ajustar a rubrica até o juiz concordar, sem perguntar quem está certo."
+ ],
+ "desafio": {
+  "pergunta": "O juiz aprova 6 casos que as pessoas reprovaram. Você confia nele como está ou corrige a rubrica antes?",
+  "resposta": "Corrige a rubrica antes. Aprovar o que devia ser barrado deixa passar defeito. Depois, mede de novo na mesma amostra."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

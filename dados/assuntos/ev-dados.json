@@ -8,10 +8,19 @@
  "motivo": "Sem bons casos, qualquer nota engana. Escolher o que testar é julgamento seu, não do modelo.",
  "frase": "O conjunto de avaliação é a lista de tarefas que o agente precisa resolver, com o critério de acerto de cada uma.",
  "explicacao": [
+  "Na loja, a nota subiu porque o conjunto não tinha nenhum cancelamento. A nota só mede o que está no conjunto, e não o que o agente faz no uso real.",
   "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo. Quando o agente amadurece, o conjunto precisa crescer, porque as melhorias ficam menores e mais difíceis de notar.",
   "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito."
  ],
- "exemplo": "Caso: \"cancele meu pedido mais recente\". Acerto: só o último pedido fica cancelado, e nenhum outro muda.",
+ "exemplo": {
+  "cena": "Um agente cancela pedidos de uma loja. O conjunto tem quarenta perguntas sobre prazo de entrega e nenhum caso de cancelamento. O número quarenta é inventado para o exemplo.",
+  "passos": [
+   "A equipe troca o modelo, e a nota do conjunto sobe. O novo modelo parece melhor.",
+   "Depois de publicado, clientes relatam que o agente cancela o pedido errado quando há dois pedidos parecidos.",
+   "Ninguém viu a falha, porque nenhum caso tinha dois pedidos parecidos. Um caso desses teria pego o erro antes.",
+   "Os casos de cancelamento entram no conjunto, e a mesma falha passa a ser testada antes da próxima publicação."
+  ]
+ },
  "figuras": [
   {
    "tipo": "comparar",
@@ -42,8 +51,63 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "O que a nota diz depende do conjunto",
+   "linhas": [
+    "Conjunto parecido com o uso",
+    "Conjunto distante do uso"
+   ],
+   "colunas": [
+    "Nota subiu",
+    "Nota caiu"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Melhorou",
+      "confira o tamanho da diferença"
+     ],
+     [
+      "certo",
+      "Piorou",
+      "não publique"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Falsa melhora",
+      "o caso da loja"
+     ],
+     [
+      "erro",
+      "Falso alarme",
+      "a falha pode nem existir no uso"
+     ]
+    ]
+   ]
   }
  ],
+ "padrao": true,
+ "problema": "Uma equipe troca o modelo de um agente que cancela pedidos e a nota do conjunto sobe. O conjunto só tinha perguntas sobre prazo de entrega, então a queda nos cancelamentos passou despercebida até os clientes reclamarem.",
+ "partes": {
+  "ev-ref": "a régua estável, com resposta revisada à mão, que mostra se o agente piorou de fato",
+  "ev-prod": "os casos que nascem de falhas reais, para o conjunto acompanhar o uso e não a imaginação do time",
+  "ev-adv": "os casos que tentam quebrar o agente, em que o acerto costuma ser não agir"
+ },
+ "erros": [
+  "Achar que um conjunto grande é melhor, mesmo quando os casos são artificiais.",
+  "Montar o conjunto só com casos que o agente já resolve bem.",
+  "Escrever um critério de acerto que duas pessoas não julgariam igual."
+ ],
+ "comecar": "Pegue as últimas falhas reais e transforme cada uma em caso, com entrada, estado inicial e critério de acerto escritos.",
+ "desafio": {
+  "pergunta": "A loja passa a aceitar troca de endereço pelo agente. O conjunto já cobre prazo e cancelamento, e a nota está alta. Dá para publicar a novidade com base nessa nota?",
+  "resposta": "Não. Nenhum caso cobre troca de endereço, então a nota não diz nada sobre ela. Escreva casos antes, incluindo o que deve ser recusado, como trocar o endereço de um pedido já enviado."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

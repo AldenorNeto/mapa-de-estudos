@@ -6,12 +6,23 @@
  "lugar": "É a peça que transforma uma saída em nota.",
  "patente": 9,
  "motivo": "Decide quem julga cada saída, e um avaliador ruim invalida tudo o que vem depois.",
- "frase": "O avaliador é quem decide se uma saída do agente está certa.",
+ "padrao": true,
+ "frase": "O avaliador é quem decide se uma saída do agente está certa, e há três tipos: código, outro modelo e pessoas.",
+ "problema": "Uma equipe confia num único juiz para tudo. O juiz aprova resumos bem escritos, mas ninguém confere se o arquivo foi salvo, e o erro só aparece no dia seguinte, quando alguém procura o resumo.",
+ "exemplo": {
+  "cena": "Um agente redige o resumo de uma reunião e salva o arquivo numa pasta. Código confere se o arquivo foi criado, um juiz LLM avalia se o resumo é fiel, e uma pessoa revisa uma amostra.",
+  "passos": [
+   "O código abre a pasta e confere se o arquivo existe, com o nome e o formato pedidos.",
+   "O juiz LLM recebe a transcrição e o resumo, e diz se cada afirmação aparece na reunião.",
+   "Uma pessoa lê uma amostra de resumos e aponta o que o juiz deixou passar.",
+   "Quando juiz e pessoa divergem, a equipe lê o motivo e ajusta a rubrica antes de confiar no juiz."
+  ]
+ },
  "explicacao": [
-  "Há três tipos: código, outro modelo e pessoas. A regra prática é usar o mais simples que consegue julgar aquilo. O que dá para conferir por código não precisa de juiz.",
-  "Numa mesma eval os três convivem, cada um no que faz bem."
+  "Há três tipos de avaliador: código, outro modelo e pessoas. A regra prática é usar o mais simples que consegue julgar aquilo. O que dá para conferir por código não precisa de juiz.",
+  "A história mostrou cada um no que faz bem. O código não julga clareza. A pessoa não lê todos os casos. O juiz LLM cobre o que é aberto, como fidelidade a uma fonte, mas só presta depois de calibrado.",
+  "Numa mesma eval os três convivem, cada um no que faz bem. A figura mostra o papel de cada um, da pessoa ao código."
  ],
- "exemplo": "Código confere se o arquivo foi criado; juiz LLM avalia se o resumo é fiel; uma pessoa revisa uma amostra.",
  "figuras": [
   {
    "tipo": "camadas",
@@ -30,8 +41,99 @@
      "tudo o que dá para conferir"
     ]
    ]
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "Quem julga o quê",
+   "nos": [
+    [
+     "saida",
+     "dado",
+     "Saída do agente",
+     "o resumo salvo na pasta"
+    ],
+    [
+     "codigo",
+     "passo",
+     "Código",
+     "confere o arquivo"
+    ],
+    [
+     "juiz",
+     "passo",
+     "Juiz LLM",
+     "julga o conteúdo"
+    ],
+    [
+     "pessoa",
+     "pessoa",
+     "Pessoa",
+     "revisa uma amostra"
+    ],
+    [
+     "nota",
+     "fim",
+     "Nota",
+     "passou ou falhou"
+    ]
+   ],
+   "fileiras": [
+    [
+     "saida"
+    ],
+    [
+     "codigo",
+     "juiz"
+    ],
+    [
+     "nota",
+     "pessoa"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "saida",
+     "codigo",
+     "Entrega o arquivo para conferir nome e formato."
+    ],
+    [
+     "saida",
+     "juiz",
+     "Entrega o resumo e a transcrição da reunião."
+    ],
+    [
+     "pessoa",
+     "juiz",
+     "Compara a amostra e ajusta a rubrica."
+    ],
+    [
+     "codigo",
+     "nota",
+     "O arquivo existe: passou ou falhou."
+    ],
+    [
+     "juiz",
+     "nota",
+     "O resumo é fiel: passou ou falhou, com o motivo."
+    ]
+   ]
   }
  ],
+ "partes": {
+  "ev-codigo": "o avaliador de regra exata, que cobre tudo o que tem resposta conferível",
+  "ev-juiz": "o avaliador de outro modelo, para o que é aberto e precisa de rubrica e calibração",
+  "ev-humano": "a referência que calibra os outros dois e mostra falhas que nenhuma métrica prevê"
+ },
+ "erros": [
+  "Usar juiz LLM para o que dá para conferir por código, pagando mais por um resultado menos firme.",
+  "Deixar um só avaliador julgar tudo, como se ele cobrisse todos os casos.",
+  "Confiar num avaliador que ninguém calibrou contra pessoas."
+ ],
+ "comecar": "Liste o que vai ser avaliado e, para cada item, pergunte se uma regra exata resolve. Só o que sobra vai para o juiz LLM, e uma amostra fica com uma pessoa.",
+ "desafio": {
+  "pergunta": "Um resumo está salvo no lugar certo e bem escrito, mas inventa uma decisão que não foi tomada na reunião. Qual avaliador pega essa falha?",
+  "resposta": "O juiz LLM, com uma rubrica sobre fidelidade à transcrição. O código só confere o arquivo, e a pessoa pega a falha só se o caso cair na amostra."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

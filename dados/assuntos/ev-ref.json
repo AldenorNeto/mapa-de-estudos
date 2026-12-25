@@ -6,15 +6,24 @@
  "lugar": "É um tipo de caso do conjunto de avaliação, definido pela revisão humana da resposta.",
  "patente": 8,
  "motivo": "É a régua estável da qualidade, e precisa de quem entende o domínio.",
- "frase": "Casos de referência são poucos exemplos revisados à mão, com resposta correta conhecida.",
+ "frase": "Casos de referência são poucos exemplos revisados à mão, com resposta correta já conhecida.",
  "explicacao": [
-  "Também chamados de golden set. Servem de régua estável: se a nota cai, o mais provável é que o sistema piorou, e não que a régua mudou.",
-  "Precisam cobrir o caminho feliz e as bordas, inclusive casos em que o certo é recusar ou pedir mais informação."
+  "Também chamados de golden set. Servem de régua estável: se a nota cai, o mais provável é que o agente piorou, e não que a régua mudou.",
+  "Precisam cobrir o caminho feliz e as bordas. Entre as bordas estão os casos em que o certo é recusar ou pedir mais informação, em vez de responder."
  ],
- "exemplo": "Trinta perguntas de suporte com a resposta revisada por quem entende do produto.",
+ "exemplo": "Trinta perguntas de suporte sobre devolução. Cada uma tem resposta revisada por quem conhece a regra. Uma delas: o cliente pede devolução fora do prazo, e a resposta certa é explicar a regra e indicar o atendimento humano.",
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "erros": [
+  "Montar a régua só com casos fáceis, que qualquer agente acerta e que não medem nada.",
+  "Trocar a régua sempre que a nota cai, o que apaga a comparação com o passado."
+ ],
+ "desafio": {
+  "pergunta": "A nota caiu depois de uma mudança no agente, e a régua não foi tocada. O que você investiga primeiro?",
+  "resposta": "O agente. A régua ficou igual, então compare as respostas antigas e novas dos casos que caíram e veja o que mudou."
  }
 }

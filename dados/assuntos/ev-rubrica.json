@@ -6,12 +6,14 @@
  "lugar": "É a parte do juiz LLM que define o critério.",
  "patente": 7,
  "motivo": "Escrever um critério verificável é especificar o que se quer, a parte difícil de delegar.",
- "frase": "A rubrica é a descrição escrita do que faz uma resposta passar ou falhar.",
+ "padrao": true,
+ "frase": "A rubrica é a lista escrita do que faz uma resposta passar ou falhar, para o juiz e as pessoas julgarem do mesmo jeito.",
  "explicacao": [
-  "Critério vago, como \"a resposta é boa?\", gera nota instável. Uma boa rubrica descreve fatos verificáveis e traz um exemplo de acerto e um de erro.",
-  "Se duas pessoas lendo a rubrica discordam, o juiz também vai oscilar."
+  "Imagine um agente que responde dúvidas sobre troca de produtos. Se o critério for \"a resposta é boa?\", cada leitor decide de um jeito, e a nota muda de uma rodada para outra.",
+  "Uma rubrica boa troca a palavra boa por fatos que se podem checar. A resposta informa o prazo correto? Promete reembolso que a loja não oferece? Inventa uma exceção?",
+  "A rubrica traz também um exemplo de acerto e um de erro. Se duas pessoas lendo a rubrica discordam, o juiz também vai oscilar, então a rubrica deve ser reescrita até as duas darem a mesma nota."
  ],
- "exemplo": "Passa se informa o prazo de 7 dias e não promete reembolso. Falha se inventa uma exceção.",
+ "exemplo": "Passa se informa o prazo de 7 dias e não promete reembolso. Falha se inventa uma exceção, como dizer que produto em promoção nunca é trocado.",
  "figuras": [
   {
    "tipo": "comparar",
@@ -31,9 +33,19 @@
       "\"promete algo que não existe?\""
      ]
     ]
-   ]
+   ],
+   "nota": "O prazo de 7 dias do exemplo é inventado."
   }
  ],
+ "erros": [
+  "Escrever a rubrica depois de ler as respostas e ajustá-la para aprovar o que já saiu.",
+  "Usar palavras como boa, clara ou útil sem dizer o que conta como isso.",
+  "Dar só um exemplo de acerto e deixar de fora o de erro."
+ ],
+ "desafio": {
+  "pergunta": "Qual critério deixa a nota menos instável: \"o tom está bom?\" ou \"cita o prazo de 7 dias?\"",
+  "resposta": "O segundo. Tem resposta de sim ou não que duas pessoas dão igual. Tom depende da opinião de quem lê."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

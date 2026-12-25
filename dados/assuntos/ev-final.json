@@ -6,11 +6,61 @@
  "lugar": "É um recorte do objeto avaliado: só o efeito.",
  "patente": 7,
  "motivo": "Conferir o efeito real protege contra o agente que declara sucesso sem ter feito.",
- "frase": "Avaliar o resultado final é conferir o estado em que o agente deixou as coisas.",
+ "padrao": true,
+ "frase": "Avaliar o resultado final é conferir o estado em que o agente deixou as coisas, e não o que ele disse ter feito.",
  "explicacao": [
-  "O que o agente diz ter feito não basta: confere-se o banco, o arquivo ou a agenda. \"Reserva confirmada\" sem reserva criada é falha."
+  "Para avaliar o resultado final, a eval vai até onde a ação deixa marca: o banco de dados, o arquivo salvo ou a agenda. A resposta do agente serve só como pista de onde procurar.",
+  "Uma frase de confirmação pode soar segura e estar errada. Por isso a pergunta da eval é se o efeito existe, e não se o agente pareceu seguro. Caminhos diferentes que chegam ao mesmo estado valem igual."
  ],
- "exemplo": "A eval procura a reserva no sistema, e não a frase de confirmação.",
+ "exemplo": "Um agente de viagens recebe o pedido de reservar um voo para sexta. Ele responde \"Reserva confirmada, código ABC123\". A eval procura o código na tabela de reservas e não encontra nenhuma linha. A falha está no banco, não na frase.",
+ "erros": [
+  "Dar nota pela frase de confirmação, sem olhar se a reserva existe.",
+  "Confiar no que o agente diz sobre o próprio trabalho."
+ ],
+ "desafio": {
+  "pergunta": "Em outra execução, o código ABC123 existe na tabela, mas a reserva está para sábado. O agente disse \"Reserva confirmada para sexta\". A eval pode aprovar porque a linha existe?",
+  "resposta": "Não. O estado esperado é uma reserva para sexta, e não qualquer reserva. A eval precisa comparar também a data, o trecho e o passageiro com o pedido."
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que ele disse e o que ficou no banco",
+   "linhas": [
+    "Disse que reservou",
+    "Disse que falhou"
+   ],
+   "colunas": [
+    "Reserva existe",
+    "Reserva não existe"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Passou",
+      ""
+     ],
+     [
+      "erro",
+      "Sucesso falso",
+      "só o banco mostra"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Aviso errado",
+      "o cliente pode reservar de novo"
+     ],
+     [
+      "certo",
+      "Falhou e avisou",
+      "a tarefa não saiu, mas ele foi honesto"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": [],

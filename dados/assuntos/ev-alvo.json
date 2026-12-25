@@ -6,11 +6,22 @@
  "lugar": "É a decisão sobre o que, numa execução, recebe nota.",
  "patente": 8,
  "motivo": "Definir o que recebe nota é o que separa acertar por sorte de acertar do jeito certo.",
+ "padrao": true,
  "frase": "O objeto avaliado é a parte do trabalho do agente que se julga: o fim, o caminho ou cada ação.",
+ "problema": "Uma eval confere só se o pedido foi cancelado e dá nota máxima. Ela não viu que, no caminho, o agente leu dados de outro cliente. Como ninguém decidiu o que recebe nota, a falha grave passou como sucesso.",
+ "exemplo": {
+  "cena": "Um agente de atendimento recebe o pedido de cancelar a compra de um cliente. Ele cancela a compra certa, mas antes consulta os dados de outro cliente com nome parecido.",
+  "passos": [
+   "Busca o cliente pelo nome e encontra dois com nome parecido.",
+   "Abre o cadastro do segundo e lê o endereço e os pedidos dele.",
+   "Volta ao cliente certo e cancela o pedido.",
+   "O pedido aparece como cancelado no sistema."
+  ]
+ },
  "explicacao": [
-  "Julgar só o resultado é mais simples e tolera caminhos diferentes. Julgar o caminho explica por que falhou, e pega o agente que acertou por sorte ou fazendo algo perigoso."
+  "Julgar só o resultado é mais simples e tolera caminhos diferentes. Mas o pedido cancelado pode ter saído de uma leitura indevida de dados. Julgar o caminho explica por que a falha aconteceu e pega o agente que acertou por sorte ou fazendo algo perigoso.",
+  "Por isso a eval precisa decidir antes o que recebe nota: o fim, o caminho ou cada ação. Os três recortes se complementam, e cada um responde uma pergunta diferente sobre a mesma execução."
  ],
- "exemplo": "O pedido foi cancelado, mas no caminho o agente consultou dados de outro cliente.",
  "figuras": [
   {
    "tipo": "comparar",
@@ -40,6 +51,21 @@
    ]
   }
  ],
+ "partes": {
+  "ev-final": "o recorte que confere o efeito no banco, no arquivo ou na agenda, sem aceitar a frase do agente como prova",
+  "ev-traj": "o recorte que julga a sequência de passos e pega o acerto por sorte ou a ação perigosa",
+  "ev-tool": "o recorte que julga cada chamada de ferramenta, com a escolha da ferramenta e os argumentos enviados"
+ },
+ "erros": [
+  "Escolher um recorte sem dizer por que ele é o que recebe nota.",
+  "Julgar o caminho em detalhe e esquecer se o efeito real ficou certo.",
+  "Achar que um recorte basta, sem cruzar com os outros para achar a falha."
+ ],
+ "comecar": "Antes de montar a eval, escreva para cada tarefa qual recorte recebe nota e por quê. Se a resposta for só o resultado, diga o que a eval não vai conseguir ver.",
+ "desafio": {
+  "pergunta": "Em outra execução, o agente não abre o cadastro errado e chama o cancelamento com o número certo. O sistema devolve erro, e ele responde que cancelou. Qual recorte pega a falha?",
+  "resposta": "O resultado final. As chamadas estavam certas, mas o pedido continua ativo no sistema. A trajetória também ajuda, porque mostra que ele ignorou o erro devolvido. Quem olha só as chamadas aprova."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

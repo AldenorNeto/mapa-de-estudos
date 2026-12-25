@@ -8,10 +8,53 @@
  "motivo": "Transforma cada falha real em proteção permanente, um hábito simples de muito retorno.",
  "frase": "Casos vindos da produção são interações reais que viraram teste.",
  "explicacao": [
-  "Quando um usuário encontra uma falha, a conversa é anonimizada e entra no conjunto com o comportamento esperado. A mesma falha passa a ser barrada antes da próxima publicação.",
-  "É o que mantém o conjunto parecido com o uso real, em vez de com o que o time imaginou."
+  "Quando um usuário encontra uma falha, a conversa é anonimizada e entra no conjunto com o comportamento esperado. Assim, a mesma falha passa a ser barrada antes da próxima publicação.",
+  "É o que mantém o conjunto parecido com o uso real, e não com o que o time imaginou."
  ],
- "exemplo": "Um usuário escreveu \"tira aquele de ontem\" e o agente apagou o item errado. A frase vira caso.",
+ "exemplo": "Um usuário escreveu \"tira aquele de ontem\" e o agente apagou o item errado. A frase vira caso, com o comportamento esperado: perguntar qual item antes de apagar qualquer coisa.",
+ "padrao": true,
+ "erros": [
+  "Guardar a conversa com dados pessoais, sem anonimizar antes de entrar no conjunto.",
+  "Corrigir a falha sem criar o caso, o que deixa a falha voltar na publicação seguinte."
+ ],
+ "desafio": {
+  "pergunta": "Um usuário reclama que o agente cancelou o pedido errado. A conversa tem nome, endereço e telefone. O que fazer antes de virar caso?",
+  "resposta": "Tirar nome, endereço e telefone, guardando a frase e a ação que falhou, e escrever o comportamento esperado: perguntar qual pedido antes de cancelar."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da reclamação ao teste",
+   "passos": [
+    [
+     "dado",
+     "Conversa que falhou",
+     "\"tira aquele de ontem\""
+    ],
+    [
+     "passo",
+     "Tira os dados pessoais",
+     "nome, endereço, telefone"
+    ],
+    [
+     "passo",
+     "Escreve o esperado",
+     "perguntar qual item antes de apagar"
+    ],
+    [
+     "decisao",
+     "A versão nova passa?",
+     "roda antes de publicar"
+    ],
+    [
+     "fim",
+     "Publica",
+     "a falha antiga não volta calada"
+    ]
+   ],
+   "volta": "Se não passa, corrige o agente e roda de novo."
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": [],

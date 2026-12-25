@@ -6,11 +6,54 @@
  "lugar": "É um recorte do objeto avaliado: cada ação isolada.",
  "patente": 7,
  "motivo": "É onde o agente age no mundo, e um argumento errado tem consequência.",
- "frase": "Avaliar chamadas de ferramenta é conferir, ação por ação, a ferramenta escolhida e os argumentos.",
+ "padrao": true,
+ "frase": "Avaliar chamadas de ferramenta é conferir, ação por ação, a ferramenta escolhida e os argumentos enviados a ela.",
  "explicacao": [
-  "Três perguntas: era hora de chamar algo? A ferramenta é a certa? Os argumentos estão corretos? Também contam as chamadas que não deveriam ter acontecido."
+  "Cada chamada é julgada sozinha, em três perguntas. Era hora de chamar alguma ferramenta? A ferramenta escolhida é a certa? Os argumentos estão corretos? Uma chamada que não deveria ter existido também conta como falha, mesmo sem dar erro.",
+  "Esse recorte pega o erro antes da consequência. Um argumento de data errado pode devolver um número bonito e falso, e olhar só a resposta final não mostra de onde ele veio."
  ],
- "exemplo": "Para \"quanto gastei em março?\", chamar a busca com as datas de abril é argumento errado.",
+ "exemplo": "Um agente de finanças recebe a pergunta \"quanto gastei em março?\". Ele chama a busca de lançamentos com as datas de abril. A chamada está errada, mesmo que a busca rode sem erro e devolva um valor.",
+ "erros": [
+  "Julgar só se a ferramenta respondeu, sem ver se a pergunta pedia aquela chamada.",
+  "Contar só as chamadas feitas e esquecer as que não deveriam ter acontecido."
+ ],
+ "desafio": {
+  "pergunta": "Para \"quanto gastei em março?\", o agente chama a busca com as datas de março, mas não filtra só as despesas. A busca roda e devolve um valor. A chamada está certa?",
+  "resposta": "Não está completa. Os argumentos precisavam limitar o tipo de lançamento às despesas. Um valor que mistura receitas é erro, mesmo que a busca tenha rodado sem falha."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Três perguntas para cada chamada",
+   "passos": [
+    [
+     "dado",
+     "\"Quanto gastei em março?\"",
+     ""
+    ],
+    [
+     "decisao",
+     "Era hora de chamar?",
+     "sim, o valor está no sistema"
+    ],
+    [
+     "decisao",
+     "É a ferramenta certa?",
+     "sim, busca de lançamentos"
+    ],
+    [
+     "decisao",
+     "Os argumentos batem?",
+     "não, as datas são de abril"
+    ],
+    [
+     "fim",
+     "Chamada reprovada",
+     "mesmo sem dar erro"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": [],
