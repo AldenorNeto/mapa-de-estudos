@@ -6,13 +6,50 @@
  "lugar": "É a potenciação feita em aritmética modular. A criptografia usa essa conta, mas a conta em si é matemática.",
  "patente": 2,
  "motivo": "É a conta interna da criptografia, feita por biblioteca.",
- "frase": "Exponenciação modular calcula potências enormes e devolve só o resto, base do Diffie-Hellman.",
+ "padrao": true,
+ "frase": "Exponenciação modular é calcular uma potência e ficar só com o resto da divisão, sem nunca montar o número gigante.",
  "explicacao": [
-  "A operação x elevado a y, módulo z, devolve apenas o resto da divisão. Calcular a potência inteira seria inviável para números de 2048 bits, então se usa a exponenciação rápida, que faz quadrados e multiplicações sucessivas, reduzindo o resto a cada passo.",
-  "O número de passos cresce com o logaritmo do expoente, por isso valores com centenas de dígitos são calculados rapidamente. O algoritmo lê o expoente bit a bit e decide, a cada bit, se só eleva ao quadrado ou se também multiplica.",
-  "Essa assimetria é a base da segurança: calcular a potência é fácil, mas voltar do resultado ao expoente é o que o logaritmo discreto torna difícil. A exponenciação é a metade fácil do problema."
+  "O truque é a exponenciação rápida. Lê-se o expoente em binário, bit a bit. A cada bit, eleva-se o resultado ao quadrado; se o bit é 1, multiplica-se também pela base. Depois de cada conta, guarda-se só o resto.",
+  "Assim o número de passos cresce com a quantidade de bits do expoente, não com o valor dele. Um expoente de 2048 bits pede poucos milhares de operações, em vez de um número impossível de repetições. É a ida do Diffie-Hellman; a volta é o logaritmo discreto."
  ],
- "exemplo": "Com p igual a 23, g igual a 5 e expoente 6, a conta 5 elevado a 6 módulo 23 dá 8.",
+ "exemplo": "3 elevado a 13, módulo 17. O 13 em binário é 1101. Começando em 1, os quatro bits levam a 3, 10, 15 e 12. A resposta é 12.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "3 elevado a 13 módulo 17, bit a bit",
+   "passos": [
+    [
+     "passo",
+     "Bit 1: resultado 3",
+     "1 ao quadrado, vezes 3"
+    ],
+    [
+     "passo",
+     "Bit 1: resultado 10",
+     "9 vezes 3 = 27, resto 10"
+    ],
+    [
+     "passo",
+     "Bit 0: resultado 15",
+     "100, resto 15, sem multiplicar"
+    ],
+    [
+     "fim",
+     "Bit 1: resultado 12",
+     "225 dá resto 4; 4 vezes 3 = 12"
+    ]
+   ],
+   "nota": "São 4 quadrados e 3 multiplicações, contra 12 multiplicações seguidas."
+  }
+ ],
+ "erros": [
+  "Calcular a potência inteira e só no fim tirar o resto: os números crescem sem controle.",
+  "Escrever a própria versão para criptografia: o tempo de cada bit pode revelar o expoente secreto. Use a biblioteca."
+ ],
+ "desafio": {
+  "pergunta": "Um colega calcula 3 elevado a 13 inteiro e depois tira o resto por 17, e dá certo. Serve para um expoente de 2048 bits?",
+  "resposta": "Não. Com 13 o número é 1594323, pequeno. Com 2048 bits ele não cabe em memória alguma. Reduza o resto a cada passo e percorra os bits."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

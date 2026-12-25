@@ -12,7 +12,7 @@
   "A correção é pesada pelo ganho de Kalman. Se o sensor é muito preciso, o filtro confia mais nele. Se a previsão é mais confiável, confia mais no modelo. O resultado fica mais estável do que a medição crua, sem guardar todo o histórico.",
   "O filtro supõe que o sistema é linear e que o ruído segue uma distribuição normal. Quando isso falha, a estimativa pode ficar errada sem aviso. Variantes, como o filtro estendido e o unscented, lidam com sistemas não lineares, com mais custo de cálculo."
  ],
- "exemplo": "Um sensor de temperatura marca 22, 35, 23 e 21 graus, com picos causados por ruído. Um filtro de Kalman simples, que supõe que a temperatura muda pouco, estima 22,4; 22,9; 22,8 e 22,3 graus. Números inventados para ilustrar a suavização.",
+ "exemplo": "Um sensor de temperatura marca 22, 35, 23 e 21 graus, com ruído. Um filtro de Kalman simples, que supõe que a temperatura muda pouco, começa na primeira leitura e estima 22,0; 24,1; 23,9 e 23,3. O pico de 35 move pouco; depois, a estimativa desce. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",

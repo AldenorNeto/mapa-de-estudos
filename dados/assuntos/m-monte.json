@@ -6,12 +6,13 @@
  "lugar": "Estima um valor a partir de amostras, que é o que a estatística faz.",
  "patente": 3,
  "motivo": "Bom para estimar o que não tem fórmula, em casos pontuais.",
- "frase": "Estimativa de resultados por muitas amostras aleatórias, em vez de fórmula fechada.",
+ "frase": "Monte Carlo estima um valor sorteando muitos casos e tirando a média, quando a conta exata é difícil.",
  "explicacao": [
-  "O método de Monte Carlo estima um valor por simulação. Gera-se um grande número de amostras aleatórias e usa-se a média dos resultados como aproximação. Quanto mais amostras, menor tende a ser o erro, e a precisão cresce com a raiz quadrada do número de amostras.",
-  "É útil quando a conta exata é difícil ou impossível. Ele aparece em integração numérica, em simulações de física e em jogos que precisam de decisões com incerteza."
+  "Cada sorteio é uma simulação, e a média deles se aproxima do valor procurado. O erro típico cai com a raiz quadrada do número de amostras: para cortá-lo pela metade, é preciso o quádruplo.",
+  "Aparece em integrais de muitas dimensões, em simulações de física e em jogos que decidem jogando várias partidas aleatórias. O resultado vem sempre com uma margem, nunca exato."
  ],
- "exemplo": "Sorteando pontos num quadrado de lado 1, a fração que cai dentro do quarto de círculo de raio 1 tende a pi / 4, cerca de 0,785.",
+ "exemplo": "Sorteie pontos num quadrado de lado 1. A fração que cai dentro do quarto de círculo tende a pi/4. Se 785 de 1.000 caem dentro, a estimativa de pi é 4 vezes 0,785, ou 3,14.",
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,35 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Erro típico da estimativa de pi, em milésimos",
+   "max": 60,
+   "itens": [
+    [
+     "1.000 pontos",
+     52
+    ],
+    [
+     "4.000 pontos",
+     26
+    ],
+    [
+     "16.000 pontos",
+     13
+    ]
+   ],
+   "nota": "Desvio padrão: 4 vezes a raiz de p(1 - p)/n, com p = pi/4. Valores arredondados."
+  }
+ ],
+ "erros": [
+  "Informar o resultado sem a margem, como se a estimativa fosse exata.",
+  "Sortear de um jeito que favorece uma região: mais amostras não corrigem um sorteio viciado."
+ ],
+ "desafio": {
+  "pergunta": "Com 1.000 pontos o erro típico é cerca de 0,052, e você precisa de cerca de 0,005. Quantos pontos?",
+  "resposta": "Cerca de 100.000. Errar dez vezes menos exige cem vezes mais amostras, porque o erro cai com a raiz. Se isso for caro, procure uma conta exata ou um sorteio com menos variação."
  }
 }

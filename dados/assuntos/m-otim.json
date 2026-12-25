@@ -6,12 +6,24 @@
  "lugar": "Fica dentro de Matemática porque depende de cálculo, ou seja, de derivadas e gradientes, para encontrar pontos ótimos.",
  "patente": 4,
  "motivo": "É a ideia por trás do treino de modelos, mais para compreender do que para calcular.",
- "frase": "Procura do mínimo ou máximo de uma função, base do treino de modelos de IA.",
+ "frase": "Otimização é procurar o valor que torna uma função a menor ou a maior possível, como o menor erro ou o maior lucro.",
  "explicacao": [
-  "Otimização procura o valor que minimiza ou maximiza uma função. Em funções convexas, qualquer mínimo local é também global, o que torna o problema mais fácil. Em funções côncavas, o análogo vale para máximos.",
-  "Os métodos principais são o gradiente descendente, que anda contra o gradiente, o método de Newton-Raphson, que usa a curvatura, e os multiplicadores de Lagrange, que tratam de restrições. Eles são aplicados em aprendizado de máquina para ajustar parâmetros."
+  "Otimizar pede três coisas: o que se pode mudar, aqui o preço; a função que mede o resultado, o lucro; e as restrições, como o teto. Minimizar um erro é o mesmo problema de cabeça para baixo.",
+  "A derivada diz para que lado melhorar. O gradiente descendente dá pequenos passos contra ela para minimizar; para maximizar, anda a favor. O método de Newton-Raphson usa também a curvatura e, neste lucro em forma de parábola, chega a 6 em um só passo.",
+  "O formato da função decide a confiança. Numa função côncava, como este lucro, um máximo local é o máximo de todos. Numa convexa, o mesmo vale para o mínimo. Com vários morros e vales, o método pode parar no errado.",
+  "Restrições de igualdade se tratam com multiplicadores de Lagrange. Tetos e pisos usam uma extensão deles. Quando há dois objetivos que brigam, não existe um único melhor, e sim um conjunto de escolhas."
  ],
- "exemplo": "A função f(x) = (x - 2)^2 é mínima em x = 2, onde vale 0.",
+ "exemplo": {
+  "cena": "Cada copo custa 2 reais. A cafeteria vende 200 menos 20 vezes o preço, em copos por dia. Números inventados para o exemplo.",
+  "passos": [
+   "A função a maximizar é o lucro: (preço - 2) vezes (200 - 20 vezes preço). A 4 reais, dá 240 reais por dia.",
+   "A derivada do lucro, 240 menos 40 vezes o preço, vale 80 em 4 reais. É positiva, então vale subir o preço.",
+   "A derivada zera em 6 reais. Lá o lucro é 4 vezes 80, ou 320 reais.",
+   "O dono impõe um teto de 5 reais. O lucro ainda subia em 5, então o melhor permitido é a própria borda: 300 reais.",
+   "Depois ele quer também mais clientes. A 5 reais lucra 300 e vende 100 copos; a 4, lucra 240 e vende 120: agora há uma escolha."
+  ]
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +31,51 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "problema": "Uma cafeteria escolhe o preço do copo no chute. Cobrando 4 reais, vende muito e ganha pouco por copo. Cobrando 8, ganha muito por copo e quase não vende. Ninguém sabe onde está o melhor ponto.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Lucro por dia conforme o preço do copo",
+   "unidade": " reais",
+   "itens": [
+    [
+     "4 reais",
+     240
+    ],
+    [
+     "5 reais",
+     300
+    ],
+    [
+     "6 reais",
+     320
+    ],
+    [
+     "7 reais",
+     300
+    ],
+    [
+     "8 reais",
+     240
+    ]
+   ],
+   "max": 320,
+   "nota": "Conta: (preço - 2) vezes (200 - 20 vezes preço). Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "m-grad": "o caminho quando não dá para resolver direto: andar aos poucos contra a derivada até o erro parar de cair",
+  "m-multiobj": "entra quando lucro e número de clientes puxam para lados diferentes e é preciso escolher o que ceder"
+ },
+ "erros": [
+  "Otimizar a função errada: o preço de maior lucro não é o que atrai mais clientes.",
+  "Parar no primeiro máximo ou mínimo local de uma função com vários e tratá-lo como o melhor de todos.",
+  "Esquecer a restrição e entregar uma resposta que não pode ser usada."
+ ],
+ "comecar": "Escreva o que você pode mudar, a conta que mede o resultado e os limites que não pode passar. Sem os três, não há o que otimizar.",
+ "desafio": {
+  "pergunta": "Sem o teto, o custo do copo sobe de 2 para 4 reais e o preço está em 6. Vale mudar o preço para lucrar mais?",
+  "resposta": "Sim, subir. A derivada passa a ser 280 menos 40 vezes o preço, ou 40 em 6 reais. Ela zera em 7: lucro de 180, contra 160 em 6. Em troca, vendem-se 60 copos em vez de 80."
  }
 }

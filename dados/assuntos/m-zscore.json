@@ -6,16 +6,50 @@
  "lugar": "É uma medida estatística, feita com média e desvio padrão.",
  "patente": 3,
  "motivo": "Põe métricas de escalas diferentes na mesma régua. A conta é só tirar a média e dividir pelo desvio.",
- "frase": "Transformação que centraliza uma variável na média e a escala pelo desvio padrão.",
+ "frase": "Z-score diz quantos desvios padrão um valor está acima ou abaixo da média do seu grupo.",
  "explicacao": [
-  "A normalização por z-score calcula z = (x - media) / desvio padrão. O resultado tem média zero e desvio padrão um. É uma transformação linear afim: translada e escala os valores sem mudar a forma da distribuição.",
-  "Assim, métricas de naturezas diferentes ficam comparáveis, e a soma ponderada delas passa a ter sentido. A transformação é aplicada a cada métrica separadamente, usando a média e o desvio daquela métrica."
+  "A conta é z = (x - média) / desvio padrão, feita com a média e o desvio de cada métrica. O grupo passa a ter média zero e desvio um.",
+  "É só deslocar e mudar a escala, então o formato da distribuição não muda. Como o resultado não tem unidade, métricas diferentes podem ser somadas. Se menor é melhor, como tempo, troque o sinal antes."
  ],
- "exemplo": "Com média 20 e desvio padrão 5, o valor 30 vira z = (30 - 20) / 5 = 2.",
+ "exemplo": "Pontos têm média 1.000 e desvio 200; tempo, média 50 s e desvio 5. Ana faz 1.300 em 55 s: z de 1,5 e -1, soma 0,5. Beto faz 1.100 em 40 s: z de 0,5 e +2, soma 2,5. Beto vence. Números inventados.",
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
    18
   ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os dois jogadores na mesma régua",
+   "colunas": [
+    [
+     "Ana",
+     [
+      "pontos: (1.300 - 1.000) / 200 = 1,5",
+      "tempo: -(55 - 50) / 5 = -1",
+      "soma: 0,5"
+     ]
+    ],
+    [
+     "Beto",
+     [
+      "pontos: (1.100 - 1.000) / 200 = 0,5",
+      "tempo: -(40 - 50) / 5 = 2",
+      "soma: 2,5"
+     ]
+    ]
+   ],
+   "nota": "No tempo o sinal é invertido, porque menor é melhor."
+  }
+ ],
+ "erros": [
+  "Somar valores brutos: pontos na casa dos mil escondem segundos na casa das dezenas.",
+  "Achar que o z-score torna os dados normais. Ele não muda o formato, e valores extremos distorcem média e desvio."
+ ],
+ "desafio": {
+  "pergunta": "Se o desvio do tempo fosse 20 s em vez de 5 s, Beto ainda venceria Ana?",
+  "resposta": "Não. O tempo de Ana vira -0,25 e a soma 1,25. O de Beto vira 0,5 e a soma 1,0. Com tempos mais espalhados, cada segundo de vantagem vale menos, e os pontos decidem."
  }
 }

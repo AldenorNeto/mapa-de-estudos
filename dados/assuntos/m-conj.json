@@ -6,12 +6,21 @@
  "lugar": "É o outro pilar dos fundamentos: define como agrupar coisas e relacionar os grupos.",
  "patente": 2,
  "motivo": "Aparece em consultas SQL, onde a intuição basta.",
- "frase": "Estudo de coleções de elementos e das operações entre elas.",
+ "padrao": true,
+ "frase": "Teoria dos conjuntos é o estudo de coleções de elementos e das operações que juntam, cruzam ou separam essas coleções.",
  "explicacao": [
-  "A teoria dos conjuntos básica define união, interseção e diferença, que aparecem em consultas e filtros de dados.",
-  "Relações de ordem e de equivalência classificam os elementos, por comparação ou por agrupamento."
+  "Um conjunto é uma coleção sem repetição. A união reúne quem está em pelo menos um dos dois. A interseção fica só com quem está nos dois. A diferença A menos B fica com quem está em A e não está em B, por isso a ordem importa.",
+  "Consultas e filtros de dados fazem essas operações o tempo todo. Há também relações entre os elementos: as de ordem comparam, como quem comprou mais, e as de equivalência agrupam, como quem mora na mesma cidade."
  ],
- "exemplo": "Os clientes que compraram e também avaliaram são a interseção de dois conjuntos.",
+ "exemplo": "Compraram os clientes {1, 2, 3, 4} e avaliaram {3, 4, 5}. União: {1, 2, 3, 4, 5}. Interseção: {3, 4}. Compraram menos avaliaram: {1, 2}.",
+ "erros": [
+  "Somar os tamanhos para contar a união: 4 + 3 dá 7, mas há 5 clientes, porque 3 e 4 apareceriam duas vezes.",
+  "Trocar a ordem na diferença: avaliaram menos compraram é {5}, outro grupo."
+ ],
+ "desafio": {
+  "pergunta": "A loja quer mandar um cupom a quem fez só uma das duas coisas: comprou ou avaliou, mas não as duas. Quem recebe?",
+  "resposta": "Os clientes 1, 2 e 5. É a união menos a interseção: {1, 2, 3, 4, 5} sem {3, 4}. Só a diferença compraram menos avaliaram deixaria o 5 de fora."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

@@ -6,12 +6,77 @@
  "lugar": "É a parte da matemática que estabelece como afirmar, provar e agrupar. As outras áreas são construídas sobre ela.",
  "patente": 2,
  "motivo": "É teoria de fundo, longe do trabalho diário.",
- "frase": "Lógica e conjuntos, as ideias sobre as quais o resto da matemática é construído.",
+ "padrao": true,
+ "frase": "Fundamentos da matemática são a lógica e os conjuntos: como afirmar, provar e agrupar coisas sem ambiguidade.",
+ "problema": "Uma escola quer avisar quem não está com tudo em dia: pagamento e documento. Alguém programa o filtro como não pagou e não entregou. Três alunos com uma pendência ficam sem aviso, e ninguém percebe.",
  "explicacao": [
-  "Fundamentos reúnem as ideias sobre as quais o resto da matemática é construído: a lógica, que diz o que é uma prova válida, e a teoria dos conjuntos, que diz como agrupar coisas. Sem elas, fica difícil entender por que um algoritmo funciona.",
-  "As duas se combinam: uma condição lógica define um conjunto, e operações com conjuntos equivalem a operações lógicas."
+  "A lógica diz o que cada condição significa. Negar \"pagou e entregou\" não é negar cada parte e manter o E. A negação troca E por OU, e OU por E. Essa regra se chama lei de De Morgan.",
+  "Os conjuntos mostram o mesmo por outro lado. Cada condição define um grupo de alunos. O E é a interseção, o OU é a união e o NÃO é o complemento, quem ficou de fora. Contar os grupos confere se a condição está certa.",
+  "As duas ideias se apoiam e sustentam o resto: para dizer sobre quem uma regra vale, usa-se um conjunto, e para justificar que ela vale, usa-se a lógica."
  ],
- "exemplo": "Um if que verifica se um número é par usa lógica, e a expressão x % 2 == 0 usa aritmética modular.",
+ "exemplo": {
+  "cena": "São 10 alunos. Pagaram 7, entregaram o documento 6, e 5 fizeram as duas coisas. A escola quer avisar todos os que têm alguma pendência.",
+  "passos": [
+   "A equipe escreve em frase o que quer: avisar quem não (pagou e entregou).",
+   "Separa os grupos: 5 completos, 2 que só pagaram, 1 que só entregou e 2 que não fizeram nada. A soma dá 10.",
+   "O filtro não pagou E não entregou pega só os 2 que não fizeram nada.",
+   "Negar um E vira OU. O filtro não pagou OU não entregou pega 2 + 1 + 2 = 5 alunos."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Onde o filtro com E acerta e onde erra",
+   "linhas": [
+    "Pagou",
+    "Não pagou"
+   ],
+   "colunas": [
+    "Entregou",
+    "Não entregou"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "5 sem aviso",
+      "estão completos"
+     ],
+     [
+      "erro",
+      "2 esquecidos",
+      "falta o documento"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "1 esquecido",
+      "falta pagar"
+     ],
+     [
+      "certo",
+      "2 avisados",
+      "falta tudo"
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "m-logica": "diz o que cada condição afirma e como provar que uma regra vale sempre, como a troca de E por OU na negação",
+  "m-conj": "mostra quem cai em cada condição, e a contagem dos grupos revela quem o filtro deixou de fora"
+ },
+ "erros": [
+  "Negar um E mantendo o E, como se \"não (pagou e entregou)\" fosse \"não pagou e não entregou\".",
+  "Testar a condição só com quem está em tudo ou em nada, e não ver os casos pela metade."
+ ],
+ "comecar": "Antes de programar uma condição composta, escreva a frase em português e monte a tabela das quatro combinações. Marque em cada uma se o resultado esperado é sim ou não.",
+ "desafio": {
+  "pergunta": "Agora a escola quer ligar só para quem fez exatamente uma das duas coisas. Qual condição usar, e quantos alunos recebem a ligação?",
+  "resposta": "(Pagou E não entregou) OU (não pagou E entregou). São 2 + 1 = 3 alunos. Um OU entre não pagou e não entregou chamaria 5, incluindo os 2 que não fizeram nada."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,23 @@
  "lugar": "A entropia é calculada a partir de uma distribuição de probabilidade. Não é uma estrutura discreta, como um grafo.",
  "patente": 3,
  "motivo": "Aparece em funções de custo, quase sempre escondida na biblioteca.",
- "frase": "Medida da incerteza média de uma fonte, dada pela soma de p log2 p.",
+ "frase": "Entropia mede a incerteza média sobre a próxima mensagem de uma fonte, em bits.",
  "explicacao": [
-  "Na teoria da informação, a entropia de Shannon é H(X) = - soma de p(xi) * log2 p(xi). Ela mede a quantidade média de informação de uma mensagem, ou o grau de incerteza sobre o conteúdo de uma fonte.",
-  "Entropia alta significa mensagens imprevisíveis, como dados comprimidos ou senhas fortes. Entropia baixa significa mensagens previsíveis, com redundância e padrões repetidos."
+  "Um estado raro traz mais informação que um esperado: a surpresa de um resultado é log2 de 1 sobre a chance. A entropia é a surpresa média: H = - soma de p vezes log2 p.",
+  "Ela é máxima quando todos os resultados têm a mesma chance, aqui 2 bits, e zero quando um é certo. Quanto mais previsível a fonte, mais redundância há e mais dá para comprimir.",
+  "A entropia é o limite, e um código é o jeito de chegar perto. Huffman monta esse código a partir das chances. Ele usa bits inteiros por estado, por isso parou em 1,5 e não em 1,36.",
+  "Se o código foi pensado para chances erradas, sobra desperdício. Os 2 bits fixos supõem estados iguais, e o excesso médio de 0,64 bit é a divergência KL entre o real e o suposto."
  ],
- "exemplo": "Uma moeda justa tem entropia de 1 bit. Uma moeda que cai cara em 90% das vezes tem cerca de 0,47 bit.",
+ "exemplo": {
+  "cena": "Há quatro estados: rodando, parada, ajuste e falha. Rodando sai em 70% das vezes e os outros em 10% cada. Números inventados para o exemplo.",
+  "passos": [
+   "Com quatro códigos de mesmo tamanho, cada mensagem gasta 2 bits, seja qual for o estado.",
+   "A entropia soma, para cada estado, a chance vezes o logaritmo na base 2 de 1 sobre a chance. Dá cerca de 1,36 bit.",
+   "A equipe usa códigos curtos no comum: 0 para rodando, 10, 110 e 111 para os outros. A média cai para 1,5 bit.",
+   "O ganho veio de 2 para 1,5, ou um quarto a menos. Se cada leitura for independente, nenhum código sem perda fica abaixo de 1,36 em média."
+  ]
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +30,43 @@
    18
   ],
   "exemploDaIA": true
+ },
+ "problema": "Uma máquina envia seu estado a cada segundo usando 2 bits fixos, numa rede paga por byte. Quase sempre o estado é o mesmo. A equipe não sabe se dá para economizar, nem até onde.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Bits por mensagem da máquina",
+   "unidade": " bits",
+   "max": 2,
+   "itens": [
+    [
+     "Código fixo",
+     2
+    ],
+    [
+     "Huffman",
+     1.5
+    ],
+    [
+     "Limite (entropia)",
+     1.36
+    ]
+   ],
+   "nota": "Média com 70% rodando e 10% em cada um dos outros três estados."
+  }
+ ],
+ "partes": {
+  "m-kl": "mede o que se perde ao supor chances erradas, como o código fixo que trata os quatro estados como iguais",
+  "m-huff": "o método que transforma as chances dos estados em códigos curtos para os comuns"
+ },
+ "erros": [
+  "Achar que entropia alta quer dizer mais conteúdo útil. Ela mede imprevisibilidade, não valor.",
+  "Calcular com chances de um dia atípico e esperar o mesmo ganho todo dia.",
+  "Esperar que um código por mensagem chegue sempre ao limite. Cada código usa pelo menos 1 bit."
+ ],
+ "comecar": "Conte quantas vezes cada mensagem aparece num período comum e calcule a entropia. Se ela ficar perto do que você já gasta, não vale mudar o formato.",
+ "desafio": {
+  "pergunta": "A máquina melhora e roda em 97% das vezes, com 1% para cada um dos outros. O código 0, 10, 110, 111 basta?",
+  "resposta": "Ele gasta 1,05 bit em média, mas a entropia caiu para cerca de 0,24. Nenhum código de uma mensagem por vez desce de 1 bit. Para economizar mais, envie várias leituras juntas ou só avise quando o estado mudar."
  }
 }

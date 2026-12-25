@@ -24,5 +24,104 @@
  "erros": [
   "Achar que Huffman sempre atinge a entropia. Isso só acontece com probabilidades que são potências de 1/2.",
   "Confundir com a compressão de arquivos inteiros. Huffman trabalha símbolo por símbolo, com a tabela de frequências."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A árvore que gera os códigos",
+   "nos": [
+    [
+     "raiz",
+     "passo",
+     "Total",
+     "Junta os 50% de A com os 50% do grupo B, C e D."
+    ],
+    [
+     "a",
+     "fim",
+     "A 50%",
+     "Código 0: o mais comum fica mais perto da raiz."
+    ],
+    [
+     "bcd",
+     "passo",
+     "BCD 50%",
+     "Junta B, com 25%, ao grupo C e D, com 25%."
+    ],
+    [
+     "b",
+     "fim",
+     "B 25%",
+     "Código 10: o segundo mais comum."
+    ],
+    [
+     "cd",
+     "passo",
+     "CD 25%",
+     "Primeira junção: os dois menos prováveis."
+    ],
+    [
+     "c",
+     "fim",
+     "C 12,5%",
+     "Código 110, um dos dois mais longos."
+    ],
+    [
+     "d",
+     "fim",
+     "D 12,5%",
+     "Código 111, o outro mais longo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "raiz"
+    ],
+    [
+     "a",
+     "bcd"
+    ],
+    [
+     "b",
+     "cd"
+    ],
+    [
+     "c",
+     "d"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "raiz",
+     "a",
+     "Bit 0 leva a A."
+    ],
+    [
+     "raiz",
+     "bcd",
+     "Bit 1 leva ao grupo B, C e D."
+    ],
+    [
+     "bcd",
+     "b",
+     "Depois do 1, o bit 0 leva a B."
+    ],
+    [
+     "bcd",
+     "cd",
+     "Depois do 1, o bit 1 leva ao grupo C e D."
+    ],
+    [
+     "cd",
+     "c",
+     "Depois de 11, o bit 0 leva a C."
+    ],
+    [
+     "cd",
+     "d",
+     "Depois de 11, o bit 1 leva a D."
+    ]
+   ]
+  }
  ]
 }

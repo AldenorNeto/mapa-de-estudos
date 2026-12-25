@@ -6,17 +6,25 @@
  "lugar": "Separar o valor verdadeiro do erro de medição é uma tarefa central da estatística.",
  "patente": 3,
  "motivo": "Lembra que uma diferença pequena pode ser acaso, útil ao avaliar modelos.",
- "frase": "Separar padrão real de variações aleatórias, para aprender só o que se repete.",
+ "frase": "Ruído é a parte aleatória de uma medição, que faz o mesmo valor verdadeiro aparecer diferente a cada vez.",
  "explicacao": [
-  "Em uma medição, o valor observado é o valor verdadeiro mais um erro aleatório: f obs = f verdadeiro + epsilon, com epsilon de média zero e variância sigma^2. O objetivo do aprendizado é estimar o valor verdadeiro esperado, e não o resultado de sorte de um momento.",
-  "Há ruído útil e ruído ruim. O jitter e a exploração são ruídos intencionais, que ajudam a descobrir novidades. Medições imperfeitas e variações do ambiente são ruídos a filtrar.",
-  "Na prática, um agente que acerta uma vez provavelmente teve sorte, enquanto quem acerta de forma consistente tem um padrão de fato."
+  "O valor observado é o verdadeiro mais um erro aleatório, de média zero e variância sigma ao quadrado. O que interessa é o valor verdadeiro esperado, não a sorte de uma tentativa. Repetir a medição e tirar a média reduz o erro.",
+  "Nem todo ruído atrapalha. O jitter, um atraso sorteado antes de repetir um pedido, e a exploração de um agente são aleatoriedade de propósito. Ruído de sensor ou do ambiente é o que se quer filtrar."
  ],
- "exemplo": "Um agente que vence uma partida por sorte não deve ser tratado como melhor; um agente que vence dez partidas seguidas indica um padrão de fato.",
+ "exemplo": "Dois robôs de jogo têm a mesma habilidade. Numa partida, um vence e o outro perde. Quem olha só essa partida conclui que o vencedor é melhor, mas foi sorte. Vencer 10 seguidas contra um igual é raro: 1 chance em 1.024.",
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
    18
   ]
+ },
+ "erros": [
+  "Promover a versão nova por uma vitória ou uma diferença de um ou dois pontos.",
+  "Testar mil agentes e celebrar o que venceu dez seguidas: com tantas tentativas, é provável que algum consiga só por sorte."
+ ],
+ "desafio": {
+  "pergunta": "A versão nova venceu 6 de 10 partidas contra a antiga. Vale trocar?",
+  "resposta": "Ainda não. Uma versão idêntica à antiga faria 6 ou mais vitórias em cerca de 38% das vezes. Jogue muito mais partidas e veja se a vantagem continua antes de decidir."
  }
 }

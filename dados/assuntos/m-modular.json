@@ -6,12 +6,110 @@
  "lugar": "É um tema da teoria dos números, porque trabalha só com inteiros e com os restos da divisão entre eles.",
  "patente": 2,
  "motivo": "Explica Diffie-Hellman e RSA por dentro, sem uso direto.",
- "frase": "Aritmética de restos, que se repete em ciclos e sustenta criptografia e hashes.",
+ "padrao": true,
+ "frase": "Aritmética modular é fazer contas com restos de divisão: os números dão a volta e recomeçam, como as horas de um relógio.",
+ "problema": "Duas pessoas precisam combinar uma chave secreta, mas tudo o que trocam pode ser lido por um terceiro. Se enviarem a chave pela rede, quem escuta fica com ela.",
  "explicacao": [
-  "Aritmética modular trabalha com o resto da divisão. Escrever a mod n significa o resto de a dividido por n, e o resultado sempre fica entre 0 e n menos 1. Assim, os números dão a volta como se estivessem em um relógio.",
-  "A operação x^y mod z é chamada de exponenciação modular. Ela é calculada por algoritmos rápidos que nunca montam o número inteiro x^y, porque ele seria gigantesco para chaves de 2048 bits. Essa dificuldade é a base de protocolos como Diffie-Hellman e RSA, cuja segurança depende de ser muito difícil inverter essa operação."
+  "A conta a mod n é o resto de a dividido por n, sempre entre 0 e n menos 1. Por exemplo, 5 ao quadrado é 25, e 25 mod 23 é 2. Os números nunca crescem além de n.",
+  "As duas chegam ao mesmo 2 porque ambas calculam 5 elevado a 6 vezes 15, só que em ordens diferentes. Essa troca se chama Diffie-Hellman.",
+  "Quem escuta vê 23, 5, 8 e 19. Para achar a chave pelo caminho conhecido, precisa descobrir um dos segredos. Calcular a potência é rápido; voltar ao expoente, com números enormes, é caro demais.",
+  "A mesma aritmética aparece no RSA, que se apoia na dificuldade de separar um número grande em seus dois primos, e nas tabelas hash, onde o resto escolhe a posição."
  ],
- "exemplo": "Em aritmética modular 7, 23 mod 7 vale 2, porque 23 = 3 * 7 + 2.",
+ "exemplo": {
+  "cena": "As duas combinam em público o primo 23 e a base 5. A pessoa A escolhe o segredo 6, e a pessoa B escolhe o segredo 15. Os números são pequenos só para a conta caber.",
+  "passos": [
+   "A calcula 5 elevado a 6, módulo 23, e envia o resultado 8.",
+   "B calcula 5 elevado a 15, módulo 23, e envia o resultado 19.",
+   "A calcula 19 elevado a 6, módulo 23, e obtém 2.",
+   "B calcula 8 elevado a 15, módulo 23, e também obtém 2. Essa é a chave, que nunca passou pela rede."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que passa pela rede",
+   "nos": [
+    [
+     "a",
+     "pessoa",
+     "Pessoa A",
+     "Guarda o segredo 6 e calcula a chave com o 19."
+    ],
+    [
+     "rede",
+     "passo",
+     "Rede",
+     "Leva os números públicos. Qualquer um pode lê-los."
+    ],
+    [
+     "olho",
+     "pessoa",
+     "Quem escuta",
+     "Copia tudo o que passa, mas não conhece os segredos."
+    ],
+    [
+     "b",
+     "pessoa",
+     "Pessoa B",
+     "Guarda o segredo 15 e calcula a chave com o 8."
+    ]
+   ],
+   "fileiras": [
+    [
+     "a"
+    ],
+    [
+     "rede",
+     "olho"
+    ],
+    [
+     "b"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "a",
+     "rede",
+     "A envia o resultado 8."
+    ],
+    [
+     "rede",
+     "b",
+     "B recebe o resultado 8 de A."
+    ],
+    [
+     "b",
+     "rede",
+     "B envia o resultado 19."
+    ],
+    [
+     "rede",
+     "a",
+     "A recebe o resultado 19 de B."
+    ],
+    [
+     "rede",
+     "olho",
+     "Vê 23, 5, 8 e 19, mas não a chave 2.",
+     "dado"
+    ]
+   ],
+   "nota": "Números pequenos, inventados para a conta caber."
+  }
+ ],
+ "partes": {
+  "s-modexp": "faz a ida: cada pessoa calcula depressa a potência com resto, mesmo com números enormes",
+  "s-logd": "é a volta que o terceiro teria de fazer para achar um segredo, e o custo dela protege a chave"
+ },
+ "erros": [
+  "Usar primo pequeno: com 23, basta testar os expoentes um a um.",
+  "Achar que a troca diz com quem você fala: sem autenticação, um intermediário pode combinar uma chave com cada lado."
+ ],
+ "comecar": "Calcule à mão alguns restos, como 25 mod 23, e refaça a troca com outros segredos. Em sistema real, não implemente: use TLS ou a biblioteca de criptografia da linguagem.",
+ "desafio": {
+  "pergunta": "Um colega quer levar essa troca à produção com os mesmos 23 e 5, dizendo que os segredos 6 e 15 nunca saem das máquinas. Você aprova?",
+  "resposta": "Não. Quem escuta testa no máximo 22 expoentes até achar o que dá 8 e calcula a chave. Use um grupo padrão grande, por biblioteca, com autenticação."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

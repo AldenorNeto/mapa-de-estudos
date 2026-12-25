@@ -6,13 +6,13 @@
  "lugar": "Fica dentro de Otimização porque é um dos métodos de otimização, o mais usado para treinar redes neurais.",
  "patente": 4,
  "motivo": "Explica como os pesos melhoram passo a passo, sem precisar implementar.",
- "frase": "Ajuste repetido de parâmetros na direção oposta ao gradiente, para reduzir o erro.",
+ "frase": "Ajuste repetido de parâmetros em pequenos passos, no sentido contrário ao gradiente, para reduzir o erro.",
  "explicacao": [
-  "Gradiente descendente é um método iterativo que atualiza os parâmetros em pequenos passos. Em cada passo, o valor anterior é subtraído da taxa de aprendizado vezes o gradiente, que aponta para onde a função mais cresce.",
-  "Como o movimento é contra o gradiente, o método desce a superfície do erro. O tamanho do passo define a velocidade e o risco de passar do ponto ideal. Variantes como Adam e RMSProp guardam memória dos gradientes anteriores e ajustam o passo de cada parâmetro.",
-  "O otimizador aprende a ajustar pesos e vieses em etapas sucessivas."
+  "O gradiente é a derivada do erro em cada parâmetro e aponta para onde o erro mais cresce. Por isso cada passo faz: novo valor = valor antigo menos taxa de aprendizado vezes gradiente.",
+  "A taxa de aprendizado define o tamanho do passo. Pequena demais, demora. Grande demais, passa do ponto e o erro aumenta. Variantes como Adam e RMSProp guardam memória de gradientes anteriores e ajustam o passo de cada parâmetro."
  ],
- "exemplo": "Para f(x) = x^2, em x = 3 o gradiente é 6; com passo 0,1 o novo valor é 3 - 0,1 * 6 = 2,4.",
+ "exemplo": "Um modelo prevê minutos de entrega como w vezes a distância. Um registro diz 4 km em 12 minutos. O erro é (4w - 12) ao quadrado. Com w = 1, erro 64 e gradiente -64. Taxa 0,02: w vira 2,28 e o erro cai para 8,29.",
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,38 @@
    21
   ],
   "exemploDaIA": true
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo registro com duas taxas, partindo de w = 1",
+   "colunas": [
+    [
+     "Taxa 0,02",
+     [
+      "passo 1: w = 2,28, erro 8,29",
+      "passo 2: w = 2,74, erro 1,07",
+      "chega perto de w = 3"
+     ]
+    ],
+    [
+     "Taxa 0,07",
+     [
+      "passo 1: w = 5,48, erro 98,41",
+      "passo 2: w = -0,08, erro 151,31",
+      "salta por cima de 3 e se afasta"
+     ]
+    ]
+   ],
+   "nota": "Gradiente: 8 vezes (4w - 12). Cada passo: w menos taxa vezes gradiente."
+  }
+ ],
+ "erros": [
+  "Achar que taxa maior só acelera. Acima de um limite, o erro cresce a cada passo.",
+  "Achar que o método sempre acha o melhor valor. Em erros com vários vales, pode parar num que não é o mais baixo."
+ ],
+ "desafio": {
+  "pergunta": "O registro passa a ser 8 km em 24 minutos. Mantendo w = 1 e taxa 0,02, o erro ainda cai no primeiro passo?",
+  "resposta": "Não. O gradiente vira -256 e w salta para 6,12: o erro sobe de 256 para 623. Com entradas maiores, reduza a taxa ou normalize os dados. Com 0,005, w vira 2,28 e o erro cai para 33,18."
  }
 }

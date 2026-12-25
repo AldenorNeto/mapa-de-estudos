@@ -6,12 +6,13 @@
  "lugar": "Fica dentro de Probabilidade porque é a forma de descrever o comportamento de uma variável aleatória.",
  "patente": 3,
  "motivo": "Ajuda a interpretar dados e sorteios, como apoio.",
- "frase": "Modelos que descrevem como os valores de uma variável aleatória se espalham.",
+ "frase": "Uma distribuição de probabilidade diz quais valores uma variável aleatória pode assumir e com que chance.",
  "explicacao": [
-  "Uma distribuição de probabilidade diz quais valores uma variável aleatória assume e com que chance. A distribuição de Bernoulli cobre um único teste com dois resultados, como cara ou coroa. A Gaussiana, ou normal, tem forma de sino, com média e desvio padrão.",
-  "Os modelos são escolhidos conforme o tipo de dado. Contagens costumam seguir outras distribuições, e medidas com muitas pequenas causas tendem a se parecer com a normal."
+  "O tipo de dado indica o modelo. Uma pergunta de sim ou não é Bernoulli, com um só número p. Contagens independentes por intervalo, em ritmo constante, costumam seguir a Poisson.",
+  "A normal, ou gaussiana, tem forma de sino, descrita por média e desvio padrão. Cerca de 68% dos valores ficam a até um desvio da média e 95% a até dois. Muitas pequenas causas somadas tendem a ela."
  ],
- "exemplo": "Uma moeda com chance de 0,3 de dar cara segue uma distribuição de Bernoulli com p = 0,3.",
+ "exemplo": "Uma pizzaria leva em média 20 minutos, com desvio de 5. Se os tempos forem normais, cerca de 95% ficam entre 10 e 30 minutos, e só uns 2% passam de 30. Números inventados para o exemplo.",
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,42 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três perguntas da pizzaria, três modelos",
+   "colunas": [
+    [
+     "Bernoulli",
+     [
+      "este pedido atrasou?",
+      "valores: sim ou não"
+     ]
+    ],
+    [
+     "Poisson",
+     [
+      "quantos pedidos em uma hora?",
+      "valores: 0, 1, 2, 3..."
+     ]
+    ],
+    [
+     "Normal",
+     [
+      "quantos minutos levou?",
+      "valores: contínuos, em sino"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Supor que todo dado é normal. Tempos de espera costumam ter cauda longa para um lado.",
+  "Usar só a média: duas pizzarias com média de 20 minutos podem atrasar em quantidades bem diferentes."
+ ],
+ "desafio": {
+  "pergunta": "No mês, vários pedidos levaram 60 minutos, com média 20 e desvio 5. Ainda dá para prometer prazo usando a normal?",
+  "resposta": "Não. Sessenta minutos está a oito desvios da média, algo que a normal praticamente nunca produz. Olhe o histograma real e prometa o prazo pelo percentil observado, como o que cobre 95% dos pedidos."
  }
 }

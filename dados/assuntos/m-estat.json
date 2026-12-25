@@ -6,15 +6,93 @@
  "lugar": "É uma área da matemática, vizinha da probabilidade.",
  "patente": 3,
  "motivo": "Faz falta ao comparar resultados de evals. Fica no 3 por ser base geral.",
- "frase": "Tirar conclusões a partir de dados e amostras.",
+ "frase": "Estatística é tirar conclusões sobre um todo a partir de uma amostra de dados, dizendo o quanto se pode errar.",
  "explicacao": [
-  "A probabilidade parte de um modelo e calcula a chance dos resultados. A estatística faz o caminho contrário: parte dos dados observados e tenta descobrir o que está por trás deles.",
-  "Média, desvio padrão e amostragem são as ferramentas básicas. O cuidado principal é não confundir sorte com padrão."
+  "A probabilidade parte de um modelo e calcula a chance dos resultados. A estatística faz o caminho contrário: parte do que se observou e tenta descobrir o que está por trás.",
+  "A amostra precisa ser sorteada e representar o uso real. A média resume o centro e o desvio padrão resume o espalhamento. Da amostra sai uma estimativa, e não o valor exato do todo.",
+  "A margem diz quanto a estimativa pode variar por sorte. Para acertos independentes, a da diferença é 1,96 vezes a raiz de 0,8 x 0,2/n mais 0,84 x 0,16/n. Ela encolhe com a raiz de n.",
+  "Passar da margem indica diferença que o acaso dificilmente explica. Não diz por si só que a troca foi a causa, nem que o ganho vale o custo."
  ],
- "exemplo": "Medir a altura de 200 pessoas para estimar a média de uma cidade inteira.",
+ "exemplo": {
+  "cena": "O time quer saber se o atendente novo é melhor no uso real, e não só nas perguntas sorteadas. Números inventados para o exemplo.",
+  "passos": [
+   "Sorteia perguntas do histórico real, separadas para cada versão, e conta os acertos: 80% contra 84%.",
+   "Calcula a margem da diferença, com 95% de confiança: cerca de 11 pontos, para mais ou para menos.",
+   "Como 4 pontos é menor que a margem, a diferença pode ser acaso, e o time não anuncia nada.",
+   "Repete com 1.000 perguntas por versão e obtém de novo 80% e 84%. A margem cai para cerca de 3,4 pontos.",
+   "Agora os 4 pontos passam da margem, e o time troca o atendente."
+  ]
+ },
+ "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
+ },
+ "problema": "Um time testa um atendente automático novo. Em 100 perguntas, o antigo acerta 80 e o novo, noutras 100, acerta 84. Alguém anuncia 4 pontos de melhora, mas pode ser só o sorteio das perguntas.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Margem da diferença entre 80% e 84%, em pontos",
+   "max": 12,
+   "itens": [
+    [
+     "Diferença observada",
+     4
+    ],
+    [
+     "Margem com 100 perguntas",
+     10.6
+    ],
+    [
+     "Margem com 1.000 perguntas",
+     3.4
+    ]
+   ],
+   "nota": "Margem de 95%, pela aproximação normal para duas amostras independentes."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Antes de anunciar uma melhora",
+   "passos": [
+    [
+     "passo",
+     "Sortear perguntas",
+     "do uso real"
+    ],
+    [
+     "dado",
+     "Contar acertos",
+     "de cada versão"
+    ],
+    [
+     "decisao",
+     "Diferença maior que a margem?",
+     ""
+    ],
+    [
+     "fim",
+     "Só então anunciar",
+     "senão, ampliar a amostra"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-ruido": "lembra que cada medição tem sorte misturada, o que explica o 80 virar outro número num novo sorteio",
+  "m-zscore": "põe métricas como acerto e tempo de resposta na mesma escala para compará-las",
+  "m-monte": "estima a margem simulando muitos sorteios, quando não há fórmula simples",
+  "m-causal": "cobra cuidado antes de dizer que a troca causou a melhora, se outra coisa mudou junto",
+  "m-kalman": "acompanha um valor que muda no tempo, como o acerto diário, separando tendência de oscilação"
+ },
+ "erros": [
+  "Anunciar vencedor por uma diferença menor que a margem.",
+  "Testar só perguntas fáceis ou escolhidas à mão e concluir sobre o uso real.",
+  "Achar que uma amostra enorme corrige uma amostra mal sorteada."
+ ],
+ "comecar": "Escreva o que quer concluir, sorteie a amostra do uso real e calcule a margem antes de comparar. Decida desde já qual diferença mudaria a sua ação.",
+ "desafio": {
+  "pergunta": "Com 1.000 perguntas por versão, o antigo acerta 80% e o novo 81%. Vale trocar por causa do acerto?",
+  "resposta": "Não por isso. A margem fica perto de 3,5 pontos e a diferença é de 1. Se 1 ponto importar, é preciso bem mais perguntas; se não importar, decida por custo ou rapidez."
  }
 }

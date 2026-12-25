@@ -5,13 +5,77 @@
  "ordem": 2,
  "lugar": "É uma área própria da matemática, a que estuda os números inteiros.",
  "patente": 2,
- "motivo": "Serve à criptografia, que você usa pronta.",
- "frase": "Estudo dos números inteiros, como divisibilidade, primos e restos.",
+ "motivo": "Serve a dígitos verificadores e à criptografia, que você costuma usar prontos.",
+ "padrao": true,
+ "frase": "Teoria dos números é o estudo dos números inteiros: quem divide quem, quais são primos e que resto sobra em cada divisão.",
+ "problema": "Um estoque digita códigos de 4 algarismos à mão. Alguém troca 4729 por 4279, o sistema aceita, e a caixa vai para o lugar errado.",
  "explicacao": [
-  "A teoria dos números estuda os inteiros. Os assuntos centrais são divisibilidade, números primos e aritmética com restos.",
-  "Ela parece abstrata, mas sustenta boa parte da criptografia: RSA e Diffie-Hellman dependem de contas com primos grandes que são fáceis de fazer e difíceis de desfazer."
+  "O verificador é o resto de uma divisão, e o erro só aparece se mudar esse resto. Na soma simples, a ordem não conta, então inverter vizinhos não muda nada.",
+  "Os pesos fazem a posição contar. Com 10, porém, há produtos que somem: mudar o primeiro algarismo em 2 altera a soma em 10, e o resto fica igual.",
+  "O 11 é primo, ou seja, só é divisível por 1 e por ele mesmo. Um produto de dois números entre 1 e 10 nunca é múltiplo de 11. Por isso trocar um algarismo ou inverter dois vizinhos sempre muda o resto.",
+  "Os mesmos temas, divisibilidade, primos e restos, sustentam a criptografia. Multiplicar dois primos grandes é rápido, mas recuperar os dois a partir do produto é muito lento."
  ],
- "exemplo": "Multiplicar dois primos grandes é rápido, mas descobrir os primos a partir do resultado é muito lento.",
+ "exemplo": {
+  "cena": "A equipe quer um quinto algarismo, o verificador, que acuse erro de digitação. Ele é calculado a partir dos quatro primeiros e conferido a cada leitura.",
+  "passos": [
+   "A primeira ideia soma os algarismos e guarda o resto por 10. Para 4729 dá 2, e para 4279 também: a inversão passa.",
+   "A segunda multiplica por pesos 5, 4, 3 e 2 antes de somar, ainda com resto por 10. Agora trocar 4729 por 6729 passa.",
+   "A terceira mantém os pesos e usa resto por 11. Para 4729 a soma é 72, resto 6. Para 4279 é 67, resto 1: erro acusado.",
+   "Como o resto por 11 pode dar 10, a equipe reserva a letra X para esse caso."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Que erro cada verificador acusa",
+   "linhas": [
+    "Soma, resto por 10",
+    "Pesos, resto por 11"
+   ],
+   "colunas": [
+    "Um algarismo errado",
+    "Vizinhos invertidos"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Acusa",
+      "a soma muda"
+     ],
+     [
+      "erro",
+      "Deixa passar",
+      "a soma é igual"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Acusa",
+      "o 11 é primo"
+     ],
+     [
+      "certo",
+      "Acusa",
+      "4279 dá resto 1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-modular": "é a conta com restos que calcula o verificador aqui e que, com primos grandes, sustenta a criptografia"
+ },
+ "erros": [
+  "Achar que qualquer divisor serve: com 10 e esses pesos, alguns erros simples passam.",
+  "Tratar o verificador como segurança: ele pega engano de digitação, não fraude, porque qualquer um refaz a conta."
+ ],
+ "comecar": "Liste os erros que as pessoas cometem ao digitar seus códigos. Teste cada um contra a regra do verificador antes de imprimir as etiquetas.",
+ "desafio": {
+  "pergunta": "A etiqueta antiga não aceita a letra X. Alguém propõe manter pesos e resto por 11, mas imprimir 0 quando o resto der 10. Você aceita?",
+  "resposta": "Não. O código 2006 dá resto 0 e o 4006 dá resto 10: os dois levariam o verificador 0, e a troca passaria. Melhor não cadastrar os códigos cujo resto é 10."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

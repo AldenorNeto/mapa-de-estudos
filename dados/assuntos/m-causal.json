@@ -24,5 +24,70 @@
  "erros": [
   "Concluir causa só porque a correlação é alta.",
   "Achar que a causalidade de Granger prova causa. Ela só mede se o passado de uma série ajuda a prever a outra."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por que sortear quem recebe o cupom",
+   "nos": [
+    [
+     "sorteio",
+     "passo",
+     "Sorteio",
+     "No experimento, é ele que escolhe quem recebe o cupom."
+    ],
+    [
+     "habito",
+     "pessoa",
+     "Já compra muito",
+     "Variável de confusão: pesa sobre quem recebe cupom e sobre quanto gasta."
+    ],
+    [
+     "cupom",
+     "dado",
+     "Recebe cupom",
+     "A intervenção que a loja quer avaliar."
+    ],
+    [
+     "gasto",
+     "fim",
+     "Gasto",
+     "O resultado medido em cada grupo de clientes."
+    ]
+   ],
+   "fileiras": [
+    [
+     "sorteio",
+     "habito"
+    ],
+    [
+     "cupom",
+     "gasto"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "habito",
+     "gasto",
+     "Quem já compra muito gasta mais, com ou sem cupom."
+    ],
+    [
+     "cupom",
+     "gasto",
+     "O efeito do cupom no gasto é o que se quer medir."
+    ],
+    [
+     "sorteio",
+     "cupom",
+     "No experimento, o sorteio decide quem recebe o cupom."
+    ],
+    [
+     "habito",
+     "cupom",
+     "Sem sorteio, o hábito influencia quem recebe cupom. O sorteio corta essa ligação.",
+     "barrada"
+    ]
+   ]
+  }
  ]
 }

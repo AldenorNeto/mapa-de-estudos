@@ -6,12 +6,21 @@
  "lugar": "Fica dentro de Vetores porque é uma operação entre dois vetores que devolve um número, não outro vetor.",
  "patente": 3,
  "motivo": "Está por trás da semelhança e da atenção, sempre calculado por biblioteca.",
- "frase": "Número que mede quanto dois vetores apontam na mesma direção.",
+ "padrao": true,
+ "frase": "O produto escalar pega dois vetores e devolve um número que diz o quanto um aponta na direção do outro.",
  "explicacao": [
-  "O produto escalar de dois vetores a e b é um número. Ele vale o tamanho de a vezes o tamanho de b vezes o cosseno do ângulo entre eles. Em coordenadas, soma-se o produto de cada componente: a . b = ax * bx + ay * by + az * bz.",
-  "Se o resultado é positivo, os vetores apontam para lados parecidos. Se é zero, são perpendiculares. Se é negativo, apontam para lados opostos. Por isso ele serve para medir similaridade e para calcular quanto da luz atinge uma superfície."
+  "Em coordenadas, multiplica-se componente por componente e soma-se. O resultado também é o tamanho de um, vezes o tamanho do outro, vezes o cosseno do ângulo entre eles.",
+  "Positivo indica direções parecidas, zero indica perpendiculares e negativo indica sentidos contrários. Como o tamanho também pesa, para comparar só a direção divide-se pelos dois tamanhos, o que dá o cosseno. A conta serve à semelhança entre textos e à luz numa superfície."
  ],
- "exemplo": "Para os vetores (1, 2) e (3, 4), o produto escalar é 1 * 3 + 2 * 4 = 11.",
+ "exemplo": "Gosto de uma pessoa por ação e romance: (4, 1). Filme A: (5, 0). Filme B: (1, 5). Escalar com A: 20 + 0 = 20. Com B: 4 + 5 = 9. A combina mais.",
+ "erros": [
+  "Ler um produto maior como mais parecido sem olhar os tamanhos: um vetor longo infla o número.",
+  "Esperar um vetor como resposta: o produto escalar devolve um único número."
+ ],
+ "desafio": {
+  "pergunta": "Entra o filme C: (10, 10). Seu escalar com o gosto (4, 1) é 50, maior que os 20 do filme A. Deve recomendar C primeiro, se o que importa é o perfil?",
+  "resposta": "Não. Dividindo pelos tamanhos, o cosseno de A é cerca de 0,97 e o de C, 0,86. C só ganha no número bruto por ter componentes grandes."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

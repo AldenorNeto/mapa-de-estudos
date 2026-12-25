@@ -12,7 +12,7 @@
   "Ela não é distância simétrica. A KL de P para Q costuma ser diferente da KL de Q para P. Se Q dá probabilidade zero a algo que P considera possível, a divergência fica infinita. Por isso, a ordem importa.",
   "A KL aparece em compressão e no treino de modelos que aproximam uma distribuição. Ela também se liga à informação mútua, a KL entre a distribuição conjunta e o produto das marginais."
  ],
- "exemplo": "A moeda real dá 50% cara e 50% coroa. Uma aproximação dá 90% cara e 10% coroa. Em bits, a KL de P para Q é 0,5 vez log2 de 0,5 sobre 0,9, mais 0,5 vez log2 de 0,5 sobre 0,1, cerca de 0,74 bit. Já a KL de Q para P dá cerca de 0,53 bit.",
+ "exemplo": "A moeda real dá 50% cara e 50% coroa. Uma aproximação dá 90% cara e 10% coroa. Em bits, a KL de P para Q é 0,5 vezes log2 de 0,5 sobre 0,9, mais 0,5 vezes log2 de 0,5 sobre 0,1, cerca de 0,74 bit. Já a KL de Q para P dá cerca de 0,53 bit.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,30 @@
  "erros": [
   "Tratar KL como distância. Ela não é simétrica e não segue a desigualdade triangular.",
   "Esquecer a ordem: KL de P para Q e KL de Q para P são valores diferentes."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A conta nos dois sentidos, resultado a resultado",
+   "colunas": [
+    [
+     "P para Q (pesa por P)",
+     [
+      "cara: 0,5 x log2(0,5/0,9) = -0,42",
+      "coroa: 0,5 x log2(0,5/0,1) = 1,16",
+      "soma: 0,74 bit"
+     ]
+    ],
+    [
+     "Q para P (pesa por Q)",
+     [
+      "cara: 0,9 x log2(0,9/0,5) = 0,76",
+      "coroa: 0,1 x log2(0,1/0,5) = -0,23",
+      "soma: 0,53 bit"
+     ]
+    ]
+   ],
+   "nota": "Uma parcela pode ser negativa, mas a soma nunca é. Valores arredondados."
+  }
  ]
 }

@@ -12,7 +12,7 @@
   "Com essas tabelas, a probabilidade conjunta de todas as variáveis é o produto das probabilidades de cada nó dados os seus pais. Quando há poucas dependências, o modelo guarda muito menos números do que uma tabela com todas as combinações.",
   "Ao observar uma evidência, o modelo recalcula a probabilidade das outras variáveis. Isso é a inferência. Em grafos grandes, a conta fica cara e usa-se aproximação. A estrutura do grafo também precisa ser definida por quem modela ou aprendida dos dados, e pode sair errada."
  ],
- "exemplo": "Uma doença atinge 1 em cada 100 pessoas, ou seja, 0,01. Um teste dá positivo em 90% dos doentes e em 5% dos saudáveis. Ao receber um resultado positivo, a chance de estar doente é 0,9 vez 0,01 dividido por (0,9 vez 0,01 mais 0,05 vez 0,99), cerca de 15%. Números de exemplo, conta feita.",
+ "exemplo": "Uma doença atinge 1 em cada 100 pessoas, ou seja, 0,01. Um teste dá positivo em 90% dos doentes e em 5% dos saudáveis. Ao receber um resultado positivo, a chance de estar doente é 0,9 vezes 0,01 dividido por (0,9 vezes 0,01 mais 0,05 vezes 0,99), cerca de 15%. Números inventados para o exemplo.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,35 @@
  "erros": [
   "Confundir a seta com causa comprovada. O grafo representa uma dependência assumida, não prova causalidade.",
   "Achar que um teste positivo quase garante a doença. Como a doença é rara, a maioria dos positivos vem de saudáveis."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada nó guarda e como se multiplica",
+   "colunas": [
+    [
+     "Nó Doença (sem pais)",
+     [
+      "doente: 0,01",
+      "saudável: 0,99"
+     ]
+    ],
+    [
+     "Nó Teste (pai: Doença)",
+     [
+      "positivo se doente: 0,9",
+      "positivo se saudável: 0,05"
+     ]
+    ],
+    [
+     "Teste positivo e...",
+     [
+      "doente: 0,01 x 0,9 = 0,009",
+      "saudável: 0,99 x 0,05 = 0,0495"
+     ]
+    ]
+   ],
+   "nota": "Dividindo 0,009 pela soma 0,0585, a chance de estar doente fica em cerca de 15%."
+  }
  ]
 }

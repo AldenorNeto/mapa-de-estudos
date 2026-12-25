@@ -6,12 +6,23 @@
  "lugar": "É uma área da matemática, a que mede a chance dos eventos.",
  "patente": 4,
  "motivo": "Ajuda a ler saídas de modelo e resultados de teste com incerteza.",
- "frase": "Medida de chance de eventos, com espaços de probabilidade e variáveis aleatórias.",
+ "frase": "Probabilidade é um número de 0 a 1 que mede a chance de algo acontecer, para decidir sem saber o resultado.",
  "explicacao": [
-  "Probabilidade atribui um número entre 0 e 1 a cada evento possível. Um espaço de probabilidade reúne todos os resultados, seus eventos e as probabilidades, que somam 1 no total.",
-  "Uma variável aleatória associa um número a cada resultado, e sua distribuição diz com que chance cada valor aparece. Esses conceitos sustentam os modelos de IA que lidam com incerteza e as simulações de eventos."
+  "O conjunto de todos os resultados, os eventos que se pode perguntar e a chance de cada um formam um espaço de probabilidade. As chances de todos os resultados somam 1.",
+  "Somar 10% cinco vezes erra porque conta mais de uma vez os casos com duas espadas. Para baús independentes, é mais simples calcular o contrário, nenhuma espada, e subtrair de 1.",
+  "O número de espadas é uma variável aleatória: um número ligado ao resultado. Sua distribuição diz a chance de cada valor, e é ela que responde perguntas como a do jogador.",
+  "Quando chega uma informação, como o dono do jogo avisar que o baú era de evento, o teorema de Bayes atualiza a chance. A entropia diz quão incerto é o resultado antes de abrir."
  ],
- "exemplo": "Num dado justo, a chance de sair 6 é 1/6, e a soma das chances dos seis resultados é 1.",
+ "exemplo": {
+  "cena": "Cada baú é independente, com 10% de chance de espada. O jogador abre cinco. Números inventados para o exemplo.",
+  "passos": [
+   "Primeiro ele lista o que pode acontecer: em cada baú, sai espada ou não sai.",
+   "A chance de um baú não dar espada é 0,9. A de os cinco não darem é 0,9 multiplicado cinco vezes, cerca de 59%.",
+   "Então a chance de ao menos uma espada é 100% menos 59%, ou seja, cerca de 41%, e não 50%.",
+   "Contando quantas espadas saem, os cinco baús dão nenhuma em 59%, uma em 33% e duas ou mais em 8%."
+  ]
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +30,69 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "problema": "Num jogo, um baú dá uma espada rara em 10% das vezes. O jogador abre cinco baús achando que tem 50% de chance de ganhar a espada. Não ganha e conclui que o jogo trapaceia.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Espadas em cinco baús",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Nenhuma",
+     59
+    ],
+    [
+     "Uma",
+     33
+    ],
+    [
+     "Duas ou mais",
+     8
+    ]
+   ],
+   "nota": "Contas: 0,9 elevado a 5, cerca de 0,59; 5 x 0,1 x 0,9 elevado a 4, cerca de 0,33; o resto, 0,08."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Chance de ao menos uma espada",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "1 baú",
+     10
+    ],
+    [
+     "5 baús",
+     41
+    ],
+    [
+     "10 baús",
+     65
+    ],
+    [
+     "20 baús",
+     88
+    ]
+   ],
+   "nota": "100% menos 0,9 elevado ao número de baús. Nunca chega a 100%."
+  }
+ ],
+ "partes": {
+  "m-dist": "os formatos prontos para variáveis como o número de espadas, para não calcular cada caso do zero",
+  "m-bayes": "corrige a chance quando aparece uma pista, como o aviso de que o baú era de um evento especial",
+  "m-entro": "mede quanta incerteza há sobre o que vai sair do baú antes de abrir"
+ },
+ "erros": [
+  "Somar as chances de tentativas independentes como se cinco de 10% dessem 50%.",
+  "Achar que depois de várias falhas a próxima tentativa fica mais provável. Se são independentes, continua 10%.",
+  "Tratar a chance como promessa: 88% em vinte baús ainda deixa 12% sem espada."
+ ],
+ "comecar": "Escreva os resultados possíveis e a chance de cada um, e confira se somam 1. Para ao menos um sucesso, calcule o caso de nenhum e subtraia de 1.",
+ "desafio": {
+  "pergunta": "Um evento oferece 3 baús com 20% cada, no lugar de 5 baús com 10%. Qual dá mais chance de ao menos uma espada?",
+  "resposta": "Os 3 baús de 20%. A chance de nenhuma é 0,8 elevado a 3, ou 0,512, então ao menos uma é 48,8%. Com 5 de 10% eram cerca de 41%."
  }
 }

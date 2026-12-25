@@ -6,14 +6,22 @@
  "lugar": "É a operação inversa da exponenciação modular. O Diffie-Hellman depende da dificuldade dela, e por isso os dois ficam ligados, não um dentro do outro.",
  "patente": 2,
  "motivo": "É a razão de a criptografia ser difícil de quebrar, só como cultura técnica.",
- "frase": "Logaritmo discreto é achar o expoente a partir do resultado, o que é considerado difícil.",
+ "padrao": true,
+ "frase": "Logaritmo discreto é descobrir qual expoente gerou um resultado em aritmética de restos, o que é muito caro com números grandes.",
  "explicacao": [
-  "Dados g, p e o resultado A igual a g elevado a a, módulo p, o problema é descobrir o expoente a. Sem esse expoente não há como refazer a conta, e esse é o fundamento do Diffie-Hellman: o atacante vê o valor público, mas não o segredo.",
-  "Para números grandes, como primos de 2048 bits, não se conhece algoritmo eficiente. A força bruta é impraticável, e os métodos conhecidos são subexponenciais, mais rápidos que testar tudo, mas ainda caros. A segurança depende de escolher parâmetros grandes e bem formados.",
-  "A dificuldade é de custo computacional, não uma prova de impossibilidade. Computadores quânticos capazes de executar o algoritmo de Shor mudariam esse cenário, e é por isso que se fala em migração para criptografia pós-quântica."
+  "Dados a base g, o primo p e o resultado A, procura-se o a tal que g elevado a a, módulo p, dê A. Os resultados pulam sem ordem aparente, então errar por pouco não mostra para onde ir. Essa busca protege o segredo no Diffie-Hellman.",
+  "Com p grande e bem escolhido, como um grupo padrão de 2048 bits, não se conhece algoritmo eficiente em computador comum. Há métodos bem mais rápidos que testar tudo, chamados subexponenciais, mas ainda caros demais nesse tamanho.",
+  "É uma dificuldade de custo, não uma prova de impossibilidade. Um computador quântico grande, com o algoritmo de Shor, resolveria o problema. Por isso existe a criptografia pós-quântica."
  ],
- "exemplo": "Dados g igual a 5, p igual a 23 e o resultado 8, achar o expoente 6 exige testar valores até chegar a ele, o que é fácil com 23 e inviável com 2048 bits.",
- "valeConferir": "Trecho afirma que só tentar valores resolve o logaritmo, mas logo depois cita métodos subexponenciais, o que contradiz a primeira afirmação.",
+ "exemplo": "Com g = 2 e p = 29, o resultado é 18. Qual o expoente? As potências dão 2, 4, 8, 16, 3, 6, 12, 24, 19, 9, 18. São 11 tentativas.",
+ "erros": [
+  "Confundir com logaritmo comum, que cresce de forma suave e permite chegar por aproximação.",
+  "Achar que um primo grande basta: expoente secreto pequeno ou parâmetros mal formados abrem atalhos."
+ ],
+ "desafio": {
+  "pergunta": "Para ganhar velocidade, alguém usa primo de 2048 bits, mas sorteia o expoente secreto só entre 1 e 1000. É seguro?",
+  "resposta": "Não. O atacante testa os 1000 expoentes e compara cada resultado, sem precisar resolver o caso geral. O segredo tem de vir de um intervalo enorme."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
