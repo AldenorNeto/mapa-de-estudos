@@ -6,17 +6,27 @@
  "lugar": "Influência sem cargo é uma pergunta de Perguntas comportamentais, a que avalia a liderança informal.",
  "patente": 5,
  "motivo": "Convencer sem ter cargo é das habilidades mais difíceis de automatizar.",
- "frase": "Como você convence e orienta um time sem ter autoridade formal sobre ele.",
+ "padrao": true,
+ "frase": "É o pedido para contar uma vez em que você mudou o jeito de o time trabalhar sem ser chefe de ninguém.",
  "explicacao": [
-  "Essa pergunta verifica se a pessoa lidera pelo exemplo. Em times de tecnologia, muita coisa depende de quem não tem cargo de gestão: revisar código bem, documentar decisões, compartilhar conhecimento e propor padrões. A resposta deve mostrar uma ação concreta de influência e o efeito que ela teve no time.",
-  "O sinal forte é que a influência vem da consistência técnica e de argumentos bem justificados, e não do cargo. Quem responde assim transmite que sabe ouvir, aceita decisões e continua contribuindo depois que a decisão foi tomada."
+  "Muita coisa em um time depende de quem não tem cargo de gestão: revisar código com cuidado, registrar decisões, ensinar o que sabe e propor padrões. A pergunta quer ver se você faz algo disso e se os outros aderem por vontade própria.",
+  "Para montar a sua, ache um incômodo que o time tinha, o primeiro passo que você deu sozinho, como ouviu quem discordava e o que passou a ser diferente. Se só parte do time aderiu, conte assim. Se perdeu, conte que seguiu ajudando."
  ],
- "exemplo": "Passei a escrever guias de padrões de código e a revisar PRs com comentários explicativos, e o time adotou o modelo.",
+ "exemplo": "História inventada: as revisões travavam em discussões de estilo. Um desenvolvedor sem cargo de gestão escreveu um guia de uma página, pediu cortes aos colegas e passou a explicar o motivo em cada comentário. O time adotou o guia, e a discussão diminuiu.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Dizer que lidera naturalmente, sem contar uma ação que você fez.",
+  "Contar que impôs a regra e chamar a obediência de influência.",
+  "Usar \"nós\" o tempo todo e esconder qual foi a sua parte."
+ ],
+ "desafio": {
+  "pergunta": "Na história do guia, um colega experiente diz que não vai seguir uma das regras. O que mostra influência sem cargo?",
+  "resposta": "Perguntar o motivo, testar o argumento dele contra um caso real do código e mudar o guia se ele tiver razão. Levar direto ao chefe para obrigá-lo usa a autoridade de outra pessoa."
  }
 }

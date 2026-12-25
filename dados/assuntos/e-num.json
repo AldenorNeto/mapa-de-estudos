@@ -6,13 +6,21 @@
  "lugar": "Verbo e número é um princípio de Estrutura das respostas, a regra de escrever cada frase com prova.",
  "patente": 3,
  "motivo": "Troca \"sou dedicado\" por um verbo e um dado. É uma regra só, e muda como a resposta soa.",
- "frase": "Trocar adjetivos por verbos de ação seguidos de um dado concreto.",
+ "padrao": true,
+ "frase": "Trocar um adjetivo sobre você por um verbo de ação seguido de um dado que você pode explicar.",
  "explicacao": [
-  "A regra é trocar cada adjetivo por um verbo de ação e uma evidência. Em vez de dizer que a pessoa é organizada, diz-se que documentou a API e reduziu os chamados de suporte, com o efeito medido. Um verbo forte e um número tornam a fala mais fácil de lembrar e reduzem a dúvida do entrevistador.",
-  "Há frases prontas para cada habilidade, como disciplina, produtividade, análise de performance e liderança. Elas servem de modelo de formato, com números ilustrativos, e não devem ser usadas como se fossem fatos de alguém."
+  "Adjetivo qualquer pessoa diz. \"Sou organizado\" não se confere. Um verbo mostra o que você fez, e o dado mostra o que mudou.",
+  "Monte em três perguntas: o que eu fiz, o que mudou e como sei disso. Sem número medido, descreva o efeito observado, como \"o suporte parou de perguntar\". Frases prontas são só formato: o número delas não é seu."
  ],
- "exemplo": "Reduzi de [valor antigo] para [valor novo] o tempo de carregamento de uma tela, com o ganho medido em produção.",
- "valeConferir": "Os números das frases da issue 40 são modelos e precisam ser trocados por resultados reais da própria pessoa, e nenhum deles pode ser apresentado como conquista dela.",
+ "exemplo": "Caso inventado. Antes: \"Sou organizado.\" Depois: \"Documentei a API e as dúvidas do suporte caíram de 12 para 4 por semana, contadas no canal de atendimento.\"",
+ "erros": [
+  "Inventar uma porcentagem que você não sabe explicar quando perguntarem a conta.",
+  "Assumir sozinho um resultado que foi do time inteiro."
+ ],
+ "desafio": {
+  "pergunta": "Você documentou a API, mas ninguém contou as dúvidas do suporte antes nem depois. Como fica a frase?",
+  "resposta": "Sem número. Por exemplo: \"Documentei a API, e o suporte passou a consultar a página antes de chamar o time.\" Só diga isso se você viu acontecer. Se não viu efeito, diga o que entregou."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

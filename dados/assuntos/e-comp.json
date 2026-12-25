@@ -6,12 +6,23 @@
  "lugar": "Perguntas comportamentais é uma parte de Entrevista de emprego, o bloco que avalia atitude e histórico.",
  "patente": 5,
  "motivo": "Mostram julgamento e convivência, o que o currículo não prova.",
- "frase": "Perguntas sobre como você agiu em situações reais de trabalho, para prever comportamento futuro.",
+ "padrao": true,
+ "frase": "São perguntas que pedem um caso que você viveu, para prever como vai agir quando algo parecido acontecer no novo emprego.",
  "explicacao": [
-  "Perguntas comportamentais pedem exemplos de experiências passadas, como lidar com um erro, discordar de uma decisão ou influenciar um time sem ter autoridade formal. A empresa parte do princípio de que o passado ajuda a prever o comportamento futuro, então a resposta deve ser uma história real, com contexto, ação e resultado.",
-  "Esse grupo costuma incluir temas como ponto fraco, motivo da saída, discordância técnica, erro em produção, prioridades, pressão de prazo, liderança, mentoria e perguntas pessoais. Cada tema tem seu modo próprio de resposta, mas todos usam a mesma base de história com decisão e consequência."
+  "A ideia por trás dessas perguntas é que o passado ajuda a prever o futuro. Por isso \"eu faria\" vale menos que \"eu fiz\", e a matéria-prima são episódios seus, lembrados antes da entrevista.",
+  "Um mesmo episódio, contado com situação, ação e resultado, atende várias perguntas: muda o trecho que você destaca, não os fatos. Poucas histórias bem lembradas cobrem mais que muitas respostas decoradas, que desabam quando pedem detalhe.",
+  "Onde falta experiência, a saída é dizer isso e mostrar o caso mais próximo. Ponto fraco, motivo da saída e perguntas pessoais pedem respostas mais curtas, mas seguem a mesma regra: nada que você não possa sustentar."
  ],
- "exemplo": "Conte uma situação em que você precisou entregar algo com prazo curto e como organizou o trabalho.",
+ "exemplo": {
+  "cena": "História inventada: um candidato quer se preparar sem decorar respostas. Ele revisita o último ano de trabalho e de estudo.",
+  "passos": [
+   "Anota cinco episódios que aconteceram de verdade, entre eles uma publicação que quebrou a agenda de uma clínica.",
+   "Para cada um, escreve a situação, o que ele mesmo fez, o resultado e o que mudaria hoje.",
+   "Liga cada episódio às perguntas que ele responde. O da agenda serve para erro e para prioridade.",
+   "Vê que não tem caso de mentoria. Em vez de inventar, prepara a frase \"ainda não acompanhei ninguém\" e conta quando explicou uma tarefa a um colega.",
+   "Ensaia em voz alta a partir de tópicos, tira nomes de pessoas e dados sigilosos e deixa cada história em cerca de dois minutos."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +30,61 @@
    55
   ],
   "exemploDaIA": true
+ },
+ "problema": "Uma candidata programa bem, mas ouve \"conte uma vez em que você discordou de alguém\" e responde que se dá bem com todos. Quem entrevista sai sem saber como ela age num conflito, e a vaga depende disso.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como sair da memória e chegar à resposta",
+   "passos": [
+    [
+     "dado",
+     "Episódios reais",
+     "do trabalho, do estudo ou de um projeto"
+    ],
+    [
+     "passo",
+     "Separar os fatos",
+     "situação, sua ação, resultado"
+    ],
+    [
+     "decisao",
+     "Há caso para o tema?",
+     "se não, diga e use o mais próximo"
+    ],
+    [
+     "passo",
+     "Ensaiar por tópicos",
+     "sem texto decorado"
+    ],
+    [
+     "fim",
+     "Resposta verdadeira",
+     "aguenta pergunta de detalhe"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "e-fraco": "testa se você enxerga um limite seu e age sobre ele",
+  "e-saida": "mostra o que você procura e como fala de quem ficou para trás",
+  "e-discord": "mostra como você defende uma ideia e convive com a decisão que não era a sua",
+  "e-erro": "revela se você assume a falha, contém o dano e muda o processo",
+  "e-prior": "expõe o seu critério quando não dá para fazer tudo primeiro",
+  "e-press": "mostra o que você protege e o que negocia quando falta tempo",
+  "e-lider": "procura mudanças que você provocou sem poder mandar",
+  "e-mentor": "verifica se o que você sabe deixa outra pessoa mais autônoma",
+  "e-pess": "aproxima a conversa de quem você é, sem exigir intimidade"
+ },
+ "erros": [
+  "Responder com opinião geral, como \"sempre me comunico bem\", em vez de um caso.",
+  "Inventar ou aumentar uma história: as perguntas de detalhe costumam mostrar as falhas.",
+  "Contar o que o time fez e não dizer qual foi a sua parte.",
+  "Expor nome de colega, cliente ou informação sigilosa para enriquecer o relato."
+ ],
+ "comecar": "Hoje, anote três episódios seus: um erro, uma discordância e um prazo apertado. Em cada um, escreva quatro linhas: situação, o que você fez, resultado e o que mudaria.",
+ "desafio": {
+  "pergunta": "O candidato da agenda ouve \"conte uma vez em que você convenceu o time sem ser chefe\". Nenhum dos cinco episódios é sobre isso. O que ele faz?",
+  "resposta": "Procura nos episódios que já tem um trecho que responda, como a mudança que propôs depois da falha na agenda, se ela aconteceu mesmo. Se nada servir, diz que ainda não viveu isso e conta o caso mais próximo, no tamanho que teve."
  }
 }

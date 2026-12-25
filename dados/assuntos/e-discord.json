@@ -6,13 +6,14 @@
  "lugar": "Discordância técnica é uma pergunta de Perguntas comportamentais, a que testa o trabalho em equipe.",
  "patente": 5,
  "motivo": "Revela se você defende uma ideia com dados e sem romper o time.",
- "frase": "Como discordar de uma decisão técnica com dados, sem perder o time.",
+ "padrao": true,
+ "frase": "É o pedido para contar uma vez em que você não concordou com uma decisão técnica e como agiu sem brigar com o time.",
  "explicacao": [
-  "A pergunta sobre discordância testa se a pessoa sabe defender uma posição sem querer vencer a discussão a qualquer custo. A resposta ideal mostra o contexto da decisão, os argumentos apresentados com dados e riscos, a conversa com o time e o momento em que a pessoa aceitou o resultado coletivo, quando houve alinhamento.",
-  "Também é comum a pergunta vir em forma de regra, como discordar de uma ferramenta de análise de código. O bom sinal é mostrar que a regra serve de guia e não de verdade absoluta, e que o contexto do sistema vem antes dela."
+  "Quem pergunta quer ver se você defende uma posição sem precisar vencer. Monte a resposta com um episódio seu: qual era a decisão, que dado ou risco você levou, o que ouviu e como terminou.",
+  "Se a decisão foi outra, conte que a aceitou e ajudou a fazê-la dar certo. A pergunta também vem sobre regras, como a de uma ferramenta que analisa código: ela serve de guia, e o contexto do sistema pode justificar uma exceção.",
+  "Se você nunca discordou em voz alta, diga isso e conte uma dúvida que levantou."
  ],
- "exemplo": "Propus uma mudança com base nos dados de incidentes, o time discutiu e seguimos a decisão final, com acompanhamento do resultado.",
- "valeConferir": "As respostas prontas são genéricas e precisam ser trocadas por um caso real da própria pessoa.",
+ "exemplo": "História inventada: o time quer lançar o novo cadastro de uma vez. A candidata mostra que as duas últimas entregas grandes precisaram ser desfeitas e propõe liberar aos poucos. O time ouve e fica de decidir.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +21,13 @@
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Contar a história em que você tinha razão e os outros eram teimosos.",
+  "Levar só opinião, sem um dado, um risco ou um caso que os outros possam conferir."
+ ],
+ "desafio": {
+  "pergunta": "Na história do cadastro, o time ouve os dados e mantém o lançamento de uma vez. O que a candidata faz em seguida?",
+  "resposta": "Registra o risco uma vez, com clareza, e ajuda a reduzir o estrago, preparando o caminho de volta. Ela não sabota nem reabre a discussão sem um dado novo."
  }
 }

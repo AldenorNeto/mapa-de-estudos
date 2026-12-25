@@ -6,13 +6,17 @@
  "lugar": "A regra dos 3 C's é um princípio de Estrutura das respostas, o filtro do que entra no discurso.",
  "patente": 3,
  "motivo": "São três perguntas para descartar histórias que não ajudam. Leva segundos para aplicar.",
- "frase": "Filtro de três perguntas para decidir o que vale contar na entrevista.",
+ "padrao": true,
+ "frase": "Três perguntas para decidir se uma história sua merece entrar na entrevista: competência, conexão e contexto.",
  "explicacao": [
-  "A regra dos 3 C's é um filtro para escolher o que entra na resposta. O primeiro C é competência: a história prova uma habilidade relevante? O segundo é conexão: ela tem relação objetiva com a empresa ou com o produto? O terceiro é contexto: ela responde a alguma objeção, como mobilidade, disponibilidade ou transição de carreira?",
-  "Vale checar os três antes de contar uma história, sobretudo quando ela é pessoal. Quando a história passa no filtro, pode ser contada em poucas frases. Se não passa, o melhor é guardá-la para uma conversa informal depois da contratação."
+  "Competência: a história prova uma habilidade que a vaga pede? Conexão: ela tem relação objetiva com a empresa ou o produto? Contexto: ela responde a uma dúvida provável, como mudança de cidade, disponibilidade ou troca de carreira?",
+  "Não é preciso passar nos três. Com pouco tempo, prefira a história que passa em mais perguntas. A que não passa em nenhuma fica para uma conversa informal."
  ],
- "exemplo": "Um hobby que é prática de programação em equipe passa no filtro, porque prova colaboração e tem relação com o trabalho.",
- "valeConferir": "A regra aparece com exigências diferentes: em um trecho basta um dos três C's, e em outro é preciso passar nos três.",
+ "exemplo": "Caso inventado. Vaga de desenvolvimento em equipe. Um grupo semanal onde você programa em dupla prova colaboração e tem relação com o trabalho: entra. A coleção de selos não responde a nenhuma pergunta: fica fora.",
+ "desafio": {
+  "pergunta": "O mesmo grupo semanal agora só se reúne para jogar, sem programar. A vaga é a mesma. Você ainda conta essa história?",
+  "resposta": "Em princípio, não. Sem programação, ela deixa de provar a habilidade pedida e perde a ligação com o trabalho. Só voltaria se respondesse, com fatos seus, a uma dúvida real da vaga."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

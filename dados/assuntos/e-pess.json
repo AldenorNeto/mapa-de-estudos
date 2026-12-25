@@ -6,17 +6,27 @@
  "lugar": "Perguntas pessoais é uma pergunta de Perguntas comportamentais, a que trata da vida fora do trabalho.",
  "patente": 3,
  "motivo": "Falam de hobby e vida fora do trabalho. Uma resposta curta basta e raramente decide a vaga.",
- "frase": "Como responder perguntas sobre a vida fora do trabalho sem perder o foco.",
+ "padrao": true,
+ "frase": "É a pergunta sobre passatempos, rotina ou o que motiva você, feita para conhecer a pessoa além do currículo.",
  "explicacao": [
-  "Algumas entrevistas incluem perguntas sobre hobbies, rotina ou motivações pessoais. A função delas é entender a pessoa por inteiro, mas a resposta deve continuar ligada ao trabalho. Antes de contar algo pessoal, vale checar se ele mostra uma habilidade relevante, se tem relação com a empresa e se ajuda a responder alguma dúvida do entrevistador.",
-  "A resposta curta funciona melhor: diz a atividade, aponta a habilidade que ela reforça e dá um exemplo profissional em que essa habilidade foi usada. Se a história não passa nesse filtro, é melhor guardá-la para depois da contratação."
+  "Uma resposta curta basta: diga a atividade, a habilidade que ela exercita e, se houver mesmo, uma vez em que essa habilidade apareceu no trabalho. Se a ligação for forçada, só conte do que gosta e pare.",
+  "Antes de contar, veja se o assunto mostra algo útil, se combina com a empresa ou se esclarece uma dúvida de quem entrevista. Não invente passatempo, porque a próxima pergunta costuma pedir detalhes.",
+  "Sobre saúde, família ou crença, você não precisa abrir sua intimidade. Pode voltar, com gentileza, ao que importa para a vaga."
  ],
- "exemplo": "Faço trilhas nos fins de semana, o que reforça minha disciplina para cumprir prazos, e já usei isso ao organizar entregas.",
+ "exemplo": "História inventada: \"Cuido de uma horta. Aprendi a anotar o que mudei antes de ver o resultado, e faço o mesmo quando investigo um erro.\"",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    40
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Fazer um relato longo da vida e tomar o tempo das perguntas sobre o trabalho.",
+  "Escolher um passatempo só para impressionar e não saber falar dele."
+ ],
+ "desafio": {
+  "pergunta": "Quem cuida da horta não consegue lembrar nenhum caso em que anotar mudanças ajudou no trabalho. Como responde?",
+  "resposta": "Diz que cuida de uma horta porque gosta de acompanhar algo que muda devagar, e para aí. Criar um caso de trabalho que não houve seria pior do que não fazer a ligação."
  }
 }

@@ -6,12 +6,97 @@
  "lugar": "Comunicação é uma parte de Inglês, voltada ao uso do idioma com outras pessoas.",
  "patente": 5,
  "motivo": "É a parte do inglês que mais pesa no trabalho: ser entendido por outras pessoas.",
- "frase": "Comunicação reúne o uso do inglês em conversas, pedidos, opiniões e textos de trabalho.",
+ "padrao": true,
+ "frase": "Comunicação é o uso do inglês com outras pessoas: pedir, opinar, sugerir, marcar limites, conversar, dar notícia e escrever.",
+ "problema": "Uma pessoa recém-chegada a um time internacional precisa de acesso ao ambiente de teste e escreve: Give me access now. O inglês está correto, mas a colega lê uma ordem, e o pedido emperra.",
+ "exemplo": {
+  "cena": "Essa pessoa precisa do acesso para começar um teste na segunda. Quem libera é uma colega que ainda não a conhece.",
+  "passos": [
+   "Começa com um cumprimento curto: Hi, I hope your week is going well. (oi, espero que sua semana esteja indo bem).",
+   "Pede com cautela e prazo: Could you give me write access to the test environment by Monday?",
+   "A colega não se convence e sugere: I'm not convinced you need write access. How about read-only for now? (que tal só leitura por enquanto?).",
+   "A pessoa aceita, sem insistir: That works for me, thank you. (para mim serve, obrigado).",
+   "A pessoa registra no chamado: Read-only access was granted on Friday. Write access will be reviewed later."
+  ]
+ },
  "explicacao": [
-  "Comunicação é a parte prática do inglês, o que se usa para falar e escrever com outras pessoas. Ela junta registro formal e informal, polidez, dar opinião, fazer sugestões, impor limites, conversa do dia a dia, atualizações de trabalho e escrita técnica.",
-  "Cada um desses pontos depende de escolher a forma certa para a situação e para a relação com quem ouve ou lê."
+  "A mensagem mudou porque o leitor não era um amigo. Registro é esse ajuste de formalidade, e a polidez mostra que o pedido pode ser discutido.",
+  "Quando veio a discordância, a colega deu uma opinião sem confronto e sugeriu algo menor, e a resposta foi aceitar. Se a proposta não servisse, caberia marcar um limite: dizer o que dá para fazer sem o acesso.",
+  "No fim, a conversa vira registro. No chamado o texto é mais impessoal e preciso, porque será lido depois por quem não viu nada. Entre as duas pontas ficam o dia a dia e as atualizações de tarefa."
  ],
- "exemplo": "Would you mind reviewing this when you have time? (Você se importaria de revisar isso quando tiver tempo?)",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Do pedido ao registro",
+   "nos": [
+    [
+     "voce",
+     "pessoa",
+     "Você",
+     "Precisa do acesso para testar na segunda."
+    ],
+    [
+     "colega",
+     "pessoa",
+     "Colega",
+     "Libera o acesso e ainda não conhece você."
+    ],
+    [
+     "chamado",
+     "dado",
+     "Chamado",
+     "Guarda o combinado para quem ler depois."
+    ]
+   ],
+   "fileiras": [
+    [
+     "voce",
+     "colega"
+    ],
+    [
+     "chamado",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "voce",
+     "colega",
+     "Could you give me write access to the test environment by Monday?"
+    ],
+    [
+     "colega",
+     "voce",
+     "I'm not convinced you need write access. How about read-only for now?"
+    ],
+    [
+     "voce",
+     "chamado",
+     "Read-only access was granted on Friday."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-regis": "ajusta a formalidade das palavras à pessoa e à situação antes de qualquer frase",
+  "i-polid": "transforma ordens em pedidos, como o acesso pedido com could you",
+  "i-opin": "permite dizer que não está convencido sem fechar a conversa",
+  "i-suger": "destrava o impasse com uma proposta que o outro pode aceitar ou recusar",
+  "i-limite": "diz até onde dá para ir quando falta algo, sem agressividade",
+  "i-dia": "abre e fecha a conversa com cumprimentos e perguntas de rotina",
+  "i-status": "conta o andamento da tarefa e o que está travando",
+  "i-escr": "deixa o combinado claro para quem ler depois, em chamados e documentos"
+ },
+ "erros": [
+  "Achar que gramática correta basta. Give me access now é correto e soa mal.",
+  "Usar a mesma formalidade no chat com um amigo e no pedido a quem não conhece você.",
+  "Insistir com o mesmo pedido após uma discordância, em vez de ouvir o motivo e propor outra coisa."
+ ],
+ "comecar": "Releia a última mensagem que você escreveu em inglês. Pergunte quem leu, o que você pediu e se havia prazo. Depois reescreva o pedido como uma pergunta com could you.",
+ "desafio": {
+  "pergunta": "A colega é agora a responsável pela segurança, e o pedido vai por mensagem formal, lida também pela chefia. Como você pede o acesso?",
+  "resposta": "Would it be possible to get write access to the test environment by Monday? (seria possível ter acesso de escrita até segunda?). É mais formal, mantém o prazo e deixa espaço para um não."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

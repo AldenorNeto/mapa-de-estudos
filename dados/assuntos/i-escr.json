@@ -6,12 +6,61 @@
  "lugar": "Escrita técnica é um tema de Comunicação, voltado a textos profissionais e documentação.",
  "patente": 5,
  "motivo": "Especificação clara vale para pessoas e para agentes. A IA já ajuda na forma.",
- "frase": "Escrita técnica usa frases impessoais, precisas e densas, para documentação e relatórios.",
+ "padrao": true,
+ "frase": "Escrita técnica em inglês é escrever documentos, chamados e relatórios com frases claras, precisas e sem ambiguidade.",
+ "problema": "Depois de uma falha no login, alguém anota no chamado: we changed some stuff and it got weird (mudamos umas coisas e ficou estranho). Quem lê no dia seguinte não sabe o que mudou, quando falhou nem o que fazer.",
+ "exemplo": {
+  "cena": "O login de um sistema parou de responder depois de uma atualização às 14:00. Quem cuidou do caso precisa registrar o que houve para um time de outro país. Horários e números inventados.",
+  "passos": [
+   "Primeiro diz o fato, com hora: The login service stopped responding at 14:05 (o serviço de login parou de responder às 14:05).",
+   "Depois mostra a causa que foi confirmada: The analysis of the logs revealed an expired certificate (a análise dos registros revelou um certificado vencido).",
+   "Registra o que foi feito: After the certificate was renewed, the service recovered at 14:30 (depois de renovado o certificado, o serviço voltou às 14:30).",
+   "Fecha com a ação e o responsável: The platform team will add an expiry alert by Friday (o time de plataforma criará um alerta de vencimento até sexta)."
+  ]
+ },
  "explicacao": [
-  "Na escrita técnica, a prioridade é precisão e clareza. Costuma-se reduzir agentes humanos e preferir estruturas impessoais, como the system failed to respond, em vez de falar em nós.",
-  "Também se usam nominalizações, como decision e analysis, e cláusulas reduzidas, como when properly configured, the system performs better. Esse estilo é comum em documentação, tickets e relatórios."
+  "O relato começou pelo fato e pela hora, porque quem lê quer saber o que falhou antes de saber a história. A prioridade é precisão: some stuff e weird viram nomes, horários e resultados.",
+  "Com os fatos no lugar, dá para escolher o foco da frase. The service stopped responding fala do sistema e evita apontar culpados. Nominalizações, como analysis e decision, juntam uma ação inteira numa palavra.",
+  "Frases reduzidas encurtam ainda mais: when properly configured, the service recovers on its own (quando bem configurado, o serviço se recupera sozinho). O sujeito omitido precisa ser o mesmo da frase principal, aqui o serviço.",
+  "Impessoal não é sempre melhor. Onde o leitor precisa agir ou cobrar, como na última frase do relato, nomeie quem fará e até quando."
  ],
- "exemplo": "The analysis of the data revealed inconsistencies. (A análise dos dados revelou inconsistências.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo chamado, antes e depois",
+   "colunas": [
+    [
+     "Vago",
+     [
+      "we changed some stuff",
+      "it got weird",
+      "we will look into it"
+     ]
+    ],
+    [
+     "Técnico",
+     [
+      "The login service stopped responding at 14:05",
+      "The certificate had expired",
+      "The platform team will add an alert by Friday"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-nomin": "deixa o relato mais denso e impessoal ao transformar ações em nomes, como failure e analysis, com o risco de esconder quem agiu"
+ },
+ "erros": [
+  "Escrever tudo na voz passiva e terminar sem ninguém responsável pela próxima ação.",
+  "Afirmar uma causa que ainda é suspeita. Escreva the likely cause (a causa provável) até confirmar.",
+  "Abrir a frase reduzida com um sujeito oculto diferente: When restarted, we saw errors sugere que nós fomos reiniciados."
+ ],
+ "comecar": "Pegue o último chamado que você escreveu e marque se ele diz o que falhou, a que horas, o que foi feito e quem faz o próximo passo. Complete o que faltar.",
+ "desafio": {
+  "pergunta": "O certificado vencido ainda é só suspeita. Como fica a frase da causa, e o que você acrescenta para o time de outro país?",
+  "resposta": "The likely cause is an expired certificate. The team is checking the logs and will confirm by 16:00 UTC (a causa provável é um certificado vencido; o time confirma até as 16:00). Diz a incerteza e dá um prazo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

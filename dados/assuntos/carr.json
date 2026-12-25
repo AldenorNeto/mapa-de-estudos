@@ -6,12 +6,66 @@
  "lugar": "Carreira é uma das áreas que você estuda. Trata de conseguir um emprego, e não da técnica em si.",
  "patente": 5,
  "motivo": "Transforma o que você sabe em oportunidade. Fica no meio porque só pesa em alguns momentos.",
- "frase": "Área que reúne tudo sobre currículo e entrevistas para conseguir um emprego.",
+ "padrao": true,
+ "frase": "Carreira reúne o preparo para conseguir e fazer crescer um emprego em tecnologia: o currículo, as entrevistas e a proposta.",
+ "problema": "Uma pessoa programadora fez um bom trabalho, mas o currículo diz só responsável por relatórios. Quem lê não vê o que ela resolveu, e a chance de chamá-la para conversar diminui.",
+ "exemplo": {
+  "cena": "Ela quer uma vaga em outra empresa. No emprego atual, um relatório demorava 10 minutos e hoje sai em 2, depois de um ajuste dela. Caso inventado.",
+  "passos": [
+   "Troca a linha vaga por um resultado: reduzi de 10 para 2 minutos o tempo de um relatório.",
+   "Na conversa inicial, resume em um minuto quem é e que tipo de problema resolve.",
+   "Na entrevista técnica, explica o que causava a demora, o que mudou e como conferiu o ganho.",
+   "Com a proposta na mão, compara salário e benefícios e negocia usando o que entregou."
+  ]
+ },
  "explicacao": [
-  "Carreira, no contexto de estudo, é o conjunto de preparo para conquistar e fazer crescer um emprego na área de tecnologia. Ela se divide em dois momentos que se complementam: o documento que apresenta a trajetória profissional, o currículo, e o processo de seleção, em que o candidato conversa com recrutadores e gestores.",
-  "Um currículo bem feito mostra resultados com números e verbos de ação, e uma entrevista bem preparada explica decisões técnicas com clareza. Depois da entrevista vem a análise da proposta e a negociação. Estudar essa área é aprender a contar a própria história de forma objetiva, do jeito que quem contrata precisa ouvir."
+  "O resultado veio primeiro porque o currículo é lido em poucos minutos. Um número com o que foi feito diz mais que uma lista de obrigações, desde que seja verdadeiro.",
+  "O currículo abre a porta, e a entrevista confere o que ele prometeu. Por isso cada linha precisa de uma história pronta: o problema, a decisão e o resultado.",
+  "Depois vêm o acompanhamento, a proposta e a negociação. As etapas variam de uma empresa para outra, mas a mesma história serve do documento até a conversa sobre salário."
  ],
- "exemplo": "Uma pessoa atualiza o currículo com seus últimos projetos e treina as respostas da entrevista antes de se candidatar a uma vaga.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A mesma história, do currículo à proposta",
+   "passos": [
+    [
+     "dado",
+     "Currículo",
+     "relatório: de 10 para 2 minutos"
+    ],
+    [
+     "passo",
+     "Entrevista",
+     "explica a causa, a mudança e a medida"
+    ],
+    [
+     "decisao",
+     "Há proposta?",
+     "a empresa decide"
+    ],
+    [
+     "fim",
+     "Negociação",
+     "usa o que foi entregue"
+    ]
+   ],
+   "volta": "Sem proposta, anota o que falhou e volta ao preparo."
+  }
+ ],
+ "partes": {
+  "curr": "mostra por escrito o que você fez e decide se haverá conversa",
+  "entr": "confere ao vivo a história do currículo e termina na decisão e na oferta"
+ },
+ "erros": [
+  "Listar tarefas e tecnologias sem dizer o que mudou com o seu trabalho.",
+  "Escrever um número que você não sabe explicar. A entrevista vai perguntar como foi medido.",
+  "Só começar a preparar as respostas depois de marcada a entrevista."
+ ],
+ "comecar": "Escolha um trabalho recente e escreva quatro linhas: o problema, o que você fez, o resultado e como conferiu. Use essa base no currículo e no treino da entrevista.",
+ "desafio": {
+  "pergunta": "Ela não mediu o tempo do relatório antes da mudança. Só sabe que os colegas pararam de reclamar da demora. O que ela escreve no currículo?",
+  "resposta": "Sem inventar número: otimizei um relatório lento, e a equipe parou de reclamar da demora. Na entrevista, explica o que mudou e diz que hoje mediria o tempo antes e depois."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

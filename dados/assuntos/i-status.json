@@ -6,12 +6,22 @@
  "lugar": "Atualizações de trabalho é um tema de Comunicação, ligado a relatar o andamento de tarefas.",
  "patente": 4,
  "motivo": "Aparece todo dia no trabalho, mas segue modelos repetidos.",
- "frase": "Atualizações de trabalho são frases para contar o andamento de tarefas e reuniões.",
+ "padrao": true,
+ "frase": "Atualizações de trabalho são frases curtas para contar o andamento de uma tarefa, o que vem depois e o que está travando.",
  "explicacao": [
-  "Dar status é parte do dia a dia em times de tecnologia. Frases como we need to track the progress of this task daily e I'm tracking the status of all open tickets mostram o andamento de um trabalho.",
-  "Também servem para combinar horários, como I scheduled a meeting for tomorrow morning, ou can we start a little later today?, que pede um ajuste de horário com educação."
+  "Uma boa atualização responde três perguntas: o que terminei, o que faço agora e o que me trava. Sem a última, ninguém sabe que você precisa de ajuda.",
+  "Para acompanhar algo, use I'm tracking the status of all open tickets (estou acompanhando todos os chamados abertos). Para combinar rotina, we need to track the progress of this task daily.",
+  "Para horários: I scheduled a meeting for tomorrow morning (marquei uma reunião para amanhã de manhã). Para pedir ajuste com educação: Can we start a little later today?"
  ],
- "exemplo": "I'm tracking the status of all open tickets. (Estou acompanhando o status de todos os chamados abertos.)",
+ "exemplo": "Na reunião diária: Yesterday I fixed the search filter. Today I'm testing it. I'm blocked by a missing test account. Terminei o filtro, hoje testo, e falta uma conta de teste.",
+ "erros": [
+  "Dizer só I'm working on it. Quem ouve não sabe se falta uma hora ou uma semana.",
+  "Escrever I have fixed it yesterday. Com momento passado definido, use I fixed it yesterday."
+ ],
+ "desafio": {
+  "pergunta": "Hoje o teste do filtro falhou em um caso e você não sabe quando corrige. Como fica a atualização?",
+  "resposta": "Yesterday I fixed the search filter. Today one test case failed, and I'm investigating it. I'll post an update by 3 p.m. Conta o problema e promete notícia, não correção."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

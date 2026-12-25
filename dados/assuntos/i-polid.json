@@ -6,12 +6,66 @@
  "lugar": "Polidez é um tema de Comunicação, voltado a como pedir e responder sem soar agressivo.",
  "patente": 5,
  "motivo": "Muda como um pedido é recebido em equipe internacional.",
- "frase": "Polidez é pedir sem impor, usando modais e expressões de cautela.",
+ "padrao": true,
+ "frase": "Polidez em inglês é pedir e responder sem impor, escolhendo modais e expressões de cautela na medida da situação.",
+ "problema": "Você precisa de uma revisão antes de uma publicação e escreve a alguém de outro time: Review this today. A frase está correta, mas soa como ordem, e o pedido pode ficar parado.",
+ "exemplo": {
+  "cena": "Uma mudança no carrinho de uma loja precisa de revisão até as 15:00. A pessoa que pode revisar é de outro time, e vocês mal se falaram.",
+  "passos": [
+   "O primeiro rascunho é Can you review this? É uma pergunta, mas direta, mais adequada a quem trabalha ao seu lado.",
+   "Para alguém de fora, o pedido vira Could you review this by 3 p.m.? (você poderia revisar isto até as 15:00?).",
+   "Se o pedido custa tempo, a frase abre uma saída: I was wondering if you could review this by 3 p.m. (será que você poderia revisar até as 15:00?).",
+   "A pessoa diz que hoje está cheia. A resposta não acusa: Sorry, I was under the impression that you were free today. Would tomorrow morning work? (achei que você estivesse livre hoje; amanhã cedo serve?)."
+  ]
+ },
  "explicacao": [
-  "Modais mudam o grau de imposição de um pedido. Can you review this? é direto, could you review this? é educado, e might you have time to review this? é bem cauteloso.",
-  "Expressões de mitigação também ajudam: I was wondering if, do you happen to know e would it be possible to. Em pedidos formais, pode-se usar may I, que é mais cerimonioso do que can I."
+  "A história subiu um degrau de cada vez. Can you é direto, could you é mais educado, e I was wondering if é ainda mais cauteloso. O degrau depende da relação e do tamanho do pedido.",
+  "Would you mind reviewing this? (você se importaria de revisar isto?) também é cauteloso. Outras formas são do you happen to know (você por acaso sabe) e would it be possible to (seria possível). Para pedir permissão com cerimônia, May I é mais formal que Can I.",
+  "Ser educado não é esconder o pedido. O prazo das 15:00 continua na frase, porque sem ele a outra pessoa não consegue decidir. Cautela demais, num pedido pequeno, soa distante ou confunde."
  ],
- "exemplo": "Could you review this today? (Você poderia revisar isso hoje?)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo pedido em três degraus",
+   "colunas": [
+    [
+     "Direto",
+     [
+      "Can you review this by 3 p.m.?",
+      "colega próximo, pedido pequeno"
+     ]
+    ],
+    [
+     "Educado",
+     [
+      "Could you review this by 3 p.m.?",
+      "alguém de outro time"
+     ]
+    ],
+    [
+     "Cauteloso",
+     [
+      "I was wondering if you could review this by 3 p.m.",
+      "pedido que custa tempo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-kind": "suaviza uma opinião ou discordância, sem servir para pedir nada",
+  "i-impress": "desfaz o mal-entendido explicando a sua intenção ou o que você achava, sem acusar"
+ },
+ "erros": [
+  "Achar que please resolve tudo: Please review this now continua soando como ordem.",
+  "Acumular cautelas até o pedido sumir, sem dizer o que você quer nem para quando.",
+  "Traduzir Você pode me fazer um favor? sem dizer o favor. Diga logo o que precisa."
+ ],
+ "comecar": "Antes de enviar um pedido, confira três coisas: quem lê, quanto tempo custa a essa pessoa e se o prazo está escrito. Depois escolha o degrau.",
+ "desafio": {
+  "pergunta": "A mesma revisão agora é pedida a quem senta ao seu lado, leva dois minutos e vocês se revisam todo dia. Como você pede?",
+  "resposta": "Can you review this by 3 p.m.? (você revisa isto até as 15:00?). Relação próxima e pedido pequeno não precisam de mais cautela. O prazo continua."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,18 +6,27 @@
  "lugar": "Ponto fraco é uma pergunta de Perguntas comportamentais, a que testa autoconhecimento.",
  "patente": 4,
  "motivo": "Todos perguntam, e \"sou perfeccionista\" já cansou. Basta um defeito real e o que você faz com ele.",
- "frase": "Pergunta sobre um defeito real, mostrando consciência e um esforço concreto de melhoria.",
+ "padrao": true,
+ "frase": "É a pergunta que pede um defeito seu de verdade, para ver se você o percebe e faz algo concreto para melhorar.",
  "explicacao": [
-  "Ao falar do ponto fraco, a pessoa escolhe um defeito real, mas que não atrapalhe o trabalho na vaga. Depois, mostra que percebeu o problema, explica o que está fazendo para melhorar e, se possível, aponta alguma evolução. Responder com uma virtude disfarçada de defeito, como dizer que é perfeccionista, costuma soar ensaiado e não convence.",
-  "O formato recomendado tem quatro passos: dizer o ponto fraco, mostrar consciência, explicar a ação tomada e mostrar evolução. Usar essa ordem sem dramatizar deixa a resposta curta e segura, e evita que a conversa se concentre no defeito."
+  "Procure o defeito em fatos, não em listas prontas: um retorno que você ouviu mais de uma vez ou um atraso que se repetiu por sua causa. Escolha um real, mas que não impeça o trabalho principal da vaga.",
+  "Responda em quatro passos curtos: o defeito, como percebeu, o que faz hoje e o que já mudou. Se a melhora ainda é parcial, diga que é parcial. Sem drama, a conversa não fica presa no defeito."
  ],
- "exemplo": "Tinha dificuldade de delegar. Passei a dividir tarefas com o time e a acompanhar o andamento, sem assumir tudo sozinho.",
- "valeConferir": "As respostas prontas em inglês são modelos genéricos e não devem ser decoradas como fatos da própria pessoa.",
+ "exemplo": "História inventada: \"Demoro a pedir ajuda. Percebi quando passei dois dias num erro que um colega resolveu em minutos. Hoje, depois de uma hora sem avanço, escrevo o que tentei e pergunto. Ainda escorrego, mas menos.\"",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Vestir uma virtude de defeito, como \"sou perfeccionista\": soa ensaiado e não convence.",
+  "Decorar a resposta de outra pessoa e travar quando pedem um exemplo.",
+  "Contar o defeito e parar ali, sem dizer o que você faz com ele."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa que demora a pedir ajuda disputa uma vaga de plantão, em que avisar o time cedo é a tarefa principal. Ela deve usar esse defeito?",
+  "resposta": "Como exemplo principal, não é boa escolha, porque atinge o centro da vaga. Ela escolhe outro defeito também real. Se perguntarem sobre pedir ajuda, responde com a verdade e mostra a regra de uma hora."
  }
 }

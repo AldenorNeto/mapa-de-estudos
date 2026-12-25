@@ -6,13 +6,13 @@
  "lugar": "Pressão de prazo é uma pergunta de Perguntas comportamentais, a que testa gestão de tempo e de escopo.",
  "patente": 4,
  "motivo": "Mostra como você protege qualidade sob prazo, numa resposta só.",
- "frase": "Como você mantém a qualidade e a calma quando o prazo está apertado.",
+ "padrao": true,
+ "frase": "É o pedido para contar como você agiu quando não havia tempo para fazer tudo o que estava combinado.",
  "explicacao": [
-  "A pergunta sobre pressão de prazo quer ver método, não heroísmo. A resposta mais madura mostra como a pessoa priorizou o escopo, conversou com quem decide e manteve o que era essencial. Um resultado concreto, como entregar no prazo com o que foi combinado, dá força à história, e a lição precisa aparecer no fim.",
-  "Vale evitar respostas que sugerem trabalhar sempre até tarde, porque isso preocupa quem contrata. Negociar escopo e explicar o trade-off entre velocidade e qualidade mostra maturidade e controle."
+  "O que se procura é método, não heroísmo. Escolha um prazo real e conte quatro coisas: o que não cabia, como separou o essencial, com quem negociou e o que foi entregue. Termine com o que aprendeu.",
+  "O ponto central é a troca: ir mais rápido custa alguma coisa, e quem decide precisa saber o quê. Se o prazo estourou, conte assim e diga quando avisou. Resposta baseada em virar noites preocupa quem contrata."
  ],
- "exemplo": "Assumi as tarefas de um colega que saiu no meio do projeto, negociei o que podia ser adiado e entregamos o essencial no prazo.",
- "valeConferir": "A resposta modelo usa números como 18 meses e 30 dias, que são ilustrativos e precisam ser trocados por fatos reais.",
+ "exemplo": "História inventada: faltava uma semana para abrir as inscrições de um curso, e um colega saiu. Listei o que faltava, mostrei à responsável que não cabia tudo e combinamos adiar o certificado automático. A inscrição e o pagamento saíram no prazo.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Dizer que trabalha bem sob pressão sem contar um caso.",
+  "Cortar testes ou segurança em silêncio e apresentar isso como agilidade.",
+  "Avisar do atraso só no dia da entrega."
+ ],
+ "desafio": {
+  "pergunta": "Na história das inscrições, a responsável diz que o certificado não pode ser adiado. O que você propõe?",
+  "resposta": "Outra troca, à vista dela: emitir o certificado à mão no começo, reduzir outra parte não essencial ou mudar a data. Prometer tudo no mesmo prazo, contando com noites viradas, esconde o risco."
  }
 }

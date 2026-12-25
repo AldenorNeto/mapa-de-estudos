@@ -6,12 +6,21 @@
  "lugar": "Do frontend ao fullstack é um caso de Perguntas técnicas, a parte que mede a amplitude da pessoa além da interface.",
  "patente": 4,
  "motivo": "Ajuda a mostrar visão ampla em vez de só tela.",
- "frase": "Como um desenvolvedor de front-end mostra que pensa também em dados, APIs e infraestrutura.",
+ "padrao": true,
+ "frase": "Mostrar, sendo de front-end, que você pensa também nos dados, na API e no sistema rodando em produção.",
  "explicacao": [
-  "Entrevistas para vagas de front-end que buscam fullstack testam se a pessoa vai além da tela. O entrevistador espera ver que a modelagem de dados vem antes da interface, que a pessoa sabe o que acontece com concorrência e consistência, que projeta APIs pensando em carga e não só em consumo, e que entende como o sistema roda em produção.",
-  "A diferença aparece quando a pessoa fala de desempenho, de falhas e de deploy com naturalidade, sem tratar o backend como caixa-preta. Ajuda pensar em exemplos que misturam as duas camadas, mostrando como uma decisão de tela afeta o banco e a API."
+  "Partindo de uma tela, desça um nível por vez. Que dados ela precisa e como ficam guardados? Como a API os entrega sem mandar tudo de uma vez? O que acontece se dois mudam o mesmo registro? Como se percebe uma falha em produção?",
+  "Ampla não quer dizer saber tudo. Separe o que você já fez, o que só estudou e o que não sabe. Prepare um caso seu em que uma decisão de tela mexeu na API ou no banco."
  ],
- "exemplo": "Ao projetar uma tela de pedidos, a pessoa explica como os dados ficam guardados, como a API pagina os resultados e como a tela lida com erro.",
+ "exemplo": "Caso inventado. Tela de pedidos: guardo cliente, pedido e itens em tabelas ligadas. A API devolve 20 pedidos por página. Se a chamada falha, a tela avisa e deixa tentar de novo, e o erro fica registrado.",
+ "erros": [
+  "Descrever só componentes e tratar o backend como caixa-preta.",
+  "Dizer que domina um banco que você só viu em tutorial."
+ ],
+ "desafio": {
+  "pergunta": "Na tela de pedidos, o entrevistador diz que dois atendentes editam o mesmo pedido ao mesmo tempo. O que você responde?",
+  "resposta": "O segundo salvamento não pode apagar o primeiro em silêncio. O pedido leva um número de versão; a API recusa a gravação feita sobre versão antiga, e a tela mostra a mudança para o atendente decidir."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

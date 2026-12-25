@@ -6,18 +6,27 @@
  "lugar": "Erro em produção é uma pergunta de Perguntas comportamentais, a que avalia responsabilidade diante de falhas.",
  "patente": 5,
  "motivo": "Mostra responsabilidade diante de falha, qualidade que ganha peso com IA em produção.",
- "frase": "Como contar um erro real em produção e o que aprendeu com ele.",
+ "padrao": true,
+ "frase": "É o pedido para contar uma falha sua que chegou a quem usa o sistema, como você a conteve e o que mudou depois.",
  "explicacao": [
-  "A pergunta sobre erro em produção não busca um candidato sem falhas, e sim alguém que assume o problema, corrige sem pânico e aprende. A resposta deve dizer o que aconteceu, o que foi feito para conter o impacto e qual mudança evitou a repetição, como mais testes, validações ou revisão no pipeline.",
-  "Vale escolher um erro de verdade, com um tamanho que mostre julgamento, e evitar culpar colegas ou ferramentas. Terminar com a mudança concreta no processo deixa claro que o aprendizado foi aplicado, e não apenas dito."
+  "A empresa não procura quem nunca erra, e sim quem assume, age sem pânico e aprende. Escolha um erro que aconteceu de verdade, grande o bastante para exigir decisão.",
+  "Conte nesta ordem: o que você fez de errado, quem foi afetado, como conteve o dano e que mudança impede a repetição. Pode ser um teste, uma validação ou uma revisão automática antes da publicação. Fale do seu pedaço sem culpar colegas ou ferramentas.",
+  "Se você ainda não errou em produção, diga isso e conte um erro em um projeto de estudo ou antes da publicação."
  ],
- "exemplo": "Um deploy sem testes de uma rota trouxe erro para os usuários. A correção foi rápida, e os testes da rota passaram a ser obrigatórios.",
- "valeConferir": "A resposta pronta é genérica e precisa ser trocada por um caso real da própria pessoa.",
+ "exemplo": "História inventada: publiquei uma mudança no cálculo do frete sem testar pedidos com cupom, e a compra desses pedidos passou a falhar. Voltei à versão anterior, avisei o time, corrigi e tornei obrigatório o teste com cupom.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Escolher um falso erro, como ter trabalhado demais ou ter se cobrado demais.",
+  "Terminar em \"aprendi a ter mais cuidado\", sem uma mudança que outra pessoa consiga ver."
+ ],
+ "desafio": {
+  "pergunta": "Na história do frete, o teste com cupom existia, mas você o pulou por pressa. O que muda na resposta?",
+  "resposta": "Você assume que pulou o teste e propõe uma barreira que não dependa de lembrar: a publicação só segue se o teste com cupom passar. Prometer mais atenção não basta."
  }
 }

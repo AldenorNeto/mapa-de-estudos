@@ -6,11 +6,58 @@
  "lugar": "Inglês é uma das áreas que você estuda, separada das técnicas porque trata de idioma.",
  "patente": 5,
  "motivo": "Abre documentação, artigos e trabalho internacional. Fica no meio porque tradução e IA já cobrem boa parte da leitura.",
- "frase": "Estudo da língua inglesa, com gramática, vocabulário e expressões do dia a dia.",
+ "padrao": true,
+ "frase": "O estudo de inglês junta gramática, vocabulário e comunicação para ler e se fazer entender no trabalho e nos estudos.",
+ "problema": "Alguém encontra uma falha numa biblioteca de código e escreve no fórum: The export crash since yesterday, help. Quem lê não sabe se a falha continua, quando acontece nem o que se pede.",
+ "exemplo": {
+  "cena": "A exportação de um relatório falha desde ontem, mas só depois de alguns minutos de uso. A pessoa precisa explicar isso em inglês a quem mantém a biblioteca.",
+  "passos": [
+   "Arruma o tempo verbal: The export has been crashing since yesterday. (a exportação vem falhando desde ontem, e continua).",
+   "Escolhe a palavra certa: The app eventually crashes. (o app acaba falhando depois de um tempo), não que talvez falhe.",
+   "Faz o pedido de modo educado: Could you take a look at it? (você poderia dar uma olhada?).",
+   "Envia a mensagem com os três ajustes, e a outra pessoa consegue tentar reproduzir a falha."
+  ]
+ },
  "explicacao": [
-  "Inglês é uma língua falada em muitos países e usada no trabalho, nos estudos e na internet. Estudar inglês envolve aprender palavras, gramática e a forma como as pessoas falam no dia a dia. O vocabulário e a gramática são a base, e a comunicação é onde os dois se juntam."
+  "A primeira frase tinha as palavras certas quase todas, mas a gramática não dizia o tempo. Com has been e since, o leitor entende que começou ontem e ainda acontece.",
+  "A gramática monta a frase, mas não escolhe o sentido. Isso é do vocabulário: eventually parece eventualmente, porém significa com o tempo. Aprender a palavra dentro de uma frase evita a troca.",
+  "Com frase certa e palavra certa, falta falar com alguém. A comunicação junta as duas bases e decide o tom: um pedido, não uma cobrança. Para quem lê documentação, o caminho é o mesmo ao contrário."
  ],
- "exemplo": "He does his work at home. (Ele faz o trabalho dele em casa.)",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que sustenta a mensagem no fórum",
+   "camadas": [
+    [
+     "Comunicação",
+     "pedir ajuda sem cobrar: Could you take a look?"
+    ],
+    [
+     "Vocabulário",
+     "eventually: com o tempo, no fim"
+    ],
+    [
+     "Gramática",
+     "has been crashing since yesterday"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-gram": "monta a frase e marca o tempo, como o has been que diz que a falha continua",
+  "i-vocab": "escolhe a palavra com o sentido certo, como eventually no lugar de um palpite",
+  "i-uso": "leva a frase a outra pessoa no tom adequado, seja pedido, opinião ou relatório"
+ },
+ "erros": [
+  "Decorar listas de palavras soltas. Aprenda cada uma dentro de uma frase com uso típico.",
+  "Traduzir pela aparência: eventually não é eventualmente, e actually é na verdade, não atualmente.",
+  "Esperar dominar a gramática toda antes de escrever a primeira mensagem."
+ ],
+ "comecar": "Pegue uma mensagem de erro ou um trecho de documentação que você leu hoje. Anote uma palavra nova na frase onde ela apareceu e o tempo verbal usado. Depois escreva uma frase sua com os dois.",
+ "desafio": {
+  "pergunta": "A falha começou ontem, mas já parou hoje de manhã. A frase com has been crashing since yesterday ainda serve? Como você escreve?",
+  "resposta": "Não. Ela diz que continua. Use The export was crashing yesterday, but it stopped crashing this morning. (a exportação falhava ontem, mas parou hoje de manhã)."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,18 +6,26 @@
  "lugar": "Mentoria é uma pergunta de Perguntas comportamentais, a que avalia o papel de formar outras pessoas.",
  "patente": 3,
  "motivo": "Mostra que você faz os outros crescerem, algo cobrado mais de quem busca vaga sênior.",
- "frase": "Como você ajudou alguém a crescer e o que mudou no trabalho dela.",
+ "padrao": true,
+ "frase": "É o pedido para contar como você ajudou uma pessoa a fazer sozinha algo que antes ela não conseguia.",
  "explicacao": [
-  "A pergunta sobre mentoria mostra se a pessoa multiplica conhecimento. O bom exemplo fala de alguém específico que recebeu apoio, como a orientação foi feita e o que essa pessoa passou a fazer sozinha depois. O foco deve estar na autonomia, explicando o raciocínio e não apenas entregando a solução pronta.",
-  "Quem responde bem também diz como acompanhou a evolução e como ajustou o apoio conforme a pessoa avançava. Esse tipo de história é especialmente valorizado em vagas de nível sênior, porque mostra impacto além do próprio código."
+  "A empresa quer saber se o que você sabe passa para os outros, algo cobrado mais em vaga sênior, porque vai além do próprio código. Não é preciso ter o título de mentor: vale ter acompanhado um colega novo.",
+  "Monte com um caso seu: qual era a dificuldade, o que você fez, como acompanhou e como reduziu o apoio conforme a pessoa avançava. Feche com o que ela passou a fazer sozinha. Proteja a identidade dela: diga \"um colega\" e não exponha falhas pessoais."
  ],
- "exemplo": "Dei acompanhamento semanal a um colega novo, revisando o raciocínio das tarefas, e em poucos meses ele passou a entregar sem ajuda.",
- "valeConferir": "A resposta pronta é genérica e precisa ser trocada por uma experiência real da própria pessoa.",
+ "exemplo": "História inventada: uma colega nova travava ao investigar erros. Duas vezes por semana, eu pedia que ela explicasse a própria hipótese antes de eu opinar. Depois passamos a uma vez, e em três meses ela investigava sozinha.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Contar que resolvia os problemas pela pessoa: isso é socorro, não ensino.",
+  "Ficar no que você ensinou e não dizer o que mudou no trabalho dela."
+ ],
+ "desafio": {
+  "pergunta": "Na história da colega nova, depois de um mês ela ainda espera que você diga a causa do erro. O que você muda?",
+  "resposta": "O modo de ajudar. Em vez da causa, você pergunta o que ela já olhou e combina um próximo passo pequeno que ela faça sozinha. Se precisar, mostra uma investigação sua em voz alta e passa a seguinte para ela."
  }
 }

@@ -6,17 +6,27 @@
  "lugar": "Prioridades é uma pergunta de Perguntas comportamentais, a que avalia organização e julgamento.",
  "patente": 4,
  "motivo": "Mostra critério de escolha, habilidade que segue valendo com IA.",
- "frase": "Como você decide o que fazer primeiro quando muitas tarefas parecem urgentes.",
+ "padrao": true,
+ "frase": "É a pergunta sobre como você escolhe o que fazer primeiro quando várias tarefas parecem não poder esperar.",
  "explicacao": [
-  "Essa pergunta testa o critério de decisão. Quem entrevista quer saber se a pessoa separa o que é urgente do que é importante e se consegue explicar o raciocínio. Um bom critério considera o impacto no negócio, o risco e as dependências, porque algumas tarefas liberam o trabalho de outras.",
-  "A resposta fica mais forte quando prioriza o que desbloqueia outros trabalhos e o que afeta mais usuários, e quando admite que nem tudo urgente é importante. Mostrar como a decisão foi comunicada ao time também pesa, porque prioridade sem alinhamento gera atrito."
+  "Urgente é o que tem hora para doer. Importante é o que pesa no resultado. Nem todo pedido urgente é importante, e a resposta precisa mostrar como você separa os dois.",
+  "Compare o impacto, quantos usuários são atingidos, o risco de esperar e o que cada tarefa destrava para os outros. Depois conte a quem avisou e que prazo deu ao que ficou.",
+  "Use uma escolha que você fez, inclusive o que ficou de fora e se hoje decidiria igual."
  ],
- "exemplo": "Entre um bug que afeta todos os usuários e uma melhoria visual, o bug vem primeiro, e a melhoria entra depois com o prazo combinado.",
+ "exemplo": "História inventada: chegam juntos um erro que impede todos de entrar no app e a troca de cores pedida para hoje. A pessoa corrige o erro, avisa quem pediu as cores e combina entregá-las na quinta.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Responder que faz tudo ao mesmo tempo ou que segue a ordem de chegada.",
+  "Mudar a ordem sem avisar quem estava esperando."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma história, o erro atinge só o tema escuro, sem impedir o uso, e as cores precisam sair hoje por causa de uma campanha marcada. O que vem primeiro?",
+  "resposta": "As cores. Elas têm hora marcada, e o erro agora não bloqueia ninguém. Você avisa quando o tema escuro será corrigido e volta atrás se descobrir que o erro impede o uso."
  }
 }

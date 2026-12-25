@@ -6,17 +6,27 @@
  "lugar": "Motivo da saída é uma pergunta de Perguntas comportamentais, a que trata da transição entre empregos.",
  "patente": 4,
  "motivo": "A armadilha é falar mal da empresa anterior. Uma frase honesta e ensaiada resolve.",
- "frase": "Como explicar por que deixou o emprego anterior sem criticar a empresa.",
+ "padrao": true,
+ "frase": "É a pergunta sobre por que você saiu, ou quer sair, do emprego, respondida com a verdade e sem falar mal de ninguém.",
  "explicacao": [
-  "Essa pergunta é quase sempre feita, e a resposta deve focar no que a pessoa buscava, não no que deu errado. Falar mal do antigo gestor ou da empresa passa a impressão de que a pessoa pode fazer o mesmo com o novo empregador. O melhor é apresentar a saída como um passo para algo maior, com a responsabilidade ou o desafio que queria assumir.",
-  "Uma boa resposta liga o motivo ao resultado entregue no último papel e ao objetivo atual. Assim a resposta fica honesta, curta e voltada para a vaga, sem abrir espaço para perguntas sobre conflitos antigos."
+  "Comece pelo seu motivo real, mesmo que ele seja incômodo. Depois pergunte o que você passou a procurar por causa dele. Essa segunda parte é o centro da resposta, desde que não apague a primeira.",
+  "Criticar o antigo gestor faz quem ouve imaginar que você fará o mesmo depois. Cite algo que entregou, diga o que busca e ligue isso à vaga, em poucas frases.",
+  "Se foi demissão, diga em uma frase, sem se justificar demais nem transformar em pedido de saída. A informação pode ser conferida."
  ],
- "exemplo": "Saí porque queria assumir a responsabilidade pela arquitetura de um produto, e a vaga atual abre esse espaço.",
+ "exemplo": "História inventada: o motivo real é que as decisões de desenho do sistema vinham prontas. \"Entreguei a nova tela de pedidos. Quero participar das decisões de arquitetura, e esta vaga inclui isso.\"",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    40
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Inventar um motivo bonito que desmonta na segunda pergunta.",
+  "Falar do que deu errado por vários minutos."
+ ],
+ "desafio": {
+  "pergunta": "Mesma candidatura, mas a pessoa não saiu por vontade própria: a equipe foi cortada. Como fica a resposta?",
+  "resposta": "Ela diz que a equipe foi cortada, sem acusar ninguém, cita a tela de pedidos que entregou e explica que agora procura participar da arquitetura. Dizer que pediu para sair seria falso."
  }
 }

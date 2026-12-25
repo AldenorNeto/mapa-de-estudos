@@ -6,13 +6,21 @@
  "lugar": "STAR é um método dentro de Estrutura das respostas, a forma de montar cada história.",
  "patente": 4,
  "motivo": "Põe a resposta em ordem: situação, tarefa, ação e resultado. Depois de duas histórias, vira hábito.",
- "frase": "Método que organiza uma resposta de experiência em situação, tarefa, ação e resultado.",
+ "padrao": true,
+ "frase": "Método para contar uma experiência em quatro passos: situação, tarefa, ação e resultado.",
  "explicacao": [
-  "STAR é a sigla de Situação, Tarefa, Ação e Resultado, uma forma de contar uma experiência em ordem lógica. A situação dá o contexto, a tarefa diz o que precisava ser feito e a ação mostra o que a pessoa fez de fato. O resultado fecha a história com o efeito obtido, de preferência algo que se possa medir ou observar.",
-  "Ele é útil para perguntas que pedem um exemplo passado, porque força a resposta a sair do geral e chegar ao que a pessoa fez. Quem usa o método costuma falar na primeira pessoa, sem diluir a própria participação no trabalho do time."
+  "Serve para perguntas sobre algo que já aconteceu, como \"conte uma vez em que você resolveu um problema\". Situação dá o contexto. Tarefa diz o que cabia a você. Ação é o que você fez. Resultado é o que mudou.",
+  "A ação merece mais tempo, em primeira pessoa: diga \"eu separei\", e deixe claro o que foi do time. Para montar a sua, anote um fato real em cada passo antes de ensaiar."
  ],
- "exemplo": "Situação: o build demorava muito. Tarefa: reduzir esse tempo. Ação: separar os testes por etapa. Resultado: o build passou a levar bem menos tempo.",
- "valeConferir": "A fonte lista três passos e omite a tarefa, e o exemplo com 40% é um número modelo, não um resultado real.",
+ "exemplo": "Caso inventado. Situação: o build levava 12 minutos e travava as entregas. Tarefa: me pediram para reduzir o tempo. Ação: separei os testes por etapa e rodei em paralelo. Resultado: o build passou a levar 5 minutos.",
+ "erros": [
+  "Gastar quase toda a resposta na situação e chegar à ação sem tempo.",
+  "Confundir tarefa com ação: tarefa é o objetivo, ação é o que você fez para chegar lá."
+ ],
+ "desafio": {
+  "pergunta": "No caso do build, o tempo continuou em 12 minutos, mas as falhas passaram a aparecer na primeira etapa. Vale contar?",
+  "resposta": "Vale, se for verdade. O resultado muda: o tempo total não caiu, mas o erro passou a ser avisado mais cedo. Diga isso sem prometer ganho de tempo e conte o que faria em seguida."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

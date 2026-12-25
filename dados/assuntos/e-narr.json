@@ -6,12 +6,74 @@
  "lugar": "Estrutura das respostas é uma parte de Entrevista de emprego, o modo de falar de cada experiência.",
  "patente": 5,
  "motivo": "Boa estrutura melhora todas as respostas da entrevista de uma vez.",
- "frase": "Forma organizada de montar cada resposta, com contexto, ação, resultado e fechamento.",
+ "padrao": true,
+ "frase": "Forma organizada de montar cada resposta: manchete, problema, ação, resultado e a ligação com a vaga.",
+ "problema": "Perguntam a um candidato sobre um problema que resolveu. Ele fala quatro minutos sobre o sistema, o time e as ferramentas. No fim, o entrevistador ainda não sabe o que ele fez nem o que mudou.",
  "explicacao": [
-  "Uma boa resposta em entrevista segue uma ordem. Primeiro vem uma manchete curta que diz quem a pessoa é ou o que resolve. Depois, o problema concreto, a ação feita, o resultado com algum número ou efeito observável e, por fim, um gancho que liga a história à vaga. Essa ordem evita respostas soltas e deixa o entrevistador acompanhar o raciocínio.",
-  "Em perguntas sobre situações vividas, o método STAR organiza o mesmo caminho em quatro partes: situação, tarefa, ação e resultado. Regras de corte, como perguntar se a frase melhora a resposta quando removida, ajudam a manter só o que conta."
+  "A ordem importa porque cada parte prepara a próxima. A manchete avisa o que ouvir. O problema dá motivo à ação. O resultado mostra se ela funcionou. O gancho, curto, diz por que isso interessa a quem pergunta.",
+  "Em perguntas sobre situações vividas, o método STAR cobre o miolo dessa ordem. Cada frase fica melhor com um verbo e um dado que você sabe explicar.",
+  "Antes de escolher a história, veja se ela serve àquela vaga. Depois corte: se a resposta não piora sem a frase, a frase sai. Guarde os detalhes para quando perguntarem."
  ],
- "exemplo": "Em um sistema com picos de acesso, a consulta lenta foi refeita e o time passou a ter respostas estáveis. Isso ajuda a equipe de vocês nos próximos picos.",
+ "exemplo": {
+  "cena": "Caso inventado. Um candidato quer contar que uma consulta lenta derrubava o sistema nos horários de pico. A vaga é em um produto que também tem picos.",
+  "passos": [
+   "Manchete: \"Deixei a busca de pedidos estável nos horários de pico.\"",
+   "Problema: \"No pico, a consulta levava 6 segundos e as telas davam erro.\"",
+   "Ação: \"Eu li o plano da consulta, criei o índice que faltava e passei a buscar só uma página por vez.\"",
+   "Resultado: \"A consulta caiu para 1 segundo e os erros no pico pararam.\"",
+   "Gancho: \"Vocês falaram de picos nas promoções. É um problema que eu gostaria de atacar aqui.\""
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A ordem de uma resposta",
+   "passos": [
+    [
+     "passo",
+     "Manchete",
+     "o que você resolveu, numa frase"
+    ],
+    [
+     "passo",
+     "Problema",
+     "no pico, 6 segundos e erro"
+    ],
+    [
+     "passo",
+     "Ação",
+     "o que você fez: índice e paginação"
+    ],
+    [
+     "passo",
+     "Resultado",
+     "1 segundo e sem erros no pico"
+    ],
+    [
+     "fim",
+     "Gancho",
+     "por que isso importa para a vaga"
+    ]
+   ],
+   "nota": "História e números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "e-apres": "Aplica a ordem à primeira fala, quando pedem que você se apresente.",
+  "e-star": "Organiza o miolo quando a pergunta é sobre algo que você viveu.",
+  "e-num": "Dá prova a cada frase, trocando elogio a si mesmo por ação e efeito.",
+  "e-3c": "Escolhe qual história merece entrar antes de você montar a resposta."
+ },
+ "erros": [
+  "Começar pelo histórico do projeto e deixar o que você fez para o fim.",
+  "Decorar a resposta palavra por palavra. Guarde a ordem e os fatos, e fale com naturalidade.",
+  "Aumentar o resultado para a história parecer melhor. A próxima pergunta costuma pedir o detalhe."
+ ],
+ "comecar": "Escolha um problema que você mesmo resolveu. Escreva uma linha para cada parte, só com fatos. Fale em voz alta, grave e corte o que não fizer falta.",
+ "desafio": {
+  "pergunta": "No caso da busca, você criou o índice, mas a paginação foi feita por um colega. E ninguém mediu o tempo depois. Como contar?",
+  "resposta": "Separe as autorias: \"eu criei o índice, um colega fez a paginação\". Troque o 1 segundo pelo que você observou, como o fim das reclamações, se aconteceu. Se não sabe o efeito, diga isso e como mediria."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

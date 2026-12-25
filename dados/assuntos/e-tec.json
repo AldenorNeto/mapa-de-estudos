@@ -6,12 +6,65 @@
  "lugar": "Perguntas técnicas é uma parte de Entrevista de emprego, o bloco que testa conhecimento de desenvolvimento.",
  "patente": 5,
  "motivo": "Avaliam raciocínio, mas o conteúdo delas já está nos outros ramos do mapa.",
- "frase": "Perguntas de conhecimento técnico, em que o entrevistador avalia o raciocínio, não a memória.",
+ "padrao": true,
+ "frase": "Perguntas de conhecimento técnico em que o entrevistador quer ver como você decide, e não quanto decorou.",
+ "problema": "Perguntam como organizar um projeto grande. A pessoa cita várias ferramentas, uma atrás da outra. O entrevistador não descobre qual problema cada uma resolve, nem se ela saberia escolher de novo em outro cenário.",
  "explicacao": [
-  "Nas perguntas técnicas, o entrevistador quer ver como a pessoa pensa antes de escrever código. Ele observa se ela considera o modelo de dados antes da interface, se entende concorrência e consistência, como organiza uma API, onde colocaria desempenho e como lida com falhas. A boa resposta mostra critérios e trade-offs, mais que uma lista de ferramentas.",
-  "Os temas mais cobrados em vagas de front-end que pedem visão fullstack incluem Vue e React, arquitetura de projeto, testes, integração com APIs, banco de dados, desempenho e infraestrutura. Em cada assunto, o que se avalia é o mesmo: clareza sobre o que escolher e por quê."
+  "O raciocínio aparece na ordem. Primeiro entender o problema, depois escolher, e então dizer o que a escolha custa. Essa troca entre ganho e perda é o que chamam de trade-off.",
+  "Em vaga de front-end com visão fullstack, aparecem com frequência Vue ou React, organização do projeto, testes, API, banco de dados, desempenho e infraestrutura. Em todos, vale mostrar o critério.",
+  "Não saber um ponto é permitido. Diga o que sabe, o que supõe e como confirmaria. Isso é verdadeiro e ainda mostra método. Inventar costuma cair na pergunta seguinte."
  ],
- "exemplo": "Quando perguntarem como organizar um projeto grande, a boa resposta separa o problema, define os limites e justifica a escolha.",
+ "exemplo": {
+  "cena": "Caso inventado. \"Como você organizaria um painel usado por três times, cada um entregando no seu ritmo?\"",
+  "passos": [
+   "Perguntar antes: os times compartilham telas e dados? Publicam juntos?",
+   "Definir os limites: uma pasta por área de negócio, com o que é comum separado.",
+   "Justificar: cada time mexe na sua área e esbarra menos nos outros.",
+   "Dizer o custo: algum código pode se repetir entre áreas.",
+   "Dizer quando mudaria: se as entregas precisarem ser independentes, estudar publicar em partes."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas respostas para a mesma pergunta",
+   "colunas": [
+    [
+     "Lista de ferramentas",
+     [
+      "Cita nomes logo de início",
+      "Não pergunta sobre os três times",
+      "Não diz o que se perde",
+      "Serviria para qualquer projeto"
+     ]
+    ],
+    [
+     "Decisão explicada",
+     [
+      "Pergunta o que os times dividem",
+      "Separa por área de negócio",
+      "Admite código repetido",
+      "Diz quando mudaria de ideia"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "e-full": "Mostra o alcance além da tela, até os dados e a produção.",
+  "e-req": "Testa se você enxerga o sistema inteiro seguindo uma única ação.",
+  "e-vue": "Aplica o mesmo critério de decisão a um framework, quando a vaga o usa."
+ },
+ "erros": [
+  "Responder antes de entender o que foi perguntado.",
+  "Decorar uma arquitetura pronta e aplicá-la a qualquer cenário.",
+  "Citar como experiência própria algo que você só leu."
+ ],
+ "comecar": "Pegue uma decisão técnica que você tomou de verdade. Escreva o problema, as opções, a escolha, o que ela custou e o que faria mudar. Conte em dois minutos.",
+ "desafio": {
+  "pergunta": "No mesmo painel, o entrevistador avisa que agora há um time só, de duas pessoas, publicando tudo junto. O que muda na resposta?",
+  "resposta": "Publicar em partes perde o sentido, porque não há entregas independentes. Manter pastas por área ainda ajuda a achar o código, sem criar camadas que duas pessoas teriam de sustentar. Diga que o contexto mudou a escolha."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

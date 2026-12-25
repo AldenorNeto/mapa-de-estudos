@@ -6,12 +6,22 @@
  "lugar": "Kind of é um recurso de polidez, usado para suavizar e reduzir a força de uma fala.",
  "patente": 3,
  "motivo": "Suaviza uma opinião, como \"meio que\". Em excesso, passa insegurança.",
- "frase": "Kind of e sort of suavizam uma afirmação, como meio que.",
+ "padrao": true,
+ "frase": "Kind of e sort of são expressões que suavizam uma afirmação, parecido com o nosso meio que.",
  "explicacao": [
-  "Essas expressões reduzem a força do que se diz e diminuem a responsabilidade de quem fala. São comuns em opiniões, discordâncias educadas e autoexplicações.",
-  "I kind of agree quer dizer eu meio que concordo, e it's sort of complicated quer dizer que é meio complicado. Na fala informal, sort of very much pode aparecer como contraste, com sentido parecido com meio que totalmente."
+  "Elas tiram força do que se diz e deixam quem fala menos preso à frase. Por isso aparecem em opiniões, discordâncias educadas e explicações sobre si mesmo.",
+  "I kind of agree é eu meio que concordo, e it's sort of complicated é isso é meio complicado. São informais: cabem em conversa e chat, pouco num relatório.",
+  "Suavize a opinião, não o fato. Se algo quebrou, dizer que meio que quebrou deixa o leitor sem saber o que aconteceu."
  ],
- "exemplo": "I kind of agree with you. (Eu meio que concordo com você.)",
+ "exemplo": "Numa revisão de código, alguém propõe remover o cache. A resposta: I kind of agree, but I'd keep it until Friday (meio que concordo, mas eu manteria até sexta).",
+ "erros": [
+  "Repetir kind of em toda frase. A fala passa a soar insegura, mesmo quando você sabe a resposta.",
+  "Confundir com a kind of, que significa um tipo de: it's a kind of cache é um tipo de cache."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma revisão, você testou e viu que remover o cache derruba a página. Você ainda responde I kind of think it breaks?",
+  "resposta": "Não. Agora é um fato testado: Removing the cache breaks the page. I tested it. (remover o cache quebra a página, eu testei). Kind of faria o risco parecer menor."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,22 @@
  "lugar": "Sugerir é um tema de Comunicação, voltado a propor ações com a forma adequada ao contexto.",
  "patente": 4,
  "motivo": "É útil em revisão e reunião, com poucas estruturas.",
- "frase": "Sugerir pode ser formal, neutro ou informal, com estruturas diferentes.",
+ "padrao": true,
+ "frase": "Sugerir em inglês é propor uma ação com uma estrutura que combine com o contexto, do mais formal ao mais informal.",
  "explicacao": [
-  "Para sugerir uma ação, o inglês tem estruturas em três níveis. Shall we é formal e comum em reuniões, why don't we é neutro e colaborativo, e how about é informal e rápido.",
-  "Por exemplo, how about we push the release to Friday? quer dizer que tal empurrarmos o lançamento para sexta. Let's também sugere ação em grupo, como em let's start the meeting, vamos começar a reunião."
+  "Shall we é mais formal e aparece em reuniões. Why don't we é neutro e colaborativo. How about é informal e rápido, bom para chat.",
+  "A forma do verbo muda. Depois de shall we e why don't we vem o verbo puro: push. Depois de how about vem push com -ing, ou uma frase: how about we push.",
+  "Let's também propõe ação em grupo, mas soa mais decidido: let's start the meeting (vamos começar a reunião). Se você ainda quer ouvir objeções, pergunte em vez de afirmar."
  ],
- "exemplo": "Shall we start the review at 10? (Vamos iniciar a revisão às 10?)",
- "valeConferir": "Let's not waste time aparece como Vamos não perder tempo, mas o correto é Não vamos perder tempo.",
+ "exemplo": "O time não terminou os testes. Na reunião: Shall we push the release to Friday? No chat com um colega: How about we push it to Friday? (que tal empurrarmos para sexta?)",
+ "erros": [
+  "Escrever Why don't we to push. A forma certa é Why don't we push.",
+  "Escrever Let's to start. Depois de let's vem o verbo sem to: Let's start."
+ ],
+ "desafio": {
+  "pergunta": "A sugestão de adiar para sexta agora vai numa reunião com a diretoria, que ainda pode recusar. Qual forma você usa?",
+  "resposta": "Shall we push the release to Friday? (adiamos o lançamento para sexta?). É formal e deixa a decisão aberta. Let's push soaria como decisão já tomada."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "Apresentação pessoal é uma parte de Estrutura das respostas, a resposta de abertura da entrevista.",
  "patente": 4,
  "motivo": "Quase sempre abre a conversa e pode ser ensaiada.",
- "frase": "Fala inicial de um minuto que resume quem você é e o que resolve.",
+ "padrao": true,
+ "frase": "Fala curta de abertura que diz quem você é, que problema costuma resolver e dá um exemplo que você viveu.",
  "explicacao": [
-  "A apresentação pessoal é a primeira fala da entrevista, quando o entrevistador pede que a pessoa se apresente. Ela precisa ser curta e seguir uma forma fixa: quem você é, em que área atua e há quanto tempo, o problema que costuma resolver e um exemplo concreto. Vale ter duas versões, uma de trinta a quarenta segundos e outra de um a dois minutos.",
-  "A estrutura base é uma frase de cargo e tempo de experiência, uma história com problema, ação e resultado, e um fechamento que liga a experiência à empresa. Os modelos prontos servem de ponto de partida, e os trechos entre colchetes precisam ser trocados por fatos reais."
+  "Quando pedem \"fale sobre você\", siga uma ordem: cargo e tempo de experiência, o problema que você costuma resolver, um caso com ação e resultado, e a ligação com a vaga.",
+  "Prepare uma versão de 30 a 40 segundos e outra de 1 a 2 minutos. Modelos prontos servem só de esqueleto: cada trecho entre colchetes recebe um fato seu. Se não houver fato, corte o trecho em vez de inventar."
  ],
- "exemplo": "Sou desenvolvedor de software com experiência em sistemas web, focado em resolver problemas de escala.",
+ "exemplo": "Esqueleto: \"Sou [cargo] há [tempo]. Costumo resolver [problema]. No [projeto], fiz [ação] e [resultado]. Por isso a vaga me interessa: [ligação real].\"",
+ "erros": [
+  "Recitar o currículo ano a ano, sem dizer que problema você resolve.",
+  "Decorar um texto de outra pessoa e travar na primeira pergunta sobre ele."
+ ],
+ "desafio": {
+  "pergunta": "No esqueleto acima, você ainda não tem tempo de experiência: está mudando de carreira. O que entra no lugar de \"Sou [cargo] há [tempo]\"?",
+  "resposta": "A verdade, ligada à vaga: de onde você vem, o que já fez na nova área, como um curso ou projeto próprio, e o problema que sabe resolver. Não arredonde estudo para experiência profissional."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

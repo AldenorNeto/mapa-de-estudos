@@ -6,13 +6,21 @@
  "lugar": "Vue em entrevistas é um caso de Perguntas técnicas, o tópico de framework que aparece nas conversas.",
  "patente": 3,
  "motivo": "Só vale para vagas que usam Vue.",
- "frase": "O que os entrevistadores avaliam quando perguntam sobre Vue, além da sintaxe.",
+ "padrao": true,
+ "frase": "Em perguntas sobre Vue, o que se avalia são suas decisões sobre dados e componentes, mais que a sintaxe.",
  "explicacao": [
-  "Em entrevistas de Vue, quase nunca importa decorar diretivas. O entrevistador quer entender como os dados fluem entre componentes, com props descendo e eventos subindo, como se separa a responsabilidade entre template, lógica e estilo, e quando a lógica deve ir para um composable. Também avalia a diferença entre reatividade e efeitos colaterais, como watchers e hooks de ciclo de vida.",
-  "Por fim, ele observa a arquitetura de estado, ou seja, quando usar estado local, composables ou uma store como o Pinia. Quem responde bem fala mais de decisões e trade-offs do que de sintaxe, e mostra componentes que expõem contratos claros em vez de detalhes internos."
+  "Explique o fluxo: props descem, eventos sobem, e cada componente expõe um contrato claro. Composable reaproveita lógica com estado; cada chamada costuma ter estado próprio. Para compartilhar entre telas, uma store como o Pinia é o caminho usual.",
+  "Separe valor derivado, que é computed, de efeito colateral, como chamada à API em um watcher. O DOM não muda na mesma hora: o Vue agrupa as alterações, e nextTick espera a atualização."
  ],
- "exemplo": "Perguntado sobre onde guardar os dados de quem está logado, a pessoa escolhe uma store global e justifica a escolha pelo uso compartilhado.",
- "valeConferir": "A fonte afirma que o Vue atualiza o DOM de forma síncrona, quando as mudanças são agrupadas e aplicadas no ciclo seguinte; e a tabela trata composables como estado compartilhado, quando eles apenas reutilizam lógica.",
+ "exemplo": "Onde guardar quem está logado? Cabeçalho, menu e rotas precisam do dado, então uso uma store. O texto digitado num campo de busca fica no próprio componente.",
+ "erros": [
+  "Colocar todo dado na store, mesmo o que só um componente usa.",
+  "Achar que usar o mesmo composable em dois componentes já compartilha o estado."
+ ],
+ "desafio": {
+  "pergunta": "Agora só o cabeçalho precisa do nome de quem está logado, e um componente filho dele o exibe. A store ainda é necessária?",
+  "resposta": "Para esse requisito, não: o cabeçalho passa o nome por prop. Se as rotas também precisarem saber quem entrou, a store volta a fazer sentido. Diga qual requisito muda a escolha."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

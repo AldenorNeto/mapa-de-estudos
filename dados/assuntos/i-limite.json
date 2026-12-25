@@ -6,12 +6,22 @@
  "lugar": "Impor limites é um tema de Comunicação, voltado a recusar ou marcar um limite na conversa.",
  "patente": 4,
  "motivo": "Ajuda a negociar prazo e escopo sem atrito.",
- "frase": "Impor limites é dizer até onde se consegue ir, com firmeza e sem agressividade.",
+ "padrao": true,
+ "frase": "Impor limites em inglês é dizer até onde você consegue ir, com firmeza, sem agressividade e oferecendo o próximo passo.",
  "explicacao": [
-  "Para marcar um limite, o inglês usa frases que deixam claro o que a pessoa pode fazer, sem soar grosseira. I can only do so much without more data quer dizer que só consigo fazer até certo ponto sem mais dados.",
-  "Can't remain like this any longer, so I... expressa que a situação chegou ao limite, e pode ser um desabafo ou uma decisão prática. O tom é defensivo, mas legítimo, e aparece muito em contextos profissionais."
+  "A frase I can only do so much without more data quer dizer só consigo ir até certo ponto sem mais dados. Ela não diz não: mostra o que falta para ir além.",
+  "Junte três partes: o limite, o motivo e o que você pode entregar. Sem a terceira, a frase soa como desistência.",
+  "Quando a situação se repete, I can't go on like this (não posso continuar assim) é mais forte e soa como desabafo. Guarde para quando um pedido calmo já falhou."
  ],
- "exemplo": "I can only do so much without more data. (Só consigo fazer até certo ponto sem mais dados.)",
+ "exemplo": "Pedem a causa de uma lentidão até hoje, sem os registros. Resposta: I can only do so much without the logs. If I get them by noon, I'll have a first answer by 5 p.m.",
+ "erros": [
+  "Dizer I can only do so much e parar aí. Acrescente o que falta e o que você entrega.",
+  "Pedir tantas desculpas que o limite vira convite para insistir."
+ ],
+ "desafio": {
+  "pergunta": "Os registros chegaram só às 16:00, e a causa ainda é pedida para as 17:00. O que você responde, sem prometer o que não dá?",
+  "resposta": "I only got the logs at 4 p.m., so I won't be able to find the root cause by 5. At 5 I can send what I've ruled out, and an update tomorrow at 10. Diz o limite, o motivo e a entrega."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,76 @@
  "lugar": "Caminho de uma requisição é um caso de Perguntas técnicas, a visão de conjunto que o entrevistador costuma testar.",
  "patente": 5,
  "motivo": "Junta rede, servidor, banco e tela numa só resposta, boa prova de visão do todo.",
- "frase": "Pergunta sobre o caminho de uma requisição do navegador até o banco.",
+ "padrao": true,
+ "frase": "Pergunta que pede o caminho de uma ação, da tela ao banco e de volta, com os pontos onde pode falhar.",
  "explicacao": [
-  "Essa pergunta pede que a pessoa descreva o ciclo completo de uma requisição: o navegador monta a chamada, a rede leva até o servidor, a aplicação processa a regra de negócio, consulta o banco e devolve a resposta até a tela. O entrevistador avalia se a pessoa conhece cada etapa e onde podem surgir gargalos ou falhas.",
-  "Uma boa resposta vai do geral ao específico e aponta os pontos em que o sistema pode ficar lento ou falhar, sem entrar em detalhes de cada ferramenta. O objetivo é mostrar visão de conjunto do sistema, e não listar protocolos."
+  "Comece pelo caminho inteiro em uma frase. Depois percorra: o navegador monta a chamada, a rede leva ao servidor, a aplicação confere quem é e aplica a regra, o banco grava ou lê, e a resposta volta.",
+  "Em cada trecho, diga o que pode dar errado: rede lenta, dado inválido, consulta demorada, resposta perdida. Aprofunde só onde perguntarem ou onde você tem experiência real."
  ],
- "exemplo": "Ao clicar em salvar, o formulário envia a requisição, a API valida os dados, grava no banco e a tela mostra a confirmação.",
+ "exemplo": "Alguém clica em salvar o endereço. A tela envia os dados, a API valida, o banco grava e a tela mostra a confirmação.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Ida e volta ao salvar o endereço",
+   "nos": [
+    [
+     "tela",
+     "passo",
+     "Tela",
+     "Monta o pedido e mostra o resultado a quem clicou."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Confere quem é, valida o endereço e aplica as regras."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda o endereço."
+    ]
+   ],
+   "fileiras": [
+    [
+     "tela"
+    ],
+    [
+     "api"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "tela",
+     "api",
+     "Envia o endereço pela rede."
+    ],
+    [
+     "api",
+     "banco",
+     "Grava o endereço já validado."
+    ],
+    [
+     "banco",
+     "api",
+     "Confirma a gravação."
+    ],
+    [
+     "api",
+     "tela",
+     "Responde que o endereço foi salvo."
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O banco gravou o endereço, mas a resposta se perdeu na rede e a pessoa clica em salvar de novo. O que você diz que acontece?",
+  "resposta": "A tela não sabe se gravou, então o segundo pedido chega à API. Salvar de novo o mesmo endereço deve deixar um só registro. Se a ação criasse algo novo, um identificador do pedido evitaria a repetição."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

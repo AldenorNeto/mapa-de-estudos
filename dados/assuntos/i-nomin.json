@@ -6,12 +6,22 @@
  "lugar": "Nominalização é um recurso de Escrita técnica, usado para deixar o texto mais formal e impessoal.",
  "patente": 3,
  "motivo": "É recurso de escrita formal, bom com moderação.",
- "frase": "Nominalização transforma uma ação em substantivo, como decide em decision.",
+ "padrao": true,
+ "frase": "Nominalização é transformar uma ação ou qualidade em substantivo, como decide (decidir) virando decision (decisão).",
  "explicacao": [
-  "Nominalização é transformar um verbo ou adjetivo em substantivo, fazendo a ação virar um conceito. Em inglês, decide vira decision, analyze vira analysis, fail vira failure e improve vira improvement.",
-  "O efeito é aumentar a formalidade e a densidade do texto, deixando a ação impessoal. Por exemplo, we analyzed the data pode virar the analysis of the data revealed inconsistencies. Também aparece em termos como development, de develop, e em tantos outros do texto técnico."
+  "Em inglês, decide vira decision, analyze vira analysis, fail vira failure e improve vira improvement. A ação passa a ser uma coisa, que pode ser sujeito da frase ou título de um chamado.",
+  "O ganho é um texto mais denso e impessoal. O custo é que quem agiu pode sumir, e o verbo que sobra costuma ser vago, como occurred (ocorreu).",
+  "Use quando o acontecimento importa mais que o autor. Quando o leitor precisa saber quem vai fazer o quê, volte ao verbo."
  ],
- "exemplo": "A failure occurred during processing. (Uma falha ocorreu durante o processamento.)",
+ "exemplo": "Num chamado: The server failed during the backup (o servidor falhou durante a cópia) vira A server failure occurred during the backup (ocorreu uma falha no servidor).",
+ "erros": [
+  "Empilhar substantivos, como the performance of the execution of the analysis. Escreva we analyzed (analisamos).",
+  "Usar make a decision quando decide já diz o mesmo com menos palavras."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo chamado, falta avisar que você vai reiniciar o servidor às 18h. A restart of the server will be performed at 6 p.m. ou I will restart the server at 6 p.m.?",
+  "resposta": "I will restart the server at 6 p.m. (vou reiniciar o servidor às 18h). O leitor precisa saber quem fará, e a forma nominalizada esconde isso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
