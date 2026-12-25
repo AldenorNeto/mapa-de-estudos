@@ -1,0 +1,22 @@
+{
+ "id": "msg",
+ "nome": "Mensageria",
+ "pai": "comunic",
+ "ordem": 2,
+ "lugar": "É a forma indireta de comunicação: quem envia não espera quem recebe.",
+ "patente": 8,
+ "motivo": "Sustenta trabalho em segundo plano e agentes longos, e concentra decisões que mudam a confiabilidade.",
+ "frase": "Enviar trabalho ou eventos entre serviços por filas e logs.",
+ "explicacao": [
+  "Mensageria é a troca de mensagens assíncronas entre produtores e consumidores, por meio de um broker. Ela desacopla no tempo: o produtor publica e segue, sem esperar o consumidor responder. Isso reduz a dependência temporal entre serviços, mas não elimina a dependência de contrato.",
+  "Três decisões aparecem aqui. O broker escolhe entre fila, que entrega e remove, e log, que retém e permite replay. Entrega trata das garantias at-most-once, at-least-once e exactly-once. Workers tratam de como os consumidores escalam, drenam e protegem o banco. Entender essas três camadas evita escolher ferramenta só pela velocidade anunciada."
+ ],
+ "exemplo": "Um pedido confirmado publica um evento que o estoque, o faturamento e o envio de e-mail consomem, cada um no seu ritmo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65,
+   53
+  ]
+ }
+}

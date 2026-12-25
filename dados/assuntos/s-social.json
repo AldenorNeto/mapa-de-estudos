@@ -1,0 +1,23 @@
+{
+ "id": "s-social",
+ "nome": "Engenharia social",
+ "pai": "s-ataq",
+ "ordem": 6,
+ "lugar": "É um tipo de ataque em que o alvo é a pessoa, e não o sistema.",
+ "patente": 4,
+ "motivo": "Atinge pessoas e não código, por isso pede hábito mais do que estudo técnico.",
+ "frase": "Engenharia social explora a confiança e a pressa das pessoas para obter ações ou dados.",
+ "explicacao": [
+  "Engenharia social é a manipulação de pessoas para que elas entreguem informações, executem ações ou concedam acesso. O atacante cria confiança, se apresenta como alguém legítimo, como um banco, um advogado ou um suporte técnico, e induz a vítima a agir.",
+  "O tema aparece em dois níveis. Um é o phishing, por e-mail, SMS ou página falsa, incluindo variações por voz e mensagem. O outro é o golpe de acesso remoto, em que a própria vítima instala uma ferramenta legítima e concede o controle do aparelho.",
+  "A defesa tem uma base comum: nenhum terceiro recebe acesso remoto, código ou senha, independentemente de quem diga ser. Essa regra simples e sem exceção elimina boa parte dos ataques baseados em engenharia social."
+ ],
+ "exemplo": "Alguém se apresenta como suporte técnico, pede para instalar um programa de controle remoto e a vítima concede o acesso; a regra de nunca conceder acesso remoto encerra o contato.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   70
+  ]
+ }
+}

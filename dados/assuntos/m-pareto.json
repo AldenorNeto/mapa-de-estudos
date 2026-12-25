@@ -1,0 +1,21 @@
+{
+ "id": "m-pareto",
+ "nome": "Fronte de Pareto",
+ "pai": "m-multiobj",
+ "ordem": 1,
+ "lugar": "É o conjunto de respostas de um problema com vários objetivos.",
+ "patente": 3,
+ "motivo": "Ajuda a comparar opções sem vencedor claro, ideia rápida de aprender.",
+ "frase": "Conjunto de soluções em que nenhum objetivo melhora sem piorar outro.",
+ "explicacao": [
+  "Um agente a domina outro b quando é pelo menos tão bom em todos os objetivos e melhor em pelo menos um. Os agentes não dominados formam o fronte de Pareto, que representa as soluções eficientes do problema.",
+  "Na prática, o fronte mostra os compromissos possíveis: não dá para maximizar velocidade, precisão e economia ao mesmo tempo. Manter um fronte diverso evita que a população convirja cedo para uma única especialidade."
+ ],
+ "exemplo": "Um agente com 90% de velocidade e 70% de precisão, e outro com 70% e 90%, são ambos não dominados. Um agente com 50% e 50% é dominado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

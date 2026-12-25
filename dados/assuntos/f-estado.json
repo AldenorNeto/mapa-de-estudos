@@ -1,0 +1,24 @@
+{
+ "id": "f-estado",
+ "nome": "Gerenciamento de estado",
+ "pai": "w-front",
+ "ordem": 4,
+ "lugar": "Gerenciamento de estado é um tema do desenvolvimento de frontend, sobre como os dados se organizam entre componentes.",
+ "patente": 5,
+ "motivo": "É a decisão de arquitetura que mais complica um frontend quando sai errada.",
+ "frase": "Forma de organizar onde cada dado da aplicação vive e quem pode alterá-lo.",
+ "explicacao": [
+  "Gerenciamento de estado define onde fica guardada a fonte de verdade de cada dado da aplicação. Estado local fica dentro de um componente, como saber se um modal está aberto. Estado compartilhado entre componentes irmãos pode ir para composables. Estado global, usado por toda a aplicação, como usuário logado e tema, vai para uma store como o Pinia.",
+  "Separar esses níveis evita que tudo vire global e dificulte a manutenção. Também convém distinguir o estado do cliente do estado do servidor, que vem de uma API, tem cache e pode ficar desatualizado. As duas coisas exigem ferramentas diferentes e não devem ser misturadas no mesmo lugar."
+ ],
+ "exemplo": "O estado de um modal aberto fica no componente, o usuário logado fica na store e a lista de pedidos vem do cache de uma API.",
+ "valeConferir": "A tabela diz que composables compartilham estado entre irmãos, mas isso só ocorre quando o estado é declarado fora da função, no nível do módulo; dentro da função, cada chamada cria um estado novo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

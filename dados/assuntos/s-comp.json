@@ -1,0 +1,24 @@
+{
+ "id": "s-comp",
+ "nome": "Dependências",
+ "pai": "s-supply",
+ "ordem": 1,
+ "lugar": "São as peças de terceiros que a cadeia traz para o software.",
+ "patente": 5,
+ "motivo": "A IA sugere pacotes com facilidade, então conferir o que entra continua necessário.",
+ "frase": "Peças de terceiros que o projeto usa, declaradas por você ou trazidas por outras.",
+ "explicacao": [
+  "Componentes incluem o código próprio e as dependências de terceiros. Uma dependência direta é a que o projeto declara; uma dependência transitiva é a que vem dentro dela. A transitiva só aparece no inventário se a ferramenta resolver a árvore completa.",
+  "O vocabulário é a base: package é a unidade distribuída; package manager instala, como npm, pnpm, Maven e pip; e package registry hospeda os pacotes, como npm registry, Maven Central e PyPI. Artifact é a saída versionada do build, como um jar, um tgz, um wheel ou uma imagem OCI.",
+  "Entender esses papéis mostra por onde um ataque pode entrar: um pacote malicioso no registry, um package manager mal configurado ou um pipeline comprometido. Os modelos de componente servem para inventariar e para decidir em que se pode confiar."
+ ],
+ "exemplo": "Um projeto que declara uma biblioteca de web importa, por dentro dela, outras bibliotecas que também passam a aparecer como componentes do inventário.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

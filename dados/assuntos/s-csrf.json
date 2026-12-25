@@ -1,0 +1,24 @@
+{
+ "id": "s-csrf",
+ "nome": "CSRF",
+ "pai": "s-pedido",
+ "ordem": 1,
+ "lugar": "Fica dentro de requisição forjada porque é o caso em que o alvo é o navegador do usuário e o pedido parte de outra página.",
+ "patente": 4,
+ "motivo": "Os navegadores e frameworks já reduzem bastante o risco.",
+ "frase": "CSRF faz o navegador da vítima enviar uma ação indesejada dentro de uma sessão válida.",
+ "explicacao": [
+  "Cross-site request forgery força um usuário já autenticado a enviar uma requisição que altera dados, como trocar e-mail ou transferir valores. O navegador envia os cookies automaticamente, então o servidor recebe uma requisição aparentemente legítima.",
+  "As defesas citadas são o token anti-CSRF, que só a página legítima conhece; o atributo SameSite nos cookies; e a checagem dos cabeçalhos Origin e Referer. Esses ataques deixam nos logs ações anômalas sem login direto, com sessão válida de origem externa.",
+  "Ações sensíveis devem exigir confirmação adicional, e requisições que mudam estado devem usar métodos apropriados e tokens. Um CSRF bem-sucedido costuma começar com um phishing ou com um XSS."
+ ],
+ "exemplo": "Um site externo tem um formulário oculto que envia a troca de e-mail de uma conta; quando a vítima abre o site logada, a troca acontece sem ela perceber.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

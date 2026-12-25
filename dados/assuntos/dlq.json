@@ -1,0 +1,21 @@
+{
+ "id": "dlq",
+ "nome": "DLQ",
+ "pai": "fila",
+ "ordem": 1,
+ "lugar": "É um tipo de fila, reservada para o que falhou.",
+ "patente": 5,
+ "motivo": "Evita perder mensagens com defeito. É simples de entender e de configurar.",
+ "frase": "Fila separada para mensagens que falharam vezes demais.",
+ "explicacao": [
+  "Após o limite de tentativas, a mensagem que não pôde ser processada vai para a DLQ, a dead letter queue, com o contexto do erro. Assim ela para de girar na fila principal.",
+  "A DLQ isola a mensagem, mas não a resolve: é preciso diagnosticar, corrigir e fazer replay idempotente, com alerta sobre a taxa de entrada. Uma DLQ silenciosa é dívida operacional."
+ ],
+ "exemplo": "Um evento com CPF em formato inválido vai para a DLQ com o motivo, e um alerta avisa o time.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   65
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "w-dora",
+ "nome": "Métricas de entrega",
+ "pai": "w-entrega",
+ "ordem": 6,
+ "lugar": "Fica dentro de Entrega de software porque mede o resultado do caminho de entrega, e não só o caminho.",
+ "patente": 4,
+ "motivo": "Ajudam a discutir melhoria da equipe, mas não mudam o código.",
+ "frase": "Métricas DORA medem frequência de deploy, tempo de entrega, taxa de falha e recuperação.",
+ "explicacao": [
+  "As métricas DORA vêm do livro Accelerate, que as mediu com dados de muitas equipes. São quatro: frequência de deploy, lead time para mudanças, taxa de falha em mudanças e tempo para restaurar após uma falha.",
+  "Elas medem a saúde da entrega com números, e não com impressão. Um time que faz deploys pequenos e frequentes costuma ter taxa de falha menor, o que contraria o medo de mudar.",
+  "Outras medidas úteis incluem defeitos escapados por release, tamanho das revisões de PR e tempo para uma pessoa nova entregar a primeira mudança, mas as quatro DORA são o ponto de partida."
+ ],
+ "exemplo": "Um time que faz deploy dez vezes por dia e restaura em uma hora tem números melhores que um time de deploy mensal.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

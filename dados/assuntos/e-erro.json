@@ -1,0 +1,23 @@
+{
+ "id": "e-erro",
+ "nome": "Erro em produção",
+ "pai": "e-comp",
+ "ordem": 4,
+ "lugar": "Erro em produção é uma pergunta de Perguntas comportamentais, a que avalia responsabilidade diante de falhas.",
+ "patente": 5,
+ "motivo": "Mostra responsabilidade diante de falha, qualidade que ganha peso com IA em produção.",
+ "frase": "Como contar um erro real em produção e o que aprendeu com ele.",
+ "explicacao": [
+  "A pergunta sobre erro em produção não busca um candidato sem falhas, e sim alguém que assume o problema, corrige sem pânico e aprende. A resposta deve dizer o que aconteceu, o que foi feito para conter o impacto e qual mudança evitou a repetição, como mais testes, validações ou revisão no pipeline.",
+  "Vale escolher um erro de verdade, com um tamanho que mostre julgamento, e evitar culpar colegas ou ferramentas. Terminar com a mudança concreta no processo deixa claro que o aprendizado foi aplicado, e não apenas dito."
+ ],
+ "exemplo": "Um deploy sem testes de uma rota trouxe erro para os usuários. A correção foi rápida, e os testes da rota passaram a ser obrigatórios.",
+ "valeConferir": "A resposta pronta é genérica e precisa ser trocada por um caso real da própria pessoa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

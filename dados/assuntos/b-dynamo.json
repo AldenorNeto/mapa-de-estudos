@@ -1,0 +1,23 @@
+{
+ "id": "b-dynamo",
+ "nome": "DynamoDB",
+ "pai": "nosql",
+ "ordem": 2,
+ "lugar": "DynamoDB é um dos bancos NoSQL, com modelo de chave e valor e acesso pensado a partir das chaves.",
+ "patente": 3,
+ "motivo": "É serviço de um provedor, estudado quando o projeto pede.",
+ "frase": "Serviço NoSQL gerenciado da AWS, de chave e valor com escala automática.",
+ "explicacao": [
+  "DynamoDB é um banco NoSQL gerenciado pela AWS. Cada tabela tem uma chave de partição, que decide em qual partição o item é guardado, e uma chave de classificação opcional, que ordena os itens dentro da mesma partição. Essas chaves definem o padrão de acesso.",
+  "O modelo exige pensar nas consultas antes de criar a tabela, porque buscas que não usam a chave de partição tendem a ser caras. O custo é cobrado por capacidade de leitura e escrita, com modo provisionado ou sob demanda. O DynamoDB oferece leitura eventualmente consistente e leitura fortemente consistente, escolhida a cada requisição."
+ ],
+ "exemplo": "Uma tabela de pedidos usa o identificador do cliente como chave de partição e a data do pedido como chave de classificação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

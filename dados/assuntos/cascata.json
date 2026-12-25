@@ -1,0 +1,21 @@
+{
+ "id": "cascata",
+ "nome": "Falha em cascata",
+ "pai": "resil",
+ "ordem": 1,
+ "lugar": "É o problema que a resiliência procura evitar.",
+ "patente": 7,
+ "motivo": "É o jeito mais comum de uma falha pequena derrubar tudo.",
+ "frase": "Lentidão de uma dependência derruba os vizinhos.",
+ "explicacao": [
+  "Falha em cascata acontece quando uma dependência lenta ocupa conexões, sockets e memória dos serviços que a chamam. Esses serviços ficam lentos também, e o efeito sobe a cadeia. O mecanismo típico é a saturação por espera, e não uma falha direta.",
+  "Uma amplificação comum é o retry storm, a multiplicação de tentativas, que aumenta a carga exatamente quando a dependência precisa se recuperar. A defesa mais direta é dividir o prazo total entre as etapas, para que nenhuma chamada interna espere mais do que o cliente vai esperar. Sem essas defesas, um serviço saudável cai só porque a dependência ficou lenta."
+ ],
+ "exemplo": "Um cliente desiste em 800 ms, mas o serviço interno ainda aguarda 30 segundos por uma resposta que ninguém mais espera.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

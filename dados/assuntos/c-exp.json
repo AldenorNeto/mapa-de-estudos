@@ -1,0 +1,22 @@
+{
+ "id": "c-exp",
+ "nome": "Experiência profissional",
+ "pai": "curr",
+ "ordem": 3,
+ "lugar": "Experiência profissional é uma seção de Currículo, a parte que mostra a trajetória em ordem cronológica.",
+ "patente": 4,
+ "motivo": "É a parte com mais peso no currículo, porque mostra resultado.",
+ "frase": "Histórico de empregos, com cargo, período e entregas de cada um.",
+ "explicacao": [
+  "Esta seção lista os empregos do mais recente para o mais antigo. Cada um traz o cargo, o período e de três a cinco tópicos que mostram ações e resultados, começando por verbos fortes como implementei, reduzi ou liderei. Empregos muito antigos podem ser resumidos para dar espaço ao que é mais recente.",
+  "O seu currículo apresenta quatro cargos em sequência, de estagiário a analista de front-end, em uma trajetória de cerca de seis anos. Nos cargos mais recentes aparecem um boilerplate para web e mobile, SPAs em Vue 3, uma biblioteca interna de componentes com Storybook, monitoramento de uso e um chat com RAG usando a API da OpenAI."
+ ],
+ "exemplo": "Desenvolvedor front-end: criou uma biblioteca de componentes que passou a ser usada por várias equipes.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   38
+  ],
+  "exemploDaIA": true
+ }
+}

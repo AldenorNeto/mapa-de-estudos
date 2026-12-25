@@ -1,0 +1,24 @@
+{
+ "id": "w-cron",
+ "nome": "Gatilho agendado",
+ "pai": "w-less",
+ "ordem": 1,
+ "lugar": "Fica dentro de Serverless porque é a forma de gatilho mais comum para funções que rodam pontualmente.",
+ "patente": 3,
+ "motivo": "É um recurso simples da plataforma.",
+ "frase": "Gatilho agendado faz a função rodar em horários fixos, como um cron.",
+ "explicacao": [
+  "Gatilho agendado é o trigger que decide quando a função deve ser chamada, por uma expressão cron ou rate. A palavra acordar mistura três momentos: o gatilho que decide, a invocação que a plataforma faz e o cold start que prepara o ambiente.",
+  "Cada plataforma tem seu agendador: EventBridge Scheduler na AWS, Cloud Scheduler no Google Cloud, timer trigger no Azure, Cron Triggers no Cloudflare e CronJob no Kubernetes, que cria um Job por horário.",
+  "Como o agendador pode disparar duas vezes, o código precisa ser idempotente. Também é preciso evitar sobreposição com lock, tratar timeout e retry, usar UTC e monitorar a ausência de execução."
+ ],
+ "exemplo": "Uma função que fecha o caixa às 23h, em UTC, é disparada pelo cron e termina ao final do processamento.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   70
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "n-contr",
+ "nome": "Contrato Gym",
+ "pai": "n-amb",
+ "ordem": 3,
+ "lugar": "É a forma padronizada de programar esse ciclo.",
+ "patente": 3,
+ "motivo": "É só a interface comum dos ambientes de treino.",
+ "frase": "Interface padronizada entre agente e ambiente, com reset, step e espaços de observação e ação.",
+ "explicacao": [
+  "O Gym é uma interface padrão que o ambiente implementa para conversar com o agente. Ele expõe reset, que começa um episódio, e step, que recebe uma ação e devolve observação, recompensa, sinal de término e informações extras.",
+  "O contrato é mais do que a função de recompensa. Inclui o formato da observação, o formato da ação, a semântica de step e reset, a consistência temporal e os limites do que é visível e acionável. Com isso, pode-se trocar o simulador, o mapa ou o agente sem reescrever o outro lado.",
+  "O agente não manipula o mundo diretamente. Ele pede uma ação, e o wrapper valida, aplica e devolve o resultado. O wrapper é o componente que implementa esse contrato sobre um simulador específico."
+ ],
+ "exemplo": "Em um simulador de física, o wrapper avança alguns passos da física, lê o estado global e devolve ao agente apenas a observação parcial.",
+ "valeConferir": "O texto atribui ao Gym o mascaramento do que o agente vê, mas em outro ponto diz que o Gym só fornece o contêiner e que o ambiente decide a visão parcial, então a atribuição fica ambígua.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

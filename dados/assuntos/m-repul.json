@@ -1,0 +1,22 @@
+{
+ "id": "m-repul",
+ "nome": "Repulsão por gradiente",
+ "pai": "m-comport",
+ "ordem": 2,
+ "lugar": "É uma regra de movimento: afasta o agente dos obstáculos. Não organiza o espaço, como faz a quadtree.",
+ "patente": 1,
+ "motivo": "É detalhe de movimento em jogos.",
+ "frase": "Força que empurra um agente para longe de obstáculos, usando o sinal do gradiente.",
+ "explicacao": [
+  "Repulsão por gradiente trata cada obstáculo como uma função de custo C(x, y). O gradiente de C aponta para onde o perigo mais cresce, e a força de repulsão é F = -k * gradiente de C, com k como ganho. Assim o agente se afasta do obstáculo.",
+  "Na versão simplificada, o gradiente é aproximado por um vetor direcional discreto: se o obstáculo está à esquerda, empurra para a direita, e assim por diante. É uma quantização do gradiente contínuo que reduz o custo computacional, mantendo o comportamento repulsivo.",
+  "O preço é perder precisão vetorial, em troca de complexidade O(n) em vez de O(n * m), com n agentes e m obstáculos."
+ ],
+ "exemplo": "Se o obstáculo está à esquerda, o agente recebe um empurrão para a direita, sem cálculo de derivada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

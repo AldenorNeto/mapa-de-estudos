@@ -1,0 +1,23 @@
+{
+ "id": "orq",
+ "nome": "Orquestração de containers",
+ "pai": "w-infra",
+ "ordem": 1,
+ "lugar": "É uma parte da infraestrutura: administra os containers que o sistema operacional isola.",
+ "patente": 5,
+ "motivo": "Resolve a operação de muitos containers. Importa mais para quem cuida da plataforma.",
+ "frase": "Administrar muitos containers: onde rodam, quantos são e o que fazer se caem.",
+ "explicacao": [
+  "Com poucos containers, dá para cuidar de cada um à mão. Com muitos, o problema passa a ser decidir em que máquina cada um roda, quantas cópias existem e o que fazer quando uma falha.",
+  "O orquestrador recebe a descrição do que se quer e mantém o sistema assim. O Kubernetes é o mais usado."
+ ],
+ "exemplo": "Uma máquina cai, e o orquestrador sobe os containers dela em outra sem ninguém pedir.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true
+ }
+}

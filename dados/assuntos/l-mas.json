@@ -1,0 +1,23 @@
+{
+ "id": "l-mas",
+ "nome": "Sistemas multiagente",
+ "pai": "l-agente",
+ "ordem": 2,
+ "lugar": "É o caso em que o sistema tem mais de um agente.",
+ "patente": 8,
+ "motivo": "Dividir trabalho entre agentes é poderoso, mas traz os problemas de um sistema distribuído.",
+ "frase": "Vários agentes dividem o trabalho em papéis, com um coordenador, trabalhadores e passagem de bastão.",
+ "explicacao": [
+  "Sistemas multiagentes dividem o trabalho entre agentes especializados. Os papéis típicos são o orquestrador ou supervisor, que delega e roteia, e os subagentes, workers ou especialistas, que executam. Há também a passagem de bastão, o handoff, e a execução em paralelo, quando tarefas independentes rodam juntas.",
+  "A tendência se explica por uma comparação: um modelo único tem complexidade interna e escala vertical, enquanto muitos agentes têm complexidade distribuída e escala horizontal, com resiliência por redundância. A contrapartida é a coordenação explícita, que passa a ser crítica para o sistema funcionar."
+ ],
+ "exemplo": "Um planejador divide um pedido em três partes, e cada subagente pesquisa uma delas enquanto um revisor junta o resultado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "moment",
+ "nome": "Momentum",
+ "pai": "n-sgd",
+ "ordem": 1,
+ "lugar": "É um acréscimo ao SGD, que usa os passos anteriores para decidir o próximo.",
+ "patente": 2,
+ "motivo": "É detalhe do otimizador.",
+ "frase": "Memória dos passos anteriores, que dá inércia ao otimizador.",
+ "explicacao": [
+  "O momentum acumula a direção dos passos anteriores, como uma bola que ganha inércia. Isso reduz as oscilações nas paredes de uma ravina e acelera o avanço no fundo dela.",
+  "A versão de Nesterov olha primeiro para o ponto para onde o impulso leva e calcula o gradiente ali, o que evita passar do ponto em mínimos estreitos."
+ ],
+ "exemplo": "Uma bola que desce uma colina sem momentum ziguezagueia nas bordas; com momentum, segue mais reta em direção ao fundo.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

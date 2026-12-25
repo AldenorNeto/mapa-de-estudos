@@ -1,0 +1,25 @@
+{
+ "id": "w-gate",
+ "nome": "Quality gate",
+ "pai": "w-pipe",
+ "ordem": 2,
+ "lugar": "É uma etapa do pipeline, a que decide se o código segue.",
+ "patente": 4,
+ "motivo": "Barra código ruim sem depender de revisão, útil com muito código gerado.",
+ "frase": "Quality gate é um portão automático que bloqueia código novo abaixo de critérios objetivos.",
+ "explicacao": [
+  "Quality gate é um critério automático que impede a integração de código fora do padrão. Pode ser implementado com Sonar ou com regras de CI, e costuma olhar o código novo, e não o legado inteiro.",
+  "Critérios comuns são cobertura de pelo menos 80% em código novo, duplicação de até 3%, nota A em confiabilidade, segurança e manutenibilidade, todos os security hotspots revisados e alerta de complexidade cognitiva acima de cerca de 15 por função.",
+  "O princípio Clean as You Code é barrar o código novo ruim, em vez de limpar tudo de uma vez. Um gate que falha o tempo todo acaba ignorado, então os limites precisam ser realistas."
+ ],
+ "exemplo": "Um pull request com 60% de cobertura em código novo fica bloqueado até ganhar testes que levem a 80%.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

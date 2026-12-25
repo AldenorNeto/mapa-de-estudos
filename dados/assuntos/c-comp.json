@@ -1,0 +1,22 @@
+{
+ "id": "c-comp",
+ "nome": "Competências técnicas",
+ "pai": "curr",
+ "ordem": 2,
+ "lugar": "Competências técnicas é uma seção de Currículo, a parte que resume o que a pessoa sabe fazer.",
+ "patente": 3,
+ "motivo": "Ajuda filtros e leitores a achar palavras-chave, mas não prova nada.",
+ "frase": "Lista das tecnologias e práticas que você domina, para o leitor encontrar palavras-chave rápido.",
+ "explicacao": [
+  "A seção de competências técnicas é uma lista curta das tecnologias, linguagens e ferramentas que a pessoa usa com segurança. Ela ajuda recrutadores e sistemas de triagem a encontrar palavras-chave da vaga logo na leitura. Por isso, convém listar só o que a pessoa realmente sabe usar e agrupar por tema, como linguagens, frameworks, testes e infraestrutura.",
+  "A sua é uma lista contínua com TypeScript, JavaScript, Vue 3 com Composition API, Nuxt, React, React Native, Pinia, Tailwind CSS, Storybook, Cypress e Docker, além de CI/CD e APIs da OpenAI. Essa lista ficaria mais legível separada em grupos."
+ ],
+ "exemplo": "Linguagens: TypeScript e JavaScript. Frameworks: Vue 3 e React. Testes: Cypress.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   38
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "redes",
+ "nome": "Redes",
+ "pai": "comp",
+ "ordem": 7,
+ "lugar": "É uma área da computação, a que trata da comunicação entre máquinas.",
+ "patente": 7,
+ "motivo": "Latência e queda de conexão explicam muitos problemas de sistemas distribuídos.",
+ "frase": "Como computadores trocam dados entre si.",
+ "explicacao": [
+  "Uma rede liga computadores e define regras para eles trocarem dados. Os protocolos dizem como abrir uma conexão, dividir a mensagem e confirmar a entrega.",
+  "Nas suas anotações, a parte presente é a dos componentes que ficam no caminho, como proxies, balanceadores e gateways."
+ ],
+ "exemplo": "Um pedido a um site atravessa vários equipamentos antes de chegar ao servidor.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "m-comport",
+ "nome": "Movimento de agentes",
+ "pai": "m-jogos",
+ "ordem": 2,
+ "lugar": "Mover os personagens de forma convincente é uma parte do desenvolvimento de jogos.",
+ "patente": 1,
+ "motivo": "É assunto de jogos, por prazer.",
+ "frase": "Regras que fazem personagens e grupos se moverem de forma convincente.",
+ "explicacao": [
+  "São técnicas que fazem personagens e grupos se moverem de forma convincente. O objetivo é que o movimento pareça inteligente, mesmo que cada agente siga regras simples.",
+  "Boids produz movimento de grupo a partir de três regras locais: separação, alinhamento e coesão. A repulsão afasta cada um dos obstáculos.",
+  "As duas mostram que movimentos complexos podem nascer de regras curtas."
+ ],
+ "exemplo": "Um cardume de dez peixes se move junto sem líder, porque cada peixe só observa os vizinhos próximos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

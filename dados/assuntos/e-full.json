@@ -1,0 +1,22 @@
+{
+ "id": "e-full",
+ "nome": "Do frontend ao fullstack",
+ "pai": "e-tec",
+ "ordem": 1,
+ "lugar": "Do frontend ao fullstack é um caso de Perguntas técnicas, a parte que mede a amplitude da pessoa além da interface.",
+ "patente": 4,
+ "motivo": "Ajuda a mostrar visão ampla em vez de só tela.",
+ "frase": "Como um desenvolvedor de front-end mostra que pensa também em dados, APIs e infraestrutura.",
+ "explicacao": [
+  "Entrevistas para vagas de front-end que buscam fullstack testam se a pessoa vai além da tela. O entrevistador espera ver que a modelagem de dados vem antes da interface, que a pessoa sabe o que acontece com concorrência e consistência, que projeta APIs pensando em carga e não só em consumo, e que entende como o sistema roda em produção.",
+  "A diferença aparece quando a pessoa fala de desempenho, de falhas e de deploy com naturalidade, sem tratar o backend como caixa-preta. Ajuda pensar em exemplos que misturam as duas camadas, mostrando como uma decisão de tela afeta o banco e a API."
+ ],
+ "exemplo": "Ao projetar uma tela de pedidos, a pessoa explica como os dados ficam guardados, como a API pagina os resultados e como a tela lida com erro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

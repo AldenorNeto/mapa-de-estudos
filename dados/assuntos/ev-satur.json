@@ -1,0 +1,19 @@
+{
+ "id": "ev-satur",
+ "nome": "Saturação",
+ "pai": "ev-armad",
+ "ordem": 1,
+ "lugar": "É uma armadilha ligada a casos fáceis demais.",
+ "patente": 5,
+ "motivo": "É um problema de manutenção, fácil de resolver quando percebido.",
+ "frase": "Saturação é quando o agente acerta quase tudo e a eval deixa de mostrar diferença.",
+ "explicacao": [
+  "Com 98%, duas versões muito diferentes parecem iguais. É hora de acrescentar casos difíceis."
+ ],
+ "exemplo": "O modelo novo é claramente melhor no uso, mas a eval mudou 1 ponto.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

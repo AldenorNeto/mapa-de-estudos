@@ -1,0 +1,19 @@
+{
+ "id": "ev-final",
+ "nome": "Resultado final",
+ "pai": "ev-alvo",
+ "ordem": 1,
+ "lugar": "É um recorte do objeto avaliado: só o efeito.",
+ "patente": 7,
+ "motivo": "Conferir o efeito real protege contra o agente que declara sucesso sem ter feito.",
+ "frase": "Avaliar o resultado final é conferir o estado em que o agente deixou as coisas.",
+ "explicacao": [
+  "O que o agente diz ter feito não basta: confere-se o banco, o arquivo ou a agenda. \"Reserva confirmada\" sem reserva criada é falha."
+ ],
+ "exemplo": "A eval procura a reserva no sistema, e não a frase de confirmação.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

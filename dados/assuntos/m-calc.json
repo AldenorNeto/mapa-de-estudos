@@ -1,0 +1,23 @@
+{
+ "id": "m-calc",
+ "nome": "Cálculo",
+ "pai": "mat",
+ "ordem": 5,
+ "lugar": "Fica dentro de Matemática porque é o ramo que dá o significado de variação usado em otimização e em aprendizado de máquina.",
+ "patente": 3,
+ "motivo": "Serve para entender o treino de modelos. Pouco uso direto.",
+ "frase": "Estudo de limites, derivadas e integrais, que medem variação e acumulação.",
+ "explicacao": [
+  "Cálculo estuda como grandezas variam. O limite descreve o valor para o qual uma expressão se aproxima quando uma variável se aproxima de um ponto. A derivada e a integral são dois pontos de vista sobre essa variação: uma mede a taxa instantânea, a outra acumula pequenas partes.",
+  "Séries e convergência tratam de somas infinitas. Gradientes e Hessianas generalizam a derivada para funções de várias variáveis, e são usados para encontrar a direção em que uma função mais cresce ou decresce."
+ ],
+ "exemplo": "Para f(x) = x^2, a derivada em x = 3 vale 6, e o quociente (f(3,001) - f(3)) / 0,001 dá cerca de 6,001.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

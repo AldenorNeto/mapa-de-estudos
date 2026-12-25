@@ -1,0 +1,23 @@
+{
+ "id": "m-astar",
+ "nome": "A*",
+ "pai": "m-cmin",
+ "ordem": 2,
+ "lugar": "É um algoritmo de caminho mínimo. Usa uma estimativa da distância que falta para procurar na direção certa.",
+ "patente": 2,
+ "motivo": "É mais comum em jogos e robótica.",
+ "frase": "Caminho mínimo guiado por uma estimativa da distância que falta.",
+ "explicacao": [
+  "A* encontra o caminho mais curto entre dois pontos em um grafo. Ele soma o custo já percorrido com uma estimativa, a heurística, da distância restante até o destino, e sempre expande primeiro o nó de menor soma.",
+  "Dijkstra faz o mesmo sem heurística, explorando por custo acumulado. É mais lento, mas é um bom ponto de partida para entender o conceito de custo de caminho. Quase todo jogo com IA usa alguma variante do A*."
+ ],
+ "exemplo": "Um personagem que se move em uma grade de passos ortogonais usa a distância de Manhattan como heurística para chegar mais rápido à saída.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

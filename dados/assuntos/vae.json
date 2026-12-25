@@ -1,0 +1,23 @@
+{
+ "id": "vae",
+ "nome": "VAE",
+ "pai": "n-gerat",
+ "ordem": 2,
+ "lugar": "É uma arquitetura generativa, baseada em comprimir e sortear.",
+ "patente": 2,
+ "motivo": "É peça de modelos de imagem, fora do foco.",
+ "frase": "Rede que comprime os dados em um espaço de onde dá para sortear novos.",
+ "explicacao": [
+  "O VAE é a versão probabilística do autoencoder. Ele comprime cada entrada num espaço latente de distribuições, e a amostragem desse espaço gera dados novos.",
+  "É usado em geração de imagem, áudio e texto, e em síntese de dados."
+ ],
+ "exemplo": "Um VAE treinado com dígitos manuscritos pode gerar um dígito novo amostrando um ponto entre o 3 e o 8 do espaço latente.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

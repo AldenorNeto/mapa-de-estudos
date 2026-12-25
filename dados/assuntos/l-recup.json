@@ -1,0 +1,22 @@
+{
+ "id": "l-recup",
+ "nome": "Recuperação",
+ "pai": "l-rag",
+ "ordem": 2,
+ "lugar": "Fica sob RAG porque é a etapa online que busca o contexto, e o que ela traz define o que o modelo pode usar.",
+ "patente": 6,
+ "motivo": "Se o trecho certo não chega, o modelo não tem como acertar.",
+ "frase": "Recuperação busca os trechos mais parecidos com a pergunta e os passa adiante.",
+ "explicacao": [
+  "A recuperação é o núcleo do pipeline em tempo real. Quando chega uma pergunta, o retriever a converte em vetor, consulta o banco e devolve os K trechos mais similares. Essa lista é o candidato a contexto, e a comunicação vai e volta: o retriever manda a consulta e recebe os candidatos de volta.",
+  "A busca vetorial é otimizada para recall, ou seja, para não deixar passar candidatos bons, mesmo que traga alguns ruins. Por isso o K costuma ser maior do que o número de trechos que o modelo vai usar. Depois vem o reranking, que filtra e ordena essa lista com mais precisão, antes da geração da resposta."
+ ],
+ "exemplo": "Para a pergunta sobre prazo de entrega, o sistema traz os 20 trechos mais parecidos, e o reranker escolhe os 5 melhores.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

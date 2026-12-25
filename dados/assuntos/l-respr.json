@@ -1,0 +1,23 @@
+{
+ "id": "l-respr",
+ "nome": "Erro que se espalha",
+ "pai": "l-mas",
+ "ordem": 3,
+ "lugar": "É um risco que só existe quando agentes passam informação uns aos outros.",
+ "patente": 6,
+ "motivo": "Mostra por que somar agentes pode piorar o resultado, algo a prever no projeto.",
+ "frase": "Erros em sistemas multiagentes se espalham pela rede, principalmente em topologias densas.",
+ "explicacao": [
+  "Quando agentes usam LLMs, uma alucinação de um deles vira entrada confiável para os outros. Esse é o erro que se espalha: falsidades se propagam rapidamente em topologias densas, como a estrela, e vieses latentes são amplificados quando nenhum mecanismo verifica o que é dito. Assim, o erro de um agente pode contaminar o resultado de todos.",
+  "Os controles citados são topologias esparsas com consenso, que permitem rejeitar conteúdo nocivo, e mais agentes confiáveis, que dão imunidade coletiva. Na prática, isso sugere isolar etapas, validar a saída de cada agente antes de repassá-la e medir a propagação do erro, em vez de confiar na cadeia inteira."
+ ],
+ "exemplo": "Um agente de pesquisa inventa uma data, e o agente de redação escreve o relatório com essa data, sem nenhuma verificação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

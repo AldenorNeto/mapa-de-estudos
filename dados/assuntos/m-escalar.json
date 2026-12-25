@@ -1,0 +1,23 @@
+{
+ "id": "m-escalar",
+ "nome": "Produto escalar",
+ "pai": "m-vet",
+ "ordem": 1,
+ "lugar": "Fica dentro de Vetores porque é uma operação entre dois vetores que devolve um número, não outro vetor.",
+ "patente": 3,
+ "motivo": "Está por trás da semelhança e da atenção, sempre calculado por biblioteca.",
+ "frase": "Número que mede quanto dois vetores apontam na mesma direção.",
+ "explicacao": [
+  "O produto escalar de dois vetores a e b é um número. Ele vale o tamanho de a vezes o tamanho de b vezes o cosseno do ângulo entre eles. Em coordenadas, soma-se o produto de cada componente: a . b = ax * bx + ay * by + az * bz.",
+  "Se o resultado é positivo, os vetores apontam para lados parecidos. Se é zero, são perpendiculares. Se é negativo, apontam para lados opostos. Por isso ele serve para medir similaridade e para calcular quanto da luz atinge uma superfície."
+ ],
+ "exemplo": "Para os vetores (1, 2) e (3, 4), o produto escalar é 1 * 3 + 2 * 4 = 11.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

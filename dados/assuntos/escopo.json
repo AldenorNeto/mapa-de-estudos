@@ -1,0 +1,21 @@
+{
+ "id": "escopo",
+ "nome": "Escopo de objetos",
+ "pai": "prog",
+ "ordem": 4,
+ "lugar": "Decidir quantas instâncias existem é uma escolha de quem escreve o programa. Afeta a concorrência, mas não é um tipo dela.",
+ "patente": 3,
+ "motivo": "Erro aqui vaza dado entre usuários, porém é detalhe do framework.",
+ "frase": "Quantas instâncias existem e quem as compartilha.",
+ "explicacao": [
+  "Escopo define o ciclo de vida e a visibilidade de uma instância dentro do sistema. Em containers de injeção de dependência, os escopos mais comuns são transient, com uma instância nova a cada uso, scoped, com uma por requisição ou transação, e singleton, com uma única para a aplicação inteira.",
+  "O escopo afeta diretamente a concorrência. Quanto mais global, maior o risco, porque mais threads compartilham o mesmo estado. Por isso muitos sistemas preferem singletons sem estado, e deixam o estado mutável em objetos de escopo menor. Um pool de conexões costuma ser singleton, enquanto repositórios costumam ser scoped."
+ ],
+ "exemplo": "Um pool de conexões do banco é singleton, um repositório usado por uma requisição é scoped, e um DTO é transient.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ]
+ }
+}

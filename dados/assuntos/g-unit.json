@@ -1,0 +1,23 @@
+{
+ "id": "g-unit",
+ "nome": "Teste de unidade",
+ "pai": "g-teste",
+ "ordem": 1,
+ "lugar": "Teste de unidade é um tipo de teste automatizado, o mais barato e o mais numeroso na base da pirâmide.",
+ "patente": 5,
+ "motivo": "É a base dos testes e também a parte que a IA mais escreve sozinha.",
+ "frase": "Teste que verifica uma função ou regra isolada, sem depender de outras partes.",
+ "explicacao": [
+  "Teste de unidade verifica a menor parte testável do código, como uma função, um cálculo ou um composable do Vue. Dependências externas, como banco ou rede, são substituídas por dublês, para que o teste seja rápido e sempre dê o mesmo resultado.",
+  "Ferramentas comuns no ecossistema Vue são o Vitest, que roda sobre o Vite e é rápido, e o Jest em outros projetos. Esses testes garantem a lógica pura e são baratos de manter. Não convém cobrir com teste de unidade o que depende de integração real, como a resposta de uma API."
+ ],
+ "exemplo": "Uma função que calcula desconto por faixa de valor recebe números de entrada, e o teste confere o resultado esperado para cada faixa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

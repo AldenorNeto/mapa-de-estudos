@@ -1,0 +1,24 @@
+{
+ "id": "w-proxy",
+ "nome": "Proxy",
+ "pai": "w-entrada",
+ "ordem": 2,
+ "lugar": "É a forma básica de intermediário: recebe um pedido e o repassa.",
+ "patente": 4,
+ "motivo": "É conceito de base para os outros intermediários, simples de aprender.",
+ "frase": "Proxy é um intermediário que recebe a requisição e repassa para outro destino.",
+ "explicacao": [
+  "Proxy é um intermediário que fica no meio da comunicação e encaminha requisições em nome de outro. Os dois sentidos principais são o proxy de saída, que representa o cliente, e o reverse proxy, que representa o servidor.",
+  "Como intermediário, ele pode fazer roteamento, terminação TLS, cache e balanceamento, além de esconder a topologia interna. Nas arquiteturas modernas, a mesma ideia aparece como sidecar, junto de cada serviço.",
+  "Os exemplos citados são NGINX, HAProxy e Envoy. A escolha entre eles depende de quanta lógica deve ficar no intermediário e de quanto precisa ficar visível ao cliente."
+ ],
+ "exemplo": "Um Nginx recebe /api e encaminha a chamada para api.internal:3000.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   11
+  ],
+  "completado": true
+ }
+}

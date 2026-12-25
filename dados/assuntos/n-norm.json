@@ -1,0 +1,23 @@
+{
+ "id": "n-norm",
+ "nome": "Normalização",
+ "pai": "n-treino",
+ "ordem": 6,
+ "lugar": "É uma técnica que deixa o treinamento mais estável.",
+ "patente": 4,
+ "motivo": "Estabiliza o treino, relevante só para quem treina modelo.",
+ "frase": "Técnica que reescala as ativações para o treino ficar estável e aceitar taxas maiores.",
+ "explicacao": [
+  "A normalização ajusta as ativações de uma camada para ter média e variância controladas. O BatchNorm faz isso com base no grupo de exemplos do lote atual, por isso depende do tamanho do batch. O LayerNorm faz a conta com base nos próprios valores de cada exemplo, sem depender do lote.",
+  "Os efeitos citados são suavizar o terreno de otimização, permitir learning rates maiores e reduzir a sensibilidade à inicialização dos pesos. Na prática, a rede treina de forma mais previsível, e a escolha entre as duas variantes depende do tipo de dado e do tamanho do lote."
+ ],
+ "exemplo": "Uma camada com saídas 10, 20 e 30 passa, após normalização, para valores centrados em zero, com dispersão próxima de 1.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

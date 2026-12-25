@@ -1,0 +1,23 @@
+{
+ "id": "n-mlp",
+ "nome": "MLP",
+ "pai": "n-arq",
+ "ordem": 1,
+ "lugar": "É a arquitetura mais simples, só com camadas densas.",
+ "patente": 3,
+ "motivo": "É a rede mais simples e aparece dentro das outras.",
+ "frase": "Rede com camadas densas em fluxo unidirecional, usada para dados tabulares e classificação.",
+ "explicacao": [
+  "O perceptron multicamadas, ou MLP, é a rede feedforward mais básica. Todas as entradas de uma camada se ligam a todos os neurônios da seguinte, e a informação segue sempre em uma direção, sem ciclos.",
+  "Ele serve para classificação, regressão e dados tabulares, em que cada coluna é uma variável. Como não aproveita a estrutura espacial ou temporal, costuma perder para as arquiteturas especializadas em imagem e sequência, mas é a base para entender as demais."
+ ],
+ "exemplo": "Um MLP com 10 entradas, uma camada oculta de 32 neurônios e 3 saídas pode prever a classe de um cliente a partir de seus dados.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "w-main",
+ "nome": "Main thread",
+ "pai": "w-js",
+ "ordem": 1,
+ "lugar": "Fica dentro de JavaScript no navegador porque é a thread em que esse código de fato executa.",
+ "patente": 5,
+ "motivo": "Explica por que a tela trava, base para investigar desempenho.",
+ "frase": "A thread principal executa o JavaScript e desenha a tela, por isso não pode travar.",
+ "explicacao": [
+  "Main thread é o fluxo único em que o JavaScript do navegador roda, linha por linha. Ela tem duas tarefas ao mesmo tempo: executar o código, que fica na call stack, e atualizar e desenhar a interface.",
+  "Ela pode coordenar outras threads, delegando requisições e timers a APIs do navegador e criando Web Workers para cálculo pesado. O problema aparece quando uma função longa ocupa a call stack: o navegador deixa de atualizar o layout, não responde a cliques e não anima transições.",
+  "A saída é manter cada tarefa curta, com operações assíncronas, divisão do trabalho em partes e, quando o processamento é realmente pesado, Web Workers."
+ ],
+ "exemplo": "Um laço que faz um cálculo de três segundos deixa o botão sem resposta até o fim do cálculo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

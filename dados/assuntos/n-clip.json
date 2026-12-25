@@ -1,0 +1,24 @@
+{
+ "id": "n-clip",
+ "nome": "Clipping da razão",
+ "pai": "n-ppo",
+ "ordem": 1,
+ "lugar": "É a parte do PPO que impede mudanças grandes demais.",
+ "patente": 2,
+ "motivo": "É detalhe interno do PPO.",
+ "frase": "Corte na razão entre políticas nova e antiga, que impede atualizações grandes demais.",
+ "explicacao": [
+  "O clipping limita a razão entre a probabilidade da ação na política nova e na antiga ao intervalo entre 1 menos épsilon e 1 mais épsilon. Quando a razão sai desse intervalo, o ganho do ajuste deixa de crescer, e o gradiente não empurra a política mais longe.",
+  "A perda final usa o mínimo entre a versão original e a cortada, o que torna o objetivo conservador. Com isso, mesmo com minibatches grandes, o agente aprende de forma incremental e segura, sem derrubar o progresso já feito."
+ ],
+ "exemplo": "Com épsilon 0,2, a razão é cortada entre 0,8 e 1,2, então uma ação não ganha de uma vez mais de 20 por cento de probabilidade.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   33
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

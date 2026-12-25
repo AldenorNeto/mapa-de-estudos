@@ -1,0 +1,24 @@
+{
+ "id": "w-infra",
+ "nome": "Infraestrutura",
+ "pai": "comp",
+ "ordem": 12,
+ "lugar": "É a área que decide onde o software roda. Serve à web e a qualquer outro sistema.",
+ "patente": 6,
+ "motivo": "Saber onde o sistema roda ajuda a decidir custo e risco. A configuração em si já é bem automatizada.",
+ "frase": "Infraestrutura responde onde e como o software roda e continua funcionando em produção.",
+ "explicacao": [
+  "O backend responde o que a aplicação faz. A infraestrutura responde onde e como ela roda e como se mantém funcionando. Entram aí o sistema operacional, containers, orquestração, escala e a descrição do ambiente como código.",
+  "Uma arquitetura típica tem um load balancer na frente, pods de backend e de workers no Kubernetes e um PostgreSQL com storage. O CI/CD leva o código do git até a produção, passando por lint, testes, build e registry.",
+  "As peças principais são a orquestração de containers, o serverless para execução sob demanda e a configuração declarativa, com infraestrutura como código."
+ ],
+ "exemplo": "Um pedido de compra chega ao load balancer, é atendido por um pod de backend e grava no PostgreSQL.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69,
+   70
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-regul",
+ "nome": "Regularização",
+ "pai": "n-treino",
+ "ordem": 5,
+ "lugar": "São técnicas de treinamento contra o hábito de decorar os exemplos.",
+ "patente": 5,
+ "motivo": "Ensina a separar decorar de generalizar, ideia útil em qualquer avaliação.",
+ "frase": "Conjunto de técnicas que reduzem o overfitting para a rede generalizar para dados novos.",
+ "explicacao": [
+  "Regularização são técnicas que impedem a rede de memorizar os dados de treino. O risco é o overfitting, quando o erro no treino cai bem mas o erro em dados novos sobe. Regularizar é tornar o modelo mais simples ou mais robusto, para que ele generalize.",
+  "As principais técnicas do tema são dropout, label smoothing e MixUp, cada uma atacando o excesso de confiança ou a dependência de detalhes específicos de cada exemplo. Elas costumam ser combinadas com normalização e com um bom otimizador."
+ ],
+ "exemplo": "Uma rede treinada com 100 exemplos decora todos e erra 40 por cento de casos novos; com regularização, o erro em casos novos cai.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

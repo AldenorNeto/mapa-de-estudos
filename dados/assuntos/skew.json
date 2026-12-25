@@ -1,0 +1,21 @@
+{
+ "id": "skew",
+ "nome": "Write skew",
+ "pai": "escrita",
+ "ordem": 2,
+ "lugar": "Write skew é o caso mais sutil de anomalia de escrita, por isso fica dentro de escrita, e exige níveis mais altos que o lost update.",
+ "patente": 6,
+ "motivo": "Quebra uma regra de negócio mesmo com cada transação certa, e poucos sabem reconhecer.",
+ "frase": "Escritas em linhas diferentes que quebram uma regra global.",
+ "explicacao": [
+  "Write skew acontece quando duas transações leem um mesmo conjunto de dados, decidem com base nele e escrevem em linhas diferentes. Como não há conflito na mesma linha, o banco pode aceitar as duas, e uma regra que depende do conjunto inteiro acaba quebrada.",
+  "O exemplo clássico é o de médicos de plantão, com a regra de que sempre deve haver pelo menos um. Cada um vê o outro de plantão e sai, e no fim ninguém está de plantão. O snapshot ajuda a ler de forma consistente, mas não garante serializabilidade. Por isso esse caso exige SERIALIZABLE, locks de intervalo ou detecção de dependências perigosas."
+ ],
+ "exemplo": "Alice e Bob estão de plantão; cada um vê que o outro continua e sai, e ao final a contagem de plantonistas fica zero.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "s-oauth",
+ "nome": "OAuth2",
+ "pai": "s-autz",
+ "ordem": 1,
+ "lugar": "O OAuth2 é um protocolo de autorização: dá a um aplicativo permissão para agir em seu nome. O login vem do OpenID Connect, uma camada em cima dele.",
+ "patente": 4,
+ "motivo": "Aparece em toda integração e no acesso de agentes. Tem muito detalhe consultável.",
+ "frase": "OAuth2 delega acesso a aplicações por tokens, sem que elas recebam a senha do usuário.",
+ "explicacao": [
+  "OAuth2 é um framework de autorização que permite a uma aplicação acessar recursos em nome do usuário, sem receber a senha dele. O usuário é enviado ao provedor de identidade, que devolve um código, e o backend troca esse código por um token de acesso.",
+  "O OAuth2 é indicado para login social ou corporativo e para delegação entre serviços. Na comunicação entre serviços, a forma indicada é o client credentials, em que o próprio serviço se identifica. Para navegadores e apps públicos, o fluxo com código e PKCE é o recomendado.",
+  "O OAuth2 sozinho é complexo, e erros em redirecionamentos e escopos abrem brechas. Por isso a combinação recomendada é com OpenID Connect e um provedor de identidade maduro, como Auth0, Cognito ou Okta."
+ ],
+ "exemplo": "Ao entrar no sistema de relatórios, o usuário é levado ao Cognito, confirma o MFA, e o backend troca o código recebido por um JWT com as claims.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-ga",
+ "nome": "Algoritmo genético",
+ "pai": "evo",
+ "ordem": 1,
+ "lugar": "É o método clássico da computação evolutiva.",
+ "patente": 3,
+ "motivo": "É técnica clássica para nichos sem gradiente.",
+ "frase": "Busca evolutiva que combina indivíduos por seleção, cruzamento e mutação ao longo de gerações.",
+ "explicacao": [
+  "O algoritmo genético mantém uma população de soluções candidatas. Em cada geração, as melhores são selecionadas, combinadas por cruzamento e alteradas por mutação, formando a próxima população. Essa busca não usa gradiente, por isso funciona mesmo quando a função de erro não é derivável.",
+  "Além da seleção, costuma-se usar elitismo, que preserva os melhores sem alteração. Variantes como o CMA-ES ajustam uma distribuição de busca e são estudadas como próximo passo. Um clássico da área é o livro de Goldberg sobre algoritmos genéticos."
+ ],
+ "exemplo": "Uma população de 50 redes é avaliada, as 10 melhores geram filhos por cruzamento e mutação, e o ciclo se repete por 100 gerações.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

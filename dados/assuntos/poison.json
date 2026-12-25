@@ -1,0 +1,21 @@
+{
+ "id": "poison",
+ "nome": "Poison message",
+ "pai": "entrega",
+ "ordem": 2,
+ "lugar": "É o caso extremo da entrega repetida: a mensagem que falha toda vez.",
+ "patente": 4,
+ "motivo": "É um caso específico, resolvido com limite de tentativas e DLQ.",
+ "frase": "Mensagem que falha sempre e não pode girar em loop.",
+ "explicacao": [
+  "Poison message é uma mensagem que falha de forma determinística, como um schema inválido, uma referência impossível ou um payload corrompido. Se o consumidor a recoloca na fila sem limite, ela gira para sempre e consome CPU, broker e downstream.",
+  "O tratamento robusto classifica o erro em transitório ou permanente, aplica retry com backoff para o transitório e, após o limite de tentativas, envia a mensagem para a DLQ com contexto. A DLQ isola a mensagem, mas não a resolve: é preciso diagnosticar, corrigir e fazer replay idempotente, com alerta sobre a taxa de entrada. Uma DLQ silenciosa é dívida operacional."
+ ],
+ "exemplo": "Um evento com CPF em formato inválido falha sempre; depois de algumas tentativas ele vai para a DLQ com o motivo, e um alerta avisa o time.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "w-apache",
+ "nome": "Apache",
+ "pai": "w-serv",
+ "ordem": 1,
+ "lugar": "Fica dentro de Servidores web porque é uma das duas implementações comparadas no ramo.",
+ "patente": 1,
+ "motivo": "É alternativa mais antiga ao NGINX, estudada só se aparecer.",
+ "frase": "Apache é um servidor web modular que escolhe o modelo de concorrência pelo MPM.",
+ "explicacao": [
+  "Apache HTTP Server é o servidor tradicional, modular e extensível. Ele suporta .htaccess, que muda a configuração por diretório sem reiniciar o servidor, e usa a abstração apr_pollset para a I/O.",
+  "O comportamento depende do MPM. Prefork usa um processo por conexão, com isolamento total e compatibilidade com código não thread-safe, mas gasta muita memória. Worker combina processos com threads e usa menos memória. Event libera a thread enquanto o Keep-Alive espera.",
+  "O custo do .htaccess é que o Apache procura o arquivo em cada diretório do caminho a cada requisição. Se você controla a configuração, o melhor é colocar as regras no Directory do arquivo principal e desligar AllowOverride."
+ ],
+ "exemplo": "Um sistema legado com mod_php costuma rodar em prefork, que isola cada processo e aceita código antigo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ]
+ }
+}

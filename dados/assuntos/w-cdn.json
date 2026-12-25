@@ -1,0 +1,24 @@
+{
+ "id": "w-cdn",
+ "nome": "CDN",
+ "pai": "w-borda",
+ "ordem": 1,
+ "lugar": "Fica dentro de Borda porque é a parte da borda que serve o conteúdo em vez de deixar o pedido chegar à origem.",
+ "patente": 3,
+ "motivo": "Acelera sites com pouco esforço, serviço pronto.",
+ "frase": "CDN guarda cópias do conteúdo em servidores perto do usuário para responder mais rápido.",
+ "explicacao": [
+  "CDN, ou rede de distribuição de conteúdo, é um conjunto de servidores espalhados pelo mundo que guardam cópias do conteúdo. Quando um usuário pede um arquivo, ele é atendido pelo nó mais próximo, o que reduz a latência.",
+  "A CDN guarda conteúdo estático e também parte do dinâmico, e absorve picos, porque a origem recebe menos requisições. O mesmo conteúdo fica replicado, então a falha de um nó é contornada por outro.",
+  "A política de cache define o que pode ficar guardado e por quanto tempo. Invalidar um item depois de uma mudança é o ponto mais delicado."
+ ],
+ "exemplo": "Um logo servido por um nó de Frankfurt chega rápido a um usuário da mesma região, sem tocar a origem.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

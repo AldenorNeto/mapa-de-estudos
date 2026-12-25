@@ -1,0 +1,22 @@
+{
+ "id": "l-mlong",
+ "nome": "De longo prazo",
+ "pai": "l-mem",
+ "ordem": 2,
+ "lugar": "Fica dentro de memória porque é a camada que sobrevive entre sessões, papel que a memória de trabalho não cumpre.",
+ "patente": 4,
+ "motivo": "Só vale quando o agente precisa lembrar entre conversas.",
+ "frase": "Memória de longo prazo guarda fatos e episódios em bancos externos, por tempo indefinido.",
+ "explicacao": [
+  "A memória de longo prazo persiste fora do contexto, em bancos vetoriais, grafos de conhecimento ou documentos. Ela é permanente, e a recuperação é feita com RAG híbrido: filtros de período e de entidade, mais similaridade semântica. Assim o agente traz apenas dois ou três resumos relevantes para o prompt, sem carregar o histórico inteiro.",
+  "Ela se divide em episódica, o diário histórico de ações guardado num banco vetorial com logs; semântica, com fatos, regras e preferências em grafo ou documento, com versionamento; e procedural, com scripts e workflows validados num repositório de arquivos ou registro de ferramentas."
+ ],
+ "exemplo": "Quando o usuário pergunta o que foi feito na semana passada, o agente filtra as ações desse período e injeta dois resumos no prompt.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

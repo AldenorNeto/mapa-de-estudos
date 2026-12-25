@@ -1,0 +1,22 @@
+{
+ "id": "w-serv",
+ "nome": "Servidores web",
+ "pai": "web",
+ "ordem": 3,
+ "lugar": "É a peça que recebe os pedidos HTTP e os entrega ao backend.",
+ "patente": 5,
+ "motivo": "São peças prontas. Importa saber o papel e o modelo de conexões.",
+ "frase": "Servidor web recebe requisições HTTP, entrega arquivos e encaminha o resto ao backend.",
+ "explicacao": [
+  "Servidor web recebe requisições HTTP e HTTPS e responde. Ele serve arquivos estáticos diretamente, com cabeçalhos e compressão, e encaminha o restante para a aplicação. Não executa regra de negócio.",
+  "Os dois servidores comparados são Apache e NGINX. O Apache é modular, aceita .htaccess e escolhe a concorrência pelo MPM. O NGINX é orientado a eventos, com poucos workers e um event loop em cada um.",
+  "Dois assuntos ajudam a entender essa diferença: o problema C10K, que é manter muitas conexões simultâneas, e o epoll, o mecanismo do kernel que permite isso. Não existe vencedor absoluto, porque o resultado depende de módulos, carga e configuração."
+ ],
+ "exemplo": "Um NGINX serve os arquivos da pasta dist e manda /api para o Node na porta 3000.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "joins",
+ "nome": "Joins distribuídos",
+ "pai": "dados",
+ "ordem": 3,
+ "lugar": "É uma consulta de banco de dados, no caso em que as tabelas estão em nós diferentes.",
+ "patente": 5,
+ "motivo": "Mostra o custo de espalhar dados, problema de quem já passou para vários nós.",
+ "frase": "Juntar dados que estão em nós diferentes é caro.",
+ "explicacao": [
+  "Join distribuído é uma junção entre tabelas que estão em nós ou shards diferentes. Um banco monolítico faz isso na memória local, mas em um sistema sharded o banco nem sabe que há outros nós, e a aplicação precisa coordenar a consulta. Por isso a regra prática é evitar esse cenário, e não resolvê-lo.",
+  "Há duas alternativas: enviar a consulta para todos os shards e juntar os resultados, ou planejar os dados para que a junção aconteça dentro de um mesmo nó. A consequência é que o custo de rede e de latência cresce com o número de shards, e a escolha da chave de partição define quais consultas ficam baratas."
+ ],
+ "exemplo": "Consultar os pedidos de um usuário é barato se usuários e pedidos estão no mesmo shard por user_id, mas listar produtos por nome exige consultar todos os shards.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

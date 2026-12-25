@@ -1,0 +1,23 @@
+{
+ "id": "s-spdx",
+ "nome": "SPDX",
+ "pai": "s-fmt",
+ "ordem": 2,
+ "lugar": "É um formato de SBOM, voltado a licenças.",
+ "patente": 2,
+ "motivo": "É um formato, consultado quando exigido.",
+ "frase": "Formato de SBOM mais formal, voltado a licenças.",
+ "explicacao": [
+  "O SPDX é um padrão ISO com forte histórico em licenciamento e auditoria legal. É mais formal que o CycloneDX.",
+  "Costuma ser a escolha quando a pergunta principal é que licenças o software usa, e não que falhas ele tem."
+ ],
+ "exemplo": "Um departamento jurídico pede a lista de licenças do produto em SPDX.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2,
+   66
+  ],
+  "exemploDaIA": true
+ }
+}

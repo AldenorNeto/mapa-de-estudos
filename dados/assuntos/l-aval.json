@@ -1,0 +1,22 @@
+{
+ "id": "l-aval",
+ "nome": "Avaliação do RAG",
+ "pai": "l-rag",
+ "ordem": 4,
+ "lugar": "Fica dentro de RAG porque a avaliação mede as partes do pipeline descritas em preparo, recuperação e reranking.",
+ "patente": 7,
+ "motivo": "Separa erro de busca de erro de geração. Sem isso, melhorar o RAG é adivinhação.",
+ "frase": "Avaliar o RAG exige medir separadamente a recuperação e a geração, com métricas próprias.",
+ "explicacao": [
+  "Avaliar um RAG é diferente de avaliar um LLM comum, porque há componentes que podem falhar de forma independente. Um retrieval ruim leva a contexto errado e resposta errada; um retrieval bom pode ser ignorado pelo LLM ou ser alucinado por ele. Sem métricas separadas, não se sabe onde o sistema está quebrando.",
+  "O ciclo sugerido começa com um baseline do retriever puro, mede o ganho de um reranker genérico, coleta dados do domínio, faz fine-tuning com hard negatives, mede de novo e analisa os erros. Para medir, usam-se métricas de ranking, como MRR e NDCG, e métricas de ponta a ponta, como as do RAGAS. Testar com cinco perguntas manuais é insuficiente."
+ ],
+ "exemplo": "Antes de trocar o modelo, mede-se o MRR da busca; se o MRR já está baixo, o problema está no retrieval e não no LLM.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

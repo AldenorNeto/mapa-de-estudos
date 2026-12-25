@@ -1,0 +1,22 @@
+{
+ "id": "b-embed",
+ "nome": "Embedding ou referência",
+ "pai": "b-mongo",
+ "ordem": 1,
+ "lugar": "Embedding e referência são duas formas de modelar relações, e a escolha entre elas faz parte da modelagem no MongoDB.",
+ "patente": 3,
+ "motivo": "É a decisão principal no MongoDB, mas só lá.",
+ "frase": "Escolha entre guardar dados relacionados dentro do documento ou em outro documento.",
+ "explicacao": [
+  "No MongoDB, dá para aninhar um dado relacionado dentro do documento pai, o que se chama embedding, ou guardar apenas uma referência ao outro documento. O embedding evita uma segunda consulta e deixa a leitura mais rápida, porque tudo chega de uma vez.",
+  "A referência é melhor quando o dado relacionado cresce sem limite, é compartilhado por muitos documentos ou muda com frequência. Documentos têm limite de tamanho, e arrays que crescem sem controle deixam a escrita cara e o documento pesado. A regra prática é embutir o que é lido junto e referenciar o que cresce ou se repete."
+ ],
+ "exemplo": "Os itens de um pedido ficam embutidos no próprio pedido, enquanto o cadastro do cliente é referenciado pelo seu identificador.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

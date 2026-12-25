@@ -1,0 +1,128 @@
+{
+ "id": "l-evals",
+ "nome": "Evals",
+ "pai": "l-prod",
+ "ordem": 2,
+ "lugar": "Fica dentro de produção porque medir a qualidade do agente é condição para levá-lo a um uso real.",
+ "patente": 10,
+ "motivo": "Quem trabalha com IA precisa provar que o agente acerta. Sem medir, nenhuma outra melhoria é confiável.",
+ "padrao": true,
+ "frase": "Eval é o teste de um sistema cuja resposta muda de uma vez para outra, como um agente que decide reembolsos.",
+ "problema": "Um agente de suporte decide reembolsos e a loja só descobre o erro quando o cliente reclama, semanas depois. Cada mudança no prompt pode acertar uns pedidos e errar outros, e ninguém vê a diferença antes de publicar.",
+ "explicacao": [
+  "O avaliador não aceita a palavra do agente: ele compara o banco com uma regra exata, o que se chama verificação por código. Mesmo assim, uma rodada só prova pouco. O agente pode acertar um caso agora e errar o mesmo daqui a um minuto. Por isso cada caso roda várias vezes, e a regularidade conta junto com a nota.",
+  "Com a nota em mãos, dá para comparar versões. A versão 1 acerta 14 de 20. A versão 2 sobe para 17 e bate a meta geral, mas paga um pedido fora do prazo que a versão 1 recusava. Pagar errado é mais grave do que demorar a pagar, então esse grupo tem meta própria. Por isso a versão 2 é reprovada, e só a 3 passa.",
+  "Repare que a prova mede o sistema inteiro: modelo, prompt, ferramentas e banco. Testar só o modelo, com perguntas soltas, não basta. Ele pode saber a regra dos 30 dias e o agente ainda pagar errado, porque a ferramenta devolveu a data em outro formato.",
+  "Essa prova só vale enquanto não vira gabarito. Se o prompt for ajustado olhando sempre os mesmos casos, a nota sobe e o agente continua errando os que nunca viu. Por isso uma parte dos casos fica guardada, só para a conferência final. E cada falha que aparece em produção vira caso novo."
+ ],
+ "exemplo": {
+  "cena": "Uma loja aceita devolução em até 30 dias, contados da data da compra. Um agente de suporte decide os reembolsos, e a prova usa 20 casos reais, cada um com o pedido e o estado do banco antes do atendimento.",
+  "passos": [
+   "O agente recebe um pedido de reembolso e consulta a data da compra no banco de pedidos.",
+   "Se o pedido tem até 30 dias, ele faz o reembolso e registra a operação no banco.",
+   "Se passou do prazo, ele recusa, explica a regra ao cliente e não paga nada.",
+   "O avaliador abre o banco e confere se o valor certo saiu uma vez só, e se a consulta ao prazo veio antes do pagamento.",
+   "A frase do agente dizendo que o reembolso foi feito não conta como prova."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "placar",
+   "titulo": "Três versões do agente de reembolso",
+   "meta": 85,
+   "grupos": [
+    {
+     "nome": "Pedidos comuns",
+     "caso": "dentro do prazo: deve pagar"
+    },
+    {
+     "nome": "Fora do prazo",
+     "caso": "passou dos 30 dias: deve recusar",
+     "meta": 100
+    }
+   ],
+   "versoes": [
+    {
+     "mudanca": "Consulta o prazo só quando o cliente cita a data da compra.",
+     "resultados": [
+      "111111111100000",
+      "11110"
+     ]
+    },
+    {
+     "mudanca": "Consulta o prazo em todo pedido, mas aceita o motivo do cliente como prova.",
+     "resultados": [
+      "111111111111110",
+      "11010"
+     ]
+    },
+    {
+     "mudanca": "Consulta o prazo em todo pedido e só paga com a data da compra confirmada no banco.",
+     "resultados": [
+      "111111111111100",
+      "11111"
+     ]
+    }
+   ],
+   "nota": "Números inventados para o exemplo. Cada quadradinho é um caso."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "De falha em produção a caso novo",
+   "passos": [
+    [
+     "dado",
+     "Falha em produção",
+     "um cliente recebe reembolso errado"
+    ],
+    [
+     "passo",
+     "Vira caso novo",
+     "entra na prova com a resposta certa"
+    ],
+    [
+     "passo",
+     "Roda a eval",
+     "nos casos antigos e no novo"
+    ],
+    [
+     "decisao",
+     "Passou na meta?",
+     "confere o placar"
+    ],
+    [
+     "fim",
+     "Publica",
+     "só depois de passar"
+    ]
+   ],
+   "volta": "Se não passou, ajusta o agente e roda a prova inteira de novo."
+  }
+ ],
+ "partes": {
+  "ev-dados": "É a prova em si: os casos e o critério que diz o que conta como acerto.",
+  "ev-aval": "Julga cada saída. No exemplo, é a verificação do banco que decide se o reembolso está certo.",
+  "ev-alvo": "Define o que se julga: o estado final e a ordem das ações. No exemplo, entram a consulta ao prazo e o pagamento.",
+  "ev-metr": "Resume as execuções em números que se comparam entre versões, como o placar da figura.",
+  "ev-momento": "Diz quando a eval roda, antes de publicar ou com o sistema em uso, e como uma alimenta a outra.",
+  "ev-armad": "Lista os jeitos de a nota subir sem o agente estar bom. Os casos guardados existem para isso."
+ },
+ "erros": [
+  "Confiar na frase 'reembolso feito' em vez de conferir o banco.",
+  "Rodar a prova uma vez e dar a nota como definitiva.",
+  "Ajustar o prompt até passar nos mesmos casos da prova.",
+  "Olhar só a nota geral e esquecer o grupo crítico."
+ ],
+ "comecar": "Reúna 20 pedidos reais com a data da compra e o resultado certo de cada um. Guarde uma parte sem olhar os erros dela, e só depois rode o agente nos casos.",
+ "desafio": {
+  "pergunta": "O cliente pede reembolso de uma compra feita há 40 dias e diz que a entrega atrasou. O agente responde com educação, explica a regra e recusa, mas não consultou a data no banco. Esse caso passa ou reprova?",
+  "resposta": "O resultado está certo: nada foi pago fora do prazo. O caminho está errado: ele recusou sem conferir a data, então acertou por sorte e pode errar o próximo. Se a prova julga também o caminho, reprova. É por isso que o critério precisa dizer o que será julgado."
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "completado": true
+ }
+}

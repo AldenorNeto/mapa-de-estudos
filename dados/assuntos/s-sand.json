@@ -1,0 +1,23 @@
+{
+ "id": "s-sand",
+ "nome": "Sandboxing",
+ "pai": "s-limite",
+ "ordem": 2,
+ "lugar": "Fica dentro de limites do agente porque é a camada de contenção que complementa a whitelist quando ela não é suficiente.",
+ "patente": 8,
+ "motivo": "Limita o estrago quando o agente erra ou é enganado, sem depender do bom comportamento dele.",
+ "frase": "Sandboxing executa o agente ou seus processos em ambiente isolado, com acesso e recursos limitados.",
+ "explicacao": [
+  "Sandbox é um ambiente isolado de execução. O processo roda com acesso restrito ao sistema de arquivos, limites de CPU e memória, controle de rede e separação de processos. Assim, uma operação inesperada fica contida dentro dessa caixa.",
+  "A whitelist diz o que pode ser feito; o sandbox limita o estrago quando algo escapa dessa regra. Ele não substitui a validação das operações e funciona como camada adicional de contenção, pensada para o caso em que o agente já foi comprometido.",
+  "Um script para analisar um repositório pode rodar em um container com acesso apenas aos arquivos necessários e sem permissão de alterar outros recursos. Mesmo que o script faça algo indevido, o alcance do dano fica pequeno."
+ ],
+ "exemplo": "Um script para analisar um repositório roda em um container com acesso apenas aos arquivos necessários e sem permissão de alterar outros recursos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   68
+  ],
+  "completado": true
+ }
+}

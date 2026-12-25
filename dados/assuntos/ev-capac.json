@@ -1,0 +1,19 @@
+{
+ "id": "ev-capac",
+ "nome": "Eval de capacidade",
+ "pai": "ev-off",
+ "ordem": 2,
+ "lugar": "É um tipo de avaliação offline, voltado a progredir.",
+ "patente": 5,
+ "motivo": "Ajuda a priorizar melhorias, mas vem depois de proteger o que já funciona.",
+ "frase": "Eval de capacidade mede o que o agente ainda não consegue fazer bem.",
+ "explicacao": [
+  "Começa com nota baixa de propósito e serve para orientar o esforço. Quando os casos passam com folga, migram para a regressão."
+ ],
+ "exemplo": "Tarefas com vários arquivos, onde o agente hoje acerta 30%.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

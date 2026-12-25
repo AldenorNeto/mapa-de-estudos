@@ -1,0 +1,24 @@
+{
+ "id": "n-tom",
+ "nome": "Teoria da mente",
+ "pai": "n-multi",
+ "ordem": 4,
+ "lugar": "É a capacidade de prever os outros agentes, útil só quando eles existem.",
+ "patente": 2,
+ "motivo": "É tema de pesquisa, sem prática consolidada.",
+ "frase": "Capacidade de modelar crenças, desejos e intenções de outros agentes para prever e planejar.",
+ "explicacao": [
+  "Teoria da mente é a capacidade de atribuir estados mentais a outros agentes. A modelagem pode ser recursiva: no nível 1, o agente modela a crença do outro sobre o ambiente; no nível 2, modela o que o outro acredita que ele sabe.",
+  "Modelos como o ToMnet usam meta-aprendizado para inferir rapidamente parâmetros latentes de um agente desconhecido, a partir de poucas observações. Também se propõe usar LLMs para resumir a intenção das ações observadas.",
+  "Os riscos são a fragilidade da inferência, que é estatística e não uma teoria consistente, a latência dos LLMs e as questões de privacidade e manipulação. Em produção, a recomendação é limitar a profundidade recursiva a um ou dois níveis e registrar as suposições do modelo."
+ ],
+ "exemplo": "Um agente de logística que sabe que o colega costuma reabastecer o depósito de manhã pode evitar pedir o mesmo serviço cedo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

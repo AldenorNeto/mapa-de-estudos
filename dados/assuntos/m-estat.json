@@ -1,0 +1,20 @@
+{
+ "id": "m-estat",
+ "nome": "Estatística",
+ "pai": "mat",
+ "ordem": 9,
+ "lugar": "É uma área da matemática, vizinha da probabilidade.",
+ "patente": 3,
+ "motivo": "Faz falta ao comparar resultados de evals. Fica no 3 por ser base geral.",
+ "frase": "Tirar conclusões a partir de dados e amostras.",
+ "explicacao": [
+  "A probabilidade parte de um modelo e calcula a chance dos resultados. A estatística faz o caminho contrário: parte dos dados observados e tenta descobrir o que está por trás deles.",
+  "Média, desvio padrão e amostragem são as ferramentas básicas. O cuidado principal é não confundir sorte com padrão."
+ ],
+ "exemplo": "Medir a altura de 200 pessoas para estimar a média de uma cidade inteira.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

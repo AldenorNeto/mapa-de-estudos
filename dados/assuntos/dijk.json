@@ -1,0 +1,23 @@
+{
+ "id": "dijk",
+ "nome": "Dijkstra",
+ "pai": "m-cmin",
+ "ordem": 1,
+ "lugar": "É um algoritmo de caminho mínimo, o que não usa estimativa.",
+ "patente": 2,
+ "motivo": "É algoritmo clássico, bom por prazer e entrevista.",
+ "frase": "Caminho mínimo que explora sempre o ponto mais barato de alcançar.",
+ "explicacao": [
+  "Dijkstra encontra o caminho de menor custo explorando sempre o nó com menor custo acumulado até ali. Funciona quando nenhum custo é negativo.",
+  "Ele faz o mesmo que o A*, mas sem heurística. É mais lento, mas é um bom ponto de partida para entender o conceito de custo de caminho."
+ ],
+ "exemplo": "Em um mapa de cidades, ele calcula a menor distância da origem até cada cidade, das mais próximas às mais distantes.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

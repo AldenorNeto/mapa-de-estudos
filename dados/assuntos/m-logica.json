@@ -1,0 +1,23 @@
+{
+ "id": "m-logica",
+ "nome": "Lógica",
+ "pai": "m-base",
+ "ordem": 1,
+ "lugar": "A lógica é um dos dois pilares dos fundamentos: define o que é uma prova válida.",
+ "patente": 2,
+ "motivo": "O raciocínio lógico útil já se treina programando.",
+ "frase": "Regras do que é verdadeiro, do que é falso e do que é uma prova válida.",
+ "explicacao": [
+  "A lógica trabalha com proposições, que são afirmações verdadeiras ou falsas, e com as regras para combiná-las. É a base das condições em programação.",
+  "As provas matemáticas usam três técnicas principais: indução, que vale para todo número natural a partir de um caso inicial; contradição, que assume o contrário para chegar a um absurdo; e construção, que mostra um exemplo concreto."
+ ],
+ "exemplo": "Para provar que a soma dos n primeiros números ímpares é n^2, basta verificar o caso n = 1 e mostrar que cada passo mantém a regra.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

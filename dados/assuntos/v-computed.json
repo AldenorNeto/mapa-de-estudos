@@ -1,0 +1,21 @@
+{
+ "id": "v-computed",
+ "nome": "computed",
+ "pai": "v-reat",
+ "ordem": 3,
+ "lugar": "computed é um recurso de reatividade do Vue, voltado a valores derivados que não precisam de efeitos colaterais.",
+ "patente": 3,
+ "motivo": "Evita estado duplicado, ideia curta.",
+ "frase": "Valor derivado do estado, recalculado só quando suas dependências mudam.",
+ "explicacao": [
+  "computed declara um valor calculado a partir de outros dados reativos, e seu resultado fica guardado em cache. Ele só é recalculado quando uma das dependências muda, e não a cada renderização. Por isso, é o recurso certo para transformar dados, como filtrar ou ordenar uma lista.",
+  "A função do computed deve ser pura: não deve fazer chamadas à API nem alterar o estado. Efeitos colaterais pertencem ao watch ou aos hooks de ciclo de vida. Um computed também pode ter setter, mas isso deve ser usado com moderação."
+ ],
+ "exemplo": "Uma lista de produtos é filtrada por um computed que depende do texto da busca e da lista original.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ]
+ }
+}

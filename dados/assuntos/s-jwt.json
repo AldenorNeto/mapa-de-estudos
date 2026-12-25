@@ -1,0 +1,24 @@
+{
+ "id": "s-jwt",
+ "nome": "JWT",
+ "pai": "s-autn",
+ "ordem": 2,
+ "lugar": "Fica dentro de autenticação porque é um formato de token que costuma transportar o resultado do login e as claims de autorização.",
+ "patente": 4,
+ "motivo": "É muito usado e fácil de usar mal, mas o tema é delimitado.",
+ "frase": "JWT é um token autocontido, assinado, que carrega claims e dispensa consulta à sessão.",
+ "explicacao": [
+  "Um JWT tem três partes: cabeçalho, dados e assinatura. Os dados trazem claims como sub, validade e permissões. O servidor que recebe o token confere a assinatura e aceita as informações sem consultar uma sessão guardada, o que facilita APIs e microsserviços.",
+  "A mesma característica traz a dificuldade: revogar um token antes de expirar é mais complexo, porque ele continua válido até o prazo. O recomendado é expiração curta, de 15 a 30 minutos, refresh tokens com rotação, validação estrita da assinatura e dos escopos, e revogação quando necessário.",
+  "Em clientes públicos, como aplicativos instalados, deve-se usar PKCE. Os dados do token nunca devem ser aceitos sem verificar a assinatura, e um token alterado, com assinatura inválida, deve ser recusado."
+ ],
+ "exemplo": "Um JWT pode trazer o departamento financeiro e as regiões sudeste e sul, e a API libera o relatório somente se a região pedida estiver na lista.",
+ "valeConferir": "O diagrama intitulado JWT Bearer Flow mostra um login com redirecionamento, que é outro fluxo; o JWT Bearer padronizado é um fluxo em que o JWT funciona como asserção.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

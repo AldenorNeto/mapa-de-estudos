@@ -1,0 +1,22 @@
+{
+ "id": "l-index",
+ "nome": "Indexação",
+ "pai": "l-prep",
+ "ordem": 2,
+ "lugar": "Fica dentro da preparação porque é o componente que transforma os trechos em vetores e os guarda para a busca.",
+ "patente": 4,
+ "motivo": "O banco vetorial cuida de quase tudo.",
+ "frase": "Indexação grava os vetores e os metadados dos trechos para a busca responder rápido.",
+ "explicacao": [
+  "O indexador é o componente que prepara os documentos para a busca. Ele faz o trabalho offline, antes de qualquer consulta: divide os textos, gera um embedding para cada trecho com um modelo do tipo bi-encoder e envia os vetores, com metadados como origem e data, para o banco vetorial.",
+  "Como é um processo em lote, costuma rodar em segundo plano sempre que chegam documentos novos. A ordem das etapas importa, porque um trecho mal dividido gera um vetor ruim que nenhuma etapa posterior corrige. Por isso a indexação deve guardar metadados suficientes para filtrar e citar a fonte depois."
+ ],
+ "exemplo": "Quando uma nova versão de um manual é publicada, só as páginas alteradas são reindexadas e as antigas são removidas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m-perc",
+ "nome": "Percurso",
+ "pai": "m-cam",
+ "ordem": 1,
+ "lugar": "É a operação básica dos algoritmos em grafos.",
+ "patente": 2,
+ "motivo": "É base de exercícios, raramente escrita à mão no trabalho.",
+ "frase": "Visitar os nós de um grafo, um a um, seguindo as arestas.",
+ "explicacao": [
+  "Percorrer um grafo é visitar seus nós seguindo as ligações, sem repetir. O que muda entre os algoritmos é a ordem da visita.",
+  "A escolha entre BFS e DFS depende da posição da solução no grafo e do uso de memória."
+ ],
+ "exemplo": "Descobrir todas as salas que dá para alcançar a partir da entrada de um labirinto.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

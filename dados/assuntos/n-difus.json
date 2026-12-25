@@ -1,0 +1,23 @@
+{
+ "id": "n-difus",
+ "nome": "Modelos de difusão",
+ "pai": "n-gerat",
+ "ordem": 3,
+ "lugar": "É uma arquitetura generativa, que cria a partir de ruído.",
+ "patente": 2,
+ "motivo": "É a base de muitos geradores de imagem, fora do foco em agentes.",
+ "frase": "Modelos que geram dados removendo ruído passo a passo, a partir de ruído puro.",
+ "explicacao": [
+  "O processo tem duas direções. No sentido direto, ruído é adicionado aos dados de forma progressiva até virar quase ruído puro. No sentido reverso, a rede aprende a remover um pouco de ruído de cada vez, até reconstruir um dado realista.",
+  "Como cada passo é pequeno, o resultado tende a ser coerente e diverso, e o modelo aprende uma distribuição, não um único exemplo. A desvantagem é que gerar exige muitos passos, o que custa tempo de inferência."
+ ],
+ "exemplo": "Partindo de uma imagem só de chuvisco, o modelo tira um pouco de ruído a cada passo e, após algumas dezenas de passos, surge uma imagem nítida.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

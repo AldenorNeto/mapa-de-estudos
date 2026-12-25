@@ -1,0 +1,23 @@
+{
+ "id": "n-rapid",
+ "nome": "Rapid",
+ "pai": "n-escala",
+ "ordem": 1,
+ "lugar": "Rapid fica dentro de RL em larga escala porque é a infraestrutura que torna o treino em escala possível.",
+ "patente": 2,
+ "motivo": "É caso histórico de um laboratório específico.",
+ "frase": "Infraestrutura distribuída que separa rollouts em CPUs e otimização em GPUs, com sincronização de gradientes.",
+ "explicacao": [
+  "Rapid é o sistema de treino distribuído usado em projetos como o OpenAI Five. Ele tem rollout workers em CPUs, que rodam instâncias do simulador e geram trajetórias, e optimizer nodes em GPUs, que consomem essas trajetórias para calcular gradientes.",
+  "Um cluster Redis guarda os parâmetros e metadados e sincroniza os dados entre rollouts e otimizadores. Em jogos complexos, GPUs dedicadas à inferência tomam a decisão, liberando as CPUs. Os gradientes são sincronizados com NCCL, por meio de all-reduce entre muitas GPUs ao mesmo tempo."
+ ],
+ "exemplo": "Milhares de instâncias do simulador enviam trajetórias para o Redis, e um grupo de GPUs faz a média dos gradientes e devolve os pesos atualizados.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   33
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

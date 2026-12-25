@@ -1,0 +1,27 @@
+{
+ "id": "seg",
+ "nome": "Segurança",
+ "pai": "comp",
+ "ordem": 14,
+ "lugar": "É uma área da computação com conceitos próprios, embora apareça em todas as outras.",
+ "patente": 8,
+ "motivo": "Quanto mais autonomia os sistemas ganham, maior o estrago de uma falha.",
+ "frase": "Proteger sistemas contra abuso, falhas e comprometimento durante todo o ciclo de vida.",
+ "explicacao": [
+  "Segurança de software é o conjunto de práticas que impede que um sistema seja usado de forma indevida, tenha seus dados revelados ou pare de funcionar. Ela cobre o código escrito pela equipe, as bibliotecas de terceiros, a infraestrutura e a forma como as pessoas usam o produto.",
+  "A área se organiza em blocos: criptografia, controle de acesso, análise de risco, ataques, cadeia de suprimentos, gestão de vulnerabilidades, testes e segurança de agentes de inteligência artificial. Cada bloco responde a uma pergunta diferente, como proteger dados, saber quem é quem ou confiar no que foi instalado.",
+  "Na prática, o objetivo é reduzir o dano possível, porque nenhum sistema é perfeitamente seguro. Por isso a defesa combina prevenção, detecção e resposta."
+ ],
+ "exemplo": "Um sistema de pagamentos combina senhas fortes, criptografia do tráfego, conferência de pacotes e alertas para acessos estranhos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66,
+   68,
+   70
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

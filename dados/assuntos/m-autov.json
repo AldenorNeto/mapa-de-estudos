@@ -1,0 +1,23 @@
+{
+ "id": "m-autov",
+ "nome": "Autovalores",
+ "pai": "m-matriz",
+ "ordem": 2,
+ "lugar": "São uma propriedade da matriz: dizem o que ela faz em suas direções especiais.",
+ "patente": 2,
+ "motivo": "Aparece em análise de dados, raramente à mão.",
+ "frase": "Direções que uma matriz só estica ou inverte, sem girar.",
+ "explicacao": [
+  "Um autovetor de uma matriz é um vetor que continua na mesma linha quando a matriz é aplicada; ele só é multiplicado por um número, o autovalor. Os autovalores indicam quanto cada direção é esticada ou invertida.",
+  "Essas direções resumem o efeito da matriz. O PCA usa essa ideia para reduzir a dimensão de dados, guardando as direções de maior variação."
+ ],
+ "exemplo": "Para a matriz com linhas (2, 0) e (0, 3), os autovalores são 2 e 3, e os autovetores são os eixos x e y.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

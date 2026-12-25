@@ -1,0 +1,23 @@
+{
+ "id": "s-fmt",
+ "nome": "Formatos de SBOM",
+ "pai": "s-sbom",
+ "ordem": 1,
+ "lugar": "É a parte da SBOM que define como o inventário é escrito.",
+ "patente": 2,
+ "motivo": "É escolha de formato de arquivo.",
+ "frase": "Padrões de arquivo para escrever uma SBOM.",
+ "explicacao": [
+  "Para uma ferramenta ler o inventário gerado por outra, as duas precisam do mesmo formato. Os dois principais são CycloneDX e SPDX.",
+  "A escolha depende de o foco ser segurança ou conformidade de licença. Muitas ferramentas exportam nos dois."
+ ],
+ "exemplo": "O Syft gera o inventário, e um scanner de outro fabricante o lê porque os dois usam CycloneDX.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2,
+   66
+  ],
+  "exemploDaIA": true
+ }
+}

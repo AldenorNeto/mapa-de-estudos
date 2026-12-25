@@ -1,0 +1,22 @@
+{
+ "id": "v-ref",
+ "nome": "ref",
+ "pai": "v-reat",
+ "ordem": 1,
+ "lugar": "ref é uma das duas formas de criar estado reativo no Vue, ao lado de reactive.",
+ "patente": 3,
+ "motivo": "É a peça mais usada da reatividade, simples de consultar.",
+ "frase": "Função que cria um valor reativo acessado pela propriedade value.",
+ "explicacao": [
+  "ref cria um invólucro reativo em torno de um valor, seja ele primitivo, como número e texto, seja um objeto. No JavaScript, o valor é lido e alterado por meio de .value. No template, o Vue desembrulha a ref automaticamente, então basta usar o nome.",
+  "É a escolha padrão na Composition API por ser clara sobre o que é reativo. Como a ref é um objeto próprio, pode ser passada entre funções e composables sem perder a reatividade. Esquecer o .value no código de script é um erro comum."
+ ],
+ "exemplo": "Com const contador = ref(0), a função de clique faz contador.value++ e a tela é atualizada com o novo número.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

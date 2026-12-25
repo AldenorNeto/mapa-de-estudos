@@ -1,0 +1,24 @@
+{
+ "id": "m-deriv",
+ "nome": "Derivada",
+ "pai": "m-calc",
+ "ordem": 1,
+ "lugar": "Fica dentro de Cálculo porque é a operação central do cálculo, que as derivadas parciais e totais estendem a várias variáveis.",
+ "patente": 3,
+ "motivo": "É a ideia por trás do gradiente, e basta a intuição.",
+ "frase": "Taxa instantânea de variação de uma função, medida pelo limite de quocientes.",
+ "explicacao": [
+  "Se y = f(x), a derivada dy/dx é o limite de (f(x + dx) - f(x)) / dx quando dx tende a zero. Ela mede a taxa instantânea de variação de y em relação a x e, geometricamente, é a inclinação da tangente ao gráfico.",
+  "Leibniz introduziu a notação dy/dx, pensando nas diferenças dx e dy como quantidades muito pequenas. Hoje a notação é entendida como limite, mas continua prática porque lembra a razão entre variações.",
+  "No aprendizado, a derivada diz se um ajuste de parâmetro aumenta ou diminui o erro, e é a base do gradiente descendente."
+ ],
+ "exemplo": "Para f(x) = x^2, a derivada é 2x, então em x = 3 a inclinação vale 6.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

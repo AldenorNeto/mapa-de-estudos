@@ -1,0 +1,21 @@
+{
+ "id": "cod",
+ "nome": "Concorrência",
+ "pai": "prog",
+ "ordem": 1,
+ "lugar": "É uma forma de escrever programas, com várias tarefas em andamento ao mesmo tempo. Vale para qualquer programa, não só para quem usa banco de dados.",
+ "patente": 7,
+ "motivo": "Erros de concorrência passam nos testes e aparecem em produção, e a IA também os comete.",
+ "frase": "Threads e processos que compartilham estado.",
+ "explicacao": [
+  "Concorrência no código trata do caso em que várias threads ou operações acessam o mesmo recurso ao mesmo tempo. Surgem race conditions, deadlocks e dados inconsistentes. Resolver isso é antes de tudo uma decisão de arquitetura, pois a pergunta central é quem coordena o acesso e com que granularidade.",
+  "Há dois caminhos. Sincronização usa locks e operações atômicas dentro de um mesmo processo. Sem memória compartilhada elimina o estado comum, como em atores e canais."
+ ],
+ "exemplo": "Duas threads incrementam um contador ao mesmo tempo, e uma das somas se perde, que é o caso típico de race condition.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ]
+ }
+}

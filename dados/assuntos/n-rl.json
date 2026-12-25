@@ -1,0 +1,25 @@
+{
+ "id": "n-rl",
+ "nome": "Aprendizado por reforço",
+ "pai": "neu",
+ "ordem": 3,
+ "lugar": "É uma das formas de aprendizado de máquina, em que o sinal é uma recompensa.",
+ "patente": 4,
+ "motivo": "É assunto para manter vivo, não para puxar o estudo agora.",
+ "frase": "Paradigma em que um agente aprende a agir por tentativa e erro, guiado por recompensas.",
+ "explicacao": [
+  "No aprendizado por reforço, um agente interage com um ambiente, escolhe ações e recebe recompensas. O objetivo é maximizar a soma das recompensas ao longo do tempo, e não acertar um rótulo para cada exemplo, como no aprendizado supervisionado.",
+  "O tema cobre as principais famílias: métodos baseados em valor, como Q-learning, que estimam quanto vale cada ação; métodos baseados em política, como PPO, que otimizam diretamente as ações; e métodos de ator e crítico, que combinam os dois. A evolução de agentes e a exploração completam o quadro."
+ ],
+ "exemplo": "Um robô que aprende a andar recebe recompensa por avançar e penalidade por cair, e com o tempo passa a preferir passos que o fazem avançar sem tombar.",
+ "valeConferir": "O texto afirma que combinar evolução e RL dá o melhor de ambos, sem apresentar comparação que sustente isso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

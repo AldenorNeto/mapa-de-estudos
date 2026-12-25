@@ -1,0 +1,23 @@
+{
+ "id": "n-obs",
+ "nome": "Observação",
+ "pai": "n-amb",
+ "ordem": 1,
+ "lugar": "É a parte do ciclo que o agente recebe para decidir.",
+ "patente": 3,
+ "motivo": "É vocabulário de reforço, parecido com o contexto de um agente.",
+ "frase": "Parte do estado que o agente percebe, muitas vezes parcial e com ruído.",
+ "explicacao": [
+  "A observação é a representação do ambiente que chega ao agente. Ela pode ser um vetor contínuo, um valor discreto, uma imagem ou uma sequência de frames empilhados. O PPO não exige que a observação seja completa, mas ruído aumenta a variância do aprendizado.",
+  "Quando o ambiente é parcialmente observável, o agente não vê tudo e por isso precisa de memória. Na prática, a observação é filtrada pelo ambiente, com campo de visão limitado, sensores e mascaramento de entidades escondidas. No caso multiagente, o agente vê o local, e o estado global fica disponível apenas para o crítico."
+ ],
+ "exemplo": "Um agente em um labirinto vê apenas os cômodos vizinhos, e não o mapa completo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ev-ab",
+ "nome": "Teste A/B",
+ "pai": "ev-on",
+ "ordem": 1,
+ "lugar": "É uma técnica de avaliação online, por comparação entre grupos.",
+ "patente": 4,
+ "motivo": "É técnica conhecida de produto, útil quando há muito volume.",
+ "frase": "Teste A/B entrega duas versões a grupos diferentes e compara o resultado.",
+ "explicacao": [
+  "Responde se a mudança melhora o que importa no uso real. Precisa de volume e de sorteio justo, e a métrica deve ser escolhida antes."
+ ],
+ "exemplo": "Metade dos usuários usa o prompt novo por duas semanas.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

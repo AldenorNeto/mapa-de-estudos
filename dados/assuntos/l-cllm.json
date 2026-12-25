@@ -1,0 +1,22 @@
+{
+ "id": "l-cllm",
+ "nome": "Por LLM",
+ "pai": "l-chunk",
+ "ordem": 5,
+ "lugar": "Fica sob chunking porque ainda é uma forma de cortar o texto, mas com a decisão delegada a um modelo, o que a torna cara.",
+ "patente": 3,
+ "motivo": "É caro e raro, para documentos difíceis.",
+ "frase": "Chunking por LLM pede ao próprio modelo que escolha onde dividir o documento.",
+ "explicacao": [
+  "Nesse método o modelo lê o documento e decide os cortes, guiado por um pedido como dividir este documento em unidades semânticas que possam responder perguntas de forma independente. Ele devolve blocos como definição, exemplo e aplicação, que costumam ser muito coerentes porque o modelo entende o conteúdo.",
+  "As desvantagens são claras: o custo é alto, porque cada documento passa pelo modelo, e a ingestão fica lenta. Por isso ele é reservado para documentos muito complexos ou de alto valor, em que a qualidade compensa o gasto. Em volume grande, quase sempre se usa uma das estratégias mais baratas."
+ ],
+ "exemplo": "Um contrato longo é enviado ao modelo, que devolve as cláusulas agrupadas por tema, como pagamento, prazo e rescisão.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

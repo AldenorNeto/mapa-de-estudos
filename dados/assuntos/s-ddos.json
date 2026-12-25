@@ -1,0 +1,23 @@
+{
+ "id": "s-ddos",
+ "nome": "Negação de serviço (DoS)",
+ "pai": "s-ataq",
+ "ordem": 5,
+ "lugar": "É um tipo de ataque, o que mira a disponibilidade.",
+ "patente": 4,
+ "motivo": "A defesa costuma ficar com o provedor.",
+ "frase": "Ataque que derruba um serviço esgotando seus recursos.",
+ "explicacao": [
+  "Denial of service tenta tornar um serviço indisponível. O alvo é a disponibilidade, e não o sigilo ou a integridade dos dados. O ataque pode usar volume, como o excesso de tráfego, ou payloads pesados, que consomem processamento a cada requisição.",
+  "Os sinais típicos são picos de CPU e memória e queda de desempenho. Em sistemas críticos, a resiliência depende de isolar partes do sistema para que uma falha não derrube as outras."
+ ],
+ "exemplo": "Uma única máquina envia, sem parar, pedidos de relatório que levam minutos para calcular, e o servidor para de atender os outros.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

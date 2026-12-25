@@ -1,0 +1,22 @@
+{
+ "id": "l-prep",
+ "nome": "Preparo dos documentos",
+ "pai": "l-rag",
+ "ordem": 1,
+ "lugar": "Fica sob RAG porque é a parte offline do fluxo, e a parte online só consulta o que esta etapa já preparou.",
+ "patente": 4,
+ "motivo": "Documento mal preparado estraga o RAG, mas é trabalho mais operacional.",
+ "frase": "Preparar os documentos é o trabalho offline que deixa a busca rápida depois.",
+ "explicacao": [
+  "Preparar os documentos é a etapa que acontece antes de qualquer pergunta chegar. O documento bruto, como PDF, página web, banco de dados ou arquivo de texto, passa por três passos: é dividido em pedaços menores, cada pedaço vira um vetor e os vetores são gravados junto com metadados num banco vetorial.",
+  "Esse processo roda em lote, geralmente em segundo plano, e é refeito quando entram documentos novos. A qualidade começa aqui: se o texto estiver sujo, duplicado ou sem estrutura, nenhuma etapa posterior compensa. Por isso vale limpar o conteúdo e guardar a origem de cada trecho, que serve depois para citar a fonte."
+ ],
+ "exemplo": "Uma pasta com manuais em PDF é lida toda noite, e só os manuais novos são divididos, vetorizados e gravados.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "l-cest",
+ "nome": "Por estrutura",
+ "pai": "l-chunk",
+ "ordem": 4,
+ "lugar": "Fica sob chunking porque o critério é a estrutura do documento, e não o tamanho nem a semelhança entre frases.",
+ "patente": 3,
+ "motivo": "Funciona bem em documento organizado, escolha pontual.",
+ "frase": "Chunking por estrutura usa títulos, seções e blocos do próprio documento para definir os limites.",
+ "explicacao": [
+  "Aqui os limites vêm do próprio documento. Títulos, seções, listas, tabelas e blocos de código marcam onde um assunto começa e termina, e cada seção pode virar um bloco. Como o autor já organizou o conteúdo, esses limites costumam ser semânticos sem nenhum cálculo extra.",
+  "Funciona bem em documentação técnica, manuais, contratos e wikis. O problema é que nem todo documento tem boa estrutura, e seções podem ficar grandes demais para caber no contexto. Por isso, na prática, essa estratégia costuma ser combinada com a divisão recursiva, que quebra as seções grandes."
+ ],
+ "exemplo": "Um artigo com as seções Introdução, Métodos, Resultados e Conclusão vira quatro blocos, um por seção.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-emb",
+ "nome": "Embedding de entidade",
+ "pai": "n-ent",
+ "ordem": 1,
+ "lugar": "É a primeira etapa do encoder: cada entidade vira um vetor.",
+ "patente": 6,
+ "motivo": "Representar bem cada entidade muda o que o modelo consegue aprender. É mais específico que a atenção.",
+ "frase": "Vetor denso que representa os atributos de uma entidade, com MLP compartilhado e codificação posicional.",
+ "explicacao": [
+  "O embedding transforma os atributos brutos de uma entidade, como posição, velocidade e tipo, em um vetor de dimensão D. Atributos categóricos passam por uma tabela de lookup, e os numéricos são normalizados e passam por um MLP de duas camadas.",
+  "A posição pode entrar como codificação relativa, a diferença entre as posições de duas entidades, o que costuma ser mais útil para relações geométricas. O vetor final costuma ter entre 64 e 256 dimensões, conforme o domínio, e é concatenado com os demais atributos."
+ ],
+ "exemplo": "Um inimigo do tipo soldado a 3 metros do agente vira um vetor de 128 números, em que a posição relativa ocupa uma parte fixa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

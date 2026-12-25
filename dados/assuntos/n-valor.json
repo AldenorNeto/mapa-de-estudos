@@ -1,0 +1,24 @@
+{
+ "id": "n-valor",
+ "nome": "Baseados em valor",
+ "pai": "n-rl",
+ "ordem": 2,
+ "lugar": "Baseados em valor fica dentro de Aprendizado por reforço porque é uma das duas grandes famílias de métodos, ao lado dos baseados em política.",
+ "patente": 3,
+ "motivo": "É uma das famílias do reforço, assunto em manutenção.",
+ "frase": "Métodos que estimam o valor de cada ação e escolhem a de maior valor.",
+ "explicacao": [
+  "Os métodos baseados em valor aprendem uma função que diz quanto vale tomar uma ação em um estado. Com essa função, a política é implícita: basta escolher, em cada estado, a ação de maior valor, em geral com algum grau de exploração.",
+  "A base teórica é a equação de Bellman, que relaciona o valor de um estado ao valor dos estados seguintes. Quando a função é aproximada por uma rede, o aprendizado usa o erro de diferença temporal, que compara a estimativa atual com o alvo calculado pela recompensa e pelo próximo estado."
+ ],
+ "exemplo": "Um agente em um corredor estima que andar para a direita vale 10 e para a esquerda vale 2, e escolhe a direita.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

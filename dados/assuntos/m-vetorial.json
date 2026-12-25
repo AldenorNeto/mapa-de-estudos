@@ -1,0 +1,23 @@
+{
+ "id": "m-vetorial",
+ "nome": "Produto vetorial",
+ "pai": "m-vet",
+ "ordem": 2,
+ "lugar": "Fica dentro de Vetores porque é outra operação entre vetores, com a diferença de gerar um vetor e valer só em três dimensões.",
+ "patente": 2,
+ "motivo": "É ferramenta de 3D, fora do foco.",
+ "frase": "Vetor perpendicular a dois outros, usado para normais de superfícies e áreas.",
+ "explicacao": [
+  "O produto vetorial de dois vetores em três dimensões gera outro vetor. Ele é perpendicular aos dois originais, e seu tamanho é a área do paralelogramo formado por eles. A ordem importa: trocar os vetores inverte o sentido do resultado.",
+  "Em computação gráfica, a normal de uma superfície, isto é, o vetor perpendicular a ela, é obtida pelo produto vetorial de duas arestas de um triângulo. A normal define como a luz reflete e permite calcular área e orientação de faces."
+ ],
+ "exemplo": "Os vetores (1, 0, 0) e (0, 1, 0) geram o vetor (0, 0, 1), que aponta para o eixo z.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "w-emits",
+ "nome": "Emits",
+ "pai": "v-comun",
+ "ordem": 2,
+ "lugar": "É uma das formas de comunicação entre componentes: leva avisos do filho para o pai.",
+ "patente": 3,
+ "motivo": "É o par das props, igualmente básico.",
+ "frase": "Emits são eventos que o filho dispara para o pai reagir, com payload opcional.",
+ "explicacao": [
+  "Emit é o canal pelo qual o filho avisa que algo aconteceu. O filho declara os eventos com defineEmits, tipados em TypeScript, e dispara com emit('clicked', valor). Ele não sabe quem escuta nem o que o pai faz com isso.",
+  "No pai, o listener @clicked='somar' recebe o payload como argumento, então somar(valor) executa a lógica. A regra de decisão é simples: se o valor nasce no componente, ele vai no emit; se a decisão é do pai, fica na função do pai.",
+  "Essa separação reduz o acoplamento, facilita testes e deixa o fluxo mais fácil de observar. O Vue permite passar função como prop, mas desencoraja isso, enquanto o React faz o contrário, com callbacks."
+ ],
+ "exemplo": "Um botão que emite clicked com o valor 2 faz o pai executar somar(2), e o contador sobe duas unidades.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   41
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "s-hib",
+ "nome": "Esquema híbrido",
+ "pai": "s-cripto",
+ "ordem": 4,
+ "lugar": "Fica dentro de criptografia porque combina as técnicas dos outros temas, simétrica, assimétrica e hash, em um uso real.",
+ "patente": 4,
+ "motivo": "Explica como o HTTPS combina os dois tipos, conhecimento de contexto.",
+ "frase": "Esquemas híbridos usam criptografia assimétrica para trocar uma chave e simétrica para os dados.",
+ "explicacao": [
+  "Um esquema híbrido junta as duas famílias. A parte assimétrica protege ou troca a chave, e a parte simétrica cifra o conteúdo, que pode ser grande. Assim se obtém a praticidade da chave pública sem o custo de cifrar tudo com RSA ou ECC.",
+  "O exemplo mais conhecido é o TLS. O servidor se autentica por certificado RSA ou ECC, cliente e servidor fazem a troca de chaves com ECDH ou X25519, e a sessão é cifrada com AES-GCM ou ChaCha20-Poly1305. Por fim, hashes e MACs garantem a integridade.",
+  "Recomenda-se o híbrido para mensagens grandes e reforça-se que a chave privada precisa estar protegida. Quem implementa deve usar protocolos testados, em vez de montar o próprio."
+ ],
+ "exemplo": "No HTTPS, o certificado do servidor autentica a conexão, a troca ECDH cria uma chave temporária e o AES-GCM cifra as páginas trocadas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "ev-ref",
+ "nome": "Casos de referência",
+ "pai": "ev-dados",
+ "ordem": 1,
+ "lugar": "É um tipo de caso do conjunto de avaliação, definido pela revisão humana da resposta.",
+ "patente": 8,
+ "motivo": "É a régua estável da qualidade, e precisa de quem entende o domínio.",
+ "frase": "Casos de referência são poucos exemplos revisados à mão, com resposta correta conhecida.",
+ "explicacao": [
+  "Também chamados de golden set. Servem de régua estável: se a nota cai, o mais provável é que o sistema piorou, e não que a régua mudou.",
+  "Precisam cobrir o caminho feliz e as bordas, inclusive casos em que o certo é recusar ou pedir mais informação."
+ ],
+ "exemplo": "Trinta perguntas de suporte com a resposta revisada por quem entende do produto.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

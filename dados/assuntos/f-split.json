@@ -1,0 +1,22 @@
+{
+ "id": "f-split",
+ "nome": "Code splitting",
+ "pai": "f-perf",
+ "ordem": 1,
+ "lugar": "Code splitting é uma técnica de desempenho do frontend, voltada a reduzir o tamanho do que é carregado de início.",
+ "patente": 4,
+ "motivo": "Reduz o carregamento inicial e costuma ser automático.",
+ "frase": "Técnica que divide o código em partes carregadas somente quando necessárias.",
+ "explicacao": [
+  "Code splitting separa o bundle em pedaços menores, que o navegador baixa sob demanda. Assim, o carregamento inicial fica mais leve e a página aparece mais cedo. Ferramentas como Vite e Webpack geram esses pedaços automaticamente a partir de imports dinâmicos.",
+  "No Vue, defineAsyncComponent carrega um componente apenas quando ele é renderizado, o que serve bem a modais pesados. O lazy loading de rotas faz o mesmo por tela, de modo que o usuário não baixa a aplicação inteira no primeiro acesso. Vale medir o resultado para confirmar o ganho."
+ ],
+ "exemplo": "Um modal de edição com editor rico só é carregado quando o usuário clica em editar, usando defineAsyncComponent.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ]
+ }
+}

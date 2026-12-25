@@ -1,0 +1,23 @@
+{
+ "id": "g-e2e",
+ "nome": "Teste de ponta a ponta",
+ "pai": "g-teste",
+ "ordem": 3,
+ "lugar": "Teste ponta a ponta é um nível dos testes automatizados, no topo da pirâmide, com menos casos e maior alcance.",
+ "patente": 5,
+ "motivo": "Confere o fluxo real do usuário, mas é lento e deve ser usado em poucos casos.",
+ "frase": "Teste que simula o usuário percorrendo um fluxo inteiro pela interface.",
+ "explicacao": [
+  "Teste ponta a ponta executa o sistema real, normalmente em um navegador, e segue um fluxo como fazer login até finalizar uma compra. Ferramentas como Cypress e Playwright automatizam esses passos e verificam o que aparece na tela.",
+  "Como são lentos e sensíveis a mudanças na interface, convém limitar os testes ponta a ponta aos fluxos críticos, como cadastro, pagamento e acesso. Esses testes validam que as partes trabalham juntas do ponto de vista do usuário, algo que nenhum teste de unidade faz sozinho."
+ ],
+ "exemplo": "Um teste abre a página de login, entra com um usuário de teste, adiciona um produto ao carrinho e confirma o pedido.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

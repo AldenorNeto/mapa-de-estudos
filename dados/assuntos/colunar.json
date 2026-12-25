@@ -1,0 +1,23 @@
+{
+ "id": "colunar",
+ "nome": "Colunar",
+ "pai": "motores",
+ "ordem": 2,
+ "lugar": "Colunar é um tipo de motor de armazenamento, e por isso fica em motores, porque trata de como os bytes são organizados no disco.",
+ "patente": 4,
+ "motivo": "Explica por que consultas analíticas são rápidas. Escolha pontual.",
+ "frase": "Guarda cada coluna junta, para ler menos dados.",
+ "explicacao": [
+  "Armazenamento colunar grava os valores de uma mesma coluna juntos, em vez de gravar linha por linha. Assim, uma consulta que precisa de apenas duas colunas de uma tabela larga lê só esses trechos do disco. Formatos como Parquet e ORC seguem essa ideia.",
+  "A consequência é que leituras analíticas, que agregam muitos registros e poucas colunas, ficam mais baratas. Em contrapartida, operações que mexem em uma linha inteira, como a alteração de um cadastro, tendem a ser menos eficientes. Por isso o formato colunar é associado a análise e não a transações."
+ ],
+ "exemplo": "Uma média de vendas por região lê apenas as colunas valor e região, sem tocar nas demais colunas da tabela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

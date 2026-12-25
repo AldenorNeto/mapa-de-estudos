@@ -1,0 +1,25 @@
+{
+ "id": "n-ppo",
+ "nome": "PPO",
+ "pai": "n-ac",
+ "ordem": 1,
+ "lugar": "É um método actor-critic: tem uma política que age e um crítico que avalia.",
+ "patente": 3,
+ "motivo": "Fica em manutenção: é bom conhecer, mas não puxa o trabalho com agentes de LLM.",
+ "frase": "Método on-policy que limita a mudança da política em cada atualização, dando estabilidade ao treino.",
+ "explicacao": [
+  "O Proximal Policy Optimization, ou PPO, é um método de policy gradient on-policy, com uma função objetivo cortada para dar estabilidade. Ele coleta dados com a política atual, calcula vantagens e otimiza a política por algumas épocas sobre o mesmo lote.",
+  "A ideia central é impedir atualizações grandes. A razão entre a probabilidade nova e a antiga é cortada num intervalo, por exemplo entre 0,8 e 1,2, e o mínimo entre as versões cortada e não cortada define a perda. Assim a política muda pouco por vez e não destrói o que já aprendeu.",
+  "O PPO escala para ambientes distribuídos com muitos workers, como na infraestrutura Rapid, usada em treinos de grande porte."
+ ],
+ "exemplo": "Se uma ação ficou dez vezes mais provável que antes, o PPO corta a razão em 1,2 e impede que esse passo domine o ajuste.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   33
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

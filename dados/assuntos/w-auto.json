@@ -1,0 +1,23 @@
+{
+ "id": "w-auto",
+ "nome": "Autoscaling",
+ "pai": "w-k8s",
+ "ordem": 2,
+ "lugar": "Fica dentro de Kubernetes porque a escala de pods é um recurso do orquestrador.",
+ "patente": 4,
+ "motivo": "Ajuda no custo e nos picos, em geral por configuração.",
+ "frase": "Autoscaling ajusta a quantidade ou o tamanho dos pods conforme a demanda muda.",
+ "explicacao": [
+  "Autoscaling adapta os pods à demanda, para que a aplicação não fique sobrecarregada nem ociosa. Há três tipos: HPA, que aumenta ou diminui o número de pods por CPU, memória ou métricas customizadas; VPA, que ajusta requests e limits; e KEDA, que escala por eventos externos.",
+  "O VPA reinicia pods para aplicar as mudanças, então exige cuidado. O KEDA é indicado para filas e Kafka, porque sobe mais pods quando a fila cresce e ajuda a controlar o backpressure.",
+  "No horário de pico, o HPA atende mais requisições simultâneas. Um serviço constante e pesado pode usar VPA para ficar mais eficiente. Também é possível escalar por RPS, e não só por CPU."
+ ],
+ "exemplo": "Uma fila de mensagens que cresce faz o KEDA subir mais pods consumidores até a fila esvaziar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   17
+  ]
+ }
+}

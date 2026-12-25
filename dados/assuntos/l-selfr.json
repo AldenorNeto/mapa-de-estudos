@@ -1,0 +1,22 @@
+{
+ "id": "l-selfr",
+ "nome": "Self-refine",
+ "pai": "l-refl",
+ "ordem": 1,
+ "lugar": "Fica sob reflexão porque é a forma iterativa dela, a mais usada na prática.",
+ "patente": 3,
+ "motivo": "É uma versão repetida da reflexão, com ganho incerto.",
+ "frase": "Self-refine repete o ciclo de gerar, criticar e refinar até a resposta convergir.",
+ "explicacao": [
+  "Self-refine é o laço concreto da reflexão. O modelo gera uma resposta preliminar, produz uma crítica sobre ela, refina a resposta com base na crítica e repete o ciclo até convergir ou atingir um número máximo de iterações. Quando o laço se repete, a arquitetura funciona como uma recorrência, parecida com redes recorrentes, em que cada volta acumula correções.",
+  "Para ser mais confiável, o ciclo pode incluir verificadores externos, como validação de formato, executores de código ou modelos especializados em matemática ou fatos. O modelo passa a ser gerador, e a ferramenta vira juiz. Heurísticas cortam o laço quando o ganho cai, quando há repetição de n-gramas ou quando o tempo acaba."
+ ],
+ "exemplo": "Um trecho de código gerado é executado; se o teste falha, a mensagem de erro volta ao modelo, que corrige e roda de novo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

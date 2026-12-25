@@ -1,0 +1,22 @@
+{
+ "id": "v-shallow",
+ "nome": "Dados não reativos",
+ "pai": "v-reat",
+ "ordem": 6,
+ "lugar": "shallowRef e markRaw são recursos do sistema de reatividade, usados para escolher o que fica fora do Proxy.",
+ "patente": 2,
+ "motivo": "Só ajuda com objetos muito grandes.",
+ "frase": "Recursos para dados grandes ou externos que não precisam de reatividade interna.",
+ "explicacao": [
+  "shallowRef cria uma ref cuja reatividade vale só para o .value em si, sem envolver os campos internos do objeto. Trocar o objeto inteiro dispara a atualização, mas mudar uma propriedade interna não. É útil para estruturas grandes que são substituídas por completo.",
+  "Para instâncias externas, como um mapa, um gráfico ou um canvas, o recurso mais indicado é markRaw, que impede o Vue de envolver o objeto em Proxy. Constantes e configurações também não precisam de reatividade. Evitar Proxies desnecessários reduz o custo de processamento e deixa o código mais simples."
+ ],
+ "exemplo": "Um gráfico guarda seus dados em um shallowRef, e a atualização acontece ao trocar o conjunto inteiro de pontos.",
+ "valeConferir": "shallowRef continua reativo no .value, então não serve para desligar a reatividade; para objetos externos, o recurso certo é markRaw.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ]
+ }
+}

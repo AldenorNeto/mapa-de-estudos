@@ -1,0 +1,22 @@
+{
+ "id": "desliga",
+ "nome": "Graceful shutdown",
+ "pai": "workers",
+ "ordem": 3,
+ "lugar": "É o cuidado ao parar um worker sem perder o trabalho em andamento.",
+ "patente": 5,
+ "motivo": "Evita perder trabalho a cada deploy. É um cuidado pontual, fácil de padronizar.",
+ "frase": "Parar de buscar e concluir o que já está em voo.",
+ "explicacao": [
+  "Graceful shutdown é o desligamento controlado de um worker, usado em deploy, autoscaling ou manutenção. A sequência é tirar o readiness, parar de buscar novas mensagens, aguardar o que está em voo até um deadline, confirmar as concluídas e deixar as demais voltarem para redelivery.",
+  "Cada broker tem seu detalhe. No RabbitMQ, mensagens não confirmadas voltam quando a conexão fecha. No Kafka, só se confirma o offset do trabalho finalizado. No Redis Streams, as pendências continuam no PEL e podem ser reclamadas por outro consumidor. O objetivo não é manter o processo vivo, e sim parar de aceitar trabalho e dar uma janela limitada para terminar. Como kill -9 ou falta de energia não avisam, a idempotência continua necessária."
+ ],
+ "exemplo": "Ao receber SIGTERM durante um deploy, o worker para de buscar jobs, espera 30 segundos pelos que estão em andamento e confirma os concluídos.",
+ "valeConferir": "O texto afirma que o Redis 8.8 ou superior tem XNACK para liberar pendências de volta ao grupo; a versão e o comando não foram conferidos e merecem checagem antes de uso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

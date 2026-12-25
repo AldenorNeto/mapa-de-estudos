@@ -1,0 +1,22 @@
+{
+ "id": "circuit",
+ "nome": "Circuit breaker",
+ "pai": "conter",
+ "ordem": 2,
+ "lugar": "É uma forma de contenção, aplicada nas chamadas a uma dependência.",
+ "patente": 7,
+ "motivo": "É a contenção mais usada na prática e serve também para chamadas a modelos de IA.",
+ "frase": "Para de chamar uma dependência que provavelmente falha.",
+ "explicacao": [
+  "Circuit breaker observa falhas e latência de uma dependência e, quando o número de erros passa de um limite, abre o circuito. Com o circuito aberto, as chamadas falham rápido ou usam um fallback, sem consumir recursos do chamador.",
+  "O modelo tem três estados. Fechado é o normal. Aberto é a falha rápida, mantida durante um cooldown. Meio-aberto deixa passar poucas chamadas de teste, que decidem se o circuito volta a fechar. A consequência é que a dependência ganha tempo para se recuperar, sem receber um tráfego que provavelmente falharia."
+ ],
+ "exemplo": "Após uma sequência de erros no serviço de pagamento, o circuito abre por 30 segundos e as novas compras recebem resposta rápida de indisponibilidade.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ }
+}

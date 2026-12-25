@@ -1,0 +1,21 @@
+{
+ "id": "sinais",
+ "nome": "Sinais",
+ "pai": "obs",
+ "ordem": 1,
+ "lugar": "Sinais são o tipo de dado que a observabilidade consome, por isso ficam sob observabilidade, e cada um tem seu próprio ramo.",
+ "patente": 6,
+ "motivo": "Logs, métricas e traces são a matéria-prima de qualquer investigação.",
+ "frase": "Logs, métricas e traces que o sistema emite.",
+ "explicacao": [
+  "Os sinais são os tipos de dado que o sistema produz sobre si mesmo. Historicamente se fala em três pilares, logs, métricas e traces, mas o OpenTelemetry trata também de baggage, profiling e eventos. Cada sinal responde a uma pergunta diferente.",
+  "Logs registram o que aconteceu em um evento. Métricas medem valores numéricos ao longo do tempo, boas para tendências e alertas. Traces mostram o caminho de uma operação por vários serviços. A consequência prática é que cada sinal tem custo e cardinalidade próprios, e por isso a escolha de quais dados emitir importa."
+ ],
+ "exemplo": "Um log de pagamento recusado, um contador de erros por minuto e um trace de checkout descrevem o mesmo incidente por três ângulos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

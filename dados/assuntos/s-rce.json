@@ -1,0 +1,24 @@
+{
+ "id": "s-rce",
+ "nome": "Execução de comando",
+ "pai": "s-inj",
+ "ordem": 3,
+ "lugar": "Fica dentro de injeção porque é o caso em que a entrada vira comando do sistema operacional, o nível mais grave da família.",
+ "patente": 4,
+ "motivo": "É o pior resultado possível, e preocupa em agentes que rodam comandos.",
+ "frase": "Execução remota de comando ocorre quando a entrada vira comando no sistema operacional do servidor.",
+ "explicacao": [
+  "Command injection acontece quando o servidor monta um comando do sistema operacional com texto vindo do usuário. Se a entrada não for tratada, pode incluir separadores e outros comandos, que rodam com os privilégios do processo.",
+  "Quando o atacante consegue executar código no servidor, dizemos que há execução remota de código, ou RCE. O impacto é o comprometimento total, com processos inesperados, shells remotos e arquivos alterados. A deserialização insegura também pode levar a RCE.",
+  "A defesa tem três partes: não montar comandos com texto do usuário, usar APIs que recebem os argumentos separados e dar ao processo o mínimo de privilégio. Aplicar patches rápido reduz a janela de ataque quando o problema está em bibliotecas."
+ ],
+ "exemplo": "Um sistema que converte imagens chama um comando de linha com o nome do arquivo enviado; sem tratamento, um nome malicioso pode fazer o servidor executar outros comandos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

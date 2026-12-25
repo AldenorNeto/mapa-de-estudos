@@ -1,0 +1,23 @@
+{
+ "id": "m-poisson",
+ "nome": "Poisson disk",
+ "pai": "m-terr",
+ "ordem": 3,
+ "lugar": "É a técnica de geração procedural que espalha objetos sem deixá-los colados.",
+ "patente": 1,
+ "motivo": "É técnica de nicho para distribuir pontos.",
+ "frase": "Amostragem aleatória que distribui pontos sem que fiquem muito próximos uns dos outros.",
+ "explicacao": [
+  "Poisson disk sampling distribui pontos aleatórios com uma distância mínima entre eles. O resultado parece espalhado de forma natural, sem aglomerados nem vazios grandes. É útil para colocar árvores, pedras e inimigos.",
+  "Blue noise é uma técnica parecida, com distribuição visual melhor em grandes áreas. Ambas evitam o padrão regular da grade e o acúmulo de pontos num mesmo lugar."
+ ],
+ "exemplo": "Para espalhar 50 árvores sem que duas fiquem a menos de 2 metros, o sorteio rejeita posições muito próximas das já escolhidas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

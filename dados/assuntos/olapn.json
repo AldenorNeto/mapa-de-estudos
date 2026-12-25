@@ -1,0 +1,24 @@
+{
+ "id": "olapn",
+ "nome": "OLAP",
+ "pai": "olap",
+ "ordem": 2,
+ "lugar": "É um dos dois tipos de carga de trabalho, o dos relatórios e análises.",
+ "patente": 4,
+ "motivo": "Importa em relatórios e IA sobre dados, mais para quem trabalha com análise.",
+ "frase": "Poucas consultas que percorrem milhões de linhas para comparar e somar.",
+ "explicacao": [
+  "OLAP é o processamento analítico: poucas consultas, mas que percorrem milhões de linhas para agregar, comparar e observar tendências ao longo do tempo.",
+  "Um sistema OLAP é otimizado para leitura de grandes volumes. Por isso a mesma informação costuma ser copiada do banco transacional para ele antes de ser analisada."
+ ],
+ "exemplo": "Calcular o faturamento de cada região nos últimos cinco anos é uma consulta OLAP.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   53,
+   19
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

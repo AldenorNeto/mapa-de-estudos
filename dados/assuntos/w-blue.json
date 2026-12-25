@@ -1,0 +1,24 @@
+{
+ "id": "w-blue",
+ "nome": "Blue/green",
+ "pai": "w-deploy",
+ "ordem": 1,
+ "lugar": "Fica dentro de Estratégias de deploy porque é a estratégia que troca tudo de uma vez, com rollback imediato.",
+ "patente": 4,
+ "motivo": "Permite voltar rápido, a custo de manter dois ambientes. Uso específico.",
+ "frase": "Blue/green mantém dois ambientes idênticos e troca o tráfego do atual para o novo.",
+ "explicacao": [
+  "No blue/green existem dois ambientes idênticos: o blue, que é o atual, e o green, que recebe a nova versão. Enquanto o green é preparado e testado, todo o tráfego continua indo para o blue.",
+  "Depois do teste, o roteamento muda para o green de uma vez. Se algo der errado, basta apontar de volta para o blue, e o rollback é instantâneo.",
+  "O custo é manter dois ambientes completos em paralelo durante a troca, o que pesa na infraestrutura. Em mudanças de banco, a compatibilidade entre as duas versões também precisa ser pensada."
+ ],
+ "exemplo": "A versão 2 sobe no green, passa nos testes e o roteamento muda para ela; voltar à versão 1 leva segundos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

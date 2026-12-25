@@ -1,0 +1,22 @@
+{
+ "id": "w-borda",
+ "nome": "Borda",
+ "pai": "w-entrada",
+ "ordem": 1,
+ "lugar": "É o intermediário mais próximo do usuário.",
+ "patente": 3,
+ "motivo": "É configurada no provedor e raramente exige estudo.",
+ "frase": "Primeira linha de defesa, perto do usuário, que filtra ataques e serve cache.",
+ "explicacao": [
+  "Borda é a camada que recebe o tráfego perto do usuário, na rede de distribuição global. Ela faz cache de conteúdo estático e dinâmico, filtra ataques com WAF, mitiga DDoS com limite por IP e análise de comportamento, e pode rodar lógica leve, como validar um JWT, em Workers ou WASM.",
+  "A vantagem é latência menor e ataques barrados antes do backend. O risco é que a lógica na borda é limitada em tempo e estado, e regras rígidas demais podem bloquear tráfego legítimo, gerando falsos positivos.",
+  "Os dois subtemas dividem esse papel: a CDN cuida de entregar e replicar conteúdo, e o WAF cuida de filtrar requisições maliciosas antes de elas tocarem a aplicação."
+ ],
+ "exemplo": "Uma regra de borda responde 403 para /api/login quando o threat score do cliente passa de 15.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ]
+ }
+}

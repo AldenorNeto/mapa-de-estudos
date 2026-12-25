@@ -1,0 +1,21 @@
+{
+ "id": "nonrep",
+ "nome": "Non-repeatable read",
+ "pai": "leitura",
+ "ordem": 2,
+ "lugar": "Non-repeatable read é uma das três anomalias de leitura, e fica sob leitura porque ocorre ao reler o mesmo dado.",
+ "patente": 5,
+ "motivo": "Ajuda a entender o limite do read committed. O impacto costuma ser menor que o de escrita.",
+ "frase": "A mesma linha muda entre duas leituras da transação.",
+ "explicacao": [
+  "Non-repeatable read acontece quando uma transação lê uma linha, outra transação altera essa linha e confirma, e a primeira relê a mesma linha e encontra outro valor. Nenhuma das leituras é suja, porque as duas eram dados confirmados. O problema está na repetição dentro da mesma transação.",
+  "Este tipo é eliminado pelo nível REPEATABLE READ, cujo nome descreve a promessa de que o que foi lido continua repetível. A consequência é que uma lógica de negócio com várias leituras, como validar e depois gravar, só é coerente se o valor lido não mudar no meio do caminho."
+ ],
+ "exemplo": "Uma transação lê o saldo como 100, outra grava 500 e confirma, e ao reler a primeira transação obtém 500.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

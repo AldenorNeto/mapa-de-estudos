@@ -1,0 +1,23 @@
+{
+ "id": "n-masc",
+ "nome": "Máscara de visibilidade",
+ "pai": "n-relac",
+ "ordem": 1,
+ "lugar": "Age dentro da atenção entre entidades, zerando o peso do que o agente não vê.",
+ "patente": 3,
+ "motivo": "É detalhe da atenção em ambientes com visão parcial.",
+ "frase": "Máscara que impede a atenção de usar entidades invisíveis ao agente.",
+ "explicacao": [
+  "A máscara de visibilidade indica, para cada par de entidades, se uma enxerga a outra, com valor 1 ou 0. Ela serve para evitar vazamento de informação, como oclusões e alcance de sensores, que o agente não teria na prática.",
+  "Na implementação, soma-se ao logit da atenção um valor muito negativo onde a máscara é zero, para que o softmax dê peso quase nulo a essas entidades. Um teste simples é verificar que a soma dos pesos sobre entidades invisíveis fica perto de zero."
+ ],
+ "exemplo": "Uma caixa atrás de uma parede não aparece para o agente, então sua posição não entra no cálculo de atenção naquele passo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

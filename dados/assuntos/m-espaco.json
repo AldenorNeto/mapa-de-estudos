@@ -1,0 +1,23 @@
+{
+ "id": "m-espaco",
+ "nome": "Geometria computacional",
+ "pai": "alg",
+ "ordem": 3,
+ "lugar": "São algoritmos que trabalham com posições e formas no espaço.",
+ "patente": 2,
+ "motivo": "Serve a mapas e jogos, fora do foco.",
+ "frase": "Algoritmos que respondem perguntas sobre posições e formas no espaço.",
+ "explicacao": [
+  "Geometria computacional reúne algoritmos que respondem perguntas sobre posições e formas, como quem está perto de quem ou o que um raio atinge. Muitos existem para evitar testar cada objeto contra todos os outros. Sem elas, um jogo com n objetos faz n * (n - 1) / 2 testes por quadro. Com uma divisão espacial, cada objeto só é comparado com os vizinhos próximos.",
+  "A quadtree divide o espaço, a BVH agrupa os objetos em caixas, e o ray casting testa raios."
+ ],
+ "exemplo": "Com 100 objetos, testar todos os pares dá 4950 verificações por quadro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

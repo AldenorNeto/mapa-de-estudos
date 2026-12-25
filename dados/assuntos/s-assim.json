@@ -1,0 +1,22 @@
+{
+ "id": "s-assim",
+ "nome": "Assimétrica",
+ "pai": "s-cripto",
+ "ordem": 2,
+ "lugar": "É um dos dois grandes tipos de criptografia, o que usa um par de chaves.",
+ "patente": 4,
+ "motivo": "Sustenta HTTPS e assinaturas. Basta entender o papel das chaves.",
+ "frase": "Criptografia assimétrica usa um par de chaves, uma pública e uma privada, sem compartilhar segredo.",
+ "explicacao": [
+  "Cada pessoa tem duas chaves matematicamente relacionadas. A chave pública pode ser distribuída livremente e serve para cifrar mensagens ou verificar assinaturas. A chave privada fica somente com o dono e serve para decifrar ou assinar.",
+  "Com isso, o problema de distribuir a chave simétrica deixa de existir: basta publicar a chave pública. Um remetente cifra com a pública do destinatário, e o destinatário decifra com a própria privada. Nas assinaturas, o processo se inverte.",
+  "A contrapartida é o custo computacional: operações assimétricas são bem mais pesadas, por isso são usadas para trocar chaves e assinar, e não para cifrar grandes volumes de dados diretamente."
+ ],
+ "exemplo": "Bob cifra uma mensagem com a chave pública de Alice, e somente a chave privada dela consegue abrir o conteúdo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

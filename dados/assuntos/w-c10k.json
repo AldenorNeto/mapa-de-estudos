@@ -1,0 +1,24 @@
+{
+ "id": "w-c10k",
+ "nome": "Problema C10K",
+ "pai": "w-serv",
+ "ordem": 3,
+ "lugar": "Fica dentro de Servidores web porque é o problema de escala que motivou a arquitetura do NGINX.",
+ "patente": 2,
+ "motivo": "É história que explica o epoll, já resolvida pelos servidores atuais.",
+ "frase": "Desafio de manter cerca de dez mil conexões simultâneas abertas em um servidor.",
+ "explicacao": [
+  "C10K é o desafio de manter cerca de 10 mil conexões simultâneas em um servidor. O termo vem de Dan Kegel, do fim dos anos 1990, e não significa 10 mil requisições por segundo, e sim conexões abertas ao mesmo tempo.",
+  "Modelos com um processo ou thread por conexão não escalam, porque a memória cresce com o número de conexões, inclusive das ociosas, e a troca de contexto custa caro. A solução é multiplexação de I/O com operações não bloqueantes e arquitetura orientada a eventos.",
+  "Esse problema explica por que o NGINX adotou eventos e por que o Apache Event passou a liberar a thread durante o Keep-Alive."
+ ],
+ "exemplo": "Um servidor com 10 mil usuários conectados e sem enviar nada ainda mantém 10 mil conexões ocupadas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "w-fwd",
+ "nome": "Forward proxy",
+ "pai": "w-proxy",
+ "ordem": 2,
+ "lugar": "Fica dentro de Proxy porque é o outro sentido do intermediário, o que sai da rede.",
+ "patente": 3,
+ "motivo": "É usado em redes de empresa e para controlar a saída de agentes. Uso restrito.",
+ "frase": "Proxy de saída fica entre a rede interna e a internet, representando o cliente.",
+ "explicacao": [
+  "O forward proxy atua do lado do cliente: a máquina envia a requisição ao proxy, e ele a encaminha para a internet. Para o destino, quem faz a chamada é o proxy, e não a máquina original.",
+  "Empresas usam esse modelo para controle de acesso, cache e filtro de rede. Um exemplo é o proxy HTTP configurado no navegador corporativo. Ele também pode dar anonimato, porque o endereço original fica escondido.",
+  "A diferença para o reverse proxy está no lado protegido: aqui protege quem navega, e no reverse, quem recebe a requisição. A tecnologia pode ser a mesma, mudando apenas a posição na rede."
+ ],
+ "exemplo": "O navegador da empresa envia a página pedida ao proxy corporativo, que consulta a internet e devolve a resposta.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   11
+  ],
+  "completado": true
+ }
+}

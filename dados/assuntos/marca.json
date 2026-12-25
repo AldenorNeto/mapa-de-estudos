@@ -1,0 +1,23 @@
+{
+ "id": "marca",
+ "nome": "Watermarks",
+ "pai": "log",
+ "ordem": 1,
+ "lugar": "É um recurso usado ao ler um log de eventos em janelas de tempo.",
+ "patente": 4,
+ "motivo": "Só importa em processamento de eventos atrasados.",
+ "frase": "Marca de tempo que diz que eventos antigos já não chegam.",
+ "explicacao": [
+  "Um watermark é uma marca de tempo usada no processamento de streams, que indica até onde o sistema acredita já ter recebido todos os eventos. Ele serve para decidir quando fechar uma janela de agregação. Depois do watermark, eventos atrasados podem ser descartados ou tratados à parte.",
+  "Esse conceito depende de event time, que é o momento em que o evento aconteceu, e não o momento em que chegou ao sistema. A consequência prática é que o watermark é um palpite sobre atrasos, e não uma garantia. Por isso escolher o atraso tolerado é uma decisão de negócio."
+ ],
+ "exemplo": "Uma janela de vendas por minuto fecha quando o watermark passa das 10h01, e uma venda das 10h00 que chega depois é tratada à parte.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

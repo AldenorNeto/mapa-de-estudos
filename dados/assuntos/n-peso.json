@@ -1,0 +1,22 @@
+{
+ "id": "n-peso",
+ "nome": "Parâmetros do neurônio",
+ "pai": "n-neur",
+ "ordem": 1,
+ "lugar": "São os números que o neurônio usa na conta e que o treino ajusta.",
+ "patente": 3,
+ "motivo": "É vocabulário necessário para ler sobre modelos.",
+ "frase": "Os pesos e o bias: números que o treino ajusta em cada neurônio.",
+ "explicacao": [
+  "Pesos são multiplicadores ligados a cada entrada. Quando um peso é alto, aquela entrada influencia muito o neurônio seguinte. A rede aprende justamente ajustando esses valores durante o treino, por isso eles são chamados de parâmetros treináveis.",
+  "O bias é um valor somado ao total das entradas. Ele desloca o limiar de ativação, permitindo que o neurônio ative mesmo quando as entradas são pequenas. Pode-se pensar no bias como uma tendência inata do neurônio a ativar com mais ou menos facilidade."
+ ],
+ "exemplo": "Em uma rede que prevê preço de imóvel, o peso ligado à área tende a ser maior que o peso ligado ao número de janelas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true
+ }
+}

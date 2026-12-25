@@ -1,0 +1,21 @@
+{
+ "id": "l-schema",
+ "nome": "Schema linking",
+ "pai": "l-dados",
+ "ordem": 2,
+ "lugar": "Fica dentro de dados porque é o ponto em que a pergunta é ligada ao esquema, antes de a consulta ser gerada.",
+ "patente": 3,
+ "motivo": "É etapa do SQL gerado, relevante em bancos grandes.",
+ "frase": "Schema linking associa o termo da pergunta à tabela ou coluna certa do banco.",
+ "explicacao": [
+  "Schema linking é o mapeamento entre o termo usado pelo usuário e a tabela ou coluna exata do banco. O SQL costuma sair sem grande erro sintático, mas o mapeamento é onde o sistema geralmente quebra, principalmente em bases com milhares de colunas, em que não cabe jogar o esquema inteiro no prompt.",
+  "A solução é em camadas: busca vetorial sobre descrições ricas de tabelas e colunas; alinhamento léxico com fuzzy matching e BM25 para nomes parecidos; expansão por ontologia ou grafo de conhecimento, que traz relações como pertencer a um mesmo grupo; reranking que poda a lista para cinco ou dez itens; e, se a ambiguidade persistir, uma pergunta de esclarecimento, em vez de chutar."
+ ],
+ "exemplo": "Se o usuário diz a bomba de água e existem duas, o agente pergunta qual delas é a certa, em vez de escolher uma.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

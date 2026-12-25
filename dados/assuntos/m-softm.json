@@ -1,0 +1,22 @@
+{
+ "id": "m-softm",
+ "nome": "Softmax",
+ "pai": "m-func",
+ "ordem": 3,
+ "lugar": "É uma função, construída com a exponencial. Trabalha com uma lista inteira de números, e por isso não é uma curva em S.",
+ "patente": 3,
+ "motivo": "Aparece na saída dos LLMs e explica a temperatura, um ponto bem delimitado.",
+ "frase": "Função que transforma uma lista de valores em probabilidades que somam 1.",
+ "explicacao": [
+  "O softmax generaliza a sigmoide para várias classes: p(i) = e^(z(i)) / soma de e^(z(j)). Cada valor z é transformado por exponencial e depois dividido pela soma de todos, de modo que as probabilidades somam 1.",
+  "A exponencial amplifica as diferenças entre os logits: o maior valor fica com a maior parte da probabilidade. Por isso o softmax é tratado como uma regressão logística multiclasse, e é a saída usual de redes que classificam em várias categorias."
+ ],
+ "exemplo": "Os valores z = (1, 2, 3) viram cerca de 0,09; 0,24 e 0,67, que somam 1.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

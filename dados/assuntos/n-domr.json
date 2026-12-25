@@ -1,0 +1,22 @@
+{
+ "id": "n-domr",
+ "nome": "Domain randomization",
+ "pai": "n-transl",
+ "ordem": 1,
+ "lugar": "Domain randomization fica dentro de Transferência porque é a técnica que faz a política transferir para variações do mesmo mundo.",
+ "patente": 2,
+ "motivo": "É usada em robótica e simulação.",
+ "frase": "Varia atrito, massa e gravidade no treino, para a política generalizar.",
+ "explicacao": [
+  "Domain randomization é uma técnica de robustez: durante o treino, parâmetros físicos como atrito, massa dos objetos, gravidade e até latência de rede mudam aleatoriamente a cada episódio. A política não pode decorar uma configuração fixa.",
+  "A LSTM é a parte que se beneficia, porque precisa inferir as propriedades do mundo observando o movimento. Se uma caixa é mais pesada, a rede percebe a resistência e ajusta a força, uma forma de meta-aprendizado implícito. Foi essa robustez que permitiu empilhar caixas mesmo com o atrito do chão variando."
+ ],
+ "exemplo": "Se uma caixa é mais pesada em um episódio, o agente percebe a resistência e ajusta a força aplicada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   33
+  ],
+  "completado": true
+ }
+}

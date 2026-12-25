@@ -1,0 +1,24 @@
+{
+ "id": "m-vet",
+ "nome": "Vetores",
+ "pai": "m-alg",
+ "ordem": 1,
+ "lugar": "Fica dentro de Álgebra linear porque vetores são o objeto básico sobre o qual matrizes e transformações agem.",
+ "patente": 3,
+ "motivo": "Ajuda a imaginar embeddings como pontos no espaço, sem exigir cálculo.",
+ "frase": "Entidades com direção e tamanho, representadas por coordenadas em duas ou três dimensões.",
+ "explicacao": [
+  "Vetor é um objeto com direção e tamanho. Em geometria analítica ele é representado por coordenadas, como (3, 4) no plano ou (x, y, z) no espaço. O tamanho, ou norma, é a raiz da soma dos quadrados das coordenadas.",
+  "Os sistemas de coordenadas 2D e 3D dão o endereço de cada ponto. Com vetores, é possível somar deslocamentos, escalar uma direção e medir distâncias, o que torna a posição de um objeto um cálculo simples.",
+  "Os subtemas são o produto escalar, que mede alinhamento, e o produto vetorial, que gera um vetor perpendicular a dois outros."
+ ],
+ "exemplo": "O vetor (3, 4) tem tamanho 5, porque 3^2 + 4^2 = 25 e a raiz de 25 é 5.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

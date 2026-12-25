@@ -1,0 +1,24 @@
+{
+ "id": "w-exter",
+ "nome": "Qualidade externa",
+ "pai": "w-qual",
+ "ordem": 2,
+ "lugar": "É um dos dois lados da qualidade: o que se vê por fora.",
+ "patente": 3,
+ "motivo": "É o que o usuário percebe, e já aparece em Observabilidade.",
+ "frase": "Como o sistema se comporta para quem usa: erros, latência, disponibilidade.",
+ "explicacao": [
+  "Qualidade externa trata de como o sistema se comporta: bugs, disponibilidade, latência, segurança, consistência e a experiência que o usuário percebe.",
+  "Ela e a qualidade interna se relacionam, mas não são equivalentes. A distinção ajuda a saber qual problema se está tratando."
+ ],
+ "exemplo": "Um sistema que cai toda sexta-feira tem qualidade externa ruim, mesmo com código bonito.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

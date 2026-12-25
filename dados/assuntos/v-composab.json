@@ -1,0 +1,22 @@
+{
+ "id": "v-composab",
+ "nome": "Composables",
+ "pai": "v-compo",
+ "ordem": 2,
+ "lugar": "Composable é uma forma de reutilizar lógica dentro da Composition API, um padrão de organização do código.",
+ "patente": 3,
+ "motivo": "Boa forma de reaproveitar lógica, restrita ao Vue.",
+ "frase": "Função que encapsula lógica com estado reutilizável entre componentes.",
+ "explicacao": [
+  "Composable é uma função que usa recursos reativos, como ref e computed, e devolve estado e funções para o componente. Por convenção, o nome começa com use, como useCarrinho. Ele substitui os mixins com origem clara dos dados e sem conflito de nomes.",
+  "Cada chamada cria seu próprio estado, por isso dois componentes que usam o mesmo composable ficam independentes. Para compartilhar o estado entre eles, o estado deve ser declarado fora da função, no nível do módulo. Composables também cuidam do ciclo de vida, como registrar e remover listeners em onMounted e onUnmounted."
+ ],
+ "exemplo": "Um useMouse retorna as coordenadas em refs e registra um listener no mount, removendo-o no unmount.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

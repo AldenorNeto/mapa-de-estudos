@@ -1,0 +1,24 @@
+{
+ "id": "cpu",
+ "nome": "CPU",
+ "pai": "w-cpu",
+ "ordem": 1,
+ "lugar": "É um tipo de processador, o de uso geral.",
+ "patente": 4,
+ "motivo": "Conhecer núcleos e cache explica gargalos, mas poucas tarefas chegam a esse nível.",
+ "frase": "Processador com poucos núcleos poderosos, bom em decisões e tarefas variadas.",
+ "explicacao": [
+  "A CPU tem poucos núcleos muito poderosos, otimizados para controle, branching, baixa latência e execução geral. É ela que decide o fluxo do programa e prepara o trabalho para os outros componentes.",
+  "Trabalho com muitos desvios e pouca paralelização vai melhor na CPU do que na GPU."
+ ],
+ "exemplo": "Um laço cheio de decisões roda melhor na CPU do que na GPU.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

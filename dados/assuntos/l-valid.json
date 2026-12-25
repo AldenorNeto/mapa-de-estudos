@@ -1,0 +1,21 @@
+{
+ "id": "l-valid",
+ "nome": "Validação",
+ "pai": "l-sql",
+ "ordem": 2,
+ "lugar": "Fica dentro de SQL porque é o filtro entre a geração e a execução, que impede consultas inválidas de rodar.",
+ "patente": 4,
+ "motivo": "É barreira necessária antes de rodar a consulta, com regras diretas.",
+ "frase": "Validação confere a sintaxe e o esquema da consulta antes de executá-la no banco.",
+ "explicacao": [
+  "A validação acontece antes de qualquer execução e tem duas partes. A validação sintática usa um parser, como SQLGlot, sqlparse ou o EXPLAIN do próprio banco, para confirmar que a consulta é válida. A validação contra o esquema confere se tabelas, colunas e joins existem, usando introspecção do banco e o grafo de esquema.",
+  "Esse filtro evita executar consultas quebradas e pega erros comuns, como uma coluna que não existe ou um campo com nome parecido. Como nenhum modelo acerta tudo de primeira, a validação funciona como rede de segurança barata: custa pouco e impede que o erro chegue ao usuário ou ao banco."
+ ],
+ "exemplo": "Uma consulta que seleciona machine_type de uma tabela sem esse campo é barrada aqui, com a mensagem de coluna inexistente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

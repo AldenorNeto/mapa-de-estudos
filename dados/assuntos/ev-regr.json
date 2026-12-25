@@ -1,0 +1,19 @@
+{
+ "id": "ev-regr",
+ "nome": "Eval de regressão",
+ "pai": "ev-off",
+ "ordem": 1,
+ "lugar": "É um tipo de avaliação offline, voltado a não piorar.",
+ "patente": 7,
+ "motivo": "É a rede de segurança para mudar prompt ou modelo sem medo.",
+ "frase": "Eval de regressão confere se o que já funcionava continua funcionando.",
+ "explicacao": [
+  "A nota esperada é perto de 100%. Qualquer queda é alerta. É o teste automatizado do agente."
+ ],
+ "exemplo": "Depois de trocar de modelo, 2 casos que sempre passavam falham.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

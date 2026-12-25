@@ -1,0 +1,25 @@
+{
+ "id": "w-linux",
+ "nome": "Linux",
+ "pai": "so",
+ "ordem": 1,
+ "lugar": "É um sistema operacional.",
+ "patente": 6,
+ "motivo": "É onde servidores e containers rodam, então ajuda a investigar problemas em produção.",
+ "frase": "Linux é o sistema operacional que sustenta containers e Kubernetes com processos, memória e rede.",
+ "explicacao": [
+  "Linux é o sistema operacional que roda a maior parte dos servidores e é a base dos containers. O estudo começa por processos, threads, memória, sistema de arquivos, sinais, permissões e sockets.",
+  "Dois conceitos explicam boa parte de Docker e Kubernetes. Namespaces isolam a visão do processo, como PIDs, rede, mounts e hostname. Cgroups limitam e contabilizam recursos, como CPU, memória e I/O.",
+  "Um container é um processo comum com namespaces, cgroups e um sistema de arquivos de imagem. Ele compartilha o kernel do host e não é uma máquina virtual pequena. A ordem de estudo vai de processos até Kubernetes."
+ ],
+ "exemplo": "Um container com limite de 512 MB é um processo do Linux cuja memória é contada por um cgroup.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

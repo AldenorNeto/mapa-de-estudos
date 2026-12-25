@@ -1,0 +1,23 @@
+{
+ "id": "n-drop",
+ "nome": "Dropout",
+ "pai": "n-regul",
+ "ordem": 1,
+ "lugar": "Dropout fica dentro de Regularização porque é uma das técnicas para reduzir overfitting, com um mecanismo próprio.",
+ "patente": 3,
+ "motivo": "É técnica conhecida e pronta nas bibliotecas.",
+ "frase": "Técnica que desliga neurônios aleatoriamente no treino para forçar independência entre eles.",
+ "explicacao": [
+  "No dropout, a cada passo de treino cada neurônio tem uma chance de ser desligado, ou seja, de ter a saída zerada. Assim nenhum neurônio pode depender sempre dos mesmos vizinhos, e a rede precisa de caminhos redundantes.",
+  "No teste, todos os neurônios ficam ativos e as saídas são ajustadas, funcionando como a média de muitas redes parciais. Existem variações como o dropout espacial, o DropPath e o stochastic depth, que aplicam a mesma ideia a canais, caminhos ou blocos inteiros."
+ ],
+ "exemplo": "Com dropout de 0,5, metade dos neurônios de uma camada fica desligada em cada passo de treino, escolhida ao acaso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

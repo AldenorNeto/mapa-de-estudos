@@ -1,0 +1,23 @@
+{
+ "id": "m-jogos",
+ "nome": "Desenvolvimento de jogos",
+ "pai": "comp",
+ "ordem": 6,
+ "lugar": "É uma área de aplicação da computação. Ficaram aqui só as técnicas voltadas a criar mundos e mover personagens.",
+ "patente": 2,
+ "motivo": "É outra carreira, boa como passatempo.",
+ "frase": "Técnicas para criar mundos e mover personagens em tempo real.",
+ "explicacao": [
+  "Desenvolver um jogo junta gráficos, física, som e regras. Nas suas anotações, a parte presente é a de algoritmos que criam o mundo e movem os personagens. Muitos vêm de geometria, probabilidade e teoria dos grafos, adaptados para rodar em tempo real.",
+  "Vários algoritmos usados em jogos ficam em outras áreas, porque servem para muito mais que jogos: caminho mínimo, quadtree, ray casting e números pseudoaleatórios."
+ ],
+ "exemplo": "Um jogo de sobrevivência combina um gerador de terreno, um algoritmo de caminho para os inimigos e um teste de colisão para as balas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18,
+   23
+  ],
+  "exemploDaIA": true
+ }
+}

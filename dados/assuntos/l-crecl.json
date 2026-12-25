@@ -1,0 +1,21 @@
+{
+ "id": "l-crecl",
+ "nome": "Recall do contexto",
+ "pai": "l-ragas",
+ "ordem": 4,
+ "lugar": "Fica sob RAGAS como métrica de recuperação, complementar à precisão do contexto.",
+ "patente": 4,
+ "motivo": "Aponta trecho que faltou, uma das partes da avaliação.",
+ "frase": "Recall do contexto verifica se a recuperação trouxe tudo o que era preciso para responder.",
+ "explicacao": [
+  "Recall do contexto, em inglês context recall, compara o contexto recuperado com o ground truth. A resposta correta é decomposta em afirmações necessárias, e a métrica conta quantas delas aparecem no contexto recuperado. Quando faltam informações, o retriever perdeu conteúdo importante.",
+  "A métrica é do retriever. Um valor baixo indica que a busca não trouxe o trecho certo, e a solução costuma passar por revisar o chunking, aumentar o K ou adotar busca híbrida. Como ela exige ground truth, é a métrica mais cara de manter, e por isso o RAGAS oferece geração sintética para criar casos de teste."
+ ],
+ "exemplo": "Se a resposta correta diz que a capital é Brasília e foi fundada em 1960, mas o contexto traz só a parte da capital, o recall fica em 0,50.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

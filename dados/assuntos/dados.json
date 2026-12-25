@@ -1,0 +1,26 @@
+{
+ "id": "dados",
+ "nome": "Bancos de dados",
+ "pai": "comp",
+ "ordem": 9,
+ "lugar": "É a área da computação que cuida de guardar e consultar informação.",
+ "patente": 8,
+ "motivo": "Quase todo sistema depende do banco, e os erros ali são difíceis de desfazer.",
+ "frase": "Como guardar, organizar e consultar informação sem perder a correção.",
+ "explicacao": [
+  "Um banco de dados guarda informação e permite consultá-la, mesmo com muitas pessoas usando ao mesmo tempo. As perguntas principais são em que forma guardar, como manter os dados corretos quando operações se misturam e como consultar volumes grandes.",
+  "Escolher um banco exige pensar no modelo de dados, no motor de armazenamento e na carga de trabalho. Um banco para pedidos e pagamentos é bem diferente de um banco para relatórios."
+ ],
+ "exemplo": "Um pedido de compra grava dados em um banco, enfileira um evento para o setor de estoque e precisa aparecer em um painel de acompanhamento.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   15,
+   19,
+   46,
+   53,
+   65
+  ],
+  "exemploDaIA": true
+ }
+}

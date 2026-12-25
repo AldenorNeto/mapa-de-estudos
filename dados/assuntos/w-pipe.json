@@ -1,0 +1,22 @@
+{
+ "id": "w-pipe",
+ "nome": "Pipeline",
+ "pai": "w-entrega",
+ "ordem": 3,
+ "lugar": "É a sequência automática que executa a entrega. A integração contínua usa só o começo dela.",
+ "patente": 4,
+ "motivo": "É a esteira da entrega, montada poucas vezes.",
+ "frase": "Sequência de estágios em que cada etapa funciona como portão que pode parar a entrega.",
+ "explicacao": [
+  "Pipeline é a sequência automática de etapas que leva o código do commit à produção. Cada estágio é um portão de qualidade: se algo falha, o pipeline para ali e o time é avisado.",
+  "Uma ordem comum é commit, build, testes unitários, análise estática com SonarQube, testes de integração, deploy em staging, testes E2E, aprovação, deploy em produção e monitoramento. A análise estática funciona como quality gate automatizado logo depois do build.",
+  "A ideia central é falhar rápido e barato, porque um erro de formatação não deveria chegar ao teste de integração. O pipeline também é código, guardado junto do repositório."
+ ],
+ "exemplo": "Se a análise estática reprova o código novo, o pipeline para antes do deploy em staging.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ]
+ }
+}

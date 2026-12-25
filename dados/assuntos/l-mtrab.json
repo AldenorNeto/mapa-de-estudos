@@ -1,0 +1,22 @@
+{
+ "id": "l-mtrab",
+ "nome": "De trabalho",
+ "pai": "l-mem",
+ "ordem": 1,
+ "lugar": "Fica dentro de memória porque é a camada de curtíssimo prazo, que alimenta o restante do sistema de memória.",
+ "patente": 4,
+ "motivo": "Na prática, é o próprio contexto. O peso está em Context engineering.",
+ "frase": "Memória de trabalho guarda as últimas voltas do laço, dentro do contexto.",
+ "explicacao": [
+  "A memória de trabalho é o buffer ativo com as últimas iterações do laço. Ela vive no próprio contexto do modelo, ou num cache rápido como o Redis, e dura minutos ou horas. Serve para o agente saber o que acabou de acontecer e qual é o objetivo atual.",
+  "O problema é o tamanho: a janela tem limite, e um buffer que cresce sem controle encarece cada chamada e piora a atenção do modelo. Por isso essa memória precisa ser esvaziada em algum momento, por exemplo quando atinge 70% da janela, e o que sai dela vai para a memória de longo prazo."
+ ],
+ "exemplo": "Depois de 40 voltas de busca e correção, o buffer guarda só o objetivo atual e os últimos resultados, e o restante é resumido.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

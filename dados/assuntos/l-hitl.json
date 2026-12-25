@@ -1,0 +1,23 @@
+{
+ "id": "l-hitl",
+ "nome": "Humano no circuito",
+ "pai": "l-prod",
+ "ordem": 4,
+ "lugar": "Fica dentro de produção porque é a forma de manter uma pessoa no controle de tarefas arriscadas, sem travar o trabalho inteiro.",
+ "patente": 7,
+ "motivo": "Define em que ponto uma pessoa precisa decidir, peça central da responsabilidade sobre agentes.",
+ "frase": "Humano no circuito aprova, interrompe ou corrige o agente nos pontos de risco.",
+ "explicacao": [
+  "Humano no circuito, ou human in the loop, é o desenho em que uma pessoa participa das decisões do agente. Ela pode delegar, supervisionar, aprovar uma ação, interromper a execução ou corrigir o resultado. Essa dinâmica se chama mixed initiative, em que humano e agente dividem a iniciativa conforme o risco.",
+  "Os pontos principais são o nível de autonomia, que pode ser maior ou menor conforme a tarefa; a confiança calibrada, em que o agente informa o quanto está seguro; a explicabilidade e a comunicação de incerteza. Um circuit breaker, que para o agente quando algo sai do padrão, é uma forma prática de escalar para uma pessoa."
+ ],
+ "exemplo": "Um agente que pretende apagar 300 registros para e pede aprovação; se a pessoa recusar, a execução é interrompida e nada é apagado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

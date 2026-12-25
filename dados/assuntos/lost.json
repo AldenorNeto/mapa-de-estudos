@@ -1,0 +1,21 @@
+{
+ "id": "lost",
+ "nome": "Lost update",
+ "pai": "escrita",
+ "ordem": 1,
+ "lugar": "Lost update é um tipo de anomalia de escrita, e por isso fica dentro de escrita, como o caso mais direto de sobrescrita.",
+ "patente": 6,
+ "motivo": "É fácil de causar com um simples ler e gravar, e a perda passa despercebida.",
+ "frase": "Uma atualização sobrescreve outra sem ser vista.",
+ "explicacao": [
+  "Lost update acontece quando duas transações leem o mesmo valor, calculam um novo com base nele e gravam. A segunda gravação sobrescreve a primeira, e a alteração feita pela primeira some sem erro. O padrão típico é ler, calcular na aplicação e gravar de novo.",
+  "Uma defesa simples é deixar o banco fazer a conta em um único comando, como SET saldo = saldo + 50, em que o cálculo acontece atomicamente. Outras defesas são o controle otimista, com uma coluna de versão, e o pessimista, com SELECT FOR UPDATE. Write-write conflict é a situação de duas escritas no mesmo dado, e lost update é um possível resultado incorreto dela."
+ ],
+ "exemplo": "Com saldo 100, uma transação soma 50 e grava 150, outra subtrai 20 e grava 80; o resultado final é 80, e não 130.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

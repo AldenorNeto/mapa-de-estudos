@@ -1,0 +1,19 @@
+{
+ "id": "ev-tool",
+ "nome": "Chamadas de ferramenta",
+ "pai": "ev-alvo",
+ "ordem": 3,
+ "lugar": "É um recorte do objeto avaliado: cada ação isolada.",
+ "patente": 7,
+ "motivo": "É onde o agente age no mundo, e um argumento errado tem consequência.",
+ "frase": "Avaliar chamadas de ferramenta é conferir, ação por ação, a ferramenta escolhida e os argumentos.",
+ "explicacao": [
+  "Três perguntas: era hora de chamar algo? A ferramenta é a certa? Os argumentos estão corretos? Também contam as chamadas que não deveriam ter acontecido."
+ ],
+ "exemplo": "Para \"quanto gastei em março?\", chamar a busca com as datas de abril é argumento errado.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

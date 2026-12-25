@@ -1,0 +1,22 @@
+{
+ "id": "m-ruido",
+ "nome": "Ruído de medição",
+ "pai": "m-estat",
+ "ordem": 1,
+ "lugar": "Separar o valor verdadeiro do erro de medição é uma tarefa central da estatística.",
+ "patente": 3,
+ "motivo": "Lembra que uma diferença pequena pode ser acaso, útil ao avaliar modelos.",
+ "frase": "Separar padrão real de variações aleatórias, para aprender só o que se repete.",
+ "explicacao": [
+  "Em uma medição, o valor observado é o valor verdadeiro mais um erro aleatório: f obs = f verdadeiro + epsilon, com epsilon de média zero e variância sigma^2. O objetivo do aprendizado é estimar o valor verdadeiro esperado, e não o resultado de sorte de um momento.",
+  "Há ruído útil e ruído ruim. O jitter e a exploração são ruídos intencionais, que ajudam a descobrir novidades. Medições imperfeitas e variações do ambiente são ruídos a filtrar.",
+  "Na prática, um agente que acerta uma vez provavelmente teve sorte, enquanto quem acerta de forma consistente tem um padrão de fato."
+ ],
+ "exemplo": "Um agente que vence uma partida por sorte não deve ser tratado como melhor; um agente que vence dez partidas seguidas indica um padrão de fato.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

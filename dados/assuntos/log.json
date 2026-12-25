@@ -1,0 +1,22 @@
+{
+ "id": "log",
+ "nome": "Log de eventos",
+ "pai": "broker",
+ "ordem": 2,
+ "lugar": "É o outro tipo de broker: a mensagem fica guardada e pode ser lida de novo.",
+ "patente": 5,
+ "motivo": "Permite reler eventos e ter vários consumidores. Importa ao escolher entre ele e a fila.",
+ "frase": "Registros retidos que vários consumidores leem.",
+ "explicacao": [
+  "Um log é uma sequência de registros em ordem de chegada, que não é apagada ao ser consumida. Cada consumidor guarda sua própria posição e avança no ritmo dele. O Kafka é o exemplo típico, com partições e grupos de consumidores independentes.",
+  "A consequência é que o log é a fonte de verdade para replay e para novos consumidores, que podem começar do início. Também é por isso que ele é a base de arquiteturas baseadas em eventos e de pipelines de dados. O preço é gerenciar a retenção e o crescimento do histórico."
+ ],
+ "exemplo": "Um serviço novo de análise pode começar a ler um tópico de pedidos desde o primeiro registro, sem afetar os outros consumidores.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53,
+   65
+  ]
+ }
+}

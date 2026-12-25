@@ -1,0 +1,22 @@
+{
+ "id": "m-jitter",
+ "nome": "Jitter",
+ "pai": "m-terr",
+ "ordem": 4,
+ "lugar": "É a técnica de geração procedural mais simples para quebrar um padrão regular.",
+ "patente": 1,
+ "motivo": "É truque visual pequeno.",
+ "frase": "Pequeno deslocamento aleatório de posições regulares, para quebrar padrões de grade.",
+ "explicacao": [
+  "Jitter é uma perturbação aleatória controlada aplicada a uma posição regular. Se a posição é (x0, y0) e a célula tem tamanho c, a nova posição é (x0 + dx, y0 + dy), com dx e dy sorteados de uma distribuição uniforme entre -alfa * c e alfa * c.",
+  "O alfa é a intensidade relativa, por exemplo 0,2 ou 0,3. O objetivo é evitar padrões rígidos no grid e introduzir um ruído espacial não correlacionado, que melhora a diversidade de obstáculos. A média do deslocamento é zero e sua variância é (alfa * c)^2 / 3.",
+  "Na prática, o jitter é ruído intencional, que ajuda a espalhar elementos sem perder a estrutura geral."
+ ],
+ "exemplo": "Com alfa = 0,2, o deslocamento vai até 20% do tamanho da célula em cada eixo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

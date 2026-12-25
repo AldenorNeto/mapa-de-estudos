@@ -1,0 +1,23 @@
+{
+ "id": "f-perf",
+ "nome": "Desempenho do frontend",
+ "pai": "w-front",
+ "ordem": 5,
+ "lugar": "Desempenho do frontend é um tema do desenvolvimento web, ligado à experiência do usuário e ao custo de renderização.",
+ "patente": 5,
+ "motivo": "O usuário sente a diferença, e diagnosticar exige entendimento, não só ferramenta.",
+ "frase": "Conjunto de práticas para deixar uma aplicação frontend rápida e fluida.",
+ "explicacao": [
+  "Os problemas mais comuns de desempenho em frontend são reatividade excessiva, re-renderizações desnecessárias e listas grandes. O bundle inicial também pesa, e cresce quando a aplicação carrega tudo de uma vez. Medir antes de otimizar evita mexer no que não é gargalo.",
+  "As estratégias principais são carregar sob demanda, dividindo o código em partes, usar computed no lugar de watchers pesados, usar keys corretas e virtualizar listas grandes. Uma boa organização das dependências reativas também faz diferença, porque o custo cresce com o que é observado."
+ ],
+ "exemplo": "Uma tabela com dez mil linhas renderiza só as linhas visíveis na tela, e o modal de exportação só é carregado quando é aberto.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

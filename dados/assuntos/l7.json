@@ -1,0 +1,21 @@
+{
+ "id": "l7",
+ "nome": "Balanceamento L7",
+ "pai": "w-lb",
+ "ordem": 2,
+ "lugar": "É um tipo de balanceamento, o que decide pelo conteúdo do pedido.",
+ "patente": 4,
+ "motivo": "Permite rotear pelo conteúdo do pedido, recurso já pronto nos provedores.",
+ "frase": "Balanceamento que lê o pedido HTTP para decidir o destino.",
+ "explicacao": [
+  "L7 é o balanceamento na camada HTTP ou gRPC. Ele lê o caminho e os cabeçalhos, por isso roteia /api/v1/users para um serviço específico e mede métricas por endpoint.",
+  "Pode terminar o TLS, com latência de 2 a 10 ms. Compensa quando a decisão depende do pedido."
+ ],
+ "exemplo": "Um balanceador L7 manda /payments para o serviço de pagamento com timeout de 2 segundos.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11
+  ]
+ }
+}

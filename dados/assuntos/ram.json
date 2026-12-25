@@ -1,0 +1,22 @@
+{
+ "id": "ram",
+ "nome": "RAM",
+ "pai": "memo",
+ "ordem": 1,
+ "lugar": "É um tipo de memória, a principal do computador.",
+ "patente": 4,
+ "motivo": "Falta de memória derruba processos, mas o assunto é simples.",
+ "frase": "Memória principal do sistema, usada pela CPU.",
+ "explicacao": [
+  "A RAM guarda o que os programas estão usando. No JavaScript, é onde ficam o heap, os objetos, os arrays, as strings e os buffers.",
+  "Criar dez milhões de objetos consome muita RAM, mas quase nenhuma VRAM. Em um backend Node.js comum, só CPU e RAM são necessárias."
+ ],
+ "exemplo": "Uma aba do navegador com muitos dados abertos ocupa mais RAM.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ }
+}

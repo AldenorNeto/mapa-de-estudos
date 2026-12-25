@@ -1,0 +1,21 @@
+{
+ "id": "rcsi",
+ "nome": "RCSI",
+ "pai": "rcommit",
+ "ordem": 1,
+ "lugar": "É uma variante de Read committed que usa versões no lugar de locks.",
+ "patente": 5,
+ "motivo": "É a versão do SQL Server que reduz bloqueios. Útil, mas ligada a um produto.",
+ "frase": "Read committed com versionamento, cada instrução vê um snapshot.",
+ "explicacao": [
+  "RCSI significa Read Committed Snapshot Isolation. Ele mantém a semântica de READ COMMITTED, mas em vez de usar locks compartilhados para ler, o SQL Server busca uma versão confirmada da linha. Assim, leitores não precisam esperar escritores, e escritores não bloqueiam leitores na mesma medida.",
+  "A visão consistente dura uma instrução, não a transação inteira. Cada SELECT recebe um snapshot próprio, então duas consultas seguidas podem ver valores diferentes, sem que haja dirty read. A consequência é menos bloqueio em sistemas com muita concorrência entre leitura e escrita, com a contrapartida de que a transação não tem uma visão fixa."
+ ],
+ "exemplo": "Na mesma transação, o primeiro SELECT retorna 100 e, após outro usuário confirmar 500, o segundo SELECT retorna 500, sem que nenhuma leitura seja suja.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

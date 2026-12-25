@@ -1,0 +1,22 @@
+{
+ "id": "adamw",
+ "nome": "AdamW",
+ "pai": "n-adam",
+ "ordem": 1,
+ "lugar": "É uma versão corrigida do Adam.",
+ "patente": 2,
+ "motivo": "É variação do Adam, muitas vezes a opção pronta.",
+ "frase": "Adam com o decaimento dos pesos aplicado à parte.",
+ "explicacao": [
+  "No Adam original, a regularização L2 entrava no gradiente e era distorcida pela adaptação do passo. O AdamW separa o decaimento dos pesos da atualização do gradiente, aplicando o decaimento diretamente nos pesos.",
+  "Essa correção melhora a convergência, e por isso o AdamW virou padrão em Transformers e em frameworks como o PyTorch."
+ ],
+ "exemplo": "Em um treino de Transformer, usar AdamW com decaimento de 0,01 costuma ser o ponto de partida.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true
+ }
+}

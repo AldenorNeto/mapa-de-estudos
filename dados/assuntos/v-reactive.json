@@ -1,0 +1,22 @@
+{
+ "id": "v-reactive",
+ "nome": "reactive",
+ "pai": "v-reat",
+ "ordem": 2,
+ "lugar": "reactive é uma das duas formas de criar estado reativo no Vue, voltada a objetos com vários campos agrupados.",
+ "patente": 2,
+ "motivo": "É alternativa ao ref, com mais armadilhas.",
+ "frase": "Função que torna reativo um objeto, sem uso de .value.",
+ "explicacao": [
+  "reactive cria um Proxy sobre um objeto, e suas propriedades são acessadas diretamente, sem .value. Aceita apenas objetos e coleções, e não primitivos. Por isso, é natural para estados que agrupam vários campos relacionados.",
+  "A armadilha está na identidade do objeto. Se o objeto for reatribuído inteiro ou se algumas propriedades forem desestruturadas, a ligação com o Proxy se perde e a tela deixa de atualizar. Para desestruturar sem perder a reatividade, usa-se toRefs. Por esse risco, muitos projetos preferem ref."
+ ],
+ "exemplo": "Um estado de formulário com nome e e-mail fica em reactive, e o campo lê state.nome diretamente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

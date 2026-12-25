@@ -1,0 +1,76 @@
+{
+ "id": "trans",
+ "nome": "Transações",
+ "pai": "dados",
+ "ordem": 2,
+ "lugar": "É o mecanismo com que o banco mantém os dados corretos quando várias operações acontecem juntas.",
+ "patente": 9,
+ "motivo": "Erro de transação corrompe dado sem avisar. Saber revisar isso vale mais do que saber escrever a consulta.",
+ "padrao": true,
+ "frase": "Transação é um grupo de operações de banco que ou é confirmado inteiro, ou não é aplicado nada.",
+ "problema": "Uma transferência tira 100 reais da conta de Ana e, antes de pôr o dinheiro na conta de Bruno, o sistema cai. Sem transação, os 100 reais somem. Com transação, o banco desfaz a primeira parte e Ana continua com os 500 que tinha.",
+ "explicacao": [
+  "A história mostra o papel do COMMIT e do ROLLBACK. Enquanto a transação está aberta, o 400 de Ana é provisório. Só o COMMIT torna a mudança definitiva. Se algo falha antes dele, o ROLLBACK volta tudo ao estado anterior.",
+  "Isso só funciona se as outras consultas também não enxergarem o 400 provisório. Se outra operação lesse esse valor e decidisse com base nele, a decisão poderia valer para um dado que desaparece. Por isso a transação também precisa de isolamento.",
+  "O isolamento tem três partes que este assunto separa. As anomalias são os problemas que aparecem quando ele falha. Os níveis de isolamento são a política sobre quais problemas o banco aceita. Os mecanismos são a técnica que o banco usa para cumprir essa política."
+ ],
+ "exemplo": {
+  "cena": "Ana tem 500 reais na conta e transfere 100 para Bruno, que tem 0.",
+  "passos": [
+   "O sistema tira 100 da conta de Ana, que fica com 400 provisórios.",
+   "Antes de creditar Bruno, a energia cai e a operação para no meio.",
+   "Quando a energia volta, o banco vê que não houve COMMIT e executa ROLLBACK, desfazendo a primeira parte.",
+   "Ana volta a ter 500 e Bruno continua com 0, sem nenhum estado intermediário gravado."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a transferência termina",
+   "passos": [
+    [
+     "passo",
+     "Tira 100 de Ana",
+     "Ana fica com 400, provisório"
+    ],
+    [
+     "passo",
+     "Credita 100 em Bruno",
+     "ainda não confirmado"
+    ],
+    [
+     "decisao",
+     "Chegou o COMMIT?",
+     "sem ele, nada vale"
+    ],
+    [
+     "fim",
+     "Ana 400, Bruno 100",
+     "tudo confirmado junto"
+    ]
+   ],
+   "volta": "Se cair antes do COMMIT, o ROLLBACK devolve Ana a 500."
+  }
+ ],
+ "partes": {
+  "anom": "Os problemas observáveis quando o isolamento falha, de leitura e de escrita.",
+  "isol": "A política que diz quais desses problemas o banco se compromete a evitar.",
+  "mec": "A técnica que faz a política valer, como locking ou MVCC."
+ },
+ "erros": [
+  "Achar que uma transação protege de tudo. Ela garante o grupo inteiro, mas não impede decisão errada com dados certos.",
+  "Confundir nível de isolamento com mecanismo. READ COMMITTED é uma política, e não um lock.",
+  "Pensar que SERIALIZABLE é sempre a melhor escolha. O nível mais isolado costuma custar mais espera."
+ ],
+ "comecar": "Liste quais operações precisam ser confirmadas juntas. Coloque tudo entre o início da transação e o COMMIT, e teste um ROLLBACK no meio para ver o saldo voltar ao valor original.",
+ "desafio": {
+  "pergunta": "Ana tem 500 e faz duas transferências de 100 ao mesmo tempo, para pessoas diferentes. As duas transações leem 500, calculam 400, gravam 400 e dão COMMIT. O que saiu errado, e qual anomalia é essa?",
+  "resposta": "É lost update. Saíram 200 para as outras contas, mas o saldo de Ana caiu só 100: ficou em 400, e deveria ser 300. A segunda gravação apagou a primeira sem ninguém ver. Travar a linha antes de ler evita, porque a segunda transferência espera e já lê 400."
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

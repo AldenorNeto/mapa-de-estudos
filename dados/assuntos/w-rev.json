@@ -1,0 +1,22 @@
+{
+ "id": "w-rev",
+ "nome": "Reverse proxy",
+ "pai": "w-proxy",
+ "ordem": 1,
+ "lugar": "Fica dentro de Proxy porque é a versão do lado do servidor, em oposição ao proxy de saída.",
+ "patente": 4,
+ "motivo": "Está na frente de quase todo serviço. Costuma ser configurado uma vez.",
+ "frase": "Reverse proxy fica na frente dos servidores e decide qual servidor interno atende cada pedido.",
+ "explicacao": [
+  "Reverse proxy atua do lado do servidor: recebe as requisições vindas de fora e decide qual servidor interno deve atender. O cliente acredita que fala com o destino final, sem conhecer a rede interna.",
+  "Além de rotear, ele pode fazer cache, compressão, terminação TLS e balanceamento. Quando a rota é fixa, como /api indo para um serviço específico, basta configurar, e esse é o caso mais comum com NGINX.",
+  "Ele se diferencia do proxy de saída porque protege o servidor, e não o cliente. Quando as regras são de API, a mesma função costuma ser feita por um API gateway."
+ ],
+ "exemplo": "Um Nginx roteia /api para api.internal:3000 e deixa o restante do tráfego para o site.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "l-shot",
+ "nome": "Zero-shot CoT",
+ "pai": "l-cot",
+ "ordem": 1,
+ "lugar": "É a forma de pedir chain-of-thought sem dar exemplos.",
+ "patente": 3,
+ "motivo": "É um truque de prompt que os modelos novos quase dispensam.",
+ "frase": "Pedir o raciocínio passo a passo sem mostrar nenhum exemplo.",
+ "explicacao": [
+  "Zero-shot CoT é a capacidade de produzir cadeias de raciocínio sem nenhum exemplo, só com instruções como pense passo a passo. O desempenho costuma ser inferior ao few-shot, mas cresce com a escala do modelo.",
+  "O instruction tuning consolida a habilidade no próprio modelo, de modo que a instrução simples passa a bastar."
+ ],
+ "exemplo": "Acrescentar a frase pense passo a passo ao fim de um problema de matemática.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

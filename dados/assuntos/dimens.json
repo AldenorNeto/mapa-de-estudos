@@ -1,0 +1,21 @@
+{
+ "id": "dimens",
+ "nome": "Dimensionamento",
+ "pai": "workers",
+ "ordem": 2,
+ "lugar": "É a decisão de quantos workers rodar.",
+ "patente": 5,
+ "motivo": "É uma conta simples que evita chute de capacidade.",
+ "frase": "Concorrência é throughput vezes tempo de processamento.",
+ "explicacao": [
+  "Dimensionar concorrência é decidir quantas operações rodam ao mesmo tempo. Uma aproximação útil é a Lei de Little: concorrência é igual a throughput desejado vezes tempo médio de processamento. Esse valor é ponto de partida, e não a configuração final, porque a cauda de latência, os retries e os limites externos pesam.",
+  "Os limites dependem do tipo de carga. Trabalho CPU-bound não ganha com concorrência muito acima do número de cores. Trabalho I/O-bound tolera mais, até bater em sockets e pools. Se cada job usa uma conexão, a concorrência efetiva é limitada pelo pool do banco. A calibração consiste em aumentar gradualmente e parar quando o throughput deixa de crescer."
+ ],
+ "exemplo": "Uma meta de 200 mensagens por segundo com 50 ms por mensagem pede cerca de 10 operações em voo, valor que deve ser validado com métricas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

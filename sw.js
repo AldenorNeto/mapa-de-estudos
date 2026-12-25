@@ -1,10 +1,10 @@
 // Service worker: guarda o app para instalar no celular e abrir sem internet.
-// Gerado por montar.js a partir de fontes/sw.js.
-const CACHE = "mapa-2026-12-24.10";
-const CASCA = ["./", "index.html", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
+// Gerado por app/montar.js a partir de app/sw.js.
+const CACHE = "mapa-2026-12-24.11";
+const CASCA = ["./", "index.html", "dados.json", "posicoes.json", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CASCA)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CASCA.map((u) => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -27,6 +27,6 @@ self.addEventListener("fetch", (e) => {
         if (res.ok && !url.search) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
         return res;
       })
-      .catch(() => caches.match(req).then((hit) => hit || caches.match("index.html")))
+      .catch(() => caches.match(req).then((hit) => hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error())))
   );
 });

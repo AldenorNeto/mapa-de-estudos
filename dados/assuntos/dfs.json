@@ -1,0 +1,23 @@
+{
+ "id": "dfs",
+ "nome": "DFS",
+ "pai": "m-perc",
+ "ordem": 2,
+ "lugar": "É um tipo de percurso, o que vai fundo antes de olhar para os lados.",
+ "patente": 2,
+ "motivo": "É clássico de entrevista e exercício, com pouco uso direto.",
+ "frase": "Busca em profundidade: segue um ramo até o fim antes de voltar.",
+ "explicacao": [
+  "DFS, busca em profundidade, segue um ramo até o fim antes de voltar e tentar o próximo.",
+  "É simples e serve para labirintos e exploração de mapas, mas o primeiro caminho encontrado pode não ser o mais curto."
+ ],
+ "exemplo": "Num labirinto, a DFS acha uma saída, não necessariamente a mais curta.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

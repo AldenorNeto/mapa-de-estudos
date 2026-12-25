@@ -1,0 +1,22 @@
+{
+ "id": "w-inval",
+ "nome": "Políticas de cache",
+ "pai": "w-cache",
+ "ordem": 1,
+ "lugar": "Fica dentro de Cache porque define como os itens entram, vivem e saem do cache.",
+ "patente": 3,
+ "motivo": "É a parte difícil do cache, mas poucas regras cobrem a maioria dos casos.",
+ "frase": "Políticas de cache definem quando um item guardado vale, expira ou é invalidado.",
+ "explicacao": [
+  "Políticas de cache decidem o que pode ser guardado, por quanto tempo e como o item é removido. A invalidação é difícil porque o cache precisa refletir mudanças no dado original sem perder desempenho.",
+  "A stale-while-revalidate entrega a versão antiga enquanto busca a nova em segundo plano, o que mantém a resposta rápida. A cache tagging invalida por significado: marcar os itens com tags como user:123 permite apagar todos os caches de um usuário de uma vez.",
+  "Já o write-through grava no cache e no banco ao mesmo tempo, o que deixa o dado mais consistente, ao custo de uma escrita mais lenta. A escolha depende de quanto a consistência importa."
+ ],
+ "exemplo": "Ao atualizar o perfil do usuário 123, a tag user:123 apaga de uma vez todos os caches ligados a ele.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ]
+ }
+}

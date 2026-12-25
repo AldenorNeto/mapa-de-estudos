@@ -1,0 +1,28 @@
+{
+ "id": "arq-escala",
+ "nome": "Escalabilidade",
+ "pai": "arq-qual",
+ "ordem": 1,
+ "lugar": "Fica dentro de Atributos de qualidade porque é a garantia de que o sistema cresce com a carga.",
+ "patente": 8,
+ "motivo": "Patente 8 porque crescer sem reescrever é a cobrança mais comum quando o sistema dá certo.",
+ "padrao": true,
+ "frase": "Escalabilidade é a capacidade de aguentar mais carga acrescentando recursos, sem reescrever o sistema.",
+ "explicacao": [
+  "Escalar pode ser na vertical, dando mais força a uma máquina, ou na horizontal, somando máquinas. A vertical tem teto, e a horizontal exige que o sistema consiga repartir o trabalho entre elas.",
+  "Por isso a escalabilidade depende da divisão. Um pedido que guarda estado na memória de uma máquina só não se reparte sem cuidado. Antes de somar máquinas, é preciso saber se a carga pode ser dividida."
+ ],
+ "exemplo": "Uma loja tem um servidor que aguenta mil pedidos por hora. Na promoção chegam três mil. Somar servidores só ajuda se cada pedido puder cair em qualquer um deles, sem depender do que o outro guardou. Números inventados para o exemplo.",
+ "erros": [
+  "Achar que basta ligar mais máquinas para escalar qualquer sistema.",
+  "Esquecer o banco de dados, que costuma ser o limite que a soma de servidores não resolve."
+ ],
+ "desafio": {
+  "pergunta": "A loja pode escolher entre um servidor mais potente, que custa o dobro, ou três servidores menores que dividem os pedidos. Qual escolhe, se a promoção dura três dias?",
+  "resposta": "Os três menores, porque os pedidos já se dividem e o servidor único tem teto. Ressalva: se o limite for o banco de dados, somar servidores não resolve."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

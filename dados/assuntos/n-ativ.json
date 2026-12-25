@@ -1,0 +1,23 @@
+{
+ "id": "n-ativ",
+ "nome": "Função de ativação",
+ "pai": "n-neur",
+ "ordem": 2,
+ "lugar": "Função de ativação fica dentro de Neurônio porque é o último passo do cálculo do neurônio, depois da soma com o bias.",
+ "patente": 4,
+ "motivo": "É a peça que permite aprender relações complexas, um conceito curto.",
+ "frase": "Função que introduz não linearidade, permitindo que a rede aprenda relações além de retas.",
+ "explicacao": [
+  "A função de ativação recebe a soma do neurônio e devolve a saída. Sem ela, a rede inteira seria apenas uma combinação linear, que só representa planos e retas, por mais camadas que existam.",
+  "Entre as mais usadas estão a sigmoid, que comprime valores entre 0 e 1 e serve para probabilidades; a tanh, centrada em zero e boa para normalização; e a ReLU, que devolve zero para valores negativos e o próprio valor para os positivos. A ReLU é eficiente e ajuda a evitar o problema de gradientes que desaparecem em redes profundas."
+ ],
+ "exemplo": "Com ReLU, uma soma igual a menos 2 vira 0, e uma soma igual a 3 continua 3.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

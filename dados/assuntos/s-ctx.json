@@ -1,0 +1,23 @@
+{
+ "id": "s-ctx",
+ "nome": "Autoridade do contexto",
+ "pai": "s-agent",
+ "ordem": 1,
+ "lugar": "É uma defesa de agentes: define quem pode dar ordens a eles.",
+ "patente": 6,
+ "motivo": "Separa instrução legítima de dado externo, a raiz do problema de prompt injection.",
+ "frase": "Autoridade do contexto define que apenas instruções legítimas orientam o agente, nunca dados externos.",
+ "explicacao": [
+  "Contexto e instrução são categorias diferentes. Contexto fornece informações para decidir; instrução define o que o agente deve ou pode fazer. Misturar as duas dá a dados externos um papel de comando, e é exatamente isso que a injeção explora.",
+  "Cada informação deve carregar procedência, finalidade e validade temporal. Um resultado de busca pode ser útil para responder, mas não deve alterar as regras de execução. Informações antigas, decisões revogadas e resultados de outra tarefa também podem contaminar o raciocínio atual.",
+  "Em sistemas com memória persistente, guardar uma informação não a torna verdadeira, atual ou autorizada para sempre. A memória precisa de validade e revisão, para que um dado gravado uma vez não governe todas as interações futuras."
+ ],
+ "exemplo": "Um agente guarda que determinado endereço é o do suporte; meses depois o endereço mudou, mas a memória antiga continua sendo tratada como autorizada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   68
+  ],
+  "exemploDaIA": true
+ }
+}

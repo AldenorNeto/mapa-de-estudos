@@ -1,0 +1,52 @@
+{
+ "id": "ev-dados",
+ "nome": "Conjunto de avaliação",
+ "pai": "l-evals",
+ "ordem": 1,
+ "lugar": "É a primeira peça de uma eval: sem casos não há o que medir.",
+ "patente": 9,
+ "motivo": "Sem bons casos, qualquer nota engana. Escolher o que testar é julgamento seu, não do modelo.",
+ "frase": "O conjunto de avaliação é a lista de tarefas que o agente precisa resolver, com o critério de acerto de cada uma.",
+ "explicacao": [
+  "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo.",
+  "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito."
+ ],
+ "exemplo": "Caso: \"cancele meu pedido mais recente\". Acerto: só o último pedido fica cancelado, e nenhum outro muda.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "De onde vêm os casos",
+   "colunas": [
+    [
+     "Referência",
+     [
+      "escritos com cuidado",
+      "resposta conhecida",
+      "mudam pouco"
+     ]
+    ],
+    [
+     "Produção",
+     [
+      "falhas reais",
+      "linguagem do usuário",
+      "crescem sempre"
+     ]
+    ],
+    [
+     "Adversariais",
+     [
+      "tentam quebrar",
+      "injeção de prompt",
+      "pedidos ambíguos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

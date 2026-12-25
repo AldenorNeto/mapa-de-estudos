@@ -1,0 +1,23 @@
+{
+ "id": "g-strang",
+ "nome": "Strangler pattern",
+ "pai": "g-legado",
+ "ordem": 1,
+ "lugar": "O strangler pattern é uma estratégia de refatoração de legado, feita por substituição gradual em vez de reescrita total.",
+ "patente": 2,
+ "motivo": "É a técnica mais conhecida para trocar legado aos poucos, rápida de entender.",
+ "frase": "Padrão que substitui um sistema antigo aos poucos, por trás de uma fachada.",
+ "explicacao": [
+  "O strangler pattern consiste em colocar uma camada de roteamento na frente do sistema antigo. As requisições passam por ela, e cada funcionalidade é reimplementada em um sistema novo e direcionada para lá quando estiver pronta. Com o tempo, o sistema antigo fica sem uso e pode ser desligado.",
+  "O nome vem da figueira estranguladora, que cresce em volta de uma árvore até substituí-la. A vantagem é que a troca acontece sem uma data única de virada, e cada etapa pode ser revertida direcionando a rota de volta ao antigo. O desafio é manter os dois sistemas consistentes enquanto convivem."
+ ],
+ "exemplo": "Um proxy envia as rotas de login para o serviço novo e todas as outras para o sistema antigo, que vai sendo reduzido rota a rota.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "w-bff",
+ "nome": "BFF",
+ "pai": "w-gw",
+ "ordem": 1,
+ "lugar": "Fica dentro de API Gateway porque é uma especialização do gateway, feita por cliente em vez de por serviço.",
+ "patente": 3,
+ "motivo": "É organização útil em alguns produtos, sem muito a aprofundar.",
+ "frase": "BFF é um gateway feito sob medida para cada cliente, como mobile, web ou parceiro.",
+ "explicacao": [
+  "BFF, ou Backend for Frontend, é um gateway dedicado a um tipo de cliente. Há um para o app mobile, outro para a web e outro para parceiros, cada um com a forma de resposta que aquele cliente precisa.",
+  "Isso evita que um endpoint genérico vire um emaranhado de parâmetros e permite agregar chamadas para reduzir round trips. Ele é uma especialização do gateway, com regras de composição feitas para cada frontend.",
+  "O trade-off é manter mais de um ponto de entrada. Vale a pena quando os clientes têm necessidades bem diferentes, e não quando são quase iguais."
+ ],
+ "exemplo": "O BFF do app recebe uma tela de perfil, chama três serviços e devolve uma só resposta montada para o celular.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

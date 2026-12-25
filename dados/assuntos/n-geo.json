@@ -1,0 +1,22 @@
+{
+ "id": "n-geo",
+ "nome": "Métodos de segunda ordem",
+ "pai": "n-otim",
+ "ordem": 3,
+ "lugar": "É uma família de otimizadores que usa também a curvatura do erro.",
+ "patente": 2,
+ "motivo": "São caros e pouco usados na prática.",
+ "frase": "Métodos que usam a curvatura do erro para corrigir passos em direções mal condicionadas.",
+ "explicacao": [
+  "Métodos de primeira ordem usam apenas o gradiente, que indica a inclinação. Métodos de segunda ordem também consideram a curvatura, aproximada por uma matriz chamada Hessiana. Com ela, o método percebe que a superfície é plana numa direção e íngreme em outra, e ajusta o tamanho do passo em cada uma.",
+  "O L-BFGS é um exemplo clássico: aproxima a Hessiana sem calculá-la por completo. Já o gradiente natural mede a distância entre distribuições de saída pela matriz de Fisher, minimizando a divergência KL em vez da distância euclidiana comum. Essa ideia é cara, por isso aparece em RL, como no TRPO, e em versões práticas como o K-FAC."
+ ],
+ "exemplo": "Imagine uma ravina estreita: o SGD oscila nas paredes, enquanto um método de segunda ordem reconhece que o fundo é plano e dá passos maiores nessa direção.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "completado": true
+ }
+}

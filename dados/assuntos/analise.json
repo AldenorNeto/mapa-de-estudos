@@ -1,0 +1,22 @@
+{
+ "id": "analise",
+ "nome": "Repositórios analíticos",
+ "pai": "dados",
+ "ordem": 5,
+ "lugar": "São os sistemas que guardam dados para consulta e relatório, separados do banco da aplicação.",
+ "patente": 3,
+ "motivo": "É mais do mundo da engenharia de dados.",
+ "frase": "Onde ficam os dados usados em relatórios, separados do banco da aplicação.",
+ "explicacao": [
+  "Dados para análise são os que alimentam relatórios, indicadores e dashboards, e não o fluxo do dia a dia de uma aplicação. O processamento transacional, chamado OLTP, faz muitas operações pequenas e de baixa latência. O processamento analítico, chamado OLAP, lê grandes volumes para agregar e comparar.",
+  "A diferença está no padrão de acesso. Data lake, data warehouse e lakehouse são os repositórios em que os dados analíticos costumam ser guardados. Essa separação evita que relatórios pesados derrubem o sistema operacional."
+ ],
+ "exemplo": "Perguntas como qual é o pedido atual deste usuário vão ao banco operacional, enquanto como o churn evoluiu por região vai a uma plataforma analítica.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53,
+   19
+  ]
+ }
+}

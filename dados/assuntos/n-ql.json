@@ -1,0 +1,24 @@
+{
+ "id": "n-ql",
+ "nome": "Q-learning",
+ "pai": "n-valor",
+ "ordem": 1,
+ "lugar": "Q-learning fica dentro de Baseados em valor porque é o método mais conhecido dessa família.",
+ "patente": 2,
+ "motivo": "É ponto de partida didático do reforço.",
+ "frase": "Método que aprende o valor de cada ação por atualizações baseadas no erro de Bellman.",
+ "explicacao": [
+  "O Q-learning mantém uma função Q, que dá o valor de tomar uma ação em um estado. A cada passo, o valor atual é corrigido na direção da recompensa mais o melhor valor do próximo estado, descontado pelo fator gama.",
+  "Ele converge para o ponto fixo da equação de Bellman por causa da contração do operador de Bellman, e não por convexidade. Diferente da regressão linear, o alvo muda a cada passo, depende da própria estimativa e vem da dinâmica do ambiente, e não de um conjunto de dados fixo.",
+  "Com aproximação por função linear ou rede, a estabilidade fica mais difícil, porque o alvo muda e os dados são correlacionados. Por isso o Deep Q-learning usa técnicas extras para estabilizar o treino."
+ ],
+ "exemplo": "Num labirinto, o Q-learning aprende que o valor de andar em direção à saída cresce, porque esse caminho leva à recompensa final.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

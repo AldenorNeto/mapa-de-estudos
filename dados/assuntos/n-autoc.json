@@ -1,0 +1,23 @@
+{
+ "id": "n-autoc",
+ "nome": "Autocurrículo",
+ "pai": "n-multi",
+ "ordem": 3,
+ "lugar": "É um efeito que aparece quando agentes competem entre si.",
+ "patente": 2,
+ "motivo": "É fenômeno curioso de pesquisa.",
+ "frase": "Dificuldade crescente que surge sozinha da competição entre times, sem currículo desenhado à mão.",
+ "explicacao": [
+  "No autocurrículo, a dificuldade não é programada pelo pesquisador. Ela aparece porque cada nova estratégia de um time cria uma pressão de adaptação para o time adversário, e esse processo coevolucionário gera novas fases de comportamento.",
+  "Em Hide-and-Seek, um ambiente de física com caixas e rampas, os agentes passaram por seis fases, de correr e perseguir até usar objetos para construir abrigos, levar rampas para dentro e trancar tudo. Os seekers chegaram a explorar falhas do motor, como surfar sobre caixas.",
+  "O autocurrículo mostra que uma recompensa esparsa, dada por equipe, pode bastar para gerar comportamento complexo, sem precisar de um roteiro de tarefas intermediárias."
+ ],
+ "exemplo": "Os hiders aprendem a trancar caixas, os seekers aprendem a usar rampas para pular os abrigos, e os hiders então levam as rampas para dentro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   33
+  ],
+  "completado": true
+ }
+}

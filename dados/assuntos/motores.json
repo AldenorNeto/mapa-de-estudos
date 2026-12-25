@@ -1,0 +1,23 @@
+{
+ "id": "motores",
+ "nome": "Motores de armazenamento",
+ "pai": "guardar",
+ "ordem": 2,
+ "lugar": "São a camada física do armazenamento, abaixo da escolha do modelo.",
+ "patente": 6,
+ "motivo": "Explica por que um banco é bom em ler e outro em gravar. Ajuda a escolher, sem uso diário.",
+ "frase": "Como os bytes são gravados no disco.",
+ "explicacao": [
+  "Motor de armazenamento é a parte do banco que transforma registros em bytes gravados no disco e decide como lê-los depois. Dois desenhos aparecem aqui. Eles representam escolhas de engenharia diferentes sobre o que otimizar, escrita ou leitura.",
+  "O ramo se divide em LSM Tree, pensada para escrever muito rápido, e armazenamento colunar, pensado para ler poucas colunas de muitos registros. A escolha de motor afeta diretamente quais consultas ficam baratas. Por isso a mesma informação pode ser guardada de formas diferentes de acordo com o uso."
+ ],
+ "exemplo": "Um sistema de sensores que grava milhares de leituras por segundo tende a usar um motor com escrita rápida, enquanto um painel que calcula médias por coluna tende a usar formato colunar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "coloc",
+ "nome": "Co-location",
+ "pai": "joins",
+ "ordem": 2,
+ "lugar": "É a forma de evitar o custo do join distribuído: guardar junto o que será consultado junto.",
+ "patente": 4,
+ "motivo": "É a forma de evitar join caro, relevante só com dados particionados.",
+ "frase": "Modelar os dados para que o join aconteça dentro do shard.",
+ "explicacao": [
+  "Co-location é modelar os dados para que as tabelas que se juntam fiquem no mesmo shard. Ela é a solução mais usada em sistemas sharded: escolhe-se uma chave de partição dominante, como user_id, e organiza-se o restante em torno dela. Assim o join é local e não gasta rede.",
+  "Para tabelas que não seguem a chave, há três saídas: replicar a tabela pequena em todos os shards, denormalizar gravando o nome do produto no pedido, ou fazer uma consulta em duas etapas. Em bancos distribuídos como o CockroachDB, o mesmo efeito vem de table localities com PARTITION BY. O trade-off é que o schema fica mais rígido e algumas consultas ficam caras."
+ ],
+ "exemplo": "Replicar a tabela de produtos em todos os shards permite que o join entre pedidos e produtos seja local em cada um deles.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

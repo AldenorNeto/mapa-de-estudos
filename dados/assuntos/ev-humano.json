@@ -1,0 +1,20 @@
+{
+ "id": "ev-humano",
+ "nome": "Revisão humana",
+ "pai": "ev-aval",
+ "ordem": 3,
+ "lugar": "É um tipo de avaliador, o que serve de referência.",
+ "patente": 6,
+ "motivo": "Ler casos à mão mantém o julgamento afiado e calibra os outros avaliadores.",
+ "frase": "Revisão humana é uma pessoa lendo saídas e julgando o que funcionou.",
+ "explicacao": [
+  "É cara e lenta, mas é a referência para os outros avaliadores. Ler os registros também mostra falhas que nenhuma métrica previa.",
+  "Vale reservar um tempo fixo para ler casos, mesmo quando as notas estão altas."
+ ],
+ "exemplo": "Toda semana alguém lê 20 conversas sorteadas e anota os padrões de erro.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

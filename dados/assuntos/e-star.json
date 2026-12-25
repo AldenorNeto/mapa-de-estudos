@@ -1,0 +1,23 @@
+{
+ "id": "e-star",
+ "nome": "Método STAR",
+ "pai": "e-narr",
+ "ordem": 2,
+ "lugar": "STAR é um método dentro de Estrutura das respostas, a forma de montar cada história.",
+ "patente": 4,
+ "motivo": "É um molde simples que serve para várias perguntas.",
+ "frase": "Método que organiza uma resposta de experiência em situação, tarefa, ação e resultado.",
+ "explicacao": [
+  "STAR é a sigla de Situação, Tarefa, Ação e Resultado, uma forma de contar uma experiência em ordem lógica. A situação dá o contexto, a tarefa diz o que precisava ser feito e a ação mostra o que a pessoa fez de fato. O resultado fecha a história com o efeito obtido, de preferência algo que se possa medir ou observar.",
+  "Ele é útil para perguntas que pedem um exemplo passado, porque força a resposta a sair do geral e chegar ao que a pessoa fez. Quem usa o método costuma falar na primeira pessoa, sem diluir a própria participação no trabalho do time."
+ ],
+ "exemplo": "Situação: o build demorava muito. Tarefa: reduzir esse tempo. Ação: separar os testes por etapa. Resultado: o build passou a levar bem menos tempo.",
+ "valeConferir": "A fonte lista três passos e omite a tarefa, e o exemplo com 40% é um número modelo, não um resultado real.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

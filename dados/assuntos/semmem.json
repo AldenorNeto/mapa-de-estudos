@@ -1,0 +1,23 @@
+{
+ "id": "semmem",
+ "nome": "Sem memória compartilhada",
+ "pai": "cod",
+ "ordem": 2,
+ "lugar": "É a outra forma de lidar com a concorrência: não ter dado compartilhado para disputar.",
+ "patente": 6,
+ "motivo": "Evitar estado compartilhado elimina uma família inteira de erros, e é o modelo dos atores e das filas.",
+ "frase": "Isolar o estado para evitar race condition.",
+ "explicacao": [
+  "Algumas arquiteturas evitam o problema na raiz, eliminando o estado que várias threads compartilham. No modelo de atores, como Erlang e Akka, cada ator tem estado próprio e conversa apenas por mensagens. Assim não há race condition por definição.",
+  "O estilo CSP usa canais, como em Go, em que goroutines trocam dados em vez de compartilhar memória. Já o event loop do Node.js usa uma única thread e elimina a concorrência entre threads, mas exige não bloquear o loop. A consequência é que a escolha do modelo muda onde o cuidado precisa estar."
+ ],
+ "exemplo": "Um ator que guarda o saldo de uma conta recebe mensagens de débito e crédito uma de cada vez, sem precisar de lock.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "a-versao",
+ "nome": "Versionamento de API",
+ "pai": "w-api",
+ "ordem": 1,
+ "lugar": "Versionamento é um dos aspectos do desenho de APIs, porque decide como a interface evolui sem quebrar os clientes.",
+ "patente": 4,
+ "motivo": "Evita quebrar quem usa a API. Poucas regras resolvem.",
+ "frase": "Estratégia para publicar mudanças de uma API sem quebrar quem já a consome.",
+ "explicacao": [
+  "Versionar uma API é deixar explícito que a interface pode mudar com o tempo. A forma mais comum é colocar a versão na URL, como /v1 e /v2, e manter as duas funcionando durante uma transição. Mudanças que não quebram nada, como acrescentar um campo opcional na resposta, podem entrar na versão atual.",
+  "Mudanças que quebram o contrato, como remover um campo ou mudar o tipo de um dado, exigem uma nova versão. Os endpoints antigos devem ser marcados como descontinuados, com aviso aos clientes e prazo claro para a migração. Só depois de esgotado o prazo a versão antiga é desligada."
+ ],
+ "exemplo": "Um endpoint GET /v1/pedidos continua respondendo com o formato antigo, enquanto GET /v2/pedidos devolve o campo novo de status.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

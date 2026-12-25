@@ -1,0 +1,23 @@
+{
+ "id": "g-integ",
+ "nome": "Teste de integração",
+ "pai": "g-teste",
+ "ordem": 2,
+ "lugar": "Teste de integração é um nível dos testes automatizados, situado entre o teste unitário e o ponta a ponta.",
+ "patente": 6,
+ "motivo": "Pega erros entre as partes, que são os que mais escapam em código gerado.",
+ "frase": "Teste que verifica se partes do sistema funcionam juntas, como módulos ou serviços.",
+ "explicacao": [
+  "Teste de integração confirma que dois ou mais componentes se comunicam corretamente. Pode envolver um serviço com seu banco real, ou um componente com a API que ele consome. Ele pega erros de contrato que os testes unitários não veem, como um campo renomeado.",
+  "Por ser mais lento e depender de infraestrutura, costuma ser menor em quantidade que o teste unitário. Ele garante que o sistema funciona como um todo, enquanto o unitário garante a lógica isolada. O teste de integração fica no meio da pirâmide de testes."
+ ],
+ "exemplo": "Um teste sobe o endpoint de pedidos com um banco de teste e confere se o pedido é gravado e devolvido no formato esperado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "s-idp",
+ "nome": "Provedor de identidade",
+ "pai": "s-autn",
+ "ordem": 3,
+ "lugar": "É o serviço que faz a autenticação por várias aplicações.",
+ "patente": 4,
+ "motivo": "Delegar o login é a escolha comum. O trabalho vira integração.",
+ "frase": "Provedor de identidade centraliza login, MFA e tokens, e as aplicações confiam nele.",
+ "explicacao": [
+  "Um provedor de identidade, ou IdP, é o serviço que cuida do cadastro, da senha, do MFA e da emissão dos tokens para várias aplicações. Assim, cada sistema não precisa implementar login por conta própria, e a política de acesso fica em um só lugar.",
+  "As opções comparadas são Auth0, SaaS com pouca customização e bom para times pequenos e médios; Ory Hydra, open source com customização total e que exige equipe especializada; e AWS Cognito, gerenciado, com ABAC por condições do IAM.",
+  "A escolha depende do custo por usuário, da necessidade de customização, da nuvem já usada e da capacidade da equipe de operar a infraestrutura. Em todos os casos o IdP vira um ponto central, então sua disponibilidade e proteção são críticas."
+ ],
+ "exemplo": "Uma empresa usa o Cognito como IdP: os funcionários entram com a mesma conta em vários sistemas, e a política de MFA é configurada uma vez.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

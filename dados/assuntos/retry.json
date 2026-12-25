@@ -1,0 +1,21 @@
+{
+ "id": "retry",
+ "nome": "Retry storm",
+ "pai": "cascata",
+ "ordem": 1,
+ "lugar": "É uma forma de falha em cascata, causada pelas próprias tentativas de repetir.",
+ "patente": 6,
+ "motivo": "Tentar de novo sem cuidado piora a queda, erro comum também em chamadas a modelos.",
+ "frase": "Tentativas simultâneas que aumentam a carga da falha.",
+ "explicacao": [
+  "Retry storm é a amplificação de uma falha por tentativas de recuperação. Quando uma dependência degrada, milhares de clientes repetem a mesma chamada, e a carga efetiva cresce mesmo sem novos usuários. Em uma cadeia de três serviços com várias tentativas em cada camada, a multiplicação é rápida.",
+  "Os controles são timeout ou deadline, limite de tentativas, backoff exponencial, jitter para espalhar as retomadas, circuit breaker e retry budget, que limita a fração do tráfego que pode ser retry. A idempotência torna o retry seguro quando a operação pode ter sido aplicada antes da falha. A consequência é que retry é ao mesmo tempo política de confiabilidade e fonte de carga."
+ ],
+ "exemplo": "Com 1.000 req/s e metade das requisições falhando, três tentativas em cada camada de A para B e de B para C podem multiplicar o tráfego várias vezes.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

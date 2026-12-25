@@ -1,0 +1,19 @@
+{
+ "id": "ev-amostra",
+ "nome": "Amostragem de traces",
+ "pai": "ev-on",
+ "ordem": 2,
+ "lugar": "É uma técnica de avaliação online, por amostra dos registros.",
+ "patente": 6,
+ "motivo": "Dá visão do uso real sem revisar tudo.",
+ "frase": "Amostragem de traces é revisar uma parte das execuções reais registradas.",
+ "explicacao": [
+  "Um trace guarda cada passo da execução. Sorteia-se uma fração, e juízes ou pessoas avaliam. Casos com erro, demora ou reclamação merecem peso maior."
+ ],
+ "exemplo": "2% das conversas, mais todas as que terminaram em erro.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

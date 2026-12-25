@@ -1,0 +1,22 @@
+{
+ "id": "l-overt",
+ "nome": "Overthinking",
+ "pai": "l-falha",
+ "ordem": 3,
+ "lugar": "Fica dentro de falhas do raciocínio porque é a falha que vem do excesso de passos, e não da falta deles.",
+ "patente": 3,
+ "motivo": "É aviso útil sobre custo, já coberto por Quando raciocinar.",
+ "frase": "Overthinking acontece quando o raciocínio longo piora a resposta em vez de melhorá-la.",
+ "explicacao": [
+  "Overthinking é o excesso de raciocínio: o modelo pensa além do necessário, gera loops internos, cria inconsistências que tenta reconciliar e acaba errando. Em vez de corrigir o erro, a deliberação extra o amplia. Também se descrevem ataques deliberados que forçam esse comportamento.",
+  "Os sintomas são piora da resposta, aumento extremo de custo e comportamento errático. As defesas são limites rígidos de profundidade, heurísticas que detectam caminhos improváveis e um fallback para respostas curtas em cenários suspeitos. Monitorar a taxa de loops detectados e abortados ajuda a perceber o problema cedo."
+ ],
+ "exemplo": "Uma pergunta simples recebe mais de 20 mil tokens de raciocínio em círculos, e a resposta final fica pior que a primeira tentativa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

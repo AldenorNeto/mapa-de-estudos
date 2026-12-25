@@ -1,0 +1,23 @@
+{
+ "id": "l-rac",
+ "nome": "Raciocínio",
+ "pai": "llm",
+ "ordem": 3,
+ "lugar": "São as técnicas para um sistema com LLM responder melhor em problemas de vários passos.",
+ "patente": 6,
+ "motivo": "Ajuda a decidir quando pagar por mais raciocínio, tarefa que os modelos vão assumindo.",
+ "frase": "Estratégias de raciocínio tratam decisões sequenciais e ganham qualidade com mais passos.",
+ "explicacao": [
+  "Raciocinar, aqui, é transformar a descrição de um problema, com objetivos e conhecimento disponível, em decisões que atingem o objetivo de forma confiável. A história vem da programação dinâmica de Bellman, que decompõe decisões sequenciais em subproblemas, e da busca heurística de Simon e Newell, que usa estimativas para escolher caminhos.",
+  "Em modelos de linguagem, o raciocínio aparece como cadeia de pensamento, reflexão, verificação externa e deliberação em vários estágios. Esses mecanismos tendem a melhorar a precisão em tarefas compostas, mas aumentam custo e latência. O resto do ramo trata dessas trocas: quando raciocinar, o que pode dar errado e como verificar."
+ ],
+ "exemplo": "Para uma pergunta de cálculo em três passos, o modelo escreve cada passo e confere o resultado final antes de responder.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   36
+  ],
+  "exemploDaIA": true
+ }
+}

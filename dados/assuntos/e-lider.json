@@ -1,0 +1,22 @@
+{
+ "id": "e-lider",
+ "nome": "Influência sem cargo",
+ "pai": "e-comp",
+ "ordem": 7,
+ "lugar": "Influência sem cargo é uma pergunta de Perguntas comportamentais, a que avalia a liderança informal.",
+ "patente": 5,
+ "motivo": "Convencer sem ter cargo é das habilidades mais difíceis de automatizar.",
+ "frase": "Como você convence e orienta um time sem ter autoridade formal sobre ele.",
+ "explicacao": [
+  "Essa pergunta verifica se a pessoa lidera pelo exemplo. Em times de tecnologia, muita coisa depende de quem não tem cargo de gestão: revisar código bem, documentar decisões, compartilhar conhecimento e propor padrões. A resposta deve mostrar uma ação concreta de influência e o efeito que ela teve no time.",
+  "O sinal forte é que a influência vem da consistência técnica e de argumentos bem justificados, e não do cargo. Quem responde assim transmite que sabe ouvir, aceita decisões e continua contribuindo depois que a decisão foi tomada."
+ ],
+ "exemplo": "Passei a escrever guias de padrões de código e a revisar PRs com comentários explicativos, e o time adotou o modelo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m-disc",
+ "nome": "Matemática discreta",
+ "pai": "mat",
+ "ordem": 10,
+ "lugar": "É a área da matemática que trata de coisas separadas e contáveis, em vez de valores contínuos.",
+ "patente": 3,
+ "motivo": "Dá base para grafos e lógica, sem uso direto frequente.",
+ "frase": "Matemática de coisas separadas e contáveis, como grafos e combinações.",
+ "explicacao": [
+  "Matemática discreta trata de objetos separados, como inteiros, grafos e conjuntos finitos, em vez de valores contínuos. É a linguagem de algoritmos, porque computadores trabalham com passos contáveis.",
+  "Grafos modelam conexões, e combinatória conta possibilidades."
+ ],
+ "exemplo": "Uma rede de cidades ligadas por estradas é um grafo, com cidades como nós e estradas como arestas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

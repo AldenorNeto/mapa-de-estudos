@@ -1,0 +1,22 @@
+{
+ "id": "w-less",
+ "nome": "Serverless",
+ "pai": "w-infra",
+ "ordem": 2,
+ "lugar": "Fica dentro de Infraestrutura porque é um modelo de computação que a própria infraestrutura oferece.",
+ "patente": 4,
+ "motivo": "É opção boa para carga irregular. Escolha de plataforma.",
+ "frase": "Serverless executa funções sob demanda, cria o ambiente quando chamado e escala a zero.",
+ "explicacao": [
+  "Serverless, ou Function as a Service, executa funções sob demanda, sem servidor que o usuário precise gerenciar. A plataforma provisiona o ambiente quando a função é chamada e cobra pelo uso.",
+  "O tema percorre o ciclo de vida de uma invocação: gatilho, invocação, cold start ou warm start, execução e término ou reuso. Os gatilhos incluem eventos, filas e agendamentos, e o cron tem subtema próprio.",
+  "O ambiente nem sempre morre ao fim: na maioria das plataformas ele fica congelado e pode ser reaproveitado, então variáveis globais não são confiáveis como estado. Quando o serviço só existe enquanto há trabalho, o termo é scale to zero."
+ ],
+ "exemplo": "Uma função é chamada por um agendador às 3 da manhã, roda e termina, sem servidor ligado o dia todo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   70
+  ]
+ }
+}

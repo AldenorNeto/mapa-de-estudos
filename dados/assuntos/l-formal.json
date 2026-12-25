@@ -1,0 +1,23 @@
+{
+ "id": "l-formal",
+ "nome": "Verificação formal",
+ "pai": "l-verif",
+ "ordem": 2,
+ "lugar": "Fica sob verificação externa porque é o tipo mais rigoroso de fonte independente, que usa lógica em vez de outro modelo.",
+ "patente": 6,
+ "motivo": "Dá prova em vez de opinião e ganha valor com código gerado, mas serve a poucos casos.",
+ "frase": "Verificação formal checa a resposta com solvers SAT ou SMT e provas simbólicas.",
+ "explicacao": [
+  "A verificação formal usa solucionadores lógicos para checar restrições de modo determinístico. Integrações com SAT e SMT verificam restrições formais, executam lógica proposicional e provam correção local, e provers simbólicos e checagens de invariantes fazem o mesmo para programas. Ela é útil em programação, segurança e matemática.",
+  "O padrão híbrido combina as partes: o modelo sugere, o solver verifica e o modelo ajusta. Isso reduz alucinações e melhora a consistência, mas exige traduzir o problema para uma linguagem formal, o que nem sempre é simples. Por isso a técnica é reservada a tarefas críticas, em que a prova vale o esforço."
+ ],
+ "exemplo": "Uma regra de negócio, como o desconto nunca passar de 30%, é traduzida em restrição, e o solver confirma se a proposta respeita a regra.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "s-vex",
+ "nome": "VEX",
+ "pai": "s-vuln",
+ "ordem": 4,
+ "lugar": "Ajuda a gestão a separar a falha que afeta o produto da que não afeta.",
+ "patente": 3,
+ "motivo": "Reduz alarme falso, ainda em uso restrito.",
+ "frase": "VEX informa se uma vulnerabilidade conhecida realmente afeta o produto no contexto em que está.",
+ "explicacao": [
+  "VEX, sigla de Vulnerability Exploitability eXchange, é um documento que comunica se um componente vulnerável realmente afeta um produto. Enquanto a SBOM diz que o componente existe, o VEX responde se a vulnerabilidade é explorável naquele produto.",
+  "Os estados típicos são afetado, não afetado, em investigação e corrigido. O uso mais útil é reduzir ruído: se o código vulnerável não é alcançado, o VEX justifica a não correção e evita alarmes repetidos para o mesmo time.",
+  "O CycloneDX suporta VEX dentro do próprio arquivo, o que permite publicar a SBOM e a justificativa juntas. Assim quem recebe o software entende o risco sem refazer a análise."
+ ],
+ "exemplo": "Uma biblioteca tem uma falha crítica, mas o produto nunca chama a função afetada; o VEX marca a vulnerabilidade como não afetada e registra a justificativa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

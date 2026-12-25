@@ -1,0 +1,24 @@
+{
+ "id": "s-dast",
+ "nome": "DAST",
+ "pai": "s-auto",
+ "ordem": 2,
+ "lugar": "Fica dentro de análise automática porque é a versão automática que testa o sistema em funcionamento, complemento do SAST.",
+ "patente": 3,
+ "motivo": "Complementa o SAST, com uso mais ocasional.",
+ "frase": "DAST testa a aplicação em execução, sem acesso ao código-fonte.",
+ "explicacao": [
+  "Dynamic Application Security Testing verifica o comportamento da aplicação rodando. Ele observa respostas, cabeçalhos e reações a diferentes entradas, e por isso encontra problemas que só aparecem em tempo de execução, como configurações erradas.",
+  "A diferença para o SAST é o ponto de observação. O SAST vê o código e o DAST vê a superfície exposta. Como não depende do código, o DAST serve para aplicações de terceiros ou legadas, e sua cobertura depende de quão bem o teste percorre as funcionalidades.",
+  "Testes dinâmicos costumam rodar em ambientes de homologação, porque podem alterar dados. Os resultados também precisam de triagem, e a combinação com o SAST dá uma visão mais completa."
+ ],
+ "exemplo": "Uma ferramenta de DAST roda contra o ambiente de homologação e aponta que um cabeçalho de segurança não aparece nas respostas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

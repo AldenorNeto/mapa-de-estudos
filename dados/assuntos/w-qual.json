@@ -1,0 +1,23 @@
+{
+ "id": "w-qual",
+ "nome": "Qualidade de software",
+ "pai": "eng",
+ "ordem": 4,
+ "lugar": "É uma das preocupações da engenharia de software, ao lado de projetar, entregar e observar.",
+ "patente": 5,
+ "motivo": "É o vocabulário para revisar código. As ferramentas já cobrem boa parte.",
+ "frase": "Conjunto de propriedades que fazem um software funcionar bem e ser fácil de mudar.",
+ "explicacao": [
+  "Qualidade de código é o conjunto de propriedades que determinam quão fácil é entender, modificar, testar, operar e evoluir um software. Não existe uma métrica única, e funcionar não basta: o código precisa continuar compreensível daqui a dois anos.",
+  "As dimensões incluem correção, legibilidade, manutenibilidade, testabilidade, confiabilidade, segurança, desempenho, consistência e evolutividade. Elas se dividem em qualidade interna, como arquitetura e nomes, e externa, como bugs, latência e disponibilidade.",
+  "Parte disso pode ser medida por ferramentas que checam cedo, do formatter ao quality gate."
+ ],
+ "exemplo": "Uma função com parâmetros any e 150 linhas dentro de um if pode funcionar hoje e ainda assim ser difícil de manter.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

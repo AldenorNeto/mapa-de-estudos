@@ -1,0 +1,25 @@
+{
+ "id": "n-lr",
+ "nome": "Learning rate",
+ "pai": "n-treino",
+ "ordem": 4,
+ "lugar": "É um ajuste do treinamento, não um otimizador. Todo otimizador precisa de um valor de learning rate.",
+ "patente": 3,
+ "motivo": "É o ajuste que mais afeta o treino, relevante só para quem treina.",
+ "frase": "Tamanho do passo de cada atualização, que muda muito o resultado do treino.",
+ "explicacao": [
+  "O learning rate, ou taxa de aprendizado, controla quanto cada peso muda em uma atualização. Se for grande demais, o treino oscila ou diverge; se for pequeno demais, o avanço é lento e pode parar em regiões ruins.",
+  "Por isso surgiram agendas que variam o valor no tempo. Na política one cycle, o valor sobe no início, atinge um pico e desce até quase zero no final. O cosine annealing segue uma curva de cosseno, e a versão com reinícios volta a um valor alto para explorar de novo.",
+  "Os métodos cíclicos (CLR) variam o valor entre um mínimo e um máximo. Para achar o intervalo, usa-se o teste de faixa de learning rate, que aumenta o valor aos poucos e observa onde a perda cai rápido."
+ ],
+ "exemplo": "Com learning rate 0,1 a perda oscila sem cair; com 0,001 ela cai devagar, e o valor bom fica entre os dois.",
+ "valeConferir": "O texto diz que o CLR encontra bons valores automaticamente, mas em seguida pede um teste de faixa feito à mão, então a afirmação parece exagerada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

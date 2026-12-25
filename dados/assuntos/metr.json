@@ -1,0 +1,21 @@
+{
+ "id": "metr",
+ "nome": "Métricas",
+ "pai": "sinais",
+ "ordem": 2,
+ "lugar": "Métricas são um dos sinais de telemetria e ficam sob sinais, porque servem principalmente para tendência e alerta.",
+ "patente": 6,
+ "motivo": "Mostram a tendência e disparam o alerta, mas sozinhas não explicam a causa.",
+ "frase": "Medições numéricas ao longo do tempo, boas para alertas.",
+ "explicacao": [
+  "Uma métrica é uma medição numérica capturada durante o funcionamento do sistema. Ela responde bem a perguntas como quantas requisições chegaram, qual é a latência P95 e se a taxa de erro subiu. Por unidade de tempo, métricas são bem mais baratas de armazenar do que logs e traces.",
+  "Os tipos são counter, que só cresce, gauge, que mostra o valor atual, e histogram, que agrupa distribuições e permite calcular P50, P95 e P99. A consequência é que a média de latência esconde a cauda, e o histograma é o instrumento certo para latência. Cuidado com a cardinalidade: labels como user_id explodem o número de séries."
+ ],
+ "exemplo": "Um histograma de latência mostra P50 de 120 ms e P99 de 1,8 s, quadro que uma média de 180 ms esconderia.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

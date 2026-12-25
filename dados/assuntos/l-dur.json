@@ -1,0 +1,23 @@
+{
+ "id": "l-dur",
+ "nome": "Execução durável",
+ "pai": "l-prod",
+ "ordem": 1,
+ "lugar": "Fica dentro de produção porque é a parte de resiliência que mantém tarefas longas funcionando depois de falhas.",
+ "patente": 8,
+ "motivo": "Agente longo cai no meio do caminho. Retomar sem repetir ações é requisito de produção.",
+ "frase": "Execução durável grava checkpoints para um agente longo retomar do ponto em que parou.",
+ "explicacao": [
+  "A execução durável permite que uma tarefa longa sobreviva a falhas, reinícios e timeouts. Para isso o sistema grava checkpoints, guarda o estado a cada passo e retoma do último ponto concluído, com retries e backoff quando uma chamada falha. Os passos também devem ser idempotentes, para que repetir um passo não duplique efeitos.",
+  "Isso se conecta ao gerenciamento de tarefas, com decomposição em DAGs, em que cada nó depende de outros. Sem execução durável, um agente que roda por horas pode perder todo o trabalho num único erro de rede. Por isso ela é a base de qualquer agente que trabalha em segundo plano."
+ ],
+ "exemplo": "Um agente que envia 200 mensagens cai no envio 120; ao retomar, ele pula as 120 já enviadas e segue do 121, sem reenviar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

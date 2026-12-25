@@ -1,0 +1,21 @@
+{
+ "id": "bulk",
+ "nome": "Bulkhead",
+ "pai": "conter",
+ "ordem": 3,
+ "lugar": "É uma forma de contenção, que separa os recursos em compartimentos.",
+ "patente": 5,
+ "motivo": "Boa técnica de isolamento, usada menos que timeout e circuit breaker.",
+ "frase": "Isolar recursos para que uma carga não consuma tudo.",
+ "explicacao": [
+  "Bulkhead é o isolamento de recursos, inspirado nos compartimentos de um navio. A ideia é que a saturação de uma dependência ou de um tipo de trabalho não derrube as áreas não relacionadas. Cada recurso compartilhado recebe uma cota própria.",
+  "Os exemplos clássicos são um pool de conexões separado para relatórios pesados e para o login, filas separadas para jobs rápidos e jobs de 30 minutos, e um limite de concorrência por downstream. Sem essa separação, um único tipo de carga pode travar o sistema inteiro. A consequência é que a capacidade total fica dividida de propósito."
+ ],
+ "exemplo": "Em vez de um pool de 100 conexões para tudo, relatórios pesados recebem uma cota própria, e o login continua funcionando mesmo quando os relatórios saturam a cota.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

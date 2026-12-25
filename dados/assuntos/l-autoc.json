@@ -1,0 +1,22 @@
+{
+ "id": "l-autoc",
+ "nome": "Autocorreção",
+ "pai": "l-sql",
+ "ordem": 4,
+ "lugar": "Fica dentro de SQL porque é o último passo do ciclo, que age quando os filtros anteriores deixam passar um erro.",
+ "patente": 3,
+ "motivo": "É um laço simples de correção pelo erro do banco.",
+ "frase": "Autocorreção devolve o erro do banco ao modelo para reescrever a consulta.",
+ "explicacao": [
+  "A autocorreção é o laço que fecha o pipeline. Se a consulta falha na execução, a mensagem de erro volta ao LLM, que gera uma versão corrigida e a executa de novo. O fluxo é gerar, executar, receber o erro e corrigir. Num caso típico, uma coluna que não existe, como oee, é substituída pela expressão que a calcula.",
+  "Costuma-se limitar o ciclo a duas ou três tentativas. Esse teto evita que o agente fique preso num laço caro, e é o que se espera de uma correção pontual, não de uma reescrita completa. A ferramenta é um reforço, e não substitui a validação prévia."
+ ],
+ "exemplo": "Ao receber o erro de que a coluna oee não existe, o modelo troca essa referência pela expressão availability vezes performance vezes quality.",
+ "valeConferir": "O limite de duas ou três tentativas não vem acompanhado de justificativa, então deve ser tratado como regra prática e não como medida.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

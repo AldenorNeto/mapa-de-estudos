@@ -1,0 +1,21 @@
+{
+ "id": "ordem",
+ "nome": "Ordem das mensagens",
+ "pai": "entrega",
+ "ordem": 1,
+ "lugar": "Ordem é uma das garantias de entrega, e por isso fica sob entrega, pois depende de como as mensagens são distribuídas.",
+ "patente": 5,
+ "motivo": "Assumir ordem global é erro comum, mas o tema é um recorte das garantias de entrega.",
+ "frase": "Garantida por chave ou partição, não globalmente.",
+ "explicacao": [
+  "Ordem é uma propriedade com escopo. Mensagens saem de ordem por causa de produtores concorrentes, consumidores com durações diferentes, requeue e partições que avançam separadamente. Em alta escala, a ordem global costuma brigar com o paralelismo.",
+  "As estratégias para manter a ordem são particionar pela chave, usar um consumidor por sequência, guardar número de versão, usar um buffer de resequenciamento ou enviar estado absoluto. No Kafka, a garantia clássica é por partição, então a chave de partição deve ser a entidade que precisa de ordem."
+ ],
+ "exemplo": "Todos os eventos do pedido 42 vão para a mesma partição do Kafka, de modo que a ordem entre eles é preservada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

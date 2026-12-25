@@ -1,0 +1,24 @@
+{
+ "id": "s-sim",
+ "nome": "Simétrica",
+ "pai": "s-cripto",
+ "ordem": 1,
+ "lugar": "Fica dentro de criptografia porque é uma das duas formas básicas de cifrar, e sua fraqueza, a distribuição de chaves, é o motivo de existir a assimétrica.",
+ "patente": 4,
+ "motivo": "É a que protege os dados na prática, sempre por biblioteca pronta.",
+ "frase": "Criptografia simétrica usa a mesma chave para cifrar e decifrar, sendo rápida para grandes volumes.",
+ "explicacao": [
+  "Na criptografia simétrica, emissor e receptor compartilham uma única chave secreta. Os algoritmos trabalham em blocos fixos, como o AES, ou em fluxo contínuo, como o ChaCha20, e costumam ser muito mais rápidos que a criptografia assimétrica.",
+  "O modo de operação define como os blocos são encadeados. O ECB é inseguro porque blocos iguais geram saídas iguais; o CBC e o CTR são muito usados, e o GCM acrescenta autenticação, verificando que o conteúdo não foi alterado. DES e 3DES são antigos, e hoje o AES é o padrão.",
+  "O grande desafio é a distribuição segura da chave, pois quem cifra e quem decifra precisa receber a mesma chave por um canal confiável. Por isso a simétrica costuma ser combinada com a assimétrica nos esquemas híbridos."
+ ],
+ "exemplo": "Um arquivo é cifrado com AES-GCM usando uma chave que só o dono e o destinatário conhecem.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

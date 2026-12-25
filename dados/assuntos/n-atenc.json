@@ -1,0 +1,23 @@
+{
+ "id": "n-atenc",
+ "nome": "Atenção",
+ "pai": "n-transf",
+ "ordem": 1,
+ "lugar": "É a peça central do Transformer, e não um tipo de rede ao lado dele.",
+ "patente": 6,
+ "motivo": "É o mecanismo que faz o Transformer funcionar. Pede entendimento, não implementação.",
+ "frase": "Mecanismo que pesa cada elemento de entrada pela relevância para a consulta atual.",
+ "explicacao": [
+  "A atenção calcula, para cada elemento, quanto ele deve olhar para os demais. Cada item gera uma query, a pergunta sobre o que procura; uma key, a descrição do que oferece; e um value, a informação em si. O peso de cada value vem da comparação entre query e key.",
+  "Na autoatenção, cada elemento acessa qualquer outro, o que dá dependências globais de uma vez. Na atenção multi-cabeça, há várias cabeças, e cada uma aprende um tipo de relação, como semântica ou sintática. A atenção é a base do Transformer."
+ ],
+ "exemplo": "Em uma frase, a palavra ele pode dar mais peso à palavra João do que às demais, por ser o seu referente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

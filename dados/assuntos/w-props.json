@@ -1,0 +1,22 @@
+{
+ "id": "w-props",
+ "nome": "Props",
+ "pai": "v-comun",
+ "ordem": 1,
+ "lugar": "É uma das formas de comunicação entre componentes: leva dados do pai para o filho.",
+ "patente": 3,
+ "motivo": "É o básico do Vue, aprendido no uso.",
+ "frase": "Props são dados que o pai passa ao filho, e o filho não deve alterá-las.",
+ "explicacao": [
+  "Props são o canal pelo qual o pai envia dados ao filho. No template, um atributo sem dois-pontos é texto literal, e com dois-pontos vira expressão JavaScript que preserva o tipo: :valor='1' passa número, e valor='1' passa string.",
+  "Dentro do componente, defineProps declara quais props existem e seus tipos, e o TypeScript usa essa declaração para checar o uso. Ela é uma macro do compilador, e não uma função de runtime, por isso não aparece no bundle final.",
+  "Como as props são imutáveis para o filho, o valor fica sob controle do pai. Quando o filho precisa mudar algo, deve emitir um evento, que é o assunto de Emits."
+ ],
+ "exemplo": "Em um botão com label='Salvar' e :disabled='isLoading', o label é texto e o disabled é avaliado como expressão.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   41
+  ]
+ }
+}

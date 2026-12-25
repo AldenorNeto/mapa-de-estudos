@@ -1,0 +1,21 @@
+{
+ "id": "timeout",
+ "nome": "Timeout budget",
+ "pai": "conter",
+ "ordem": 1,
+ "lugar": "É uma defesa: limita quanto tempo uma falha pode prender quem espera. Não é um tipo de falha em cascata.",
+ "patente": 6,
+ "motivo": "Sem prazo dividido, uma etapa lenta consome tudo. Aparece em qualquer cadeia de serviços.",
+ "frase": "Dividir o prazo total entre as etapas da chamada.",
+ "explicacao": [
+  "Timeout budget é a decomposição de um deadline de ponta a ponta em janelas menores para cada etapa. O erro clássico é cada serviço ter um timeout independente maior que o SLA do request, o que faz o cliente desistir enquanto o servidor continua trabalhando.",
+  "Para definir os valores, a recomendação é partir do prazo visto pelo chamador, medir a distribuição real de latência em p50, p95 e p99, e reservar tempo para rede e serialização. O downstream deve receber o tempo restante, e não um valor fixo. Os retries também precisam caber no orçamento total."
+ ],
+ "exemplo": "Se o cliente desiste em 800 ms, o gateway reserva 100 ms, o serviço B recebe no máximo 500 ms e o acesso ao banco no máximo 180 ms.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

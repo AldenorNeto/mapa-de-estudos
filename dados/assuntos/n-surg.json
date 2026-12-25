@@ -1,0 +1,22 @@
+{
+ "id": "n-surg",
+ "nome": "Surgery",
+ "pai": "n-transl",
+ "ordem": 2,
+ "lugar": "É uma forma de transferência: os pesos passam de uma rede antiga para uma nova.",
+ "patente": 2,
+ "motivo": "É técnica rara, de treinos muito longos.",
+ "frase": "Transfere pesos de uma rede antiga para uma nova arquitetura, sem recomeçar.",
+ "explicacao": [
+  "Em treinos de meses, mudar o código ou a arquitetura é inevitável. A surgery mapeia os pesos de uma rede antiga para uma versão modificada, inicializando os novos pesos de forma que a saída inicial fique igual à anterior.",
+  "Um exemplo é aumentar a LSTM de 1024 para 2048 unidades sem perder o progresso. Esse tipo de ferramenta permitiu que o OpenAI Five seguisse treinando por cerca de 10 meses, atravessando atualizações do jogo e mudanças estruturais na rede."
+ ],
+ "exemplo": "Aumentar a LSTM de 1024 para 2048 unidades sem recomeçar do zero.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   33
+  ],
+  "completado": true
+ }
+}

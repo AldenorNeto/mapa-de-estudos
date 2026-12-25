@@ -1,0 +1,23 @@
+{
+ "id": "w-cont",
+ "nome": "Containers",
+ "pai": "so",
+ "ordem": 2,
+ "lugar": "O container é um processo isolado por recursos do sistema operacional. Quem administra muitos deles é a orquestração, que fica em Infraestrutura.",
+ "patente": 6,
+ "motivo": "É o formato comum de entrega e a base de muito isolamento de agentes.",
+ "frase": "Container é um processo isolado do sistema, que não é uma máquina virtual pequena.",
+ "explicacao": [
+  "Container empacota uma aplicação com suas dependências e roda isolado no kernel do host Linux. Ele usa recursos do próprio sistema operacional para separar processos e não emula hardware como uma máquina virtual.",
+  "Docker é o conjunto de ferramentas para construir e executar esses containers. Por isso depende de namespaces e cgroups, que vêm do Linux.",
+  "Com muitos containers, o problema passa a ser orquestração, e é aí que entra o Kubernetes. Containers sozinhos não resolvem deploy, escala e recuperação."
+ ],
+ "exemplo": "Um container Node.js roda a API e outro com Redis roda o cache, ambos no mesmo host Linux.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

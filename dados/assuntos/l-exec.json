@@ -1,0 +1,21 @@
+{
+ "id": "l-exec",
+ "nome": "Execução controlada",
+ "pai": "l-sql",
+ "ordem": 3,
+ "lugar": "Fica dentro de SQL porque é a etapa que executa a consulta já validada, com as barreiras de segurança.",
+ "patente": 4,
+ "motivo": "Protege o banco de consulta pesada ou destrutiva, com limites simples.",
+ "frase": "Execução controlada limita linhas, tempo e tipo de comando antes de rodar a consulta.",
+ "explicacao": [
+  "A execução controlada roda a consulta num ambiente com proteções. As mais comuns são limite de linhas, como um LIMIT de mil resultados, timeout, limite de custo e permissão somente de leitura, para que só SELECT seja aceito. Essas barreiras evitam consultas destrutivas e consultas gigantes que derrubam o banco.",
+  "Também é comum registrar cada consulta em logs de auditoria, com a pergunta, o SQL gerado e o resultado, para que a análise de erros seja possível depois. Nesse ponto, a segurança do banco é tratada como parte do desenho do agente, e não como um detalhe da ferramenta."
+ ],
+ "exemplo": "Uma consulta sem filtro de data numa tabela de milhões de linhas é cortada pelo timeout e devolve só as primeiras mil linhas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

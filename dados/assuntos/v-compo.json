@@ -1,0 +1,23 @@
+{
+ "id": "v-compo",
+ "nome": "Composition API",
+ "pai": "w-vue",
+ "ordem": 3,
+ "lugar": "Composition API é uma forma de escrever componentes Vue, ao lado da Options API, e organiza o código por funcionalidade.",
+ "patente": 4,
+ "motivo": "Organiza o código Vue atual. Vale para quem trabalha com ele.",
+ "frase": "Forma de organizar a lógica de componentes Vue por funcionalidade, com funções.",
+ "explicacao": [
+  "A Composition API, introduzida no Vue 3, agrupa a lógica de um componente por domínio ou funcionalidade. Na Options API, o código fica separado em blocos como data, methods e computed, e a lógica de uma mesma funcionalidade se espalha por eles. A Composition API reúne essa lógica no setup ou em composables.",
+  "Os principais ganhos são legibilidade em componentes grandes, melhor suporte a TypeScript e a possibilidade de extrair lógica reutilizável em composables. Ela substitui o uso de mixins, que tinham conflitos de nomes e origem pouco clara. A Options API continua funcionando no Vue 3."
+ ],
+ "exemplo": "Um componente de busca reúne em um mesmo bloco o estado do texto, a chamada à API e o filtro, em vez de separar tudo em data e methods.",
+ "valeConferir": "A frase diz que a Options API é do Vue 2, mas ela também existe e funciona no Vue 3.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

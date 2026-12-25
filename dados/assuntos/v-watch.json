@@ -1,0 +1,22 @@
+{
+ "id": "v-watch",
+ "nome": "Watchers",
+ "pai": "v-reat",
+ "ordem": 4,
+ "lugar": "watch é um recurso de reatividade do Vue, usado para reagir a mudanças com ações externas ao estado.",
+ "patente": 3,
+ "motivo": "É usado demais por engano. Saber quando evitar já basta.",
+ "frase": "Executa uma ação quando um dado reativo muda, como um efeito colateral.",
+ "explicacao": [
+  "watch observa uma fonte específica e chama uma função quando ela muda, com acesso ao valor antigo e ao novo. Serve para efeitos colaterais, como chamar uma API quando um id muda, salvar dados ou fechar um modal. Ele é explícito sobre o que observa.",
+  "watchEffect faz o oposto: executa a função na hora e rastreia automaticamente as reativas lidas dentro dela. É prático em código pequeno, mas exige cuidado para não rastrear dados que não deveriam disparar a ação. Usar watch para derivar um valor é um erro comum, e nesse caso o computed é o certo."
+ ],
+ "exemplo": "Quando o id do usuário muda, um watch chama a API para buscar os dados desse usuário e atualiza a tela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-amb",
+ "nome": "Ciclo agente-ambiente",
+ "pai": "n-rl",
+ "ordem": 1,
+ "lugar": "É a estrutura básica do aprendizado por reforço, que todos os métodos usam.",
+ "patente": 4,
+ "motivo": "É a base do reforço e ajuda a pensar em agentes.",
+ "frase": "Agente escolhe ações e ambiente responde com novo estado e recompensa, num ciclo contínuo.",
+ "explicacao": [
+  "O agente é quem decide, e o ambiente é tudo o que ele não controla. A cada passo, o agente observa o estado, escolhe uma ação, e o ambiente devolve o próximo estado e uma recompensa. Esse ciclo se repete até o fim do episódio.",
+  "Na prática, o ambiente é implementado como uma interface padronizada, com reset e step. O processo é formalizado como um MDP, com estados, ações, dinâmica de transição, recompensa e fator de desconto gama. O agente vê apenas o que o ambiente decide mostrar."
+ ],
+ "exemplo": "Em um jogo de corrida, o agente escolhe acelerar ou frear, e o ambiente devolve a nova posição do carro e a recompensa pelo progresso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

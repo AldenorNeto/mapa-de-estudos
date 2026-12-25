@@ -1,0 +1,24 @@
+{
+ "id": "m-proj",
+ "nome": "Projeção perspectiva",
+ "pai": "w-gpipe",
+ "ordem": 1,
+ "lugar": "É a etapa do pipeline que leva pontos do espaço para a tela. A conta usa matrizes, e por isso há uma ligação com elas.",
+ "patente": 1,
+ "motivo": "É conta de 3D feita pelo motor gráfico.",
+ "frase": "Como pontos do espaço 3D são projetados em uma tela 2D, com efeito de profundidade.",
+ "explicacao": [
+  "Projeção perspectiva transforma coordenadas 3D em coordenadas de uma tela 2D. Objetos mais distantes aparecem menores, porque a posição na tela é dividida pela profundidade. A regra usa semelhança de triângulos.",
+  "Na forma simples, um ponto (x, y, z) vai para x' = K * x / (z + z0), onde K é um fator de escala e z0 é a distância da câmera. Esse passo, junto com a rotação do modelo, forma o pipeline básico de renderização.",
+  "O pipeline completo segue de modelo para rotação, projeção e rasterização, que pinta os pixels da tela."
+ ],
+ "exemplo": "Com K = 1 e z0 = 1, o ponto (2, 0, 1) vai para x' = 2 / (1 + 1) = 1.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

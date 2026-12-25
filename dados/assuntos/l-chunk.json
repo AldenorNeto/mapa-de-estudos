@@ -1,0 +1,22 @@
+{
+ "id": "l-chunk",
+ "nome": "Chunking",
+ "pai": "l-prep",
+ "ordem": 1,
+ "lugar": "Fica sob preparo dos documentos porque o corte acontece antes da indexação e define a unidade que será buscada.",
+ "patente": 4,
+ "motivo": "Afeta a busca e se resolve testando algumas opções.",
+ "frase": "Chunking divide documentos em trechos, e o tamanho e o corte afetam a busca.",
+ "explicacao": [
+  "Chunking é a divisão de um documento em pedaços que serão vetorizados e recuperados separadamente. A unidade escolhida define o que o sistema consegue encontrar: se o pedaço é pequeno demais, perde contexto; se é grande demais, traz informação irrelevante junto com a resposta. Não existe tamanho universal, e a escolha depende do tipo de pergunta.",
+  "As estratégias se dividem em três famílias: baseadas em tokens, como tamanho fixo e janela deslizante; baseadas em estrutura, como parágrafo, seção, título ou bloco de código; e semânticas, que usam embeddings ou um LLM para achar onde o assunto muda. Cada família tem custo e risco próprios, e o recursivo costuma ser o ponto de partida."
+ ],
+ "exemplo": "Um manual com capítulos bem marcados pode ser dividido por capítulo, enquanto um texto corrido precisa de tamanho fixo ou de divisão por frases.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

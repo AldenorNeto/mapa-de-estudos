@@ -1,0 +1,23 @@
+{
+ "id": "l-debate",
+ "nome": "Debate entre modelos",
+ "pai": "l-verif",
+ "ordem": 1,
+ "lugar": "É uma verificação feita por outros modelos.",
+ "patente": 3,
+ "motivo": "Custa várias chamadas e nem sempre melhora.",
+ "frase": "Debate e críticos fazem modelos diferentes contestar um ao outro para expor falhas.",
+ "explicacao": [
+  "No raciocínio adversarial, dois ou mais modelos competem para expor falhas no raciocínio um do outro. As contradições encontradas são agregadas e convertidas em refinamentos. Um caso típico é um conjunto de críticos heterogêneos, com especialistas em lógica formal, matemática, fatos e estilo, que avaliam a mesma resposta.",
+  "A diversidade importa porque um crítico do mesmo modelo tende a compartilhar o mesmo viés, o chamado self-bias. Por isso os críticos devem ser diferentes entre si. A limitação é que o debate ainda pode convergir para um erro comum, e, sem uma fonte externa, a discussão não garante que a resposta esteja certa."
+ ],
+ "exemplo": "Um modelo afirma que uma data é certa e outro aponta a incoerência com o ano anterior; o sistema pede revisão antes de responder.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

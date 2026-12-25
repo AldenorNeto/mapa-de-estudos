@@ -1,0 +1,24 @@
+{
+ "id": "oltp",
+ "nome": "OLTP",
+ "pai": "olap",
+ "ordem": 1,
+ "lugar": "É um dos dois tipos de carga de trabalho, o do dia a dia da aplicação.",
+ "patente": 4,
+ "motivo": "É o uso padrão dos sistemas. O peso está em Transações.",
+ "frase": "Muitas operações pequenas e rápidas, como pedidos e pagamentos.",
+ "explicacao": [
+  "OLTP é o processamento de transações: muitas operações pequenas, com baixa latência, como pedidos, pagamentos e cadastros.",
+  "Um banco para OLTP costuma ser otimizado para escrita e integridade."
+ ],
+ "exemplo": "Cadastrar um cliente é uma operação OLTP.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   53,
+   19
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

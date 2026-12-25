@@ -1,0 +1,23 @@
+{
+ "id": "w-vmodel",
+ "nome": "v-model",
+ "pai": "v-comun",
+ "ordem": 3,
+ "lugar": "É uma das formas de comunicação entre componentes, nas duas direções. Junta uma prop e um evento.",
+ "patente": 4,
+ "motivo": "É muito usado em formulários e simples de consultar.",
+ "frase": "V-model é um atalho que junta uma prop modelValue e um evento update:modelValue.",
+ "explicacao": [
+  "v-model é açúcar sintático para o padrão prop mais emit. No filho, o par é a prop modelValue e o evento update:modelValue. No pai, escrever v-model='texto' liga os dois automaticamente.",
+  "Com isso, um componente de entrada fica controlado pelo pai sem código extra: quando o filho emite o novo valor, o pai atualiza a variável que alimenta a prop.",
+  "Pensar em v-model como prop mais emit ajuda a depurar, porque não existe estado escondido no componente. Ele é útil para formulários e componentes controlados."
+ ],
+ "exemplo": "Um MyInput com v-model='texto' emite update:modelValue quando o usuário digita, e o pai atualiza texto.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   41
+  ],
+  "completado": true
+ }
+}

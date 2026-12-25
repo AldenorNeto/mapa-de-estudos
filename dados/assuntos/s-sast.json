@@ -1,0 +1,24 @@
+{
+ "id": "s-sast",
+ "nome": "SAST",
+ "pai": "s-auto",
+ "ordem": 1,
+ "lugar": "Fica dentro de análise automática porque é um dos tipos de análise que roda sobre o código sem execução.",
+ "patente": 3,
+ "motivo": "É ferramenta de apoio que exige filtrar falso alarme.",
+ "frase": "SAST analisa o código-fonte sem executá-lo, procurando falhas no seu próprio código.",
+ "explicacao": [
+  "Static Application Security Testing examina o código sem rodá-lo. A ferramenta lê o texto ou a árvore sintática, procura padrões de falha e aponta linhas suspeitas. Por isso pode ser executado cedo no desenvolvimento, antes mesmo de existir um ambiente.",
+  "A diferença em relação ao SCA é o alvo: o SAST olha as vulnerabilidades no código próprio da equipe, e o SCA olha as dependências de terceiros. Os dois devem ser usados lado a lado, porque cobrem partes diferentes do software.",
+  "A limitação é o alto número de falsos positivos e a dificuldade de acompanhar o fluxo de dados entre módulos. Por isso o resultado precisa de revisão, e as regras devem ser ajustadas à linguagem e ao framework do projeto."
+ ],
+ "exemplo": "Um analisador estático aponta que uma consulta SQL foi montada com texto vindo de um parâmetro e sugere trocá-la por consulta parametrizada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

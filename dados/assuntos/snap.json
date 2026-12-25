@@ -1,0 +1,21 @@
+{
+ "id": "snap",
+ "nome": "Snapshot",
+ "pai": "isol",
+ "ordem": 3,
+ "lugar": "Snapshot é um nível de isolamento baseado em versões, por isso fica sob isolamento, ao lado de RCSI, que tem escopo diferente.",
+ "patente": 6,
+ "motivo": "É muito usado e parece seguro, mas ainda permite write skew.",
+ "frase": "A transação inteira lê uma visão fixa e consistente.",
+ "explicacao": [
+  "Snapshot isolation dá a cada transação uma visão congelada do banco no momento em que ela começa. Todas as leituras da transação veem o mesmo estado confirmado, mesmo que outras transações confirmem alterações depois. Isso é feito com versionamento de linhas, e não com locks de leitura.",
+  "No SQL Server, SNAPSHOT é diferente de RCSI, porque a visão dura a transação e não a instrução. A consequência é uma leitura consistente e sem dirty reads, com o custo de manter versões antigas e de a transação poder falhar em conflito de escrita. Snapshot também não equivale a serializable: ele permite o write skew."
+ ],
+ "exemplo": "Uma transação começa com saldo 100; mesmo depois de outra confirmar 500, seus dois SELECTs continuam retornando 100.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

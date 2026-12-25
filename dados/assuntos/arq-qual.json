@@ -1,0 +1,73 @@
+{
+ "id": "arq-qual",
+ "nome": "Atributos de qualidade",
+ "pai": "arq",
+ "ordem": 1,
+ "lugar": "Fica dentro de Arquitetura de sistemas porque são os atributos que definem como o sistema inteiro é dividido.",
+ "patente": 9,
+ "motivo": "Patente 9 porque sem atributos claros qualquer divisão parece certa, e a escolha fica sem critério.",
+ "padrao": true,
+ "frase": "Atributos de qualidade são as garantias que o sistema precisa ter além de funcionar, como crescer, continuar no ar, responder rápido e custar pouco.",
+ "problema": "Um time entrega uma busca que funciona no teste, mas em um dia normal ela demora oito segundos. Ninguém tinha definido quanto tempo era aceitável, então ninguém sabia que estava errado.",
+ "explicacao": [
+  "Atributos de qualidade são o que o sistema precisa garantir além de fazer o que foi pedido. A tela pode estar certa e ainda assim o sistema não servir, se cair na hora errada ou responder devagar.",
+  "Cada atributo precisa de um número, senão vira opinião. Rápido para quem? Uma meta como responder em até 300 milissegundos em 95 por cento dos pedidos pode ser testada e decidida.",
+  "Os atributos puxam a arquitetura. Escalabilidade pede partes que cresçam separadamente. Disponibilidade pede cópias e falha isolada. Latência pede menos saltos entre partes. Custo pede o que pode ser desligado quando não há uso. Quem escolhe um, empurra os outros.",
+  "Por isso o atributo vem antes da divisão. A lista de atributos define o que vale a pena sacrificar, e essa escolha precisa ser de quem responde pelo sistema, não só do código gerado."
+ ],
+ "exemplo": {
+  "cena": "Um app de entregas de comida funciona bem com cem pedidos por hora. No almoço de sexta, chegam mil. Os pedidos continuam sendo aceitos, mas o app leva quase um minuto para mostrar o status. Números inventados para o exemplo.",
+  "passos": [
+   "A equipe descobre que a demora não está na tela, e sim em uma consulta que só cabia em cem pedidos.",
+   "Ninguém tinha escrito a meta de tempo, então a consulta nunca foi testada com a carga do almoço.",
+   "Antes de corrigir, a equipe escreve as metas: pedidos por hora, tempo de resposta e horas no ar por mês.",
+   "Com a meta escrita, a consulta é reescrita e o teste de carga passa a usar mil pedidos por hora."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que o app de entregas precisa prometer",
+   "colunas": [
+    [
+     "Escalabilidade",
+     [
+      "aguentar mil pedidos no almoço"
+     ]
+    ],
+    [
+     "Latência",
+     [
+      "mostrar o status sem demora"
+     ]
+    ],
+    [
+     "Custo",
+     [
+      "não pagar o pico o mês inteiro"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "arq-escala": "o atributo de aguentar mais carga acrescentando recursos, sem reescrever o sistema",
+  "arq-disp": "a fração do tempo em que o sistema atende, medida e combinada antes de ser prometida",
+  "arq-lat": "o tempo que um pedido leva do clique à resposta, e cada salto entre partes soma nesse tempo",
+  "arq-custo": "o dinheiro para manter o sistema no ar, que cresce com cada recurso ligado mesmo sem uso"
+ },
+ "erros": [
+  "Dizer que o sistema é rápido ou confiável sem um número que permita testar.",
+  "Escolher um atributo sem perceber que ele empurra os outros para outro desenho.",
+  "Prometer disponibilidade de cem por cento, que na prática não existe."
+ ],
+ "comecar": "Escreva para cada atributo uma meta com número, um jeito de medir e quem aceita o risco se a meta não for cumprida.",
+ "desafio": {
+  "pergunta": "O app de entregas quer responder em menos de um segundo no almoço, mas o orçamento do mês caiu pela metade. Qual atributo você protege primeiro?",
+  "resposta": "A latência, porque o almoço exige resposta em menos de um segundo. Corte primeiro o que fica ocioso fora do pico e, se ainda faltar dinheiro, avise que o custo vai passar do orçamento."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "m-cam",
+ "nome": "Algoritmos em grafos",
+ "pai": "alg",
+ "ordem": 2,
+ "lugar": "São algoritmos cuja entrada é um grafo. Jogos usam, mas rotas, redes e buscas também.",
+ "patente": 4,
+ "motivo": "Aparecem em dependências e rotas, com implementações prontas.",
+ "frase": "Algoritmos que percorrem nós e arestas, por exemplo para achar uma rota.",
+ "explicacao": [
+  "Muitos problemas podem ser desenhados como um grafo, com nós ligados por arestas. Encontrar rotas em um mapa é o caso mais conhecido. Nele, cada posição é um nó e cada passagem possível é uma aresta com custo.",
+  "Os principais são A* e Dijkstra, que buscam o caminho de menor custo, e BFS e DFS, que exploram o grafo sem custos. A diferença está em usar ou não uma heurística que guia a busca em direção ao destino.",
+  "Em jogos, é isso que faz NPCs e inimigos acharem o caminho pelo cenário."
+ ],
+ "exemplo": "Um inimigo precisa contornar paredes para chegar ao jogador; o algoritmo escolhe a sequência de casas livres de menor custo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

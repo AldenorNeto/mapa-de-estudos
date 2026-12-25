@@ -1,0 +1,22 @@
+{
+ "id": "m-sigm",
+ "nome": "Sigmoide",
+ "pai": "m-logis",
+ "ordem": 1,
+ "lugar": "É a curva em S mais usada, construída com a exponencial.",
+ "patente": 2,
+ "motivo": "É função simples, mais comum em redes antigas e classificação.",
+ "frase": "Função que transforma um número real em probabilidade entre 0 e 1.",
+ "explicacao": [
+  "A sigmoide é sigma(z) = 1 / (1 + e^(-z)). Para z = 0 ela vale 0,5. Valores grandes e positivos se aproximam de 1, e valores grandes e negativos se aproximam de 0. A curva é suave e monotônica, ou seja, sempre sobe.",
+  "Ela é usada como ativação em redes e como saída de classificação binária. Como é a inversa do logit, que usa logaritmo natural, a sigmoide transforma um valor linear em probabilidade."
+ ],
+ "exemplo": "Com z = 2, a sigmoide dá 1 / (1 + e^(-2)), cerca de 0,88.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

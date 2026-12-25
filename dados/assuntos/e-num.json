@@ -1,0 +1,23 @@
+{
+ "id": "e-num",
+ "nome": "Verbo e número",
+ "pai": "e-narr",
+ "ordem": 3,
+ "lugar": "Verbo e número é um princípio de Estrutura das respostas, a regra de escrever cada frase com prova.",
+ "patente": 3,
+ "motivo": "Deixa a resposta mais convincente com uma regra simples.",
+ "frase": "Trocar adjetivos por verbos de ação seguidos de um dado concreto.",
+ "explicacao": [
+  "A regra é trocar cada adjetivo por um verbo de ação e uma evidência. Em vez de dizer que a pessoa é organizada, diz-se que documentou a API e reduziu os chamados de suporte, com o efeito medido. Um verbo forte e um número tornam a fala mais fácil de lembrar e reduzem a dúvida do entrevistador.",
+  "Há frases prontas para cada habilidade, como disciplina, produtividade, análise de performance e liderança. Elas servem de modelo de formato, com números ilustrativos, e não devem ser usadas como se fossem fatos de alguém."
+ ],
+ "exemplo": "Reduzi de [valor antigo] para [valor novo] o tempo de carregamento de uma tela, com o ganho medido em produção.",
+ "valeConferir": "Os números das frases da issue 40 são modelos e precisam ser trocados por resultados reais da própria pessoa, e nenhum deles pode ser apresentado como conquista dela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   40
+  ],
+  "exemploDaIA": true
+ }
+}

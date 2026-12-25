@@ -1,0 +1,24 @@
+{
+ "id": "w-roll",
+ "nome": "Rolling update",
+ "pai": "w-deploy",
+ "ordem": 3,
+ "lugar": "Fica dentro de Estratégias de deploy porque é a troca gradual que dispensa um ambiente paralelo.",
+ "patente": 4,
+ "motivo": "É o comportamento padrão de várias plataformas, então raramente exige decisão.",
+ "frase": "Rolling update substitui instâncias antigas pelas novas aos poucos, sem trocar tudo de uma vez.",
+ "explicacao": [
+  "Rolling update atualiza as instâncias em lotes, substituindo servidores ou pods antigos pelos novos progressivamente. Durante a troca, parte do sistema roda a versão antiga e parte roda a nova.",
+  "É o padrão do Deployment no Kubernetes. Ele não exige dois ambientes completos, ao contrário do blue/green, e por isso costuma ser mais barato.",
+  "O ponto de atenção é a convivência das duas versões, que precisam ser compatíveis com o mesmo banco e com as mesmas chamadas."
+ ],
+ "exemplo": "Um Deployment com 10 pods atualiza três de cada vez, e o serviço continua respondendo durante a troca.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

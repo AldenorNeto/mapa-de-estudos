@@ -1,0 +1,19 @@
+{
+ "id": "ev-custo",
+ "nome": "Custo e latência",
+ "pai": "ev-metr",
+ "ordem": 3,
+ "lugar": "É uma métrica do agente, a de eficiência.",
+ "patente": 6,
+ "motivo": "Qualidade que custa demais não se sustenta em um produto.",
+ "frase": "Custo e latência medem quanto o agente gasta em dinheiro e tempo para resolver.",
+ "explicacao": [
+  "Contam tokens, chamadas de ferramenta, número de passos e duração. Vale medir o custo por tarefa resolvida, porque um modelo barato que falha muito pode sair mais caro."
+ ],
+ "exemplo": "R$ 0,02 por tentativa com 40% de sucesso custa mais por acerto que R$ 0,04 com 90%.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

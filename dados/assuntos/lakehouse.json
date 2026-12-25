@@ -1,0 +1,23 @@
+{
+ "id": "lakehouse",
+ "nome": "Lakehouse",
+ "pai": "analise",
+ "ordem": 3,
+ "lugar": "É um tipo de repositório analítico, o que junta lake e warehouse.",
+ "patente": 3,
+ "motivo": "É a junção dos dois anteriores, conhecimento de contexto.",
+ "frase": "Data lake com transações e controle de esquema.",
+ "explicacao": [
+  "O lakehouse combina os dois modelos anteriores. Acrescenta transações ACID e controle de esquema sobre arquivos de lake, com formatos como Delta Lake, Iceberg e Hudi.",
+  "A ideia é ter o custo baixo do lake com a organização do warehouse, sem manter duas cópias dos dados."
+ ],
+ "exemplo": "Uma tabela em Delta Lake aceita consultas SQL e atualizações, mesmo guardada como arquivos comuns.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   19,
+   53
+  ],
+  "exemploDaIA": true
+ }
+}

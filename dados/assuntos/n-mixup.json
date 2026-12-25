@@ -1,0 +1,23 @@
+{
+ "id": "n-mixup",
+ "nome": "MixUp",
+ "pai": "n-regul",
+ "ordem": 3,
+ "lugar": "MixUp fica dentro de Regularização porque também limita a confiança da rede, desta vez por meio de exemplos misturados.",
+ "patente": 2,
+ "motivo": "É ajuste fino de treino, mais comum em imagens.",
+ "frase": "Mistura pares de exemplos e de rótulos, criando uma transição suave entre as classes.",
+ "explicacao": [
+  "O MixUp sorteia dois exemplos de treino e combina as entradas com uma proporção aleatória, misturando também os rótulos na mesma proporção. Assim a rede aprende com exemplos intermediários entre duas classes, e não só com exemplos puros.",
+  "O efeito esperado é uma função mais linear e mais robusta entre as regiões de classes, com menos confiança em pontos ambíguos. A ideia vem da interpolação: se a rede se comporta de forma suave entre dois exemplos, ela tende a generalizar melhor."
+ ],
+ "exemplo": "Uma imagem de gato com peso 0,7 misturada a uma de cachorro com peso 0,3 recebe o rótulo 0,7 gato e 0,3 cachorro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

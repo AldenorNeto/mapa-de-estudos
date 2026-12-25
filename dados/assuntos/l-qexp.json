@@ -1,0 +1,23 @@
+{
+ "id": "l-qexp",
+ "nome": "Expansão da consulta",
+ "pai": "l-recup",
+ "ordem": 3,
+ "lugar": "Fica sob recuperação porque atua na consulta antes da busca, para melhorar a lista de candidatos.",
+ "patente": 3,
+ "motivo": "Ajuda perguntas mal escritas, refinamento depois do básico.",
+ "frase": "Expansão da consulta reescreve ou multiplica a pergunta para encontrar mais candidatos relevantes.",
+ "explicacao": [
+  "Antes da recuperação, a pergunta original pode ser transformada em várias consultas, seja por um LLM, seja por um encoder. O sistema busca com cada variação e junta os resultados. O objetivo é recall: uma pergunta curta ou mal formulada pode não casar com o vocabulário do documento, e a expansão aumenta a chance de achar o trecho certo.",
+  "Como aumenta o número de buscas, há custo de latência e de chamadas ao modelo. Por isso costuma-se limitar a quantidade de variações. A técnica ajuda em consultas ambíguas e pouco detalhadas, mas pouco ajuda quando a pergunta já é precisa e o problema está no próprio documento."
+ ],
+ "exemplo": "A pergunta sobre prazo de troca vira também como trocar um produto e em quantos dias posso devolver, e os trechos encontrados se juntam.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   54
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

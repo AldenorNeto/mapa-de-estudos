@@ -1,0 +1,23 @@
+{
+ "id": "s-owasp",
+ "nome": "OWASP Top 10",
+ "pai": "risco",
+ "ordem": 2,
+ "lugar": "É uma lista de riscos por ordem de importância. Não é um ataque, e por isso saiu de Ataques.",
+ "patente": 4,
+ "motivo": "É boa lista de partida para revisar, menos profunda que cada ataque.",
+ "frase": "OWASP Top 10 lista as dez categorias de risco mais comuns em aplicações web.",
+ "explicacao": [
+  "A OWASP publica uma lista periódica com as categorias de risco mais frequentes em aplicações web. A edição de 2021 é a usada como referência e serve de checklist para equipes de desenvolvimento e de segurança. Cada categoria agrupa várias falhas parecidas, e não uma vulnerabilidade específica.",
+  "A lista é aplicada a sistemas de relatórios. A quebra de controle de acesso gera acesso indevido a dados sensíveis, e a mitigação é ABAC com atributos como departamento. Falhas criptográficas expõem dados pessoais, e falhas de injeção permitem manipular consultas de relatórios.",
+  "Também aparecem falhas de autenticação, que levam a acessos com credenciais vazadas, falhas de log, que escondem acessos, e SSRF, que alcança metadados da nuvem. A mitigação típica combina MFA, log estruturado e bloqueio de endpoints internos."
+ ],
+ "exemplo": "Em um sistema de relatórios, a categoria A10, SSRF, permite alcançar os metadados de nuvem, como o endereço IMDS.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

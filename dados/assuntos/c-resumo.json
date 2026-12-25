@@ -1,0 +1,23 @@
+{
+ "id": "c-resumo",
+ "nome": "Resumo profissional",
+ "pai": "curr",
+ "ordem": 1,
+ "lugar": "O resumo é uma das seções de Currículo, a que dá o tom de todo o documento.",
+ "patente": 4,
+ "motivo": "É lido primeiro, e se resolve em poucas revisões.",
+ "frase": "Parágrafo inicial que apresenta quem você é e o que oferece.",
+ "explicacao": [
+  "O resumo profissional fica no topo e deve dizer o cargo, o tempo de experiência, a área de atuação e o tipo de problema que a pessoa resolve. Como a leitura é rápida, vale usar frases curtas e trocar adjetivos vagos por fatos e tecnologias.",
+  "O seu fala de cerca de seis anos de experiência em aplicações web e mobile, com Vue, React e TypeScript. Cita padronização de projetos, design system, qualidade de código e pipelines de CI/CD, além de análise de como as pessoas usam as telas. É um texto de poucas linhas, sem resultados medidos."
+ ],
+ "exemplo": "Desenvolvedor front-end com experiência em React e Vue, focado em interfaces rápidas e fáceis de manter.",
+ "valeConferir": "O resumo fala em cerca de seis anos, mas as datas da experiência começam em março de 2020, o que dá quase sete anos até hoje; vale conferir e atualizar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   38
+  ],
+  "exemploDaIA": true
+ }
+}

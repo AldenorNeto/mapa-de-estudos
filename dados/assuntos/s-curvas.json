@@ -1,0 +1,22 @@
+{
+ "id": "s-curvas",
+ "nome": "Curvas elípticas (ECC)",
+ "pai": "s-assim",
+ "ordem": 5,
+ "lugar": "É uma família de algoritmos assimétricos, baseada em curvas elípticas.",
+ "patente": 2,
+ "motivo": "É criptografia moderna usada pronta.",
+ "frase": "Algoritmos assimétricos sobre curvas elípticas, com chaves bem menores que as do RSA.",
+ "explicacao": [
+  "ECC se baseia no logaritmo discreto em curvas elípticas. Resolve o mesmo problema de chave pública que o RSA, com chaves menores: uma de 256 bits tem força aproximada à de uma RSA de 3072 bits.",
+  "Para projetos novos, a recomendação é ECC ou Ed25519, por desempenho e por serem mais fáceis de usar corretamente."
+ ],
+ "exemplo": "Uma chave ECC de 256 bits protege mais ou menos como uma chave RSA de 3072 bits.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "v-provide",
+ "nome": "Provide e inject",
+ "pai": "v-comun",
+ "ordem": 6,
+ "lugar": "Provide e inject são uma forma de comunicação entre componentes, usada para dados que atravessam a árvore.",
+ "patente": 2,
+ "motivo": "Resolve um caso específico de passagem de dados.",
+ "frase": "Mecanismo para enviar dados de um ancestral a descendentes sem passar por props.",
+ "explicacao": [
+  "O provide, chamado em um componente ancestral, registra um valor com uma chave. Qualquer descendente pode ler esse valor com inject, independentemente da profundidade da árvore. Isso evita o prop drilling, em que props atravessam componentes que não as usam.",
+  "O valor pode ser reativo, por exemplo um ref, e assim as mudanças chegam a todos os descendentes. Convém usar chaves do tipo Symbol ou InjectionKey tipado, para evitar colisões. Como o acoplamento é implícito, o uso deve ficar restrito a contextos como tema, idioma ou estado de um formulário."
+ ],
+ "exemplo": "Um componente de formulário fornece o estado de validação, e os campos filhos leem esse estado com inject para mostrar os erros.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

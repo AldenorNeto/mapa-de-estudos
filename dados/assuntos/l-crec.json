@@ -1,0 +1,22 @@
+{
+ "id": "l-crec",
+ "nome": "Recursivo",
+ "pai": "l-chunk",
+ "ordem": 3,
+ "lugar": "Fica sob chunking porque usa a própria estrutura do texto como primeiro critério, o que o separa do corte cego por tamanho.",
+ "patente": 3,
+ "motivo": "É um padrão comum das bibliotecas, então basta conhecer.",
+ "frase": "Chunking recursivo tenta cortar primeiro por parágrafo e só corta menor quando necessário.",
+ "explicacao": [
+  "O chunking recursivo combina estrutura natural com limite de tamanho. O algoritmo divide primeiro por parágrafos; se um parágrafo ainda for maior que o limite, divide por frases; se a frase continuar grande, divide por tokens. Assim as unidades naturais do texto são preservadas sempre que possível, e o corte arbitrário fica só para o caso extremo.",
+  "Esse método é relativamente simples, mantém a coerência para muitos tipos de documento e por isso virou uma base comum em pipelines de RAG. Bibliotecas costumam oferecer algo parecido, como um divisor de texto recursivo por caracteres. Ele costuma ser combinado com a divisão por estrutura quando o documento tem seções grandes."
+ ],
+ "exemplo": "Um documento com parágrafos curtos fica com blocos de parágrafos inteiros, e só um parágrafo muito longo é quebrado em frases.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

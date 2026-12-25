@@ -1,0 +1,23 @@
+{
+ "id": "m-func",
+ "nome": "Funções",
+ "pai": "mat",
+ "ordem": 6,
+ "lugar": "Função é um objeto matemático próprio. O cálculo e a IA usam funções, mas não são donos delas.",
+ "patente": 3,
+ "motivo": "São blocos de apoio para ler fórmulas de modelos.",
+ "frase": "Regras que associam cada entrada a uma saída, como a exponencial e a sigmoide.",
+ "explicacao": [
+  "Uma função associa a cada entrada uma saída. As que aparecem nas suas anotações são as mais usadas em IA: convertem valores em probabilidades, comprimem valores em intervalos ou deixam as diferenças mais marcantes. Muitas delas usam a função exponencial, por isso o número e aparece com frequência.",
+  "As principais são a exponencial natural, as curvas em S, o softmax e a função de corte. Cada uma tem uma curva, um intervalo de saída e uma interpretação próprios."
+ ],
+ "exemplo": "Uma rede que produz o número 0 na sigmoide devolve probabilidade 0,5, e um número grande como 10 devolve algo perto de 1.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

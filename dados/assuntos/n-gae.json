@@ -1,0 +1,23 @@
+{
+ "id": "n-gae",
+ "nome": "GAE",
+ "pai": "n-ppo",
+ "ordem": 2,
+ "lugar": "GAE fica dentro de PPO porque é o método que o PPO usa para estimar a vantagem que alimenta a função objetivo.",
+ "patente": 2,
+ "motivo": "É detalhe interno do PPO.",
+ "frase": "Estimativa de vantagem que soma erros de diferença temporal ponderados por um fator lambda.",
+ "explicacao": [
+  "A vantagem mede quão melhor foi uma ação em relação ao esperado para aquele estado. O GAE, ou Generalized Advantage Estimation, calcula essa vantagem como uma soma de erros de diferença temporal, cada um multiplicado por gama vezes lambda elevado ao número de passos.",
+  "O parâmetro lambda controla o equilíbrio entre viés e variância: lambda perto de zero confia mais no valor estimado, e lambda perto de um confia mais nas recompensas observadas. Como esse equilíbrio funciona bem, o GAE é praticamente o padrão em PPO."
+ ],
+ "exemplo": "Se a recompensa de um passo foi 1 e o valor do próximo estado é 0,5 maior que o atual, o erro de diferença temporal é positivo e a ação tende a ser reforçada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-sequ",
+ "nome": "Rede recorrente (RNN)",
+ "pai": "n-arq",
+ "ordem": 3,
+ "lugar": "É a arquitetura feita para sequências, que guarda um estado de um passo para o outro.",
+ "patente": 3,
+ "motivo": "Foi substituída pelo Transformer em grande parte dos usos com texto.",
+ "frase": "Rede que lê uma sequência passo a passo e guarda um resumo do que já viu.",
+ "explicacao": [
+  "Algumas redes são feitas para dados em sequência, em que a ordem importa, como séries temporais, fala e texto. Elas leem um elemento por vez e guardam um estado interno que resume o que já foi visto.",
+  "A forma mais simples repassa um estado oculto de um passo para o seguinte, mas esquece o que aconteceu há muito tempo, por causa do desaparecimento do gradiente. LSTM e GRU são as variantes que corrigem isso. Hoje essas redes perderam espaço em NLP para os Transformers, mas continuam úteis em séries temporais e em aplicações com menos custo computacional."
+ ],
+ "exemplo": "Ao prever o próximo valor de uma conta de energia, a rede lê os últimos meses em ordem e usa o estado para estimar o consumo seguinte.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

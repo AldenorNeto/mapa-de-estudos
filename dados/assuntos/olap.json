@@ -1,0 +1,24 @@
+{
+ "id": "olap",
+ "nome": "Cargas de trabalho",
+ "pai": "dados",
+ "ordem": 4,
+ "lugar": "Descreve para que um banco é usado, e isso orienta a escolha de modelo e de motor.",
+ "patente": 4,
+ "motivo": "Separar os dois usos evita escolher o banco errado, e a ideia é simples.",
+ "frase": "O padrão de uso do banco: muitas transações pequenas ou poucas análises grandes.",
+ "explicacao": [
+  "Carga de trabalho é o tipo de operação que o banco recebe no dia a dia. As duas principais são a transacional, chamada OLTP, e a analítica, chamada OLAP.",
+  "A diferença de padrão muda quase tudo, como índices, formato de armazenamento e até o banco escolhido. Por isso a mesma informação costuma ser copiada de um banco para outro antes de ser analisada."
+ ],
+ "exemplo": "Cadastrar um cliente é uma operação OLTP, enquanto calcular o faturamento de cada região nos últimos cinco anos é OLAP.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53,
+   19
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

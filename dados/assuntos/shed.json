@@ -1,0 +1,22 @@
+{
+ "id": "shed",
+ "nome": "Load shedding",
+ "pai": "w-adm",
+ "ordem": 1,
+ "lugar": "É um dos mecanismos do controle de admissão, o que descarta parte da carga.",
+ "patente": 5,
+ "motivo": "Recusar parte salva o resto. É valioso em pico, situação menos comum.",
+ "frase": "Recusar parte da carga para preservar o que importa.",
+ "explicacao": [
+  "Load shedding é rejeitar ou degradar deliberadamente parte da carga para preservar a capacidade do sistema para o trabalho mais importante. Prefere-se negar uma pequena parcela rapidamente a aceitar tudo e deixar todas as requisições expirarem.",
+  "As formas comuns são responder HTTP 429 ou 503 com uma política clara de retry, limitar a fila ou o número de requisições em voo, dar prioridade ao trabalho interativo sobre o batch e desligar recursos não essenciais durante a sobrecarga. A consequência é que o sistema perde algo de forma previsível, em vez de degradar para todos."
+ ],
+ "exemplo": "Durante um pico, a API responde 503 aos relatórios em lote e mantém o checkout funcionando normalmente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ }
+}

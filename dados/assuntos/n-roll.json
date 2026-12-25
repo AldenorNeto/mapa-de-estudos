@@ -1,0 +1,23 @@
+{
+ "id": "n-roll",
+ "nome": "Rollout",
+ "pai": "n-ppo",
+ "ordem": 4,
+ "lugar": "Rollout fica dentro de PPO porque é o ciclo de coleta e treino que o PPO executa a cada rodada.",
+ "patente": 2,
+ "motivo": "É etapa interna do PPO.",
+ "frase": "Buffer que guarda trajetórias coletadas com a política atual, antes de cada rodada de atualização.",
+ "explicacao": [
+  "O rollout é a fase de coleta: o agente observa o estado, amostra uma ação da política, executa no ambiente e armazena a transição. Esse processo se repete até o buffer encher, com um número fixo de passos, como 512.",
+  "Depois de N passos, o sistema calcula retornos e vantagens sobre o buffer e descarta tudo, porque o PPO é on-policy. Em seguida, a política antiga é congelada e o treino roda algumas épocas com mini-lotes, atualizando os pesos do ator e do crítico."
+ ],
+ "exemplo": "Um rollout de 512 passos em um ambiente gera 512 transições, que são usadas em uma rodada de atualização e depois descartadas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

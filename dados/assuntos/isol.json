@@ -1,0 +1,21 @@
+{
+ "id": "isol",
+ "nome": "Níveis de isolamento",
+ "pai": "trans",
+ "ordem": 2,
+ "lugar": "Níveis de isolamento são a política de transações, e por isso ficam sob transações, separados dos mecanismos que os implementam.",
+ "patente": 8,
+ "motivo": "A escolha do nível decide quais erros são possíveis, e o padrão do banco costuma surpreender.",
+ "frase": "Quais anomalias o banco se compromete a evitar.",
+ "explicacao": [
+  "Nível de isolamento é uma política: define quanto uma transação deve ser protegida das outras. Os quatro níveis clássicos são READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ e SERIALIZABLE, do menos para o mais isolado. Cada um elimina um conjunto de anomalias e aceita o restante.",
+  "Na prática, cada nível tem sua implementação. Read uncommitted aceita dirty reads e, no SQL Server, aparece como NOLOCK. Read committed evita dirty reads e tem variações como RCSI. Snapshot dá uma visão consistente da transação inteira, e serializable é o mais forte. Esses nomes podem mudar de sentido entre bancos, então vale checar a documentação de cada um."
+ ],
+ "exemplo": "Com READ COMMITTED, uma transação que lê o saldo duas vezes pode ver 100 e depois 500, porque o nível só proíbe valores não confirmados.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

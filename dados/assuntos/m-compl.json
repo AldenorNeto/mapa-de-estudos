@@ -1,0 +1,24 @@
+{
+ "id": "m-compl",
+ "nome": "P versus NP",
+ "pai": "alg",
+ "ordem": 1,
+ "lugar": "Classifica os problemas pelo custo de resolvê-los com um algoritmo.",
+ "patente": 4,
+ "motivo": "Ajuda a reconhecer problema sem solução rápida e aceitar uma aproximação.",
+ "frase": "Classes que separam problemas resolvíveis em tempo polinomial dos que talvez não sejam.",
+ "explicacao": [
+  "A classe P reúne problemas que um computador resolve em tempo polinomial, ou seja, cujo tempo cresce como uma potência do tamanho da entrada. A classe NP reúne problemas em que uma resposta pode ser verificada em tempo polinomial.",
+  "Um problema NP-completo é um dos mais difíceis de NP: todo problema de NP se reduz a ele em tempo polinomial. Exemplos clássicos são SAT, o caixeiro viajante (TSP) e o problema da clique.",
+  "Reduções polinomiais são a forma de provar que um problema é tão difícil quanto outro."
+ ],
+ "exemplo": "Para 20 cidades, testar todas as rotas do caixeiro viajante por força bruta exige 19! / 2, mais de 6 * 10^16 rotas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

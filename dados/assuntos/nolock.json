@@ -1,0 +1,21 @@
+{
+ "id": "nolock",
+ "nome": "Read uncommitted",
+ "pai": "isol",
+ "ordem": 1,
+ "lugar": "NOLOCK é a forma do SQL Server de pedir READ UNCOMMITTED, por isso fica sob isolamento como o nível mais fraco.",
+ "patente": 3,
+ "motivo": "Basta saber que pode ler dado errado e evitar.",
+ "frase": "Aceita leituras sujas, como o NOLOCK do SQL Server.",
+ "explicacao": [
+  "READ UNCOMMITTED é o nível mais fraco. A transação lê inclusive dados que outras ainda não confirmaram, então dirty reads, non-repeatable reads e phantom reads podem acontecer. Ele existe para casos em que a consistência da leitura pode ser sacrificada em troca de menos bloqueio.",
+  "No SQL Server, WITH (NOLOCK) é a forma de pedir esse comportamento para uma leitura específica. Ele não é um SELECT mais rápido em geral, e sim uma decisão de consistência. A consequência prática é que o resultado pode mostrar um estado que depois será desfeito. O PostgreSQL aceita a sintaxe, mas trata READ UNCOMMITTED como READ COMMITTED."
+ ],
+ "exemplo": "Uma consulta SELECT status FROM Orders WITH (NOLOCK) pode mostrar um pedido como Paid mesmo que a transação que o marcou faça ROLLBACK.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

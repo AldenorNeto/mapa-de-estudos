@@ -1,0 +1,21 @@
+{
+ "id": "rcommit",
+ "nome": "Read committed",
+ "pai": "isol",
+ "ordem": 2,
+ "lugar": "Read committed é um nível de isolamento intermediário e fica sob isolamento, com o RCSI como uma implementação dele.",
+ "patente": 5,
+ "motivo": "É o padrão de muitos bancos, então vale saber o que ele não protege.",
+ "frase": "A leitura só enxerga dados já confirmados.",
+ "explicacao": [
+  "READ COMMITTED garante que uma leitura nunca vê dados não confirmados, o que elimina dirty reads. Porém, cada instrução enxerga o último estado confirmado no momento em que roda, então a mesma consulta pode devolver valores diferentes dentro de uma transação. O nome significa apenas leia dados confirmados, nada mais.",
+  "No SQL Server tradicional, essa garantia é implementada com locks compartilhados, e a leitura pode esperar um escritor. Há uma variante com versionamento de linhas, o RCSI. Para muitos sistemas, READ COMMITTED é um bom padrão, mas ele não serve para lógica que lê o mesmo dado mais de uma vez."
+ ],
+ "exemplo": "Uma transação lê o saldo como 100, outra confirma 500, e uma segunda leitura da primeira transação já retorna 500.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

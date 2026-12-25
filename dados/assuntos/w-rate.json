@@ -1,0 +1,23 @@
+{
+ "id": "w-rate",
+ "nome": "Rate limiting",
+ "pai": "w-adm",
+ "ordem": 2,
+ "lugar": "É um mecanismo do controle de admissão, o que limita por cliente. O API Gateway costuma aplicá-lo, mas ele existe sem gateway.",
+ "patente": 5,
+ "motivo": "Protege contra abuso e custo, inclusive de modelos, e costuma vir pronto.",
+ "frase": "Rate limiting limita quantas requisições um cliente pode fazer em um intervalo de tempo.",
+ "explicacao": [
+  "Rate limiting controla o volume de requisições por cliente, IP, usuário, tenant ou endpoint, para proteger o backend de abuso e picos. Quando o limite estoura, o servidor responde 429, de preferência com Retry-After.",
+  "Os algoritmos mais usados são token bucket, que aceita rajadas dentro de uma reserva; leaky bucket, que dá saída constante; e sliding window, que mede com precisão uma janela deslizante. A escolha depende do padrão de tráfego.",
+  "Em sistemas distribuídos, a dica é combinar um limitador local com contador no Redis, ganhando baixa latência com consistência aproximada."
+ ],
+ "exemplo": "Um token bucket de 100 requisições por minuto com burst de 10 deixa o cliente fazer uma rajada curta e depois segue o ritmo.",
+ "valeConferir": "O exemplo de Lua só decrementa um contador e nunca repõe tokens, então não implementa de fato um token bucket.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ]
+ }
+}

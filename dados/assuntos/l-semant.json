@@ -1,0 +1,21 @@
+{
+ "id": "l-semant",
+ "nome": "Camada semântica",
+ "pai": "l-dados",
+ "ordem": 1,
+ "lugar": "É a camada que dá ao sistema o significado dos termos do negócio.",
+ "patente": 4,
+ "motivo": "Evita que cada consulta calcule um número diferente. Depende do negócio.",
+ "frase": "A camada semântica traduz termos de negócio em métricas e dimensões usáveis.",
+ "explicacao": [
+  "A camada semântica é a parte mais crítica desse tipo de sistema. Sem ela, a tradução de linguagem para SQL vira um caos, porque o modelo não sabe o que é uma métrica, qual fórmula usar nem em quais tabelas ela está. Seu objetivo é traduzir conceitos de negócio em estruturas que o modelo consiga usar.",
+  "Os componentes comuns são um modelo semântico canônico, que define métricas, dimensões e relações; um catálogo de métricas; a normalização de nomes de entidades; o schema linking, que mapeia termos da pergunta para tabelas e colunas; e uma matriz de campos obrigatórios por métrica. Ferramentas usadas nisso incluem Pydantic, especificações em YAML e camadas semânticas como a do dbt."
+ ],
+ "exemplo": "Qual setor teve o melhor OEE este mês vira métrica OEE, dimensão setor, período mês atual e agregação max.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "corr",
+ "nome": "Correlation ID",
+ "pai": "trac",
+ "ordem": 1,
+ "lugar": "Correlation ID é o antecessor do tracing e fica sob tracing, como o conceito que o tracing moderno generaliza.",
+ "patente": 5,
+ "motivo": "Detalhe pequeno que torna a investigação entre serviços possível.",
+ "frase": "Identificador que acompanha a requisição entre serviços.",
+ "explicacao": [
+  "Correlation ID é um identificador, como o requestId, que viaja junto com a requisição por todos os serviços que ela toca. Com ele é possível buscar nos logs de cada serviço e reconstruir parcialmente o fluxo, mesmo sem tracing.",
+  "O tracing moderno generaliza essa ideia com trace_id, span_id e parent_span_id. A consequência prática é que um correlation ID bem propagado já dá boa parte da visão de um trace, e serve como ponte entre logs antigos e um sistema de tracing novo."
+ ],
+ "exemplo": "Buscar requestId igual a 48374f94 nos logs da API, do serviço de pedidos e do serviço de pagamento mostra o caminho da mesma requisição.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

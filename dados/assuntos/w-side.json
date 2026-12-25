@@ -1,0 +1,25 @@
+{
+ "id": "w-side",
+ "nome": "Sidecar",
+ "pai": "w-proxy",
+ "ordem": 3,
+ "lugar": "É um proxy que roda ao lado de cada serviço.",
+ "patente": 3,
+ "motivo": "É peça de service mesh, só em ambientes grandes.",
+ "frase": "Proxy local que roda junto de cada serviço e cuida de rede, segurança e logs.",
+ "explicacao": [
+  "Sidecar é um proxy implantado junto do serviço, no mesmo pod ou container. O aplicativo fala com o sidecar, e o sidecar fala com a rede, o que deixa o código do serviço mais simples.",
+  "Ele implementa funções transversais como mTLS, retry, fallback e observabilidade, e é configurado por um control plane, como o Istio. Assim a mesma política vale para todos os serviços sem mudar cada um.",
+  "Quando muitos sidecars são coordenados, o conjunto recebe o nome de service mesh, que é tema de outro ramo. Em um pedido, o sidecar do chamador e o do chamado conversam por mTLS sem que a aplicação saiba."
+ ],
+ "exemplo": "O serviço de pedidos chama o de estoque pelo sidecar, que cifra a conexão e registra logs sem o código saber.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   11
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

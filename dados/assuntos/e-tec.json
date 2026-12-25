@@ -1,0 +1,23 @@
+{
+ "id": "e-tec",
+ "nome": "Perguntas técnicas",
+ "pai": "entr",
+ "ordem": 4,
+ "lugar": "Perguntas técnicas é uma parte de Entrevista de emprego, o bloco que testa conhecimento de desenvolvimento.",
+ "patente": 5,
+ "motivo": "Avaliam raciocínio, mas o conteúdo delas já está nos outros ramos do mapa.",
+ "frase": "Perguntas de conhecimento técnico, em que o entrevistador avalia o raciocínio, não a memória.",
+ "explicacao": [
+  "Nas perguntas técnicas, o entrevistador quer ver como a pessoa pensa antes de escrever código. Ele observa se ela considera o modelo de dados antes da interface, se entende concorrência e consistência, como organiza uma API, onde colocaria desempenho e como lida com falhas. A boa resposta mostra critérios e trade-offs, mais que uma lista de ferramentas.",
+  "Os temas mais cobrados em vagas de front-end que pedem visão fullstack incluem Vue e React, arquitetura de projeto, testes, integração com APIs, banco de dados, desempenho e infraestrutura. Em cada assunto, o que se avalia é o mesmo: clareza sobre o que escolher e por quê."
+ ],
+ "exemplo": "Quando perguntarem como organizar um projeto grande, a boa resposta separa o problema, define os limites e justifica a escolha.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

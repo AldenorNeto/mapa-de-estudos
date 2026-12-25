@@ -1,0 +1,23 @@
+{
+ "id": "s-cpe",
+ "nome": "CPE",
+ "pai": "s-ident",
+ "ordem": 2,
+ "lugar": "É um identificador de produto, no formato usado pelo NVD.",
+ "patente": 2,
+ "motivo": "É detalhe usado pelas bases de vulnerabilidade.",
+ "frase": "Identificador de produto usado pelas bases de vulnerabilidade.",
+ "explicacao": [
+  "CPE, ou Common Platform Enumeration, é um identificador usado principalmente no ecossistema de vulnerabilidades, como o NVD.",
+  "O formato começa por cpe:2.3 e segue com fornecedor, produto e versão."
+ ],
+ "exemplo": "O NVD usa o CPE para dizer quais versões de um produto uma falha atinge.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

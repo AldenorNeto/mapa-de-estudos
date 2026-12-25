@@ -1,0 +1,22 @@
+{
+ "id": "w-cmd",
+ "nome": "Command buffer",
+ "pai": "vulkan",
+ "ordem": 1,
+ "lugar": "É uma peça do Vulkan: a lista em que os comandos são gravados.",
+ "patente": 2,
+ "motivo": "É detalhe interno do Vulkan.",
+ "frase": "Lista em que a aplicação grava comandos antes de enviá-los à GPU.",
+ "explicacao": [
+  "No Vulkan, a aplicação não manda cada comando na hora. Ela grava os comandos em um command buffer, com bind de pipeline, bind de vertex buffer, bind de descriptors, draw, transição de imagem e cópia de recurso.",
+  "Esse modelo reduz as decisões implícitas que o driver tomaria em APIs antigas. Isso dá mais controle e previsibilidade, mas exige que o programador organize o envio."
+ ],
+ "exemplo": "A aplicação grava bind, draw e copy em um command buffer e o envia a uma graphics queue em um único lote.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

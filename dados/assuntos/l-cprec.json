@@ -1,0 +1,21 @@
+{
+ "id": "l-cprec",
+ "nome": "Precisão do contexto",
+ "pai": "l-ragas",
+ "ordem": 3,
+ "lugar": "Fica sob RAGAS porque é uma métrica de recuperação que depende também do reranker, e mede a ordem dos resultados.",
+ "patente": 4,
+ "motivo": "Aponta excesso de trecho inútil, uma das partes da avaliação.",
+ "frase": "Precisão do contexto verifica se os trechos úteis aparecem no topo da lista recuperada.",
+ "explicacao": [
+  "Precisão do contexto, em inglês context precision, pergunta se os chunks relevantes estão no topo do ranking. Ela avalia o retriever e o reranker juntos e penaliza quando trechos irrelevantes aparecem antes dos úteis. Assim, mede o ruído que chega ao LLM.",
+  "O cálculo usa a média das precisões nas posições em que há trecho relevante. Por exemplo, se os relevantes estão nas posições 1 e 3 de cinco trechos, a conta é (1/1 + 2/3) dividido por 2, que dá cerca de 0,83. Um valor baixo com recall alto indica que o reranker está fraco ou que o K está grande demais."
+ ],
+ "exemplo": "Com os trechos na ordem relevante, irrelevante, relevante, irrelevante e irrelevante, a precisão do contexto fica em cerca de 0,83.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

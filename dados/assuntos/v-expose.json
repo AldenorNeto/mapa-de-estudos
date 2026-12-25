@@ -1,0 +1,22 @@
+{
+ "id": "v-expose",
+ "nome": "defineExpose",
+ "pai": "v-comun",
+ "ordem": 5,
+ "lugar": "defineExpose é um recurso de comunicação entre componentes, usado quando o pai precisa de acesso direto a algo do filho.",
+ "patente": 2,
+ "motivo": "É recurso para exceções, que convém evitar.",
+ "frase": "Macro do Vue que escolhe quais membros internos um componente expõe ao pai.",
+ "explicacao": [
+  "Com script setup, um componente é fechado por padrão, e o pai não acessa seus métodos nem seu estado. O defineExpose declara explicitamente o que pode ser acessado por meio de uma referência de template. Assim, o componente mantém um contrato claro com quem o usa.",
+  "A boa prática é expor apenas o necessário, como um método de foco ou de reset, e nunca expor o estado bruto sem motivo. Isso aproxima o componente de um encapsulamento real, em que o interior pode mudar sem quebrar quem o utiliza."
+ ],
+ "exemplo": "Um campo de formulário expõe um método focar, que o pai chama por uma ref ao clicar em um botão de erro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

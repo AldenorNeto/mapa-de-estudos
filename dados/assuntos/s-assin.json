@@ -1,0 +1,22 @@
+{
+ "id": "s-assin",
+ "nome": "Assinatura digital",
+ "pai": "s-assim",
+ "ordem": 2,
+ "lugar": "Fica dentro de criptografia assimétrica porque usa o par de chaves para uma finalidade própria, a autenticidade, e não o sigilo.",
+ "patente": 3,
+ "motivo": "Prova origem de código e documentos, com ferramenta pronta.",
+ "frase": "Assinatura digital prova quem escreveu e que a mensagem não mudou, usando a chave privada.",
+ "explicacao": [
+  "A assinatura é feita sobre o hash da mensagem, não sobre o texto inteiro. O remetente calcula o hash, assina esse resumo com a chave privada e envia a mensagem junto com a assinatura. O receptor recalcula o hash e confere a assinatura com a chave pública do remetente.",
+  "Se as duas coisas batem, a mensagem veio de quem tem a chave privada correspondente e não foi alterada no caminho. Assim a assinatura entrega autenticidade e integridade ao mesmo tempo, algo que a cifragem sozinha não garante.",
+  "Assinar o hash é mais eficiente, porque a mensagem inteira não precisa passar pela operação assimétrica. A validade depende de confiar na chave pública, que deve vir de um certificado ou de outro mecanismo de confiança."
+ ],
+ "exemplo": "Com OpenSSL, o comando dgst com a opção de assinatura gera a assinatura de um arquivo, e o mesmo comando com verificação confere o resultado com a chave pública.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

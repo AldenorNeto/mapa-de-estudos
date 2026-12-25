@@ -1,0 +1,22 @@
+{
+ "id": "l-quando",
+ "nome": "Quando raciocinar",
+ "pai": "l-custo",
+ "ordem": 1,
+ "lugar": "Fica dentro de custo de raciocinar porque é a estratégia que decide quanto desse custo vale a pena pagar.",
+ "patente": 5,
+ "motivo": "É a regra prática para controlar esse custo, e cada modelo pede um ajuste.",
+ "frase": "Raciocinar só quando a tarefa pede, com gatilhos baseados em incerteza ou complexidade.",
+ "explicacao": [
+  "A decisão de quando raciocinar é o triggering adaptativo. O sistema ativa o raciocínio profundo só quando há sinais de necessidade, como alta entropia na distribuição de logits, divergência entre várias amostras, tipo de tarefa ou domínio de alto risco. Assim evita gastar tokens em perguntas triviais, e a latência fica mais previsível.",
+  "Esse controle é chamado de raciocínio elástico: a profundidade varia conforme a dificuldade percebida, e pode haver um orçamento de tempo ou de custo. O risco é um gatilho mal calibrado suprimir o raciocínio justamente onde ele seria necessário, então a regra de acionamento precisa ser estável e testada."
+ ],
+ "exemplo": "Uma pergunta de cadastro simples é respondida direto, e uma pergunta sobre cálculo de prazos com feriados ativa o raciocínio em etapas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

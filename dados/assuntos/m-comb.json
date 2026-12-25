@@ -1,0 +1,23 @@
+{
+ "id": "m-comb",
+ "nome": "Combinatória",
+ "pai": "m-disc",
+ "ordem": 2,
+ "lugar": "É a parte da matemática discreta que conta possibilidades.",
+ "patente": 2,
+ "motivo": "Ajuda a estimar quantidade de casos, com pouco uso.",
+ "frase": "Contagem de arranjos, permutações e escolhas, que mede possibilidades.",
+ "explicacao": [
+  "Combinatória conta possibilidades sem listar todas. Uma permutação é uma ordem de n elementos, e há n! delas. Um coeficiente binomial C(n, k) conta quantas formas existem de escolher k elementos entre n, sem importar a ordem.",
+  "Ferramentas como o princípio da casa dos pombos e a inclusão-exclusão permitem provar que algo existe ou calcular quantos casos se sobrepõem. Com isso, dá para estimar o custo de buscas exaustivas."
+ ],
+ "exemplo": "Com três letras A, B e C, há 3! = 6 ordens diferentes. Escolher 2 entre 5 dá C(5, 2) = 10 grupos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

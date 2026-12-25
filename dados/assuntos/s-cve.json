@@ -1,0 +1,23 @@
+{
+ "id": "s-cve",
+ "nome": "CVE",
+ "pai": "s-vuln",
+ "ordem": 1,
+ "lugar": "É o cadastro que dá um nome único a cada falha conhecida. A gestão depende dele para saber do que se fala.",
+ "patente": 3,
+ "motivo": "Basta saber ler o código e procurar a correção.",
+ "frase": "Código único que identifica uma falha conhecida em um produto real.",
+ "explicacao": [
+  "CVE é a identidade de uma falha concreta em um produto real, como a CVE-2021-44228, que é a Log4Shell. Com esse código, ferramentas e pessoas sabem que estão falando da mesma falha.",
+  "A triagem acompanha as bases públicas, como NVD e OSV, que publicam as CVEs, e cruza o código com o tipo de fraqueza (CWE), a gravidade (CVSS) e a informação de alcance."
+ ],
+ "exemplo": "CVE-2021-44228 é o registro da Log4Shell.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66
+  ],
+  "completado": true
+ }
+}

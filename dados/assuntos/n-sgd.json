@@ -1,0 +1,23 @@
+{
+ "id": "n-sgd",
+ "nome": "SGD",
+ "pai": "n-otim",
+ "ordem": 1,
+ "lugar": "É o otimizador básico, do qual os outros partem.",
+ "patente": 3,
+ "motivo": "É a base histórica dos otimizadores atuais.",
+ "frase": "Gradiente descendente que atualiza os pesos com um lote pequeno de exemplos.",
+ "explicacao": [
+  "SGD é a sigla de gradiente descendente estocástico, que atualiza os pesos com o gradiente calculado em um lote pequeno de exemplos. É mais barato que usar todos os dados a cada passo.",
+  "Cada passo é direto, mas pode oscilar quando a superfície de erro é uma ravina, com paredes íngremes dos dois lados. O momentum existe para reduzir essa oscilação."
+ ],
+ "exemplo": "Com 10 mil exemplos e lotes de 100, a rede é corrigida 100 vezes a cada passagem pelos dados.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

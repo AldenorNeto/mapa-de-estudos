@@ -1,0 +1,21 @@
+{
+ "id": "entrega",
+ "nome": "Garantias de entrega",
+ "pai": "msg",
+ "ordem": 2,
+ "lugar": "É uma propriedade da mensageria: quantas vezes e em que ordem a mensagem chega.",
+ "patente": 9,
+ "motivo": "Define se uma ação se perde ou se repete, o erro que mais custa caro quando há dinheiro ou agente envolvido.",
+ "frase": "Quantas vezes uma mensagem pode ser perdida ou repetida.",
+ "explicacao": [
+  "A garantia de entrega define se uma mensagem pode ser perdida ou duplicada. At-most-once tenta uma vez e aceita perda. At-least-once repete até haver confirmação e aceita duplicata. Exactly-once só existe dentro de uma fronteira bem definida, como as transações internas do Kafka.",
+  "Como a janela entre o commit no banco e o ACK no broker sempre existe, a escolha prática quase sempre é at-least-once com consumidor idempotente. Perder trabalho costuma ser pior do que executá-lo de novo. A consequência é que a garantia real vale para o efeito de negócio, e não para a mensagem em si."
+ ],
+ "exemplo": "Um pagamento consumido em at-least-once pode ser cobrado duas vezes se o consumidor não usar uma chave de idempotência no gateway.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "graf",
+ "nome": "Computação gráfica",
+ "pai": "comp",
+ "ordem": 5,
+ "lugar": "É uma área da computação, a que produz imagens a partir de dados.",
+ "patente": 2,
+ "motivo": "É outra carreira, interessante mas fora do foco.",
+ "frase": "Como transformar descrições de cenas em imagens.",
+ "explicacao": [
+  "A computação gráfica estuda como representar formas e transformá-las em imagem. Um objeto 3D começa como dados: pontos, triângulos e cores.",
+  "Duas partes aparecem nas suas anotações: criar a malha de triângulos e levar essa malha até os pixels da tela."
+ ],
+ "exemplo": "Um filme de animação calcula, para cada quadro, a cor de milhões de pixels.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "l-mem",
+ "nome": "Memória",
+ "pai": "l-anat",
+ "ordem": 3,
+ "lugar": "É uma das partes do agente, a que guarda o que já aconteceu.",
+ "patente": 5,
+ "motivo": "Importa em agentes de uso contínuo. A maioria funciona bem com pouco.",
+ "frase": "Memória guarda o que o agente precisa lembrar além do contexto imediato.",
+ "explicacao": [
+  "A memória do agente é o que sobrevive além da janela de contexto imediata. Sem ela, cada volta começa do zero, e o agente não sabe o que já tentou, quais preferências o usuário tem ou o que aprendeu em execuções anteriores. A memória se divide em camadas, com escopo e tempo de retenção diferentes.",
+  "As camadas são a de trabalho, de curto prazo, guardada no contexto; a episódica, o diário das ações; a semântica, com fatos e regras; e a procedural, com scripts e workflows validados. Cada camada tem um lugar de armazenamento próprio, como o contexto, um banco vetorial, um grafo de conhecimento ou um registro de ferramentas."
+ ],
+ "exemplo": "Um agente lembra que o usuário prefere respostas curtas, e essa preferência é lida em todas as conversas seguintes.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

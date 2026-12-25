@@ -1,0 +1,24 @@
+{
+ "id": "s-transi",
+ "nome": "Dependência transitiva",
+ "pai": "s-comp",
+ "ordem": 1,
+ "lugar": "É um tipo de dependência, a que chega por meio de outra.",
+ "patente": 3,
+ "motivo": "Explica por que uma falha entra sem você ter instalado nada.",
+ "frase": "Dependência transitiva é uma biblioteca trazida indiretamente, que pode propagar falhas em cascata.",
+ "explicacao": [
+  "Uma dependência transitiva é um pacote que entra no projeto porque outro pacote precisa dele. O desenvolvedor pode nunca tê-la escolhido nem lido seu código, mas ela executa com os mesmos privilégios que o restante da aplicação.",
+  "O efeito em cascata aparece quando uma falha em uma biblioteca base afeta todos os pacotes que dependem dela, e a atualização da direta pode não corrigir a transitiva. Por isso o inventário precisa mostrar o grafo completo, e não só a lista de primeiro nível.",
+  "Na prática, o controle inclui lockfiles para fixar versões, verificação de integridade pelo hash e análise de SCA sobre a árvore inteira. Um SBOM que traz as relações entre componentes mostra qual dependência direta puxa a vulnerável."
+ ],
+ "exemplo": "Um pacote de datas, usado pelo projeto por meio de outro pacote, tem uma falha; a correção só chega quando o pacote intermediário atualizar sua dependência.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

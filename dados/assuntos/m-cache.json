@@ -1,0 +1,25 @@
+{
+ "id": "m-cache",
+ "nome": "Cache de distâncias",
+ "pai": "w-cache",
+ "ordem": 2,
+ "lugar": "É um caso de cache, em que o resultado guardado é a distância entre dois objetos.",
+ "patente": 2,
+ "motivo": "É uma otimização pontual de jogos e simulações.",
+ "frase": "Guardar distâncias já calculadas para não refazer a mesma conta a cada quadro.",
+ "explicacao": [
+  "Cache de distâncias guarda o resultado de cada distância já calculada, em uma tabela de memoização indexada pelo par de agentes. A distância é simétrica, então o par (a, b) e o par (b, a) usam a mesma chave, e a conta só é feita na primeira vez.",
+  "A análise indica ganho de cálculo: sem cache, n agentes geram O(n^2) cálculos por quadro; com cache, cada distância é calculada uma única vez. O ganho é de redundância espacial e de tempo de processador, comum em simulações.",
+  "A técnica troca memória por tempo: a tabela ocupa espaço para acelerar as consultas repetidas."
+ ],
+ "exemplo": "Para 100 agentes, o par (3, 7) é calculado uma vez e reaproveitado nos quadros seguintes, sem repetir a raiz quadrada.",
+ "valeConferir": "Com cache, o custo cai para O(n) por quadro só se apenas n pares forem consultados; se todos os pares são consultados, continuam cerca de n^2 consultas, e 100 agentes geram 4950 pares distintos, não 9900.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

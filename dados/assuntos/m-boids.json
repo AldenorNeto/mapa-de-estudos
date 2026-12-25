@@ -1,0 +1,23 @@
+{
+ "id": "m-boids",
+ "nome": "Boids",
+ "pai": "m-comport",
+ "ordem": 1,
+ "lugar": "É um modelo de movimento em grupo.",
+ "patente": 1,
+ "motivo": "É simulação bonita e curiosa, sem uso no foco.",
+ "frase": "Modelo de grupos em que cada agente segue três regras de vizinhança, sem líder.",
+ "explicacao": [
+  "O algoritmo boids, criado por Craig Reynolds em 1986, simula cardumes e bandos de pássaros. Cada agente segue três regras: separação, para não colidir com os vizinhos próximos; alinhamento, para seguir a direção média do grupo; e coesão, para ficar perto do centro do grupo.",
+  "Nenhuma regra é global. Cada agente vê apenas os vizinhos próximos, e o padrão de grupo surge sozinho. Por isso o modelo é usado em jogos para dar vida a multidões de animais e inimigos."
+ ],
+ "exemplo": "Um pássaro que se aproxima demais de outro se afasta, copia a direção média dos vizinhos e se aproxima do centro do bando.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

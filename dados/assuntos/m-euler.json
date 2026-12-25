@@ -1,0 +1,23 @@
+{
+ "id": "m-euler",
+ "nome": "Exponencial natural",
+ "pai": "m-func",
+ "ordem": 1,
+ "lugar": "É uma função específica, a exponencial de base e.",
+ "patente": 2,
+ "motivo": "É peça de outras funções, como sigmoide e softmax.",
+ "frase": "Função e^x, a única exponencial cuja derivada é ela mesma.",
+ "explicacao": [
+  "O número de Euler, e, vale cerca de 2,71828. A função e^x é a única exponencial cuja derivada é ela mesma: d/dx e^x = e^x. Isso deixa os gradientes simples de calcular em redes neurais.",
+  "Outra propriedade é que e^(a+b) = e^a * e^b: somas no expoente viram produtos. Essa identidade ajuda em probabilidades e em razões de chances, que se multiplicam.",
+  "A exponencial natural é a base dos logaritmos naturais, que aparecem nas medidas de chance (odds) e de entropia."
+ ],
+ "exemplo": "e^2 * e^3 = e^5, que vale cerca de 148,4.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

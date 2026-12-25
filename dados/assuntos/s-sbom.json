@@ -1,0 +1,23 @@
+{
+ "id": "s-sbom",
+ "nome": "SBOM",
+ "pai": "s-supply",
+ "ordem": 3,
+ "lugar": "É a lista das peças que vieram pela cadeia.",
+ "patente": 3,
+ "motivo": "É inventário gerado por ferramenta, exigido em alguns contratos.",
+ "frase": "SBOM é a lista de ingredientes formal do software, com componentes diretos e transitivos.",
+ "explicacao": [
+  "SBOM, sigla de Software Bill of Materials, é um inventário estruturado dos componentes de um software, incluindo dependências diretas e, quando possível, transitivas. Ela registra nome, versão, fornecedor, licença, hash e relações de dependência.",
+  "Ela serve para transparência, rastreabilidade, compliance e resposta a incidentes, porque permite descobrir rapidamente quais sistemas usam uma biblioteca em determinada versão. O primeiro passo é saber o que existe, antes de analisar o risco.",
+  "Existem dois formatos principais, CycloneDX e SPDX, tratados nos subtemas. Uma SBOM é um retrato do momento em que foi gerada, e por isso precisa ser atualizada a cada build."
+ ],
+ "exemplo": "A SBOM de uma aplicação mostra que ela usa a versão 4.17.21 da biblioteca lodash, identificada como pkg:npm/lodash@4.17.21.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "w-adm",
+ "nome": "Controle de admissão",
+ "pai": "conter",
+ "ordem": 4,
+ "lugar": "É uma forma de contenção na entrada: decide quem passa quando a carga é maior que a capacidade.",
+ "patente": 5,
+ "motivo": "Decidir quem entra protege o sistema lotado, preocupação de quem já tem escala.",
+ "frase": "Controle de admissão decide quais requisições entram quando o sistema está sobrecarregado.",
+ "explicacao": [
+  "Admission control é a camada que decide, antes do processamento, quais requisições entram. Quando o sistema chega perto do limite, prefere recusar pedidos menos importantes a deixar tudo lento.",
+  "Os mecanismos são filas com prioridade, como critical para pagamentos, standard para busca e low para analytics; load shedding, que rejeita tráfego não crítico quando a latência p99 passa de 1 segundo ou a fila passa de 1000 itens; e backpressure, que avisa o cliente com 429 ou UNAVAILABLE.",
+  "A boa prática é definir os limites antes de precisar e sinalizar isso com clareza, para que o cliente possa tentar de novo depois."
+ ],
+ "exemplo": "Com a fila acima de 1000 itens, um pedido de analytics recebe 503, mas um pagamento continua entrando.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ]
+ }
+}

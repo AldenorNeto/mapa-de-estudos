@@ -1,0 +1,22 @@
+{
+ "id": "anom",
+ "nome": "Anomalias",
+ "pai": "trans",
+ "ordem": 1,
+ "lugar": "Anomalias são o motivo de existirem níveis de isolamento, por isso ficam sob transações, como a lista de erros que o isolamento tenta evitar.",
+ "patente": 8,
+ "motivo": "Reconhecer a anomalia é o que permite achar um defeito que só aparece com muita gente usando.",
+ "frase": "Erros observáveis quando transações se misturam no tempo.",
+ "explicacao": [
+  "Anomalias são os problemas concretos que aparecem quando duas transações rodam ao mesmo tempo sem isolamento suficiente. Elas se dividem em anomalias de leitura, em que uma transação enxerga dados alterados por outra, e anomalias de escrita, em que atualizações se atropelam ou se contradizem.",
+  "Eliminar as anomalias de leitura não basta. Uma transação pode ler apenas dados confirmados e mesmo assim decidir errado, como no caso de write skew, em que duas decisões corretas isoladamente quebram uma regra global. Por isso a classificação separa o que é lido do que é escrito."
+ ],
+ "exemplo": "Dois caixas leem o mesmo saldo de 100, cada um grava um novo valor, e um dos ajustes desaparece sem erro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ }
+}

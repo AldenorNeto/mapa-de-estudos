@@ -1,0 +1,23 @@
+{
+ "id": "s-ssrf",
+ "nome": "SSRF",
+ "pai": "s-pedido",
+ "ordem": 2,
+ "lugar": "Fica dentro de requisição forjada porque o pedido parte do servidor, e não do navegador, mas o princípio de pedido induzido é o mesmo.",
+ "patente": 4,
+ "motivo": "Preocupa em nuvem e em agentes que abrem links, mas é um caso específico.",
+ "frase": "SSRF faz o servidor buscar endereços escolhidos pelo atacante, inclusive redes internas e metadados.",
+ "explicacao": [
+  "Server-side request forgery acontece quando uma funcionalidade do servidor, como buscar uma imagem por URL, aceita um endereço controlado pelo atacante. O servidor faz a requisição com a própria rede, então alcança destinos que o atacante não alcançaria diretamente.",
+  "Os alvos típicos são IPs internos, painéis administrativos e o serviço de metadados da nuvem, como o endereço 169.254.169.254. Ao ler metadados, o atacante pode obter informações e credenciais do ambiente. Isso aparece como metadata leak e pivô interno.",
+  "As defesas são lista de domínios ou IPs permitidos, validação de URLs externas, bloqueio de faixas privadas RFC1918 e, na nuvem, regras de rede que bloqueiem o metadado. Validar só o texto não basta, porque redirecionamentos e resolução de DNS podem enganar a checagem."
+ ],
+ "exemplo": "Um recurso que baixa a miniatura de um link pode ser usado para buscar um endereço interno do servidor, o que uma lista de destinos permitidos impede.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

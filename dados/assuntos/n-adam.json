@@ -1,0 +1,22 @@
+{
+ "id": "n-adam",
+ "nome": "Adam",
+ "pai": "n-otim",
+ "ordem": 2,
+ "lugar": "É um otimizador que ajusta o tamanho do passo de cada peso.",
+ "patente": 4,
+ "motivo": "É o otimizador mais comum. Usar é fácil, e raramente se ajusta.",
+ "frase": "Otimizador que ajusta o tamanho do passo de cada peso.",
+ "explicacao": [
+  "O Adam combina duas médias do gradiente: a primeira, que funciona como momentum, e a segunda, que mede quanto o gradiente variou recentemente.",
+  "Quando o gradiente oscila muito, o passo daquele peso fica menor, o que evita saltos em regiões instáveis. Pesos com gradiente estável andam mais."
+ ],
+ "exemplo": "Dois pesos com o mesmo gradiente médio recebem passos diferentes se um deles oscila mais que o outro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true
+ }
+}

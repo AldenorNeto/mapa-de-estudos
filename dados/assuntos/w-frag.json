@@ -1,0 +1,22 @@
+{
+ "id": "w-frag",
+ "nome": "DocumentFragment",
+ "pai": "w-js",
+ "ordem": 2,
+ "lugar": "Fica dentro de JavaScript no navegador porque é a técnica de montagem em lote que evita travamento.",
+ "patente": 2,
+ "motivo": "Os frameworks já evitam esse trabalho manual.",
+ "frase": "DocumentFragment monta vários elementos em memória e só então os insere na página.",
+ "explicacao": [
+  "DocumentFragment é um container leve, em memória, que funciona como um mini DOM temporário. Você cria vários elementos dentro dele e só depois o anexa ao DOM real, de uma vez.",
+  "Isso evita reflows e repaints sucessivos, porque cada inserção direta no DOM real pode obrigar o navegador a recalcular o layout. Com o fragmento, o custo de renderização acontece uma vez, na hora do anexo.",
+  "A função createTimelineElement, que é de aplicação e não nativa, costuma ser chamada várias vezes para preencher o fragmento antes de ele entrar na página."
+ ],
+ "exemplo": "Anexar mil itens com appendChild em um loop força mil atualizações; anexar um fragmento com os mil itens força uma só.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7
+  ]
+ }
+}

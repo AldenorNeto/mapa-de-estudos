@@ -1,0 +1,21 @@
+{
+ "id": "phantom",
+ "nome": "Phantom read",
+ "pai": "leitura",
+ "ordem": 3,
+ "lugar": "Phantom read é a terceira anomalia de leitura e fica sob leitura, porque trata da mudança no conjunto de linhas e não de uma linha isolada.",
+ "patente": 5,
+ "motivo": "Importa em regras que contam linhas, um caso mais específico.",
+ "frase": "A mesma consulta passa a devolver linhas novas.",
+ "explicacao": [
+  "Phantom read acontece quando uma transação refaz uma consulta com uma condição e encontra linhas que antes não existiam, porque outra transação inseriu ou removeu dados que atendem àquela condição. Nenhuma linha antiga precisou mudar: o que muda é o conjunto de resultados.",
+  "A diferença para non-repeatable read é o alvo da mudança, que é o conjunto e não uma linha. Por isso proteger as linhas já lidas não basta. Para evitar o fenômeno é preciso proteger a condição da consulta, o que leva ao nível SERIALIZABLE. Algumas implementações, como o REPEATABLE READ do PostgreSQL, já impedem esse caso por causa do snapshot."
+ ],
+ "exemplo": "A consulta de pedidos com total acima de 1000 retorna os pedidos 10 e 20; depois que um pedido 30 de 2000 é inserido e confirmado, a mesma consulta passa a retornar três pedidos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m-quad",
+ "nome": "Quadtree",
+ "pai": "m-espaco",
+ "ordem": 1,
+ "lugar": "É a estrutura que divide o espaço em regiões, para a busca olhar só o que está perto.",
+ "patente": 2,
+ "motivo": "É estrutura de nicho para busca no espaço.",
+ "frase": "Árvores que dividem o espaço em regiões para buscar e testar colisões mais rápido.",
+ "explicacao": [
+  "Quadtrees dividem o espaço 2D em quatro quadrantes, e octrees dividem o espaço 3D em oito. Uma região que tem muitos objetos é subdividida de novo, e uma região vazia não precisa ser visitada. A busca fica restrita às regiões relevantes.",
+  "Assim, buscas e testes de colisão deixam de comparar todos os pares e passam a comparar só os objetos de regiões vizinhas. O custo cai bastante quando os objetos estão espalhados."
+ ],
+ "exemplo": "Um quadrante com 100 objetos é dividido em quatro, e cada parte fica com cerca de 25 objetos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

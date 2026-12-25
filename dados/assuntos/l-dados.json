@@ -1,0 +1,23 @@
+{
+ "id": "l-dados",
+ "nome": "Conversar com dados",
+ "pai": "llm",
+ "ordem": 4,
+ "lugar": "É um tipo de sistema com LLM, o que responde consultando um banco.",
+ "patente": 4,
+ "motivo": "É um uso concreto e procurado, embora seja uma aplicação entre muitas.",
+ "frase": "Conversar com dados é perguntar em linguagem natural e receber consultas, análises e relatórios.",
+ "explicacao": [
+  "Conversar com dados é o ramo em que o usuário faz perguntas em linguagem natural e o sistema traduz a pergunta em consultas, análises e relatórios. Um agente de dados combina um tradutor de linguagem para SQL, uma camada semântica que define métricas e relações e uma forma de executar e checar o resultado. Esse tipo de sistema já é um padrão relativamente consolidado.",
+  "O BI tradicional serve de contraste. Um painel clássico é fixo, feito por um engenheiro e um analista, e só responde às perguntas previstas. Um agente explorador escreve o SQL, gera o gráfico e trata exceções nos dados, com resposta em segundos ou minutos, ao custo de exigir controles de segurança e de validação."
+ ],
+ "exemplo": "Pergunta sobre qual setor teve o melhor indicador no mês: o agente gera a consulta, executa e devolve a tabela com o gráfico.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43,
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

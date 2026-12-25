@@ -1,0 +1,21 @@
+{
+ "id": "sinc",
+ "nome": "Sincronização",
+ "pai": "cod",
+ "ordem": 1,
+ "lugar": "É uma das formas de lidar com a concorrência: controlar quem mexe em um dado por vez.",
+ "patente": 7,
+ "motivo": "Escolher mal a trava gera dado errado ou sistema travado. É base para revisar código concorrente.",
+ "frase": "Controlar o acesso de threads a um mesmo recurso.",
+ "explicacao": [
+  "Sincronização é o conjunto de técnicas que garante que só uma thread, ou um número limitado delas, acesse um recurso por vez. As ferramentas principais são mutex, semáforo e RWLock. Cada uma troca paralelismo por segurança de um jeito diferente.",
+  "Além delas, operações atômicas, como compare-and-swap, executam de forma indivisível e servem de base para estruturas lock-free. Mutex e semáforo usam bloqueio explícito, e as operações atômicas evitam o bloqueio. A consequência prática é que um lock mal dimensionado vira gargalo, e a escolha depende de quantas operações competem pelo recurso."
+ ],
+ "exemplo": "Um semáforo com N permissões limita um pool de conexões a N acessos simultâneos, enquanto um mutex deixa apenas um acesso por vez.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ]
+ }
+}

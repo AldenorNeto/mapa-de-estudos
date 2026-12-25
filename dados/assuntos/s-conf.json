@@ -1,0 +1,22 @@
+{
+ "id": "s-conf",
+ "nome": "Cifragem com chave pública",
+ "pai": "s-assim",
+ "ordem": 1,
+ "lugar": "É um dos usos do par de chaves: cifrar com a pública para só a privada abrir.",
+ "patente": 3,
+ "motivo": "É um uso da criptografia assimétrica, feito por biblioteca.",
+ "frase": "Cifrar com a chave pública do destinatário, para só ele conseguir ler.",
+ "explicacao": [
+  "Confidencialidade significa que o conteúdo fica protegido contra leitura por quem não tem a chave. Na criptografia assimétrica, isso se obtém cifrando com a chave pública do destinatário, já que só a chave privada correspondente consegue decifrar.",
+  "A propriedade vale apenas para quem tem a chave privada. Quem tem somente a pública consegue cifrar para o dono, mas não consegue ler mensagens que o dono enviou. Isso separa claramente quem escreve de quem lê.",
+  "Na prática, a confidencialidade depende de proteger a chave privada, porque, se ela vazar, todo o conteúdo cifrado com a chave pública fica exposto. Por isso o recomendado é guardá-la em HSM, TPM ou cofre de chaves."
+ ],
+ "exemplo": "Bob envia a Alice uma mensagem cifrada com a chave pública dela, e apenas Alice consegue lê-la.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

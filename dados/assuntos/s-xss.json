@@ -1,0 +1,24 @@
+{
+ "id": "s-xss",
+ "nome": "XSS",
+ "pai": "s-inj",
+ "ordem": 2,
+ "lugar": "Fica dentro de injeção porque o script injetado é uma entrada que vira comando, só que executado no cliente.",
+ "patente": 4,
+ "motivo": "Continua comum na web, embora os frameworks protejam boa parte.",
+ "frase": "XSS injeta script que roda no navegador da vítima, roubando sessão ou alterando a página.",
+ "explicacao": [
+  "Cross-site scripting, ou XSS, acontece quando a aplicação devolve ao navegador uma entrada sem escape, e o script injetado roda com os privilégios da página. Pode ser refletido, na própria resposta; persistente, guardado no banco; ou baseado em DOM, no código do cliente.",
+  "Os efeitos são roubo de sessão, phishing interno, redirecionamentos e defacement. O XSS costuma servir de ponto de partida para um CSRF posterior, porque o script já age com a sessão da vítima.",
+  "A mitigação combina escapar a saída conforme o contexto, usar uma Content Security Policy, a CSP Level 3, e validar a entrada. Frameworks modernos já escapam por padrão, mas o uso de innerHTML e de dados não confiáveis continua sendo um risco."
+ ],
+ "exemplo": "Um comentário com um trecho de script é salvo no banco e, ao ser exibido sem escape, roda no navegador de quem abre a página.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "m-ajuste",
+ "nome": "Função de fitness",
+ "pai": "evo",
+ "ordem": 3,
+ "lugar": "É a nota que decide quem sobrevive em um método evolutivo. Suas métricas foram pensadas para isso, e não para otimização em geral.",
+ "patente": 3,
+ "motivo": "É o equivalente da recompensa na evolução, útil só ali.",
+ "frase": "Nota que mede o quão bom é cada agente e decide quem passa adiante.",
+ "explicacao": [
+  "Em um método evolutivo, a função de fitness dá uma nota a cada agente, e a nota decide quem segue para a próxima geração. Essa nota costuma somar métricas de naturezas diferentes, como distância, tempo e contagem, e a escala maior domina a soma. O ajuste de métricas coloca todas na mesma escala, e com isso o peso de cada uma passa a refletir sua importância. Assim a soma fica justa.",
+  "Os passos típicos são normalização estatística, limites que evitam valores extremos, escala exponencial para penalidades que crescem com a experiência, e ajuste pela média da população."
+ ],
+ "exemplo": "Distância em metros, com valores até 1000, e entregas, com valores até 50, só podem ser somadas depois de normalizadas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

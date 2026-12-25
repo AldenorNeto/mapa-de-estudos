@@ -1,0 +1,23 @@
+{
+ "id": "l-prod",
+ "nome": "Agente em produção",
+ "pai": "l-agente",
+ "ordem": 3,
+ "lugar": "Fica dentro de agentes porque é o conjunto de cuidados que separa um agente de teste de um sistema em uso.",
+ "patente": 9,
+ "motivo": "Fazer uma demonstração é fácil. Operar com segurança e controle é a parte valiosa.",
+ "frase": "Levar um agente à produção exige execução durável, avaliação, permissões e supervisão humana.",
+ "explicacao": [
+  "Um agente em produção vai além do protótipo. O assunto se organiza em quatro frentes: execução durável, com checkpoints e retomada; avaliação, com evals e métricas de trajetória; permissões, com menor privilégio e aprovação; e supervisão humana, que intervém em pontos de risco. Cada frente aparece nos subtópicos a seguir.",
+  "Também entram os motores de infraestrutura: workers, filas, agendamento, execução distribuída, limitação de taxa, cache, roteamento de modelo e controle de orçamento. Como o agente é caro e seu comportamento varia de uma execução para outra, essas peças transformam uma demonstração num serviço confiável."
+ ],
+ "exemplo": "Um agente que roda à noite grava checkpoints a cada etapa e, se a fila reiniciar, retoma da última etapa concluída.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

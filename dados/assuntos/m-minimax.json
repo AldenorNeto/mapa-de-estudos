@@ -1,0 +1,23 @@
+{
+ "id": "m-minimax",
+ "nome": "Minimax",
+ "pai": "m-jogo",
+ "ordem": 1,
+ "lugar": "É uma regra de decisão da teoria dos jogos, para dois adversários em que um ganha o que o outro perde.",
+ "patente": 1,
+ "motivo": "É algoritmo de jogos de tabuleiro, bom só por curiosidade.",
+ "frase": "Algoritmo que escolhe a melhor jogada supondo que o adversário também jogue bem.",
+ "explicacao": [
+  "Minimax decide jogadas em jogos de duas pessoas, como xadrez e damas. Ele supõe que cada lado escolhe a jogada que mais o favorece, e percorre a árvore de possibilidades para escolher o movimento de melhor resultado garantido.",
+  "A poda alfa-beta descarta ramos da árvore que não podem mudar a decisão final, o que reduz muito o número de posições avaliadas. Por isso a técnica é viável em jogos de tabuleiro, mesmo com muitas jogadas possíveis."
+ ],
+ "exemplo": "No jogo da velha, o minimax percorre as jogadas possíveis e encontra a que leva a empate ou vitória garantida.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

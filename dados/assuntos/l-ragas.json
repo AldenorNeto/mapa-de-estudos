@@ -1,0 +1,21 @@
+{
+ "id": "l-ragas",
+ "nome": "RAGAS",
+ "pai": "l-aval",
+ "ordem": 2,
+ "lugar": "Fica sob avaliação do RAG porque é a biblioteca que aplica essas métricas ao pipeline completo.",
+ "patente": 5,
+ "motivo": "Organiza o que medir no RAG. O conceito vale mais que a ferramenta.",
+ "frase": "RAGAS avalia o RAG em quatro métricas, cada uma ligada a um componente.",
+ "explicacao": [
+  "RAGAS é uma biblioteca de avaliação de RAG que mede o sistema com quatro métricas: fidelidade, relevância da resposta, precisão do contexto e recall do contexto. Cada uma responde a uma pergunta diferente, e juntas indicam onde está a falha.",
+  "Para calcular, o RAGAS precisa de pergunta, resposta gerada, contextos recuperados e ground truth, que é a resposta correta esperada. O ground truth é o gargalo, porque é caro de produzir. Uma saída é a rotulagem humana, boa para um conjunto fixo de cerca de 100 a 200 perguntas, ou a geração sintética, em que um LLM cria perguntas a partir dos próprios documentos."
+ ],
+ "exemplo": "Com quatro métricas num conjunto de teste, o resultado pode ser fidelidade 0,82, relevância 0,91, precisão do contexto 0,78 e recall 0,65.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

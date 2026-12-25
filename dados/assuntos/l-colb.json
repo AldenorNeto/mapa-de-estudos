@@ -1,0 +1,22 @@
+{
+ "id": "l-colb",
+ "nome": "ColBERT",
+ "pai": "l-rer",
+ "ordem": 2,
+ "lugar": "É outro modelo usado para reordenar, mais leve que o cross-encoder.",
+ "patente": 3,
+ "motivo": "É meio-termo entre rapidez e precisão, menos adotado.",
+ "frase": "ColBERT compara pergunta e documento token a token, sem um único vetor.",
+ "explicacao": [
+  "ColBERT, da família late interaction, guarda vários vetores por documento, um por token. Para cada token da pergunta, o sistema procura o melhor casamento entre os tokens do documento, e o score final é a soma desses melhores casamentos. A fórmula simplificada é score = soma, sobre os tokens da pergunta, do máximo de similaridade com os tokens do documento.",
+  "Ele fica entre o bi-encoder e o cross-encoder: há interação parcial, com custo intermediário, sem a atenção total de cada par. A contrapartida é memória alta, porque cada documento ocupa muitos vetores, e mais complexidade de infraestrutura. Em alguns casos ele substitui o bi-encoder e até dispensa o reranker."
+ ],
+ "exemplo": "A palavra cafeína da pergunta encontra o melhor casamento com cafeína no documento, e a soma de todos os melhores casamentos forma o score.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   54
+  ],
+  "exemploDaIA": true
+ }
+}

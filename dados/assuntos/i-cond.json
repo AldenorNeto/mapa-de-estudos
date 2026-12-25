@@ -1,0 +1,22 @@
+{
+ "id": "i-cond",
+ "nome": "Condicionais",
+ "pai": "i-orac",
+ "ordem": 3,
+ "lugar": "Condicional é um tipo de oração, por isso faz parte de Orações.",
+ "patente": 2,
+ "motivo": "Ajuda a falar de hipóteses, com poucas formas.",
+ "frase": "Oração com if que mostra uma condição e a consequência dela.",
+ "explicacao": [
+  "Condicionais ligam uma condição, marcada por if, a uma consequência. Na forma mais comum, usa-se o presente na condição e will ou presente na consequência, como em If it fails, that's on you, que significa se falhar, a responsabilidade é sua. A consequência pode ser dramática ou informal, como na expressão I'm doomed, que significa tô ferrado.",
+  "A condição também pode ser reduzida, sem if, como em Configured incorrectly, the system may crash, que significa configurado de forma errada, o sistema pode travar."
+ ],
+ "exemplo": "If she finds out about it, I'm doomed. (Se ela descobrir, tô ferrado.)",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "completado": true
+ }
+}

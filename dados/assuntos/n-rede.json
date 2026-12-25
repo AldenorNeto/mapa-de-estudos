@@ -1,0 +1,23 @@
+{
+ "id": "n-rede",
+ "nome": "Redes neurais",
+ "pai": "neu",
+ "ordem": 2,
+ "lugar": "É uma família de modelos do aprendizado de máquina.",
+ "patente": 5,
+ "motivo": "É a base para entender os modelos atuais, sem precisar montar uma à mão.",
+ "frase": "Modelo formado por neurônios artificiais organizados em camadas que transformam entradas em saídas.",
+ "explicacao": [
+  "Uma rede neural é um modelo matemático inspirado de forma livre no cérebro. Ela recebe valores de entrada, como pixels ou sensores, e produz uma saída, como uma classe ou um número. Entre as duas pontas existem camadas de neurônios que combinam os valores e os passam adiante.",
+  "O funcionamento tem duas fases. No forward pass, ou propagação direta, os dados atravessam a rede e geram uma previsão. No backward pass, ou backpropagation, o erro dessa previsão volta pela rede e cada peso recebe uma correção calculada pelo gradiente, que indica em que direção mexer o valor para o erro diminuir.",
+  "O que a rede aprende fica guardado nos pesos e nos biases. Treinar é ajustar esses números até que as previsões fiquem próximas do esperado."
+ ],
+ "exemplo": "Uma rede que separa fotos de gatos e cachorros recebe os pixels na entrada e devolve duas probabilidades na saída.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "completado": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "l-tree",
+ "nome": "CoT estruturado",
+ "pai": "l-cot",
+ "ordem": 3,
+ "lugar": "Fica sob chain-of-thought porque é uma extensão dele, em que a linha de passos vira uma estrutura de busca.",
+ "patente": 3,
+ "motivo": "É caro e mais comum em pesquisa.",
+ "frase": "CoT estruturado organiza o raciocínio em árvore ou grafo, com ramos e poda.",
+ "explicacao": [
+  "No CoT estruturado, o raciocínio deixa de ser uma linha e vira uma árvore: o modelo gera vários caminhos, avalia cada um e poda os piores. Tree-of-Thought faz isso com busca e poda heurística. Graph-of-Thought vai além, porque permite reutilizar nós intermediários, em vez de seguir ramos isolados.",
+  "Também existe o CoT hierárquico, que separa o raciocínio de alto nível, com metas e planos, do raciocínio de baixo nível, com detalhes operacionais. A vantagem é explorar mais alternativas em problemas complexos. A desvantagem é o custo, que cresce com o número de ramos, e a necessidade de um critério de poda confiável."
+ ],
+ "exemplo": "Para um plano de projeto, o modelo gera três abordagens, avalia o prazo de cada uma e descarta as duas com maior risco.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

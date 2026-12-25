@@ -1,0 +1,23 @@
+{
+ "id": "lock",
+ "nome": "Locking",
+ "pai": "mec",
+ "ordem": 1,
+ "lugar": "É um dos mecanismos de controle de concorrência, o que faz os outros esperarem.",
+ "patente": 6,
+ "motivo": "Está por trás de esperas e deadlocks que aparecem em qualquer banco sob carga.",
+ "frase": "Bloquear um dado para que só uma transação o altere por vez.",
+ "explicacao": [
+  "Locking é o mecanismo em que a transação marca o dado com um lock antes de usá-lo. Um lock compartilhado (S) permite várias leituras ao mesmo tempo, e um lock exclusivo (X) bloqueia outras leituras e escritas. Quando dois locks são incompatíveis, a transação que chega depois espera.",
+  "Em bancos relacionais, os locks existem em várias granularidades, de linha a tabela, e usam intention locks para sinalizar o que está sendo feito em níveis mais finos. Por consequência, um ALTER pode ficar esperando uma transação longa que mantém locks de leitura. Quem vê um ALTER travado deve procurar transações abertas que seguram esses locks."
+ ],
+ "exemplo": "Uma sessão faz um SELECT longo e mantém locks de leitura; outra sessão tenta um ALTER TABLE e fica bloqueada até a primeira terminar.",
+ "valeConferir": "A tabela de compatibilidade de locks marca Sch-S como incompatível com X e com IX, mas o próprio texto diz que Sch-S só impede DDL; essa contradição merece conferência antes de usar a tabela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19,
+   46
+  ]
+ }
+}

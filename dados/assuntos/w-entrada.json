@@ -1,0 +1,23 @@
+{
+ "id": "w-entrada",
+ "nome": "Intermediários de rede",
+ "pai": "redes",
+ "ordem": 1,
+ "lugar": "São os componentes de rede que ficam no caminho entre quem pede e quem responde.",
+ "patente": 5,
+ "motivo": "Ajudam a entender o caminho do pedido, mas costumam vir prontos da nuvem.",
+ "frase": "Componentes que recebem, filtram e encaminham o tráfego entre quem pede e quem responde.",
+ "explicacao": [
+  "Em sistemas de grande escala, o ponto de entrada é o mais crítico. A requisição não vai direto ao servidor: passa pela borda, pelo balanceador, pelo API gateway, pelo controle de admissão e pelo service mesh antes de chegar à aplicação.",
+  "Cada camada tem uma função: proteger, filtrar, priorizar, rotear, limitar, observar e responder. Por isso o caminho é hierárquico e defensivo, e cada camada tem redundância e fallbacks.",
+  "O objetivo é manter disponibilidade, latência aceitável e segurança mesmo sob ataque, pico ou falha em cascata. A borda, o proxy, o balanceador, o API gateway e o service mesh são os principais."
+ ],
+ "exemplo": "O tráfego segue a ordem borda, load balancer, API gateway, admission control, service mesh e, por fim, a aplicação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   11
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "w-entrega",
+ "nome": "Entrega de software",
+ "pai": "eng",
+ "ordem": 5,
+ "lugar": "É a parte da engenharia de software que leva o código até quem usa.",
+ "patente": 6,
+ "motivo": "Entregar pequeno e com volta segura ganha peso quando se produz código mais rápido.",
+ "frase": "Entrega de software leva código do repositório à produção com risco e tempo baixos.",
+ "explicacao": [
+  "Entrega contínua reduz o risco e o tempo entre escrever código e vê-lo funcionando em produção. Para isso existe uma progressão de práticas: integração contínua, entrega contínua e, no passo final, deployment contínuo, sem decisão humana.",
+  "Times que dominam essa progressão fazem deploys várias vezes por dia com baixa taxa de falha. O livro Accelerate, de Forsgren, Humble e Kim, mediu isso e criou as métricas DORA, que cobrem frequência, lead time, taxa de falha e tempo de restauração.",
+  "O caminho tem integração e entrega contínuas, um pipeline com portões, estratégias de deploy que trocam a versão sem derrubar o sistema e métricas que dizem se a entrega está saudável."
+ ],
+ "exemplo": "Um commit que passa em lint e testes segue para o staging e, depois da aprovação, para produção.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ]
+ }
+}

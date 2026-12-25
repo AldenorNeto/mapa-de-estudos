@@ -1,0 +1,24 @@
+{
+ "id": "s-inj",
+ "nome": "Injeção",
+ "pai": "s-ataq",
+ "ordem": 1,
+ "lugar": "Fica dentro de ataques porque é a família de falhas em que a entrada controla a execução, e SQL, XSS e comando são seus casos concretos.",
+ "patente": 7,
+ "motivo": "É uma das falhas mais exploradas, e prompt injection é a versão dela para IA.",
+ "frase": "Injeção acontece quando uma entrada não confiável é interpretada como comando ou consulta.",
+ "explicacao": [
+  "Injeção é a categoria em que dados controlados por quem ataca passam a ser lidos como parte de um comando. O servidor monta uma consulta ou um comando juntando texto fixo e entrada do usuário, e a entrada consegue mudar a estrutura do que é executado.",
+  "O tema reúne várias formas: SQL injection no banco, XSS no navegador, injeção de comando no sistema operacional e injeção de parser, como XXE. Em todas, a causa é a mesma: a fronteira entre dado e instrução não é mantida.",
+  "A defesa é separar dado de instrução, com consultas parametrizadas, ORM, escape de saída e validação de entrada, além de privilégios mínimos. Validar não basta sozinho, porque filtros costumam ser contornados; a separação é a proteção principal."
+ ],
+ "exemplo": "Um campo de busca que monta a consulta colando o texto digitado pode devolver a tabela inteira se o texto digitado fechar a condição.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

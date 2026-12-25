@@ -1,0 +1,20 @@
+{
+ "id": "reuso",
+ "nome": "Estratégias de aprendizado",
+ "pai": "neu",
+ "ordem": 4,
+ "lugar": "É uma parte do aprendizado de máquina que vale para qualquer tipo de modelo.",
+ "patente": 4,
+ "motivo": "Reúne formas de aproveitar o que o modelo já sabe, mais úteis a quem treina.",
+ "frase": "Formas de organizar o que o modelo aprende, e em que ordem.",
+ "explicacao": [
+  "Além do modelo e do otimizador, importa como o aprendizado é planejado: em que ordem as tarefas aparecem e o que é reaproveitado de um treino anterior.",
+  "Currículo ordena as tarefas, transferência reaproveita o que já foi aprendido, e meta-learning treina a própria capacidade de aprender rápido."
+ ],
+ "exemplo": "Treinar primeiro em um mapa pequeno e depois continuar em um maior junta currículo e transferência.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

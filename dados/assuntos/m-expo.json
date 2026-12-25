@@ -1,0 +1,22 @@
+{
+ "id": "m-expo",
+ "nome": "Penalidade exponencial",
+ "pai": "m-ajuste",
+ "ordem": 1,
+ "lugar": "É um termo da função de fitness que cobra mais de quem tem mais experiência.",
+ "patente": 2,
+ "motivo": "É um ajuste específico da função de fitness.",
+ "frase": "Penalidade que cresce exponencialmente com a experiência do agente, com base beta.",
+ "explicacao": [
+  "A escala exponencial usa E(a) = beta^d(a), em que d(a) é a experiência acumulada do agente. A derivada dE/dd é ln(beta) * beta^d, então o crescimento é proporcional ao próprio valor, o que gera uma curva que se acelera sozinha.",
+  "Para evitar valores extremos, o fator costuma ser limitado por um máximo, E = min(beta^d, Emax). Assim, a penalidade cresce no começo e depois estabiliza.",
+  "A ideia é cobrar mais dos agentes experientes, porque se espera que aprendam mais rápido e possam ser desafiados com mais rigor."
+ ],
+ "exemplo": "Com beta = 1,8 e d = 5, beta^5 vale cerca de 18,9, quase 19 vezes a penalidade de um iniciante.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

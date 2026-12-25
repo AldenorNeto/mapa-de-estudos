@@ -1,0 +1,22 @@
+{
+ "id": "l-refl",
+ "nome": "Reflexão",
+ "pai": "l-rac",
+ "ordem": 2,
+ "lugar": "Fica dentro de raciocínio porque é a família de técnicas que revisa o resultado, em vez de só planejar antes dele.",
+ "patente": 4,
+ "motivo": "Ajuda um pouco, mas o modelo revisando a si mesmo falha nos mesmos pontos.",
+ "frase": "Reflexão faz o modelo revisar a própria saída e corrigi-la antes de finalizar.",
+ "explicacao": [
+  "Reflexão é o processo em que o modelo revisa, avalia ou reinterpreta a própria saída, parcial ou final, para melhorar qualidade, consistência ou factualidade. Ela pode ser prospectiva, feita antes da resposta, ou retrospectiva, feita depois, com correções e verificações. Difere do CoT porque opera sobre uma resposta já produzida.",
+  "O ciclo básico é gerar uma resposta, gerar uma crítica, refinar a resposta com base na crítica e repetir até convergir ou atingir um limite. Assim o modelo pode corrigir erros sistemáticos pela via iterativa. Mas a autoavaliação tem limites: o modelo tende a se justificar e a repetir os mesmos erros quando não há uma fonte externa."
+ ],
+ "exemplo": "O modelo escreve um resumo, lista três afirmações de que não tem certeza e reescreve o resumo sem elas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

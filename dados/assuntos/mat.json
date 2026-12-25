@@ -1,0 +1,24 @@
+{
+ "id": "mat",
+ "nome": "Matemática",
+ "pai": "raiz",
+ "ordem": 1,
+ "lugar": "É um campo próprio, que não depende de computador para existir. Por isso fica ao lado de Computação, e não dentro dela.",
+ "patente": 4,
+ "motivo": "Sustenta IA e algoritmos. Basta entender as ideias, porque as contas são feitas por bibliotecas.",
+ "frase": "Estudo de quantidades, estruturas e relações, base da computação e da IA.",
+ "explicacao": [
+  "A matemática estuda quantidades, formas, estruturas e relações. Nas suas anotações ela aparece pelo lado que sustenta a inteligência artificial, a criptografia e os jogos. As áreas aqui são fundamentos, teoria dos números, trigonometria, álgebra linear, cálculo, funções, otimização, probabilidade, estatística, matemática discreta e teoria dos jogos.",
+  "A ordem sugerida começa pelos fundamentos e avança para o núcleo técnico, com álgebra linear, otimização, probabilidade e grafos. Assuntos mais avançados, como aprendizado de máquina e gráficos, exigem essas bases.",
+  "Na prática, cada conceito aparece em alguma tarefa de programação: gráficos 3D usam álgebra linear, o treino de redes neurais usa cálculo e otimização, a criptografia usa teoria dos números e as simulações usam probabilidade."
+ ],
+ "exemplo": "Um jogo que gira um personagem em 3D calcula a nova posição multiplicando um vetor por uma matriz de rotação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

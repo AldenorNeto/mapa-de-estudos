@@ -1,0 +1,23 @@
+{
+ "id": "n-gan",
+ "nome": "GAN",
+ "pai": "n-gerat",
+ "ordem": 1,
+ "lugar": "É uma arquitetura generativa, em que duas redes competem.",
+ "patente": 2,
+ "motivo": "Perdeu espaço para difusão na geração de imagem.",
+ "frase": "Duas redes em disputa: uma cria exemplos falsos e a outra tenta descobrir.",
+ "explicacao": [
+  "Na GAN, o gerador tenta criar exemplos falsos e o discriminador tenta separar os falsos dos reais. O treino é uma competição, e quando o discriminador não consegue distinguir, o gerador ficou bom.",
+  "O treino pode ser instável, por isso é difícil de ajustar. A técnica é usada em geração de imagem e em síntese de dados."
+ ],
+ "exemplo": "O gerador produz rostos que não existem, e o discriminador compara com fotos reais até não achar diferença.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

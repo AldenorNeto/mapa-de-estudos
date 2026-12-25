@@ -1,0 +1,25 @@
+{
+ "id": "s-supply",
+ "nome": "Segurança da cadeia de suprimentos",
+ "pai": "seg",
+ "ordem": 5,
+ "lugar": "É a parte da segurança que cuida do que vem de fora: bibliotecas, builds e pacotes.",
+ "patente": 5,
+ "motivo": "Ataque por dependência atinge muita gente de uma vez, mas a defesa é em boa parte ferramenta.",
+ "frase": "Cadeia de suprimentos é tudo que leva do código-fonte ao software em execução.",
+ "explicacao": [
+  "Quase nenhum sistema é escrito do zero. Ele depende de bibliotecas open source, frameworks, pacotes, imagens de contêiner, ferramentas de build e pipelines de CI/CD. Qualquer um desses itens pode ser um ponto de entrada, e por isso a segurança precisa cobrir todo o caminho.",
+  "O tema se organiza em inventário, análise e gestão. Primeiro descobre-se o que existe, com SBOM. Depois verifica-se o que tem risco conhecido, com SCA. Por fim monitora-se o inventário ao longo do tempo, com um gerenciador de SBOM.",
+  "Em aplicações com IA a cadeia cresce: modelos, versões de modelos, SDKs, datasets, plugins e ferramentas de agentes também entram. Os riscos incluem dependency confusion, typosquatting e modelos comprometidos, por isso é preciso rastrear todos esses artefatos."
+ ],
+ "exemplo": "Um projeto Node depende de uma biblioteca que, por sua vez, depende de outra; a cadeia tem três níveis: o código próprio, a dependência direta e a transitiva que ninguém escolheu.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

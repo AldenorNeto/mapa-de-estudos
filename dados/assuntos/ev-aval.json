@@ -1,0 +1,40 @@
+{
+ "id": "ev-aval",
+ "nome": "Avaliadores",
+ "pai": "l-evals",
+ "ordem": 2,
+ "lugar": "É a peça que transforma uma saída em nota.",
+ "patente": 9,
+ "motivo": "Decide quem julga cada saída, e um avaliador ruim invalida tudo o que vem depois.",
+ "frase": "O avaliador é quem decide se uma saída do agente está certa.",
+ "explicacao": [
+  "Há três tipos: código, outro modelo e pessoas. A regra prática é usar o mais simples que consegue julgar aquilo. O que dá para conferir por código não precisa de juiz.",
+  "Numa mesma eval os três convivem, cada um no que faz bem."
+ ],
+ "exemplo": "Código confere se o arquivo foi criado; juiz LLM avalia se o resumo é fiel; uma pessoa revisa uma amostra.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Quanto usar de cada um",
+   "camadas": [
+    [
+     "Pessoas",
+     "poucos casos, calibram o resto"
+    ],
+    [
+     "Juiz LLM",
+     "o que é aberto: tom, fidelidade"
+    ],
+    [
+     "Código",
+     "tudo o que dá para conferir"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

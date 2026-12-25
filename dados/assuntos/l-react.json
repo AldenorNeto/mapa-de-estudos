@@ -1,0 +1,23 @@
+{
+ "id": "l-react",
+ "nome": "ReAct",
+ "pai": "lacos",
+ "ordem": 1,
+ "lugar": "É um tipo de laço: decide um passo de cada vez.",
+ "patente": 4,
+ "motivo": "É o padrão básico de agente, já embutido em muitas ferramentas.",
+ "frase": "ReAct alterna pensar, agir e observar até concluir a tarefa.",
+ "explicacao": [
+  "ReAct, de reasoning and acting, é o ciclo clássico de um agente: raciocinar, agir, observar e raciocinar de novo. Em cada volta o modelo avalia a situação, escolhe uma ferramenta, recebe o resultado e decide o próximo passo. Os conceitos-chave são o uso de ferramentas, a decomposição da tarefa, as condições de parada e o tratamento de erros.",
+  "É um motor excelente para tarefas curtas, em que cada passo depende do resultado anterior. Em tarefas longas ele tende a se perder, porque o plano não fica explícito, e nesse caso o plan-and-execute costuma ser mais adequado. O ReAct também é a base do agente explorador de banco de dados, que corrige a própria consulta quando recebe um erro."
+ ],
+ "exemplo": "Ao receber um erro de sintaxe, o agente lê a mensagem, reescreve a consulta e tenta de novo, até a consulta rodar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

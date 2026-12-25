@@ -1,0 +1,24 @@
+{
+ "id": "w-epoll",
+ "nome": "epoll",
+ "pai": "w-linux",
+ "ordem": 1,
+ "lugar": "É um recurso do kernel do Linux. Os servidores web usam o epoll, mas quem oferece é o sistema.",
+ "patente": 5,
+ "motivo": "Explica como um servidor atende milhares de conexões. É conceito útil, raramente usado direto.",
+ "frase": "Mecanismo do Linux que avisa só as conexões prontas, sem percorrer todas.",
+ "explicacao": [
+  "epoll é a API do kernel Linux para multiplexação de I/O. Tem três chamadas: epoll_create1 cria a instância, epoll_ctl adiciona, altera ou remove descritores, e epoll_wait devolve apenas os descritores prontos.",
+  "Select e poll recebem a lista inteira a cada chamada, e o select tem limite de 1024 descritores. O epoll mantém o conjunto no kernel, então é eficiente com muitas conexões e poucas ativas.",
+  "O epoll é de prontidão, não de conclusão: avisa que o socket pode ser lido, e o programa ainda faz a leitura. No modo edge-triggered é preciso usar sockets não bloqueantes e ler até EAGAIN. O io_uring é o modelo de conclusão."
+ ],
+ "exemplo": "Um servidor com 10 mil sockets ociosos gasta a chamada epoll_wait só com os poucos que receberam dados.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

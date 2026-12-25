@@ -1,0 +1,22 @@
+{
+ "id": "curr",
+ "nome": "Currículo",
+ "pai": "carr",
+ "ordem": 1,
+ "lugar": "Currículo é uma parte de Carreira, a parte que apresenta a trajetória por escrito.",
+ "patente": 4,
+ "motivo": "Abre a porta da entrevista. Precisa ser bom, não estudado a fundo.",
+ "frase": "Documento que apresenta sua trajetória profissional para recrutadores e processos seletivos.",
+ "explicacao": [
+  "Currículo é o documento que resume a formação, a experiência e as competências de quem procura vaga. Quem lê, em geral um recrutador, costuma passar poucos minutos em cada candidatura, então o texto precisa ser claro, curto e fácil de percorrer, com as informações mais importantes logo no começo.",
+  "O seu segue seções fixas: resumo, competências, experiência, projeto em destaque, formação, certificações e idiomas. Ele traz uma trajetória de front-end com foco em Vue e React. Os dados de contato ficaram de fora deste mapa."
+ ],
+ "exemplo": "Um currículo com cerca de dez anos de carreira cabe em uma página, com as experiências mais recentes em destaque.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   38
+  ],
+  "exemploDaIA": true
+ }
+}

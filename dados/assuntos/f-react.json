@@ -1,0 +1,24 @@
+{
+ "id": "f-react",
+ "nome": "React",
+ "pai": "w-front",
+ "ordem": 3,
+ "lugar": "React é uma das principais bibliotecas de interface, ao lado do Vue, e ambos seguem a ideia de componentes.",
+ "patente": 3,
+ "motivo": "É muito usado e a IA o escreve bem. Vale conhecer a ideia, não cada recurso.",
+ "frase": "Biblioteca de interface que renderiza componentes a partir de estado e props.",
+ "explicacao": [
+  "React é uma biblioteca para construir interfaces com componentes, usando JSX. Ao mudar o estado com setState ou com hooks como useState, o componente é renderizado de novo. A atualização segue a estrutura de componentes, e o React compara a nova saída com a anterior.",
+  "Em comparação com o Vue, o React não tem reatividade automática: a atualização depende do código escrito, e a imutabilidade do estado é importante. Por padrão, quando um componente renderiza, seus filhos também renderizam, a menos que sejam memoizados. Hooks como useMemo, useCallback e React.memo ajudam a evitar esse trabalho extra."
+ ],
+ "exemplo": "Um botão de contagem usa useState para guardar o número, e cada clique gera uma nova renderização com o valor atualizado.",
+ "valeConferir": "A tabela trata a memoização do React como sempre manual, mas o React Compiler automatiza boa parte dela; dizer que a memoização do Vue é sempre automática também é exagero.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

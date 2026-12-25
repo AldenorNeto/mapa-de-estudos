@@ -1,0 +1,19 @@
+{
+ "id": "ev-metr",
+ "nome": "Métricas do agente",
+ "pai": "l-evals",
+ "ordem": 4,
+ "lugar": "É a peça que resume as notas do avaliador.",
+ "patente": 8,
+ "motivo": "É com esses números que se decide publicar uma versão ou voltar atrás.",
+ "frase": "Métricas do agente resumem muitas execuções em números que se comparam entre versões.",
+ "explicacao": [
+  "Uma nota única esconde troca: a versão nova pode acertar mais e custar o triplo. Acompanhe qualidade, regularidade e custo lado a lado, e separe os resultados por tipo de caso."
+ ],
+ "exemplo": "Sucesso subiu de 78% para 84%, mas o tempo médio passou de 8 s para 20 s.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

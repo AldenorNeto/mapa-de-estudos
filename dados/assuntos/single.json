@@ -1,0 +1,21 @@
+{
+ "id": "single",
+ "nome": "Singleton",
+ "pai": "escopo",
+ "ordem": 1,
+ "lugar": "É o escopo de maior compartilhamento: uma instância para o programa inteiro.",
+ "patente": 2,
+ "motivo": "É padrão simples. O único cuidado é não guardar estado de usuário.",
+ "frase": "Uma única instância global, com cuidado para não guardar estado.",
+ "explicacao": [
+  "Singleton é o padrão que garante uma única instância de uma classe, acessível globalmente. Usos comuns são logger, leitor de configuração, pool de conexões e cache. Em frameworks como Spring, NestJS e ASP.NET Core, o container cuida desse ciclo de vida, e o código manual costuma não ser necessário.",
+  "Como a instância é compartilhada por todas as threads, ela vira um ponto frequente de race condition. Um contador dentro de um singleton, por exemplo, pode perder incrementos. Por isso singletons devem ser stateless ou thread-safe. A consequência é que o desenvolvedor precisa pensar em concorrência mesmo quando o código parece simples."
+ ],
+ "exemplo": "Um contador de requisições guardado dentro de um singleton perde incrementos quando duas threads o alteram ao mesmo tempo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ]
+ }
+}

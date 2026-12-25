@@ -1,0 +1,23 @@
+{
+ "id": "s-monit",
+ "nome": "Monitoramento contínuo",
+ "pai": "s-vuln",
+ "ordem": 5,
+ "lugar": "É a parte da gestão que continua depois da entrega.",
+ "patente": 3,
+ "motivo": "É aviso automático, bom de ligar e pouco a estudar.",
+ "frase": "Monitoramento contínuo avisa quando uma vulnerabilidade nova atinge um componente já em produção.",
+ "explicacao": [
+  "Um scanner responde se há vulnerabilidade agora. O monitoramento responde se uma vulnerabilidade apareceu depois, sem nova análise do código. Para isso, o inventário é guardado e comparado de forma contínua com as bases de falhas.",
+  "O gerenciamento de SBOM envolve armazenar as SBOMs por versão, comparar um release com o anterior para ver o diff e detectar o dependency drift, que é a mudança silenciosa de versões. Assim fica claro o que mudou entre as versões de um mesmo sistema.",
+  "O Dependency-Track, projeto da OWASP, implementa esse conceito: ingere SBOMs, mantém histórico, calcula risco, aplica políticas, gera alertas e oferece um explorador visual. Com ele, uma CVE nova dispara alerta para todos os sistemas que usam o componente, sem novo build."
+ ],
+ "exemplo": "Um componente está em produção há meses; quando surge uma CVE crítica para ele, o Dependency-Track avisa o time responsável sem que ninguém rode uma nova análise.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66
+  ]
+ }
+}

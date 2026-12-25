@@ -1,0 +1,26 @@
+{
+ "id": "n-multi",
+ "nome": "RL multiagente",
+ "pai": "n-rl",
+ "ordem": 6,
+ "lugar": "É aprendizado por reforço com mais de um agente aprendendo.",
+ "patente": 4,
+ "motivo": "Interessante para pesquisa, com poucos usos diretos em produtos.",
+ "frase": "Área em que vários agentes aprendem ao mesmo tempo, cooperando, competindo ou ambos.",
+ "explicacao": [
+  "No aprendizado multiagente, cada agente aprende enquanto os outros também mudam, o que torna o ambiente instável do ponto de vista de cada um. Os agentes podem cooperar, competir ou fazer as duas coisas ao mesmo tempo.",
+  "A modelagem formal costuma ser um jogo de Markov, em que as ações são simultâneas e as recompensas individuais se acoplam. Os assuntos centrais são o modelo formal, o treinamento centralizado com execução descentralizada, a teoria da mente e o autocurrículo.",
+  "Na integração com a interface de ambientes multiagente, ParallelEnv faz sentido quando colisões e lasers afetam todos ao mesmo tempo, e agentes eliminados devem continuar nos dicionários com observação zero e done verdadeiro."
+ ],
+ "exemplo": "Dois robôs disputam uma bola: um tenta marcar gol e o outro tenta impedir, e cada um melhora sua política reagindo ao que o outro faz.",
+ "valeConferir": "A afirmação de que essa prática evita 80 por cento dos bugs não traz medida nem fonte, então deve ser tratada como opinião.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

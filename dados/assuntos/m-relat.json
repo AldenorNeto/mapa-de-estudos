@@ -1,0 +1,25 @@
+{
+ "id": "m-relat",
+ "nome": "Fitness relativo",
+ "pai": "m-ajuste",
+ "ordem": 2,
+ "lugar": "É um termo da função de fitness que compara o agente com a população.",
+ "patente": 2,
+ "motivo": "É um ajuste específico da função de fitness.",
+ "frase": "Penalidade ajustada pela posição do agente em relação à média da população.",
+ "explicacao": [
+  "O fator relativo compara um agente com a média da população. Se d(a) passa da média, a penalidade cresce linearmente com a diferença: 1 + alfa * (d(a) - media). Se fica igual ou abaixo, usa um fator fixo rho, que atenua a penalidade.",
+  "O efeito é concentrar a pressão nos melhores e proteger os novatos, que podem aprender sem punição excessiva. A média se move conforme a população muda, e os critérios se ajustam sozinhos.",
+  "Outra forma apresentada é a razão M(a) / media, em que M(a) é uma métrica, como número de erros, dividida pela média da população."
+ ],
+ "exemplo": "Se a média é 2 erros e um agente tem 4 erros, a razão M(a) / media vale 2.",
+ "valeConferir": "As duas formulações apresentadas para o mesmo fator não batem: uma usa alfa e rho com uma regra por partes, a outra é uma razão simples, e não fica claro qual é a válida.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

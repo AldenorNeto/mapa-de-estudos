@@ -1,0 +1,22 @@
+{
+ "id": "l-csem",
+ "nome": "Semântico",
+ "pai": "l-chunk",
+ "ordem": 2,
+ "lugar": "Fica sob chunking porque é uma forma de cortar o texto guiada pelo conteúdo, e não pelo tamanho ou pela estrutura visível.",
+ "patente": 3,
+ "motivo": "É opção mais cara, que precisa provar ganho no teste.",
+ "frase": "Chunking semântico corta o texto quando o assunto muda, medido pela similaridade entre frases.",
+ "explicacao": [
+  "Em vez de olhar o tamanho, esse método olha o sentido. Cada sentença vira um embedding, e a similaridade de cosseno entre sentenças vizinhas mostra se o tema continua. Enquanto a similaridade é alta, as frases ficam no mesmo bloco; quando ela cai bastante, começa um novo bloco.",
+  "O resultado é que cada bloco tende a conter uma ideia completa, o que melhora a precisão da recuperação e a coerência do contexto. O custo é maior, porque exige gerar embeddings já na ingestão, e é preciso calibrar o limiar de corte, que muda de um conjunto de documentos para outro."
+ ],
+ "exemplo": "Num texto sobre um produto, as frases sobre instalação formam um bloco e as frases sobre garantia formam outro, porque a similaridade cai entre elas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

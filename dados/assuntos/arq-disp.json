@@ -1,0 +1,28 @@
+{
+ "id": "arq-disp",
+ "nome": "Disponibilidade",
+ "pai": "arq-qual",
+ "ordem": 2,
+ "lugar": "Fica dentro de Atributos de qualidade porque define quanto tempo de parada o sistema pode ter.",
+ "patente": 7,
+ "motivo": "Patente 7 porque é um atributo que se paga caro e tarde, quando a falha já aconteceu.",
+ "padrao": true,
+ "frase": "Disponibilidade é a fração do tempo em que o sistema atende quem precisa dele.",
+ "explicacao": [
+  "Ela é medida em porcentagem do tempo. Cada nove a mais reduz muito a parada permitida, e o custo para chegar lá sobe rápido. Com 0,1 por cento de um mês de 30 dias, são 43 minutos de parada.",
+  "Para atingir uma meta alta, o sistema precisa cair sem derrubar tudo. Isso pede cópias em lugares diferentes e uma forma de passar o trabalho para a cópia que sobrou. A meta só vale se o time souber como ela é medida."
+ ],
+ "exemplo": "Um sistema de pagamentos promete 99,9 por cento no mês, o que permite 43 minutos de parada em 30 dias. Uma falha de 50 minutos numa madrugada de sábado já estoura a meta, mesmo sem ninguém ter reclamado. Números inventados para o exemplo.",
+ "erros": [
+  "Prometer uma porcentagem sem contar o tempo de parada que ela permite.",
+  "Achar que ter cópias garante disponibilidade, sem testar a troca quando uma delas cai."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo sistema de pagamentos pode trocar a meta de 99,9 por cento para 99 por cento e economizar em cópias. Quanto tempo de parada por mês isso aceita?",
+  "resposta": "Um por cento de 30 dias são 432 minutos, ou cerca de sete horas. Se o negócio aceita essa parada, a economia pode valer a pena. Se não aceita, a meta alta fica."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

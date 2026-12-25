@@ -1,0 +1,22 @@
+{
+ "id": "w-l4l7",
+ "nome": "Balanceamento L4",
+ "pai": "w-lb",
+ "ordem": 1,
+ "lugar": "É um tipo de balanceamento, o que decide pela conexão, sem ler o conteúdo.",
+ "patente": 4,
+ "motivo": "É uma escolha pontual ao montar a entrada do sistema.",
+ "frase": "Balanceamento por conexão TCP ou UDP, sem ler o conteúdo.",
+ "explicacao": [
+  "L4 é o balanceamento na camada de transporte, sobre TCP ou UDP. Não lê o conteúdo, por isso é rápido, com latência abaixo de 1 ms, e costuma ser usado para alta vazão, como streaming. Nele o TLS passa direto.",
+  "A escolha é um trade-off: L4 para vazão e menor custo de processamento, L7 quando a decisão depende do pedido. Os dois podem coexistir em camadas diferentes."
+ ],
+ "exemplo": "Um serviço de streaming usa L4 para repartir milhares de conexões sem abrir o conteúdo delas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true
+ }
+}

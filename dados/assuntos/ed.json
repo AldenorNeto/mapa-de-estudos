@@ -1,0 +1,22 @@
+{
+ "id": "ed",
+ "nome": "Ed25519",
+ "pai": "s-curvas",
+ "ordem": 1,
+ "lugar": "É um algoritmo de assinatura que usa curva elíptica.",
+ "patente": 2,
+ "motivo": "É boa escolha para chave SSH, e saber isso já basta.",
+ "frase": "Assinatura moderna sobre curva elíptica, pequena e rápida.",
+ "explicacao": [
+  "O Ed25519 é uma assinatura moderna sobre a curva Curve25519. A chave pública tem 32 bytes e a assinatura tem 64 bytes.",
+  "É recomendado para projetos novos, por desempenho e por ser mais fácil de usar corretamente. Serve para assinar, não para cifrar."
+ ],
+ "exemplo": "Uma assinatura Ed25519 ocupa 64 bytes, enquanto uma assinatura RSA de força equivalente costuma ser bem maior.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

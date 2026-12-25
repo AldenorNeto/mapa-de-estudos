@@ -1,0 +1,23 @@
+{
+ "id": "m-logit",
+ "nome": "Logit",
+ "pai": "m-sigm",
+ "ordem": 1,
+ "lugar": "É a função inversa da sigmoide: desfaz a conta e volta da probabilidade para o número.",
+ "patente": 2,
+ "motivo": "É vocabulário para ler sobre saída de modelos.",
+ "frase": "Logaritmo natural da razão entre chance de sucesso e de fracasso, ou log-odds.",
+ "explicacao": [
+  "O logit de uma probabilidade p é ln(p / (1 - p)). Ele pega uma probabilidade entre 0 e 1 e a transforma em número real, que pode ser negativo ou positivo sem limite. O termo odds é a razão p / (1 - p).",
+  "O logit cria uma relação linear entre os preditores e a probabilidade em escala logarítmica. Por isso ele é o fundamento da regressão logística e da sigmoide, que é sua inversa."
+ ],
+ "exemplo": "Para p = 0,8, o odds é 4 e o logit é ln(4), cerca de 1,39.",
+ "valeConferir": "A afirmação de que cada coeficiente multiplica as odds por e está incompleta: o fator correto é e elevado ao valor do coeficiente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

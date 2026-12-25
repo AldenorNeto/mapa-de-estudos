@@ -1,0 +1,23 @@
+{
+ "id": "l-plan",
+ "nome": "Plan-and-execute",
+ "pai": "lacos",
+ "ordem": 2,
+ "lugar": "É um tipo de laço: planeja tudo antes de agir.",
+ "patente": 4,
+ "motivo": "É opção para tarefa longa, uma variação do laço.",
+ "frase": "Plan-and-execute cria um plano completo antes de agir, indicado para tarefas longas.",
+ "explicacao": [
+  "Nesse motor, o agente primeiro cria um plano com todas as etapas e só depois começa a executá-las. O plano funciona como uma lista de tarefas que pode ser revisada, o que dá visibilidade e controle sobre o trabalho. Ele é ideal para tarefas de longa duração, em que agir sem plano geraria passos desconexos.",
+  "Na arquitetura típica, um planejador escreve a sequência, um executor a cumpre e um revisor confere o resultado. O ganho aparece em ordem e reprodutibilidade, porque é possível retomar a execução do passo em que parou. A contrapartida é que um plano ruim vira erro em cadeia, por isso a revisão do plano faz parte do desenho."
+ ],
+ "exemplo": "Para gerar um relatório mensal, o planejador lista as consultas, a análise e a montagem do gráfico, e o executor roda uma etapa por vez.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

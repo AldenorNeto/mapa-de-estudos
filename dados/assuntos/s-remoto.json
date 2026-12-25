@@ -1,0 +1,24 @@
+{
+ "id": "s-remoto",
+ "nome": "Golpe do acesso remoto",
+ "pai": "s-social",
+ "ordem": 1,
+ "lugar": "Fica dentro de engenharia social porque o golpe depende de convencer a pessoa, com o acesso remoto como técnica central.",
+ "patente": 3,
+ "motivo": "É alerta para a vida pessoal, pouco técnico.",
+ "frase": "Golpe do acesso remoto convence a vítima a dar controle do aparelho ao criminoso.",
+ "explicacao": [
+  "Também chamado de golpe da mão fantasma, segue etapas: abordagem com identidade falsa, indução a instalar um aplicativo ou compartilhar a tela, controle do aparelho por ferramenta de acesso remoto, acesso às contas e dispersão do dinheiro.",
+  "A particularidade é que muitas vezes nenhuma vulnerabilidade técnica é explorada. A própria pessoa concede as permissões, e o programa usado é legítimo, por isso antivírus não é proteção suficiente. Entrar em uma videoconferência não entrega o controle do celular; o perigo está nas permissões extras e nas ações induzidas.",
+  "As defesas são regras de conduta, como recusar acesso remoto ligado a bancos, e proteções técnicas, como aparelho separado para banco e limites de Pix. Havendo suspeita, a prioridade é cortar o acesso e acionar o banco por outro aparelho."
+ ],
+ "exemplo": "Alguém pede que a pessoa instale um aplicativo, compartilhe a tela ou faça um Pix de teste; a regra de interromper esse contato encerra o golpe antes de qualquer acesso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   70
+  ],
+  "completado": true
+ }
+}

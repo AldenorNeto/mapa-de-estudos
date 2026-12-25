@@ -1,0 +1,23 @@
+{
+ "id": "s-pedido",
+ "nome": "Requisição forjada",
+ "pai": "s-ataq",
+ "ordem": 2,
+ "lugar": "Fica dentro de ataques porque agrupa as falhas em que o pedido é o vetor, em vez de um comando injetado na entrada.",
+ "patente": 4,
+ "motivo": "Agrupa dois ataques que abusam da confiança entre sistemas.",
+ "frase": "Requisição forjada leva um sistema a enviar pedidos que o usuário não pretendia.",
+ "explicacao": [
+  "O grupo reúne ataques em que um pedido é disparado a partir de outro lugar. No CSRF, o alvo é o navegador do usuário autenticado; no SSRF, o alvo é o próprio servidor, que é induzido a acessar um endereço escolhido pelo atacante.",
+  "Essas falhas têm a mesma raiz: o sistema confia no pedido sem verificar a origem ou o destino real. A defesa depende do caso: tokens e o atributo SameSite contra CSRF, e listas de destinos permitidos contra SSRF.",
+  "Em sistemas com várias APIs, o impacto cresce, porque os pedidos podem atravessar serviços. Por isso a verificação deve acontecer em cada ponto de entrada, e não só na borda."
+ ],
+ "exemplo": "Uma página maliciosa faz o navegador da vítima enviar uma transferência ao banco, e o cookie da sessão ativa acompanha a requisição.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

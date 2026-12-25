@@ -1,0 +1,23 @@
+{
+ "id": "g-teste",
+ "nome": "Testes automatizados",
+ "pai": "w-qual",
+ "ordem": 4,
+ "lugar": "É uma das formas de verificação automática de código. O linter lê o código sem executar; o teste executa e confere o resultado.",
+ "patente": 7,
+ "motivo": "Com mais código gerado por IA, o teste vira a principal prova de que ele funciona.",
+ "frase": "Prática de escrever código que verifica o próprio sistema de forma repetível.",
+ "explicacao": [
+  "Testes automatizados são programas que executam o sistema e conferem se o resultado é o esperado. Rodam a cada mudança, dentro do pipeline de integração, e avisam rápido quando algo quebra. Isso dá segurança para refatorar e entregar com frequência.",
+  "Os testes se organizam em níveis, geralmente descritos como uma pirâmide. Na base ficam muitos testes unitários, rápidos e isolados. No meio, os testes de integração verificam a comunicação entre partes. No topo, poucos testes ponta a ponta cobrem fluxos críticos do usuário, porque são lentos e mais frágeis. Vale testar o comportamento visível, e não detalhes internos."
+ ],
+ "exemplo": "Um teste confere que o total do carrinho muda quando um item é removido, sem depender de como o cálculo foi escrito.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

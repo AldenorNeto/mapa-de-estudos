@@ -1,0 +1,22 @@
+{
+ "id": "l-rank",
+ "nome": "Métricas de ranking",
+ "pai": "l-aval",
+ "ordem": 1,
+ "lugar": "É uma parte da avaliação do RAG, a que mede só a busca.",
+ "patente": 5,
+ "motivo": "São a régua para comparar buscas, um pedaço da avaliação do RAG.",
+ "frase": "Notas para a ordem dos resultados de uma busca.",
+ "explicacao": [
+  "Uma busca devolve uma lista, e importa em que posição estão os itens certos. As métricas de ranking medem isso sem precisar olhar a resposta final do modelo.",
+  "MRR olha só o primeiro acerto. NDCG olha a lista toda, com graus de relevância."
+ ],
+ "exemplo": "Duas buscas trazem o mesmo documento certo, mas uma o coloca em primeiro e a outra em décimo.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

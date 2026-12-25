@@ -1,0 +1,24 @@
+{
+ "id": "m-rot",
+ "nome": "Matriz de rotação",
+ "pai": "m-matriz",
+ "ordem": 1,
+ "lugar": "É um tipo de matriz: a que gira pontos sem mudar o tamanho deles.",
+ "patente": 2,
+ "motivo": "É ferramenta de 3D, fora do foco.",
+ "frase": "Matriz que gira pontos em torno de um eixo, usada para girar objetos em 3D.",
+ "explicacao": [
+  "Uma rotação 3D é uma matriz 3 por 3 que gira todos os pontos de um objeto em torno de um eixo, geralmente X, Y ou Z. Cada eixo tem sua própria matriz, e o eixo fixo não se move.",
+  "A rotação em torno de Z, por exemplo, mantém a coordenada z e mistura x e y pelo cosseno e pelo seno do ângulo. Rotações combinadas são obtidas multiplicando as matrizes, e a ordem da multiplicação muda o resultado final.",
+  "No jogo, essa matriz é aplicada a cada vértice de um modelo antes da projeção na tela."
+ ],
+ "exemplo": "Girar o ponto (1, 0, 0) noventa graus em torno do eixo Z resulta em (0, 1, 0).",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

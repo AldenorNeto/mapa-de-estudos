@@ -1,0 +1,22 @@
+{
+ "id": "m-march",
+ "nome": "Marching cubes",
+ "pai": "graf",
+ "ordem": 2,
+ "lugar": "Constrói uma malha de triângulos, que é o que a computação gráfica desenha. Pode ser usado em terrenos e também em exames médicos.",
+ "patente": 1,
+ "motivo": "É algoritmo de nicho em 3D.",
+ "frase": "Algoritmo que transforma um campo de valores em uma malha de triângulos.",
+ "explicacao": [
+  "Marching cubes percorre um volume dividido em cubos e, em cada cubo, decide como a superfície o corta, conforme os valores nos vértices estão acima ou abaixo de um limiar. Com isso gera uma malha de triângulos que representa a superfície. Marching squares faz o mesmo em duas dimensões.",
+  "Jogos voxel usam variantes desse algoritmo para construir blocos e superfícies a partir de dados de ruído. A ideia é converter um campo contínuo em geometria que a placa de vídeo consegue desenhar."
+ ],
+ "exemplo": "Jogos voxel, como o Minecraft, usam variantes desse algoritmo para construir blocos e superfícies.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "completado": true
+ }
+}

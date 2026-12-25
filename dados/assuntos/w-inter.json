@@ -1,0 +1,24 @@
+{
+ "id": "w-inter",
+ "nome": "Qualidade interna",
+ "pai": "w-qual",
+ "ordem": 1,
+ "lugar": "É um dos dois lados da qualidade: como o código é por dentro.",
+ "patente": 4,
+ "motivo": "Código claro é mais fácil de revisar, e parte disso já é medida por ferramenta.",
+ "frase": "Como o código é construído por dentro: estrutura, nomes, dependências e complexidade.",
+ "explicacao": [
+  "Qualidade interna trata de como o código é construído: arquitetura, estrutura, abstrações, nomes, duplicação, dependências e complexidade. Ela não aparece para o usuário, mas define o custo de mudar.",
+  "Ela não garante a qualidade externa. Um sistema pode ter código muito elegante e cair todo dia, e um legado feio pode funcionar há quinze anos."
+ ],
+ "exemplo": "Um código com nomes claros e poucas dependências tem boa qualidade interna.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

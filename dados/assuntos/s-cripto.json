@@ -1,0 +1,23 @@
+{
+ "id": "s-cripto",
+ "nome": "Criptografia",
+ "pai": "seg",
+ "ordem": 1,
+ "lugar": "É a parte da segurança que protege o conteúdo por meio de matemática, e não de regras de acesso.",
+ "patente": 6,
+ "motivo": "Precisa ser bem usada, não inventada. Basta saber escolher e reconhecer mau uso.",
+ "frase": "Criptografia transforma dados em formato ilegível sem a chave correta, protegendo sigilo e integridade.",
+ "explicacao": [
+  "Criptografia é a parte da criptologia que cifra mensagens para que só quem tem a chave consiga ler o conteúdo. Ela cuida de três propriedades: confidencialidade, que impede a leitura por terceiros; integridade, que detecta alteração; e autenticidade, que confirma quem enviou.",
+  "A área se divide em criptografia simétrica, que usa a mesma chave para cifrar e decifrar, e assimétrica, que usa um par de chaves pública e privada. Também existem funções de hash, que não são reversíveis, e esquemas híbridos, que combinam as outras técnicas.",
+  "A consequência prática é que a segurança depende da chave e do uso correto, não do segredo do algoritmo. Algoritmo conhecido e bem testado é preferível a algoritmo caseiro."
+ ],
+ "exemplo": "Bob cifra a mensagem com a chave pública de Alice, e somente a chave privada dela consegue abrir o conteúdo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

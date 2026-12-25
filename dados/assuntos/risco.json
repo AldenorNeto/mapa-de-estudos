@@ -1,0 +1,20 @@
+{
+ "id": "risco",
+ "nome": "Análise de risco",
+ "pai": "seg",
+ "ordem": 3,
+ "lugar": "É a parte da segurança que vem antes das defesas: decidir com o que se preocupar.",
+ "patente": 7,
+ "motivo": "Escolher o que proteger primeiro é julgamento, e não dá para proteger tudo.",
+ "frase": "Descobrir o que pode dar errado e o que tratar primeiro.",
+ "explicacao": [
+  "Não dá para se defender de tudo. A análise de risco pergunta o que precisa ser protegido, de quem e com que prioridade, antes de escolher as defesas.",
+  "Listas prontas, como o OWASP Top 10, ajudam a não esquecer os riscos comuns. O modelo de ameaça olha para o sistema específico."
+ ],
+ "exemplo": "Um time decide proteger primeiro a tela de pagamento, e só depois a página de notícias.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

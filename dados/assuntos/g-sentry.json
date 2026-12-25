@@ -1,0 +1,22 @@
+{
+ "id": "g-sentry",
+ "nome": "Monitoramento de erros",
+ "pai": "obs",
+ "ordem": 2,
+ "lugar": "Monitoramento de erros é uma parte da observabilidade, voltada a detectar falhas reais em produção.",
+ "patente": 4,
+ "motivo": "É muito prático, porém é uso de ferramenta.",
+ "frase": "Ferramenta que captura erros de produção com contexto para priorizar correções.",
+ "explicacao": [
+  "Sentry é uma plataforma de monitoramento de erros. Ela captura exceções que acontecem em produção e agrupa ocorrências parecidas, para que um mesmo bug não gere centenas de alertas separados. Cada registro traz a pilha de chamadas e o contexto da execução.",
+  "O contexto inclui o usuário afetado, as ações anteriores e a versão publicada, o que ajuda a reproduzir o problema. Com os dados de impacto, é possível priorizar correções pelo número de usuários atingidos e integrar com canais de alerta. O objetivo é reduzir o tempo médio de recuperação, o MTTR."
+ ],
+ "exemplo": "Uma exceção em produção aparece no painel com a versão, o navegador e os cliques feitos antes do erro, e um alerta vai para o canal da equipe.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

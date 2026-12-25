@@ -1,0 +1,23 @@
+{
+ "id": "s-audit",
+ "nome": "Log de auditoria",
+ "pai": "logs",
+ "ordem": 1,
+ "lugar": "É um tipo de log, o que registra quem fez o quê.",
+ "patente": 5,
+ "motivo": "Prova quem fez o quê, exigência que cresce com agentes, mas é um tipo de log.",
+ "frase": "Log de auditoria registra quem fez o quê e quando, para investigar e comprovar.",
+ "explicacao": [
+  "Um log de auditoria é um registro estruturado das ações relevantes, com usuário, ação, recurso, parâmetros, data, nível de risco e método de autenticação. O exemplo mostrado registra a exportação de um relatório feita com MFA e com nível de risco médio.",
+  "Esses registros permitem reconstruir o que aconteceu, detectar comportamento anômalo e cumprir exigências de compliance. Entre as ferramentas citadas estão o CloudWatch com Config Rules, que detecta buckets públicos, e a combinação de Datadog com ELK, que correlaciona acessos.",
+  "O ponto de atenção é que o log precisa ser confiável e protegido, senão perde valor como prova. Por isso a auditoria deve ser estruturada, enviada a um destino separado e monitorada."
+ ],
+ "exemplo": "Um evento em que o usuário usr-5512 exporta o arquivo sales_q4.pdf com MFA fica registrado com data, região e nível de risco.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

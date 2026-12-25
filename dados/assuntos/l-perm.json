@@ -1,0 +1,23 @@
+{
+ "id": "l-perm",
+ "nome": "Permissões",
+ "pai": "l-prod",
+ "ordem": 3,
+ "lugar": "Fica dentro de produção porque limitar o que o agente pode fazer é o que torna seguro deixá-lo rodar sozinho.",
+ "patente": 7,
+ "motivo": "Dar ao agente só o acesso necessário reduz o estrago de qualquer erro.",
+ "frase": "Permissões limitam o que o agente pode fazer, com menor privilégio e portões de aprovação.",
+ "explicacao": [
+  "Permissões definem o que o agente pode tocar. O princípio do menor privilégio manda dar só os escopos necessários a cada ferramenta, com allowlists e denylists, e portões de aprovação para ações sensíveis. Além disso, sandboxes isolam a execução, a gestão de segredos evita que chaves fiquem expostas ao modelo e logs de auditoria registram cada ação.",
+  "A principal ameaça é a injeção de prompt, direta ou indireta: um texto lido pelo agente, como uma página ou um e-mail, traz instruções falsas, e o modelo pode obedecer. Por isso dados externos devem ser tratados como informação, e não como comando, e ações com efeito externo precisam de confirmação. A exfiltração de dados é o risco seguinte."
+ ],
+ "exemplo": "Uma página lida pelo agente pede que ele envie o histórico a um endereço externo; o agente não executa isso sem aprovação humana.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

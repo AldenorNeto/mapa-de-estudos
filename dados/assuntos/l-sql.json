@@ -1,0 +1,21 @@
+{
+ "id": "l-sql",
+ "nome": "Geração de SQL",
+ "pai": "l-dados",
+ "ordem": 3,
+ "lugar": "Fica dentro de dados porque é a etapa que escreve a consulta, depois de a pergunta já estar ligada ao esquema.",
+ "patente": 4,
+ "motivo": "O modelo já faz bem o simples. O cuidado está em validar.",
+ "frase": "Geração de SQL transforma a pergunta em consulta, com camadas de validação.",
+ "explicacao": [
+  "A geração de SQL é o passo em que o modelo transforma o plano em consulta. O erro comum não é a sintaxe, que os modelos já acertam bem, mas a combinação de tabelas, joins e agregações. Por isso a abordagem em camadas trata cada tipo de erro separadamente, em vez de confiar numa única geração.",
+  "O fluxo é pergunta, interpretação semântica, planejamento da consulta, geração, validação sintática com um parser, validação contra o esquema, execução controlada e, se necessário, autocorreção. Cada etapa funciona como um filtro de erro. Em comparação com a geração direta de SQL, o pipeline em camadas tem taxa de erro bem menor e é mais fácil de depurar."
+ ],
+ "exemplo": "Um SELECT em que falta a vírgula entre a coluna e a função AVG é pego pelo parser antes de chegar ao banco.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

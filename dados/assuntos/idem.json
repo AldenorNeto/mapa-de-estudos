@@ -1,0 +1,23 @@
+{
+ "id": "idem",
+ "nome": "Consumidor idempotente",
+ "pai": "workers",
+ "ordem": 1,
+ "lugar": "É um tipo de consumidor, o que aguenta receber a mesma mensagem duas vezes. Não é uma garantia de entrega: é o que torna a repetição segura.",
+ "patente": 9,
+ "motivo": "É a defesa prática contra ação repetida, e vale para filas, APIs e agentes que tentam de novo.",
+ "frase": "Repetir a mesma mensagem não repete o efeito.",
+ "explicacao": [
+  "Idempotência significa que executar uma operação várias vezes produz o mesmo estado que executá-la uma única vez. Em um sistema at-least-once, o consumidor precisa ser idempotente, porque a mesma mensagem pode chegar de novo depois de um crash.",
+  "O padrão mais usado é uma tabela de mensagens processadas, chamada inbox, gravada na mesma transação do efeito de negócio. Se o id já existe, a mensagem vira uma operação sem efeito. Outras opções são unique constraint, upsert de estado final, checagem de versão e chave de idempotência externa, cada uma com um risco próprio.",
+  "O SELECT seguido de INSERT não é seguro sem constraint, porque dois consumidores podem passar pelo SELECT ao mesmo tempo. A deduplicação precisa ser atômica no banco, e não uma checagem feita em memória."
+ ],
+ "exemplo": "Um consumidor grava o id da mensagem e o novo saldo na mesma transação; se a mesma mensagem voltar, o INSERT com ON CONFLICT não faz nada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65,
+   46
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "semaf",
+ "nome": "Semáforo",
+ "pai": "sinc",
+ "ordem": 2,
+ "lugar": "É um mecanismo de sincronização, o que controla quantos entram.",
+ "patente": 5,
+ "motivo": "Serve para limitar acesso simultâneo, como chamadas a uma API. É um caso específico de sincronização.",
+ "frase": "Contador que deixa até N threads entrarem ao mesmo tempo.",
+ "explicacao": [
+  "O semáforo é uma generalização do mutex: em vez de um acesso por vez, permite até N acessos simultâneos. Quem chega depois espera uma vaga.",
+  "Serve para limitar o uso de um recurso que aguenta algumas operações ao mesmo tempo, mas não todas."
+ ],
+ "exemplo": "Um semáforo com 10 permissões limita um pool a 10 conexões em uso.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   46
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "id": "eng",
+ "nome": "Engenharia de software",
+ "pai": "comp",
+ "ordem": 11,
+ "lugar": "É uma área da computação, a que trata do processo de construir software.",
+ "patente": 8,
+ "motivo": "Com a IA escrevendo código, pesa mais saber projetar, revisar e manter o sistema.",
+ "frase": "Como projetar, construir, entregar e manter software em equipe.",
+ "explicacao": [
+  "Escrever código é só uma parte. A engenharia de software trata do resto: como organizar o sistema, manter a qualidade, levar o código à produção e entender o que acontece lá.",
+  "O foco é o custo ao longo do tempo. Um sistema costuma ser mudado muitas vezes depois da primeira versão, por pessoas que não o escreveram."
+ ],
+ "exemplo": "Decidir que toda mudança passa por testes antes de ir ao ar é uma decisão de engenharia, não de linguagem.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

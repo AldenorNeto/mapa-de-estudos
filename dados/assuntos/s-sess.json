@@ -1,0 +1,24 @@
+{
+ "id": "s-sess",
+ "nome": "Sessões",
+ "pai": "s-autn",
+ "ordem": 1,
+ "lugar": "Fica dentro de autenticação porque é uma das formas de manter o login depois da verificação de identidade.",
+ "patente": 4,
+ "motivo": "É a forma clássica de manter login, bem resolvida pelos frameworks.",
+ "frase": "Sessão mantém o login do usuário guardando o estado no servidor, com revogação fácil.",
+ "explicacao": [
+  "Na abordagem tradicional, o servidor guarda os dados da sessão e entrega ao navegador um identificador, em geral dentro de um cookie. Cada requisição envia esse identificador, e o servidor o busca para saber quem está logado. A revogação é simples: basta apagar a sessão.",
+  "A desvantagem é que o estado no servidor não escala bem na horizontal, porque todas as instâncias precisam enxergar as mesmas sessões. Por isso o caminho sugerido é guardar as sessões em Redis, que é compartilhado entre os servidores.",
+  "Os cookies devem ter as flags Secure, HttpOnly e SameSite, e a sessão precisa de expiração controlada. Além disso, o identificador deve ser regenerado após o login, para evitar a fixação de sessão."
+ ],
+ "exemplo": "Um usuário faz login e o servidor grava a sessão no Redis; ao sair, o servidor apaga essa entrada e o cookie deixa de valer.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "ev-alvo",
+ "nome": "Objeto avaliado",
+ "pai": "l-evals",
+ "ordem": 3,
+ "lugar": "É a decisão sobre o que, numa execução, recebe nota.",
+ "patente": 8,
+ "motivo": "Definir o que recebe nota é o que separa acertar por sorte de acertar do jeito certo.",
+ "frase": "O objeto avaliado é a parte do trabalho do agente que se julga: o fim, o caminho ou cada ação.",
+ "explicacao": [
+  "Julgar só o resultado é mais simples e tolera caminhos diferentes. Julgar o caminho explica por que falhou, e pega o agente que acertou por sorte ou fazendo algo perigoso."
+ ],
+ "exemplo": "O pedido foi cancelado, mas no caminho o agente consultou dados de outro cliente.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três recortes da mesma execução",
+   "colunas": [
+    [
+     "Resultado final",
+     [
+      "o efeito aconteceu?",
+      "tolera caminhos diferentes"
+     ]
+    ],
+    [
+     "Trajetória",
+     [
+      "os passos fazem sentido?",
+      "explica a falha"
+     ]
+    ],
+    [
+     "Chamadas",
+     [
+      "ferramenta certa?",
+      "argumentos certos?"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

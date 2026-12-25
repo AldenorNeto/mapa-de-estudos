@@ -1,0 +1,23 @@
+{
+ "id": "v-torefs",
+ "nome": "toRefs",
+ "pai": "v-reactive",
+ "ordem": 1,
+ "lugar": "toRefs é uma função do sistema de reatividade do Vue, usada quando o estado reativo precisa ser desestruturado.",
+ "patente": 1,
+ "motivo": "É função auxiliar do Vue, consultada em segundos.",
+ "frase": "Função que converte cada propriedade de um objeto reativo em uma ref.",
+ "explicacao": [
+  "Desestruturar um objeto reativo copia os valores, e a reatividade se perde. Com toRefs, cada propriedade vira uma ref ligada ao objeto original, então a leitura e a escrita continuam reativas. toRef faz o mesmo para uma propriedade só.",
+  "O uso típico é retornar partes de um reactive em um composable, sem expor o objeto inteiro e sem vazar a estrutura interna. Regra prática: se a desestruturação for necessária, use toRefs. A ref resultante continua ligada ao objeto original."
+ ],
+ "exemplo": "Um composable cria const estado = reactive({ count: 0 }) e retorna toRefs(estado). Quem usa escreve const { count } = useContador(), e count continua reativo.",
+ "valeConferir": "A frase fala em props, mas o termo certo é propriedades do objeto, já que props são as entradas de um componente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

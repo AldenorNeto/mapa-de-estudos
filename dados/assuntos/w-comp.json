@@ -1,0 +1,24 @@
+{
+ "id": "w-comp",
+ "nome": "Computação geral na GPU",
+ "pai": "gpgpu",
+ "ordem": 2,
+ "lugar": "É uma das formas de programar a GPU: para fazer contas, e não para desenhar.",
+ "patente": 2,
+ "motivo": "É por onde a IA usa a placa, mas quem escreve isso é a biblioteca.",
+ "frase": "Uso da GPU para fazer contas em grande volume, sem desenhar nada.",
+ "explicacao": [
+  "Vulkan não serve só para gráficos. Ele também suporta compute, com filas e pipelines voltados a GPGPU, para executar cálculos na GPU sem desenhar nada.",
+  "O caminho é CPU, Vulkan, compute pipeline, compute shader e GPU. A aplicação prepara os dados, envia o trabalho e lê o resultado de volta. A ideia lembra a de processamento em lote.",
+  "Compute é útil para cálculos repetitivos sobre grandes volumes de dados, mas exige o mesmo cuidado de sincronização e de transferência de memória do resto do Vulkan."
+ ],
+ "exemplo": "Um compute shader soma milhões de números em paralelo e devolve o resultado para a CPU ler.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

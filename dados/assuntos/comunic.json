@@ -1,0 +1,20 @@
+{
+ "id": "comunic",
+ "nome": "Comunicação entre serviços",
+ "pai": "dist",
+ "ordem": 1,
+ "lugar": "É a base de um sistema distribuído: sem comunicação, são só máquinas isoladas.",
+ "patente": 7,
+ "motivo": "A forma de um serviço chamar o outro define como as falhas se espalham.",
+ "frase": "Como um serviço pede algo ou avisa algo a outro.",
+ "explicacao": [
+  "Serviços separados precisam conversar pela rede. Há duas formas principais: a direta, em que um pede e espera a resposta, e a indireta, em que um publica uma mensagem e segue em frente.",
+  "A direta é mais simples de entender. A indireta desacopla no tempo: o outro serviço pode estar lento ou fora do ar por alguns minutos sem travar quem enviou."
+ ],
+ "exemplo": "Consultar o preço usa uma API; avisar que um pedido foi feito usa uma mensagem.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

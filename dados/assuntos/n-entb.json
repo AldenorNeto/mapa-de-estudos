@@ -1,0 +1,24 @@
+{
+ "id": "n-entb",
+ "nome": "Bônus de entropia",
+ "pai": "n-ppo",
+ "ordem": 3,
+ "lugar": "Bônus de entropia fica dentro de PPO porque é um dos termos da função objetivo do PPO, junto com a perda do valor.",
+ "patente": 2,
+ "motivo": "É ajuste interno do PPO.",
+ "frase": "Termo que premia políticas mais espalhadas, para o agente continuar explorando e não colapsar cedo.",
+ "explicacao": [
+  "A entropia mede o quanto a distribuição de ações é espalhada. Somar um bônus de entropia à função de perda incentiva a política a manter alguma aleatoriedade, o que evita que ela fique presa cedo a uma única ação.",
+  "Na função completa, a perda da política, a perda do valor e a entropia entram com pesos próprios. O peso da entropia costuma ser pequeno, para não atrapalhar a convergência do restante do treino."
+ ],
+ "exemplo": "Um agente que sempre escolhe a mesma ação recebe um bônus de entropia menor do que outro que alterna entre opções parecidas.",
+ "valeConferir": "A soma L total igual a L da política menos c1 vezes L do valor mais c2 vezes H mistura sinais sem dizer se a função é maximizada ou minimizada, então os sinais ficam ambíguos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

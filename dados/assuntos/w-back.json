@@ -1,0 +1,23 @@
+{
+ "id": "w-back",
+ "nome": "Backend",
+ "pai": "web",
+ "ordem": 2,
+ "lugar": "É a metade da aplicação web que roda no servidor.",
+ "patente": 4,
+ "motivo": "Fica abaixo porque o peso está nas partes dele: dados, serviços e segurança.",
+ "frase": "Backend executa regras de negócio e manipula dados fora da interface do usuário.",
+ "explicacao": [
+  "Backend é a parte do sistema que executa regras de negócio e manipula recursos que não ficam na interface. Ele vai além de uma API e inclui banco, filas, cache, workers, cron jobs e serviços externos.",
+  "A organização em camadas separa o cliente, a API, a aplicação, o domínio e a infraestrutura. Um estilo comum é Controller, depois Service ou caso de uso, depois Repository e o banco. Clean, DDD e monólito modular tratam de como manter essas fronteiras.",
+  "Arquitetura em camadas, APIs e cache são as partes que mais pedem decisões de projeto, e valem também fora da web. Na prática, o caminho recomendado é começar por um monólito modular e extrair serviços só quando escala ou time justificarem o custo."
+ ],
+ "exemplo": "Um pedido de compra passa pelo controller, pelo service que aplica o desconto, pelo repositório e é gravado no PostgreSQL.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

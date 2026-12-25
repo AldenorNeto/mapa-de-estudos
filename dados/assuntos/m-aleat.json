@@ -1,0 +1,24 @@
+{
+ "id": "m-aleat",
+ "nome": "Geradores pseudoaleatórios",
+ "pai": "alg",
+ "ordem": 4,
+ "lugar": "É um tipo de algoritmo: gera uma sequência que parece aleatória a partir de uma semente. Jogos são só um dos usos.",
+ "patente": 2,
+ "motivo": "Basta saber não usar os comuns para segurança.",
+ "frase": "Algoritmos que geram números que parecem aleatórios a partir de uma semente.",
+ "explicacao": [
+  "Computadores são previsíveis, então a aleatoriedade precisa ser simulada. Um gerador pseudoaleatório produz uma sequência que parece aleatória, mas que é determinística a partir de uma semente: a mesma semente repete a mesma sequência.",
+  "Isso permite reproduzir uma simulação, uma partida ou um mapa, e manter a variedade sem perder o controle. O Mersenne Twister é um dos geradores mais usados."
+ ],
+ "exemplo": "Com a semente 42, um mapa gerado hoje sai igual ao gerado amanhã.",
+ "valeConferir": "A frase que chama o Mersenne Twister de previsível mas aleatório merece cuidado: ele é determinístico dada a semente e não é seguro para criptografia.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

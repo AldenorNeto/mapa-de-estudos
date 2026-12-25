@@ -1,0 +1,22 @@
+{
+ "id": "s-ident",
+ "nome": "Identificadores de pacote",
+ "pai": "s-sbom",
+ "ordem": 2,
+ "lugar": "É a parte da SBOM que diz exatamente qual é cada componente.",
+ "patente": 2,
+ "motivo": "É detalhe usado pelas ferramentas de inventário.",
+ "frase": "Nomes padronizados para reconhecer o mesmo pacote em ferramentas diferentes.",
+ "explicacao": [
+  "O mesmo componente pode aparecer com nomes diferentes em cada ferramenta. Um identificador padronizado resolve isso e permite ligar o inventário à base de vulnerabilidades.",
+  "PURL e CPE têm propósitos diferentes, por isso costumam coexistir numa mesma SBOM."
+ ],
+ "exemplo": "Um scanner lê pkg:npm/lodash@4.17.21 na SBOM e o liga às vulnerabilidades dessa mesma versão, sem precisar adivinhar o nome.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

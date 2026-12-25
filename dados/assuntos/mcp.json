@@ -1,0 +1,23 @@
+{
+ "id": "mcp",
+ "nome": "MCP",
+ "pai": "l-tools",
+ "ordem": 1,
+ "lugar": "É o padrão que liga ferramentas a agentes.",
+ "patente": 5,
+ "motivo": "Está se firmando como forma de ligar agentes a ferramentas, mas protocolo muda e é fácil de consultar.",
+ "frase": "Protocolo que padroniza como agentes se conectam a ferramentas.",
+ "explicacao": [
+  "O MCP, Model Context Protocol, é um protocolo que padroniza a conexão entre agentes e ferramentas, com registries e conectores.",
+  "Assim, uma mesma ferramenta pode servir a vários agentes sem código específico para cada um. Nas suas anotações o assunto é tratado de forma resumida."
+ ],
+ "exemplo": "Um servidor MCP de calendário pode ser usado por qualquer agente que fale o protocolo.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

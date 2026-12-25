@@ -1,0 +1,21 @@
+{
+ "id": "m-parc",
+ "nome": "Derivada parcial",
+ "pai": "m-deriv",
+ "ordem": 1,
+ "lugar": "Fica dentro de Derivada porque é uma derivada aplicada a funções de mais de uma variável.",
+ "patente": 2,
+ "motivo": "É passo para entender gradiente, e a noção basta.",
+ "frase": "Variação de uma função em relação a uma variável, mantendo as outras fixas.",
+ "explicacao": [
+  "Quando uma função depende de várias variáveis, a derivada parcial mede o efeito de apenas uma delas. A regra prática é derivar como de costume, congelando as outras variáveis. O símbolo usado é um d arredondado, como em df/dx.",
+  "Geometricamente, a derivada parcial é a inclinação da superfície na direção de um eixo. Ela é a peça que o cálculo de gradientes reúne em um vetor, com uma componente para cada variável."
+ ],
+ "exemplo": "Para f(x, y) = x^2 * y, a derivada parcial em relação a x é 2xy e em relação a y é x^2.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

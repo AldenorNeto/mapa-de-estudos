@@ -1,0 +1,23 @@
+{
+ "id": "relac",
+ "nome": "Relacional",
+ "pai": "modelos",
+ "ordem": 1,
+ "lugar": "Relacional é uma das opções de modelo de banco listadas, por isso fica dentro de modelos, ao lado de NoSQL.",
+ "patente": 5,
+ "motivo": "É o padrão da maioria dos sistemas e muito bem conhecido. O difícil está nas transações.",
+ "frase": "Dados em tabelas, relacionamentos e transações ACID.",
+ "explicacao": [
+  "O modelo relacional guarda dados em tabelas, em que cada linha é um registro e cada coluna um atributo. A normalização separa informações repetidas em tabelas distintas, ligadas por chaves, para reduzir redundância. Essas tabelas são consultadas com SQL e junções.",
+  "A grande força do modelo é a garantia ACID: atomicidade, consistência, isolamento e durabilidade. Uma transação ocorre por completo ou não ocorre, e o banco leva o dado de um estado válido a outro. Sistemas como PostgreSQL, MySQL, Oracle e SQL Server são o caminho usual quando a integridade é crítica."
+ ],
+ "exemplo": "Uma transferência debita uma conta e credita outra na mesma transação, de modo que nunca fica metade feita.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

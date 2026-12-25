@@ -1,0 +1,22 @@
+{
+ "id": "s-hash",
+ "nome": "Hash",
+ "pai": "s-cripto",
+ "ordem": 3,
+ "lugar": "Não cifra nada, mas é uma das ferramentas básicas da criptografia, usada para conferir se algo mudou.",
+ "patente": 4,
+ "motivo": "Aparece em senha, integridade e cache. O conceito é curto.",
+ "frase": "Função hash transforma dados de qualquer tamanho em um resumo fixo, difícil de reverter.",
+ "explicacao": [
+  "Uma função hash criptográfica gera um resumo de tamanho fixo a partir de qualquer entrada. O mesmo dado sempre produz o mesmo resumo, mas é impraticável achar o dado a partir do resumo, e também é difícil achar dois dados diferentes com o mesmo resumo.",
+  "As três propriedades são chamadas resistência à pré-imagem, à segunda pré-imagem e à colisão. Elas importam porque o resumo funciona como selo: se um arquivo mudar um único bit, o hash muda por completo.",
+  "Os usos típicos são checar a integridade de downloads, compor assinaturas digitais, derivar chaves e gerar desafios em protocolos. Os algoritmos recomendados são a família SHA-2 e o SHA-3; SHA-1 e MD5 não devem ser usados em situações críticas."
+ ],
+ "exemplo": "Um gerenciador de pacotes calcula o hash do pacote baixado e compara com o valor publicado antes de instalar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

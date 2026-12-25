@@ -1,0 +1,21 @@
+{
+ "id": "w-vram",
+ "nome": "VRAM",
+ "pai": "memo",
+ "ordem": 2,
+ "lugar": "É um tipo de memória: a que fica junto da GPU.",
+ "patente": 3,
+ "motivo": "Diz se um modelo cabe na placa, conta que só importa ao rodar localmente.",
+ "frase": "Memória da GPU, onde ficam texturas, buffers e framebuffers.",
+ "explicacao": [
+  "VRAM é a memória que a GPU usa. Texturas, buffers, shaders e framebuffers vão para ela. Em GPU integrada não existe VRAM dedicada, e a GPU usa parte da RAM do sistema.",
+  "JavaScript, por si só, não precisa de VRAM. Ela entra quando algo usa a GPU, como WebGL, Three.js, WebGPU, canvas acelerado ou inferência de IA. O próprio Chrome usa GPU para compor a interface, mas isso é do navegador. Em um backend Node.js comum, só CPU e RAM são necessárias."
+ ],
+ "exemplo": "Criar um new THREE.WebGLRenderer() pode começar a usar VRAM, porque texturas e shaders são enviados à GPU.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ]
+ }
+}

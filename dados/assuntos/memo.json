@@ -1,0 +1,22 @@
+{
+ "id": "memo",
+ "nome": "Memória principal e de vídeo",
+ "pai": "hw",
+ "ordem": 2,
+ "lugar": "É uma das partes do hardware, ao lado dos processadores.",
+ "patente": 4,
+ "motivo": "Memória costuma ser o limite dos modelos grandes. Basta a noção geral.",
+ "frase": "Onde ficam os dados que os processadores estão usando agora.",
+ "explicacao": [
+  "A memória guarda os dados em uso enquanto o programa roda. É muito mais rápida que o disco, mas perde o conteúdo quando o computador desliga.",
+  "A CPU trabalha com a RAM, e a GPU trabalha com a VRAM. Passar dados de uma para a outra leva tempo, e por isso programas que usam a GPU tentam fazer poucas cópias."
+ ],
+ "exemplo": "Uma imagem lida do disco vai para a RAM e, para ser desenhada, é copiada para a VRAM.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ }
+}

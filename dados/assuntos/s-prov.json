@@ -1,0 +1,24 @@
+{
+ "id": "s-prov",
+ "nome": "Provenance",
+ "pai": "s-integ",
+ "ordem": 2,
+ "lugar": "É a parte da verificação que mostra como o pacote foi construído.",
+ "patente": 3,
+ "motivo": "Importa em empresas com exigência formal de origem.",
+ "frase": "Proveniência descreve de onde um artifact veio e como foi construído, do commit ao pipeline.",
+ "explicacao": [
+  "Proveniência é o conjunto de metadados sobre a origem e o processo de build de um artifact. Ela responde perguntas como qual commit originou o build, qual pipeline o executou, quais ferramentas foram usadas e quando ocorreu.",
+  "O formato comum citado é o SLSA Provenance, em JSON estruturado. A proveniência responde à pergunta de origem, de onde o artifact veio e como foi construído, algo que a SBOM não responde, porque ela só descreve o conteúdo.",
+  "Quando a proveniência é assinada, ela vira um atestado, que pode declarar outras coisas, como ter passado em testes de segurança ou ter sido revisado por alguém. Assim o pipeline deixa uma prova verificável de cada etapa."
+ ],
+ "exemplo": "Uma imagem de produção traz um registro dizendo que foi construída a partir de um commit específico, no pipeline principal, com determinada versão da ferramenta de build.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

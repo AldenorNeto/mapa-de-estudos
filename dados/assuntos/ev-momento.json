@@ -1,0 +1,47 @@
+{
+ "id": "ev-momento",
+ "nome": "Momento da avaliação",
+ "pai": "l-evals",
+ "ordem": 5,
+ "lugar": "É a decisão sobre quando medir.",
+ "patente": 7,
+ "motivo": "Saber quando medir evita tanto publicar no escuro quanto confiar só no laboratório.",
+ "frase": "A avaliação pode acontecer antes de publicar ou com o sistema em uso.",
+ "explicacao": [
+  "Offline é controlada e repetível, mas só cobre o que se previu. Online mostra o uso real, mas o erro já chegou a alguém. As duas se alimentam: o que aparece online vira caso offline."
+ ],
+ "exemplo": "A mudança passa no conjunto offline e depois vai para 5% dos usuários.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do computador ao usuário",
+   "passos": [
+    [
+     "passo",
+     "Offline",
+     "conjunto fixo, antes de publicar"
+    ],
+    [
+     "passo",
+     "Liberação gradual",
+     "poucos usuários"
+    ],
+    [
+     "passo",
+     "Online",
+     "uso real monitorado"
+    ],
+    [
+     "fim",
+     "Falha vira caso",
+     "volta para o offline"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

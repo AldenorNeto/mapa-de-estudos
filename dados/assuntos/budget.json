@@ -1,0 +1,23 @@
+{
+ "id": "budget",
+ "nome": "Error budget",
+ "pai": "metr",
+ "ordem": 1,
+ "lugar": "É um número calculado a partir de métricas: quanto de erro ainda cabe na meta.",
+ "patente": 6,
+ "motivo": "Transforma confiabilidade em decisão de negócio: quando entregar e quando parar para corrigir.",
+ "frase": "Quanto de falha o SLO permite antes de estourar.",
+ "explicacao": [
+  "Error budget é a quantidade de falha que um serviço pode ter sem quebrar seu SLO. Se o SLO é de 99,9 por cento de sucesso no mês, o orçamento é a fração restante de 0,1 por cento. Ele transforma uma meta de confiabilidade em um número que o time consegue gastar ou poupar.",
+  "Ele depende de SLI e SLO: o SLI mede o comportamento, e o SLO define a meta sobre o SLI. A consequência prática é que um orçamento esgotado pede mais cautela com mudanças e priorização de confiabilidade, enquanto um orçamento sobrando permite testar com mais liberdade. Por ser uma ferramenta de decisão, ele aproxima produto e operação."
+ ],
+ "exemplo": "Um serviço com SLO de 99,9 por cento no mês pode ficar cerca de 43 minutos indisponível antes de estourar o orçamento.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

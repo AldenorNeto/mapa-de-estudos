@@ -1,0 +1,23 @@
+{
+ "id": "s-gov",
+ "nome": "Governança de dados",
+ "pai": "dados",
+ "ordem": 6,
+ "lugar": "Cuida de como os dados são classificados, acessados e guardados. O controle de acesso é uma das ferramentas dela, e a ligação ficou como lateral.",
+ "patente": 6,
+ "motivo": "Define quem pode ver cada dado, questão que cresce quando a IA consulta a base.",
+ "frase": "Governança de dados controla acesso, classificação e retenção dos dados em lakes e catálogos.",
+ "explicacao": [
+  "Em data lakes, muitas equipes leem a mesma base, então o controle de acesso precisa existir na camada de dados, e não só na aplicação. Ferramentas como Lake Formation, na AWS, e Unity Catalog, no Databricks, aplicam permissões por tabela e por tags.",
+  "O catálogo de dados guarda metadados que orientam a segurança: a classificação, como PII, PCI ou confidencial; máscaras para colunas sensíveis; a proveniência, que mostra de onde o dado veio; e o tempo de retenção, que dispara a exclusão automática, como exigem leis como a LGPD.",
+  "O fluxo descrito autentica o usuário, aplica a permissão por tags, executa a consulta já filtrada e grava a auditoria. Assim o acesso é limitado antes de chegar ao relatório."
+ ],
+ "exemplo": "Um grant de leitura na tabela de vendas traz uma cláusula WHERE com a região do usuário, então o analista recebe só as linhas da própria região.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

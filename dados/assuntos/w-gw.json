@@ -1,0 +1,24 @@
+{
+ "id": "w-gw",
+ "nome": "API Gateway",
+ "pai": "w-entrada",
+ "ordem": 4,
+ "lugar": "É o intermediário especializado em chamadas de API.",
+ "patente": 4,
+ "motivo": "Centraliza acesso e limites. É mais escolha de produto do que estudo.",
+ "frase": "Ponto central que autentica, limita e roteia as chamadas de API entre serviços diferentes.",
+ "explicacao": [
+  "API Gateway é um reverse proxy especializado em APIs, que conhece rotas e contratos. Ele faz autenticação e autorização com JWT, OAuth2 ou OPA, aplica rate limiting por IP, usuário, tenant ou endpoint, valida schema e termina o TLS.",
+  "Ele também transforma payloads, agrega respostas de vários serviços e centraliza métricas e tracing. Pode atuar como gateway de sistema, a entrada única do ecossistema, ou como wrapper de serviço, que compõe e protege outros serviços.",
+  "As implementações vão de Nginx com Lua a Kong, APISIX e Tyk, passando por NestJS e AWS API Gateway com Lambda. A escolha pesa desempenho, flexibilidade e custo operacional."
+ ],
+ "exemplo": "Um gateway recebe GET /api/user/42 e chama user-service, billing-service e auth-service, devolvendo um JSON agregado.",
+ "valeConferir": "Algumas técnicas listadas, como Quick Sort para priorizar middlewares e Levenshtein para roteamento, não são práticas usuais de gateway e merecem conferência.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   11
+  ]
+ }
+}

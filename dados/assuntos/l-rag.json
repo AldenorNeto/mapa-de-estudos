@@ -1,0 +1,23 @@
+{
+ "id": "l-rag",
+ "nome": "RAG",
+ "pai": "llm",
+ "ordem": 1,
+ "lugar": "É um tipo de sistema com LLM, o que busca documentos antes de responder.",
+ "patente": 6,
+ "motivo": "É uma das formas mais usadas de dar dados próprios ao modelo, com montagem básica já bem conhecida.",
+ "frase": "RAG busca trechos de documentos antes de pedir a resposta ao modelo.",
+ "explicacao": [
+  "RAG significa geração aumentada por recuperação, em inglês retrieval-augmented generation. Em vez de confiar só no que o modelo aprendeu no treinamento, o sistema procura primeiro trechos relevantes numa base de documentos e os insere no prompt. Assim a resposta usa informação específica e atual, e fica mais fácil conferir de onde ela veio.",
+  "O fluxo tem duas partes. A parte offline prepara os documentos: divide, converte em vetores e guarda. A parte online recebe a pergunta, busca os trechos mais parecidos, opcionalmente reordena e entrega o contexto ao modelo. Na prática, a qualidade depende muito da recuperação, porque contexto ruim gera resposta ruim."
+ ],
+ "exemplo": "A pergunta sobre a política de devolução é respondida com o trecho do manual de devolução, e não com uma lembrança vaga do treinamento.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51,
+   54
+  ],
+  "exemploDaIA": true
+ }
+}

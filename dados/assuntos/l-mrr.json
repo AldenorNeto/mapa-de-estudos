@@ -1,0 +1,21 @@
+{
+ "id": "l-mrr",
+ "nome": "MRR",
+ "pai": "l-rank",
+ "ordem": 1,
+ "lugar": "É uma métrica de ranking que olha só o primeiro acerto.",
+ "patente": 3,
+ "motivo": "É métrica simples de consultar quando for medir.",
+ "frase": "Mede em que posição, em média, aparece o primeiro resultado certo.",
+ "explicacao": [
+  "O MRR, mean reciprocal rank, pega o inverso da posição do primeiro resultado relevante e tira a média entre as perguntas. Se o acerto está na posição 1, vale 1,0; na 2, vale 0,5; na 3, vale cerca de 0,33.",
+  "Ele ignora tudo depois do primeiro acerto, então serve quando só interessa uma resposta certa, como num FAQ."
+ ],
+ "exemplo": "Três perguntas com acertos nas posições 1, 3 e 2 dão MRR igual a (1,0 + 0,33 + 0,5) / 3, que é cerca de 0,61.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

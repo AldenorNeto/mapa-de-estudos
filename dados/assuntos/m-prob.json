@@ -1,0 +1,23 @@
+{
+ "id": "m-prob",
+ "nome": "Probabilidade",
+ "pai": "mat",
+ "ordem": 8,
+ "lugar": "É uma área da matemática, a que mede a chance dos eventos.",
+ "patente": 4,
+ "motivo": "Ajuda a ler saídas de modelo e resultados de teste com incerteza.",
+ "frase": "Medida de chance de eventos, com espaços de probabilidade e variáveis aleatórias.",
+ "explicacao": [
+  "Probabilidade atribui um número entre 0 e 1 a cada evento possível. Um espaço de probabilidade reúne todos os resultados, seus eventos e as probabilidades, que somam 1 no total.",
+  "Uma variável aleatória associa um número a cada resultado, e sua distribuição diz com que chance cada valor aparece. Esses conceitos sustentam os modelos de IA que lidam com incerteza e as simulações de eventos."
+ ],
+ "exemplo": "Num dado justo, a chance de sair 6 é 1/6, e a soma das chances dos seis resultados é 1.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

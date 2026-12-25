@@ -1,0 +1,23 @@
+{
+ "id": "n-ac",
+ "nome": "Actor-critic",
+ "pai": "n-pol",
+ "ordem": 1,
+ "lugar": "Actor-critic fica dentro de Baseados em política porque o ator é uma política, e o crítico entra para reduzir a variância desse método.",
+ "patente": 3,
+ "motivo": "Junta as duas famílias. Interessa a quem treina agentes de reforço.",
+ "frase": "Ator escolhe ações e crítico estima valores para guiar e reduzir a variância.",
+ "explicacao": [
+  "No actor-critic, o ator é a política que escolhe as ações, e o crítico é a função que estima o valor do estado. Os dois colaboram: o crítico dá o sinal de vantagem que orienta o ator, e o ator gera os dados que o crítico avalia.",
+  "Ator e crítico podem ter redes separadas ou compartilhar camadas, o que reduz o custo e melhora a generalização. No treino multiagente, o crítico pode ver o estado global, enquanto o ator usa apenas observações locais."
+ ],
+ "exemplo": "O crítico avalia que a ação tomada rendeu mais do que o esperado, e o ator aumenta a chance dessa ação no futuro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

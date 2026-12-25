@@ -1,0 +1,23 @@
+{
+ "id": "n-cnn",
+ "nome": "Rede convolucional (CNN)",
+ "pai": "n-arq",
+ "ordem": 2,
+ "lugar": "É a arquitetura feita para imagens e outros dados em grade.",
+ "patente": 3,
+ "motivo": "Continua útil em imagem, fora do foco em LLM e agentes.",
+ "frase": "Rede que aplica filtros convolucionais e pooling para extrair padrões visuais em camadas.",
+ "explicacao": [
+  "A rede neural convolucional, ou CNN, usa camadas convolucionais que deslizam pequenos filtros pela imagem. Cada filtro aprende um padrão, e as camadas de pooling reduzem a resolução para resumir o que foi encontrado.",
+  "Ela é feita para dados em grade, como fotos e vídeos, em que pontos vizinhos se relacionam. Por ser hierárquica, capta padrões simples nas primeiras camadas e objetos inteiros nas últimas. Ela ainda é muito forte em visão computacional, embora concorra com os Vision Transformers, que avançam nessa área. Na prática, ela aprende os filtros sozinha, sem que alguém precise desenhá-los à mão. A CapsNet é uma variação que tenta preservar as relações espaciais entre as partes e o todo."
+ ],
+ "exemplo": "Em uma foto de rosto, as primeiras camadas detectam bordas e as últimas combinam olhos, nariz e boca para reconhecer a pessoa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

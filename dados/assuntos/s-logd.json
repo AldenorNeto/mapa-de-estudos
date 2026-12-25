@@ -1,0 +1,24 @@
+{
+ "id": "s-logd",
+ "nome": "Logaritmo discreto",
+ "pai": "m-modular",
+ "ordem": 2,
+ "lugar": "É a operação inversa da exponenciação modular. O Diffie-Hellman depende da dificuldade dela, e por isso os dois ficam ligados, não um dentro do outro.",
+ "patente": 2,
+ "motivo": "É a razão de a criptografia ser difícil de quebrar, só como cultura técnica.",
+ "frase": "Logaritmo discreto é achar o expoente a partir do resultado, o que é considerado difícil.",
+ "explicacao": [
+  "Dados g, p e o resultado A igual a g elevado a a, módulo p, o problema é descobrir o expoente a. Sem esse expoente não há como refazer a conta, e esse é o fundamento do Diffie-Hellman: o atacante vê o valor público, mas não o segredo.",
+  "Para números grandes, como primos de 2048 bits, não se conhece algoritmo eficiente. A força bruta é impraticável, e os métodos conhecidos são subexponenciais, mais rápidos que testar tudo, mas ainda caros. A segurança depende de escolher parâmetros grandes e bem formados.",
+  "A dificuldade é de custo computacional, não uma prova de impossibilidade. Computadores quânticos capazes de executar o algoritmo de Shor mudariam esse cenário, e é por isso que se fala em migração para criptografia pós-quântica."
+ ],
+ "exemplo": "Dados g igual a 5, p igual a 23 e o resultado 8, achar o expoente 6 exige testar valores até chegar a ele, o que é fácil com 23 e inviável com 2048 bits.",
+ "valeConferir": "Trecho afirma que só tentar valores resolve o logaritmo, mas logo depois cita métodos subexponenciais, o que contradiz a primeira afirmação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

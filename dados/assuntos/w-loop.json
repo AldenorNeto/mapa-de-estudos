@@ -1,0 +1,26 @@
+{
+ "id": "w-loop",
+ "nome": "Event loop",
+ "pai": "w-main",
+ "ordem": 1,
+ "lugar": "O event loop decide o que a main thread executa em seguida.",
+ "patente": 5,
+ "motivo": "Ajuda a prever a ordem do código no navegador e no Node.",
+ "frase": "O event loop só pega novas tarefas quando a pilha de execução está vazia.",
+ "explicacao": [
+  "O event loop é o mecanismo que deixa um JavaScript de thread única fazer trabalho assíncrono sem bloquear. Ele observa a call stack e só processa novos eventos, como cliques, timers e Promises resolvidas, quando ela está vazia.",
+  "Depois que a pilha esvazia, todas as microtasks rodam primeiro, como Promise.then e queueMicrotask, que têm prioridade. Só então vem a próxima macrotask, como setTimeout ou um evento de UI, e o navegador pode renderizar o frame.",
+  "Na prática, uma cadeia longa de microtasks atrasa a tela tanto quanto um laço pesado, e um setTimeout de zero ainda espera a tarefa atual terminar. No Node.js a ordem é organizada em fases."
+ ],
+ "exemplo": "Um then de Promise escrito depois de um setTimeout de zero roda antes do timer.",
+ "valeConferir": "process.nextTick aparece como microtask, mas no Node.js ele tem fila própria, que roda antes das Promises.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7,
+   8
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

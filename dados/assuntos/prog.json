@@ -1,0 +1,20 @@
+{
+ "id": "prog",
+ "nome": "Programação",
+ "pai": "comp",
+ "ordem": 3,
+ "lugar": "É a atividade central da computação: transformar uma ideia em instruções.",
+ "patente": 7,
+ "motivo": "Escrever código perde peso para a IA, mas entender o que o programa faz continua necessário para revisar.",
+ "frase": "Como escrever programas e usar bem os recursos da máquina.",
+ "explicacao": [
+  "Programar é descrever para a máquina o que fazer. Além da linguagem, existem técnicas que valem para qualquer uma: lidar com tarefas simultâneas, reaproveitar resultados e decidir quanto tempo um objeto vive.",
+  "Aqui ficam as técnicas de código. As decisões sobre equipe, entrega e qualidade ficam em Engenharia de software."
+ ],
+ "exemplo": "Guardar um resultado já calculado é uma técnica que funciona em Java, Python ou JavaScript.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

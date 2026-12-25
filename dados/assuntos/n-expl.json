@@ -1,0 +1,23 @@
+{
+ "id": "n-expl",
+ "nome": "Exploração",
+ "pai": "n-rl",
+ "ordem": 4,
+ "lugar": "É um problema do aprendizado por reforço: decidir quando tentar algo novo.",
+ "patente": 3,
+ "motivo": "É um problema clássico do reforço, com pouco efeito fora dele.",
+ "frase": "Busca por comportamentos novos, em vez de repetir só o que já deu certo.",
+ "explicacao": [
+  "Em aprendizado por recompensa, o agente pode convergir cedo para uma estratégia boa, mas limitada. Os métodos de exploração tentam manter diversidade, com incentivos a comportamentos novos ou com curiosidade.",
+  "Uma saída vizinha é combinar evolução e RL: a evolução escolhe a arquitetura e o RL ajusta os pesos. A motivação intrínseca e o novelty search são duas formas diretas de premiar o que é novo."
+ ],
+ "exemplo": "Um agente que só recebe recompensa por pegar pedras pode ficar preso a um único caminho, e a exploração força a busca de rotas alternativas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

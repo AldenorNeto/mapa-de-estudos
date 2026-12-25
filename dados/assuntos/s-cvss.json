@@ -1,0 +1,24 @@
+{
+ "id": "s-cvss",
+ "nome": "CVSS",
+ "pai": "s-vuln",
+ "ordem": 3,
+ "lugar": "É a medida que a gestão usa para comparar a gravidade das falhas.",
+ "patente": 3,
+ "motivo": "A nota ajuda, mas não decide sozinha a prioridade.",
+ "frase": "Nota de 0 a 10 para a gravidade de uma falha.",
+ "explicacao": [
+  "CVSS é uma escala de 0 a 10 que combina impacto técnico e facilidade de exploração. A pontuação é genérica e não considera se o código vulnerável é usado.",
+  "Por isso a fila de correção deve ser ordenada pelo risco real, e não só pela pontuação."
+ ],
+ "exemplo": "Uma falha com nota 9,8 em uma função que o produto nunca chama pode esperar mais que uma de nota 7 em uso.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2,
+   66
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

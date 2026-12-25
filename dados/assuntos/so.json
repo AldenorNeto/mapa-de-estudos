@@ -1,0 +1,20 @@
+{
+ "id": "so",
+ "nome": "Sistemas operacionais",
+ "pai": "comp",
+ "ordem": 2,
+ "lugar": "É uma área da computação, a camada entre o hardware e os programas.",
+ "patente": 7,
+ "motivo": "Explica processos, memória e isolamento, que aparecem em desempenho e em sandbox de agentes.",
+ "frase": "Software que administra o hardware e serve os outros programas.",
+ "explicacao": [
+  "O sistema operacional fica entre os programas e o hardware. Ele divide o processador, a memória e os arquivos entre os programas, e impede que um atrapalhe o outro.",
+  "Também oferece recursos prontos, como processos, sockets e permissões. O isolamento de containers é feito com recursos do próprio sistema."
+ ],
+ "exemplo": "Dois programas abertos ao mesmo tempo dividem o processador sem saber um do outro.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

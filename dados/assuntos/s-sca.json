@@ -1,0 +1,24 @@
+{
+ "id": "s-sca",
+ "nome": "SCA",
+ "pai": "s-auto",
+ "ordem": 3,
+ "lugar": "É uma análise automática, irmã de SAST e DAST. A diferença é o alvo: o código de terceiros.",
+ "patente": 3,
+ "motivo": "Cuida das dependências sozinha depois de configurada.",
+ "frase": "SCA analisa componentes de terceiros, cruzando o inventário com bases de vulnerabilidade e licenças.",
+ "explicacao": [
+  "Software Composition Analysis é a análise automatizada do uso de software open source. Ela pega a SBOM e a cruza com bancos de vulnerabilidade para achar riscos, que podem ser falhas ou licenças proibidas. Diferente do SAST, que olha o código próprio, o SCA olha as dependências.",
+  "A análise tem etapas: descoberta de dependências, correspondência com vulnerabilidades, análise de licença, aplicação de políticas e remediação, que normalmente é a atualização para a versão corrigida. ",
+  "O Grype é leve e feito para CI, lendo SBOMs ou diretórios; o Snyk é uma plataforma comercial com plano gratuito, que além da vulnerabilidade propõe um pull request de correção; e o Dependency-Check é um plugin de build que consulta o NVD diretamente, o que o deixa mais lento."
+ ],
+ "exemplo": "Um pipeline roda o Grype sobre a SBOM do projeto e reprova o build quando aparece uma falha grave sem correção aprovada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66
+  ],
+  "exemploDaIA": true
+ }
+}

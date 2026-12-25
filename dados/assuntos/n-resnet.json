@@ -1,0 +1,23 @@
+{
+ "id": "n-resnet",
+ "nome": "ResNet",
+ "pai": "n-cnn",
+ "ordem": 1,
+ "lugar": "É uma rede convolucional com atalhos entre as camadas.",
+ "patente": 2,
+ "motivo": "A ideia do atalho segue viva no Transformer, mas a rede em si é de imagem.",
+ "frase": "Rede com conexões que saltam camadas e permitem treinar redes muito profundas.",
+ "explicacao": [
+  "A ResNet resolve o problema de que redes muito profundas pioram mesmo no treino. Em vez de aprender a saída diretamente, cada bloco aprende um resíduo F(x), e a entrada x é somada ao resultado, formando F(x) mais x.",
+  "Essas conexões de atalho, chamadas skip connections, criam caminhos diretos para o gradiente, como autoestradas, e assim evitam que ele desapareça nas camadas iniciais. Por isso a ideia se espalhou para quase todas as arquiteturas profundas."
+ ],
+ "exemplo": "Se um bloco não tiver nada útil a aprender, ele pode aprender resíduo zero e apenas repassar a entrada sem piorar a rede.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "cap",
+ "nome": "CAP",
+ "pai": "consist",
+ "ordem": 1,
+ "lugar": "É o teorema que mostra o limite da consistência quando a rede falha.",
+ "patente": 6,
+ "motivo": "Ensina a escolha feita quando a rede falha. É conceito para decidir, não algo de uso diário.",
+ "frase": "Em uma partição de rede, escolher consistência ou disponibilidade.",
+ "explicacao": [
+  "O teorema CAP afirma que um sistema distribuído, diante de uma partição de rede, precisa escolher entre consistência e disponibilidade. Consistência aqui significa que todos os nós veem o mesmo dado. Disponibilidade significa que todo nó responde. Tolerância a partição é a propriedade de continuar operando mesmo com a rede dividida.",
+  "Na prática a partição acontece, então a escolha real é entre responder com um dado possivelmente antigo ou recusar a resposta. Esse é um trade-off de política, que pode variar de operação para operação."
+ ],
+ "exemplo": "Durante uma partição entre duas regiões, um banco pode recusar escritas para manter a consistência, ou aceitar escritas nas duas e reconciliar depois.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

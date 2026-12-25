@@ -1,0 +1,22 @@
+{
+ "id": "l-cot",
+ "nome": "Chain-of-thought",
+ "pai": "l-rac",
+ "ordem": 1,
+ "lugar": "Fica dentro de raciocínio porque é a técnica básica de pedir passos intermediários, da qual derivam as variantes seguintes.",
+ "patente": 4,
+ "motivo": "É a técnica básica, já incorporada por muitos modelos.",
+ "frase": "Chain-of-thought faz o modelo escrever os passos intermediários antes da resposta final.",
+ "explicacao": [
+  "Chain-of-thought, ou CoT, é uma sequência estruturada de passos intermediários que o modelo gera antes de dar a resposta. Ela pode ser explícita, quando aparece como texto observável, ou implícita, quando o cálculo acontece internamente sem ser relatado. Só a forma explícita serve para inspeção e controle.",
+  "Esse comportamento surge com prompts como pense passo a passo, com instruction tuning feito com raciocínios de boa qualidade ou com exemplos few-shot. A consequência prática é que tarefas compostas, como aritmética e planejamento, costumam melhorar; mas o texto gerado pode ser uma racionalização, criada depois da resposta, e não o caminho real."
+ ],
+ "exemplo": "Para um problema de três etapas, o modelo escreve o cálculo de cada etapa e só então informa o número final.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

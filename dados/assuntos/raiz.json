@@ -1,0 +1,17 @@
+{
+ "id": "raiz",
+ "nome": "O que estudo",
+ "pai": null,
+ "ordem": 1,
+ "frase": "Tudo o que você anotou, do mais amplo ao mais específico.",
+ "explicacao": [
+  "Este mapa junta suas anotações em uma só hierarquia. Cada assunto fica dentro de outro maior quando é um tipo, uma parte ou um caso dele.",
+  "Quando dois assuntos só se relacionam, a ligação é lateral e aparece tracejada. Alguns ramos são bem maiores que outros porque você estudou mais aqueles temas."
+ ],
+ "exemplo": "Vulkan fica em Programação, dentro de Programação de GPU, e tem uma ligação lateral com a GPU, que é hardware.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

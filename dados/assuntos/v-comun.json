@@ -1,0 +1,22 @@
+{
+ "id": "v-comun",
+ "nome": "Comunicação entre componentes",
+ "pai": "w-vue",
+ "ordem": 1,
+ "lugar": "Comunicação entre componentes é um aspecto do desenho de componentes Vue, que define como as partes conversam.",
+ "patente": 4,
+ "motivo": "É a base do dia a dia em Vue, mas presa a um framework.",
+ "frase": "Formas de componentes do Vue trocarem dados e eventos entre si.",
+ "explicacao": [
+  "No Vue, o fluxo de dados é unidirecional. O pai envia dados ao filho por props, e o filho não deve alterar essas props diretamente. Para avisar o pai de algo, o filho emite um evento com emit, e o pai decide como reagir, geralmente mudando o próprio estado.",
+  "Quando a informação precisa atravessar muitos níveis, passar props em cada um deles, o chamado prop drilling, fica trabalhoso. Nesses casos, o provide no componente ancestral e o inject nos descendentes criam um canal direto. Para estado compartilhado por partes distantes da árvore, uma store como o Pinia costuma ser mais clara."
+ ],
+ "exemplo": "Um componente de lista emite um evento selecionar com o id do item, e a tela pai guarda o item escolhido e o envia ao painel de detalhes por props.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

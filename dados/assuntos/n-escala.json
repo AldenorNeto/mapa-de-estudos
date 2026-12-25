@@ -1,0 +1,24 @@
+{
+ "id": "n-escala",
+ "nome": "RL em larga escala",
+ "pai": "n-rl",
+ "ordem": 7,
+ "lugar": "É o aprendizado por reforço feito com muitas máquinas.",
+ "patente": 3,
+ "motivo": "Exige estrutura que só grandes laboratórios têm.",
+ "frase": "Treinar agentes com milhares de núcleos e muitas GPUs, separando coleta de experiência e otimização.",
+ "explicacao": [
+  "O aprendizado por reforço em larga escala depende de engenharia, mais do que de um algoritmo novo. A ideia é separar os rollout workers, que rodam o ambiente em CPUs, dos otimizadores, que calculam gradientes em GPUs.",
+  "Além da infraestrutura, é preciso manter o treino estável por meses, com técnicas como a surgery, que leva os pesos de uma rede antiga para uma nova arquitetura sem recomeçar; o team spirit, que varia de egoísmo a cooperação; e os ambientes paralelos, com muitos ambientes rodando juntos."
+ ],
+ "exemplo": "Mil núcleos de CPU geram experiência ao mesmo tempo, enquanto um grupo de GPUs usa essas transições para atualizar a rede.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   33
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

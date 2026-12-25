@@ -1,0 +1,23 @@
+{
+ "id": "m-probit",
+ "nome": "Probit",
+ "pai": "m-logis",
+ "ordem": 2,
+ "lugar": "Também tem forma de S. A diferença para a sigmoide é usar a distribuição normal no lugar da exponencial.",
+ "patente": 1,
+ "motivo": "É variação rara, quase sempre trocada pela sigmoide.",
+ "frase": "Alternativa à sigmoide que usa a distribuição normal para modelar a decisão.",
+ "explicacao": [
+  "O probit usa a função de distribuição acumulada da normal, Phi(z), no lugar da exponencial. Assume-se que existe um ruído latente gaussiano por trás de cada decisão, e a probabilidade é a chance de esse ruído ficar abaixo do limiar.",
+  "Na prática, as curvas são parecidas com a logística, mas as caudas são mais curtas. A interpretação é menos intuitiva do que a razão de chances, por isso o modelo é mais comum em econometria e psicometria."
+ ],
+ "exemplo": "Phi(0) vale 0,5, e Phi(1,96) vale cerca de 0,975.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

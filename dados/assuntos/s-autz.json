@@ -1,0 +1,23 @@
+{
+ "id": "s-autz",
+ "nome": "Autorização",
+ "pai": "s-acesso",
+ "ordem": 2,
+ "lugar": "É a segunda metade do controle de acesso: decidir o que a pessoa pode fazer.",
+ "patente": 7,
+ "motivo": "Falha de autorização é comum, grave e difícil de achar por ferramenta automática.",
+ "frase": "Autorização decide, a cada ação, se o usuário pode fazer aquilo com aquele recurso.",
+ "explicacao": [
+  "Autorização é a decisão que vem depois de saber quem é o usuário. Ela verifica se ele tem permissão para a ação pedida sobre um recurso específico, e não apenas se está logado. A abordagem pede controle granular, com modelo híbrido de RBAC e ABAC para cenários complexos.",
+  "RBAC atribui papéis, como analista ou administrador, e é simples de entender. ABAC avalia atributos do usuário e do recurso, como departamento, região ou nível de sigilo. A combinação usa papéis como primeira barreira e políticas ABAC, em OPA por exemplo, para condições finas.",
+  "A política em Rego do exemplo libera o acesso quando a região do usuário bate com a do relatório. A checagem deve ocorrer no backend, nunca só na interface."
+ ],
+ "exemplo": "Um analista de vendas do Sudeste pode exportar relatórios da região Sudeste, mas não os de outra região, mesmo tendo o papel de analista.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ }
+}

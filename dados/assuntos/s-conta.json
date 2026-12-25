@@ -1,0 +1,24 @@
+{
+ "id": "s-conta",
+ "nome": "Tomada de conta",
+ "pai": "s-ataq",
+ "ordem": 3,
+ "lugar": "Fica dentro de ataques porque é o resultado de várias falhas de autenticação, e costuma ser o objetivo final de golpes.",
+ "patente": 3,
+ "motivo": "É consequência de outras falhas. A defesa principal é MFA.",
+ "frase": "Tomada de conta é o controle indevido de uma conta por credencial ou sessão roubada.",
+ "explicacao": [
+  "Em inglês, account takeover. O atacante passa a agir como se fosse o titular, seja por senha fraca, token previsível, sessão sem expiração ou força bruta. Com a conta em mãos, ele pode alterar dados, mudar a senha e escalar privilégios.",
+  "O tema é tratado como falha de autenticação e de sessão, com indicadores como logins suspeitos, tokens reutilizados e falhas repetidas. A defesa combina MFA, rate limiting, expiração curta e refresh seguro, além de regenerar a sessão após o login.",
+  "Uma consequência importante é que a conta vale mais que a senha isolada: o acesso ao e-mail costuma permitir recuperar outras contas. Por isso o e-mail principal deve ter as proteções mais fortes, com senhas exclusivas e passkeys."
+ ],
+ "exemplo": "Alguém obtém a senha de um serviço em um vazamento público e tenta a mesma combinação em outros sites; sem MFA, a conta é tomada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

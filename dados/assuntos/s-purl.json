@@ -1,0 +1,22 @@
+{
+ "id": "s-purl",
+ "nome": "PURL",
+ "pai": "s-ident",
+ "ordem": 1,
+ "lugar": "É um identificador de pacote, no formato de uma URL.",
+ "patente": 2,
+ "motivo": "É detalhe usado pelas ferramentas de inventário.",
+ "frase": "Identificador que dá a cada pacote um endereço único, com tipo, nome e versão.",
+ "explicacao": [
+  "PURL, ou Package URL, identifica um pacote de forma única no formato tipo, namespace, nome e versão. Exemplos são pkg:npm/lodash@4.17.21 e pkg:pypi/requests@2.28.1.",
+  "Com isso, duas ferramentas chegam ao mesmo identificador para o mesmo pacote. Sem um identificador padronizado, a ligação entre o inventário e a base de vulnerabilidades falha, porque o mesmo componente aparece com nomes diferentes."
+ ],
+ "exemplo": "Um scanner lê pkg:npm/lodash@4.17.21 na SBOM e o liga às vulnerabilidades dessa mesma versão, sem precisar adivinhar o nome do pacote.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

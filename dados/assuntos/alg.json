@@ -1,0 +1,20 @@
+{
+ "id": "alg",
+ "nome": "Algoritmos",
+ "pai": "comp",
+ "ordem": 4,
+ "lugar": "É uma área da computação, a que estuda como resolver problemas passo a passo.",
+ "patente": 5,
+ "motivo": "Reconhecer uma complexidade ruim importa. Resolver exercício de memória ficou para o prazer.",
+ "frase": "Sequências de passos para resolver um problema, e o custo delas.",
+ "explicacao": [
+  "Um algoritmo é uma sequência finita de passos que leva de uma entrada a uma saída. O mesmo problema pode ter vários algoritmos, com custos muito diferentes.",
+  "Aqui ficam os algoritmos gerais, que servem a várias áreas. Os que pertencem a um único assunto ficam junto dele, como o algoritmo genético em Computação evolutiva."
+ ],
+ "exemplo": "Procurar um nome em uma lista ordenada abrindo sempre no meio é muito mais rápido que ler desde o começo.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

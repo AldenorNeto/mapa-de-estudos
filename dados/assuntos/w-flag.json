@@ -1,0 +1,24 @@
+{
+ "id": "w-flag",
+ "nome": "Feature flags",
+ "pai": "w-entrega",
+ "ordem": 5,
+ "lugar": "Separa publicar o código de liberar a funcionalidade. Não troca a versão em produção, por isso fica ao lado das estratégias de deploy.",
+ "patente": 4,
+ "motivo": "Separa publicar de liberar, prática útil e simples.",
+ "frase": "Feature flag liga ou desliga uma funcionalidade sem novo deploy, por grupo de usuários.",
+ "explicacao": [
+  "Feature flag separa deploy de release. O código sobe desativado e a funcionalidade é ativada depois, de forma gradual, para grupos específicos, como uma região, um plano ou um perfil de usuário.",
+  "Tecnicamente, não é uma estratégia de deploy, mas complementa todas as outras. Com ela é possível desligar rapidamente uma funcionalidade problemática, o que funciona como um circuit breaker de produto.",
+  "A dívida é a limpeza: flags antigas acumulam complexidade e precisam ser removidas quando a funcionalidade vira padrão. Trunk-based e feature flags andam juntos."
+ ],
+ "exemplo": "Uma nova tela de checkout sobe desligada, e a equipe ativa só para 10% dos usuários de uma região.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

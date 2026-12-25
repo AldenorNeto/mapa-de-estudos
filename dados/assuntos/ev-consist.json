@@ -1,0 +1,41 @@
+{
+ "id": "ev-consist",
+ "nome": "Consistência entre tentativas",
+ "pai": "ev-metr",
+ "ordem": 2,
+ "lugar": "É uma métrica do agente, a de regularidade.",
+ "patente": 7,
+ "motivo": "Em produção, acertar às vezes não basta, e essa métrica mostra isso.",
+ "frase": "Consistência mede se o agente acerta o mesmo caso toda vez que tenta.",
+ "explicacao": [
+  "Rodando cada caso k vezes, há duas leituras. pass@k conta o caso como resolvido se ao menos uma tentativa acertar. pass^k só se todas acertarem. A primeira serve quando dá para tentar de novo; a segunda, quando cada execução precisa funcionar."
+ ],
+ "exemplo": "Um agente de atendimento precisa de pass^k: o cliente não vai repetir o pedido até dar certo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O mesmo agente, três leituras",
+   "unidade": "%",
+   "itens": [
+    [
+     "1 tentativa",
+     75
+    ],
+    [
+     "Pelo menos 1 de 3 (pass@3)",
+     98
+    ],
+    [
+     "As 3 de 3 (pass^3)",
+     42
+    ]
+   ],
+   "nota": "Conta para 75% de acerto por tentativa, independentes: 1 − 0,25³ = 98% e 0,75³ = 42%."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

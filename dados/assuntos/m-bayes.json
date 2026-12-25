@@ -1,0 +1,23 @@
+{
+ "id": "m-bayes",
+ "nome": "Teorema de Bayes",
+ "pai": "m-prob",
+ "ordem": 2,
+ "lugar": "Fica dentro de Probabilidade porque é uma regra de cálculo de probabilidade condicional.",
+ "patente": 3,
+ "motivo": "Ensina a corrigir uma crença com evidência. Uso direto raro.",
+ "frase": "Regra que atualiza uma probabilidade quando surge uma nova evidência.",
+ "explicacao": [
+  "O teorema de Bayes calcula a probabilidade de uma causa A dada uma evidência B: P(A dado B) = P(B dado A) * P(A) / P(B). Ele combina a crença anterior, chamada de probabilidade a priori, com a força da nova informação.",
+  "Essa regra leva às redes bayesianas, grafos em que cada nó é uma variável e cada aresta indica dependência. Com elas, é possível raciocinar sobre incerteza em sequências de causas e efeitos."
+ ],
+ "exemplo": "Se 1% da população tem uma doença, e o teste dá positivo em 90% dos doentes e em 5% dos saudáveis, a chance de estar doente após um positivo é cerca de 15%: 0,009 / 0,0585.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

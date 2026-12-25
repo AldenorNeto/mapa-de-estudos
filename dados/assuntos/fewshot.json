@@ -1,0 +1,22 @@
+{
+ "id": "fewshot",
+ "nome": "Few-shot CoT",
+ "pai": "l-cot",
+ "ordem": 2,
+ "lugar": "É a forma de pedir chain-of-thought dando exemplos.",
+ "patente": 3,
+ "motivo": "Exemplos ajudam a fixar formato, técnica rápida de aprender.",
+ "frase": "Mostrar no prompt exemplos resolvidos passo a passo.",
+ "explicacao": [
+  "Few-shot CoT inclui exemplos corretos de raciocínio no prompt, e o modelo imita o padrão. Dá mais controle sobre granularidade, estilo e decomposição das etapas, e tende a deixar o raciocínio mais consistente.",
+  "O custo é o tamanho do prompt, que cresce com cada exemplo."
+ ],
+ "exemplo": "Um prompt com dois problemas resolvidos, cada um com os passos escritos, ensina o modelo a seguir o mesmo formato no terceiro problema.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

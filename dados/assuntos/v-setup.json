@@ -1,0 +1,22 @@
+{
+ "id": "v-setup",
+ "nome": "setup",
+ "pai": "v-compo",
+ "ordem": 1,
+ "lugar": "setup é o ponto de entrada da Composition API, parte do modo de escrever componentes Vue.",
+ "patente": 3,
+ "motivo": "É sintaxe da Composition API.",
+ "frase": "Função principal de um componente na Composition API, executada antes da montagem.",
+ "explicacao": [
+  "O setup roda uma vez, antes de o componente existir no DOM. Ele define a lógica do componente, como estado, computeds e funções, e retorna o que o template usa. Não há this dentro dele, porque o escopo é o de uma função comum.",
+  "Código síncrono roda na hora. Código que depende do DOM, como medir um elemento ou iniciar uma biblioteca visual, deve ir para onMounted. Assim, o setup descreve a lógica e os hooks cuidam da interação com o mundo externo. Com script setup, esse retorno é feito automaticamente."
+ ],
+ "exemplo": "Um componente declara const contador = ref(0) no setup, e o template usa contador sem precisar de um return manual.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

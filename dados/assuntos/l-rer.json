@@ -1,0 +1,22 @@
+{
+ "id": "l-rer",
+ "nome": "Reranking",
+ "pai": "l-rag",
+ "ordem": 3,
+ "lugar": "Fica sob RAG porque é uma etapa posterior à recuperação, que existe só para refinar a lista de candidatos.",
+ "patente": 5,
+ "motivo": "Melhora a busca com pouco esforço, geralmente usando modelo pronto.",
+ "frase": "Reranking reordena os candidatos com um modelo mais preciso, trocando velocidade por qualidade.",
+ "explicacao": [
+  "A busca vetorial é rápida porque compara vetores pré-calculados, mas compara a pergunta e o documento de forma independente. O reranking entra depois que a busca trouxe um conjunto de candidatos, por exemplo os 100 melhores, e reordena esse conjunto com um modelo mais pesado, que lê a pergunta e o documento juntos.",
+  "A divisão de papéis é a ideia central: a busca vetorial é otimizada para recall, trazendo candidatos plausíveis, e o reranker é otimizado para precisão, decidindo quais realmente importam. Ele melhora o contexto porque o modelo recebe menos trechos inúteis, economizando tokens e evitando confusão."
+ ],
+ "exemplo": "Entre 20 trechos sobre férias, o reranker coloca no topo a regra de férias para contratados, mesmo que ela use palavras diferentes da pergunta.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

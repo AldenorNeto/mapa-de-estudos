@@ -1,0 +1,24 @@
+{
+ "id": "s-teste",
+ "nome": "Testes de segurança",
+ "pai": "seg",
+ "ordem": 7,
+ "lugar": "É a parte da segurança que procura falhas antes de um atacante achar.",
+ "patente": 6,
+ "motivo": "Encontrar a falha antes do atacante é valioso, embora parte do trabalho já seja feita por ferramentas.",
+ "frase": "Testes de segurança procuram falhas antes que o sistema chegue ao usuário.",
+ "explicacao": [
+  "Testes de segurança são a etapa do ciclo que verifica o sistema contra ataques. Eles podem ser automáticos, como a análise estática e a dinâmica, ou manuais, como o pentest. A combinação cobre o que cada abordagem deixa de ver.",
+  "Os testes automáticos rodam cedo e com frequência, mas geram falsos positivos. Os testes manuais são mais lentos, mas encontram falhas lógicas e cadeias de exploração que as ferramentas não percebem. Por isso as equipes costumam combinar os dois e tratar os achados por gravidade.",
+  "Os resultados alimentam os security gates, pontos do pipeline que bloqueiam uma entrega quando um critério de segurança não é atendido. Assim o teste deixa de ser um relatório que ninguém lê e vira parte do fluxo de entrega."
+ ],
+ "exemplo": "Um pipeline roda testes automáticos a cada pull request e só libera o merge quando não há achado crítico novo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

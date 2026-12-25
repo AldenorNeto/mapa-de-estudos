@@ -1,0 +1,21 @@
+{
+ "id": "i-tempor",
+ "nome": "Orações de tempo",
+ "pai": "i-orac",
+ "ordem": 4,
+ "lugar": "Orações de tempo são um tipo de oração, por isso ficam no grupo de Orações.",
+ "patente": 2,
+ "motivo": "É regra pequena de tempo verbal.",
+ "frase": "Oração que mostra quando algo acontece, com when, once ou as soon as.",
+ "explicacao": [
+  "Orações de tempo indicam o momento de uma ação em relação a outra, com conectivos como when, while, once, until e as soon as. Por exemplo, Once deployed, the service becomes immutable mostra que o serviço fica fixo depois do deploy. Também aparece By the time we arrive, it'll be too late, que significa quando finalmente chegarmos, já vai ser tarde demais.",
+  "Também há expressões de tempo com while, como for a while, in a while e a while ago, e com since, como It hasn't been long since. Além disso, as long as pode indicar condição ou duração, e so long pode ser uma despedida."
+ ],
+ "exemplo": "By the time we arrive, it'll be too late. (Quando finalmente chegarmos, já vai ser tarde demais.)",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ]
+ }
+}

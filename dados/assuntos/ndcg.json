@@ -1,0 +1,22 @@
+{
+ "id": "ndcg",
+ "nome": "NDCG",
+ "pai": "l-rank",
+ "ordem": 2,
+ "lugar": "É uma métrica de ranking que olha a lista inteira.",
+ "patente": 3,
+ "motivo": "É mais completa que o MRR, mas também basta consultar.",
+ "frase": "Mede a qualidade da lista inteira, dando mais peso ao topo.",
+ "explicacao": [
+  "O NDCG, normalized discounted cumulative gain, considera todos os documentos relevantes, com graus de relevância e desconto logarítmico pela posição. A fórmula é DCG dividido pelo IDCG, que é o DCG do ranking ideal, e o resultado fica entre 0 e 1.",
+  "Use quando vários documentos alimentam o LLM e a ordem geral importa."
+ ],
+ "exemplo": "Uma lista com os três melhores documentos no topo recebe nota perto de 1; com eles no fim, a nota cai.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

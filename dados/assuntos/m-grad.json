@@ -1,0 +1,24 @@
+{
+ "id": "m-grad",
+ "nome": "Gradiente descendente",
+ "pai": "m-otim",
+ "ordem": 1,
+ "lugar": "Fica dentro de Otimização porque é um dos métodos de otimização, o mais usado para treinar redes neurais.",
+ "patente": 4,
+ "motivo": "Explica como os pesos melhoram passo a passo, sem precisar implementar.",
+ "frase": "Ajuste repetido de parâmetros na direção oposta ao gradiente, para reduzir o erro.",
+ "explicacao": [
+  "Gradiente descendente é um método iterativo que atualiza os parâmetros em pequenos passos. Em cada passo, o valor anterior é subtraído da taxa de aprendizado vezes o gradiente, que aponta para onde a função mais cresce.",
+  "Como o movimento é contra o gradiente, o método desce a superfície do erro. O tamanho do passo define a velocidade e o risco de passar do ponto ideal. Variantes como Adam e RMSProp guardam memória dos gradientes anteriores e ajustam o passo de cada parâmetro.",
+  "O otimizador aprende a ajustar pesos e vieses em etapas sucessivas."
+ ],
+ "exemplo": "Para f(x) = x^2, em x = 3 o gradiente é 6; com passo 0,1 o novo valor é 3 - 0,1 * 6 = 2,4.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18,
+   21
+  ],
+  "exemploDaIA": true
+ }
+}

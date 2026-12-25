@@ -1,0 +1,22 @@
+{
+ "id": "n-curr",
+ "nome": "Curriculum learning",
+ "pai": "reuso",
+ "ordem": 1,
+ "lugar": "É uma estratégia de aprendizado: a ordem dos exemplos vai do fácil ao difícil. Não serve só para exploração.",
+ "patente": 3,
+ "motivo": "É boa ideia de treino, limitada a quem treina.",
+ "frase": "Treino em etapas de dificuldade crescente, em que cada fase prepara a seguinte.",
+ "explicacao": [
+  "Curriculum learning é treinar o agente com tarefas progressivamente mais difíceis, em vez de jogar o problema completo logo no início. A ideia é que cada fase ensina habilidades que a fase seguinte usa.",
+  "No exemplo do tema, as etapas são encontrar pedras, pegar pedras, entregar pedras e otimizar a eficiência. Esse caminho evita que o agente fique parado porque a tarefa final é difícil demais. No autocurrículo, o mesmo efeito surge sem desenho manual, pela competição entre agentes."
+ ],
+ "exemplo": "Fase 1: encontrar pedras. Fase 2: pegar pedras. Fase 3: entregar pedras. Fase 4: otimizar a eficiência.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "completado": true
+ }
+}

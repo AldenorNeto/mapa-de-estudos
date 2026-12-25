@@ -1,0 +1,23 @@
+{
+ "id": "l-bert",
+ "nome": "BERT",
+ "pai": "n-transf",
+ "ordem": 2,
+ "lugar": "É um modelo da família Transformer, só com a parte que lê. O RAG usa o BERT, mas ele existe sem RAG.",
+ "patente": 3,
+ "motivo": "Ainda serve em busca e classificação, normalmente pronto.",
+ "frase": "BERT entra no pipeline como encoder, seja para gerar embeddings, seja para reranquear.",
+ "explicacao": [
+  "BERT é uma arquitetura de transformer encoder, e o termo designa uma classe de modelo, não um produto. Ele aparece em três camadas: representação, matching e ranking, ou extração de features. Na camada de representação, atua como bi-encoder, transformando texto em vetor para busca de alto recall e baixa latência. Na prática, usam-se variantes otimizadas, como E5 ou BGE.",
+  "Na camada de matching, o encoder recebe o par pergunta e documento e produz um score, como cross-encoder; a interação total captura negação, dependência longa e desambiguação. Também pode servir como extrator de features para classificadores ou ranking. O pipeline moderno combina os dois: embeddings na indexação e reranker depois da busca ANN."
+ ],
+ "exemplo": "Uma busca de documentos usa um encoder para gerar os vetores do índice e outro para reranquear os 50 melhores candidatos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   54
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

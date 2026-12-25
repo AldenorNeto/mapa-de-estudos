@@ -1,0 +1,23 @@
+{
+ "id": "n-mg",
+ "nome": "Markov game",
+ "pai": "n-multi",
+ "ordem": 1,
+ "lugar": "É o modelo matemático do RL com vários agentes.",
+ "patente": 3,
+ "motivo": "É a formalização do reforço com vários agentes, mais teoria do que uso.",
+ "frase": "Modelo formal de jogos com estados compartilhados, ações simultâneas e recompensas individuais.",
+ "explicacao": [
+  "Um jogo de Markov estende o MDP para vários agentes. Há um estado global, cada agente vê uma observação local que é uma função parcial desse estado, e todos escolhem ações ao mesmo tempo.",
+  "As recompensas são individuais e acopladas, então as ações de um agente afetam o ganho dos outros. Esse tipo de jogo é de soma geral competitiva, não soma zero e não cooperação pura. O aprendizado funciona nesse caso sem recorrer a teoria de jogos pesada, usando PPO."
+ ],
+ "exemplo": "Em uma partida com duas equipes, cada jogador escolhe seu movimento sem saber o movimento do outro, mas a posição de todos forma o estado global.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

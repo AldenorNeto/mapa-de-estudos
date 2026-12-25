@@ -1,0 +1,24 @@
+{
+ "id": "vulkan",
+ "nome": "Vulkan",
+ "pai": "gpgpu",
+ "ordem": 3,
+ "lugar": "É uma API para programar a GPU. Está em um nível de abstração diferente da GPU, que é o hardware controlado por ela.",
+ "patente": 1,
+ "motivo": "É API muito específica e trabalhosa, fora do foco.",
+ "frase": "API que dá controle detalhado sobre a GPU.",
+ "explicacao": [
+  "Vulkan é uma API de baixo nível mantida pelo Khronos. Ela dá controle explícito de memória, command buffers, filas, sincronização e ciclo de vida dos recursos. Ganha controle e previsibilidade, mas cobra complexidade.",
+  "Não é hardware: é o conjunto de comandos com que um programa pede trabalho à GPU. O driver traduz esses pedidos para cada placa. Serve para gráficos e também para cálculo geral."
+ ],
+ "exemplo": "Um motor de jogo usa Vulkan para enviar os mesmos comandos a placas de fabricantes diferentes.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

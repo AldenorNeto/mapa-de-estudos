@@ -1,0 +1,23 @@
+{
+ "id": "s-artif",
+ "nome": "Artifact",
+ "pai": "w-pipe",
+ "ordem": 1,
+ "lugar": "É o que o pipeline produz: o pacote que vai para produção. Não é uma dependência de terceiros.",
+ "patente": 3,
+ "motivo": "É só o nome do resultado do build, necessário para entender o resto.",
+ "frase": "Artifact é a saída versionada de um build, como um jar ou uma imagem OCI.",
+ "explicacao": [
+  "Artifact é qualquer saída versionada do processo de build, o arquivo que de fato vai para o ambiente de execução. Exemplos são um jar em Java, um tgz do npm, um wheel do Python, um zip ou tar.gz implantável e uma imagem Docker ou OCI.",
+  "A relação com a SBOM é direta: a SBOM descreve o conteúdo interno de um artifact. Por isso a segurança do artifact importa, porque o que foi conferido no código-fonte pode não ser exatamente o que foi empacotado.",
+  "O recomendado é guardar os artifacts em registro com controle de acesso e assinatura, para que o que está em produção seja rastreável até o build que o gerou. Essa garantia é a base da verificação de artifacts."
+ ],
+ "exemplo": "Uma imagem de contêiner publicada em um registry é um artifact; a SBOM dela lista os pacotes que foram empacotados dentro da imagem.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

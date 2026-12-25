@@ -1,0 +1,23 @@
+{
+ "id": "lsm",
+ "nome": "LSM Tree",
+ "pai": "motores",
+ "ordem": 1,
+ "lugar": "LSM é uma das formas de motor de armazenamento, por isso fica dentro de motores, ao lado do armazenamento colunar.",
+ "patente": 5,
+ "motivo": "Explica bancos de escrita rápida. É bom para escolher, longe do dia a dia.",
+ "frase": "Escrita rápida por meio de arquivos ordenados e mesclados.",
+ "explicacao": [
+  "LSM Tree é uma estrutura de armazenamento que transforma escritas aleatórias em escritas sequenciais. Os dados entram primeiro em memória e depois são descarregados em arquivos ordenados no disco. Esses arquivos são mesclados em segundo plano para manter as leituras razoáveis.",
+  "Bancos como Cassandra, RocksDB e LevelDB usam essa estrutura. O ganho prático é escrever rápido em disco, o que serve bem a cargas de muita escrita. O custo aparece nas leituras, que podem precisar consultar mais de um arquivo até achar a versão mais recente."
+ ],
+ "exemplo": "Um sistema de telemetria grava milhares de pontos por segundo; o motor LSM absorve essa carga e reorganiza os arquivos depois.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

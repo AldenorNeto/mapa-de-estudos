@@ -1,0 +1,24 @@
+{
+ "id": "n-gnn",
+ "nome": "GNN",
+ "pai": "n-arq",
+ "ordem": 5,
+ "lugar": "É a arquitetura feita para dados em forma de grafo.",
+ "patente": 3,
+ "motivo": "É útil em dados de rede, um nicho.",
+ "frase": "Rede que opera sobre grafos, trocando mensagens entre nós conectados pela estrutura.",
+ "explicacao": [
+  "As redes neurais de grafos, ou GNN, recebem dados em forma de nós e arestas e respeitam essa topologia. Em cada rodada, cada nó recebe mensagens dos vizinhos e atualiza seu próprio vetor, em um processo chamado passagem de mensagens.",
+  "Elas são úteis quando a relação entre os itens é natural, como em redes sociais, moléculas em química e sistemas de recomendação. Uma GNN local consegue lidar com grafos grandes, enquanto a atenção completa sobre todos os nós fica cara."
+ ],
+ "exemplo": "Em uma molécula, cada átomo é um nó e cada ligação química é uma aresta, e a rede prevê uma propriedade somando as mensagens entre átomos vizinhos.",
+ "valeConferir": "A tendência de Transformers e GNNs convergirem como backbones universais é uma afirmação aberta, sem prova ou exemplo no texto, então deve ser lida como opinião.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

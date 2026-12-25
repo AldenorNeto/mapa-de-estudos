@@ -1,0 +1,22 @@
+{
+ "id": "v-ciclo",
+ "nome": "Ciclo de vida",
+ "pai": "w-vue",
+ "ordem": 5,
+ "lugar": "Ciclo de vida é um aspecto dos componentes Vue, que define quando o código de cada etapa é executado.",
+ "patente": 3,
+ "motivo": "Ajuda em limpeza e carregamento, detalhe consultável.",
+ "frase": "Sequência de etapas pelas quais um componente Vue passa, do nascimento à remoção.",
+ "explicacao": [
+  "Um componente Vue passa por criação, montagem, atualização e desmontagem. Os hooks, como onMounted e onUnmounted, permitem executar código em cada uma dessas etapas. O onMounted roda quando o elemento já está no DOM, por isso é o lugar para medir elementos.",
+  "Hooks de ciclo de vida servem para efeitos externos e limpeza, como assinar um serviço, iniciar um timer ou criar um observer, e exigem um cleanup no onUnmounted. Estado e valores derivados pertencem à reatividade, e não aos hooks. Misturar as duas coisas gera código frágil, porque a ordem de execução fica difícil de prever."
+ ],
+ "exemplo": "Um componente abre um WebSocket no onMounted e fecha a conexão no onUnmounted, para não deixar conexões abertas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

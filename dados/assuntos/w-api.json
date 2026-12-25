@@ -1,0 +1,25 @@
+{
+ "id": "w-api",
+ "nome": "APIs",
+ "pai": "comunic",
+ "ordem": 1,
+ "lugar": "É a forma direta de um serviço falar com outro: um pede e o outro responde.",
+ "patente": 5,
+ "motivo": "É conhecimento de todo dia, mas bem documentado e fácil para a IA gerar.",
+ "frase": "APIs expõem o backend por contratos, como REST, GraphQL, gRPC, WebSocket ou SSE.",
+ "explicacao": [
+  "API é a forma como o backend expõe suas funções a outros sistemas. Os estilos citados são REST, GraphQL, gRPC, WebSocket e SSE, cada um para um tipo de troca, como requisição e resposta, consulta flexível, chamada binária ou fluxo contínuo.",
+  "Os cuidados comuns são contratos estáveis, versionamento, status codes corretos, schemas, validação, paginação, rate limiting e idempotência. Idempotência permite repetir uma requisição, por exemplo com um Idempotency-Key no header, sem efeito duplicado.",
+  "Validar a entrada na borda usa a mesma ideia de um schema único, que define tipo e validação ao mesmo tempo. Em APIs de pagamento, idempotência e rate limiting costumam ser obrigatórios."
+ ],
+ "exemplo": "Um POST de pagamento com Idempotency-Key, repetido pelo cliente após falha de rede, cobra uma só vez.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "linter",
+ "nome": "Linter",
+ "pai": "w-ferr",
+ "ordem": 2,
+ "lugar": "É um tipo de verificação, a que procura problemas no que o código faz.",
+ "patente": 3,
+ "motivo": "É automático e já vem nos projetos.",
+ "frase": "Ferramenta que aponta construções suspeitas no código.",
+ "explicacao": [
+  "Linter responde se existe alguma construção suspeita, como any explícito, variável sem uso, console esquecido ou padrão inseguro. Ele depende de regras configuradas.",
+  "Enquanto o formatter cuida da aparência, o linter olha o significado. Um código pode estar bem formatado e cheio de problemas."
+ ],
+ "exemplo": "Um any explícito em TypeScript é apontado pelo linter.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

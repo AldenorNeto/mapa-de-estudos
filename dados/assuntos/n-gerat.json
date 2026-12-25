@@ -1,0 +1,24 @@
+{
+ "id": "n-gerat",
+ "nome": "Redes generativas",
+ "pai": "n-arq",
+ "ordem": 6,
+ "lugar": "São as arquiteturas feitas para criar exemplos novos.",
+ "patente": 3,
+ "motivo": "Geração de imagem é outro caminho, distante do foco em agentes.",
+ "frase": "Famílias de redes que aprendem a distribuição dos dados para criar novos exemplos realistas.",
+ "explicacao": [
+  "Redes generativas aprendem a produzir dados novos parecidos com os de treino, como imagens, áudio e textos. O grupo inclui VAE e GAN, que representam os dados num espaço latente, e modelos de difusão, que geram removendo ruído.",
+  "Essas redes servem para síntese de imagens, geração de dados sintéticos e até deepfakes, o que traz riscos de uso indevido. A escolha entre as famílias depende da qualidade visual desejada, da estabilidade do treino e da capacidade de controlar a geração."
+ ],
+ "exemplo": "Uma GAN treinada com fotos de flores pode gerar flores novas que um observador não distingue facilmente das reais.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

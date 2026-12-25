@@ -1,0 +1,21 @@
+{
+ "id": "logs",
+ "nome": "Logs",
+ "pai": "sinais",
+ "ordem": 1,
+ "lugar": "Log é um dos sinais de telemetria, por isso fica sob sinais, ao lado de métricas e traces.",
+ "patente": 6,
+ "motivo": "São o primeiro lugar onde se procura um erro, e registram também os passos do agente.",
+ "frase": "Registro estruturado de eventos que pode ser consultado por campo.",
+ "explicacao": [
+  "Um log registra a ocorrência de um evento, com timestamp, severidade e contexto. Logs em texto livre são difíceis de consultar, enquanto logs estruturados, em JSON, permitem filtrar por campo, como service, level e reason. O modelo do OpenTelemetry acrescenta TraceId e SpanId para correlacionar com traces.",
+  "A consequência prática é que o log deixa de ser texto para ler e vira dado para consultar. Ele também é o sinal mais arriscado para segurança, porque um logger que registra headers pode gravar tokens. Por isso logs precisam de redaction e de retenção definida, e nunca devem ser tratados como trilha de auditoria."
+ ],
+ "exemplo": "Uma busca por service igual a payment-service, level igual a error e reason igual a gateway_timeout encontra só as falhas de timeout do gateway.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

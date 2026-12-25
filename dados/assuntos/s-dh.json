@@ -1,0 +1,22 @@
+{
+ "id": "s-dh",
+ "nome": "Diffie-Hellman",
+ "pai": "s-assim",
+ "ordem": 3,
+ "lugar": "Também usa um par de valores, um público e um privado, em cada lado. É a técnica assimétrica para combinar uma chave.",
+ "patente": 3,
+ "motivo": "É elegante e explica a troca de chaves, sem uso direto no trabalho.",
+ "frase": "Diffie-Hellman permite que duas partes criem a mesma chave secreta pelo canal público, sem enviá-la.",
+ "explicacao": [
+  "Cada parte escolhe um segredo privado, calcula um valor público a partir de um primo p e de uma base g, e envia esse valor. Com o valor recebido e o próprio segredo, cada lado calcula a mesma chave final, que é g elevado a ab, módulo p.",
+  "Quem observa a troca vê os valores públicos, mas para achar os segredos precisaria resolver o logaritmo discreto, considerado inviável com parâmetros grandes. Porém o DH sozinho não prova a identidade de quem trocou os valores, e um intermediário pode fazer duas trocas separadas, o ataque man-in-the-middle.",
+  "Por isso o DH costuma aparecer combinado com certificados e assinaturas, como no TLS. A variante em curvas elípticas, o ECDH, é a mais usada hoje."
+ ],
+ "exemplo": "Com p igual a 23 e g igual a 5, Alice envia 8 e Bob envia 19, e os dois chegam à chave 2 sem trocar os segredos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-novel",
+ "nome": "Novelty search",
+ "pai": "n-expl",
+ "ordem": 2,
+ "lugar": "Incentiva comportamentos novos, que é o objetivo da exploração. Nasceu na computação evolutiva, e a ligação com ela foi mantida.",
+ "patente": 2,
+ "motivo": "É tema de pesquisa, com uso raro.",
+ "frase": "Critério que premia comportamentos novos, não apenas os de maior recompensa.",
+ "explicacao": [
+  "No novelty search, a aptidão de um agente é a distância entre o seu comportamento e o de outros já vistos. Assim a busca valoriza o que é diferente, e não apenas o que pontua mais, o que evita convergência prematura. Como não depende de um gradiente de erro, o método serve até quando a recompensa é rara ou enganosa.",
+  "Variantes como o MAP-Elites mantêm o melhor agente de cada nicho de comportamento, e o Go-Explore explora sistematicamente o espaço de estados. Essas ideias formam o campo de quality diversity, que busca soluções boas e variadas ao mesmo tempo."
+ ],
+ "exemplo": "Um agente que aprende a passar por portas novas recebe pontos por descobrir rotas inéditas, mesmo que ainda não cumpra a tarefa final.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m-logis",
+ "nome": "Curvas em S",
+ "pai": "m-func",
+ "ordem": 2,
+ "lugar": "É um grupo de funções com a mesma forma: um S que vai de um piso a um teto.",
+ "patente": 2,
+ "motivo": "Agrupa funções de apoio, úteis só ao abrir o modelo por dentro.",
+ "frase": "Curvas em forma de S que transformam qualquer número em valor entre 0 e 1.",
+ "explicacao": [
+  "As curvas em S são funções em que o valor sobe devagar, cresce rápido no meio e estabiliza nas extremidades. A sigmoide é o caso mais usado, e o probit é uma alternativa parecida.",
+  "Essas curvas aparecem em classificação binária: a saída de um modelo é tratada como probabilidade de uma classe. A regressão logística combina uma função linear dos dados com a sigmoide."
+ ],
+ "exemplo": "Um modelo que calcula z = 2 e aplica a sigmoide devolve cerca de 0,88.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

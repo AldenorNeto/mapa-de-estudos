@@ -1,0 +1,24 @@
+{
+ "id": "s-ameaca",
+ "nome": "Modelo de ameaça",
+ "pai": "risco",
+ "ordem": 1,
+ "lugar": "É uma forma de analisar risco antes de escolher defesas. Serve para qualquer sistema, não só para golpes.",
+ "patente": 7,
+ "motivo": "Treina a pensar como atacante antes de construir, habilidade difícil de automatizar.",
+ "frase": "Modelo de ameaça lista ativos, atacantes e caminhos possíveis antes de escolher as defesas.",
+ "explicacao": [
+  "Modelo de ameaça é a análise feita antes de construir ou revisar um sistema. Ele pergunta o que queremos proteger, quem pode atacar, por onde e com que objetivo. Usa-se STRIDE e modelos afins para classificar as ameaças.",
+  "No golpe de acesso remoto, o ataque não quebra criptografia nem autenticação: ele obtém uma ação legítima de quem já está autenticado. Por isso a causa raiz é a autorização concedida por engano, e não uma falha de software.",
+  "Defesas que não dependem de a vítima acertar sempre são as mais eficazes, como limites, separação de ambientes, atrito em operações sensíveis e detecção no lado do banco. Cada medida pode ser mapeada a um princípio de engenharia, como isolamento, limitação de dano e menor privilégio."
+ ],
+ "exemplo": "Antes de lançar um serviço de exportação, a equipe lista como ativo os dados de clientes, considera um funcionário com acesso comum como atacante possível e define um limite diário de exportação como defesa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   70
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

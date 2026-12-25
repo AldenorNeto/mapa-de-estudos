@@ -1,0 +1,23 @@
+{
+ "id": "w-idle",
+ "nome": "requestIdleCallback",
+ "pai": "w-main",
+ "ordem": 2,
+ "lugar": "É uma forma de usar o tempo livre da main thread.",
+ "patente": 2,
+ "motivo": "É recurso raro do navegador.",
+ "frase": "RequestIdleCallback agenda trabalho não urgente para quando o navegador está livre.",
+ "explicacao": [
+  "requestIdleCallback é uma API do navegador que chama uma função quando a thread está ociosa, sem atrapalhar a renderização nem a interação. A função recebe um objeto com timeRemaining, que informa quanto tempo ainda sobra no intervalo livre.",
+  "Ela serve para trabalho que pode esperar: partes da tela fora da área visível, rodapé, analytics e pré-carregamento de dados. O padrão típico renderiza um lote enquanto timeRemaining for maior que zero e agenda a si mesmo de novo, até terminar a lista.",
+  "Como o tempo ocioso não é garantido, a chamada pode receber um timeout para forçar a execução. A API não substitui Web Workers, porque ainda roda na main thread."
+ ],
+ "exemplo": "Renderizar uma lista de milhares de itens em lotes, aproveitando os momentos livres do navegador.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7
+  ],
+  "completado": true
+ }
+}

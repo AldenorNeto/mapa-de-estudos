@@ -2,13 +2,10 @@
 
 Mapa navegável de tudo o que estudo: hierarquia entre os assuntos, texto de leitura em cada um e patente de importância (1 a 10).
 
-- `index.html`: a página pronta, em um arquivo só.
-- `fontes/`: o que gera a página. Depois de editar, suba a versão em `fontes/versao.txt` e rode `node fontes/montar.js`.
-  - `arvore.txt`: hierarquia.
-  - `patentes.txt`: patente de cada assunto.
-  - `motivos.txt`: por que cada assunto tem aquela patente (`id|motivo`).
-  - `paginas/`: uma página em JSON por assunto. Como escrever: `PADRAO.md` e `DIAGRAMAS.md`.
-  - `pagina.js`: prepara e confere uma página. `testar.js`: abre todas e procura defeito, sem print.
-  - `modelo.html`: visual e navegação.
+- `dados/`: todo o conteúdo, um JSON por assunto, com validador próprio. Não depende do app. Comece por `dados/FORMATO.md`.
+- `app/`: visual e navegação. Se monta a partir dos dados e não tem conteúdo dentro.
+- Raiz: o site pronto, gerado por `node app/montar.js`.
+
+Para testar na sua máquina, rode `python -m http.server` na pasta e abra `http://localhost:8000`. Abrir o `index.html` direto do disco não funciona, porque ele busca o `dados.json`.
 
 Publicado em https://aldenorneto.github.io/mapa-de-estudos/ (repo e página públicos).

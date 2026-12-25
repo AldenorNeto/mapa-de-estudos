@@ -1,0 +1,24 @@
+{
+ "id": "s-sqli",
+ "nome": "SQL Injection",
+ "pai": "s-inj",
+ "ordem": 1,
+ "lugar": "Fica dentro de injeção porque é a forma de injeção mais conhecida, aplicada ao banco de dados.",
+ "patente": 4,
+ "motivo": "É grave, mas a defesa é conhecida e já vem nas bibliotecas.",
+ "frase": "SQL Injection altera consultas ao banco usando entradas não validadas.",
+ "explicacao": [
+  "Na SQL Injection, a entrada do usuário chega ao banco sem separação entre dado e comando, e o atacante insere trechos de SQL. O resultado pode ser listar, alterar ou apagar registros inteiros, e em casos complexos pode escalar até execução remota.",
+  "Os sinais típicos são erros de SQL nos logs e consultas suspeitas. A mitigação é usar prepared statements, ORM e validação de entrada. Em motores de relatório, como Athena e BigQuery, a validação de parâmetros e o escape também são necessários.",
+  "Como a defesa é conhecida e simples, a falha continua aparecendo quando consultas são montadas à mão. Por isso vale proibir a concatenação de texto em consultas durante a revisão de código."
+ ],
+ "exemplo": "Uma consulta que monta o filtro colando o texto digitado pode passar a retornar todos os registros; a consulta parametrizada evita isso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "w-mesh",
+ "nome": "Service mesh",
+ "pai": "w-entrada",
+ "ordem": 5,
+ "lugar": "É um conjunto de intermediários, um ao lado de cada serviço.",
+ "patente": 3,
+ "motivo": "Resolve problema de quem tem muitos serviços. Para a maioria, complica.",
+ "frase": "Service mesh adiciona mTLS, retries e circuit breakers à comunicação entre serviços.",
+ "explicacao": [
+  "Service mesh é uma camada de infraestrutura que cuida da comunicação entre serviços, com sidecars em cada um e um plano de controle que os configura. A aplicação continua fazendo chamadas comuns.",
+  "As funções principais são mTLS, que cifra ponto a ponto; retries com budget, backoff exponencial e jitter; circuit breakers, que evitam chamar serviços caídos; e bulkheads, que isolam recursos por domínio.",
+  "Um exemplo com Resilience4j, em Java, abre o circuito quando a taxa de falha passa de 50 por cento e o mantém aberto por 30 segundos. O ganho é tirar essa lógica de dentro de cada serviço."
+ ],
+ "exemplo": "Um serviço de pagamento que falha metade das chamadas tem o circuito aberto, e o pedido falha rápido em vez de travar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   11
+  ]
+ }
+}

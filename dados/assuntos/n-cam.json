@@ -1,0 +1,23 @@
+{
+ "id": "n-cam",
+ "nome": "Camadas",
+ "pai": "n-rede",
+ "ordem": 2,
+ "lugar": "Camadas ficam dentro de Redes neurais porque são a forma como os neurônios se organizam no conjunto da rede.",
+ "patente": 3,
+ "motivo": "Mostra a organização da rede, sem decisão prática para quem usa modelo pronto.",
+ "frase": "Grupos de neurônios que se organizam em entrada, ocultas e saída, em sequência.",
+ "explicacao": [
+  "Os neurônios de uma rede são agrupados em camadas. A camada de entrada recebe os dados crus, as camadas ocultas fazem a transformação e a abstração dos padrões, e a camada de saída produz o resultado final.",
+  "Cada camada funciona como uma fase de processamento. As primeiras captam padrões simples, como bordas em uma imagem ou sons brutos, e as últimas combinam esses padrões em conceitos mais abstratos. Por isso, mais camadas ocultas permitem representar relações mais complexas, ao custo de mais cálculo e mais parâmetros."
+ ],
+ "exemplo": "Em uma rede de reconhecimento de imagem, a primeira camada detecta linhas e a última decide se a figura é um gato.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

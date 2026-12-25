@@ -1,0 +1,24 @@
+{
+ "id": "antient",
+ "nome": "Anti-entropia",
+ "pai": "replica",
+ "ordem": 1,
+ "lugar": "É a parte da replicação que conserta as cópias que ficaram diferentes.",
+ "patente": 4,
+ "motivo": "Bom para entender réplicas. Quem faz é o próprio banco.",
+ "frase": "Processo que reconcilia réplicas que divergiram.",
+ "explicacao": [
+  "Anti-entropia é um processo deliberado de reconciliação periódica entre réplicas de um sistema distribuído. Em oposição à entropia, que é a tendência natural à desordem, ela restaura a consistência trocando dados entre nós em ciclos. Gossip e checksums periódicos são exemplos desse processo.",
+  "Sistemas como Cassandra e DynamoDB usam a troca de estado entre nós para detectar e corrigir inconsistências sem coordenação central. Como a troca é probabilística, a convergência acontece com o tempo, e não em um instante. A consequência é que leituras logo após uma escrita podem ver dados antigos, enquanto o processo ainda não alcançou todas as réplicas.",
+  "A entropia cruzada, usada em aprendizado de máquina, aparece como analogia para o desalinhamento entre réplicas, sem descrever um mecanismo."
+ ],
+ "exemplo": "Dois nós trocam estados por gossip, e os dados divergentes são copiados até os dois ficarem iguais, como acontece em Cassandra ou DynamoDB.",
+ "valeConferir": "A anotação atribui a Eric Brewer, autor do CAP, a origem do conceito de anti-entropia, o que parece duvidoso.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   15
+  ],
+  "completado": true
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "l-arel",
+ "nome": "Relevância da resposta",
+ "pai": "l-ragas",
+ "ordem": 2,
+ "lugar": "Fica sob RAGAS como métrica de geração, porque mede a resposta em relação à pergunta e não ao contexto.",
+ "patente": 4,
+ "motivo": "Mede se a pergunta foi respondida, mas não garante que está certo.",
+ "frase": "Relevância da resposta verifica se a resposta de fato responde à pergunta feita.",
+ "explicacao": [
+  "Relevância da resposta, em inglês answer relevance, detecta respostas verdadeiras mas fora do assunto. O cálculo é contraintuitivo: o LLM gera várias perguntas hipotéticas a partir da resposta, e o sistema mede a similaridade de embedding entre essas perguntas e a pergunta original. Se as perguntas geradas apontam para outro tema, a pontuação é baixa.",
+  "O exemplo típico é uma pergunta sobre LSTM que recebe uma resposta sobre a história das redes neurais. A resposta pode até estar correta, mas não responde ao que foi perguntado. Essa métrica ajuda a achar problemas de formulação do prompt, que a fidelidade não enxerga, porque a fidelidade só olha o contexto."
+ ],
+ "exemplo": "Para a pergunta sobre como funciona o LSTM, uma resposta sobre a história das redes neurais recebe relevância baixa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

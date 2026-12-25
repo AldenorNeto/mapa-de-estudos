@@ -1,0 +1,23 @@
+{
+ "id": "w-biome",
+ "nome": "Biome",
+ "pai": "linter",
+ "ordem": 1,
+ "lugar": "É uma ferramenta concreta, e linter é a categoria principal dela. Como também formata, tem ligação com Formatter.",
+ "patente": 2,
+ "motivo": "É uma ferramenta entre várias, aprendida na documentação.",
+ "frase": "Biome reúne formatter, linter e análise de código JavaScript e TypeScript em uma só ferramenta.",
+ "explicacao": [
+  "Biome é um toolchain para JavaScript e TypeScript, escrito em Rust, que junta formatter, linter, analisador e ações automáticas. Ele consolida o que antes exigia ESLint, typescript-eslint, Prettier e vários plugins.",
+  "A vantagem é ter menos dependências e menos configuração, menos conflito entre formatter e linter, e execução rápida. Mas o Biome não é o compilador TypeScript, não substitui Jest ou Vitest, nem SonarQube, nem scanners de dependência, e não é um SAST completo.",
+  "Na prática, biome check mostra formatação e lint sem alterar nada, biome check --write aplica as correções seguras, e biome ci falha em qualquer problema no CI, antes de tsc, testes e quality gate."
+ ],
+ "exemplo": "Um any explícito em uma função é apontado pelo linter, e a correção de formato é aplicada com biome check --write.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

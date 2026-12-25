@@ -1,0 +1,23 @@
+{
+ "id": "s-white",
+ "nome": "Whitelist de comandos",
+ "pai": "s-limite",
+ "ordem": 1,
+ "lugar": "Fica dentro de limites do agente porque é o mecanismo concreto que define as capacidades autorizadas.",
+ "patente": 6,
+ "motivo": "É um limite simples e forte: o que não está na lista não executa.",
+ "frase": "Whitelist de comandos permite só uma lista explícita de ferramentas e argumentos previamente aprovados.",
+ "explicacao": [
+  "Whitelist é uma lista de permissão: em vez de bloquear o que é perigoso, o sistema libera apenas o que foi aprovado antes. Para agentes, isso significa definir de antemão quais comandos e ferramentas podem ser chamados, em vez de deixar o agente executar qualquer operação disponível.",
+  "A abordagem combina com o menor privilégio. Cada agente recebe apenas as permissões que sua responsabilidade exige. A lista não deve ser só de nomes: também precisa validar os argumentos e os recursos que a chamada toca, porque uma ferramenta permitida pode ser usada de forma perigosa.",
+  "O controle deve ser aplicado pelo sistema, fora do modelo, porque o modelo pode ser convencido a ignorar uma regra escrita no prompt. Uma whitelist bem feita é simples de auditar."
+ ],
+ "exemplo": "Um agente de manutenção pode rodar apenas testes e formatadores de código aprovados; qualquer outro comando é recusado pelo ambiente, mesmo que o pedido pareça legítimo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   68
+  ],
+  "exemploDaIA": true
+ }
+}

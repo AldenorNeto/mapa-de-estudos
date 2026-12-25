@@ -1,0 +1,23 @@
+{
+ "id": "l-agente",
+ "nome": "Agentes",
+ "pai": "llm",
+ "ordem": 2,
+ "lugar": "É um tipo de sistema com LLM, o que decide e executa ações.",
+ "patente": 9,
+ "motivo": "Projetar e supervisionar agentes é o centro do trabalho de quem constrói com IA.",
+ "frase": "Agente é um LLM que decide ações num laço, usando ferramentas e observando resultados.",
+ "explicacao": [
+  "Um agente é um LLM dentro de um laço de execução. Em cada volta, o modelo recebe o contexto, escolhe uma ferramenta ou responde, observa o resultado e continua até uma condição de parada. Os componentes típicos são o LLM, o system prompt, o contexto, as ferramentas, a memória, o estado e o próprio laço.",
+  "A diferença para uma chamada única do modelo é que o controle do fluxo fica com o LLM, dentro de limites definidos pelo código. Isso permite tarefas longas, como investigar um problema ou gerar um relatório, mas traz custos, falhas em cadeia e a necessidade de avaliação e permissões. O agente é o conjunto de harness, modelo e ferramentas, e não só o modelo."
+ ],
+ "exemplo": "Um agente de suporte lê o chamado, chama uma ferramenta que consulta o pedido, observa o status e então responde ao cliente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

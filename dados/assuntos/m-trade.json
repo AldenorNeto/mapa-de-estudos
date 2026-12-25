@@ -1,0 +1,21 @@
+{
+ "id": "m-trade",
+ "nome": "Trade-off",
+ "pai": "m-multiobj",
+ "ordem": 2,
+ "lugar": "É a situação que define esse tipo de problema: melhorar um objetivo custa outro. Não é uma parte do fronte de Pareto, por isso os dois são irmãos.",
+ "patente": 3,
+ "motivo": "A ideia é central em arquitetura, mas se aprende decidindo, não estudando a conta.",
+ "frase": "Relação em que ganhar uma qualidade custa outra, como realismo versus velocidade.",
+ "explicacao": [
+  "Trade-off é uma relação inversa entre duas funções: quando uma sobe, a outra tende a cair. Em otimização, ele mostra que não existe solução sem custo, e que a escolha depende do que importa mais no problema.",
+  "Um exemplo em jogos: a física vetorial completa é realista, mas custa O(n * m) para n entidades e m obstáculos. Usar direções discretas reduz o custo para O(n), com menos realismo. O ganho é de eficiência, e a perda é de precisão física."
+ ],
+ "exemplo": "Trocar a física vetorial completa por direções discretas, como esquerda, direita, cima e baixo, deixa o jogo mais rápido com menos realismo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

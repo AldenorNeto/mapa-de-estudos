@@ -1,0 +1,23 @@
+{
+ "id": "n-vet",
+ "nome": "Ambientes paralelos",
+ "pai": "n-escala",
+ "ordem": 2,
+ "lugar": "Ambientes paralelos fica dentro de RL em larga escala porque é a forma mais simples de aumentar a coleta de experiência.",
+ "patente": 2,
+ "motivo": "É técnica de treino que só importa com reforço em escala.",
+ "frase": "Executar muitos ambientes ao mesmo tempo para gerar trajetórias diversas e acelerar o PPO.",
+ "explicacao": [
+  "Um ambiente único roda um passo de cada vez. Para treino em escala, usa-se um vector env com vários ambientes em paralelo, por exemplo de 8 a 16, que entregam transições de uma vez ao PPO on-policy.",
+  "Recomenda-se começar com um único ambiente, com render ligado às vezes e rollout curto, porque o paralelismo cedo esconde bugs e dificulta descobrir a causa de cada efeito. Depois de o código estar confiável, o paralelismo ganha muito com a diversidade das trajetórias."
+ ],
+ "exemplo": "Dezesseis ambientes de corrida rodam juntos, e cada rollout reúne 16 trajetórias diferentes em vez de uma só.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

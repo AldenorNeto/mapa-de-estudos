@@ -1,0 +1,60 @@
+{
+ "id": "ev-calib",
+ "nome": "Calibração do juiz",
+ "pai": "ev-juiz",
+ "ordem": 2,
+ "lugar": "É a etapa que valida o juiz LLM.",
+ "patente": 7,
+ "motivo": "Sem calibrar, o juiz é só mais uma opinião automática.",
+ "frase": "Calibrar o juiz é medir o quanto ele concorda com pessoas antes de confiar nele.",
+ "explicacao": [
+  "Pessoas rotulam uma amostra, o juiz julga a mesma amostra e os dois resultados são comparados. Olhar só a porcentagem de concordância engana quando quase tudo passa: veja separadamente os dois tipos de erro.",
+  "Quando divergem, lê-se o motivo dado pelo juiz e ajusta-se a rubrica."
+ ],
+ "exemplo": "Em 50 casos, o juiz aprova 6 que as pessoas reprovaram. A rubrica ganha a regra que faltava.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Juiz comparado com a pessoa",
+   "linhas": [
+    "Pessoa aprova",
+    "Pessoa reprova"
+   ],
+   "colunas": [
+    "Juiz aprova",
+    "Juiz reprova"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Acerto",
+      "os dois aprovam"
+     ],
+     [
+      "erro",
+      "Rigor demais",
+      "trava o que era bom"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Falso positivo",
+      "deixa passar defeito"
+     ],
+     [
+      "certo",
+      "Acerto",
+      "os dois reprovam"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

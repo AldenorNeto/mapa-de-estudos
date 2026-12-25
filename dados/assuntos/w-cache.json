@@ -1,0 +1,25 @@
+{
+ "id": "w-cache",
+ "nome": "Cache",
+ "pai": "prog",
+ "ordem": 3,
+ "lugar": "É uma técnica de programação geral: guardar um resultado para não refazer o trabalho. O backend é só um dos lugares onde ela aparece.",
+ "patente": 6,
+ "motivo": "Resolve muito problema de desempenho, mas cria dado velho que alguém precisa controlar.",
+ "frase": "Cache guarda resultados perto da aplicação para evitar consultas repetidas ao banco.",
+ "explicacao": [
+  "Cache é uma cópia de dados guardada em memória ou em um serviço rápido, para responder sem consultar o banco. No padrão cache-aside, a aplicação lê do cache e, se faltar, busca no banco e guarda; no write-through, grava no cache e no banco juntos.",
+  "O TTL define por quanto tempo o item vale. Os problemas clássicos são invalidação, quando o dado muda e o cache continua antigo, e cache stampede, quando muitos pedidos recalculam o mesmo item expirado ao mesmo tempo.",
+  "Políticas como stale-while-revalidate, que devolve o valor antigo enquanto atualiza, e cache tagging, que invalida grupos de chaves, ajudam nesses problemas."
+ ],
+ "exemplo": "O perfil de um usuário lido muitas vezes por minuto vem do cache, e o banco recebe uma consulta por TTL.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

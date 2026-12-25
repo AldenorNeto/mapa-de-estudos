@@ -1,0 +1,23 @@
+{
+ "id": "n-otim",
+ "nome": "Otimizadores",
+ "pai": "n-treino",
+ "ordem": 3,
+ "lugar": "É a etapa do treinamento que corrige os pesos.",
+ "patente": 4,
+ "motivo": "As bibliotecas já trazem bons padrões, então basta saber o papel.",
+ "frase": "Algoritmos que atualizam pesos e biases a partir do gradiente, em pequenos passos.",
+ "explicacao": [
+  "O otimizador decide como usar o gradiente para mudar os pesos. O método mais simples é o gradiente descendente, que move cada peso um passo contrário à inclinação do erro. Outros métodos guardam memória das atualizações anteriores ou ajustam o passo de cada parâmetro separadamente.",
+  "Esses ajustes em pequenas etapas sucessivas fazem o modelo convergir. As principais famílias são o SGD, com ou sem momentum, o Adam e o AdamW, e os métodos de segunda ordem, que usam a curvatura da superfície de erro. Escolher o otimizador depende do tipo de rede e do custo de cada passo."
+ ],
+ "exemplo": "Um peso igual a 1,0 com gradiente 0,2 e passo 0,1 passa para 0,98.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-meta",
+ "nome": "Meta-learning",
+ "pai": "reuso",
+ "ordem": 3,
+ "lugar": "É uma estratégia de aprendizado: treinar para aprender rápido depois.",
+ "patente": 3,
+ "motivo": "É tema de pesquisa, ainda distante do uso comum.",
+ "frase": "Aprender a aprender, treinando o agente para adaptar-se rápido a tarefas novas.",
+ "explicacao": [
+  "Meta-learning é aprender a aprender: em vez de resolver uma tarefa, o modelo aprende um procedimento que permite resolver tarefas novas com poucos exemplos. Exemplos citados são o MAML, que busca uma inicialização boa para adaptação rápida, e a NAS, que busca arquiteturas.",
+  "A ideia combina com o ToMnet, que usa meta-aprendizado para inferir parâmetros latentes de outro agente. Em RL, o meta-learning costuma tratar cada tarefa como um episódio de adaptação, o que é útil em ambientes com variações."
+ ],
+ "exemplo": "Um modelo que já aprendeu a reconhecer letras de vários alfabetos consegue aprender um alfabeto novo com apenas cinco exemplos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

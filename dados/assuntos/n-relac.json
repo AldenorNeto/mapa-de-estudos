@@ -1,0 +1,23 @@
+{
+ "id": "n-relac",
+ "nome": "Atenção entre entidades",
+ "pai": "n-ent",
+ "ordem": 2,
+ "lugar": "Atenção entre entidades fica dentro de Encoder por entidade porque é a etapa que transforma embeddings isolados em representações relacionais.",
+ "patente": 5,
+ "motivo": "É uma aplicação da atenção, boa para aprofundar depois do Transformer.",
+ "frase": "Self-attention que pondera a influência mútua entre entidades, como ameaça, cooperação e bloqueio.",
+ "explicacao": [
+  "A atenção entre entidades calcula como cada entidade influencia e é influenciada pelas outras. Ela captura relações espaciais, como distância e alcance, relações estratégicas, como ameaça e bloqueio, e dependências temporais quando há memória.",
+  "Como o número de entidades varia, a atenção funciona bem, porque não depende de uma posição fixa. Quando a visibilidade limita o que o agente percebe, uma máscara impede que as entidades ocultas entrem no cálculo, e o resultado é uma matriz do mesmo tamanho com cada linha contextualizada."
+ ],
+ "exemplo": "Um agente que está perto de um inimigo dá mais peso a esse inimigo na atenção do que a um aliado distante.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

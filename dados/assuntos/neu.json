@@ -1,0 +1,25 @@
+{
+ "id": "neu",
+ "nome": "Aprendizado de máquina",
+ "pai": "ia",
+ "ordem": 1,
+ "lugar": "É a parte da inteligência artificial em que o comportamento é aprendido, e não escrito.",
+ "patente": 7,
+ "motivo": "Dá base para entender onde o modelo falha. Treinar do zero pesa menos do que saber avaliar.",
+ "frase": "Área que estuda sistemas que aprendem com dados e com recompensas do ambiente.",
+ "explicacao": [
+  "Aprendizado de máquina é o campo em que um programa ajusta seus parâmetros a partir de exemplos, em vez de receber regras prontas. Dentro dele, o foco está em redes neurais, que são modelos formados por neurônios artificiais ligados em camadas, e em aprendizado por reforço, em que um agente aprende por tentativa e erro ao receber recompensas.",
+  "O conteúdo cobre quatro frentes: como a rede é montada e treinada, as arquiteturas mais usadas para cada tipo de dado, o aprendizado por reforço com agentes e ambientes, e a cooperação ou competição entre vários agentes."
+ ],
+ "exemplo": "Um programa que prevê o preço de imóveis ajusta seus pesos com milhares de vendas passadas e melhora a previsão a cada rodada de treino.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   21,
+   27,
+   33
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "l-context",
+ "nome": "Context engineering",
+ "pai": "l-anat",
+ "ordem": 4,
+ "lugar": "É o cuidado com uma das partes do agente: o texto que o modelo recebe a cada passo.",
+ "patente": 8,
+ "motivo": "O que entra no contexto muda o resultado mais do que quase qualquer outro ajuste.",
+ "frase": "Context engineering escolhe o que entra na janela do modelo a cada passo.",
+ "explicacao": [
+  "Context engineering é o trabalho de decidir o que vai para a janela de contexto, que é limitada e custa caro. Envolve seleção de contexto, recuperação por RAG, ranqueamento e também poda, compactação e sumarização dos resultados de ferramentas, que costumam ser volumosos.",
+  "O objetivo é manter o contexto pequeno e relevante, porque informação demais dilui a atenção e pode piorar a resposta, mesmo com o modelo funcionando. Na prática, cada resultado de ferramenta passa por um filtro antes de entrar, e o agente guarda o estado em vez do histórico bruto."
+ ],
+ "exemplo": "Uma consulta devolve 500 linhas; o agente guarda o total e as 10 primeiras, e o restante fica fora do contexto.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "m-base",
+ "nome": "Fundamentos da matemática",
+ "pai": "mat",
+ "ordem": 1,
+ "lugar": "É a parte da matemática que estabelece como afirmar, provar e agrupar. As outras áreas são construídas sobre ela.",
+ "patente": 2,
+ "motivo": "É teoria de fundo, longe do trabalho diário.",
+ "frase": "Lógica e conjuntos, as ideias sobre as quais o resto da matemática é construído.",
+ "explicacao": [
+  "Fundamentos reúnem as ideias sobre as quais o resto da matemática é construído: a lógica, que diz o que é uma prova válida, e a teoria dos conjuntos, que diz como agrupar coisas. Sem elas, fica difícil entender por que um algoritmo funciona.",
+  "As duas se combinam: uma condição lógica define um conjunto, e operações com conjuntos equivalem a operações lógicas."
+ ],
+ "exemplo": "Um if que verifica se um número é par usa lógica, e a expressão x % 2 == 0 usa aritmética modular.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

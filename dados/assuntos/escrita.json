@@ -1,0 +1,21 @@
+{
+ "id": "escrita",
+ "nome": "De escrita",
+ "pai": "anom",
+ "ordem": 2,
+ "lugar": "Anomalias de escrita são o outro grupo de anomalias, por isso ficam sob anomalias, ao lado das de leitura.",
+ "patente": 6,
+ "motivo": "São as anomalias que perdem ou corrompem dados, mais graves que as de leitura.",
+ "frase": "Duas transações alteram dados e uma delas se perde.",
+ "explicacao": [
+  "Anomalias de escrita acontecem quando duas transações gravam ao mesmo tempo com base em uma mesma leitura. O resultado pode ser uma atualização sobrescrita, uma escrita conflitante ou uma regra de negócio quebrada por decisões que, isoladamente, pareciam corretas.",
+  "O ramo se divide em lost update, o caso em que uma gravação some, e write skew, em que as transações escrevem linhas diferentes mas quebram um invariante. A consequência é que um sistema sem leituras sujas ainda pode estar errado, e por isso essa classificação é separada da de leitura."
+ ],
+ "exemplo": "Dois processos leem um saldo de 100, um soma 50 e outro subtrai 20, e o último a gravar faz o resultado do primeiro desaparecer.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

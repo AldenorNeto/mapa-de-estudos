@@ -1,0 +1,23 @@
+{
+ "id": "v-pinia",
+ "nome": "Pinia",
+ "pai": "f-estado",
+ "ordem": 1,
+ "lugar": "Pinia é uma implementação de gerenciamento de estado global, parte do tema de estado no frontend com Vue.",
+ "patente": 3,
+ "motivo": "É biblioteca específica. O conceito está em Gerenciamento de estado.",
+ "frase": "Biblioteca oficial do Vue para estado global, com devtools e suporte a SSR.",
+ "explicacao": [
+  "Pinia é a biblioteca oficial de estado global do Vue. Uma store reúne state, getters, que são como computeds da store, e actions, que alteram o estado e podem ser assíncronas. Ela é usada para dados que muitas partes da tela precisam, como usuário logado, tema ou carrinho.",
+  "Pinia traz integração com as devtools, suporte a SSR e uma API pequena, em que cada store é um módulo separado. Nem tudo precisa estar nela: estado que morre quando a tela muda pode ficar em um composable. A persistência no armazenamento do navegador não vem pronta e costuma ser feita com um plugin."
+ ],
+ "exemplo": "Uma store de carrinho guarda os itens, um getter calcula o total e uma action adiciona um produto de forma assíncrona.",
+ "valeConferir": "O texto apresenta a persistência como recurso do Pinia, mas ela depende de um plugin.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

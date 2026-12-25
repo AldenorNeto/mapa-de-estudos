@@ -1,0 +1,23 @@
+{
+ "id": "m-backp",
+ "nome": "Backpropagation",
+ "pai": "n-treino",
+ "ordem": 2,
+ "lugar": "É a etapa do treinamento que descobre a culpa de cada peso no erro. A regra da cadeia é a matemática por trás.",
+ "patente": 5,
+ "motivo": "Explica como a rede aprende. As bibliotecas fazem a conta.",
+ "frase": "Método que propaga o erro de uma rede neural de volta até cada peso.",
+ "explicacao": [
+  "Backpropagation calcula quanto o erro E muda quando cada peso theta muda. Para um caminho theta, y, E, a regra da cadeia dá dE/dtheta = (dE/dy) * (dy/dtheta). Se vários nós dependem do peso, somam-se as contribuições de cada caminho.",
+  "O método percorre a rede de trás para frente, reaproveitando derivadas já calculadas. Cada camada multiplica o sinal que recebe pela derivada local, e assim o gradiente chega a todos os pesos em uma única passada.",
+  "Com esse gradiente, o otimizador ajusta os pesos na direção que reduz o erro."
+ ],
+ "exemplo": "Com y = 3 * theta e E = y^2, em theta = 1 temos y = 3 e dE/dtheta = 2y * 3 = 18.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "mutex",
+ "nome": "Mutex",
+ "pai": "sinc",
+ "ordem": 1,
+ "lugar": "É um mecanismo de sincronização, o que deixa entrar só um por vez.",
+ "patente": 6,
+ "motivo": "É a trava mais básica, necessária para entender deadlock e as outras opções.",
+ "frase": "Trava que deixa só uma thread entrar por vez.",
+ "explicacao": [
+  "Mutex garante exclusão mútua: só uma thread entra na seção protegida por vez. O RWLock é uma variação que permite várias leituras ao mesmo tempo e uma escrita exclusiva.",
+  "Um caso delicado é remover um recurso, pois é preciso garantir que nenhuma operação o esteja usando. O padrão indicado é adquirir o mutex, marcar o recurso como removido e liberar o mutex. A consequência é que o mutex protege também o ciclo de vida do objeto, e não só o valor dele."
+ ],
+ "exemplo": "Ao remover uma conta, o sistema adquire o mutex da conta, marca como removida e libera, para que nenhuma operação a use no meio do processo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ]
+ }
+}

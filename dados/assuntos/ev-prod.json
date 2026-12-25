@@ -1,0 +1,20 @@
+{
+ "id": "ev-prod",
+ "nome": "Casos vindos da produção",
+ "pai": "ev-dados",
+ "ordem": 2,
+ "lugar": "É um tipo de caso do conjunto de avaliação, definido pela origem no uso real.",
+ "patente": 8,
+ "motivo": "Transforma cada falha real em proteção permanente, um hábito simples de muito retorno.",
+ "frase": "Casos vindos da produção são interações reais que viraram teste.",
+ "explicacao": [
+  "Quando um usuário encontra uma falha, a conversa é anonimizada e entra no conjunto com o comportamento esperado. A mesma falha passa a ser barrada antes da próxima publicação.",
+  "É o que mantém o conjunto parecido com o uso real, em vez de com o que o time imaginou."
+ ],
+ "exemplo": "Um usuário escreveu \"tira aquele de ontem\" e o agente apagou o item errado. A frase vira caso.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

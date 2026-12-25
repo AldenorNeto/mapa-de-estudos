@@ -1,0 +1,23 @@
+{
+ "id": "cd",
+ "nome": "Entrega contínua",
+ "pai": "w-entrega",
+ "ordem": 2,
+ "lugar": "É a etapa da entrega que vem depois da integração contínua.",
+ "patente": 5,
+ "motivo": "Reduz o risco de cada entrega. Depende mais de disciplina do que de estudo.",
+ "frase": "Manter o código sempre pronto para ir à produção.",
+ "explicacao": [
+  "Entrega contínua, ou CD, mantém o código sempre pronto para produção, e o deploy sai com um clique. Deployment contínuo vai um passo além e publica cada mudança que passa nos testes, sem intervenção humana.",
+  "As duas dependem da integração contínua: sem testes confiáveis a cada push, publicar com frequência é arriscado."
+ ],
+ "exemplo": "Depois dos testes, a versão vai para o staging e fica esperando só a aprovação para ir à produção.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   56
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-loss",
+ "nome": "Função de custo",
+ "pai": "n-treino",
+ "ordem": 1,
+ "lugar": "É a etapa do treinamento que mede o erro.",
+ "patente": 5,
+ "motivo": "Mostra que o modelo aprende exatamente o que foi medido, ideia que vale também para evals.",
+ "frase": "Medida numérica do erro entre a saída prevista e a desejada, que orienta o aprendizado.",
+ "explicacao": [
+  "A função de custo, ou loss, compara o que a rede previu com o valor esperado e devolve um número que resume o erro. Esse número é o sinal que diz ao treino em que direção os pesos devem mudar para errar menos.",
+  "Para regressão, um exemplo comum é o erro quadrático, que eleva a diferença ao quadrado e penaliza mais os erros grandes. Para classificação, usa-se a entropia cruzada, que mede quão distante a probabilidade prevista está da classe correta. A escolha da função depende do tipo de problema."
+ ],
+ "exemplo": "Se o modelo prevê 0,8 para a classe certa, a entropia cruzada é menor do que se previsse 0,2 para ela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

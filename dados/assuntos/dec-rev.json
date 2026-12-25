@@ -1,0 +1,24 @@
+{
+ "id": "dec-rev",
+ "nome": "Reversibilidade",
+ "pai": "dec-inc",
+ "ordem": 1,
+ "lugar": "Fica dentro de Decisão sob incerteza porque quanto custa voltar atrás muda o cuidado que a decisão pede.",
+ "patente": 8,
+ "motivo": "Quanto custa voltar atrás muda o cuidado de quase toda decisão, por isso pesa bastante.",
+ "padrao": true,
+ "frase": "Reversibilidade é quanto custa voltar atrás de uma decisão já tomada.",
+ "explicacao": [
+  "Uma decisão fácil de desfazer deixa espaço para testar. Trocar um nome de variável no código se desfaz em um minuto. Trocar a forma como os dados são guardados pode levar meses e deixar marcas.",
+  "Por isso o cuidado exigido depende da volta. Quanto mais cara a volta, mais análise antes e mais passos pequenos. Quando voltar custa muito, a decisão precisa de dados antes de ser tomada."
+ ],
+ "exemplo": "Um time pode trocar a cor de um botão e reverter em uma linha. Já apagar a tabela de clientes antigos não tem volta fácil. Se o backup falhar ou ninguém souber o que estava lá, o dano fica.",
+ "erros": [
+  "Tratar toda mudança com o mesmo cuidado, sem olhar quanto custa desfazer.",
+  "Achar que tudo tem volta só porque existe um backup."
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "n-ckpt",
+ "nome": "Checkpoint",
+ "pai": "n-treino",
+ "ordem": 8,
+ "lugar": "É o que o treinamento salva para poder continuar depois. Vale para qualquer rede, grande ou pequena.",
+ "patente": 3,
+ "motivo": "Evita perder treino. É cuidado prático, não assunto de fundo.",
+ "frase": "Arquivo de pesos e otimizador, que só carrega em código com a mesma arquitetura.",
+ "explicacao": [
+  "Um checkpoint em formato .pt guarda os pesos da rede e, se salvo, o estado do otimizador. Ele não guarda o código do ambiente, a lógica do agente nem os dados de treino, por isso pode ser transferido entre máquinas.",
+  "Para carregar, o código precisa ser compatível: mesma arquitetura, mesmo obs_shape, mesmo hidden_size e mesmo número de ações. Qualquer diferença gera erro de size mismatch. Salvar com state_dict é a prática recomendada, pois salvar o objeto inteiro com torch.save fica frágil e depende do código."
+ ],
+ "exemplo": "Um checkpoint treinado com hidden_size 128 não carrega em um modelo com hidden_size 256, e o PyTorch acusa size mismatch.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

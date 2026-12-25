@@ -1,0 +1,24 @@
+{
+ "id": "l-hib",
+ "nome": "Busca híbrida",
+ "pai": "l-recup",
+ "ordem": 2,
+ "lugar": "Fica sob recuperação porque é uma forma de montar a lista de candidatos combinando dois tipos de busca.",
+ "patente": 4,
+ "motivo": "Costuma melhorar a busca e já vem em várias ferramentas.",
+ "frase": "Busca híbrida combina palavras exatas, como BM25, com similaridade semântica dos embeddings.",
+ "explicacao": [
+  "A busca híbrida junta dois sinais. O primeiro é lexical: o BM25 pontua documentos pelas palavras que aparecem, com peso maior para termos raros. O segundo é semântico: os embeddings comparam sentidos. Cada um falha num caso: o embedding erra em correspondências exatas, e o BM25 não entende sinônimos.",
+  "Na prática, os dois scores são normalizados e somados com pesos configuráveis, por exemplo 0,6 para o lexical e 0,4 para o semântico. Essa combinação melhora o recall geral, principalmente com nomes próprios, siglas e termos técnicos. A busca híbrida é uma forma comum de reforçar a recuperação antes do reranking."
+ ],
+ "exemplo": "Ao buscar uma sigla de peça, o BM25 acha o código exato e o embedding acha a descrição escrita com outro vocabulário.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51,
+   54
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

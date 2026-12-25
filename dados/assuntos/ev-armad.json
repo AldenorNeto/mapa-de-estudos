@@ -1,0 +1,19 @@
+{
+ "id": "ev-armad",
+ "nome": "Armadilhas da avaliação",
+ "pai": "l-evals",
+ "ordem": 6,
+ "lugar": "É o cuidado com a própria medição.",
+ "patente": 7,
+ "motivo": "Reconhecer uma nota enganosa é exatamente o que se espera de quem supervisiona IA.",
+ "frase": "Armadilhas da avaliação são os casos em que a nota sobe ou se mantém sem o agente estar bom.",
+ "explicacao": [
+  "Uma eval também é software e pode ter defeito. Antes de acreditar num resultado bom ou ruim, leia alguns casos."
+ ],
+ "exemplo": "A nota é 100% porque o avaliador aceita qualquer resposta não vazia.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "c-proj",
+ "nome": "Projeto em destaque",
+ "pai": "curr",
+ "ordem": 4,
+ "lugar": "Projeto em destaque é uma seção de Currículo, a parte que aprofunda uma experiência escolhida.",
+ "patente": 4,
+ "motivo": "Dá prova concreta do que você faz.",
+ "frase": "Um projeto recente que mostra, em detalhes, como você resolve um problema real.",
+ "explicacao": [
+  "O projeto em destaque é um caso que ganha mais espaço que os outros itens do currículo. Ele deve dizer o problema, as tecnologias, o que a pessoa fez de fato e o que mudou com isso. Quando possível, um link ou demonstração dá mais credibilidade do que uma lista de ferramentas.",
+  "O seu é um assistente de suporte com contexto recuperável, com frontend em Vue 3, Pinia e Vite e backend em Python. Descreve um pipeline que extrai trechos de documentos, guarda em base vetorial, recupera o contexto e envia ao modelo pela API da OpenAI, com cache para respostas repetidas e validação humana em fluxos críticos."
+ ],
+ "exemplo": "Painel de pedidos em Vue, com um texto curto sobre as decisões de arquitetura e um link para a demonstração.",
+ "valeConferir": "O projeto cita métricas de uso e testes A/B, mas sem nenhum valor medido; se existirem resultados reais, eles precisam ser colocados no texto.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   38
+  ],
+  "exemploDaIA": true
+ }
+}

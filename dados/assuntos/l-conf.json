@@ -1,0 +1,22 @@
+{
+ "id": "l-conf",
+ "nome": "Excesso de confiança",
+ "pai": "l-falha",
+ "ordem": 2,
+ "lugar": "Fica dentro de falhas do raciocínio porque é a falha de comunicar a incerteza, o que faz as outras passarem despercebidas.",
+ "patente": 5,
+ "motivo": "O tom seguro engana quem lê, por isso pede checagem fora do modelo.",
+ "frase": "Excesso de confiança faz o modelo afirmar com certeza o que deveria apontar como incerto.",
+ "explicacao": [
+  "Excesso de confiança, ou overconfidence, é a tendência do modelo a mostrar certeza alta mesmo quando o processo interno tem muita incerteza. Ele se manifesta em números fabricados, em justificativas excessivamente refinadas e em explicações retroativas, que ajustam o raciocínio ao resultado desejado. Na prática, a resposta soa segura sem ser.",
+  "As mitigações mencionadas são prompts de incerteza, calibração de saída com ensembles ou redução de temperatura em tarefas factuais, regularização pela incerteza verbalizada e checagens automáticas de consistência por meta-verificadores. Penalizar fluxos que mantêm certeza extrema diante de vários caminhos possíveis também ajuda."
+ ],
+ "exemplo": "Num pedido de estimativa com dados incompletos, o modelo responde com um número exato, sem avisar que é um chute.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

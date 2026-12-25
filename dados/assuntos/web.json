@@ -1,0 +1,31 @@
+{
+ "id": "web",
+ "nome": "Desenvolvimento web",
+ "pai": "comp",
+ "ordem": 13,
+ "lugar": "É uma área de aplicação da computação: sistemas acessados pelo navegador.",
+ "patente": 6,
+ "motivo": "É por onde a maioria dos produtos chega às pessoas, mas a construção de telas é das partes mais automatizadas.",
+ "frase": "Construção de sistemas usados pelo navegador, da tela ao servidor.",
+ "explicacao": [
+  "Uma aplicação web tem duas metades. No navegador, o JavaScript roda na main thread e cuida da tela. No servidor, o backend executa as regras de negócio e grava os dados.",
+  "Entre as duas fica o servidor web, que recebe os pedidos HTTP, entrega arquivos e encaminha o resto. O caminho pela rede, a entrega do código e a infraestrutura são áreas próprias, porque servem a qualquer sistema, e não só à web."
+ ],
+ "exemplo": "Uma loja online passa pela CDN e pelo WAF, depois pelo balanceador e pelo Node, até gravar o pedido no PostgreSQL.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   7,
+   8,
+   11,
+   17,
+   41,
+   56,
+   69,
+   70
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "dirty",
+ "nome": "Dirty read",
+ "pai": "leitura",
+ "ordem": 1,
+ "lugar": "Dirty read é o primeiro tipo de anomalia de leitura, por isso fica dentro de leitura, e é o caso que o nível READ COMMITTED já elimina.",
+ "patente": 5,
+ "motivo": "É a anomalia mais simples, e poucos bancos a permitem por padrão.",
+ "frase": "Ler uma alteração que ainda não foi confirmada.",
+ "explicacao": [
+  "Dirty read acontece quando uma transação lê um valor escrito por outra transação que ainda não fez COMMIT. Se a outra transação faz ROLLBACK, o valor lido nunca existiu oficialmente. O dado lido era sujo porque podia desaparecer.",
+  "No SQL Server, o hint WITH (NOLOCK) permite exatamente essa leitura, por isso é a forma mais comum de dirty read em código de aplicação. A consequência prática é que a aplicação pode agir com base em um estado que nunca foi confirmado, por exemplo marcar um pedido como pago antes de o pagamento ser efetivado."
+ ],
+ "exemplo": "Uma transação muda o status de um pedido para Paid sem COMMIT; outra lê Paid com NOLOCK, e a primeira sofre ROLLBACK e volta para Pending.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

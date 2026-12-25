@@ -1,0 +1,23 @@
+{
+ "id": "m-svd",
+ "nome": "SVD",
+ "pai": "m-matriz",
+ "ordem": 3,
+ "lugar": "É uma forma de decompor uma matriz para entender o que ela faz.",
+ "patente": 2,
+ "motivo": "Ajuda a entender compressão de matrizes, como aprofundamento.",
+ "frase": "Decomposição que separa qualquer matriz em rotação, escala e outra rotação.",
+ "explicacao": [
+  "A decomposição em valores singulares (SVD) generaliza a ideia de autovalores para qualquer matriz. Ela separa a transformação em rotação, escala e outra rotação, e os maiores valores singulares mostram as direções mais importantes dos dados.",
+  "Isso sustenta o PCA, que reduz a dimensão de dados guardando as direções de maior variação, e também a compressão de imagens."
+ ],
+ "exemplo": "Guardar só os 50 maiores valores singulares de uma foto a deixa menor e ainda reconhecível.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "e-vue",
+ "nome": "Vue em entrevistas",
+ "pai": "e-tec",
+ "ordem": 3,
+ "lugar": "Vue em entrevistas é um caso de Perguntas técnicas, o tópico de framework que aparece nas conversas.",
+ "patente": 3,
+ "motivo": "Só vale para vagas que usam Vue.",
+ "frase": "O que os entrevistadores avaliam quando perguntam sobre Vue, além da sintaxe.",
+ "explicacao": [
+  "Em entrevistas de Vue, quase nunca importa decorar diretivas. O entrevistador quer entender como os dados fluem entre componentes, com props descendo e eventos subindo, como se separa a responsabilidade entre template, lógica e estilo, e quando a lógica deve ir para um composable. Também avalia a diferença entre reatividade e efeitos colaterais, como watchers e hooks de ciclo de vida.",
+  "Por fim, ele observa a arquitetura de estado, ou seja, quando usar estado local, composables ou uma store como o Pinia. Quem responde bem fala mais de decisões e trade-offs do que de sintaxe, e mostra componentes que expõem contratos claros em vez de detalhes internos."
+ ],
+ "exemplo": "Perguntado sobre onde guardar os dados de quem está logado, a pessoa escolhe uma store global e justifica a escolha pelo uso compartilhado.",
+ "valeConferir": "A fonte afirma que o Vue atualiza o DOM de forma síncrona, quando as mudanças são agrupadas e aplicadas no ciclo seguinte; e a tabela trata composables como estado compartilhado, quando eles apenas reutilizam lógica.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

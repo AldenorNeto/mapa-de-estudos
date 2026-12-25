@@ -1,0 +1,22 @@
+{
+ "id": "v-reat",
+ "nome": "Reatividade",
+ "pai": "w-vue",
+ "ordem": 2,
+ "lugar": "Reatividade é o mecanismo central do Vue, e todos os recursos de estado dependem dele.",
+ "patente": 4,
+ "motivo": "É o que mais causa confusão no Vue. Entender evita erro que a IA também comete.",
+ "frase": "Sistema que rastreia dependências e atualiza a tela quando os dados mudam.",
+ "explicacao": [
+  "No Vue 3, a reatividade é baseada em Proxies do JavaScript. O Vue envolve o objeto em um Proxy e, ao ler uma propriedade, registra quem dependeu dela. Ao alterar a propriedade, notifica apenas esses pontos, e a atualização do DOM acontece de forma granular.",
+  "O Vue 2 usava Object.defineProperty, que tinha limites, como não detectar a inclusão de novas propriedades. A reatividade é a base de computed, watch e da renderização, e por isso seu uso precisa ser consciente. Dados que não devem ser reativos podem ser marcados para ficar fora desse sistema."
+ ],
+ "exemplo": "Ao alterar o valor de um contador, só o trecho do template que exibe esse contador é atualizado, sem renderizar o componente inteiro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

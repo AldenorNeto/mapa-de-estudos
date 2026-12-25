@@ -1,0 +1,21 @@
+{
+ "id": "occ",
+ "nome": "Controle otimista",
+ "pai": "mec",
+ "ordem": 3,
+ "lugar": "É um dos mecanismos de controle de concorrência: confere o conflito só na hora de gravar.",
+ "patente": 6,
+ "motivo": "É a solução simples para conflito raro e funciona também em APIs.",
+ "frase": "Não bloqueia na leitura e confere, ao gravar, se alguém mudou o dado.",
+ "explicacao": [
+  "O controle otimista não bloqueia nada na leitura. Ele guarda uma versão junto com o dado e faz o UPDATE apenas se a versão ainda for a mesma. Se o número de linhas afetadas for zero, a aplicação sabe que houve conflito e repete a operação. Em ORMs isso aparece como concurrency token, como rowversion no SQL Server.",
+  "O oposto é o controle pessimista, que bloqueia o dado antes de decidir. O otimista compensa quando o conflito é raro, porque ninguém espera à toa."
+ ],
+ "exemplo": "Um UPDATE com WHERE version = 7 afeta zero linhas quando outra transação já gravou a versão 8, e a aplicação relê o registro.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

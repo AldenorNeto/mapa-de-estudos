@@ -1,0 +1,23 @@
+{
+ "id": "warehouse",
+ "nome": "Data warehouse",
+ "pai": "analise",
+ "ordem": 2,
+ "lugar": "É um tipo de repositório analítico, o que guarda o dado já organizado.",
+ "patente": 3,
+ "motivo": "Aparece ao consultar dados com IA, mas é mantido por outra especialidade.",
+ "frase": "Repositório de dados já organizados, pronto para consultas em SQL.",
+ "explicacao": [
+  "Data warehouse guarda dados já estruturados, com esquema definido na escrita, para consultas e BI em SQL.",
+  "O trabalho de organizar acontece antes de gravar. A consulta fica mais simples e rápida, mas mudar a estrutura dá mais trabalho."
+ ],
+ "exemplo": "Uma tabela agregada de vendas mensais fica no warehouse para o time comercial.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   19,
+   53
+  ],
+  "exemploDaIA": true
+ }
+}

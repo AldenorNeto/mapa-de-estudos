@@ -1,0 +1,22 @@
+{
+ "id": "guardar",
+ "nome": "Armazenamento",
+ "pai": "dados",
+ "ordem": 1,
+ "lugar": "É a base de um banco: em que forma e de que jeito os dados ficam gravados.",
+ "patente": 6,
+ "motivo": "Decide custo e velocidade do sistema, mas essa escolha é feita poucas vezes.",
+ "frase": "Onde e em que formato os dados ficam guardados.",
+ "explicacao": [
+  "Armazenamento é a parte do sistema que decide onde os dados vivem e em que formato. Os dados podem ser estruturados, semi-estruturados ou não estruturados, e essa classificação orienta a escolha do modelo de banco. Também importa a hierarquia física, que vai da memória cache até a fita, porque cada nível troca latência por custo e capacidade.",
+  "São duas decisões diferentes. Modelos de banco definem a forma lógica dos dados, e motores de armazenamento definem como os bytes são gravados em disco. Uma não substitui a outra: todo banco tem um modelo e um motor."
+ ],
+ "exemplo": "Uma tabela de documentos guarda nome, tamanho e uma URL no banco, enquanto o arquivo PDF fica em object storage como o S3.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19,
+   53
+  ]
+ }
+}

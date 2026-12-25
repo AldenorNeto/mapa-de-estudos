@@ -1,0 +1,19 @@
+{
+ "id": "ev-contam",
+ "nome": "Contaminação",
+ "pai": "ev-armad",
+ "ordem": 2,
+ "lugar": "É uma armadilha ligada a vazamento das respostas.",
+ "patente": 5,
+ "motivo": "Importa conhecer para não se iludir, embora apareça menos no dia a dia.",
+ "frase": "Contaminação é quando o agente já teve acesso às respostas da prova.",
+ "explicacao": [
+  "Acontece se os casos estão no treino do modelo, nos exemplos do prompt ou em arquivos que o agente consegue ler. A nota deixa de medir capacidade."
+ ],
+ "exemplo": "O prompt usa como exemplo três perguntas que também estão no conjunto.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

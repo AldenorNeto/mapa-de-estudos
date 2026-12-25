@@ -1,0 +1,23 @@
+{
+ "id": "m-otim",
+ "nome": "Otimização",
+ "pai": "mat",
+ "ordem": 7,
+ "lugar": "Fica dentro de Matemática porque depende de cálculo, ou seja, de derivadas e gradientes, para encontrar pontos ótimos.",
+ "patente": 4,
+ "motivo": "É a ideia por trás do treino de modelos, mais para compreender do que para calcular.",
+ "frase": "Procura do mínimo ou máximo de uma função, base do treino de modelos de IA.",
+ "explicacao": [
+  "Otimização procura o valor que minimiza ou maximiza uma função. Em funções convexas, qualquer mínimo local é também global, o que torna o problema mais fácil. Em funções côncavas, o análogo vale para máximos.",
+  "Os métodos principais são o gradiente descendente, que anda contra o gradiente, o método de Newton-Raphson, que usa a curvatura, e os multiplicadores de Lagrange, que tratam de restrições. Eles são aplicados em aprendizado de máquina para ajustar parâmetros."
+ ],
+ "exemplo": "A função f(x) = (x - 2)^2 é mínima em x = 2, onde vale 0.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "l-tools",
+ "nome": "Ferramentas",
+ "pai": "l-anat",
+ "ordem": 2,
+ "lugar": "São a parte do agente que age no mundo.",
+ "patente": 6,
+ "motivo": "São as mãos do agente. Descrição ruim da ferramenta vira ação errada.",
+ "frase": "Funções que o agente pode pedir para executar, como consultar um banco.",
+ "explicacao": [
+  "Ferramentas, ou tools, são funções que o modelo pode pedir para executar, como consultar um banco, buscar uma página ou abrir um arquivo. O modelo recebe o nome, a descrição e o schema dos parâmetros, escolhe quando chamar e recebe o resultado como observação.",
+  "A qualidade do schema pesa muito, porque é por ele que o modelo entende o que pode passar."
+ ],
+ "exemplo": "Uma ferramenta de busca de pedidos recebe o número do pedido como parâmetro e devolve o status como texto para o modelo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

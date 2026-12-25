@@ -1,0 +1,24 @@
+{
+ "id": "m-modular",
+ "nome": "Aritmética modular",
+ "pai": "m-num",
+ "ordem": 1,
+ "lugar": "É um tema da teoria dos números, porque trabalha só com inteiros e com os restos da divisão entre eles.",
+ "patente": 2,
+ "motivo": "Explica Diffie-Hellman e RSA por dentro, sem uso direto.",
+ "frase": "Aritmética de restos, que se repete em ciclos e sustenta criptografia e hashes.",
+ "explicacao": [
+  "Aritmética modular trabalha com o resto da divisão. Escrever a mod n significa o resto de a dividido por n, e o resultado sempre fica entre 0 e n menos 1. Assim, os números dão a volta como se estivessem em um relógio.",
+  "A operação x^y mod z é chamada de exponenciação modular. Ela é calculada por algoritmos rápidos que nunca montam o número inteiro x^y, porque ele seria gigantesco para chaves de 2048 bits. Essa dificuldade é a base de protocolos como Diffie-Hellman e RSA, cuja segurança depende de ser muito difícil inverter essa operação."
+ ],
+ "exemplo": "Em aritmética modular 7, 23 mod 7 vale 2, porque 23 = 3 * 7 + 2.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

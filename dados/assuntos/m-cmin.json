@@ -1,0 +1,23 @@
+{
+ "id": "m-cmin",
+ "nome": "Caminho mínimo",
+ "pai": "m-cam",
+ "ordem": 2,
+ "lugar": "É um problema clássico em grafos, com algoritmos próprios.",
+ "patente": 2,
+ "motivo": "É resolvido por biblioteca ou serviço de mapas.",
+ "frase": "Encontrar a rota de menor custo entre dois pontos.",
+ "explicacao": [
+  "O problema é sair de um nó e chegar a outro gastando o mínimo, somando o custo das arestas do caminho.",
+  "Dijkstra explora por custo acumulado. O A* acrescenta uma estimativa da distância que falta, a heurística, para procurar na direção certa."
+ ],
+ "exemplo": "Um aplicativo de mapas escolhe a rota com menor tempo total, e não a com menos ruas.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "l-falha",
+ "nome": "Falhas do raciocínio",
+ "pai": "l-rac",
+ "ordem": 5,
+ "lugar": "Fica dentro de raciocínio porque são os riscos que surgem com as técnicas anteriores, e a mitigação faz parte do desenho.",
+ "patente": 6,
+ "motivo": "Conhecer os modos de errar ajuda a criar avaliações melhores.",
+ "frase": "Raciocínio pode falhar com confiança excessiva, racionalizações e alucinações estruturadas.",
+ "explicacao": [
+  "O raciocínio longo cria falhas próprias. Modelos tendem a afirmar com tom de certeza mesmo quando a incerteza interna é alta, e o risco cresce quando a cadeia é longa, porque passos adicionais criam uma falsa narrativa de confiabilidade. Os sinais típicos são números fabricados e justificativas refinadas demais, que se ajustam ao resultado desejado.",
+  "Há também a alucinação estruturada, em que o CoT produz dados falsos ou relações inexistentes com aparência de lógica sólida, e as inconsistências internas, em que partes do raciocínio se contradizem mas a resposta final sai harmonizada. Mitigações incluem verificadores de invariantes, detectores externos e a regra de tratar o modelo como gerador, não como juiz."
+ ],
+ "exemplo": "Um cálculo de juros mostra dez passos corretos e uma taxa inventada no meio, e a resposta final parece segura mesmo assim.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

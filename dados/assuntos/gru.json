@@ -1,0 +1,24 @@
+{
+ "id": "gru",
+ "nome": "GRU",
+ "pai": "n-sequ",
+ "ordem": 2,
+ "lugar": "É um tipo de rede recorrente, com menos portas que a LSTM.",
+ "patente": 2,
+ "motivo": "É versão menor da LSTM, também em desuso no texto.",
+ "frase": "Rede recorrente mais simples que a LSTM, com menos portas.",
+ "explicacao": [
+  "A GRU é uma versão mais simples da LSTM, com menos portas e menos custo de cálculo. Costuma ter desempenho parecido em muitas tarefas.",
+  "É uma boa primeira escolha para séries temporais quando o custo computacional importa."
+ ],
+ "exemplo": "Um sensor com pouco processamento usa uma GRU para prever a próxima leitura.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   5,
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

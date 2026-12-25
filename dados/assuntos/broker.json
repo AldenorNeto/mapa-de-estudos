@@ -1,0 +1,22 @@
+{
+ "id": "broker",
+ "nome": "Message broker",
+ "pai": "msg",
+ "ordem": 1,
+ "lugar": "É a peça central da mensageria, a que recebe e entrega as mensagens.",
+ "patente": 6,
+ "motivo": "Entender o papel dele ajuda a escolher entre fila e log. A ferramenta específica pesa menos.",
+ "frase": "Componente que recebe as mensagens e as entrega a quem consome.",
+ "explicacao": [
+  "O broker é o componente que recebe e entrega mensagens. Uma fila, como RabbitMQ, entrega cada mensagem a um consumidor e a remove após o ACK, pensada para distribuir trabalho. Um log, como Kafka ou Redis Streams, mantém os registros por um período e deixa cada grupo ler no próprio ritmo.",
+  "A escolha depende do que a mensagem é. Se a mensagem é um comando para um worker, a fila combina. Se é um fato que muitos sistemas podem querer reler semanas depois, o log combina. A consequência é que replay e fan-out são características do log, enquanto roteamento sofisticado é característica da fila."
+ ],
+ "exemplo": "Um comando de envio de e-mail vai para uma fila, enquanto o evento pedido criado vai para um log que vários sistemas consomem.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65,
+   53
+  ]
+ }
+}

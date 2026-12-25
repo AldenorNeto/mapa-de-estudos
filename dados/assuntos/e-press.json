@@ -1,0 +1,24 @@
+{
+ "id": "e-press",
+ "nome": "Pressão de prazo",
+ "pai": "e-comp",
+ "ordem": 6,
+ "lugar": "Pressão de prazo é uma pergunta de Perguntas comportamentais, a que testa gestão de tempo e de escopo.",
+ "patente": 4,
+ "motivo": "Mostra como você protege qualidade sob prazo, numa resposta só.",
+ "frase": "Como você mantém a qualidade e a calma quando o prazo está apertado.",
+ "explicacao": [
+  "A pergunta sobre pressão de prazo quer ver método, não heroísmo. A resposta mais madura mostra como a pessoa priorizou o escopo, conversou com quem decide e manteve o que era essencial. Um resultado concreto, como entregar no prazo com o que foi combinado, dá força à história, e a lição precisa aparecer no fim.",
+  "Vale evitar respostas que sugerem trabalhar sempre até tarde, porque isso preocupa quem contrata. Negociar escopo e explicar o trade-off entre velocidade e qualidade mostra maturidade e controle."
+ ],
+ "exemplo": "Assumi as tarefas de um colega que saiu no meio do projeto, negociei o que podia ser adiado e entregamos o essencial no prazo.",
+ "valeConferir": "A resposta modelo usa números como 18 meses e 30 dias, que são ilustrativos e precisam ser trocados por fatos reais.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   40,
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

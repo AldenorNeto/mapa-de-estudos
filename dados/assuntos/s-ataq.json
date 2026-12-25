@@ -1,0 +1,22 @@
+{
+ "id": "s-ataq",
+ "nome": "Ataques",
+ "pai": "seg",
+ "ordem": 4,
+ "lugar": "É a parte da segurança que estuda como os sistemas são atacados.",
+ "patente": 7,
+ "motivo": "Conhecer os ataques é o que permite reconhecer código vulnerável ao revisar.",
+ "frase": "Ataques exploram falhas de código, rede, pessoas e disponibilidade para obter acesso ou derrubar serviços.",
+ "explicacao": [
+  "Esse bloco reúne os principais caminhos que um atacante usa. O ataque pode começar no usuário, com phishing e engenharia social; pode atingir a aplicação por injeção; pode forçar o servidor a agir como cliente; ou pode atacar o canal de comunicação e a disponibilidade.",
+  "A tabela de referência agrupa vetores como CSRF, XSS, SQL Injection, injeção de comando, SSRF, MITM, quebra de autenticação, path traversal, clickjacking, phishing, exfiltração por API, desserialização insegura, escalonamento de privilégio, DoS e DDoS, ataques à cadeia de suprimentos e session fixation. Cada um tem impacto, indicadores e mitigação próprios.",
+  "As falhas se encadeiam: phishing pode levar a CSRF, injeções podem chegar a RCE, e SSRF explora o backend que um MITM tentaria interceptar. Por isso a defesa precisa ser em camadas."
+ ],
+ "exemplo": "Um e-mail falso leva a vítima a clicar em algo, e a partir daí uma requisição forjada altera dados enquanto ela está logada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

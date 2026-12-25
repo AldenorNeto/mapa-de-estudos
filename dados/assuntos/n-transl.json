@@ -1,0 +1,24 @@
+{
+ "id": "n-transl",
+ "nome": "Transferência",
+ "pai": "reuso",
+ "ordem": 2,
+ "lugar": "É uma estratégia de aprendizado: aproveitar o que já foi aprendido em outra tarefa.",
+ "patente": 3,
+ "motivo": "Explica por que partir de modelo pronto funciona, noção suficiente.",
+ "frase": "Reaproveitar o que foi aprendido em um ambiente para acelerar outro.",
+ "explicacao": [
+  "Transferência é usar o conhecimento de uma tarefa em outra. No fine-tuning discriminativo, as camadas iniciais recebem um learning rate pequeno, e as finais um maior, porque as primeiras captam padrões gerais.",
+  "Em RL, a transferência é difícil porque o ambiente de origem e o de destino costumam diferir. Por isso ela se apoia em técnicas como a randomização de domínio, que varia a física durante o treino para o agente não depender de uma configuração específica."
+ ],
+ "exemplo": "Um agente treinado em um mapa pequeno com poucas pedras é colocado em um mapa maior, e reaproveita as habilidades de pegar e entregar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21,
+   33
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

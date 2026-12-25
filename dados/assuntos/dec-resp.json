@@ -1,0 +1,73 @@
+{
+ "id": "dec-resp",
+ "nome": "Responsabilidade por sistemas autônomos",
+ "pai": "dec",
+ "ordem": 4,
+ "lugar": "Fica dentro de Decisão e responsabilidade porque responder pelo que um sistema decide é parte de decidir bem.",
+ "patente": 9,
+ "motivo": "Alguém responde pelo que o agente faz. Sem esse dono, nenhuma outra decisão do sistema fica confiável.",
+ "padrao": true,
+ "frase": "Responsabilidade por sistemas autônomos é definir quem responde quando um sistema age sozinho e erra.",
+ "problema": "Uma loja online põe um agente de IA para aprovar pedidos de troca. Num dia ele aceita em lote trocas fora da política. Ninguém decidiu quem podia aprovar aquilo, e ninguém sabe dizer quem permitiu o agente agir assim.",
+ "explicacao": [
+  "Um sistema autônomo escolhe e age sem que uma pessoa aprove cada passo. Isso tira o trabalho de quem opera, mas não tira a responsabilidade. Quando ele erra, a pergunta continua sendo quem responde por aquilo.",
+  "Responsável aqui quer dizer dono claro. Antes de liberar o agente, alguém precisa escrever o que ele pode decidir sozinho, o que exige aprovação e o que nunca faz. Esse limite tem nome: alçada de decisão.",
+  "Sem alçada, o agente decide tudo com a mesma confiança, e um erro pequeno pode virar um erro grande sem ninguém perceber. Por isso o limite vem antes do agente, e não depois do estrago.",
+  "Mesmo com limites escritos, algo vai escapar. Então também é preciso guardar o rastro: o que foi decidido, por quem e com qual informação. Sem ele, depois de um erro, ninguém consegue reconstruir o caso para aprender com ele."
+ ],
+ "exemplo": {
+  "cena": "Uma loja online deixa um agente de IA resolver pedidos de troca. Numa sexta à noite, ele aceita trocas que a política não permite e gasta o orçamento do mês em uma hora.",
+  "passos": [
+   "O agente lê um pedido de troca e acha que a regra não se aplica ao caso.",
+   "Ele aprova a troca e repete o mesmo raciocínio com os pedidos seguintes.",
+   "Quando o time percebe, o orçamento já acabou e não há registro de quem autorizou o agente a aprovar.",
+   "Sem um dono claro, cada área aponta para a outra e o prejuízo fica sem responsável."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Quando o agente para e pergunta",
+   "passos": [
+    [
+     "dado",
+     "Pedido de troca",
+     "chega pela fila"
+    ],
+    [
+     "decisao",
+     "Está dentro da alçada?",
+     "o limite foi escrito antes"
+    ],
+    [
+     "passo",
+     "Aprova sozinho",
+     "registra no rastro"
+    ],
+    [
+     "fim",
+     "Pede aprovação de uma pessoa",
+     "ela responde pelo caso"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-alcada": "é o que impede o agente de gastar além do combinado antes de alguém perceber",
+  "dec-rastro": "é o que permite reconstruir um caso depois, sem depender da memória de ninguém"
+ },
+ "erros": [
+  "Achar que usar um agente transfere a responsabilidade para a ferramenta.",
+  "Dar ao agente todas as permissões da empresa para não precisar pensar nos limites.",
+  "Cuidar só do que o agente faz de certo e não registrar o que ele decidiu."
+ ],
+ "comecar": "Antes de liberar o agente, escreva numa página o que ele pode fazer sozinho, o que precisa de aprovação e o que nunca faz. Depois, nomeie a pessoa que responde por ele.",
+ "desafio": {
+  "pergunta": "O agente da loja aprovou trocas além da política. Quem deveria ter sido o dono dessa decisão, e o que faltou para ele saber disso antes?",
+  "resposta": "O dono é a pessoa nomeada para responder pelo agente. Faltou a alçada escrita, com o valor máximo que ele aprova sozinho, e um rastro que mostrasse cada aprovação na hora."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

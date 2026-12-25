@@ -1,0 +1,28 @@
+{
+ "id": "dec-alcada",
+ "nome": "Alçada de decisão",
+ "pai": "dec-resp",
+ "ordem": 1,
+ "lugar": "Fica dentro de Responsabilidade por sistemas autônomos porque é a parte que define o limite de cada agente.",
+ "patente": 8,
+ "motivo": "Sem alçada escrita, ninguém sabe o que o agente pode fazer. Por isso é o primeiro ponto a checar antes de liberar um agente.",
+ "padrao": true,
+ "frase": "Alçada de decisão é o limite do que um agente decide sozinho, do que pede aprovação e do que ele nunca faz.",
+ "explicacao": [
+  "Um agente sem limite escrito trata tudo com a mesma confiança. Para ele, um reembolso pequeno e um grande parecem iguais. A alçada separa essas coisas antes de o agente agir, e não depois de o estrago estar feito.",
+  "Ela tem três faixas. A primeira é o que ele faz sozinho, como responder uma dúvida simples. A segunda é o que uma pessoa precisa aprovar antes. A terceira é o que ele nunca faz, mesmo se pedirem."
+ ],
+ "exemplo": "Uma loja deixa o agente aprovar trocas de até trinta reais sozinho. Acima disso, ele pede a um gerente. Trocas com garantia vencida ele nunca aprova, mesmo quando o cliente insiste.",
+ "erros": [
+  "Deixar o que o agente nunca faz apenas como um aviso no texto de instrução, sem bloquear a ação no sistema.",
+  "Definir a alçada uma vez e nunca revisar, mesmo quando o agente ganha novas ferramentas."
+ ],
+ "desafio": {
+  "pergunta": "O agente da loja aprova trocas de até trinta reais sozinho. Um cliente pede uma troca de mil reais com um motivo que parece verdadeiro. Em qual faixa essa troca deve cair, e por quê?",
+  "resposta": "Ela deve cair na faixa que pede aprovação de uma pessoa, porque o valor passa do limite. Parecer verdadeiro não muda a faixa: quem decide é a regra escrita."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

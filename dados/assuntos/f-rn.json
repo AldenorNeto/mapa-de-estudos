@@ -1,0 +1,23 @@
+{
+ "id": "f-rn",
+ "nome": "React Native",
+ "pai": "f-react",
+ "ordem": 1,
+ "lugar": "É o React aplicado a aplicativos de celular, por isso é um caso dele.",
+ "patente": 2,
+ "motivo": "Só interessa se for fazer aplicativo nativo.",
+ "frase": "Framework para criar aplicativos móveis nativos usando React e JavaScript.",
+ "explicacao": [
+  "React Native usa React para escrever a interface, e os componentes são convertidos em elementos de interface nativos de Android e iOS. Uma base de código única pode atender às duas plataformas, o que acelera o desenvolvimento e facilita o compartilhamento de lógica.",
+  "A escolha por React Native faz sentido quando a velocidade de entrega e o reuso de código pesam mais que o desempenho máximo. Já um app nativo é mais indicado quando há necessidade de desempenho crítico, uso intenso de APIs específicas do aparelho ou interface muito complexa. Vale avaliar caso a caso."
+ ],
+ "exemplo": "Uma equipe pequena mantém um app de pedidos para Android e iOS com uma só base em React Native, e o módulo de câmera usa uma biblioteca nativa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

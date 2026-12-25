@@ -1,0 +1,22 @@
+{
+ "id": "e-prior",
+ "nome": "Prioridades",
+ "pai": "e-comp",
+ "ordem": 5,
+ "lugar": "Prioridades é uma pergunta de Perguntas comportamentais, a que avalia organização e julgamento.",
+ "patente": 4,
+ "motivo": "Mostra critério de escolha, habilidade que segue valendo com IA.",
+ "frase": "Como você decide o que fazer primeiro quando muitas tarefas parecem urgentes.",
+ "explicacao": [
+  "Essa pergunta testa o critério de decisão. Quem entrevista quer saber se a pessoa separa o que é urgente do que é importante e se consegue explicar o raciocínio. Um bom critério considera o impacto no negócio, o risco e as dependências, porque algumas tarefas liberam o trabalho de outras.",
+  "A resposta fica mais forte quando prioriza o que desbloqueia outros trabalhos e o que afeta mais usuários, e quando admite que nem tudo urgente é importante. Mostrar como a decisão foi comunicada ao time também pesa, porque prioridade sem alinhamento gera atrito."
+ ],
+ "exemplo": "Entre um bug que afeta todos os usuários e uma melhoria visual, o bug vem primeiro, e a melhoria entra depois com o prazo combinado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

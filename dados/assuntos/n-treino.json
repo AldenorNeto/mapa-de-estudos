@@ -1,0 +1,23 @@
+{
+ "id": "n-treino",
+ "nome": "Treinamento da rede",
+ "pai": "n-rede",
+ "ordem": 3,
+ "lugar": "É o processo que ajusta os pesos de uma rede neural.",
+ "patente": 5,
+ "motivo": "Ajuda a interpretar por que um modelo não aprende. Poucos treinam do zero.",
+ "frase": "Processo que ajusta os pesos da rede repetindo previsão, cálculo do erro e correção.",
+ "explicacao": [
+  "Treinar uma rede é repetir um ciclo várias vezes. Primeiro a rede faz uma previsão com os dados de entrada, depois a função de custo mede o erro dessa previsão, e por fim o otimizador corrige os pesos e os biases na direção que reduz esse erro.",
+  "Cada passo desse ciclo costuma usar um lote de exemplos, e a passagem completa por todos os dados se chama época. Em cada ciclo o erro cai um pouco, mas um treino longo demais pode decorar os dados e perder a capacidade de generalizar. Regularização e diagnóstico existem para isso."
+ ],
+ "exemplo": "Um modelo que prevê temperatura erra em média 5 graus no começo e, após 50 épocas, erra cerca de 1 grau nos dados de treino.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

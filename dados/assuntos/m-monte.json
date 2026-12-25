@@ -1,0 +1,23 @@
+{
+ "id": "m-monte",
+ "nome": "Monte Carlo",
+ "pai": "m-estat",
+ "ordem": 3,
+ "lugar": "Estima um valor a partir de amostras, que é o que a estatística faz.",
+ "patente": 3,
+ "motivo": "Bom para estimar o que não tem fórmula, em casos pontuais.",
+ "frase": "Estimativa de resultados por muitas amostras aleatórias, em vez de fórmula fechada.",
+ "explicacao": [
+  "O método de Monte Carlo estima um valor por simulação. Gera-se um grande número de amostras aleatórias e usa-se a média dos resultados como aproximação. Quanto mais amostras, menor tende a ser o erro, e a precisão cresce com a raiz quadrada do número de amostras.",
+  "É útil quando a conta exata é difícil ou impossível. Ele aparece em integração numérica, em simulações de física e em jogos que precisam de decisões com incerteza."
+ ],
+ "exemplo": "Sorteando pontos num quadrado de lado 1, a fração que cai dentro do quarto de círculo de raio 1 tende a pi / 4, cerca de 0,785.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

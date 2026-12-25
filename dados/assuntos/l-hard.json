@@ -1,0 +1,21 @@
+{
+ "id": "l-hard",
+ "nome": "Hard negatives",
+ "pai": "l-ajuste",
+ "ordem": 1,
+ "lugar": "Fica sob o ajuste do reranker porque são os exemplos de treino que mais melhoram a precisão do modelo.",
+ "patente": 4,
+ "motivo": "Só interessa a quem treina o próprio reranker.",
+ "frase": "Hard negatives são passagens parecidas com a resposta certa, mas erradas, usadas no treino.",
+ "explicacao": [
+  "Negativos fáceis são passagens claramente fora do assunto, como uma receita de bolo para uma pergunta de política monetária. O modelo já as descarta sem esforço, então não aprende nada. Hard negatives são passagens que o próprio bi-encoder acha relevantes, mas que não são a resposta certa, exatamente o erro que se quer corrigir.",
+  "Uma forma de gerar esses exemplos é usar o próprio retriever: busca os top K documentos para cada pergunta, e os que não são positivos confirmados viram negativos difíceis. Assim o treino ensina o cross-encoder a separar o relevante do enganosamente parecido. Essa é uma forma sólida de começar o treino."
+ ],
+ "exemplo": "Para a pergunta sobre cafeína e sono, um artigo sobre melatonina e insônia é um negativo difícil, e uma receita de bolo é um negativo fácil.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "id": "modelos",
+ "nome": "Modelos de banco",
+ "pai": "guardar",
+ "ordem": 1,
+ "lugar": "Modelos ficam dentro de armazenamento porque definem a forma lógica dos dados que depois serão gravados em algum motor físico.",
+ "patente": 5,
+ "motivo": "Ajuda a escolher o banco pelo uso, decisão feita poucas vezes.",
+ "frase": "A forma lógica como os dados são organizados.",
+ "explicacao": [
+  "Um modelo de banco define como as informações são representadas e consultadas. O relacional organiza tabelas com linhas e colunas, normalizadas e ligadas por chaves, e garante ACID nas transações. Já os modelos NoSQL abrem mão de parte desse esquema rígido em troca de escala horizontal e flexibilidade.",
+  "As duas famílias principais são a relacional e a NoSQL. Relacional cobre o caso transacional com integridade forte e junções simples. NoSQL agrupa documentos, chave-valor, colunas largas e grafos, cada um otimizado para um padrão de acesso diferente. A escolha depende de como o dado será lido e escrito, e não só do volume."
+ ],
+ "exemplo": "Catálogos de produtos e perfis de usuário ficam bem em documentos, enquanto transações complexas pedem um banco relacional.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

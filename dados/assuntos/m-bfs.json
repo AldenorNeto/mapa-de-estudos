@@ -1,0 +1,23 @@
+{
+ "id": "m-bfs",
+ "nome": "BFS",
+ "pai": "m-perc",
+ "ordem": 1,
+ "lugar": "É um tipo de percurso, o que visita o grafo em camadas.",
+ "patente": 2,
+ "motivo": "É clássico de entrevista e exercício, com pouco uso direto.",
+ "frase": "Busca em largura: visita o grafo por camadas, do mais perto ao mais longe.",
+ "explicacao": [
+  "BFS, busca em largura, visita os nós em camadas, a partir do ponto inicial. Primeiro os vizinhos diretos, depois os vizinhos deles, e assim por diante.",
+  "Ela encontra o caminho com menor número de arestas quando todas têm o mesmo custo. Serve para labirintos e exploração de mapas, como verificar quais áreas são alcançáveis."
+ ],
+ "exemplo": "Num labirinto, a BFS acha a saída com o menor número de passos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

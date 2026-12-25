@@ -1,0 +1,22 @@
+{
+ "id": "w-nginx",
+ "nome": "NGINX",
+ "pai": "w-serv",
+ "ordem": 2,
+ "lugar": "Fica dentro de Servidores web como a alternativa orientada a eventos, comparada ao Apache.",
+ "patente": 2,
+ "motivo": "É ferramenta comum, com configuração fácil de pedir à IA.",
+ "frase": "NGINX atende muitas conexões com poucos workers, cada um com um event loop não bloqueante.",
+ "explicacao": [
+  "NGINX foi criado por Igor Sysoev, com primeira versão pública em 2004, para resolver o problema C10K. A arquitetura é orientada a eventos: um processo master lê a configuração e gerencia os workers, e cada worker roda um event loop.",
+  "Não há thread por conexão. A I/O é não bloqueante e usa a notificação do kernel, com epoll no Linux. Uma operação bloqueante dentro do loop trava todas as conexões daquele worker.",
+  "O NGINX faz servidor estático, reverse proxy, balanceamento, cache, compressão e terminação TLS. O nginx -s reload troca a configuração sem derrubar conexões, e uma configuração inválida é recusada."
+ ],
+ "exemplo": "Ao rodar nginx -s reload depois de editar o upstream, os workers antigos terminam as conexões atuais e os novos já usam a configuração nova.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ]
+ }
+}

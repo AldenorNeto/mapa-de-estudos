@@ -1,0 +1,48 @@
+{
+ "id": "ev-juiz",
+ "nome": "Juiz LLM",
+ "pai": "ev-aval",
+ "ordem": 2,
+ "lugar": "É um tipo de avaliador, que usa outro modelo.",
+ "patente": 8,
+ "motivo": "Permite avaliar o que é aberto em escala, mas só presta com quem sabe os vícios dele.",
+ "frase": "Juiz LLM é um modelo que recebe a saída do agente e um critério, e devolve uma nota com o motivo.",
+ "explicacao": [
+  "Serve para o que o código não mede, como clareza ou fidelidade a uma fonte. Funciona melhor julgando um critério por vez, com passou ou falhou, do que dando nota de 1 a 10.",
+  "Ele tem vícios: tende a preferir respostas longas, a primeira opção apresentada e textos parecidos com os dele. Por isso precisa de rubrica e calibração."
+ ],
+ "exemplo": "\"A resposta afirma algo que não está no documento? Responda sim ou não e cite o trecho.\"",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o juiz trabalha",
+   "passos": [
+    [
+     "dado",
+     "Pergunta, resposta e fonte",
+     ""
+    ],
+    [
+     "dado",
+     "Rubrica",
+     "o que conta como acerto"
+    ],
+    [
+     "passo",
+     "Juiz raciocina",
+     "justifica antes de decidir"
+    ],
+    [
+     "fim",
+     "Passou ou falhou",
+     "com o motivo"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

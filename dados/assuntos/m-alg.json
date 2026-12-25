@@ -1,0 +1,24 @@
+{
+ "id": "m-alg",
+ "nome": "Álgebra linear",
+ "pai": "mat",
+ "ordem": 4,
+ "lugar": "É a área da matemática que estuda vetores, matrizes e as transformações entre eles.",
+ "patente": 3,
+ "motivo": "É a linguagem dos embeddings. Basta entender vetor e semelhança.",
+ "frase": "Vetores, matrizes e transformações lineares, a linguagem de gráficos e aprendizado.",
+ "explicacao": [
+  "Álgebra linear estuda vetores, matrizes e transformações lineares. Uma transformação linear leva vetores a vetores e preserva somas e multiplicações por escalar. Ela pode ser representada por uma matriz, o que permite calcular muitas transformações de uma vez.",
+  "Os conceitos de espaço vetorial, base e transformação formam a estrutura do tema. A partir deles aparecem composição de transformações, autovalores, autovetores e decomposição SVD, que reduzem dados às suas direções mais importantes.",
+  "Na computação, essas ideias aparecem em gráficos 3D, processamento de imagens, análise de componentes principais (PCA), redes neurais e sistemas de recomendação."
+ ],
+ "exemplo": "Uma imagem de 100 por 100 pixels vira uma matriz de 100 linhas e 100 colunas, e um filtro é uma transformação linear aplicada a ela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "w-iac",
+ "nome": "Infra como código",
+ "pai": "w-decl",
+ "ordem": 1,
+ "lugar": "Fica dentro de Configuração declarativa porque é a aplicação dessa ideia ao ambiente de nuvem.",
+ "patente": 4,
+ "motivo": "Deixa a infraestrutura revisável, e a IA escreve bem esse tipo de arquivo.",
+ "frase": "Infraestrutura como código descreve recursos de nuvem em arquivos versionados e revisados.",
+ "explicacao": [
+  "Infraestrutura como código, ou IaC, descreve recursos de nuvem e servidores em arquivos, em vez de clicar em painéis. Terraform, OpenTofu, Pulumi, CloudFormation, Ansible e Helm são exemplos citados.",
+  "Os ganhos são versionamento, review, reprodutibilidade, automação e auditoria. O Terraform converge quando é executado: o plan mostra o diff e o apply aplica. Um controller do Kubernetes, por outro lado, converge continuamente.",
+  "Na prática, cada camada, como rede, cluster e aplicação, fica em um módulo, com o mesmo código para todos os ambientes. Segredos ficam fora do Git, e o pipeline roda lint, plan revisado em PR e policy as code, com estado remoto e lock."
+ ],
+ "exemplo": "Um arquivo .tf pede um banco de dados; o plan mostra a diferença e o apply cria o recurso só depois de revisado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

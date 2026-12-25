@@ -1,0 +1,24 @@
+{
+ "id": "s-vuln",
+ "nome": "Gestão de vulnerabilidades",
+ "pai": "seg",
+ "ordem": 6,
+ "lugar": "Falhas conhecidas existem em qualquer software, não só no de terceiros. Por isso a gestão delas fica direto em Segurança.",
+ "patente": 6,
+ "motivo": "A lista de falhas nunca acaba, e o valor está em decidir o que corrigir primeiro.",
+ "frase": "Gestão de vulnerabilidades reconhece falhas conhecidas nos componentes e decide o que corrigir primeiro.",
+ "explicacao": [
+  "Vulnerabilidade é uma falha que pode ser explorada. Quando ela está em um componente de terceiros, a falha pode ser conhecida há tempo e ter identificador próprio. A gestão compara o inventário com bases públicas e decide o que tratar.",
+  "Os termos centrais são CVE, o identificador da falha; CWE, o tipo de fraqueza; e CVSS, a severidade de 0 a 10. Bases como NVD, OSV, GitHub Advisory Database e OSS Index guardam essas informações e alimentam as ferramentas de análise.",
+  "O maior desafio não é achar a falha, e sim priorizar. Uma dependência vulnerável pode não ser alcançável pelo código, ou pode ser um falso positivo. Para isso existe o VEX, que diz se a falha afeta de fato o produto."
+ ],
+ "exemplo": "O scanner encontra uma CVE em uma versão antiga do pacote; o time confere se o trecho vulnerável é usado pelo código e atualiza a versão se for.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

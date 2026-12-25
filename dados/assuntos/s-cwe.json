@@ -1,0 +1,23 @@
+{
+ "id": "s-cwe",
+ "nome": "CWE",
+ "pai": "s-vuln",
+ "ordem": 2,
+ "lugar": "É a classificação que a gestão usa para saber que tipo de erro causou a falha.",
+ "patente": 3,
+ "motivo": "É classificação de apoio para agrupar falhas.",
+ "frase": "Código que identifica o tipo de erro por trás de uma falha.",
+ "explicacao": [
+  "CWE é a causa da falha: a classe de erro de design ou de implementação. Muitas falhas diferentes podem ter o mesmo CWE.",
+  "Enquanto a CVE aponta um caso concreto, o CWE ajuda a ver o padrão e a evitar que o mesmo erro se repita."
+ ],
+ "exemplo": "CWE-89 é a classe de falha de injeção de SQL.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2,
+   66
+  ],
+  "completado": true
+ }
+}

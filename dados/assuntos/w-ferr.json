@@ -1,0 +1,23 @@
+{
+ "id": "w-ferr",
+ "nome": "Verificação automática de código",
+ "pai": "w-qual",
+ "ordem": 3,
+ "lugar": "É a forma de medir parte da qualidade sem depender de alguém ler tudo.",
+ "patente": 3,
+ "motivo": "Vale configurar uma vez e deixar rodar.",
+ "frase": "Ferramentas que checam o código sozinhas, da aparência às construções suspeitas.",
+ "explicacao": [
+  "Ferramentas de qualidade se dividem por função: o formatter padroniza a aparência, o linter detecta padrões problemáticos, o static analyzer raciocina sem executar, o type checker confere tipos, e o test runner e o coverage medem os testes.",
+  "Também existem o complexity analyzer, que mede complexidade, o SAST, que procura vulnerabilidades, os scanners de dependências e o quality gate, que impede integrar código abaixo de um padrão. Exemplos são Prettier, Biome, ESLint, TypeScript, SonarQube, Jest, Vitest e Playwright.",
+  "Formatter e linter resolvem problemas diferentes: um cuida do visual, o outro de construções suspeitas. O Biome junta os dois em uma só ferramenta."
+ ],
+ "exemplo": "biome check . executa formatação e lint na mesma passada e falha se encontrar algum problema.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

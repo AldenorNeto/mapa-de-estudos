@@ -1,0 +1,23 @@
+{
+ "id": "s-claims",
+ "nome": "Claims",
+ "pai": "s-jwt",
+ "ordem": 1,
+ "lugar": "Claims são os dados que vão dentro do JWT. A autorização apenas lê esses dados.",
+ "patente": 3,
+ "motivo": "É detalhe do JWT, importante ao checar permissão.",
+ "frase": "Claims são dados de contexto dentro do token, como departamento e região, usados para decidir.",
+ "explicacao": [
+  "Claim é uma afirmação sobre o usuário ou a sessão, dentro de um token. A claim sub identifica o usuário, e outras carregam permissões, regiões, departamentos ou limites, como o número máximo de linhas exportadas. Elas transportam o contexto que a autorização precisa sem uma consulta extra.",
+  "Como os dados são assinados pelo emissor, as claims valem enquanto o token for válido. Se a informação mudar depois da emissão, o token antigo continua com o valor antigo até expirar, por isso o prazo curto importa.",
+  "Na prática, claims devem ser usadas como entrada da política, e não como única verdade. O backend deve validar a assinatura e os escopos antes de aceitar qualquer claim."
+ ],
+ "exemplo": "Uma claim com data_access igual a finance e sales, junto com region igual a br-southeast, limita o usuário àquele conjunto de relatórios.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

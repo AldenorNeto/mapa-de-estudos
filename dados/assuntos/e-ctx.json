@@ -1,0 +1,22 @@
+{
+ "id": "e-ctx",
+ "nome": "Adaptação ao tipo de empresa",
+ "pai": "e-prep",
+ "ordem": 3,
+ "lugar": "Adaptação ao tipo de empresa é uma parte de Preparação, o ajuste feito com base no contexto da vaga.",
+ "patente": 3,
+ "motivo": "É ajuste de discurso, feito em minutos.",
+ "frase": "Ajustar o discurso e as histórias conforme o porte e o momento da empresa.",
+ "explicacao": [
+  "Empresas diferentes valorizam coisas diferentes. Uma companhia grande, com sistema legado, costuma priorizar previsibilidade, redução de dívida técnica, diplomacia com as áreas de negócio e onboarding rápido de novos devs. Uma empresa em crescimento valoriza produtividade, custo e arquitetura pensada para escala. Uma startup procura adaptabilidade, entregas rápidas e resiliência diante de crises.",
+  "Antes da conversa, a pessoa lê sobre o porte e o momento da empresa e escolhe, entre as próprias histórias, as que mais se encaixam. A ideia não é inventar experiência, e sim destacar o aspecto dela que responde ao que aquele tipo de empresa precisa."
+ ],
+ "exemplo": "Para uma startup, a história de uma entrega feita em poucas semanas, com a decisão de registrar a dívida técnica para depois.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   40
+  ],
+  "exemploDaIA": true
+ }
+}

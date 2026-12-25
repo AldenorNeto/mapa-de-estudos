@@ -1,0 +1,23 @@
+{
+ "id": "a-pagina",
+ "nome": "Paginação",
+ "pai": "w-api",
+ "ordem": 2,
+ "lugar": "Paginação é uma técnica de desenho de APIs, usada para controlar o tamanho das respostas em listas grandes.",
+ "patente": 4,
+ "motivo": "É necessária em listas grandes e tem soluções conhecidas.",
+ "frase": "Forma de dividir uma lista grande de resultados em partes menores.",
+ "explicacao": [
+  "Paginação entrega grandes conjuntos de dados em lotes, em vez de devolver tudo de uma vez. Ela reduz o tempo de resposta, o consumo de memória e o volume trafegado. Sem ela, uma consulta sobre milhões de registros pode travar o servidor e o cliente.",
+  "Há duas abordagens principais. A paginação por offset usa limite e deslocamento, como pular 40 registros, mas fica lenta em tabelas grandes e pode repetir ou perder itens quando os dados mudam. A paginação por cursor guarda a posição do último item visto e busca a partir dela, o que escala melhor e mantém a consistência em listas que mudam."
+ ],
+ "exemplo": "Uma API de pedidos devolve vinte itens e um cursor opaco, que o cliente envia na próxima chamada para receber os vinte seguintes.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

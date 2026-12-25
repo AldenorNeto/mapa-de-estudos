@@ -1,0 +1,19 @@
+{
+ "id": "ev-off",
+ "nome": "Avaliação offline",
+ "pai": "ev-momento",
+ "ordem": 1,
+ "lugar": "É um momento de avaliação, anterior à publicação.",
+ "patente": 6,
+ "motivo": "É a base do ciclo de desenvolvimento do agente, parecida com testes comuns.",
+ "frase": "Avaliação offline roda o agente contra um conjunto fixo, sem usuários.",
+ "explicacao": [
+  "Como o conjunto não muda entre execuções, dá para comparar versões. Deve rodar a cada mudança de prompt, modelo ou ferramenta."
+ ],
+ "exemplo": "A pipeline roda o conjunto e bloqueia a publicação se a regressão cair.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

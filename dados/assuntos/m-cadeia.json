@@ -1,0 +1,22 @@
+{
+ "id": "m-cadeia",
+ "nome": "Regra da cadeia",
+ "pai": "m-deriv",
+ "ordem": 3,
+ "lugar": "É uma regra para calcular derivadas, no caso de funções compostas.",
+ "patente": 3,
+ "motivo": "Explica o backpropagation. Só interessa a quem quer ir fundo.",
+ "frase": "Regra que decompõe a derivada de uma composição em um produto de derivadas.",
+ "explicacao": [
+  "A regra da cadeia trata da derivada de uma função composta. Se z = f(y(x)), então dz/dx = (df/dy) * (dy/dx). A derivada da composição é o produto das derivadas de cada etapa.",
+  "Com várias variáveis intermediárias, cada caminho de dependência contribui com um produto, e os caminhos se somam. Esse é o princípio que conecta derivadas parciais e totais.",
+  "Ele é a base do backpropagation, o método que calcula o gradiente de um erro em relação a cada peso de uma rede neural."
+ ],
+ "exemplo": "Com y = t^2 e z = y^3, dz/dt = 3y^2 * 2t, que vale 6t^5 ao substituir y.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

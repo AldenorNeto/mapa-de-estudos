@@ -1,0 +1,52 @@
+{
+ "id": "ev-traj",
+ "nome": "Trajetória",
+ "pai": "ev-alvo",
+ "ordem": 2,
+ "lugar": "É um recorte do objeto avaliado: o percurso inteiro.",
+ "patente": 8,
+ "motivo": "Agente que acerta pelo caminho errado é risco, e o caminho é onde isso aparece.",
+ "frase": "Avaliar a trajetória é julgar a sequência de passos, e não só onde ela terminou.",
+ "explicacao": [
+  "Olha-se se houve volta desnecessária, ação fora da permissão ou repetição em laço. Exigir uma sequência única é um erro comum, porque há vários caminhos válidos. É melhor exigir o que é obrigatório e proibir o que é inaceitável."
+ ],
+ "exemplo": "Obrigatório: confirmar antes de apagar. Proibido: apagar sem consultar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Um caminho com ponto de verificação",
+   "passos": [
+    [
+     "dado",
+     "\"Apague o relatório antigo\"",
+     ""
+    ],
+    [
+     "passo",
+     "Lista os relatórios",
+     ""
+    ],
+    [
+     "decisao",
+     "Confirmou qual é?",
+     "passo obrigatório"
+    ],
+    [
+     "passo",
+     "Apaga",
+     ""
+    ],
+    [
+     "fim",
+     "Informa o que apagou",
+     ""
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "g-legado",
+ "nome": "Refatoração de legado",
+ "pai": "eng",
+ "ordem": 3,
+ "lugar": "É uma prática da engenharia de software: muda a estrutura de um sistema em uso sem mudar o que ele faz.",
+ "patente": 4,
+ "motivo": "Existe muito sistema antigo, e mudar sem quebrar exige critério. A execução já recebe ajuda da IA.",
+ "frase": "Melhorar código antigo aos poucos, mantendo o sistema funcionando em produção.",
+ "explicacao": [
+  "Refatorar um sistema legado é mudar a estrutura interna sem alterar o comportamento que o usuário percebe. O risco está em reescrever tudo de uma vez, o que costuma atrasar, acumular bugs e parar entregas. Por isso, a abordagem mais segura é incremental.",
+  "Antes de mexer, convém criar testes que descrevam o comportamento atual, para ter uma rede de segurança. Depois, cada mudança deve ser pequena, revisada, testada e implantada com impacto controlado, com possibilidade de voltar atrás. Um padrão comum é envolver o legado com novas camadas e migrar partes uma a uma, como no strangler pattern."
+ ],
+ "exemplo": "Uma função de cálculo de frete é coberta por testes, depois reescrita em um módulo novo, e a chamada antiga passa a usar esse módulo aos poucos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

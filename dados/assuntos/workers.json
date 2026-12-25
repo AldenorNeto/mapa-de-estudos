@@ -1,0 +1,21 @@
+{
+ "id": "workers",
+ "nome": "Workers",
+ "pai": "msg",
+ "ordem": 3,
+ "lugar": "São o lado que consome as mensagens.",
+ "patente": 6,
+ "motivo": "São quem executa o trabalho em segundo plano, inclusive de agentes, e concentram erros de repetição.",
+ "frase": "Consumidores que escalam, drenam e respeitam o banco.",
+ "explicacao": [
+  "Workers são os consumidores que processam o trabalho vindo do broker. Eles concentram as decisões de capacidade: quantos rodam, quanto cada um busca e quanto paralelismo aplica. Mais workers só ajudam enquanto existir paralelismo real e o downstream suportar a concorrência extra.",
+  "Três cuidados aparecem aqui. O dimensionamento calcula a concorrência inicial com a Lei de Little, multiplicando throughput pelo tempo de processamento. O consumidor idempotente aguenta receber a mesma mensagem duas vezes. O graceful shutdown cuida do que acontece no deploy ou no autoscaling, parando de buscar mensagens e drenando o que está em voo. A consequência é que um worker mal desligado causa redelivery e duplicatas."
+ ],
+ "exemplo": "Com 200 mensagens por segundo e 50 ms de processamento, a concorrência inicial fica em cerca de 10 operações em voo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ]
+ }
+}

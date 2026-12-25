@@ -1,0 +1,22 @@
+{
+ "id": "w-front",
+ "nome": "Frontend",
+ "pai": "web",
+ "ordem": 1,
+ "lugar": "É a metade da aplicação web que roda no navegador.",
+ "patente": 5,
+ "motivo": "Pesa pela arquitetura da tela. Montar componente é das tarefas mais automatizadas.",
+ "frase": "Código que roda no navegador e monta a interface que o usuário vê.",
+ "explicacao": [
+  "Frontend é tudo o que executa no navegador do usuário: HTML para a estrutura, CSS para a aparência e JavaScript para o comportamento. O navegador lê esses arquivos, monta a árvore da página e pinta a tela. Quando o usuário clica, o JavaScript reage sem recarregar a página.",
+  "Há um trabalho comum a qualquer projeto, que é usar bem o JavaScript do navegador sem travar a tela. Em cima disso ficam os frameworks, como Vue e React, o gerenciamento de estado e as técnicas de desempenho."
+ ],
+ "exemplo": "O componente ButtonStyled emite clicked com o valor 2, e o pai executa somar(2) para aumentar o contador.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7,
+   41
+  ]
+ }
+}

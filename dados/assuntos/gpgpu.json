@@ -1,0 +1,24 @@
+{
+ "id": "gpgpu",
+ "nome": "Programação de GPU",
+ "pai": "prog",
+ "ordem": 2,
+ "lugar": "É um tipo de programação, em que o código roda em outro processador.",
+ "patente": 3,
+ "motivo": "É trabalho de especialista, abaixo das bibliotecas que você usaria.",
+ "frase": "Escrever programas que rodam na GPU ou que a controlam.",
+ "explicacao": [
+  "Usar a GPU envolve dois lados. Um é o programa que roda dentro dela, o shader. O outro é o código na CPU que prepara os dados e envia o trabalho por uma API, como o Vulkan.",
+  "Serve para desenhar e também para cálculo geral. Só compensa quando a mesma operação se repete sobre muitos dados."
+ ],
+ "exemplo": "Somar matrizes gigantes elemento a elemento fica rápido na GPU, porque todas as somas são independentes.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

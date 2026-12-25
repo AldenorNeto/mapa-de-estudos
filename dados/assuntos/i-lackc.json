@@ -1,0 +1,22 @@
+{
+ "id": "i-lackc",
+ "nome": "Capability ou capacity",
+ "pai": "i-conf",
+ "ordem": 7,
+ "lugar": "Capability e capacity são um par que se confunde, porque ambos se traduzem por capacidade em português.",
+ "patente": 2,
+ "motivo": "É distinção pequena, útil em texto técnico.",
+ "frase": "Capability é habilidade; capacity é volume ou limite de quanto se aguenta.",
+ "explicacao": [
+  "Capability fala de competência ou funcionalidade: a pergunta é se o sistema consegue fazer algo. Capacity fala de volume, escala ou limite: a pergunta é quanto ele aguenta.",
+  "Por exemplo, lack of capability é falta de habilidade, e lack of capacity é falta de espaço para o volume de trabalho. Esses termos aparecem muito em times, sistemas, infraestrutura e engenharia de software."
+ ],
+ "exemplo": "The server has the capability to process images, but not the capacity for ten thousand users at once. (O servidor sabe processar imagens, mas não aguenta dez mil usuários ao mesmo tempo.)",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ }
+}

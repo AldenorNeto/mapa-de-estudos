@@ -1,0 +1,24 @@
+{
+ "id": "m-grafo",
+ "nome": "Grafos",
+ "pai": "m-disc",
+ "ordem": 1,
+ "lugar": "Fica dentro de Matemática discreta porque é a estrutura finita que descreve conexões entre elementos.",
+ "patente": 3,
+ "motivo": "Ajuda a modelar dependências e fluxos de agentes, com pouca teoria.",
+ "frase": "Conjunto de nós ligados por arestas, base de rotas, redes e buscas em mapas.",
+ "explicacao": [
+  "Um grafo é formado por nós e arestas que os ligam. Ele pode ser direcionado ou não, e ter pesos nas arestas quando há custo. Conectividade diz se há caminho entre dois nós, e árvores são grafos conectados sem ciclos.",
+  "Grafos bipartidos têm dois conjuntos de nós, sem arestas dentro de cada um. Os algoritmos clássicos são BFS, DFS, Dijkstra e Floyd-Warshall, que percorrem ou calculam caminhos.",
+  "Essas estruturas aparecem em redes, sistemas distribuídos, rotas e bancos de dados."
+ ],
+ "exemplo": "Um mapa de cidades em que cada estrada liga duas cidades é um grafo com pesos nas arestas, que são as distâncias.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

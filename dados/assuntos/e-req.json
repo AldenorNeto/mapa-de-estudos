@@ -1,0 +1,23 @@
+{
+ "id": "e-req",
+ "nome": "Caminho de uma requisição",
+ "pai": "e-tec",
+ "ordem": 2,
+ "lugar": "Caminho de uma requisição é um caso de Perguntas técnicas, a visão de conjunto que o entrevistador costuma testar.",
+ "patente": 5,
+ "motivo": "Junta rede, servidor, banco e tela numa só resposta, boa prova de visão do todo.",
+ "frase": "Pergunta sobre o caminho de uma requisição do navegador até o banco.",
+ "explicacao": [
+  "Essa pergunta pede que a pessoa descreva o ciclo completo de uma requisição: o navegador monta a chamada, a rede leva até o servidor, a aplicação processa a regra de negócio, consulta o banco e devolve a resposta até a tela. O entrevistador avalia se a pessoa conhece cada etapa e onde podem surgir gargalos ou falhas.",
+  "Uma boa resposta vai do geral ao específico e aponta os pontos em que o sistema pode ficar lento ou falhar, sem entrar em detalhes de cada ferramenta. O objetivo é mostrar visão de conjunto do sistema, e não listar protocolos."
+ ],
+ "exemplo": "Ao clicar em salvar, o formulário envia a requisição, a API valida os dados, grava no banco e a tela mostra a confirmação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

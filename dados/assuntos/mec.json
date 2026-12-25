@@ -1,0 +1,21 @@
+{
+ "id": "mec",
+ "nome": "Mecanismos",
+ "pai": "trans",
+ "ordem": 3,
+ "lugar": "São a forma como o banco cumpre o nível de isolamento prometido.",
+ "patente": 7,
+ "motivo": "Explica por que o banco trava ou permite uma anomalia, em vez de só decorar os níveis.",
+ "frase": "As formas como o banco implementa o controle de concorrência.",
+ "explicacao": [
+  "Mecanismos são as técnicas que fazem o isolamento acontecer. Locking impede que uma transação leia ou escreva um dado enquanto outra o segura. MVCC mantém várias versões do dado, para que leitores usem uma versão antiga em vez de esperar. Ambos são implementações, e não níveis de isolamento.",
+  "Além deles, existe a escolha entre controle otimista, que deixa as transações correrem e checa conflitos na gravação, e pessimista, que bloqueia antes. Entender o mecanismo por trás de um nível ajuda a explicar por que cada banco se comporta de um jeito próprio."
+ ],
+ "exemplo": "Antes de decidir quem sai de plantão, a transação faz SELECT ... FOR UPDATE nos médicos de plantão, e a outra transação espera.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

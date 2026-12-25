@@ -1,0 +1,22 @@
+{
+ "id": "s-acesso",
+ "nome": "Controle de acesso",
+ "pai": "seg",
+ "ordem": 2,
+ "lugar": "É a parte da segurança que decide quem entra e o que pode fazer.",
+ "patente": 7,
+ "motivo": "Decide quem pode fazer o quê, e agora inclui agentes agindo em nome de pessoas.",
+ "frase": "Identidade e acesso definem quem é a pessoa e o que ela pode fazer.",
+ "explicacao": [
+  "O controle de identidade e acesso responde a duas perguntas separadas: quem é você, que é a autenticação, e o que você pode fazer, que é a autorização. Confundir as duas é uma das causas mais comuns de falha, porque um login correto não garante que a ação seja permitida.",
+  "A autenticação usa senha, MFA, sessões, JWT e provedores de identidade, e a autorização usa RBAC, ABAC, claims e OAuth2. Cada peça cuida de uma parte do ciclo.",
+  "Na prática, o modelo recomendado é híbrido: o papel do usuário abre a porta e atributos como região e departamento decidem o resto. Sessões servem à interface, e tokens servem às APIs."
+ ],
+ "exemplo": "Um usuário só vê relatórios da região br-southeast dos departamentos finance ou sales.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ]
+ }
+}

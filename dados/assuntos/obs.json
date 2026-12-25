@@ -1,0 +1,22 @@
+{
+ "id": "obs",
+ "nome": "Observabilidade",
+ "pai": "eng",
+ "ordem": 6,
+ "lugar": "Faz parte da engenharia de software: preparar o sistema para ser entendido em produção.",
+ "patente": 8,
+ "motivo": "Não dá para confiar em sistema ou agente que você não consegue enxergar por dentro.",
+ "frase": "Entender o que está acontecendo dentro do sistema.",
+ "explicacao": [
+  "Observabilidade é a capacidade de entender o estado interno de um sistema a partir dos dados que ele emite. Telemetria é o dado bruto produzido pelo sistema, enquanto observabilidade é a capacidade de usar esses dados para responder perguntas que não estavam previstas de antemão.",
+  "O sistema emite três sinais principais: logs, métricas e traces. Um serviço de telemetria deve ficar atrás de uma abstração, para que o código de negócio não dependa de um fornecedor. A consequência é que a instrumentação precisa ser barata, segura e tolerante a falhas do próprio sistema de observação."
+ ],
+ "exemplo": "Um alerta de taxa de erro alta leva ao trace de uma requisição de checkout, que aponta o serviço de pagamento lento.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65,
+   53
+  ]
+ }
+}

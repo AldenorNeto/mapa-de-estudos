@@ -1,0 +1,24 @@
+{
+ "id": "w-gsync",
+ "nome": "Sincronização na GPU",
+ "pai": "vulkan",
+ "ordem": 3,
+ "lugar": "No Vulkan, é o programador quem ordena as operações, com fences, semáforos e barreiras.",
+ "patente": 2,
+ "motivo": "A ideia lembra a concorrência comum, aplicada a um caso de nicho.",
+ "frase": "Sincronização impede que uma operação da GPU leia dados ainda sendo escritos.",
+ "explicacao": [
+  "Se a operação A escreve um buffer e a operação B lê o mesmo buffer, B não pode começar antes de A terminar. Esse é o mesmo problema de dois agentes acessando um recurso compartilhado, agora dentro da GPU.",
+  "O Vulkan oferece fence, para a CPU esperar a GPU; semaphore, para sincronizar filas; pipeline barrier, para ordenar operações dentro de uma fila; e events. O princípio é que a escrita precisa estar visível antes da leitura.",
+  "Sincronização errada pode dar resultado certo às vezes e errado em outras, o que é difícil de depurar. Por isso vale entender command buffers e filas antes."
+ ],
+ "exemplo": "Uma operação de compute grava uma textura, e um pipeline barrier garante que o draw só a leia depois.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "evo",
+ "nome": "Computação evolutiva",
+ "pai": "ia",
+ "ordem": 2,
+ "lugar": "É uma forma de inteligência artificial que não depende de gradiente, e por isso fica ao lado do aprendizado de máquina.",
+ "patente": 4,
+ "motivo": "É alternativa curiosa ao treino comum, de uso restrito.",
+ "frase": "Resolver problemas com populações que variam e são selecionadas.",
+ "explicacao": [
+  "A computação evolutiva imita a seleção natural. Uma população de soluções é avaliada, as melhores se combinam e sofrem pequenas mudanças, e o ciclo se repete.",
+  "Não precisa de gradiente, só de uma nota para cada solução. Por isso funciona mesmo quando a função de erro não é derivável."
+ ],
+ "exemplo": "Uma população de 50 redes joga o mesmo mapa, e as 10 melhores geram a próxima geração.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

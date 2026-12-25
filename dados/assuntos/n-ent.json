@@ -1,0 +1,25 @@
+{
+ "id": "n-ent",
+ "nome": "Encoder por entidade",
+ "pai": "n-arq",
+ "ordem": 7,
+ "lugar": "É uma arquitetura de rede: a entrada é uma lista de entidades. O RL multiagente é onde ela mais aparece nas suas anotações.",
+ "patente": 5,
+ "motivo": "Mostra como a escolha da representação muda o resultado, num uso bem específico.",
+ "frase": "Módulo que transforma entidades heterogêneas em uma matriz N por D contextualizada por atenção.",
+ "explicacao": [
+  "Um encoder centrado em entidades recebe aliados, inimigos, obstáculos e outros elementos, cada um com seus atributos, e gera uma matriz com uma linha por entidade. Cada linha é um embedding independente, mas já contextualizado pelas relações com as demais.",
+  "O processo tem etapas: um MLP compartilhado gera o embedding inicial de cada entidade, uma self-attention modela as relações espaciais e estratégicas, e um pooling opcional resume o estado para o crítico. Como o MLP tem pesos compartilhados, a ordem das entidades não importa.",
+  "A comparação com Transformers mostra o paralelo: a unidade deixa de ser o token e passa a ser a entidade, com atributos estruturados e aprendizado por RL."
+ ],
+ "exemplo": "Em um jogo com cinco aliados e três inimigos, o encoder gera oito linhas, uma por entidade, e cada linha já reflete quem está perto de quem.",
+ "valeConferir": "O texto cita MADDPG++ e Q-Mix++ e menciona um StarCraft III prototype, nomes que não correspondem a algoritmos ou jogos conhecidos, então essas referências precisam ser confirmadas.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "w-shader",
+ "nome": "Shaders",
+ "pai": "gpgpu",
+ "ordem": 1,
+ "lugar": "É o programa que roda na GPU. O pipeline gráfico usa shaders, mas também existem shaders que não desenham nada.",
+ "patente": 2,
+ "motivo": "É programação gráfica, fora do foco.",
+ "frase": "Programa executado na GPU, em paralelo, para muitos elementos ao mesmo tempo.",
+ "explicacao": [
+  "Shader é um programa que roda na GPU. Os tipos são vertex, fragment, compute, geometry e ray tracing shaders. Uma característica central é executar muitas instâncias desses programas ao mesmo tempo.",
+  "Vertex e fragment shaders são etapas do pipeline gráfico. Compute shaders fazem contas gerais, sem desenhar nada."
+ ],
+ "exemplo": "Um fragment shader calcula a cor de cada pixel de um triângulo, com muitas instâncias rodando em paralelo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "completado": true
+ }
+}

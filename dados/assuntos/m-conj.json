@@ -1,0 +1,23 @@
+{
+ "id": "m-conj",
+ "nome": "Teoria dos conjuntos",
+ "pai": "m-base",
+ "ordem": 2,
+ "lugar": "É o outro pilar dos fundamentos: define como agrupar coisas e relacionar os grupos.",
+ "patente": 2,
+ "motivo": "Aparece em consultas SQL, onde a intuição basta.",
+ "frase": "Estudo de coleções de elementos e das operações entre elas.",
+ "explicacao": [
+  "A teoria dos conjuntos básica define união, interseção e diferença, que aparecem em consultas e filtros de dados.",
+  "Relações de ordem e de equivalência classificam os elementos, por comparação ou por agrupamento."
+ ],
+ "exemplo": "Os clientes que compraram e também avaliaram são a interseção de dois conjuntos.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

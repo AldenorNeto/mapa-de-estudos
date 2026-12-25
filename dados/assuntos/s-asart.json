@@ -1,0 +1,24 @@
+{
+ "id": "s-asart",
+ "nome": "Assinatura de artifact",
+ "pai": "s-integ",
+ "ordem": 1,
+ "lugar": "É a parte da verificação que prova quem publicou.",
+ "patente": 3,
+ "motivo": "É passo automático do pipeline.",
+ "frase": "Assinatura de artifact prova a origem do build, verificada com a chave pública.",
+ "explicacao": [
+  "O processo segue a lógica de qualquer assinatura digital: calcula-se o hash do artifact, assina-se esse hash com a chave privada e gera-se um arquivo de assinatura. Na verificação, o receptor confere o artifact e a assinatura com a chave pública, e o resultado é autêntico ou inválido.",
+  "A chave privada fica no ambiente de build e a pública é distribuída. Ferramentas como o Cosign fazem essa assinatura para contêineres, e o Sigstore oferece a infraestrutura pública de apoio.",
+  "A assinatura só vale se a chave privada for protegida e se a chave pública for confiável, por isso o tema se liga a HSM, TPM e PKI. Sem essa confiança, um atacante pode assinar algo com uma chave própria e parecer legítimo."
+ ],
+ "exemplo": "Um artifact de release é assinado no pipeline; ao implantar, o ambiente verifica a assinatura e recusa qualquer imagem sem ela.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

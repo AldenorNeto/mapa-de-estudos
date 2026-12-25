@@ -1,0 +1,24 @@
+{
+ "id": "w-trunk",
+ "nome": "Trunk-based",
+ "pai": "w-cicd",
+ "ordem": 1,
+ "lugar": "É a prática de versionamento que torna a integração realmente contínua.",
+ "patente": 3,
+ "motivo": "É hábito de equipe, simples de explicar.",
+ "frase": "Trunk-based development mantém todos na branch principal, com branches curtas e merges frequentes.",
+ "explicacao": [
+  "Trunk-based development é o modo em que todos trabalham na branch principal, usando branches de vida curta. Ele evita o pesadelo do merge tardio, em que branches longas divergem e a integração vira um susto.",
+  "A integração fica diária, e o código novo precisa estar protegido por testes automatizados e, muitas vezes, por feature flags. Sem testes confiáveis, esse modelo não se sustenta.",
+  "Essa prática é a base que torna CI e CD viáveis, porque a branch principal fica sempre em estado de ser entregue."
+ ],
+ "exemplo": "Um desenvolvedor faz merge na main no fim do dia, com a mudança escondida atrás de uma feature flag.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

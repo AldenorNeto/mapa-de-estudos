@@ -1,0 +1,22 @@
+{
+ "id": "l-verif",
+ "nome": "Verificação externa",
+ "pai": "l-rac",
+ "ordem": 3,
+ "lugar": "Fica dentro de raciocínio porque é a forma de dar fonte independente à deliberação, que sozinha não se corrige.",
+ "patente": 6,
+ "motivo": "Conferir com algo de fora do modelo é mais confiável do que pedir para ele revisar.",
+ "frase": "Verificação externa confere a resposta com ferramentas independentes, não só com o próprio modelo.",
+ "explicacao": [
+  "A verificação externa usa uma fonte independente para checar o raciocínio do modelo. Podem ser solvers simbólicos, executores de código, bases de fatos, simuladores ou outro modelo. O princípio é que o modelo sozinho tende a aumentar a confiança sem aumentar a factualidade, e uma fonte externa pode corrigir erros que a autoavaliação não enxerga.",
+  "Na prática, o pipeline vira geração, depois verificação externa e, quando necessário, aprovação humana. Para aplicações críticas, como medicina, direito e finanças, a verificação determinística é preferida, porque é auditável. O custo de cada verificador soma latência e chamadas, então ela deve ser acionada com critério."
+ ],
+ "exemplo": "Uma resposta com um valor de imposto passa por uma API de cálculo; se o número divergir, a resposta é corrigida antes de sair.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

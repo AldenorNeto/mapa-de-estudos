@@ -1,0 +1,21 @@
+{
+ "id": "l-cfix",
+ "nome": "Por tamanho fixo",
+ "pai": "l-chunk",
+ "ordem": 1,
+ "lugar": "Fica sob chunking como a forma mais simples de corte, usada quando não há estrutura para aproveitar.",
+ "patente": 3,
+ "motivo": "É o corte mais simples e serve como ponto de partida.",
+ "frase": "Tamanho fixo corta o texto em blocos iguais com sobreposição, sem olhar o sentido.",
+ "explicacao": [
+  "O método mais simples divide o documento em blocos de número fixo de tokens, por exemplo 500, e repete uma parte do bloco anterior no início do seguinte, o chamado overlap. A sobreposição existe para que uma ideia cortada no meio apareça inteira em algum bloco.",
+  "A vantagem é ser trivial de implementar, rápido na ingestão e suficiente para protótipos. A desvantagem é que o corte ignora a estrutura: quebra frases e raciocínios, mistura tópicos num mesmo bloco e pode separar a resposta em dois pedaços. Por isso aparece muito em protótipos e raramente é a melhor escolha em produção."
+ ],
+ "exemplo": "Com tamanho 500 e sobreposição 50, os blocos vão de 0 a 500, de 450 a 950 e de 900 a 1400.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "b-mongo",
+ "nome": "MongoDB",
+ "pai": "nosql",
+ "ordem": 1,
+ "lugar": "MongoDB é um dos modelos de banco NoSQL, com documentos no lugar de tabelas e linhas.",
+ "patente": 3,
+ "motivo": "É produto específico. Os conceitos de NoSQL e modelagem duram mais.",
+ "frase": "Banco de documentos JSON, orientado a agregados e com esquema flexível.",
+ "explicacao": [
+  "MongoDB é um banco NoSQL que guarda dados em documentos no formato BSON, uma variação binária do JSON. Os documentos de uma mesma coleção não precisam ter exatamente a mesma estrutura, o que facilita a evolução do modelo. Cada documento pode conter objetos e listas aninhados.",
+  "A modelagem gira em torno de como o dado é lido. Dados acessados juntos costumam ficar no mesmo documento, e os índices são criados para as consultas reais da aplicação. O Mongo escala horizontalmente por sharding e oferece transações entre vários documentos desde a versão 4.0, com custo maior que o de uma escrita simples."
+ ],
+ "exemplo": "Um cadastro de cliente guarda endereços e telefones dentro do próprio documento, e a tela carrega tudo em uma única leitura.",
+ "valeConferir": "Diz que o Mongo não serve para transações fortes, mas ele tem transações entre vários documentos desde a versão 4.0; o custo é maior, não a falta de suporte.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

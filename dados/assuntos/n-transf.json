@@ -1,0 +1,25 @@
+{
+ "id": "n-transf",
+ "nome": "Transformer",
+ "pai": "n-arq",
+ "ordem": 4,
+ "lugar": "É um tipo de rede neural, construída em torno da atenção.",
+ "patente": 7,
+ "motivo": "É a arquitetura por trás dos LLMs e explica limites de contexto, custo e atenção.",
+ "frase": "Arquitetura baseada em atenção que processa todos os elementos em paralelo.",
+ "explicacao": [
+  "O Transformer substitui a recorrência por blocos de atenção e processa a sequência inteira ao mesmo tempo, o que permite paralelismo no treino. Ele virou padrão em NLP e avança na visão, com os Vision Transformers, e em aplicações multimodais.",
+  "A atenção completa é quadrática no tamanho da sequência, ou seja, o custo cresce com o quadrado do número de elementos, o que pesa em entradas muito longas. Por isso existem versões com atenção local e pooling global, que reduzem esse custo em produção.",
+  "Na comparação com pooling, o Transformer é mais expressivo e captura relações longas, mas é menos eficiente e não é invariante à posição, por isso usa codificação posicional."
+ ],
+ "exemplo": "Para uma frase com 100 palavras, a matriz de atenção tem 10 mil pares, por isso o custo cresce depressa com o tamanho da entrada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   27
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

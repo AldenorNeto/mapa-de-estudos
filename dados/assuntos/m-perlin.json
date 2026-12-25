@@ -1,0 +1,22 @@
+{
+ "id": "m-perlin",
+ "nome": "Ruído de Perlin",
+ "pai": "m-terr",
+ "ordem": 1,
+ "lugar": "É uma técnica de geração procedural: cria variação suave para relevo, nuvens e texturas.",
+ "patente": 1,
+ "motivo": "É assunto de jogos, por prazer.",
+ "frase": "Ruído suave e contínuo, muito usado para gerar terrenos, nuvens e texturas naturais.",
+ "explicacao": [
+  "O ruído de Perlin é um ruído de gradientes criado por Ken Perlin. Gera valores que variam de forma suave e contínua, sem a aparência de um ruído aleatório puro. É o clássico usado em muitos jogos para terrenos, nuvens e texturas.",
+  "O ruído Simplex é uma evolução do Perlin, mais eficiente em dimensões altas e com menos artefatos visuais, por isso é muito usado em shaders e na geração de terrenos 3D."
+ ],
+ "exemplo": "O ruído de Perlin é usado em Minecraft para gerar terrenos naturais.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "completado": true
+ }
+}

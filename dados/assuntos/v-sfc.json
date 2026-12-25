@@ -1,0 +1,22 @@
+{
+ "id": "v-sfc",
+ "nome": "Componentes de arquivo único",
+ "pai": "w-vue",
+ "ordem": 4,
+ "lugar": "SFC é a unidade básica de organização de componentes no Vue, o formato padrão dos projetos.",
+ "patente": 2,
+ "motivo": "É só o formato do arquivo.",
+ "frase": "Arquivo .vue que reúne template, script e estilo de um componente.",
+ "explicacao": [
+  "Um Single File Component, ou SFC, é um arquivo .vue com três blocos: template para a estrutura, script para a lógica e style para a aparência. O Vue junta tudo em um único componente na compilação. A organização é feita por componente, e não por tipo de tecnologia.",
+  "O atributo scoped no style restringe os estilos ao componente, evitando que as classes vazem para os demais. O template deve ser declarativo, com pouca lógica, que fica no script ou em composables. Se o script cresce demais, a lógica migra para um composable e o componente fica focado em montar a interface."
+ ],
+ "exemplo": "Um arquivo BotaoEnviar.vue tem o template com o botão, o script com o estado de carregamento e um style scoped para as cores.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

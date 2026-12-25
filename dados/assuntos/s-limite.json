@@ -1,0 +1,23 @@
+{
+ "id": "s-limite",
+ "nome": "Limites do agente",
+ "pai": "s-agent",
+ "ordem": 2,
+ "lugar": "É uma defesa de agentes: restringe o que eles conseguem fazer.",
+ "patente": 9,
+ "motivo": "É a proteção que funciona mesmo quando o modelo é enganado, porque fica fora dele.",
+ "frase": "Limites do agente restringem as operações que ele pode realizar, aplicados fora do próprio modelo.",
+ "explicacao": [
+  "Mesmo um agente manipulado não deveria conseguir qualquer operação no ambiente. Os limites definem um conjunto explícito de capacidades autorizadas, seguindo o princípio do menor privilégio: cada agente recebe somente o que a sua tarefa exige.",
+  "A autorização olha mais que o nome da ferramenta. Ela valida argumentos, recursos acessados e o contexto da solicitação. Um agente pode consultar arquivos de um projeto sem poder excluí-los, e outro pode criar arquivos sem executar comandos no terminal.",
+  "O controle precisa ficar fora do modelo. Pedir ao agente que não faça algo é orientação de comportamento; impedir tecnicamente é controle de segurança. Whitelist e sandbox são duas formas de fazer isso, detalhadas nos subtemas."
+ ],
+ "exemplo": "Um agente de revisão de código pode ler os arquivos do repositório e escrever comentários, mas o ambiente bloqueia qualquer tentativa de apagar arquivos, independentemente do que o modelo decidir.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   68
+  ],
+  "exemploDaIA": true
+ }
+}

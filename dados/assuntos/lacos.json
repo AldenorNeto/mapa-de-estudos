@@ -1,0 +1,23 @@
+{
+ "id": "lacos",
+ "nome": "Laço de controle",
+ "pai": "l-anat",
+ "ordem": 1,
+ "lugar": "É uma parte do agente, a que decide a ordem das ações.",
+ "patente": 8,
+ "motivo": "O laço decide quando agir, parar ou tentar de novo, e explica boa parte do custo e dos erros.",
+ "frase": "O ciclo que decide o próximo passo do agente.",
+ "explicacao": [
+  "Um agente não responde de uma vez: ele repete um ciclo até terminar a tarefa. O laço de controle define como esse ciclo funciona e quando parar.",
+  "ReAct decide um passo de cada vez, bom para tarefas curtas. Plan-and-execute faz um plano antes, melhor para tarefas longas."
+ ],
+ "exemplo": "O agente busca um dado, vê que falta outro, busca de novo e só então responde.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

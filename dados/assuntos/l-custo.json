@@ -1,0 +1,22 @@
+{
+ "id": "l-custo",
+ "nome": "Custo de raciocinar",
+ "pai": "l-rac",
+ "ordem": 4,
+ "lugar": "Fica dentro de raciocínio porque é o preço das técnicas anteriores, e decide quando elas valem a pena.",
+ "patente": 5,
+ "motivo": "Pensar mais custa dinheiro e tempo, e o ganho diminui.",
+ "frase": "Raciocinar custa tokens e latência, e cada ganho adicional tem um retorno decrescente.",
+ "explicacao": [
+  "Raciocinar mais tem custo direto em tokens, em infraestrutura e em latência, que cresce quase linearmente com o número de passes internos. O ganho de acurácia por token adicional é sublinear: há um ponto em que mais raciocínio só gera redundância ou loops. Por isso o orçamento de pensamento, o thought budget, precisa ser calibrado.",
+  "O cálculo de retorno considera o ganho incremental de acurácia, o custo marginal em relação a um baseline sem raciocínio e o impacto em métricas como pass@k e exact match. Tarefas matemáticas e lógicas costumam ter retorno alto, tarefas de recuperação de fatos têm retorno baixo, e tarefas abertas variam conforme o prompt."
+ ],
+ "exemplo": "Uma pergunta de fato simples custa 50 tokens sem raciocínio e 900 com ele, sem ganho de acerto, então o raciocínio não compensa.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

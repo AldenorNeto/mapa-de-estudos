@@ -1,0 +1,28 @@
+{
+ "id": "dec-rastro",
+ "nome": "Rastro de decisão",
+ "pai": "dec-resp",
+ "ordem": 2,
+ "lugar": "Fica dentro de Responsabilidade por sistemas autônomos porque é o que permite cobrar a decisão depois de tomada.",
+ "patente": 7,
+ "motivo": "Sem rastro, um erro não pode ser auditado, e o dono do sistema responde por algo que não consegue reconstruir.",
+ "padrao": true,
+ "frase": "Rastro de decisão é o registro de quem decidiu o quê, com qual informação, para poder auditar depois.",
+ "explicacao": [
+  "Depois de um erro, a primeira pergunta é o que foi decidido e por quê. Se o sistema não guardou isso, a resposta vira palpite. O rastro existe para tirar o palpite da conversa.",
+  "Um bom registro diz quem decidiu, o que foi decidido, a informação que existia naquele momento e a regra que valia. Não basta guardar o resultado final, porque o mesmo resultado pode vir de decisões diferentes."
+ ],
+ "exemplo": "Um agente recusou um pedido de troca. No rastro estão a regra aplicada, o prazo que ele leu no pedido e a versão da política que estava em vigor. Quando o cliente reclama, o time vê em minutos que o prazo lido estava certo, mas valia outra versão da política naquele dia.",
+ "erros": [
+  "Guardar só a resposta final, sem a informação que levou até ela.",
+  "Gravar num log que ninguém lê, sem um jeito fácil de buscar por caso."
+ ],
+ "desafio": {
+  "pergunta": "Um agente recusou uma troca e o cliente reclama. Quais informações o rastro precisa guardar para o time entender a recusa sem perguntar ao agente?",
+  "resposta": "A regra aplicada, o dado que o agente leu, como o pedido se encaixou na regra e qual versão da política valia naquele dia. Ter só a recusa não basta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

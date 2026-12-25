@@ -1,0 +1,22 @@
+{
+ "id": "consist",
+ "nome": "Consistência",
+ "pai": "dist",
+ "ordem": 3,
+ "lugar": "É a propriedade que diz o que se pode ler quando existem várias cópias.",
+ "patente": 8,
+ "motivo": "Escolher o que pode ficar desatualizado é decisão de negócio e de arquitetura, não só de código.",
+ "frase": "Que garantias réplicas e nós oferecem uns aos outros.",
+ "explicacao": [
+  "Consistência descreve o que uma leitura pode devolver quando há várias cópias do dado. A forte faz toda leitura ver a última escrita confirmada. A eventual aceita divergência temporária, com convergência depois. Entre as duas existem níveis intermediários, como a causal.",
+  "O teorema CAP explica o limite. Quando a rede se divide, é preciso escolher entre consistência e disponibilidade. A forma de replicar, com líder e seguidores, multi-líder ou quorum, define qual garantia é possível."
+ ],
+ "exemplo": "Um saldo gravado em uma réplica pode aparecer desatualizado em outra por alguns segundos, o que é aceitável em uma consistência eventual.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "completado": true
+ }
+}

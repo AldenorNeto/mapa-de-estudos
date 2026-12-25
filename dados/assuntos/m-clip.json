@@ -1,0 +1,21 @@
+{
+ "id": "m-clip",
+ "nome": "Função de corte",
+ "pai": "m-func",
+ "ordem": 4,
+ "lugar": "É uma função simples: devolve o próprio valor ou o limite mais próximo. Ajustar métricas é só um dos usos.",
+ "patente": 2,
+ "motivo": "É operação trivial de programar.",
+ "frase": "Função que mantém um valor dentro de um intervalo, cortando o que passa dos limites.",
+ "explicacao": [
+  "Clipping, ou saturação, força um valor P a ficar entre um mínimo e um máximo: P' = max(Pmin, min(P, Pmax)). É uma função de projeção sobre um intervalo fechado. Valores dentro do intervalo não mudam; os de fora são cortados na borda.",
+  "Isso evita números explosivos que causariam overflow ou fitness desbalanceado, em que um único fator domina tudo. Também ajuda o algoritmo a convergir, porque a penalidade não cresce sem limite."
+ ],
+ "exemplo": "Com Pmin = -10 e Pmax = 10, uma penalidade de -1000000 vira -10.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

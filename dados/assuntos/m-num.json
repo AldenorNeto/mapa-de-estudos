@@ -1,0 +1,20 @@
+{
+ "id": "m-num",
+ "nome": "Teoria dos números",
+ "pai": "mat",
+ "ordem": 2,
+ "lugar": "É uma área própria da matemática, a que estuda os números inteiros.",
+ "patente": 2,
+ "motivo": "Serve à criptografia, que você usa pronta.",
+ "frase": "Estudo dos números inteiros, como divisibilidade, primos e restos.",
+ "explicacao": [
+  "A teoria dos números estuda os inteiros. Os assuntos centrais são divisibilidade, números primos e aritmética com restos.",
+  "Ela parece abstrata, mas sustenta boa parte da criptografia: RSA e Diffie-Hellman dependem de contas com primos grandes que são fáceis de fazer e difíceis de desfazer."
+ ],
+ "exemplo": "Multiplicar dois primos grandes é rápido, mas descobrir os primos a partir do resultado é muito lento.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "m-terr",
+ "nome": "Geração procedural",
+ "pai": "m-jogos",
+ "ordem": 1,
+ "lugar": "Criar mundos por regras, em vez de desenhar cada detalhe, é uma parte do desenvolvimento de jogos.",
+ "patente": 1,
+ "motivo": "É assunto de jogos, por prazer.",
+ "frase": "Técnicas que criam terrenos e mapas de forma procedural, sem modelar cada ponto.",
+ "explicacao": [
+  "Geração procedural cria mundos por regras matemáticas em vez de desenhar cada detalhe. Com ela, um terreno pode ser grande, variado e até infinito, gerado sob demanda conforme o jogador anda.",
+  "Os algoritmos principais são ruídos como Perlin e Simplex, que produzem variação suave; Worley, que cria padrões de células; Diamond-square e midpoint displacement, que criam mapas de altura por subdivisão; marching cubes, que transforma campos em malhas; e L-systems, que modelam plantas por regras recursivas.",
+  "Em geral, um ruído serve de base e os demais algoritmos transformam esse dado em relevo, textura ou malha."
+ ],
+ "exemplo": "Um gerador soma ruídos de escalas diferentes e obtém a altura de cada coluna do terreno.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

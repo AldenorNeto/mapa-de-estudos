@@ -1,0 +1,21 @@
+{
+ "id": "scatter",
+ "nome": "Scatter-gather",
+ "pai": "joins",
+ "ordem": 1,
+ "lugar": "É uma das formas de fazer um join distribuído: perguntar a todos os nós.",
+ "patente": 4,
+ "motivo": "Mostra por que consultar todos os nós sai caro, um caso de dados particionados.",
+ "frase": "Enviar a consulta a todos os shards e juntar os resultados.",
+ "explicacao": [
+  "Scatter-gather, também chamado de fan-out query, envia a mesma consulta para todos os shards. Cada um executa a sua parte e os resultados são agregados por quem coordenou. É a forma mais simples de consultar dados espalhados, e o ponto de partida de muitos engines analíticos.",
+  "O custo cresce com o número de shards, porque a latência passa a ser a do shard mais lento e o tráfego de rede aumenta. Quando a junção exige redistribuir dados, o scatter-gather vira um reshuffle. A consequência é que ele serve bem a agregações e a consultas que tocam poucos dados, mas pesa em OLTP. Presto e Spark são exemplos de engines analíticos que o usam."
+ ],
+ "exemplo": "Contar os pedidos de todas as regiões envia o COUNT para cada shard, que devolvem valores parciais, e o coordenador soma tudo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

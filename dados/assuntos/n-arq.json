@@ -1,0 +1,23 @@
+{
+ "id": "n-arq",
+ "nome": "Arquiteturas de rede",
+ "pai": "n-rede",
+ "ordem": 4,
+ "lugar": "São os tipos de rede neural, separados pela forma como os neurônios se ligam.",
+ "patente": 5,
+ "motivo": "Dá critério para escolher a família certa. O Transformer concentra o maior peso.",
+ "frase": "Famílias de redes com estrutura escolhida conforme o tipo de dado de entrada.",
+ "explicacao": [
+  "As redes neurais modernas são especializadas por tipo de dado e de estrutura. Um modelo de tabela, uma imagem, uma série temporal e um grafo pedem arquiteturas diferentes, porque cada uma precisa aproveitar a organização própria do dado.",
+  "As famílias principais são a recorrente, com LSTM e GRU; a convolucional, com CNN e ResNet, além da CapsNet, que tenta preservar as relações entre as partes e o todo; a relacional, com GNN; a de atenção, com Transformer; a generativa, com VAE e GAN; e as clássicas, como MLP, RBM e SOM. Há uma tendência de aproximação entre Transformers e GNNs, que começam a ser vistos como estruturas gerais."
+ ],
+ "exemplo": "Uma CNN aplica o mesmo filtro em toda a imagem, enquanto uma RNN passa o estado de um passo para o seguinte ao ler uma frase.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

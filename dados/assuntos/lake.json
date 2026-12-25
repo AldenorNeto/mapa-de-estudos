@@ -1,0 +1,23 @@
+{
+ "id": "lake",
+ "nome": "Data lake",
+ "pai": "analise",
+ "ordem": 1,
+ "lugar": "É um tipo de repositório analítico, o que guarda o dado bruto.",
+ "patente": 3,
+ "motivo": "Vale saber o que é, já que a montagem fica com a equipe de dados.",
+ "frase": "Repositório que guarda o dado bruto, em grande escala e com baixo custo.",
+ "explicacao": [
+  "Data lake é um repositório que guarda o dado em formato bruto, estruturado ou não, em grande escala e a baixo custo, sobre armazenamento de arquivos. O esquema é aplicado só na leitura.",
+  "Na prática, o lake recebe a ingestão, e camadas como Bronze, Silver e Gold organizam o caminho até o warehouse ou o dashboard."
+ ],
+ "exemplo": "Eventos brutos de cliques caem no lake antes de alguém decidir que relatório fazer com eles.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19,
+   53
+  ],
+  "exemploDaIA": true
+ }
+}

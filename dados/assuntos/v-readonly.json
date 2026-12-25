@@ -1,0 +1,22 @@
+{
+ "id": "v-readonly",
+ "nome": "readonly",
+ "pai": "v-reat",
+ "ordem": 5,
+ "lugar": "readonly é um recurso de controle do sistema de reatividade, usado para proteger o estado contra mutações externas.",
+ "patente": 2,
+ "motivo": "É proteção simples, pouco usada.",
+ "frase": "Função que cria uma cópia somente leitura de um dado, usada como contrato.",
+ "explicacao": [
+  "readonly devolve uma versão de um objeto ou de uma ref que pode ser lida, mas não alterada. Tentativas de escrita geram um aviso no console. Não é só proteção: é uma forma de declarar que aquele dado pertence a outro lugar.",
+  "Em uma store ou composable, é comum expor o estado como readonly e as ações como funções. Assim, só o código responsável muda o estado, o fluxo de dados continua unidirecional e as mutações acidentais diminuem. Como a versão de leitura reflete o original, ela acompanha as alterações feitas pela fonte."
+ ],
+ "exemplo": "Um composable de carrinho retorna os itens como readonly, e o componente só altera a lista chamando a função adicionar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

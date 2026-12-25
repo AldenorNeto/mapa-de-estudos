@@ -1,0 +1,24 @@
+{
+ "id": "s-auto",
+ "nome": "Análise automática",
+ "pai": "s-teste",
+ "ordem": 1,
+ "lugar": "Fica dentro de testes de segurança porque é a parte que roda sem intervenção humana a cada mudança.",
+ "patente": 4,
+ "motivo": "Pega o comum com pouco esforço. O julgamento sobre o resultado é que vale.",
+ "frase": "Análise automática examina código, aplicação e segredos sem depender de um especialista em cada teste.",
+ "explicacao": [
+  "A análise automática usa ferramentas que rodam os testes sem intervenção manual em cada execução. Ela cobre três frentes: o código-fonte, sem executá-lo; a aplicação em funcionamento; e os segredos espalhados no repositório, como chaves e tokens.",
+  "Essa frente é a mais barata de escalar, porque roda em cada build e não exige tempo de especialista. Em contrapartida, o resultado precisa de triagem, pois a ferramenta acusa mais do que existe de fato.",
+  "Os motores de regra são o coração dessas ferramentas. Eles conhecem padrões de falha, mas só enxergam o que foi programado para buscar. Por isso a análise automática complementa, e não substitui, o teste manual."
+ ],
+ "exemplo": "Uma ferramenta analisa cada commit, aponta uma chave de API escrita no código e bloqueia a entrega até que ela seja removida.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

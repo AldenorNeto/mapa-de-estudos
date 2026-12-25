@@ -1,0 +1,21 @@
+{
+ "id": "leitura",
+ "nome": "De leitura",
+ "pai": "anom",
+ "ordem": 1,
+ "lugar": "Leitura é um dos dois grupos de anomalias, por isso fica dentro de anomalias, separado das anomalias de escrita.",
+ "patente": 6,
+ "motivo": "Agrupa as anomalias que fazem um relatório ou uma regra enxergar dados incoerentes.",
+ "frase": "A mesma consulta devolve resultados diferentes.",
+ "explicacao": [
+  "Anomalias de leitura acontecem quando uma transação lê dados que mudam ou que nunca foram oficialmente confirmados. Os três tipos clássicos são dirty read, non-repeatable read e phantom read. Eles se diferenciam pelo que mudou: um valor não confirmado, uma linha já lida ou o conjunto de linhas que atende a uma condição.",
+  "A consequência prática é que a mesma transação pode tomar uma decisão com base em um dado que depois deixou de existir ou mudou. Níveis mais altos de isolamento eliminam esses tipos em ordem crescente, e o nível escolhido define quais deles a aplicação aceita."
+ ],
+ "exemplo": "Uma consulta de pedidos com total acima de 1000 retorna 2 linhas no início da transação e 3 depois que outra transação insere um novo pedido.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

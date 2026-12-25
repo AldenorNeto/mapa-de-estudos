@@ -1,0 +1,24 @@
+{
+ "id": "f-virt",
+ "nome": "Virtualização de listas",
+ "pai": "f-perf",
+ "ordem": 2,
+ "lugar": "Virtualização de listas é uma técnica de desempenho do frontend, aplicada a listas e tabelas grandes.",
+ "patente": 3,
+ "motivo": "Resolve listas enormes, caso raro e com biblioteca pronta.",
+ "frase": "Técnica que renderiza só os itens visíveis de uma lista muito grande.",
+ "explicacao": [
+  "Virtualização de listas mantém no DOM apenas os itens que estão na área visível, e troca os demais conforme a rolagem. Assim, uma lista de milhares de itens não cria milhares de elementos. O ganho aparece em memória e no tempo de renderização.",
+  "Bibliotecas como o vue-virtual-scroller, ou o TanStack Virtual, fazem o cálculo de posição dos itens. Ainda assim, a virtualização aumenta a complexidade e pode atrapalhar a busca do navegador e a acessibilidade. Por isso, deve ser usada quando a lista realmente é grande."
+ ],
+ "exemplo": "Um histórico de mensagens com cinco mil itens renderiza cerca de vinte elementos por vez, conforme o usuário rola a lista.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39,
+   55
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "llm",
+ "nome": "Sistemas com LLM",
+ "pai": "ia",
+ "ordem": 3,
+ "lugar": "Trata de construir sistemas em volta de um modelo de linguagem pronto. O modelo em si é um Transformer, que fica em Aprendizado de máquina.",
+ "patente": 8,
+ "motivo": "É a base dos produtos de IA atuais. Fica logo abaixo de Agentes, onde está a parte mais difícil.",
+ "frase": "Sistemas com modelos de linguagem que recuperam documentos, agem, raciocinam e consultam dados.",
+ "explicacao": [
+  "Sistemas com LLM usam um modelo de linguagem pronto como peça. São quatro frentes: recuperar conhecimento em documentos (RAG), agentes que usam ferramentas em ciclos, técnicas que melhoram o raciocínio do modelo e a conversa com bases de dados.",
+  "As frentes se somam. Um sistema de produção costuma combinar um agente que decide quando buscar informação, um RAG que traz o contexto certo e uma camada de avaliação que mede se a resposta é confiável. A ideia central é que o modelo sozinho erra e alucina, então o desenho do sistema em volta dele decide a qualidade."
+ ],
+ "exemplo": "Um assistente de suporte consulta a base de artigos, decide se precisa abrir um chamado e registra a resposta enviada ao cliente.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   27,
+   36,
+   43,
+   51,
+   54,
+   64
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

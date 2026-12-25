@@ -1,0 +1,23 @@
+{
+ "id": "w-js",
+ "nome": "JavaScript no navegador",
+ "pai": "w-front",
+ "ordem": 1,
+ "lugar": "Fica dentro de Frontend porque é o motor que executa qualquer código de tela no navegador.",
+ "patente": 3,
+ "motivo": "O que importa está no event loop. A sintaxe a IA cobre.",
+ "frase": "JavaScript roda em uma única thread, então qualquer trabalho longo trava a interface.",
+ "explicacao": [
+  "JavaScript no navegador executa o código em uma única linha de execução, chamada main thread. Ela também desenha a tela, então um laço pesado impede cliques, animações e atualizações de layout enquanto roda.",
+  "Para não travar, a main thread delega tarefas assíncronas, como requisições e timers, às APIs do navegador, e pode criar Web Workers, que são threads paralelas de verdade. A main thread, o event loop, o aproveitamento do tempo ocioso e a montagem em lote do DOM tratam dessa convivência.",
+  "Na prática, a regra é dividir o trabalho pesado em pedaços pequenos e liberar a thread entre eles, usando filas de eventos, requestIdleCallback ou workers."
+ ],
+ "exemplo": "Renderizar mil itens em um único laço congela a tela; o mesmo trabalho em lotes mantém a interface respondendo.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7,
+   8
+  ]
+ }
+}

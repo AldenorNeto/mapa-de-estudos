@@ -1,0 +1,23 @@
+{
+ "id": "b-cosmos",
+ "nome": "Cosmos DB",
+ "pai": "nosql",
+ "ordem": 3,
+ "lugar": "Cosmos DB é um dos bancos NoSQL, aqui como serviço multimodelo da Azure que aceita APIs de outros bancos.",
+ "patente": 3,
+ "motivo": "É serviço de um provedor. Os níveis de consistência dele são o mais aproveitável.",
+ "frase": "Banco NoSQL multimodelo da Azure, com distribuição global e cinco níveis de consistência.",
+ "explicacao": [
+  "Azure Cosmos DB é o serviço de banco multimodelo da Azure. Ele aceita diferentes APIs, como a NoSQL nativa, a compatível com MongoDB, Cassandra, Gremlin para grafos e Table. Por isso, uma aplicação que já usa o driver do MongoDB pode apontar para o Cosmos com pouca mudança de código.",
+  "O serviço oferece cinco níveis de consistência, do forte ao eventual, escolhidos por conta ou por requisição. Também replica dados entre regiões com configuração simples. Como os demais serviços gerenciados, cobra por unidades de requisição por segundo, as RU/s, e tem modo provisionado e modo sem servidor."
+ ],
+ "exemplo": "Uma aplicação já escrita com o driver do MongoDB passa a usar o Cosmos DB com API MongoDB, mudando pouco além da string de conexão.",
+ "valeConferir": "A afirmação de que o Cosmos é a opção mais popular na prática não tem fonte, e a de que a replicação global é mais forte é uma opinião.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   55
+  ],
+  "exemploDaIA": true
+ }
+}

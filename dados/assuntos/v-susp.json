@@ -1,0 +1,23 @@
+{
+ "id": "v-susp",
+ "nome": "Suspense",
+ "pai": "w-vue",
+ "ordem": 8,
+ "lugar": "Suspense é um recurso de componentes Vue voltado a operações assíncronas, parte da coordenação de renderização.",
+ "patente": 2,
+ "motivo": "É recurso pouco usado do Vue.",
+ "frase": "Componente do Vue que coordena esperas assíncronas e mostra um conteúdo alternativo.",
+ "explicacao": [
+  "Suspense espera que componentes assíncronos, como os que usam await no setup, fiquem prontos antes de mostrar o conteúdo final. Enquanto isso, exibe um conteúdo alternativo definido no slot fallback. Ele coordena várias dependências assíncronas de uma vez, e não apenas exibe um spinner.",
+  "O fallback é uma interface temporária, e não só um indicador de carregamento. O recurso também ajuda na hidratação consistente em SSR. Como a documentação do Vue 3 ainda o trata como experimental, o uso em produção pede cautela e alinhamento com a versão adotada."
+ ],
+ "exemplo": "Uma página espera dois componentes que fazem chamadas à API e exibe um esqueleto de carregamento até os dois ficarem prontos.",
+ "valeConferir": "O texto apresenta Suspense como solução consolidada, mas a documentação do Vue ainda o marca como experimental.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

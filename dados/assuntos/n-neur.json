@@ -1,0 +1,22 @@
+{
+ "id": "n-neur",
+ "nome": "Neurônio",
+ "pai": "n-rede",
+ "ordem": 1,
+ "lugar": "Neurônio fica dentro de Redes neurais porque é a unidade de cálculo que, reunida em camadas, forma a rede.",
+ "patente": 3,
+ "motivo": "É a peça mínima da rede, só para compreender o todo.",
+ "frase": "Unidade que soma entradas ponderadas, acrescenta um bias e aplica uma função de ativação.",
+ "explicacao": [
+  "O neurônio artificial é a menor peça de uma rede. Ele recebe vários valores de entrada, multiplica cada um pelo seu peso, soma tudo e acrescenta o bias. Esse total é a entrada da função de ativação, que decide a saída do neurônio.",
+  "Cada neurônio aprende uma relação local entre as entradas que recebe. Sozinho ele faz uma conta simples, mas em conjunto com outros neurônios forma padrões complexos, porque a saída de uma camada vira entrada da seguinte."
+ ],
+ "exemplo": "Um neurônio com entradas 2 e 3, pesos 0,5 e 1 e bias 0,1 calcula 2 vezes 0,5 mais 3 vezes 1 mais 0,1, resultando em 4,1.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   21
+  ],
+  "exemploDaIA": true
+ }
+}

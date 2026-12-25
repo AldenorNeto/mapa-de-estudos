@@ -1,0 +1,22 @@
+{
+ "id": "w-recon",
+ "nome": "Reconciliação",
+ "pai": "w-decl",
+ "ordem": 2,
+ "lugar": "Fica dentro de Configuração declarativa porque é o laço que faz o motor levar o sistema ao estado descrito.",
+ "patente": 4,
+ "motivo": "Explica como o Kubernetes corrige o estado sozinho, padrão bom de conhecer.",
+ "frase": "Reconciliação compara o estado desejado com o real e age só no que falta.",
+ "explicacao": [
+  "Reconciliação é um laço que observa a realidade, calcula a diferença com o estado desejado e aplica as ações que faltam. Como ele se repete continuamente, a convergência não depende de um comando isolado.",
+  "A regra de bolso é usar level-triggered, que olha o estado a cada ciclo, em vez de edge-triggered, que reage a eventos. Perder um evento é inofensivo no primeiro caso, mas pode deixar o sistema divergindo em silêncio no segundo. Por isso os controllers do Kubernetes são level-based.",
+  "Para funcionar, aplicar precisa ser idempotente e o cálculo do diff precisa ser determinístico. Repetir a mesma ação não deve causar efeito duplicado."
+ ],
+ "exemplo": "Um controller vê três pods quando o desejado são cinco e cria dois; se um evento de morte se perder, o próximo ciclo corrige.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ]
+ }
+}

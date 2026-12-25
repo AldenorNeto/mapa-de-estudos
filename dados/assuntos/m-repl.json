@@ -1,0 +1,25 @@
+{
+ "id": "m-repl",
+ "nome": "Dinâmica replicadora",
+ "pai": "m-jogo",
+ "ordem": 2,
+ "lugar": "É a equação da teoria dos jogos evolutiva: mostra como estratégias crescem ou encolhem numa população.",
+ "patente": 1,
+ "motivo": "É modelo teórico, sem uso no foco.",
+ "frase": "Modelo em que a proporção de uma estratégia cresce quando seu fitness supera a média.",
+ "explicacao": [
+  "A equação replicadora descreve como a proporção xi de uma estratégia muda numa população: dxi/dt = xi * (fi - fmedia). Se o fitness da estratégia está acima da média, ela cresce; se está abaixo, ela diminui.",
+  "É a base da evolução contínua em modelos de jogos evolutivos. Ela mostra que o sucesso gera mais sucesso e que estratégias ruins perdem espaço de forma gradual, sem serem eliminadas de uma vez.",
+  "Um sistema de agentes com essa dinâmica se autorregula: a pressão seletiva surge da própria comparação com a média, sem regra explícita."
+ ],
+ "exemplo": "Com xi = 0,5, fi = 2 e média 1, a derivada vale 0,5 * (2 - 1) = 0,5, então a proporção sobe.",
+ "valeConferir": "A descrição de que uma estratégia abaixo da média desaparece está imprecisa: para uma diferença constante, a proporção cai de forma exponencial e nunca chega a zero.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

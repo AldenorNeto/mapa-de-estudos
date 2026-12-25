@@ -1,0 +1,22 @@
+{
+ "id": "m-ray",
+ "nome": "Ray casting",
+ "pai": "m-espaco",
+ "ordem": 2,
+ "lugar": "É uma conta de geometria: onde uma reta encontra um objeto.",
+ "patente": 1,
+ "motivo": "É técnica de jogos e 3D.",
+ "frase": "Teste de raio que descobre o primeiro objeto atingido em uma direção.",
+ "explicacao": [
+  "Ray casting lança um raio de um ponto em uma direção e verifica qual objeto ele atinge primeiro. É um teste de interseção entre reta e superfície. Serve para visão de inimigos, iluminação, tiros e detecção de obstáculos.",
+  "Ray marching é uma variante que avança o raio em passos, em vez de calcular a interseção de uma vez. Ele é usado quando a superfície é definida por uma função. Já a BVH organiza os objetos em caixas para acelerar esses testes, especialmente em ray tracing."
+ ],
+ "exemplo": "Um inimigo lança um raio até o jogador; se a parede é atingida antes, ele não vê o jogador.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "completado": true
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "w-cpu",
+ "nome": "Processadores",
+ "pai": "hw",
+ "ordem": 1,
+ "lugar": "O processador é a parte do hardware que executa instruções.",
+ "patente": 4,
+ "motivo": "Ajuda a entender por que IA usa GPU, e pouco mais no dia a dia.",
+ "frase": "Componentes que executam instruções, como a CPU e a GPU.",
+ "explicacao": [
+  "O processador é a parte do computador que executa instruções. Os dois tipos que aparecem nas suas anotações são a CPU, otimizada para controle e baixa latência, e a GPU, otimizada para throughput e paralelismo massivo.",
+  "A diferença é arquitetural, não só de quantidade de núcleos. A CPU decide o fluxo e prepara o trabalho, e a GPU aplica a mesma operação a grandes volumes de dados ao mesmo tempo."
+ ],
+ "exemplo": "Um laço cheio de decisões roda melhor na CPU, e somar matrizes gigantes elemento a elemento roda melhor na GPU.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

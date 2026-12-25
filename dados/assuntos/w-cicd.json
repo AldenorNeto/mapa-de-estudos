@@ -1,0 +1,22 @@
+{
+ "id": "w-cicd",
+ "nome": "Integração contínua",
+ "pai": "w-entrega",
+ "ordem": 1,
+ "lugar": "É a primeira etapa da entrega: juntar o código de todos com frequência.",
+ "patente": 5,
+ "motivo": "É prática esperada em qualquer equipe, com ferramentas já maduras.",
+ "frase": "Juntar o código de todos com frequência e testar a cada push.",
+ "explicacao": [
+  "Integração contínua, ou CI, junta o código de todos em um repositório compartilhado várias vezes por dia. A cada push, builds e testes rodam sozinhos, para achar problemas quando ainda são baratos de corrigir.",
+  "O trunk-based development ajuda nisso, porque mantém todos na branch principal, com branches de vida curta."
+ ],
+ "exemplo": "Um push dispara lint, testes e build da imagem. Se algo falha, o autor descobre em minutos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   56
+  ]
+ }
+}

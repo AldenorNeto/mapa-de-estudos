@@ -1,0 +1,21 @@
+{
+ "id": "mvcc",
+ "nome": "MVCC",
+ "pai": "mec",
+ "ordem": 2,
+ "lugar": "É um dos mecanismos de controle de concorrência, o que guarda versões para ninguém esperar.",
+ "patente": 6,
+ "motivo": "Explica como vários bancos conhecidos deixam ler e gravar ao mesmo tempo.",
+ "frase": "Manter várias versões do dado para leitores não esperarem escritores.",
+ "explicacao": [
+  "MVCC, ou Multi-Version Concurrency Control, guarda versões diferentes de uma mesma linha. Quando um escritor altera um dado, o valor anterior continua disponível para quem começou antes. Assim o leitor recebe uma versão consistente sem disputar o lock com o escritor.",
+  "A frase usual é que leitores não bloqueiam escritores e vice-versa, e ela é uma simplificação, porque ainda existem locks em algumas situações. A regra de qual versão cada consulta enxerga é o snapshot. Bancos como PostgreSQL, Oracle e SQL Server implementam o MVCC de formas diferentes, então o comportamento precisa ser conferido em cada um."
+ ],
+ "exemplo": "Enquanto uma transação atualiza o saldo para 500, uma leitora ainda enxerga a versão 100 e recebe um resultado consistente sem esperar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ]
+ }
+}

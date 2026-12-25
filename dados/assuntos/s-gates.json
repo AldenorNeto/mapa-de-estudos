@@ -1,0 +1,24 @@
+{
+ "id": "s-gates",
+ "nome": "Security gates",
+ "pai": "w-gate",
+ "ordem": 1,
+ "lugar": "É um tipo de quality gate, com critérios de segurança.",
+ "patente": 3,
+ "motivo": "É configuração do pipeline, com ferramenta pronta.",
+ "frase": "Security gates são pontos do pipeline que bloqueiam entregas sem critério de segurança atendido.",
+ "explicacao": [
+  "Um security gate é uma etapa de decisão no pipeline de entrega. Ele lê os resultados das ferramentas, como SCA, SAST e busca de segredos, e aprova ou reprova a passagem para o próximo estágio. Sem ele, os achados ficam em relatórios que ninguém bloqueia.",
+  "O pipeline completo tem a sequência: código, dependências, build, artifact, SBOM, análise de vulnerabilidades, política, assinatura, registry e deploy. O gate fica entre a análise e a assinatura, porque só um artifact aprovado deve ser assinado.",
+  "O cuidado é calibrar a política. Um gate que bloqueia tudo gera exceções em massa, e um gate permissivo demais vira enfeite. Por isso os critérios devem ser graduados por gravidade e revistos com frequência."
+ ],
+ "exemplo": "O gate reprova a entrega se há vulnerabilidade crítica com correção disponível, mas libera quando a única falha encontrada é de baixa gravidade.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

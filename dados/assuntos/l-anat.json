@@ -1,0 +1,22 @@
+{
+ "id": "l-anat",
+ "nome": "Anatomia do agente",
+ "pai": "l-agente",
+ "ordem": 1,
+ "lugar": "Descreve as partes que todo agente tem.",
+ "patente": 8,
+ "motivo": "Conhecer as peças do agente é o que permite dizer qual delas falhou.",
+ "frase": "Um agente combina modelo, harness, ferramentas, memória e um laço de controle.",
+ "explicacao": [
+  "A anatomia de um agente separa o cérebro do chassi. O cérebro é o LLM, que escolhe o próximo passo; o chassi é o harness, ou scaffolding, um contêiner que cria o ambiente, injeta contexto no prompt, captura a saída do modelo, executa as ferramentas e devolve o estado. O harness é quem dá ao modelo um lugar para agir.",
+  "Há alternativas com menos liberdade para o modelo. Máquinas de estado e grafos acíclicos, como os feitos com LangGraph, deixam o fluxo engessado pelo código. Roteadores semânticos chamam o LLM uma vez para classificar a intenção e disparam um script fixo. Pipelines zero-shot geram a resposta e o processo termina, sem laço, memória ou contêiner."
+ ],
+ "exemplo": "Um harness recebe o pedido do usuário, monta o prompt com o histórico, pede ao modelo a próxima ação e executa a ferramenta escolhida.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

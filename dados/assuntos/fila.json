@@ -1,0 +1,21 @@
+{
+ "id": "fila",
+ "nome": "Fila",
+ "pai": "broker",
+ "ordem": 1,
+ "lugar": "É um dos dois tipos de broker: a mensagem sai depois de processada.",
+ "patente": 5,
+ "motivo": "É a forma mais comum de adiar trabalho. As garantias por trás dela pesam mais.",
+ "frase": "A mensagem sai da fila depois do ACK do consumidor.",
+ "explicacao": [
+  "Uma fila transporta trabalho de um produtor até um consumidor. Quando a mensagem é entregue, ela fica em voo até o consumidor confirmar com ACK, e só então sai da fila. Se o consumidor não confirmar, a mensagem volta para ser entregue de novo.",
+  "No RabbitMQ, o modelo tem exchanges que roteiam por tipo, como direct, fanout, topic e headers. As mensagens podem estar prontas na memória, persistidas, paginadas em disco ou em trânsito. A consequência prática é que a fila é boa para comandos de um único consumidor, e o consumo destrutivo significa que a mensagem não pode ser relida depois."
+ ],
+ "exemplo": "Um worker que gera relatórios recebe o job da fila, e o job só some depois que ele envia o ACK.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ]
+ }
+}

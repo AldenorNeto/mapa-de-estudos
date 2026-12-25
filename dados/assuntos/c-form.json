@@ -1,0 +1,22 @@
+{
+ "id": "c-form",
+ "nome": "Formação acadêmica",
+ "pai": "curr",
+ "ordem": 5,
+ "lugar": "Formação acadêmica é uma seção de Currículo, a parte que registra os estudos formais da pessoa.",
+ "patente": 2,
+ "motivo": "É informação fixa, preenchida uma vez.",
+ "frase": "Cursos de graduação ou técnicos concluídos, com instituição, ano e situação.",
+ "explicacao": [
+  "A formação acadêmica mostra a base de estudo da pessoa. Para quem tem muita experiência, essa seção pode ficar curta, com o curso, a instituição e o ano de conclusão. Se o curso ainda estiver em andamento, convém indicar a previsão de conclusão, para não parecer que já foi concluído.",
+  "O seu currículo traz uma única linha, um bacharelado em Engenharia de Software concluído em 2025. A seção é simples e não precisa de detalhes sobre disciplinas ou trabalho de conclusão."
+ ],
+ "exemplo": "Técnico em Informática, concluído em 2015.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   38
+  ],
+  "exemploDaIA": true
+ }
+}

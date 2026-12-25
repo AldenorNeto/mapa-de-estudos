@@ -1,0 +1,27 @@
+{
+ "id": "n-ctde",
+ "nome": "CTDE",
+ "pai": "n-multi",
+ "ordem": 2,
+ "lugar": "É uma forma de treinar vários agentes.",
+ "patente": 3,
+ "motivo": "É técnica específica de reforço multiagente.",
+ "frase": "Treinar com informação global e agir só com observação local, separando crítico e ator.",
+ "explicacao": [
+  "CTDE significa treinamento centralizado com execução descentralizada. Durante o treino, o crítico recebe o estado global, incluindo posições de agentes e objetos escondidos, o que reduz a variância do gradiente. Na execução, só o ator roda, usando apenas observações locais.",
+  "Na prática, a observação passada ao agente é parcial, enquanto o estado global fica em info e alimenta o crítico. O ambiente continua honesto, e o crítico é descartado na hora de jogar. Isso melhora o crédito atribuído a cada agente em tarefas cooperativas.",
+  "Em ambientes multiagente, incluir uma distância normalizada explícita, além das coordenadas relativas, costuma ajudar o aprendizado, porque a rede não precisa inferir a norma de um vetor."
+ ],
+ "exemplo": "Em um jogo de equipe, o crítico sabe onde estão todos os jogadores, mas cada jogador só enxerga os colegas dentro do seu campo de visão.",
+ "valeConferir": "A afirmação de que o PPO aprende distância muito mais rápido não traz medida nem fonte, então deve ser lida como hipótese prática.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   27,
+   33
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

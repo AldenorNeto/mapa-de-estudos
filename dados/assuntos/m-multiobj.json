@@ -1,0 +1,20 @@
+{
+ "id": "m-multiobj",
+ "nome": "Otimização multiobjetivo",
+ "pai": "m-otim",
+ "ordem": 2,
+ "lugar": "É um tipo de otimização, em que há mais de uma função a melhorar.",
+ "patente": 3,
+ "motivo": "Descreve escolhas entre custo e qualidade, mais como vocabulário.",
+ "frase": "Otimização com vários objetivos que competem entre si.",
+ "explicacao": [
+  "Muitos problemas têm mais de um objetivo, como ser rápido, preciso e barato. Quase nunca existe uma resposta que seja a melhor em tudo.",
+  "Em vez de uma resposta única, procura-se o conjunto de boas respostas e escolhe-se entre elas conforme o que importa mais."
+ ],
+ "exemplo": "Escolher um carro pesando preço, consumo e espaço é um problema com vários objetivos.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

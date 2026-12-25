@@ -1,0 +1,23 @@
+{
+ "id": "m-trig",
+ "nome": "Trigonometria",
+ "pai": "mat",
+ "ordem": 3,
+ "lugar": "É uma área da matemática, que estuda ângulos e as funções ligadas a eles.",
+ "patente": 2,
+ "motivo": "É usada em gráficos e jogos, fora do foco.",
+ "frase": "Relações entre ângulos e lados, base para descrever círculos, ondas e rotações.",
+ "explicacao": [
+  "Trigonometria estuda as relações entre ângulos e lados de triângulos. No círculo unitário, o cosseno é a coordenada horizontal de um ponto e o seno é a vertical, quando o ângulo é medido em radianos.",
+  "Radianos medem ângulo pelo comprimento do arco: uma volta completa vale 2 pi radianos, ou 360 graus. Essas funções são periódicas, o que as torna úteis para ondas, sinais e movimentos circulares em jogos."
+ ],
+ "exemplo": "Um vetor de comprimento 10 que forma 60 graus com o eixo x tem componente horizontal 10 * cos(60 graus), que vale 5.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

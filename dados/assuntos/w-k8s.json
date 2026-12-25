@@ -1,0 +1,23 @@
+{
+ "id": "w-k8s",
+ "nome": "Kubernetes",
+ "pai": "orq",
+ "ordem": 1,
+ "lugar": "É o orquestrador mais usado, um caso concreto de orquestração.",
+ "patente": 5,
+ "motivo": "É muito usado, mas tem muito detalhe de ferramenta. Vale entender os conceitos.",
+ "frase": "Kubernetes automatiza deploy, escala e gerenciamento de muitos containers em um cluster.",
+ "explicacao": [
+  "Kubernetes é o orquestrador que organiza containers em um cluster de nodes, e cada node roda pods. Ele trata de deploy, escala e recuperação de aplicações containerizadas, mantendo o estado que foi declarado.",
+  "Os principais recursos são Pod, Deployment, Service, Ingress, ConfigMap, Secret, Volume, StatefulSet, DaemonSet, Job, CronJob e HPA. Cada um cuida de um tipo de carga, como serviços com estado, agentes em todos os nodes ou tarefas que terminam.",
+  "Ingress é o equivalente declarativo do server e do location do NGINX, interpretado por um Ingress Controller. Probes e autoscaling são os subtemas que cuidam da saúde dos pods e de quantos pods existem."
+ ],
+ "exemplo": "Um Deployment declara quantas réplicas e qual imagem usar, e o controller cria ou remove pods até igualar o declarado.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "ev-sucesso",
+ "nome": "Taxa de sucesso",
+ "pai": "ev-metr",
+ "ordem": 1,
+ "lugar": "É uma métrica do agente, a de qualidade.",
+ "patente": 6,
+ "motivo": "É a métrica mais direta, fácil de entender e fácil de interpretar mal.",
+ "frase": "Taxa de sucesso é a fração dos casos que o agente resolve.",
+ "explicacao": [
+  "É a primeira métrica a olhar, sempre junto do tamanho do conjunto. Com poucos casos, a diferença de um ou dois acertos pode ser só variação."
+ ],
+ "exemplo": "43 acertos em 50 casos dão 86%. Um caso a mais ou a menos muda 2 pontos.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

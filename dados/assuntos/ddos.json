@@ -1,0 +1,23 @@
+{
+ "id": "ddos",
+ "nome": "DDoS",
+ "pai": "s-ddos",
+ "ordem": 1,
+ "lugar": "É um tipo de negação de serviço, o que usa muitas máquinas.",
+ "patente": 3,
+ "motivo": "É a versão distribuída do ataque, tratada pelo provedor.",
+ "frase": "Negação de serviço vinda de muitas origens ao mesmo tempo.",
+ "explicacao": [
+  "No caso distribuído, o ataque vem de muitas origens ao mesmo tempo, o que torna o bloqueio por IP pouco eficaz.",
+  "As defesas incluem rate limiting, cache, WAF e CDN para absorver o tráfego, além de escalonamento elástico."
+ ],
+ "exemplo": "Um site que recebe milhões de requisições de muitas origens vê o CDN absorver a maior parte do tráfego, enquanto a origem continua respondendo.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

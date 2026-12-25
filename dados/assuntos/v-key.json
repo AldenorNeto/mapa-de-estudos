@@ -1,0 +1,22 @@
+{
+ "id": "v-key",
+ "nome": "key",
+ "pai": "w-vue",
+ "ordem": 7,
+ "lugar": "key é um atributo de renderização do Vue, usado para controlar a identidade de elementos e componentes.",
+ "patente": 2,
+ "motivo": "É regra curta: usar identificador estável em listas.",
+ "frase": "Atributo que define a identidade de um elemento ou componente na renderização.",
+ "explicacao": [
+  "O key informa ao Vue quem é cada item, para que ele reaproveite ou recrie o elemento certo quando a lista muda. Sem key estável, como um índice que muda ao reordenar, o Vue pode reaproveitar componentes com estado de forma errada. Por isso, o id do item costuma ser a escolha correta.",
+  "O key também funciona fora de listas. Se ele muda, o Vue destrói a instância antiga e cria outra, o que reseta o estado interno. Esse recurso serve para forçar a recriação de um componente, como um formulário que deve voltar ao estado inicial. O key não define a ordem, define a identidade."
+ ],
+ "exemplo": "Uma lista de tarefas usa o id de cada tarefa como key, e ao reordenar, cada linha mantém o próprio campo de texto.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   39
+  ],
+  "exemploDaIA": true
+ }
+}

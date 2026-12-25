@@ -1,0 +1,23 @@
+{
+ "id": "s-cdx",
+ "nome": "CycloneDX",
+ "pai": "s-fmt",
+ "ordem": 1,
+ "lugar": "É um formato de SBOM, voltado a segurança.",
+ "patente": 2,
+ "motivo": "É um formato, consultado quando exigido.",
+ "frase": "Formato de SBOM da OWASP, voltado a segurança e vulnerabilidades.",
+ "explicacao": [
+  "CycloneDX é um padrão de dados, não uma ferramenta. Ele é estruturado em JSON, XML ou Protocol Buffers, e representa componentes, dependências com relações, hashes, licenças, referências externas e vulnerabilidades.",
+  "O formato cobre vulnerabilidades por meio do VEX, serviços externos, modelos de machine learning, com o ML-BOM, e criptografia, com o CBOM. Essa amplitude o torna forte para DevSecOps. Na comparação com o SPDX, é mais leve e prático."
+ ],
+ "exemplo": "Um pipeline gera uma SBOM em CycloneDX JSON e a envia a um painel de monitoramento, que a compara com bases de vulnerabilidade a cada nova publicação.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   66
+  ],
+  "exemploDaIA": true
+ }
+}

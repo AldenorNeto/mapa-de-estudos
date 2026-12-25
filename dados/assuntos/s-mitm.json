@@ -1,0 +1,23 @@
+{
+ "id": "s-mitm",
+ "nome": "Man-in-the-middle",
+ "pai": "s-ataq",
+ "ordem": 4,
+ "lugar": "Fica dentro de ataques porque é o ataque ao canal de comunicação, enquanto os outros atacam a aplicação ou as pessoas.",
+ "patente": 3,
+ "motivo": "O HTTPS resolve a maior parte.",
+ "frase": "Man-in-the-middle intercepta e altera a comunicação entre cliente e servidor quando falta TLS adequado.",
+ "explicacao": [
+  "Um atacante posicionado no caminho da rede lê ou altera os dados trocados entre o cliente e o servidor. Os sinais são certificados inválidos e tráfego em HTTP, e os impactos são o roubo de credenciais e a alteração de payloads.",
+  "A defesa principal é TLS com certificados válidos, que impede a leitura e confirma a identidade do servidor. HSTS força o navegador a usar HTTPS, e DNSSEC protege a resolução de nomes. VPNs também reduzem a exposição em redes não confiáveis.",
+  "Como a chave pública também pode ser trocada no meio do caminho, a validação de certificados é o ponto crítico. É necessário PKI ou outro mecanismo de confiança para validar chaves públicas, pois aceitar uma chave sem verificação abre caminho para o ataque."
+ ],
+ "exemplo": "Em uma rede Wi-Fi pública, um aplicativo que aceita certificado inválido envia a senha a quem está no meio; com validação correta, a conexão é recusada.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "completado": true
+ }
+}

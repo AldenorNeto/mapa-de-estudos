@@ -1,0 +1,22 @@
+{
+ "id": "l-qplan",
+ "nome": "Plano da consulta",
+ "pai": "l-sql",
+ "ordem": 1,
+ "lugar": "Fica dentro de SQL porque o plano é o intermediário entre a interpretação semântica e a escrita da consulta.",
+ "patente": 3,
+ "motivo": "Ajuda a revisar antes de gerar, um passo do processo.",
+ "frase": "Plano da consulta descreve métrica, dimensão, período e agregação antes de gerar o SQL.",
+ "explicacao": [
+  "O planejador de consulta constrói um plano lógico antes do SQL. Esse plano lista a métrica, a dimensão, o intervalo de tempo e a agregação, e é muito mais estável do que o SQL, porque um mesmo plano pode gerar consultas diferentes sem mudar o significado. Só depois o modelo transforma o plano em SQL.",
+  "Separar as duas coisas ajuda a depurar: se o resultado está errado, dá para ver se o erro está no plano, por exemplo uma agregação trocada, ou na tradução para SQL. Esse é um dos motivos de a camada de plano existir antes da geração."
+ ],
+ "exemplo": "Qual setor teve o melhor OEE este mês gera um plano com dimensão setor, período mês atual e agregação max, e só depois a consulta.",
+ "valeConferir": "O plano de exemplo diz agregação max, mas a consulta de exemplo usa AVG, então o exemplo se contradiz.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ]
+ }
+}

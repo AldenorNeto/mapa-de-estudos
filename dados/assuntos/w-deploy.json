@@ -1,0 +1,22 @@
+{
+ "id": "w-deploy",
+ "nome": "Estratégias de deploy",
+ "pai": "w-entrega",
+ "ordem": 4,
+ "lugar": "Fica dentro de Entrega de software porque é o modo de colocar a versão em produção, depois do pipeline.",
+ "patente": 5,
+ "motivo": "Saber voltar atrás limita o dano. A execução costuma ser da plataforma.",
+ "frase": "Estratégias de deploy trocam a versão em produção sem derrubar o sistema e com rollback.",
+ "explicacao": [
+  "Estratégias de deploy definem como a nova versão chega aos usuários sem derrubar o sistema. As principais são blue/green, canary e rolling update, e as feature flags complementam todas elas.",
+  "A diferença está em como o risco é exposto: o blue/green mantém dois ambientes e troca o tráfego de uma vez, o canary libera para uma porcentagem pequena e aumenta conforme as métricas, e o rolling substitui instâncias aos poucos.",
+  "O rollback do blue/green é instantâneo, porque basta redirecionar o tráfego de volta. As feature flags separam deploy de release e ativam funcionalidades por grupo, como região, plano ou perfil."
+ ],
+ "exemplo": "Um canary libera a nova versão para 5% dos usuários e aumenta a porcentagem se os erros ficarem baixos.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "ev-rubrica",
+ "nome": "Rubrica",
+ "pai": "ev-juiz",
+ "ordem": 1,
+ "lugar": "É a parte do juiz LLM que define o critério.",
+ "patente": 7,
+ "motivo": "Escrever um critério verificável é especificar o que se quer, a parte difícil de delegar.",
+ "frase": "A rubrica é a descrição escrita do que faz uma resposta passar ou falhar.",
+ "explicacao": [
+  "Critério vago, como \"a resposta é boa?\", gera nota instável. Uma boa rubrica descreve fatos verificáveis e traz um exemplo de acerto e um de erro.",
+  "Se duas pessoas lendo a rubrica discordam, o juiz também vai oscilar."
+ ],
+ "exemplo": "Passa se informa o prazo de 7 dias e não promete reembolso. Falha se inventa uma exceção.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Vaga contra verificável",
+   "colunas": [
+    [
+     "Vaga",
+     [
+      "\"a resposta é útil?\"",
+      "\"o tom está bom?\""
+     ]
+    ],
+    [
+     "Verificável",
+     [
+      "\"cita o prazo correto?\"",
+      "\"promete algo que não existe?\""
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

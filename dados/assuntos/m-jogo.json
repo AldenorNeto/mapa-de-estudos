@@ -1,0 +1,20 @@
+{
+ "id": "m-jogo",
+ "nome": "Teoria dos jogos",
+ "pai": "mat",
+ "ordem": 11,
+ "lugar": "É uma área da matemática, a que estuda decisões estratégicas. Não trata de desenvolver jogos.",
+ "patente": 2,
+ "motivo": "É boa para pensar em agentes que competem, mas bem teórica.",
+ "frase": "Estudo de decisões em que o resultado depende também dos outros.",
+ "explicacao": [
+  "A teoria dos jogos analisa situações em que cada participante escolhe pensando no que os outros vão fazer. Vale para jogos de tabuleiro, leilões, economia e biologia.",
+  "Nas suas anotações ela aparece de duas formas: escolher a melhor jogada contra um adversário e acompanhar como estratégias crescem em uma população."
+ ],
+ "exemplo": "No par ou ímpar, não existe uma escolha boa sem considerar a do adversário.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

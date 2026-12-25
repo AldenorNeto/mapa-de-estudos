@@ -1,0 +1,21 @@
+{
+ "id": "m-zscore",
+ "nome": "Z-score",
+ "pai": "m-estat",
+ "ordem": 2,
+ "lugar": "É uma medida estatística, feita com média e desvio padrão.",
+ "patente": 3,
+ "motivo": "É uma conta de apoio, fácil de consultar.",
+ "frase": "Transformação que centraliza uma variável na média e a escala pelo desvio padrão.",
+ "explicacao": [
+  "A normalização por z-score calcula z = (x - media) / desvio padrão. O resultado tem média zero e desvio padrão um. É uma transformação linear afim: translada e escala os valores sem mudar a forma da distribuição.",
+  "Assim, métricas de naturezas diferentes ficam comparáveis, e a soma ponderada delas passa a ter sentido. A transformação é aplicada a cada métrica separadamente, usando a média e o desvio daquela métrica."
+ ],
+ "exemplo": "Com média 20 e desvio padrão 5, o valor 30 vira z = (30 - 20) / 5 = 2.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ]
+ }
+}

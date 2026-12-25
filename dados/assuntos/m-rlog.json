@@ -1,0 +1,22 @@
+{
+ "id": "m-rlog",
+ "nome": "Regressão logística",
+ "pai": "neu",
+ "ordem": 1,
+ "lugar": "É um modelo de aprendizado de máquina: aprende pesos com exemplos para classificar. A sigmoide é a função que ele usa, não o assunto maior.",
+ "patente": 3,
+ "motivo": "É modelo simples e didático, menos usado nos produtos com LLM.",
+ "frase": "Modelo de classificação binária que estima probabilidade com a sigmoide de uma soma linear.",
+ "explicacao": [
+  "A regressão logística é o modelo clássico de classificação binária. Ela calcula p = sigmoide(beta0 + beta1 * x1 + ...), uma soma ponderada das variáveis passada pela sigmoide. O resultado é uma probabilidade entre 0 e 1.",
+  "Os coeficientes são treinados para ajustar as chances. Cada beta muda as odds do resultado, o que torna o modelo fácil de treinar e de interpretar. Em redes neurais, é o equivalente a uma camada densa seguida de sigmoide."
+ ],
+ "exemplo": "Com beta0 = -1, beta1 = 2 e x1 = 1, a soma é 1 e a probabilidade é cerca de 0,73.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

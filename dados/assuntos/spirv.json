@@ -1,0 +1,24 @@
+{
+ "id": "spirv",
+ "nome": "SPIR-V",
+ "pai": "w-shader",
+ "ordem": 1,
+ "lugar": "É a forma compilada de um shader.",
+ "patente": 1,
+ "motivo": "É formato interno de programação gráfica.",
+ "frase": "Formato intermediário em que o shader é entregue ao Vulkan.",
+ "explicacao": [
+  "No Vulkan, os shaders chegam em SPIR-V, uma representação intermediária em bytecode, e não em texto. O caminho típico é GLSL, compilador, SPIR-V, Vulkan, driver e GPU.",
+  "Como o driver recebe bytecode, o mesmo SPIR-V pode ser compilado para GPUs diferentes, o que dá portabilidade ao shader."
+ ],
+ "exemplo": "Um shader escrito em GLSL é compilado uma vez para SPIR-V e roda em placas de fabricantes diferentes.",
+ "origem": {
+  "tipo": "separado",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

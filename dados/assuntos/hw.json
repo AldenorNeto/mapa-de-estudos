@@ -1,0 +1,20 @@
+{
+ "id": "hw",
+ "nome": "Hardware",
+ "pai": "comp",
+ "ordem": 1,
+ "lugar": "É a camada física da computação, sobre a qual todo o resto funciona.",
+ "patente": 4,
+ "motivo": "Dá noção de limite e custo. O detalhe físico fica com especialistas.",
+ "frase": "As partes físicas do computador.",
+ "explicacao": [
+  "Hardware é a parte física: o que executa instruções, o que guarda dados e o que liga tudo. O software roda em cima dele.",
+  "Conhecer o hardware explica por que um programa é rápido ou lento. As mesmas contas podem levar muito mais tempo se usarem o processador ou a memória errados."
+ ],
+ "exemplo": "Trocar um disco por um SSD deixa o computador mais rápido sem mudar nenhum programa.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}

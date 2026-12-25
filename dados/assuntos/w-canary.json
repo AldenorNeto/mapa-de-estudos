@@ -1,0 +1,24 @@
+{
+ "id": "w-canary",
+ "nome": "Canary",
+ "pai": "w-deploy",
+ "ordem": 2,
+ "lugar": "Fica dentro de Estratégias de deploy porque é a estratégia que troca a versão de forma gradual.",
+ "patente": 5,
+ "motivo": "É a estratégia mais útil para mudanças arriscadas, inclusive troca de modelo.",
+ "frase": "Canary libera a nova versão para uma pequena parte dos usuários e aumenta aos poucos.",
+ "explicacao": [
+  "Canary release expõe a nova versão primeiro a uma pequena porcentagem de usuários, como 5% ou 10%. Enquanto isso, o time monitora métricas e erros.",
+  "Se tudo estiver bem, a porcentagem sobe gradualmente até chegar a 100%. Se os indicadores piorarem, o tráfego volta para a versão anterior, e o dano fica limitado a quem viu a mudança.",
+  "A técnica é usada por grandes empresas de internet e depende de monitoramento confiável, porque sem métricas não há como comparar a versão nova com a antiga."
+ ],
+ "exemplo": "Uma versão nova atende 5% das requisições; quando a taxa de erro sobe, o tráfego para ela volta a zero.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true,
+  "completado": true
+ }
+}

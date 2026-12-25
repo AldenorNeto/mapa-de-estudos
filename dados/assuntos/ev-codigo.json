@@ -1,0 +1,20 @@
+{
+ "id": "ev-codigo",
+ "nome": "Verificação por código",
+ "pai": "ev-aval",
+ "ordem": 1,
+ "lugar": "É um tipo de avaliador, o determinístico.",
+ "patente": 7,
+ "motivo": "É o avaliador mais confiável e barato, e usa o que você já sabe de testes.",
+ "frase": "Verificação por código compara a saída ou o estado do sistema com uma regra exata.",
+ "explicacao": [
+  "Testes que passam, registro que existe no banco, JSON no formato pedido, número dentro da margem. É rápida, barata e dá sempre o mesmo resultado.",
+  "Cuidado com regra rígida demais: exigir o texto exato reprova respostas corretas escritas de outro jeito. Prefira conferir o efeito."
+ ],
+ "exemplo": "Depois de \"agende para sexta às 14h\", a verificação lê a agenda e confere data e hora.",
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ }
+}
