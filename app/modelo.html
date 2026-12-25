@@ -21,8 +21,21 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #mapa{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #mapa.arrastando{cursor:grabbing}#mapa.sobre{cursor:pointer}#mapa:focus-visible{outline-offset:-3px}
 .caixa{background:var(--papel);border:1px solid var(--linha);border-radius:12px;box-shadow:var(--sombra)}
-#topo{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:min(380px,calc(100vw - 82px - env(safe-area-inset-left) - env(safe-area-inset-right)));pointer-events:none}
+#topo{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));width:min(380px,calc(100vw - 138px - env(safe-area-inset-left) - env(safe-area-inset-right)));pointer-events:none}
 #info{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));width:48px;height:48px;padding:0;display:grid;place-items:center}#info:hover{background:var(--fundo)}
+#pend{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(68px + env(safe-area-inset-right));width:48px;height:48px;padding:0;display:grid;place-items:center}#pend:hover{background:var(--fundo)}
+#qtdPend{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--latao);color:var(--papel);font-size:12px;font-weight:700;line-height:20px;text-align:center}
+#menu{position:fixed;z-index:8;min-width:220px;max-width:calc(100vw - 16px);padding:6px}
+#menu b{display:block;padding:6px 10px;font-size:13px;color:var(--suave);line-height:1.3}
+#menu button{display:block;width:100%;min-height:44px;padding:8px 10px;border:0;border-radius:8px;background:none;text-align:left}#menu button:hover,#menu button:focus-visible{background:var(--fundo)}
+#listaPend{overflow:auto;overscroll-behavior:contain;padding:14px 26px calc(24px + env(safe-area-inset-bottom));flex:1}
+#listaPend>p{margin:0 0 10px;color:var(--suave)}#listaPend ol{list-style:none;margin:0;padding:0}
+.cartao{display:flex;align-items:stretch;margin-bottom:8px;border:1px solid var(--linha);border-left:5px solid;border-radius:10px;background:var(--papel);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.cartao.solto{box-shadow:var(--sombra);border-color:var(--latao)}
+.cartao button{border:0;background:none}
+.pega{flex:none;width:44px;display:grid;place-items:center;cursor:grab;touch-action:none;color:var(--suave)}
+.ir{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 4px;text-align:left;line-height:1.35}.ir img{width:32px;height:32px;flex:none}.ir b{display:block;font-weight:650}.ir small{display:block;color:var(--suave);font-size:13px}.ir.ok b::after{content:" ✓";color:var(--latao)}
+.tirar{flex:none;width:44px;display:grid;place-items:center;color:var(--suave)}
 #topo>*{pointer-events:auto}
 #busca{display:block;width:100%;height:48px;padding:0 16px;outline-offset:0}
 #busca::placeholder{color:var(--suave);opacity:1}
@@ -68,9 +81,9 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
  #busca{font-size:16px}#pe span:not(#progresso){display:none}
 }
 #corpo h1 img{width:36px;height:36px;margin-left:12px;vertical-align:-6px}
-#patentes .cabp{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 26px;border-bottom:1px solid var(--linha)}
-#patentes h1{flex:1;margin:0;font:600 24px/1.2 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-#fecharPat{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center}#fecharPat:hover{background:var(--fundo)}
+.cabp{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 26px;border-bottom:1px solid var(--linha)}
+.cabp h1{flex:1;margin:0;font:600 24px/1.2 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+.cabp button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center}.cabp button:hover{background:var(--fundo)}
 #listaPat{overflow:auto;overscroll-behavior:contain;padding:14px 26px calc(24px + env(safe-area-inset-bottom));flex:1}
 #listaPat>p{margin:0 0 10px;max-width:66ch;color:var(--suave)}
 .nivel{border-top:1px solid var(--linha)}
@@ -83,7 +96,7 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
 .nivel li button{display:block;width:100%;padding:9px 12px;border:0;border-left:3px solid;border-radius:0 8px 8px 0;background:none;text-align:left;line-height:1.4}
 .nivel li button:hover{background:var(--fundo)}.nivel li+li{margin-top:4px}
 .nivel li b{font-weight:650}.nivel li small{display:block;color:var(--suave);font-size:13px}.nivel li span{display:block;font-size:15px}
-@media(max-width:640px){#patentes .cabp{padding:10px 10px 8px 18px}#listaPat{padding-left:18px;padding-right:18px}.nivel ul{padding-left:0}.abre{gap:10px}}
+@media(max-width:640px){.cabp{padding:10px 10px 8px 18px}#listaPend,#listaPat{padding-left:18px;padding-right:18px}.nivel ul{padding-left:0}.abre{gap:10px}}
 figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--linha);border-radius:12px}figcaption{font-weight:700;margin-bottom:12px;line-height:1.35}figure b{display:block;line-height:1.3}figure span{display:block;font-size:14px;color:var(--suave);line-height:1.4}figure ol,figure ul{list-style:none;margin:0;padding:0}figure .nota{margin:10px 0 0}
 .fluxo li{border:2px solid var(--linha);border-radius:10px;padding:9px 12px;text-align:center;position:relative}.fluxo li+li{margin-top:26px}.fluxo li+li::before{content:'↓';position:absolute;top:-27px;left:50%;transform:translateX(-50%);color:var(--suave);font-weight:700}
 .fluxo li.dado{border-style:dashed}.fluxo li.decisao{border-color:var(--latao);border-radius:24px}.fluxo li.decisao b::before{content:'◇ '}.fluxo li.fim{background:var(--fundo);border-color:var(--tinta)}figure .volta{margin:10px 0 0;font-size:14px;text-align:center;color:var(--suave)}
@@ -113,6 +126,7 @@ figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--
  <ul id="achados" class="caixa" hidden></ul>
  <nav id="onde" class="caixa" aria-label="Onde estou no mapa" hidden></nav>
 </div>
+<button id="pend" class="caixa" aria-label="Lista de pendências"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M4 18h2"/></svg><span id="qtdPend" hidden></span></button>
 <button id="info" class="caixa" aria-label="O que cada patente significa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
 <div id="pe" class="caixa"><span><i class="cheia"></i>está dentro de</span><span><i></i>se relaciona com</span><span id="progresso">Carregando o mapa…</span></div>
 <div id="zoom" class="caixa">
@@ -130,6 +144,11 @@ figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--
  <div class="cabp"><h1 id="tituloPat">Patentes</h1><button id="fecharPat" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
  <div id="listaPat" tabindex="-1"></div>
 </dialog>
+<dialog id="pendencias" class="caixa" aria-labelledby="tituloPend">
+ <div class="cabp"><h1 id="tituloPend">Pendências</h1><button id="fecharPend" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div id="listaPend" tabindex="-1"></div>
+</dialog>
+<div id="menu" class="caixa" role="menu" hidden></div>
 <div id="erro" class="caixa" role="alert" hidden></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -373,7 +392,9 @@ function achar(x,y,toque){let m=-1,md=1/0;const vis=nomes(cam.z);
 const PINCA=1.6,dedos=new Map();let gesto=null,ultToque=null;
 tela.addEventListener('pointerdown',e=>{if(e.button)return;try{tela.setPointerCapture(e.pointerId)}catch{}
  $('busca').blur();fecharBusca();dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});voo=alvoZ=inercia=null;
- if(dedos.size===1)gesto={x0:e.clientX,y0:e.clientY,moveu:false,h:[]};else if(gesto)gesto.moveu=true});
+ if(dedos.size===1){gesto={x0:e.clientX,y0:e.clientY,moveu:false,h:[]};
+  if(e.pointerType!=='mouse'){const g=gesto,x=e.clientX,y=e.clientY;setTimeout(()=>{if(gesto===g&&!g.moveu&&abrirMenu(x,y,true))g.moveu=true},500)}}
+ else if(gesto)gesto.moveu=true});
 tela.addEventListener('pointermove',e=>{const d=dedos.get(e.pointerId);
  if(!d){if(e.pointerType==='mouse'){const i=achar(e.clientX,e.clientY);if(i!==foco){foco=i;tela.classList.toggle('sobre',i>=0);sujo=true}}return}
  const ant={...d};d.x=e.clientX;d.y=e.clientY;
@@ -393,8 +414,9 @@ tela.addEventListener('pointerup',soltar);tela.addEventListener('pointercancel',
 tela.addEventListener('pointerleave',()=>{if(foco>=0&&!dedos.size){foco=-1;sujo=true}});
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 tela.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);zoomSuave(e.clientX,e.clientY,Math.exp(-Math.max(-300,Math.min(300,d))*(e.ctrlKey?.014:.003)))},{passive:false});
-tela.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('keydown',e=>{if($('modal').open||$('patentes').open||e.ctrlKey||e.metaKey||e.altKey)return;
+/* No Android o toque longo também dispara contextmenu: o menu só é refeito no mesmo lugar. */
+tela.addEventListener('contextmenu',e=>{e.preventDefault();if(abrirMenu(e.clientX,e.clientY,e.pointerType==='touch')&&gesto)gesto.moveu=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')fecharMenu();if($('modal').open||painel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.target===$('busca'))return;if(e.key==='/'){e.preventDefault();$('busca').focus();return}
  const p=90/cam.z,m={ArrowLeft:[-p,0],ArrowRight:[p,0],ArrowUp:[0,-p],ArrowDown:[0,p]}[e.key];
  if(m){e.preventDefault();voo=inercia=null;cam.x+=m[0];cam.y+=m[1];prender();sujo=true}
@@ -475,7 +497,7 @@ function abrir(i){aberto=marcado=i;foco=-1;tela.classList.remove('sobre');const 
 function marcarBotao(){const s=feitos.has(ASSUNTOS[aberto].id),b=$('entendi');b.setAttribute('aria-pressed',s);b.textContent=s?'✓ Entendi':'Entendi'}
 function fechar(){if(modal.open)modal.close()}
 /* A câmera não é tocada aqui: o mapa volta no mesmo ponto e com o mesmo zoom. */
-modal.addEventListener('close',()=>{if(naHistoria){naHistoria=false;voltar(1)}if(painel.open){sujo=true;return}tela.focus({preventScroll:true});sujo=true});
+modal.addEventListener('close',()=>{if(naHistoria){naHistoria=false;voltar(1)}if(painel.open){if(painel===$('pendencias'))montarPendencias();sujo=true;return}tela.focus({preventScroll:true});sujo=true});
 /* O painel de patentes e o modal podem estar abertos um sobre o outro: "voltar" fecha só o de cima. */
 let ignorar=0;function voltar(n){ignorar++;history.go(-n)}
 addEventListener('popstate',()=>{if(ignorar){ignorar--;return}if(modal.open){naHistoria=false;modal.close()}else if(painel.open){painelNaHistoria=false;painel.close()}});
@@ -484,7 +506,8 @@ $('entendi').onclick=()=>{const k=ASSUNTOS[aberto].id;feitos.has(k)?feitos.delet
 $('verMapa').onclick=()=>{const i=aberto;if(painel.open){const n=naHistoria+painelNaHistoria;naHistoria=painelNaHistoria=false;painel.close();if(n)voltar(n)}fechar();irAte(i)};
 
 /* ===== PAINEL DE PATENTES: junta o que cada assunto já guarda (patente e motivo) ===== */
-const painel=$('patentes');let painelNaHistoria=false;
+let painel=$('patentes'),painelNaHistoria=false;
+function abrirPainel(d,lista){painel=d;d.showModal();$(lista).focus({preventScroll:true});try{history.pushState({painel:1},'');painelNaHistoria=true}catch{painelNaHistoria=false}}
 function montarPainel(){const q=$('listaPat');q.replaceChildren(el('p','','A patente diz quanto vale a pena estudar o assunto para trabalhar com IA no futuro. Ela não depende do lugar no mapa: um assunto bem específico pode ter patente alta. As notas e os motivos são uma avaliação feita pela IA.'));
  for(let n=10;n;n--){const quais=[];for(let i=0;i<T;i++)if(PATENTE[i]===n)quais.push(i);
   const s=el('section','nivel'),b=el('button','abre'),im=new Image(),t=el('span'),u=el('ul');b.type='button';im.src=URL_PAT[n];im.alt='';u.id='nivel'+n;u.hidden=true;
@@ -494,9 +517,51 @@ function montarPainel(){const q=$('listaPat');q.replaceChildren(el('p','','A pat
    if(abrirLista&&!u.childElementCount)quais.forEach(i=>{const l=el('li'),k=botao('',()=>abrir(i));k.style.borderLeftColor=cor(i);k.append(el('b','',ASSUNTOS[i].nome),el('small','',caminho(i).slice(1,-1).map(p=>ASSUNTOS[p].nome).join(' › ')),el('span','',ASSUNTOS[i].motivo));l.append(k);u.append(l)});
    u.hidden=!abrirLista;b.setAttribute('aria-expanded',abrirLista);if(!abrirLista)s.scrollIntoView({block:'nearest'})};
   s.append(b,u);q.append(s)}}
-$('info').onclick=()=>{if(!$('listaPat').childElementCount)montarPainel();painel.showModal();$('listaPat').focus({preventScroll:true});try{history.pushState({patentes:1},'');painelNaHistoria=true}catch{painelNaHistoria=false}};
-$('fecharPat').onclick=()=>painel.close();painel.addEventListener('click',e=>{if(e.target===painel)painel.close()});
-painel.addEventListener('close',()=>{if(painelNaHistoria){painelNaHistoria=false;voltar(1)}tela.focus({preventScroll:true});sujo=true});
+$('info').onclick=()=>{if(!$('listaPat').childElementCount)montarPainel();abrirPainel($('patentes'),'listaPat')};
+$('fecharPat').onclick=$('fecharPend').onclick=()=>painel.close();
+for(const d of [$('patentes'),$('pendencias')]){d.addEventListener('click',e=>{if(e.target===d)d.close()});
+ d.addEventListener('close',()=>{if(painelNaHistoria){painelNaHistoria=false;voltar(1)}tela.focus({preventScroll:true});sujo=true})}
+
+/* ===== PENDÊNCIAS: lista em ordem de prioridade, guardada neste aparelho ===== */
+const CHAVE_PEND='mapa-pendencias';let pendentes=[],arrastou=false;
+try{const l=JSON.parse(localStorage.getItem(CHAVE_PEND)||'[]');if(Array.isArray(l))pendentes=l.filter(i=>typeof i==='string')}catch{mostrarErro('não consegui ler a lista de pendências.')}
+/* Id que os dados atuais não conhecem fica guardado, só não aparece. */
+const visiveis=()=>pendentes.filter(k=>POS.has(k)&&POS.get(k)!==RAIZ);
+function contarPendencias(){const n=visiveis().length,q=$('qtdPend');q.textContent=n;q.hidden=!n}
+function salvarPendencias(){try{localStorage.setItem(CHAVE_PEND,JSON.stringify(pendentes))}catch{mostrarErro('não consegui salvar a lista de pendências.')}contarPendencias()}
+function alternarPendencia(k){pendentes=pendentes.includes(k)?pendentes.filter(x=>x!==k):[...pendentes,k];salvarPendencias()}
+function fecharMenu(){$('menu').hidden=true}
+function abrirMenu(x,y,toque){const i=achar(x,y,toque);if(i<0||i===RAIZ){fecharMenu();return false}
+ const m=$('menu'),k=ASSUNTOS[i].id,item=(t,f)=>{const b=botao(t,()=>{fecharMenu();f()});b.setAttribute('role','menuitem');return b};
+ m.replaceChildren(el('b','',ASSUNTOS[i].nome),item(pendentes.includes(k)?'Tirar das pendências':'Adicionar à lista de pendências',()=>alternarPendencia(k)),item('Abrir',()=>abrir(i)));
+ m.hidden=false;m.style.left=Math.max(8,Math.min(x,W-m.offsetWidth-8))+'px';m.style.top=Math.max(8,Math.min(y,H-m.offsetHeight-8))+'px';return true}
+addEventListener('pointerdown',e=>{if(!$('menu').contains(e.target))fecharMenu()},true);
+addEventListener('wheel',fecharMenu,{passive:true});addEventListener('resize',fecharMenu);
+const SETAS='<svg viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg>',XIS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+/* A ordem na tela vira a ordem guardada. */
+function guardarOrdem(ol){const ordem=[...ol.children].map(c=>c.dataset.id);pendentes=[...ordem,...pendentes.filter(k=>!ordem.includes(k))];salvarPendencias()}
+function montarPendencias(){const q=$('listaPend'),ids=visiveis();
+ if(!ids.length){q.replaceChildren(el('p','','Nada pendente. No mapa, clique com o botão direito num ponto (no celular, segure o dedo nele) e escolha adicionar.'));return}
+ const ol=el('ol');ids.forEach(k=>{const i=POS.get(k),nome=ASSUNTOS[i].nome,li=el('li','cartao'),pega=botao('',null),ir=botao('',()=>{if(!arrastou)abrir(i)}),tirar=botao('',()=>{alternarPendencia(k);montarPendencias()});
+  li.dataset.id=k;li.style.borderLeftColor=cor(i);
+  pega.className='pega';pega.innerHTML=SETAS;pega.setAttribute('aria-label','Mudar a prioridade de '+nome+': arraste, ou use as setas');
+  pega.onkeydown=e=>{const o=e.key==='ArrowUp'?li.previousElementSibling:e.key==='ArrowDown'?li.nextElementSibling:null;if(!o)return;e.preventDefault();ol.insertBefore(li,e.key==='ArrowUp'?o:o.nextSibling);guardarOrdem(ol);pega.focus()};
+  ir.className='ir'+(feitos.has(k)?' ok':'');if(PATENTE[i]){const im=new Image();im.src=URL_PAT[PATENTE[i]];im.alt='Patente '+PATENTE[i];im.draggable=false;ir.append(im)}
+  const t=el('span');t.append(el('b','',nome),el('small','',caminho(i).slice(1,-1).map(p=>ASSUNTOS[p].nome).join(' › ')));ir.append(t);
+  tirar.className='tirar';tirar.innerHTML=XIS;tirar.setAttribute('aria-label','Tirar '+nome+' das pendências');
+  li.append(pega,ir,tirar);li.addEventListener('pointerdown',e=>arrastar(e,li,ol));ol.append(li)});
+ q.replaceChildren(el('p','','Arraste para mudar a prioridade. O primeiro é o mais urgente.'),ol)}
+/* Com o mouse arrasta pelo cartão todo; no dedo, só pela alça, para a lista continuar rolando. */
+function arrastar(e,li,ol){arrastou=false;if(e.button||e.target.closest('.tirar')||(e.pointerType!=='mouse'&&!e.target.closest('.pega')))return;
+ const id=e.pointerId,y0=e.clientY,q=$('listaPend');
+ const mover=v=>{if(v.pointerId!==id)return;if(!arrastou){if(Math.abs(v.clientY-y0)<5)return;arrastou=true;li.classList.add('solto')}
+  const depois=[...ol.children].find(c=>{if(c===li)return false;const r=c.getBoundingClientRect();return v.clientY<r.top+r.height/2});
+  if((depois||null)!==li.nextElementSibling)ol.insertBefore(li,depois||null);
+  const r=q.getBoundingClientRect();if(v.clientY<r.top+48)q.scrollTop-=12;else if(v.clientY>r.bottom-48)q.scrollTop+=12};
+ const fim=v=>{if(v.pointerId!==id)return;removeEventListener('pointermove',mover);removeEventListener('pointerup',fim);removeEventListener('pointercancel',fim);if(!arrastou)return;li.classList.remove('solto');guardarOrdem(ol);setTimeout(()=>{arrastou=false})};
+ addEventListener('pointermove',mover);addEventListener('pointerup',fim);addEventListener('pointercancel',fim)}
+contarPendencias();
+$('pend').onclick=()=>{montarPendencias();abrirPainel($('pendencias'),'listaPend')};
 
 /* ===== BUSCA ===== */
 const simples=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),INDICE=ASSUNTOS.map(a=>[simples(a.nome),simples(a.frase)]);let achou=[],ativo=0;
