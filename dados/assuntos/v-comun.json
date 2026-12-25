@@ -6,12 +6,92 @@
  "lugar": "Comunicação entre componentes é um aspecto do desenho de componentes Vue, que define como as partes conversam.",
  "patente": 4,
  "motivo": "É a base do dia a dia em Vue, mas presa a um framework.",
- "frase": "Formas de componentes do Vue trocarem dados e eventos entre si.",
+ "padrao": true,
+ "frase": "Comunicação entre componentes são os caminhos do Vue para um componente entregar dados, avisos e pedaços de tela a outro.",
+ "problema": "Uma tela de contatos tem uma lista à esquerda e um painel de detalhes à direita. A pessoa clica em um nome e o painel não muda, porque a lista guardou a escolha só para ela.",
  "explicacao": [
-  "No Vue, o fluxo de dados é unidirecional. O pai envia dados ao filho por props, e o filho não deve alterar essas props diretamente. Para avisar o pai de algo, o filho emite um evento com emit, e o pai decide como reagir, geralmente mudando o próprio estado.",
-  "Quando a informação precisa atravessar muitos níveis, passar props em cada um deles, o chamado prop drilling, fica trabalhoso. Nesses casos, o provide no componente ancestral e o inject nos descendentes criam um canal direto. Para estado compartilhado por partes distantes da árvore, uma store como o Pinia costuma ser mais clara."
+  "A regra de base é: dado desce e aviso sobe. O pai manda por props, e o filho não as reatribui. Para pedir uma mudança, o filho emite um evento, e o pai decide o que fazer.",
+  "Quando dois filhos precisam do mesmo dado, ele fica no pai comum, como a escolha do contato. Quando o valor vai e volta, como em um campo de texto, o v-model junta a prop e o evento em um atalho.",
+  "Os outros caminhos cobrem o que sobra. Slot entrega um trecho de tela. defineExpose permite ao pai chamar uma função do filho. Provide e inject pulam os níveis do meio. Para estado usado em partes distantes da aplicação, a documentação do Vue recomenda uma store, como o Pinia."
  ],
- "exemplo": "Um componente de lista emite um evento selecionar com o id do item, e a tela pai guarda o item escolhido e o envia ao painel de detalhes por props.",
+ "exemplo": {
+  "cena": "A tela de contatos é o componente pai. Dentro dela há dois filhos: a lista de nomes e o painel de detalhes. Um filho não fala direto com o outro.",
+  "passos": [
+   "A tela passa os contatos à lista por uma prop.",
+   "A pessoa clica em um nome, e a lista emite o evento selecionar com o id 7.",
+   "A tela recebe o 7 e guarda em seu próprio estado qual contato foi escolhido.",
+   "A tela passa o contato 7 ao painel por outra prop, e o painel mostra os detalhes."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O clique no contato passa pelo pai",
+   "nos": [
+    [
+     "tela",
+     "passo",
+     "Tela",
+     "Componente pai. Guarda qual contato está escolhido."
+    ],
+    [
+     "lista",
+     "passo",
+     "Lista",
+     "Filho que mostra os nomes e avisa o clique."
+    ],
+    [
+     "painel",
+     "passo",
+     "Painel",
+     "Filho que mostra os detalhes do contato recebido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "tela"
+    ],
+    [
+     "lista",
+     "painel"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "tela",
+     "lista",
+     "Prop com os contatos."
+    ],
+    [
+     "lista",
+     "tela",
+     "Evento selecionar com o id 7."
+    ],
+    [
+     "tela",
+     "painel",
+     "Prop com o contato 7."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-props": "o caminho de descida: leva os contatos à lista e o contato escolhido ao painel",
+  "w-emits": "o caminho de subida: é como a lista avisa a tela de que houve um clique",
+  "w-vmodel": "o atalho de ida e volta, para um campo de busca acima da lista, por exemplo",
+  "v-slot": "deixa a tela decidir como cada nome é desenhado dentro da lista",
+  "v-expose": "deixa a tela mandar a lista fazer algo, como rolar até o contato escolhido",
+  "v-provide": "leva algo como o idioma a componentes fundos, sem repetir a prop em cada nível"
+ },
+ "erros": [
+  "Alterar no filho um objeto recebido por prop, mudando o dado do pai sem nenhum aviso.",
+  "Usar provide e inject para tudo e perder de vista de onde cada dado vem."
+ ],
+ "comecar": "Para cada dado da tela, escreva quem precisa ler e quem pode mudar. Guarde o dado no componente mais baixo que alcança todos, desça por props e suba por eventos.",
+ "desafio": {
+  "pergunta": "O painel ganha um botão Excluir o contato 7. Quem deve remover o contato: o painel, a lista ou a tela?",
+  "resposta": "A tela. O painel emite excluir com o id 7, e a tela, dona dos contatos, remove. A lista e o painel recebem o novo estado por props."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,42 @@
  "lugar": "Provide e inject são uma forma de comunicação entre componentes, usada para dados que atravessam a árvore.",
  "patente": 2,
  "motivo": "Evita passar a mesma prop por muitos níveis, como tema ou idioma. Fora disso, esconde a origem do dado.",
- "frase": "Mecanismo para enviar dados de um ancestral a descendentes sem passar por props.",
+ "padrao": true,
+ "frase": "Provide e inject deixam um componente ancestral entregar um dado a qualquer descendente, sem passar por props em cada nível.",
  "explicacao": [
-  "O provide, chamado em um componente ancestral, registra um valor com uma chave. Qualquer descendente pode ler esse valor com inject, independentemente da profundidade da árvore. Isso evita o prop drilling, em que props atravessam componentes que não as usam.",
-  "O valor pode ser reativo, por exemplo um ref, e assim as mudanças chegam a todos os descendentes. Convém usar chaves do tipo Symbol ou InjectionKey tipado, para evitar colisões. Como o acoplamento é implícito, o uso deve ficar restrito a contextos como tema, idioma ou estado de um formulário."
+  "O ancestral chama provide com uma chave e um valor. Um descendente, em qualquer profundidade, chama inject com a mesma chave. Se vários ancestrais usam a chave, vale o mais próximo.",
+  "Se o valor for uma ref, ela chega como ref, e o descendente vê as mudanças. Deixe a escrita com quem fornece: entregue o dado com readonly e, se preciso, uma função para alterar.",
+  "Passar props por níveis que não as usam se chama prop drilling. O preço de evitar isso é que a origem não aparece no template. Use para o que muitos descendentes precisam, e em projetos grandes use um Symbol como chave."
  ],
- "exemplo": "Um componente de formulário fornece o estado de validação, e os campos filhos leem esse estado com inject para mostrar os erros.",
+ "exemplo": "Um Formulario fornece a ref erros. Entre ele e o CampoNome há uma Secao, que não recebe nada. O CampoNome injeta erros e mostra Nome obrigatório.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Por onde os erros do formulário passam",
+   "camadas": [
+    [
+     "Formulario",
+     "chama provide com a ref erros"
+    ],
+    [
+     "Secao",
+     "não declara nem repassa nada"
+    ],
+    [
+     "CampoNome",
+     "chama inject e mostra o erro"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Injetar uma chave que nenhum ancestral forneceu e sem valor padrão: o Vue avisa e o valor fica indefinido.",
+  "Usar provide para um dado que só o filho direto lê, quando uma prop mostraria a origem."
+ ],
+ "desafio": {
+  "pergunta": "O CampoNome agora precisa limpar o próprio erro quando a pessoa digita. Ele deve escrever direto na ref erros injetada?",
+  "resposta": "Não. O Formulario fornece também uma função limparErro, e o campo a chama. A escrita continua em um lugar só, fácil de achar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

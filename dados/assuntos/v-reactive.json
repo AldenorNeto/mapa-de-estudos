@@ -6,12 +6,60 @@
  "lugar": "reactive é uma das duas formas de criar estado reativo no Vue, voltada a objetos com vários campos agrupados.",
  "patente": 2,
  "motivo": "É alternativa ao ref, com mais armadilhas.",
- "frase": "Função que torna reativo um objeto, sem uso de .value.",
+ "padrao": true,
+ "frase": "reactive devolve um objeto que o Vue observa, usado direto pelas propriedades, sem .value.",
+ "problema": "Um cadastro tem um botão Limpar. O código troca a variável do formulário por um objeto vazio novo, mas os campos na tela continuam com o texto antigo.",
  "explicacao": [
-  "reactive cria um Proxy sobre um objeto, e suas propriedades são acessadas diretamente, sem .value. Aceita apenas objetos e coleções, e não primitivos. Por isso, é natural para estados que agrupam vários campos relacionados.",
-  "A armadilha está na identidade do objeto. Se o objeto for reatribuído inteiro ou se algumas propriedades forem desestruturadas, a ligação com o Proxy se perde e a tela deixa de atualizar. Para desestruturar sem perder a reatividade, usa-se toRefs. Por esse risco, muitos projetos preferem ref."
+  "reactive envolve um objeto em um Proxy, um intermediário que percebe cada leitura e escrita nas propriedades. Vale para objetos, listas, Map e Set, e não para um número ou um texto sozinho. Os objetos de dentro também ficam reativos.",
+  "Por isso a ligação mora no Proxy, e não no nome da variável. Trocar o objeto da variável deixa a tela presa ao antigo. Copiar uma propriedade simples para uma variável gera uma cópia que não avisa ninguém.",
+  "O segundo caso aparece quando alguém desestrutura form para pegar só o nome. toRefs resolve, criando refs ligadas às propriedades. Por essas limitações, a documentação do Vue recomenda ref como forma principal de declarar estado."
  ],
- "exemplo": "Um estado de formulário com nome e e-mail fica em reactive, e o campo lê state.nome diretamente.",
+ "exemplo": {
+  "cena": "O componente começa com let form = reactive({ nome: \"\", cidade: \"\" }). A pessoa preenche Ana e Recife e toca em Limpar.",
+  "passos": [
+   "Os campos leem e escrevem form.nome e form.cidade, e a tela acompanha.",
+   "Limpar faz form = reactive({ nome: \"\", cidade: \"\" }), que cria um segundo objeto observado.",
+   "A tela tinha registrado dependência do primeiro objeto, e trocar a variável comum não avisa ninguém.",
+   "O código passa a usar const form e a limpar com Object.assign(form, { nome: \"\", cidade: \"\" }).",
+   "As escritas acontecem no objeto observado, e os dois campos ficam vazios."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas formas de limpar o cadastro",
+   "colunas": [
+    [
+     "Trocar o objeto",
+     [
+      "form aponta para um objeto novo",
+      "a tela segue ligada ao antigo",
+      "os campos não mudam"
+     ]
+    ],
+    [
+     "Escrever no mesmo",
+     [
+      "form continua o mesmo objeto",
+      "cada propriedade é escrita",
+      "os campos ficam vazios"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "v-torefs": "a saída quando é preciso separar nome e cidade em variáveis sem cortar a ligação com form"
+ },
+ "erros": [
+  "Mudar o objeto original, e não o devolvido por reactive, e esperar que a tela atualize.",
+  "Desestruturar nome de form e achar que a variável continua ligada."
+ ],
+ "comecar": "Use reactive para campos que andam juntos e nunca são trocados de uma vez, e declare a variável com const. Se o objeto inteiro precisa ser substituído, use ref.",
+ "desafio": {
+  "pergunta": "O cadastro passa a receber do servidor um objeto inteiro com nome e cidade. Como carregar sem perder a ligação com a tela?",
+  "resposta": "Copie para o objeto que já existe, com Object.assign(form, recebido). Outra saída é trocar para ref e atribuir o objeto recebido a form.value."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

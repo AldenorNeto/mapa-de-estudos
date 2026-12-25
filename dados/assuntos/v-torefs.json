@@ -6,13 +6,22 @@
  "lugar": "toRefs é uma função do sistema de reatividade do Vue, usada quando o estado reativo precisa ser desestruturado.",
  "patente": 1,
  "motivo": "Resolve um tropeço só: perder a reatividade ao desmontar um objeto reativo.",
- "frase": "Função que converte cada propriedade de um objeto reativo em uma ref.",
+ "padrao": true,
+ "frase": "toRefs transforma cada propriedade de um objeto reativo em uma ref que continua ligada ao objeto original.",
  "explicacao": [
-  "Desestruturar um objeto reativo copia os valores, e a reatividade se perde. Com toRefs, cada propriedade vira uma ref ligada ao objeto original, então a leitura e a escrita continuam reativas. toRef faz o mesmo para uma propriedade só.",
-  "O uso típico é retornar partes de um reactive em um composable, sem expor o objeto inteiro e sem vazar a estrutura interna. Regra prática: se a desestruturação for necessária, use toRefs. A ref resultante continua ligada ao objeto original."
+  "Tirar uma propriedade simples de um objeto reativo para uma variável copia o valor, e a tela deixa de acompanhar. Com toRefs, cada propriedade vira uma ref, e ler ou escrever no .value age sobre o objeto de origem.",
+  "O uso típico é no retorno de um composable, para quem chama poder desestruturar sem perder a reatividade.",
+  "toRefs só enxerga as propriedades que existem na hora da chamada. Para uma só, ou uma que ainda será criada, use toRef."
  ],
- "exemplo": "Um composable cria const estado = reactive({ count: 0 }) e retorna toRefs(estado). Quem usa escreve const { count } = useContador(), e count continua reativo.",
- "valeConferir": "A frase fala em props, mas o termo certo é propriedades do objeto, já que props são as entradas de um componente.",
+ "exemplo": "usePaginacao cria estado = reactive({ pagina: 1, porPagina: 20 }) e retorna toRefs(estado). Quem escreve const { pagina } = usePaginacao() e faz pagina.value = 2 muda o estado, e a tela acompanha.",
+ "erros": [
+  "Desestruturar o objeto reativo direto e achar que o número continua ligado.",
+  "Esquecer o .value na variável que saiu do toRefs."
+ ],
+ "desafio": {
+  "pergunta": "Depois de chamar toRefs, o composable passa a criar estado.filtro. Quem desestrutura filtro do retorno recebe o quê?",
+  "resposta": "Recebe undefined, porque filtro não existia na chamada. Declare filtro já no objeto inicial, ou retorne toRef(estado, \"filtro\")."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

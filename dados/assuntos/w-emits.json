@@ -6,13 +6,22 @@
  "lugar": "É uma das formas de comunicação entre componentes: leva avisos do filho para o pai.",
  "patente": 3,
  "motivo": "É como o filho avisa o pai no Vue. Fecha o par com as props e se aprende junto.",
- "frase": "Emits são eventos que o filho dispara para o pai reagir, com payload opcional.",
+ "padrao": true,
+ "frase": "Emits são os eventos que um componente filho dispara para o pai reagir, podendo levar valores junto.",
  "explicacao": [
-  "Emit é o canal pelo qual o filho avisa que algo aconteceu. O filho declara os eventos com defineEmits, tipados em TypeScript, e dispara com emit('clicked', valor). Ele não sabe quem escuta nem o que o pai faz com isso.",
-  "No pai, o listener @clicked='somar' recebe o payload como argumento, então somar(valor) executa a lógica. A regra de decisão é simples: se o valor nasce no componente, ele vai no emit; se a decisão é do pai, fica na função do pai.",
-  "Essa separação reduz o acoplamento, facilita testes e deixa o fluxo mais fácil de observar. O Vue permite passar função como prop, mas desencoraja isso, enquanto o React faz o contrário, com callbacks."
+  "O filho declara os eventos com defineEmits e dispara com emit, por exemplo emit(\"somar\", 2). Ele não sabe quem escuta nem o que será feito.",
+  "O pai escuta com @somar=\"aumentar\", e tudo o que vem depois do nome do evento chega como argumento da função. A regra: o valor que nasce no filho vai no emit, e a decisão sobre o que fazer com ele fica no pai.",
+  "O evento de um componente não sobe pela árvore como o clique do navegador. Só o pai direto escuta. Para chegar ao avô, o pai precisa emitir de novo."
  ],
- "exemplo": "Um botão que emite clicked com o valor 2 faz o pai executar somar(2), e o contador sobe duas unidades.",
+ "exemplo": "Um seletor de quantidade tem um botão +2. Ao clicar, ele emite somar com o valor 2. O pai roda aumentar(2), e o total do carrinho vai de 1 para 3.",
+ "erros": [
+  "Esperar que o avô escute um evento do neto sem o componente do meio repassar.",
+  "Alterar a prop do total dentro do filho em vez de avisar o pai com um evento."
+ ],
+ "desafio": {
+  "pergunta": "O pai agora limita o carrinho a 2 unidades. O seletor deve deixar de emitir, ou o pai deve ignorar o excesso?",
+  "resposta": "O pai decide. O seletor continua emitindo somar com 2, e a função aumentar aplica o limite. Assim o seletor serve também a telas sem limite."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

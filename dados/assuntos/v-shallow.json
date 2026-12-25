@@ -5,14 +5,52 @@
  "ordem": 6,
  "lugar": "shallowRef e markRaw são recursos do sistema de reatividade, usados para escolher o que fica fora do Proxy.",
  "patente": 2,
- "motivo": "Só ajuda com objetos muito grandes.",
- "frase": "Recursos para dados grandes ou externos que não precisam de reatividade interna.",
+ "motivo": "Só ajuda com objetos muito grandes ou vindos de bibliotecas de fora.",
+ "padrao": true,
+ "frase": "shallowRef e markRaw limitam o que o Vue observa, para dados grandes ou objetos de bibliotecas de fora.",
  "explicacao": [
-  "shallowRef cria uma ref cuja reatividade vale só para o .value em si, sem envolver os campos internos do objeto. Trocar o objeto inteiro dispara a atualização, mas mudar uma propriedade interna não. É útil para estruturas grandes que são substituídas por completo.",
-  "Para instâncias externas, como um mapa, um gráfico ou um canvas, o recurso mais indicado é markRaw, que impede o Vue de envolver o objeto em Proxy. Constantes e configurações também não precisam de reatividade. Evitar Proxies desnecessários reduz o custo de processamento e deixa o código mais simples."
+  "Por padrão, ref e reactive observam também tudo o que há dentro. shallowRef observa só a troca do .value: substituir o conjunto atualiza a tela, mas mudar um item de dentro não. Se precisar, triggerRef força o aviso.",
+  "markRaw marca um objeto para nunca virar Proxy, o que serve a instâncias como um mapa ou um gráfico. A marca vale para o objeto em si, e não para os objetos dentro dele.",
+  "São ajustes de desempenho ou de compatibilidade. Sem um problema medido ou um objeto de biblioteca, o padrão basta."
  ],
- "exemplo": "Um gráfico guarda seus dados em um shallowRef, e a atualização acontece ao trocar o conjunto inteiro de pontos.",
- "valeConferir": "shallowRef continua reativo no .value, então não serve para desligar a reatividade; para objetos externos, o recurso certo é markRaw.",
+ "exemplo": "Um painel guarda 50 mil pontos em um shallowRef e a instância do gráfico marcada com markRaw. Chegando dados novos, ele troca a lista inteira no .value, e um watch manda o gráfico redesenhar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que o Vue observa em cada caso",
+   "colunas": [
+    [
+     "ref",
+     [
+      "observa a troca do .value",
+      "observa também o que há dentro"
+     ]
+    ],
+    [
+     "shallowRef",
+     [
+      "observa a troca do .value",
+      "não observa o que há dentro"
+     ]
+    ],
+    [
+     "markRaw",
+     [
+      "o objeto nunca vira Proxy",
+      "os objetos de dentro não são marcados"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar push na lista de um shallowRef e esperar que a tela atualize.",
+  "Achar que markRaw também protege os objetos guardados dentro do objeto marcado."
+ ],
+ "desafio": {
+  "pergunta": "O painel passa a receber um ponto novo por segundo, e o código faz push na lista do shallowRef. O gráfico não muda. O que fazer?",
+  "resposta": "Atribuir ao .value uma lista nova com o ponto incluído, ou chamar triggerRef depois do push. Voltar ao ref também funciona, observando 50 mil pontos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

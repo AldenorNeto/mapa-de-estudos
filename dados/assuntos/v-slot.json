@@ -6,12 +6,22 @@
  "lugar": "Slot é um mecanismo de composição de componentes, parte do sistema de comunicação entre componentes do Vue.",
  "patente": 2,
  "motivo": "Deixa o pai preencher um pedaço do filho. A ideia é simples, e a sintaxe se consulta.",
- "frase": "Recurso que permite ao pai definir o conteúdo que o filho renderiza.",
+ "padrao": true,
+ "frase": "Slot é um espaço que o componente filho reserva no template para o pai preencher com o conteúdo que quiser.",
  "explicacao": [
-  "Slots permitem que um componente filho ofereça espaços onde o pai injeta trechos de template. Isso delega o layout ao pai e mantém no filho a lógica de comportamento. Assim, um mesmo componente de modal ou tabela serve a telas diferentes.",
-  "Slots com escopo vão um passo além: o filho expõe dados ao slot, e o pai decide como exibi-los. Essa troca, em que o componente reutilizável define a estrutura e quem o usa define a aparência, é um padrão de arquitetura, e não só uma questão estética. Slots nomeados permitem vários espaços no mesmo componente."
+  "O filho marca o lugar com a tag slot, e o que o pai escreve entre as tags do componente aparece ali. Se o pai não escrever nada, vale o conteúdo padrão posto dentro do slot. Com nomes, um componente tem vários espaços.",
+  "O conteúdo pertence ao pai, então enxerga os dados do pai, e não os do filho. Para usar um dado do filho, há o slot com escopo: o filho passa valores no slot, e o pai os recebe para desenhar.",
+  "Assim o filho cuida da estrutura e do comportamento, e quem usa decide a aparência."
  ],
- "exemplo": "Uma tabela genérica recebe um slot com escopo por linha, e cada tela define como desenhar a célula de status.",
+ "exemplo": "Uma tabela genérica percorre os pedidos e oferece o slot status, passando cada pedido. A tela de entregas desenha ali um selo colorido, e a tela financeira mostra só texto.",
+ "erros": [
+  "Tentar ler no conteúdo do slot uma variável do filho que ele não passou pelo slot.",
+  "Criar uma prop para cada variação de aparência, quando um slot resolveria todas."
+ ],
+ "desafio": {
+  "pergunta": "A tela financeira quer um botão Cobrar em cada linha da mesma tabela. Você muda a tabela ou a tela?",
+  "resposta": "A tela. Ela preenche o slot com o botão e usa o pedido recebido. A tabela só precisa mudar se não houver um slot naquela posição."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

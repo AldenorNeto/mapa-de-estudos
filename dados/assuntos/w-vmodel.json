@@ -6,13 +6,22 @@
  "lugar": "É uma das formas de comunicação entre componentes, nas duas direções. Junta uma prop e um evento.",
  "patente": 4,
  "motivo": "É muito usado em formulários e simples de consultar.",
- "frase": "V-model é um atalho que junta uma prop modelValue e um evento update:modelValue.",
+ "padrao": true,
+ "frase": "O v-model em um componente é um atalho que junta uma prop e um evento, para o valor ir do pai ao filho e voltar.",
  "explicacao": [
-  "v-model é açúcar sintático para o padrão prop mais emit. No filho, o par é a prop modelValue e o evento update:modelValue. No pai, escrever v-model='texto' liga os dois automaticamente.",
-  "Com isso, um componente de entrada fica controlado pelo pai sem código extra: quando o filho emite o novo valor, o pai atualiza a variável que alimenta a prop.",
-  "Pensar em v-model como prop mais emit ajuda a depurar, porque não existe estado escondido no componente. Ele é útil para formulários e componentes controlados."
+  "Escrever v-model=\"email\" no componente equivale a passar a prop modelValue e escutar o evento update:modelValue, guardando em email o valor recebido.",
+  "Desde o Vue 3.4, o filho pode usar defineModel. Ela devolve uma ref: ler traz o valor do pai, e escrever nela emite o update. Por baixo continuam a prop e o evento, e o dado continua sendo do pai.",
+  "Para mais de um valor, dá-se um nome: v-model:titulo liga a prop titulo ao evento update:titulo."
  ],
- "exemplo": "Um MyInput com v-model='texto' emite update:modelValue quando o usuário digita, e o pai atualiza texto.",
+ "exemplo": "O pai escreve um CampoEmail com v-model=\"email\". A pessoa digita ana, o campo emite update:modelValue com ana, o pai guarda em email, e o valor desce de volta ao campo.",
+ "erros": [
+  "Achar que o filho guarda uma cópia própria do valor: com o v-model ligado, quem manda é o pai.",
+  "Dar default no defineModel e o pai não passar valor: os dois lados ficam com valores diferentes."
+ ],
+ "desafio": {
+  "pergunta": "O pai do CampoEmail precisa gravar tudo em minúsculas. Como fazer isso sem mexer no filho?",
+  "resposta": "Abra o atalho: passe :modelValue=\"email\" e, no @update:modelValue, guarde o texto em minúsculas. Outra saída é ligar o v-model a um computed com setter que converte."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

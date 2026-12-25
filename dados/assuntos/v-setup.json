@@ -6,12 +6,22 @@
  "lugar": "setup é o ponto de entrada da Composition API, parte do modo de escrever componentes Vue.",
  "patente": 3,
  "motivo": "É onde a lógica do componente começa na Composition API. Com script setup, quase some da vista.",
- "frase": "Função principal de um componente na Composition API, executada antes da montagem.",
+ "padrao": true,
+ "frase": "setup é onde começa a lógica de um componente na Composition API, e roda uma vez por instância, antes da montagem.",
  "explicacao": [
-  "O setup roda uma vez, antes de o componente existir no DOM. Ele define a lógica do componente, como estado, computeds e funções, e retorna o que o template usa. Não há this dentro dele, porque o escopo é o de uma função comum.",
-  "Código síncrono roda na hora. Código que depende do DOM, como medir um elemento ou iniciar uma biblioteca visual, deve ir para onMounted. Assim, o setup descreve a lógica e os hooks cuidam da interação com o mundo externo. Com script setup, esse retorno é feito automaticamente."
+  "Nele se criam o estado, os computeds e as funções. Com script setup, o que é declarado no nível principal já fica disponível no template; na forma setup(), é preciso retornar. Não há this.",
+  "Como roda antes da montagem, os elementos da tela ainda não existem. O que depende deles, como medir um tamanho ou iniciar um gráfico, vai para onMounted.",
+  "Desestruturar as props recebidas por setup() perde a reatividade. Em script setup, a partir do Vue 3.5, desestruturar o retorno de defineProps a mantém."
  ],
- "exemplo": "Um componente declara const contador = ref(0) no setup, e o template usa contador sem precisar de um return manual.",
+ "exemplo": "Um banner precisa da própria largura. No setup, caixa = ref(null) está ligada ao elemento com ref=\"caixa\" e ainda vale null. Em onMounted, caixa.value.offsetWidth devolve a largura.",
+ "erros": [
+  "Ler a largura direto no setup e receber erro porque a referência ainda é null.",
+  "Esperar que o setup rode de novo a cada mudança de estado."
+ ],
+ "desafio": {
+  "pergunta": "O banner agora precisa medir de novo quando a janela muda de tamanho. Basta a leitura em onMounted?",
+  "resposta": "Não, ela roda uma vez. Registre em onMounted um ouvinte de resize que atualize a largura, e remova o ouvinte em onUnmounted."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

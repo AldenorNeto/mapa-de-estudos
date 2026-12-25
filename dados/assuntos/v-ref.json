@@ -6,12 +6,22 @@
  "lugar": "ref é uma das duas formas de criar estado reativo no Vue, ao lado de reactive.",
  "patente": 3,
  "motivo": "É a forma padrão de criar um valor reativo. O tropeço comum é esquecer o .value.",
- "frase": "Função que cria um valor reativo acessado pela propriedade value.",
+ "padrao": true,
+ "frase": "ref cria uma caixa reativa para um valor, que o código lê e altera pela propriedade value.",
  "explicacao": [
-  "ref cria um invólucro reativo em torno de um valor, seja ele primitivo, como número e texto, seja um objeto. No JavaScript, o valor é lido e alterado por meio de .value. No template, o Vue desembrulha a ref automaticamente, então basta usar o nome.",
-  "É a escolha padrão na Composition API por ser clara sobre o que é reativo. Como a ref é um objeto próprio, pode ser passada entre funções e composables sem perder a reatividade. Esquecer o .value no código de script é um erro comum."
+  "ref aceita qualquer valor, como número, texto, objeto ou lista, e observa também o que há dentro de objetos e listas. No código se usa .value. No template, uma ref declarada no nível principal é aberta sozinha.",
+  "O Vue só percebe mudanças porque o acesso passa por .value. Por isso a caixa pode ir de uma função a outra sem perder a ligação, o que um número solto não faz.",
+  "É a forma que a documentação recomenda como principal para declarar estado."
  ],
- "exemplo": "Com const contador = ref(0), a função de clique faz contador.value++ e a tela é atualizada com o novo número.",
+ "exemplo": "Uma foto tem curtidas = ref(0). O clique faz curtidas.value++, e o template, que usa só curtidas, passa a mostrar 1.",
+ "erros": [
+  "Escrever curtidas++ no script: a variável é a caixa, e o número está em curtidas.value.",
+  "Esperar abertura automática de uma ref dentro de um objeto comum em uma conta no template."
+ ],
+ "desafio": {
+  "pergunta": "O contador da foto vai para uma função somarUm, fora do componente. Você passa curtidas ou curtidas.value?",
+  "resposta": "Passe curtidas, a ref. A função altera o .value e a tela acompanha. Com curtidas.value ela receberia só uma cópia do número, sem ligação com o original."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

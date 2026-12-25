@@ -6,12 +6,22 @@
  "lugar": "Composable é uma forma de reutilizar lógica dentro da Composition API, um padrão de organização do código.",
  "patente": 3,
  "motivo": "Boa forma de reaproveitar lógica, restrita ao Vue.",
- "frase": "Função que encapsula lógica com estado reutilizável entre componentes.",
+ "padrao": true,
+ "frase": "Composable é uma função que junta estado reativo e a lógica sobre ele para ser reutilizada em vários componentes.",
  "explicacao": [
-  "Composable é uma função que usa recursos reativos, como ref e computed, e devolve estado e funções para o componente. Por convenção, o nome começa com use, como useCarrinho. Ele substitui os mixins com origem clara dos dados e sem conflito de nomes.",
-  "Cada chamada cria seu próprio estado, por isso dois componentes que usam o mesmo composable ficam independentes. Para compartilhar o estado entre eles, o estado deve ser declarado fora da função, no nível do módulo. Composables também cuidam do ciclo de vida, como registrar e remover listeners em onMounted e onUnmounted."
+  "O nome começa com use por convenção. Ela cria refs, computeds ou watchers e devolve o que o componente vai usar. Devolva um objeto comum com refs, para a desestruturação não perder a reatividade.",
+  "Cada chamada cria o próprio estado. Para compartilhar, declare o estado fora da função, no módulo, ou use uma store.",
+  "Chame no setup, sem atraso, para o Vue ligar os ganchos ao componente. O que ela registrar, ela remove. Diferente dos mixins, a origem de cada nome aparece na linha da chamada."
  ],
- "exemplo": "Um useMouse retorna as coordenadas em refs e registra um listener no mount, removendo-o no unmount.",
+ "exemplo": "useMouse cria x e y, registra um ouvinte de mousemove em onMounted e o remove em onUnmounted. Um componente escreve const { x, y } = useMouse() e mostra a posição do ponteiro.",
+ "erros": [
+  "Achar que dois componentes que chamam useMouse dividem o mesmo x.",
+  "Registrar o ouvinte e nunca remover, deixando um a mais a cada vez que o componente é montado."
+ ],
+ "desafio": {
+  "pergunta": "Dez componentes chamam useMouse, e você quer um só ouvinte para todos. Declarar x e y no módulo basta?",
+  "resposta": "Não. Isso divide o valor, mas cada chamada ainda registra um ouvinte. Registre em um lugar só, por exemplo em uma store ou contando quantos usam."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

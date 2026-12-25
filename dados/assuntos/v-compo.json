@@ -6,13 +6,60 @@
  "lugar": "Composition API é uma forma de escrever componentes Vue, ao lado da Options API, e organiza o código por funcionalidade.",
  "patente": 4,
  "motivo": "Organiza o código Vue atual. Vale para quem trabalha com ele.",
- "frase": "Forma de organizar a lógica de componentes Vue por funcionalidade, com funções.",
+ "padrao": true,
+ "frase": "Composition API é o jeito de escrever componentes Vue com funções importadas, deixando junto o código de uma mesma funcionalidade.",
+ "problema": "Uma tela de busca de livros tem busca e paginação. Na Options API, cada uma se espalha entre data, methods e computed, e corrigir a paginação exige saltar pelo arquivo.",
  "explicacao": [
-  "A Composition API, introduzida no Vue 3, agrupa a lógica de um componente por domínio ou funcionalidade. Na Options API, o código fica separado em blocos como data, methods e computed, e a lógica de uma mesma funcionalidade se espalha por eles. A Composition API reúne essa lógica no setup ou em composables.",
-  "Os principais ganhos são legibilidade em componentes grandes, melhor suporte a TypeScript e a possibilidade de extrair lógica reutilizável em composables. Ela substitui o uso de mixins, que tinham conflitos de nomes e origem pouco clara. A Options API continua funcionando no Vue 3."
+  "Na Options API, o lugar do código é definido pelo tipo: dado vai em data, função em methods. Na Composition API, você declara variáveis e funções, e a ordem pode seguir o assunto. O ganho aparece quando o componente cresce.",
+  "Como são funções comuns, um grupo de linhas pode sair para outro arquivo com o estado junto. É isso que substitui os mixins, em que não se via de onde vinha cada nome. Variáveis e funções também são mais fáceis de tipar com TypeScript.",
+  "A porta de entrada é o setup, hoje quase sempre na forma script setup, e o código reaproveitável vira composable. A Options API continua suportada no Vue 3, sem plano de remoção, então trocar não é obrigação."
  ],
- "exemplo": "Um componente de busca reúne em um mesmo bloco o estado do texto, a chamada à API e o filtro, em vez de separar tudo em data e methods.",
- "valeConferir": "A frase diz que a Options API é do Vue 2, mas ela também existe e funciona no Vue 3.",
+ "exemplo": {
+  "cena": "A tela precisa de duas coisas: filtrar livros pelo texto digitado e mostrar o resultado em páginas. Outra tela, a de autores, precisará da mesma paginação.",
+  "passos": [
+   "No script setup, o texto, a chamada à API e o filtro ficam em um bloco só.",
+   "A página atual e a função de avançar ficam em outro bloco.",
+   "O bloco da paginação vira a função usePaginacao, em um arquivo próprio.",
+   "A tela de autores chama usePaginacao e ganha um estado próprio, sem copiar código."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde fica o código da tela de livros",
+   "colunas": [
+    [
+     "Options API",
+     [
+      "data: texto e página atual",
+      "computed: livros filtrados",
+      "methods: buscar e avançar"
+     ]
+    ],
+    [
+     "Composition API",
+     [
+      "bloco de busca: texto, buscar, filtrados",
+      "usePaginacao: página atual e avançar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "v-setup": "o ponto onde a busca e a paginação são declaradas quando o componente é criado",
+  "v-composab": "a saída para levar a paginação à tela de autores sem copiar código"
+ },
+ "erros": [
+  "Juntar tudo no setup em uma lista longa, sem separar por assunto.",
+  "Achar que a Options API deixou de funcionar no Vue 3.",
+  "Criar um composable para cada trecho, mesmo sem reuso nem ganho de clareza."
+ ],
+ "comecar": "Em um componente novo, use script setup e escreva as linhas agrupadas por funcionalidade. Quando um grupo crescer ou for preciso em outra tela, mova para uma função use.",
+ "desafio": {
+  "pergunta": "A tela de livros está pronta em Options API, é pequena e ninguém vai reaproveitar a paginação. Você reescreve em Composition API?",
+  "resposta": "Não. Ela continua suportada, e reescrever traz risco sem ganho. Reavalie se a tela crescer ou se a de autores precisar da mesma paginação."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

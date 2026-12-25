@@ -6,13 +6,22 @@
  "lugar": "É uma das formas de comunicação entre componentes: leva dados do pai para o filho.",
  "patente": 3,
  "motivo": "É como o pai manda dados ao filho no Vue. A regra que importa é o filho não alterá-los.",
- "frase": "Props são dados que o pai passa ao filho, e o filho não deve alterá-las.",
+ "padrao": true,
+ "frase": "Props são os dados que o componente pai entrega ao filho, e que o filho lê sem reatribuir.",
  "explicacao": [
-  "Props são o canal pelo qual o pai envia dados ao filho. No template, um atributo sem dois-pontos é texto literal, e com dois-pontos vira expressão JavaScript que preserva o tipo: :valor='1' passa número, e valor='1' passa string.",
-  "Dentro do componente, defineProps declara quais props existem e seus tipos, e o TypeScript usa essa declaração para checar o uso. Ela é uma macro do compilador, e não uma função de runtime, por isso não aparece no bundle final.",
-  "Como as props são imutáveis para o filho, o valor fica sob controle do pai. Quando o filho precisa mudar algo, deve emitir um evento, que é o assunto de Emits."
+  "O filho declara o que aceita, e de que tipo, com defineProps, e o pai passa os valores como atributos. Sem dois-pontos o valor é texto. Com dois-pontos é uma expressão JavaScript, que preserva o tipo: :max=\"3\" passa número, e max=\"3\" passa texto.",
+  "O dado só desce: quando o pai muda o valor, o filho recebe o novo. Se o filho tentar atribuir, o Vue avisa no console. Para pedir mudança, o filho emite um evento.",
+  "O aviso não cobre tudo: se a prop é um objeto ou uma lista, o filho consegue alterar o que há dentro, e isso muda o dado do pai."
  ],
- "exemplo": "Em um botão com label='Salvar' e :disabled='isLoading', o label é texto e o disabled é avaliado como expressão.",
+ "exemplo": "Uma tela usa um botão com label=\"Salvar\" e :disabled=\"enviando\". O label chega como o texto Salvar, e disabled recebe o valor atual de enviando, verdadeiro ou falso.",
+ "erros": [
+  "Escrever disabled=\"false\" e esperar falso: sem os dois-pontos, o que chega é o texto \"false\".",
+  "Alterar um item de uma lista recebida por prop, o que muda o dado do pai sem ele saber."
+ ],
+ "desafio": {
+  "pergunta": "O botão agora deve se desativar no clique e voltar quando o envio terminar, mas disabled vem do pai. Onde essa mudança deve acontecer?",
+  "resposta": "No pai. O botão emite o clique, o pai muda enviando para verdadeiro e depois para falso, e o valor desce pela prop. Reatribuir disabled dentro do botão só gera aviso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

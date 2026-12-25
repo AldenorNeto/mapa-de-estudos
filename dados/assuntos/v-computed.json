@@ -6,12 +6,22 @@
  "lugar": "computed é um recurso de reatividade do Vue, voltado a valores derivados que não precisam de efeitos colaterais.",
  "patente": 3,
  "motivo": "Evita estado duplicado, ideia curta.",
- "frase": "Valor derivado do estado, recalculado só quando suas dependências mudam.",
+ "padrao": true,
+ "frase": "computed é um valor calculado a partir de outros dados reativos, guardado e refeito só quando eles mudam.",
  "explicacao": [
-  "computed declara um valor calculado a partir de outros dados reativos, e seu resultado fica guardado em cache. Ele só é recalculado quando uma das dependências muda, e não a cada renderização. Por isso, é o recurso certo para transformar dados, como filtrar ou ordenar uma lista.",
-  "A função do computed deve ser pura: não deve fazer chamadas à API nem alterar o estado. Efeitos colaterais pertencem ao watch ou aos hooks de ciclo de vida. Um computed também pode ter setter, mas isso deve ser usado com moderação."
+  "Você entrega uma função, e o Vue anota quais dados reativos ela leu. Enquanto nenhum mudar, devolve o resultado guardado. Uma função comum chamada no template rodaria a cada nova renderização.",
+  "A função só calcula: não chama API nem altera estado. O resultado se usa como leitura, e para mudá-lo muda-se a fonte. Existe computed com setter, que repassa a escrita às fontes.",
+  "Dado que não é reativo não dispara nada: um computed que só lê a hora do sistema fica parado no primeiro valor."
  ],
- "exemplo": "Uma lista de produtos é filtrada por um computed que depende do texto da busca e da lista original.",
+ "exemplo": "Uma loja tem 200 produtos e um campo de busca. visiveis = computed filtra a lista pelo texto digitado. Abrir um menu não refaz o filtro, porque lista e texto não mudaram.",
+ "erros": [
+  "Ordenar com sort a própria lista dentro do computed, o que altera a fonte: copie antes.",
+  "Guardar o resultado do filtro em outra ref e ter de atualizar as duas."
+ ],
+ "desafio": {
+  "pergunta": "Cada tecla no campo da loja agora deve também registrar a busca no servidor. Isso entra dentro de visiveis?",
+  "resposta": "Não. O computed continua só filtrando. O envio é um efeito e vai para um watch do texto digitado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

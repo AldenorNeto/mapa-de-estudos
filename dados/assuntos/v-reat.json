@@ -6,12 +6,71 @@
  "lugar": "Reatividade é o mecanismo central do Vue, e todos os recursos de estado dependem dele.",
  "patente": 4,
  "motivo": "É o que mais causa confusão no Vue. Entender evita erro que a IA também comete.",
- "frase": "Sistema que rastreia dependências e atualiza a tela quando os dados mudam.",
+ "padrao": true,
+ "frase": "Reatividade é o mecanismo do Vue que anota quem usou cada dado e, quando o dado muda, refaz o que dependia dele.",
+ "problema": "Uma tela divide uma conta de 120 reais entre 2 pessoas e mostra 60 para cada. A pessoa toca em mais um, a variável passa a 3, e a tela continua mostrando 60.",
  "explicacao": [
-  "No Vue 3, a reatividade é baseada em Proxies do JavaScript. O Vue envolve o objeto em um Proxy e, ao ler uma propriedade, registra quem dependeu dela. Ao alterar a propriedade, notifica apenas esses pontos, e a atualização do DOM acontece de forma granular.",
-  "O Vue 2 usava Object.defineProperty, que tinha limites, como não detectar a inclusão de novas propriedades. A reatividade é a base de computed, watch e da renderização, e por isso seu uso precisa ser consciente. Dados que não devem ser reativos podem ser marcados para ficar fora desse sistema."
+  "O Vue só reage ao que consegue interceptar. Em um objeto reactive, quem intercepta é um Proxy, um intermediário entre o código e o objeto. Em uma ref, é a propriedade value. Um número copiado para uma variável comum fica fora disso.",
+  "Quando um cálculo ou a renderização lê um dado, o Vue registra a dependência. Quando o dado é escrito, avisa só os dependentes. A tela do componente é recalculada, e o Vue aplica ao DOM, a página no navegador, o que mudou. Essa atualização é agrupada e acontece logo depois, não na mesma linha.",
+  "Sobre esse registro se apoiam as peças: ref e reactive guardam o estado, computed deriva valores e watchers disparam efeitos. readonly, shallowRef e markRaw limitam quem escreve ou o que é observado.",
+  "No Vue 2, a base eram getters e setters criados propriedade a propriedade, e acrescentar uma propriedade nova não era percebido. Com Proxy, o Vue 3 percebe."
  ],
- "exemplo": "Ao alterar o valor de um contador, só o trecho do template que exibe esse contador é atualizado, sem renderizar o componente inteiro.",
+ "exemplo": {
+  "cena": "O código começou com let { total, pessoas } = reactive({ total: 120, pessoas: 2 }). O botão faz pessoas++.",
+  "passos": [
+   "A desestruturação copiou o número 2 para uma variável comum.",
+   "O clique muda a variável para 3, mas o Vue não vê essa escrita e nada é refeito.",
+   "O código passa a usar total = ref(120) e pessoas = ref(2), e o botão faz pessoas.value++.",
+   "O valor por pessoa vira um computed, que divide total.value por pessoas.value.",
+   "No clique seguinte, o computed é recalculado e a tela mostra 40."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do clique ao novo valor por pessoa",
+   "passos": [
+    [
+     "dado",
+     "pessoas.value = 3",
+     "o clique escreve na ref"
+    ],
+    [
+     "passo",
+     "Vue avisa quem leu",
+     "o computed dependia de pessoas"
+    ],
+    [
+     "passo",
+     "Computed recalcula",
+     "120 dividido por 3 dá 40"
+    ],
+    [
+     "fim",
+     "Tela mostra 40",
+     "o DOM é atualizado em seguida"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "v-ref": "guarda cada número da conta em uma caixa que o Vue observa pelo .value",
+  "v-reactive": "observa um objeto inteiro, como total e pessoas juntos, desde que não se copie o valor",
+  "v-computed": "deriva o valor por pessoa e o refaz quando total ou pessoas mudam",
+  "v-watch": "age para fora quando algo muda, como salvar a divisão no servidor",
+  "v-readonly": "deixa outra parte da tela ler o total sem poder alterá-lo",
+  "v-shallow": "evita observar por dentro o que é grande demais ou vem de outra biblioteca"
+ },
+ "erros": [
+  "Desestruturar um objeto reactive e achar que os números continuam ligados.",
+  "Ler o DOM logo depois de mudar o dado, sem esperar o nextTick.",
+  "Guardar o valor por pessoa em uma ref própria e esquecer de atualizá-la."
+ ],
+ "comecar": "Declare o mínimo de estado com ref, aqui o total e o número de pessoas. Tudo o que se calcula a partir deles vira computed. Só depois procure onde um watcher é necessário.",
+ "desafio": {
+  "pergunta": "A conta de 120 reais dividida por 3 ganha 10 por cento de serviço. Você cria uma ref para o total com serviço ou um computed?",
+  "resposta": "Um computed: 120 vezes 1,1 dá 132, e 132 dividido por 3 dá 44. Ele acompanha o total sozinho, e uma ref separada precisaria ser atualizada à mão."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
