@@ -1145,9 +1145,12 @@ function icone(n){const fx=Math.floor((n-1)/3),q=(n-1)%3+1,cor=corPat(n);let d='
   if(fx===2)d+='<path d="M9 30 Q10 55 32 56 Q54 55 55 30" fill="none" stroke="'+cor+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5"/>'}
  return '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#23262e" stroke="'+cor+'" stroke-width="3"/><g fill="'+cor+'">'+d+'</g></svg>'}
 const URL_PAT=[],IMG_PAT=[];for(let n=1;n<=10;n++){URL_PAT[n]='data:image/svg+xml,'+encodeURIComponent(icone(n));const im=new Image();im.onload=()=>{sujo=true};im.src=URL_PAT[n];IMG_PAT[n]=im}
-const MINZ=ASSUNTOS.map((a,i)=>{const n=PATENTE[i],nv=NIVEL[i],v=nv<=2?0:nv===3?.3:nv===4?.55:nv===5?.85:1.2,p=n>=9?0:n>=7?.3:n>=4?.55:9;return Math.min(v,p)});
+const MINZ=ASSUNTOS.map((a,i)=>{const n=PATENTE[i],nv=NIVEL[i],v=nv<=2?0:(nv===3?.3:nv===4?.55:nv===5?.85:1.2)*(1.16-.045*n),p=n>=9?0:n>=7?.62-.04*n:n>=4?.95-.075*n:9;return Math.min(v,p)});
 for(let k=T-1;k>0;k--){const i=ORDEM[k];MINZ[PAI[i]]=Math.min(MINZ[PAI[i]],MINZ[i])}
-const surge=(i,z)=>MINZ[i]?Math.min(1,Math.max(0,(z-MINZ[i])/(MINZ[i]*.15))):1;
+/* Cada assunto entra aos poucos, conforme o zoom se aproxima do dele (MINZ): primeiro um toco de linha saindo do pai, depois a linha inteira,
+   depois um pontinho, e por fim a bolinha com a patente e o nome. Assim dá para ver que existe mais coisa ali antes de aproximar. */
+const etapa=(i,z,de,ate)=>MINZ[i]?Math.min(1,Math.max(0,(z/MINZ[i]-de)/(ate-de))):1;
+const linhaAte=(i,z)=>.3+.7*etapa(i,z,.35,.7),ponto=(i,z)=>etapa(i,z,.66,.78),surge=(i,z)=>etapa(i,z,.86,1.12);
 
 const tela=$('mapa'),c=tela.getContext('2d'),escuro=matchMedia('(prefers-color-scheme:dark)'),semMov=matchMedia('(prefers-reduced-motion:reduce)');
 let W=0,H=0,cam={x:0,y:0,z:1},alvoZ=null,voo=null,inercia=null,foco=-1,marcado=-1,sujo=true,CORES=[],TINTA,FUNDO,SUAVE,LATAO,NEUTRO;
@@ -1176,7 +1179,7 @@ function nomes(z){const q=Math.floor(Math.log2(z)*5+1e-6);let s=nomesPorZoom.get
  let amplos=0,postos=0;for(let i=0;i<T;i++)if(NIVEL[i]<3)amplos++;
  for(const i of PRIOR){const p=PAI[i];if(z<MINZ[i])continue;
   /* Os específicos só aparecem depois que quase todos os amplos já têm lugar. */
-  if(PATENTE[i]<8&&NIVEL[i]>2&&postos<amplos*.7)continue;if(PATENTE[i]<8&&p>=0&&p!==RAIZ&&(!s[p]||z<2.6&&Math.hypot(X[i]-X[p],Y[i]-Y[p])*z<(NIVEL[i]<3?40:40+14*(NIVEL[i]-2))))continue;
+  if(PATENTE[i]<8&&NIVEL[i]>2&&postos<amplos*.7)continue;if(PATENTE[i]<8&&p>=0&&p!==RAIZ&&(!s[p]||z<2.6&&Math.hypot(X[i]-X[p],Y[i]-Y[p])*z<(NIVEL[i]<3?40:36+7*(NIVEL[i]-2))))continue;
   const r=raioTela(i,z),h=LINHAS[i].length*corpoLetra(i)*1.15,px=X[i]*z,py=Y[i]*z,l=LARG[i];
   /* O nome fica embaixo do nó. Nos assuntos mais amplos, se não couber, tenta em cima e dos lados. */
   const no=[px-r-1,py-r-1,px+r+1,py+r+1];if(!cabe(no))continue;
@@ -1193,19 +1196,19 @@ function desenhar(){
  const f=foco>=0?foco:marcado,perto=new Set(),trilha=new Set();
  if(f>=0){caminho(f).forEach(i=>{trilha.add(i);perto.add(i)});FILHOS[f].forEach(i=>perto.add(i));LIGA[f].forEach(l=>perto.add(l[0]))}
  const apaga=foco>=0,dentro=(x,y)=>x>-m&&y>-m&&x<W+m&&y<H+m;
- c.setLineDash([4,5]);c.lineWidth=1;c.strokeStyle=SUAVE;c.globalAlpha=(apaga?.1:.3)*Math.min(1,.35+z*.5);
- for(const [a,b] of PARES){if(z<MINZ[a]||z<MINZ[b])continue;const x=tx(a),y=ty(a),u=tx(b),v=ty(b);if(Math.max(x,u)<0||Math.min(x,u)>W||Math.max(y,v)<0||Math.min(y,v)>H)continue;curva(a,b)}
+ c.setLineDash([4,5]);c.lineWidth=1;c.strokeStyle=SUAVE;const tr=(apaga?.1:.3)*Math.min(1,.35+z*.5);
+ for(const [a,b] of PARES){const op=Math.min(surge(a,z),surge(b,z));if(!op)continue;const x=tx(a),y=ty(a),u=tx(b),v=ty(b);if(Math.max(x,u)<0||Math.min(x,u)>W||Math.max(y,v)<0||Math.min(y,v)>H)continue;c.globalAlpha=tr*op;curva(a,b)}
  c.setLineDash([]);
  /* Pai para filho: a linha sai grossa do pai e afina até o filho. */
- for(let k=1;k<T;k++){const i=ORDEM[k],p=PAI[i],x=tx(p),y=ty(p),u=tx(i),v=ty(i);if(z<MINZ[i])continue;
+ for(let k=1;k<T;k++){const i=ORDEM[k],p=PAI[i],x=tx(p),y=ty(p),l=linhaAte(i,z);if(!ponto(p,z))continue;const u=x+(tx(i)-x)*l,v=y+(ty(i)-y)*l;
   if(Math.max(x,u)<-20||Math.min(x,u)>W+20||Math.max(y,v)<-20||Math.min(y,v)>H+20)continue;
   const d=Math.hypot(u-x,v-y)||1,t=trilha.has(i),e=Math.pow(z,.7),g=(1.2+.62*Math.sqrt(TAM[i]))*e+(t?1.2:0)+.3,h=Math.max(.35,g*.22),nx=-(v-y)/d,ny=(u-x)/d;
-  c.globalAlpha=(apaga&&!t&&!(p===f)?.13:t?1:.55)*surge(i,z);c.fillStyle=cor(i);
+  c.globalAlpha=(apaga&&!t&&!(p===f)?.13:t?1:.36+.19*surge(i,z))*ponto(p,z);c.fillStyle=cor(i);
   c.beginPath();c.moveTo(x+nx*g,y+ny*g);c.lineTo(u+nx*h,v+ny*h);c.lineTo(u-nx*h,v-ny*h);c.lineTo(x-nx*g,y-ny*g);c.fill()}
  if(f>=0){c.setLineDash([6,5]);c.lineWidth=2;c.strokeStyle=LATAO;c.globalAlpha=.95;LIGA[f].forEach(l=>curva(f,l[0]));c.setLineDash([])}
- for(let k=T-1;k>=0;k--){const i=ORDEM[k],x=tx(i),y=ty(i);if(z<MINZ[i]||!dentro(x,y))continue;const r=raioTela(i,z);
-  c.globalAlpha=(apaga&&!perto.has(i)?.2:1)*surge(i,z);c.fillStyle=FUNDO;if(r>3){c.beginPath();c.arc(x,y,r+1.5,0,7);c.fill()}
-  if(PATENTE[i]&&IMG_PAT[PATENTE[i]].complete){c.drawImage(IMG_PAT[PATENTE[i]],x-r,y-r,r*2,r*2)}else{c.fillStyle=cor(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+ for(let k=T-1;k>=0;k--){const i=ORDEM[k],x=tx(i),y=ty(i);const pt=ponto(i,z);if(!pt||!dentro(x,y))continue;const sg=surge(i,z),r=3+(raioTela(i,z)-3)*sg,op=(apaga&&!perto.has(i)?.2:1);
+  c.globalAlpha=op*pt;c.fillStyle=FUNDO;if(r>3){c.beginPath();c.arc(x,y,r+1.5,0,7);c.fill()}
+  if(sg<1){c.fillStyle=cor(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}if(PATENTE[i]&&IMG_PAT[PATENTE[i]].complete){c.globalAlpha=op*sg;c.drawImage(IMG_PAT[PATENTE[i]],x-r,y-r,r*2,r*2)}else{c.fillStyle=cor(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}
   if(feitos.has(ASSUNTOS[i].id)){c.strokeStyle=LATAO;c.lineWidth=Math.min(3,1+r*.2);c.beginPath();c.arc(x,y,r+c.lineWidth+1,0,7);c.stroke();
    if(r>5){c.strokeStyle=FUNDO;c.lineWidth=Math.max(1.5,r*.2);c.beginPath();c.moveTo(x-r*.42,y);c.lineTo(x-r*.1,y+r*.34);c.lineTo(x+r*.45,y-r*.32);c.stroke()}}
   if(i===f){c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.arc(x,y,r+6,0,7);c.stroke()}}
@@ -1250,10 +1253,11 @@ function ajustar(){const v=W;W=innerWidth;H=innerHeight;const d=Math.min(2,devic
 
 /* ===== GESTOS ===== */
 function achar(x,y,toque){let m=-1,md=1/0;const vis=nomes(cam.z);
- for(const i of PRIOR){if(cam.z<MINZ[i])continue;const dx=tx(i)-x,dy=ty(i)-y,r=raioTela(i,cam.z);let d=Math.hypot(dx,dy)-r;
+ for(const i of PRIOR){if(!ponto(i,cam.z))continue;const dx=tx(i)-x,dy=ty(i)-y,r=raioTela(i,cam.z);let d=Math.hypot(dx,dy)-r;
   if(vis[i]){const h=LINHAS[i].length*corpoLetra(i)*1.15,l=LARG[i],q=vis[i],ex=-dx-(q===3?r+5+l/2:q===4?-r-5-l/2:0),ey=-dy-(q===1?r+2+h/2:q===2?-r-1-h/2:0);if(Math.abs(ex)<l/2+4&&Math.abs(ey)<h/2+4)d=Math.min(d,0)}
   if(d<(toque?16:7)&&d<md-.01){md=d;m=i}}return m}
-const dedos=new Map();let gesto=null,ultToque=null;
+/* Ganho da pinça: 1 acompanha os dedos; acima disso, um gesto curto já aproxima bastante. */
+const PINCA=1.6,dedos=new Map();let gesto=null,ultToque=null;
 tela.addEventListener('pointerdown',e=>{if(e.button)return;try{tela.setPointerCapture(e.pointerId)}catch{}
  $('busca').blur();fecharBusca();dedos.set(e.pointerId,{x:e.clientX,y:e.clientY});voo=alvoZ=inercia=null;
  if(dedos.size===1)gesto={x0:e.clientX,y0:e.clientY,moveu:false,h:[]};else if(gesto)gesto.moveu=true});
@@ -1264,7 +1268,7 @@ tela.addEventListener('pointermove',e=>{const d=dedos.get(e.pointerId);
   if(!gesto.moveu){gesto.moveu=true;ant.x=gesto.x0;ant.y=gesto.y0;foco=-1;tela.classList.add('arrastando')}
   cam.x-=(d.x-ant.x)/cam.z;cam.y-=(d.y-ant.y)/cam.z;gesto.h.push([e.timeStamp,d.x,d.y]);if(gesto.h.length>8)gesto.h.shift();prender();sujo=true}
  else if(dedos.size===2){const o=[...dedos].find(([k])=>k!==e.pointerId)[1],da=Math.hypot(ant.x-o.x,ant.y-o.y)||1,dn=Math.hypot(d.x-o.x,d.y-o.y)||1,mx=(ant.x+o.x)/2,my=(ant.y+o.y)/2,nx=(d.x+o.x)/2,ny=(d.y+o.y)/2;
-  cam.x-=(nx-mx)/cam.z;cam.y-=(ny-my)/cam.z;zoomEm(nx,ny,cam.z*dn/da)}});
+  cam.x-=(nx-mx)/cam.z;cam.y-=(ny-my)/cam.z;zoomEm(nx,ny,cam.z*Math.pow(dn/da,PINCA))}});
 function soltar(e){if(!dedos.delete(e.pointerId))return;if(dedos.size){gesto.h=[];return}
  tela.classList.remove('arrastando');const g=gesto;gesto=null;if(e.type==='pointercancel')return;
  if(g.moveu){const h=g.h.filter(p=>e.timeStamp-p[0]<90);if(h.length>1){const a=h[0],b=h[h.length-1],t=Math.max(8,b[0]-a[0]);inercia={x:(b[1]-a[1])/t,y:(b[2]-a[2])/t};const v=Math.hypot(inercia.x,inercia.y);if(v<.15||semMov.matches)inercia=null;else if(v>1.4){inercia.x*=1.4/v;inercia.y*=1.4/v}}return}
@@ -1275,7 +1279,7 @@ function soltar(e){if(!dedos.delete(e.pointerId))return;if(dedos.size){gesto.h=[
 tela.addEventListener('pointerup',soltar);tela.addEventListener('pointercancel',soltar);
 tela.addEventListener('pointerleave',()=>{if(foco>=0&&!dedos.size){foco=-1;sujo=true}});
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
-tela.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);zoomSuave(e.clientX,e.clientY,Math.exp(-Math.max(-300,Math.min(300,d))*(e.ctrlKey?.01:.0022)))},{passive:false});
+tela.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);zoomSuave(e.clientX,e.clientY,Math.exp(-Math.max(-300,Math.min(300,d))*(e.ctrlKey?.014:.003)))},{passive:false});
 tela.addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('keydown',e=>{if($('modal').open||$('patentes').open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.target===$('busca'))return;if(e.key==='/'){e.preventDefault();$('busca').focus();return}
@@ -1287,7 +1291,7 @@ $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/
 /* ===== ENTENDI ===== */
 const CHAVE='mapa-conhecimento';
 try{const s=localStorage.getItem(CHAVE)||localStorage.getItem('arvore-computacao');feitos=new Set((s?JSON.parse(s):[]).map(i=>i==='n-esp'?'n-cnn':i).filter(i=>POS.has(i)&&POS.get(i)!==RAIZ))}catch{}
-function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.8`}
+function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.9`}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify([...feitos]))}catch{mostrarErro('não consegui salvar o que você marcou como entendido.')}progresso();sujo=true}
 
 /* ===== MODAL ===== */
@@ -1401,7 +1405,7 @@ lerCores();escuro.addEventListener('change',lerCores);medir();ajustar();addEvent
 </script>
 <script>
 /* ===== APP INSTALÁVEL E ATUALIZAÇÃO ===== */
-const VERSAO='2026-12-24.8';
+const VERSAO='2026-12-24.9';
 // Depois de recarregar por versão nova, volta ao mesmo ponto do mapa.
 try{const c=sessionStorage.getItem('mapa-camera');if(c){sessionStorage.removeItem('mapa-camera');setTimeout(()=>{voo=null;Object.assign(cam,JSON.parse(c));sujo=true},100)}}catch{}
 function recarregar(versao){
