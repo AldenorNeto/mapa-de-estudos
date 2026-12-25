@@ -6,13 +6,13 @@
  "lugar": "Bônus de entropia fica dentro de PPO porque é um dos termos da função objetivo do PPO, junto com a perda do valor.",
  "patente": 2,
  "motivo": "Paga um pouco ao agente para não se fechar cedo numa ação só. É um peso pequeno na conta do PPO.",
- "frase": "Termo que premia políticas mais espalhadas, para o agente continuar explorando e não colapsar cedo.",
+ "frase": "Bônus de entropia é um pequeno prêmio dado à política que mantém as ações variadas, para ela não se fechar cedo numa só.",
  "explicacao": [
-  "A entropia mede o quanto a distribuição de ações é espalhada. Somar um bônus de entropia à função de perda incentiva a política a manter alguma aleatoriedade, o que evita que ela fique presa cedo a uma única ação.",
-  "Na função completa, a perda da política, a perda do valor e a entropia entram com pesos próprios. O peso da entropia costuma ser pequeno, para não atrapalhar a convergência do restante do treino."
+  "Entropia mede quanto a distribuição de ações é espalhada: alta quando as chances são parecidas, perto de zero quando uma ação leva quase tudo.",
+  "No PPO, a perda a minimizar é a perda da política, mais c1 vezes a perda do valor, menos c2 vezes a entropia. O sinal de menos faz a entropia alta baixar a perda. Aqui a perda da política é o ganho cortado com o sinal trocado.",
+  "O peso c2 é pequeno, como 0,01, para o prêmio não mandar mais que a recompensa."
  ],
- "exemplo": "Um agente que sempre escolhe a mesma ação recebe um bônus de entropia menor do que outro que alterna entre opções parecidas.",
- "valeConferir": "A soma L total igual a L da política menos c1 vezes L do valor mais c2 vezes H mistura sinais sem dizer se a função é maximizada ou minimizada, então os sinais ficam ambíguos.",
+ "exemplo": "Com 4 ações a 25% cada, a entropia é cerca de 1,39. Se uma tem 97% e as outras 1% cada, cai para 0,17. Com c2 = 0,01, o bônus vale 0,0139 contra 0,0017.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,32 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Entropia de duas políticas com 4 ações",
+   "itens": [
+    [
+     "Quatro a 25%",
+     1.39
+    ],
+    [
+     "Uma a 97%",
+     0.17
+    ]
+   ],
+   "max": 1.5,
+   "nota": "Logaritmo natural. O máximo para 4 ações é cerca de 1,39."
+  }
+ ],
+ "erros": [
+  "Aumentar c2 sem limite. A política fica quase aleatória e não aproveita o que aprendeu.",
+  "Somar a entropia à perda com sinal de mais, o que premia justamente a política concentrada."
+ ],
+ "desafio": {
+  "pergunta": "Em poucas rodadas a política já está em 97% numa ação e a recompensa parou de subir. O que você muda no bônus?",
+  "resposta": "Aumento c2 aos poucos, por exemplo de 0,01 para 0,02, e observo entropia e recompensa. Se a entropia subir e a recompensa não melhorar, volto: o problema pode ser outro."
+ },
+ "padrao": true
 }

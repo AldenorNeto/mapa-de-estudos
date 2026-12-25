@@ -6,12 +6,71 @@
  "lugar": "São as arquiteturas feitas para criar exemplos novos.",
  "patente": 3,
  "motivo": "Geração de imagem é outro caminho, distante do foco em agentes.",
- "frase": "Famílias de redes que aprendem a distribuição dos dados para criar novos exemplos realistas.",
+ "padrao": true,
+ "frase": "Redes generativas aprendem como os dados se distribuem para criar exemplos novos, parecidos com os reais mas que não são cópias.",
+ "problema": "Uma equipe quer treinar um detector de azulejo trincado, mas só tem 40 fotos de trinca. Girar e recortar essas fotos repete sempre as mesmas 40 trincas, e o detector falha em trincas de outro formato.",
  "explicacao": [
-  "Redes generativas aprendem a produzir dados novos parecidos com os de treino, como imagens, áudio e textos. O grupo inclui VAE e GAN, que representam os dados num espaço latente, e modelos de difusão, que geram removendo ruído.",
-  "Essas redes servem para síntese de imagens, geração de dados sintéticos e até deepfakes, o que traz riscos de uso indevido. A escolha entre as famílias depende da qualidade visual desejada, da estabilidade do treino e da capacidade de controlar a geração."
+  "A história mostra que as três famílias fazem a mesma tarefa: aprender a distribuição, isto é, quais exemplos são prováveis, e sortear dela. Muda o caminho até aprender.",
+  "A GAN aprende por disputa entre duas redes. O VAE comprime os dados num espaço latente, um resumo em poucos números, e sorteia dali. A difusão aprende a tirar ruído aos poucos.",
+  "Por isso a escolha depende do que pesa mais: qualidade visual, estabilidade do treino, velocidade de gerar e controle sobre o resultado. Os três podem ser combinados, como difusão rodando dentro do espaço latente de um VAE.",
+  "As mesmas redes servem para síntese de imagem, áudio e texto, e também para deepfakes, falsificações convincentes de pessoas. Gerar dado não dispensa conferir se ele se parece com o real."
  ],
- "exemplo": "Uma GAN treinada com fotos de flores pode gerar flores novas que um observador não distingue facilmente das reais.",
+ "exemplo": {
+  "cena": "A equipe decide gerar 1000 fotos sintéticas de trincas para completar o treino do detector.",
+  "passos": [
+   "Testa uma GAN. Cada foto sai numa passada, mas com tão poucas reais o treino oscila e repete o mesmo formato.",
+   "Testa um VAE. O treino é mais estável e varia mais, mas a trinca fina sai borrada, justo o que o detector precisa ver.",
+   "Testa um modelo de difusão pronto, ajustado com as 40 fotos. A trinca sai nítida, ao custo de 3 segundos por foto, ou 50 minutos para 1000.",
+   "A geração roda uma vez só, então o tempo é aceitável. O detector é avaliado apenas com fotos reais que ficaram fora do treino."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual família para as fotos de trinca",
+   "colunas": [
+    [
+     "GAN",
+     [
+      "gera numa passada",
+      "treino instável",
+      "pode repetir poucos tipos"
+     ]
+    ],
+    [
+     "VAE",
+     [
+      "treino mais estável",
+      "espaço latente organizado",
+      "imagem costuma borrar"
+     ]
+    ],
+    [
+     "Difusão",
+     [
+      "imagem nítida e variada",
+      "muitos passos por imagem",
+      "geração mais lenta"
+     ]
+    ]
+   ],
+   "nota": "Tendências gerais. O resultado depende dos dados e do modelo. Tempos e quantidades da história são inventados: 1000 x 3 s = 50 min."
+  }
+ ],
+ "partes": {
+  "n-gan": "a saída quando gerar precisa ser rápido e se aceita um treino mais difícil de ajustar",
+  "vae": "o que dá um espaço latente organizado para sortear, muitas vezes como peça de geradores maiores",
+  "n-difus": "a que troca tempo de geração por nitidez e variedade"
+ },
+ "erros": [
+  "Somar fotos sintéticas sem conferir se o detector melhorou em fotos reais.",
+  "Achar que gerar milhares de imagens cria informação que as poucas fotos reais nunca tiveram."
+ ],
+ "comecar": "Separe fotos reais para avaliação antes de tudo. Depois meça o detector sem dado sintético, gere um lote pequeno, olhe as imagens e meça de novo.",
+ "desafio": {
+  "pergunta": "Agora as trincas precisam ser geradas ao vivo, numa demonstração, em menos de um segundo por foto. O que muda na escolha?",
+  "resposta": "A difusão com 3 segundos não serve. Use uma difusão com poucos passos ou uma GAN, e confira a qualidade. Se der para gerar antes, mantenha a difusão atual."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

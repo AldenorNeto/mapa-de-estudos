@@ -6,12 +6,46 @@
  "lugar": "É uma arquitetura generativa, baseada em comprimir e sortear.",
  "patente": 2,
  "motivo": "Comprime uma imagem e sorteia novas a partir daí. Hoje aparece como peça de geradores maiores.",
- "frase": "Rede que comprime os dados em um espaço de onde dá para sortear novos.",
+ "padrao": true,
+ "frase": "Rede que resume cada dado num espaço pequeno e contínuo, de onde dá para sortear pontos e criar dados novos.",
  "explicacao": [
-  "O VAE é a versão probabilística do autoencoder. Ele comprime cada entrada num espaço latente de distribuições, e a amostragem desse espaço gera dados novos.",
-  "É usado em geração de imagem, áudio e texto, e em síntese de dados."
+  "O VAE é a versão probabilística do autoencoder, a rede que comprime a entrada e depois a reconstrói. A parte que comprime não dá um ponto fixo, e sim uma região: um centro e um espalhamento no espaço latente.",
+  "O treino cobra duas coisas: reconstruir bem e manter essas regiões perto de uma distribuição simples. Assim o espaço fica com poucos buracos. Para criar, sorteia-se um ponto e só a parte que reconstrói é usada.",
+  "Serve para imagem, áudio, texto e dados sintéticos. Sozinho, costuma gerar imagens borradas."
  ],
- "exemplo": "Um VAE treinado com dígitos manuscritos pode gerar um dígito novo amostrando um ponto entre o 3 e o 8 do espaço latente.",
+ "exemplo": "Treinado com dígitos escritos à mão, o VAE põe os 3 numa região e os 8 em outra. Um ponto sorteado entre elas gera um dígito novo, com traços dos dois.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quais partes trabalham com os dígitos",
+   "colunas": [
+    [
+     "No treino",
+     [
+      "o dígito entra na parte que comprime",
+      "ela devolve centro e espalhamento",
+      "a outra parte redesenha o dígito"
+     ]
+    ],
+    [
+     "Para criar um novo",
+     [
+      "sorteia um ponto do espaço latente",
+      "só a parte que reconstrói é usada",
+      "sai um dígito que não existia"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confundir com o autoencoder comum, que não organiza o espaço para sorteio.",
+  "Achar que todo ponto do espaço latente gera um bom exemplo. Regiões pouco treinadas saem ruins."
+ ],
+ "desafio": {
+  "pergunta": "Alguém retira do treino dos dígitos a cobrança de manter as regiões juntas. A reconstrução melhora. Dá para sortear dígitos novos?",
+  "resposta": "Não com segurança. As regiões podem se afastar e deixar buracos, e um ponto sorteado ali vira um rabisco. Mantenha a cobrança e ajuste o peso dela."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

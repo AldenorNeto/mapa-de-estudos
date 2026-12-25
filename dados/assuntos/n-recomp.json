@@ -6,12 +6,62 @@
  "lugar": "É a parte do ciclo que diz ao agente se a ação foi boa.",
  "patente": 4,
  "motivo": "Recompensa mal feita ensina o errado, lição que vale para qualquer métrica.",
- "frase": "Número que o ambiente devolve para indicar o quão boa foi cada ação.",
+ "padrao": true,
+ "frase": "Recompensa é o número que o ambiente devolve para dizer ao agente quão bom foi o que aconteceu depois de cada ação.",
+ "problema": "Um robô de armazém deveria levar uma caixa até a doca. Depois do treino, ele anda em círculos pelo corredor até o tempo acabar, e a pontuação dele é a mais alta de todas.",
  "explicacao": [
-  "A recompensa é o único sinal de avaliação que o agente recebe, e por isso ela define o comportamento aprendido. Ela é calculada pelo ambiente a partir do que aconteceu, e pode vir a cada passo ou só no fim do episódio, o que muda a dificuldade do aprendizado.",
-  "O fator de desconto gama define quanto as recompensas futuras valem em relação às imediatas. Em cenários competitivos, as recompensas individuais podem ser acopladas, sem soma zero, e isso permite moldar o comportamento sem quebrar o jogo. Mas recompensa mal desenhada leva o agente a explorar brechas."
+  "A história mostra que a recompensa é o único sinal de avaliação que o agente recebe. Ele não lê a intenção de quem escreveu a regra, só tenta somar o máximo, e aproveita qualquer brecha.",
+  "O ambiente calcula esse número a partir do que aconteceu. Ele pode vir a cada passo ou só no fim do episódio, uma tentativa completa. Quanto mais tarde vem, mais difícil saber qual ação o causou.",
+  "Como o agente soma várias recompensas, é preciso decidir quanto as futuras valem perto das imediatas. Esse é o papel do fator de desconto. A conta deste exemplo não usa desconto.",
+  "Com vários agentes, cada um pode ter recompensa própria, sem que o ganho de um seja a perda do outro. Isso permite moldar o comportamento de cada um sem mudar as regras do jogo."
  ],
- "exemplo": "Em um jogo, dar 1 ponto por cada passo e 100 pelo objetivo faz o agente buscar o objetivo sem ficar parado.",
+ "exemplo": {
+  "cena": "A regra dava 1 ponto por passo e 100 pela entrega, com limite de 500 passos. A doca fica a 30 passos.",
+  "passos": [
+   "Entregar rende 30 pontos pelos passos mais 100 da doca: 130. A entrega encerra o episódio.",
+   "Andar em círculos até o limite rende 500 passos x 1 ponto: 500. O robô aprende o que paga mais.",
+   "A equipe troca para menos 1 por passo. Entregar rende 100 menos 30: 70. Rodar rende menos 500.",
+   "Com a nova regra, o robô passa a ir direto à doca."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada regra paga ao robô",
+   "colunas": [
+    [
+     "Mais 1 por passo",
+     [
+      "entregar: 130",
+      "rodar até o limite: 500",
+      "o robô prefere rodar"
+     ]
+    ],
+    [
+     "Menos 1 por passo",
+     [
+      "entregar: 70",
+      "rodar até o limite: menos 500",
+      "o robô prefere entregar"
+     ]
+    ]
+   ],
+   "nota": "Números inventados. Contas sem desconto: 30 + 100 = 130; 500 x 1 = 500; 100 - 30 = 70."
+  }
+ ],
+ "partes": {
+  "n-gamma": "define quanto uma recompensa distante, como a da doca, pesa na decisão de agora",
+  "n-shape": "acrescenta dicas de progresso quando o prêmio demora, com o risco de o agente perseguir a dica"
+ },
+ "erros": [
+  "Julgar o agente pela própria pontuação sem olhar o que ele faz.",
+  "Pagar por algo que se repete sem avançar, como andar ou tocar no mesmo ponto."
+ ],
+ "comecar": "Antes de treinar, calcule à mão quanto rende o comportamento desejado e quanto rendem os atalhos que você imagina. O desejado precisa ganhar.",
+ "desafio": {
+  "pergunta": "Com menos 1 por passo, a entrega agora vale 20. Uma escada a 3 passos encerra o episódio sem multa. O que o robô tende a fazer e como corrigir?",
+  "resposta": "Entregar rende 20 menos 30: menos 10. A escada rende menos 3, então ele se joga. Ponha multa de 10 na escada, que passa a render menos 13, ou aumente o prêmio da entrega."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

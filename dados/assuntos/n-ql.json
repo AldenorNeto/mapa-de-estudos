@@ -6,13 +6,13 @@
  "lugar": "Q-learning fica dentro de Baseados em valor porque é o método mais conhecido dessa família.",
  "patente": 2,
  "motivo": "É o exemplo clássico para entender como um agente aprende a nota de cada ação.",
- "frase": "Método que aprende o valor de cada ação por atualizações baseadas no erro de Bellman.",
+ "frase": "Q-learning aprende, por tentativa, quanto vale cada ação em cada situação, corrigindo a nota um passo de cada vez.",
  "explicacao": [
-  "O Q-learning mantém uma função Q, que dá o valor de tomar uma ação em um estado. A cada passo, o valor atual é corrigido na direção da recompensa mais o melhor valor do próximo estado, descontado pelo fator gama.",
-  "Ele converge para o ponto fixo da equação de Bellman por causa da contração do operador de Bellman, e não por convexidade. Diferente da regressão linear, o alvo muda a cada passo, depende da própria estimativa e vem da dinâmica do ambiente, e não de um conjunto de dados fixo.",
-  "Com aproximação por função linear ou rede, a estabilidade fica mais difícil, porque o alvo muda e os dados são correlacionados. Por isso o Deep Q-learning usa técnicas extras para estabilizar o treino."
+  "A função Q dá o valor de uma ação em um estado. Após cada passo, ela anda uma fração alfa rumo ao alvo: recompensa mais gama, o desconto do futuro, vezes o melhor Q seguinte.",
+  "Com tabela, converge para a solução da equação de Bellman se todos os pares são visitados sem parar e alfa decresce no ritmo certo. A garantia vem de o operador de Bellman ser uma contração, com gama menor que 1, e não de convexidade.",
+  "Com rede, o alvo muda junto e os dados são correlacionados, o que desestabiliza. O Deep Q-learning usa memória de repetição e rede alvo."
  ],
- "exemplo": "Num labirinto, o Q-learning aprende que o valor de andar em direção à saída cresce, porque esse caminho leva à recompensa final.",
+ "exemplo": "Num labirinto, Q(sala A, direita) vale 2. O robô vai, ganha 0 e o melhor Q da nova sala é 10. Com gama 0,9 e alfa 0,5: 2 + 0,5 × (9 - 2) = 5,5.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Achar que Q é a recompensa imediata. Ele soma também o que vem depois.",
+  "Não explorar e repetir sempre a maior nota conhecida."
+ ],
+ "desafio": {
+  "pergunta": "Agora a sala seguinte é um beco: recompensa 0 e melhor Q igual a 0. Partindo de 2, para quanto vai o valor?",
+  "resposta": "Para 1: 2 + 0,5 × (0 - 2) = 1. Uma visita não zera a nota, só a puxa para o alvo."
+ },
+ "padrao": true
 }

@@ -6,12 +6,13 @@
  "lugar": "Rollout fica dentro de PPO porque é o ciclo de coleta e treino que o PPO executa a cada rodada.",
  "patente": 2,
  "motivo": "É a memória curta do PPO: coleta, usa e joga fora. Só quem treina precisa pensar nela.",
- "frase": "Buffer que guarda trajetórias coletadas com a política atual, antes de cada rodada de atualização.",
+ "frase": "Rollout é a coleta de experiência com a política atual, guardada por pouco tempo para uma rodada de treino e depois jogada fora.",
  "explicacao": [
-  "O rollout é a fase de coleta: o agente observa o estado, amostra uma ação da política, executa no ambiente e armazena a transição. Esse processo se repete até o buffer encher, com um número fixo de passos, como 512.",
-  "Depois de N passos, o sistema calcula retornos e vantagens sobre o buffer e descarta tudo, porque o PPO é on-policy. Em seguida, a política antiga é congelada e o treino roda algumas épocas com mini-lotes, atualizando os pesos do ator e do crítico."
+  "O agente observa o estado, sorteia uma ação da política, executa no ambiente e guarda a transição. Repete até encher o buffer, com um número fixo de passos.",
+  "Cheio o buffer, calculam-se retornos (a soma, com desconto, das recompensas dali em diante) e vantagens. As probabilidades da política antiga ficam congeladas. O treino faz algumas épocas em mini-lotes e atualiza ator e crítico.",
+  "Depois tudo é descartado, porque o PPO é on-policy: aprende com dados da própria política que está ajustando."
  ],
- "exemplo": "Um rollout de 512 passos em um ambiente gera 512 transições, que são usadas em uma rodada de atualização e depois descartadas.",
+ "exemplo": "Um rollout de 512 passos gera 512 transições. Com mini-lotes de 64 são 8 por época. Em 4 épocas, 32 atualizações. Então o buffer é esvaziado.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Guardar rollouts antigos para reaproveitar, como numa memória de repetição. Eles vieram de outra política.",
+  "Confundir época com passo no ambiente. A época só relê o buffer, sem coletar nada."
+ ],
+ "desafio": {
+  "pergunta": "A simulação é cara e alguém propõe treinar também com o buffer de três rodadas atrás, além das 512 transições novas. Você aceita?",
+  "resposta": "Não. Aquelas ações foram sorteadas por uma política antiga, e o PPO assume dados da atual. Para render mais, ajuste com cuidado o número de épocas ou rode ambientes em paralelo."
+ },
+ "padrao": true
 }

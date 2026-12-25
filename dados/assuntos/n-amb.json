@@ -6,12 +6,92 @@
  "lugar": "É a estrutura básica do aprendizado por reforço, que todos os métodos usam.",
  "patente": 4,
  "motivo": "É a base do reforço e ajuda a pensar em agentes.",
- "frase": "Agente escolhe ações e ambiente responde com novo estado e recompensa, num ciclo contínuo.",
+ "padrao": true,
+ "frase": "É o ciclo em que o agente escolhe uma ação e o ambiente responde com uma nova situação e uma recompensa, até o episódio acabar.",
+ "problema": "Uma equipe tem um simulador de corrida e quer que um programa aprenda a pilotar. Sem definir o que ele vê, o que pode fazer e o que ganha, não há de onde aprender.",
  "explicacao": [
-  "O agente é quem decide, e o ambiente é tudo o que ele não controla. A cada passo, o agente observa o estado, escolhe uma ação, e o ambiente devolve o próximo estado e uma recompensa. Esse ciclo se repete até o fim do episódio.",
-  "Na prática, o ambiente é implementado como uma interface padronizada, com reset e step. O processo é formalizado como um MDP, com estados, ações, dinâmica de transição, recompensa e fator de desconto gama. O agente vê apenas o que o ambiente decide mostrar."
+  "A história separa dois papéis. O agente é quem decide. O ambiente é tudo o que ele não controla: a pista, a física e até o próprio carro.",
+  "A cada passo há observação, ação, nova situação e recompensa. O agente tenta agir de modo a somar o máximo de recompensa ao longo do episódio, e não só no próximo passo.",
+  "Esse processo costuma ser descrito como um MDP, um modelo com estados, ações, regras de transição, recompensas e um fator de desconto para o futuro. Nele, o estado atual basta para prever o que pode vir.",
+  "Na prática, o agente muitas vezes vê só parte do estado, e o ambiente vira um programa com uma interface padrão. Assim dá para trocar a pista ou o agente sem reescrever o outro lado."
  ],
- "exemplo": "Em um jogo de corrida, o agente escolhe acelerar ou frear, e o ambiente devolve a nova posição do carro e a recompensa pelo progresso.",
+ "exemplo": {
+  "cena": "Num jogo de corrida, o agente pilota e decide a cada 0,1 segundo entre acelerar e frear.",
+  "passos": [
+   "O ambiente mostra a velocidade, 20 metros por segundo, e uma curva à frente.",
+   "O agente escolhe frear. Ele não move o carro, só pede a ação.",
+   "O ambiente calcula a física e devolve a nova velocidade, 18 metros por segundo, e a recompensa de 1,8 metro avançado.",
+   "O ciclo se repete. Se o carro sai da pista ou completa a volta, o episódio termina e outro começa."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O ciclo na corrida",
+   "nos": [
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "O piloto que aprende a escolher."
+    ],
+    [
+     "amb",
+     "passo",
+     "Ambiente",
+     "A pista, o carro e a física."
+    ],
+    [
+     "fim",
+     "fim",
+     "Fim",
+     "O episódio acaba e a corrida recomeça."
+    ]
+   ],
+   "fileiras": [
+    [
+     "agente"
+    ],
+    [
+     "amb"
+    ],
+    [
+     "fim"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "amb",
+     "agente",
+     "Informa a situação: 20 m/s e curva. No passo seguinte, 18 m/s e recompensa de 1,8 metro."
+    ],
+    [
+     "agente",
+     "amb",
+     "Pede para frear."
+    ],
+    [
+     "amb",
+     "fim",
+     "O carro saiu da pista ou completou a volta."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-obs": "é o que chega ao agente para decidir, como a velocidade e a curva",
+  "n-recomp": "diz se o que aconteceu foi bom, e com isso define o que o agente vai aprender",
+  "n-contr": "é o formato de código que liga agente e simulador"
+ },
+ "erros": [
+  "Achar que o agente controla o resultado da ação. Ele só a pede, e o ambiente decide o que acontece.",
+  "Começar pelo algoritmo antes de definir observação, ações e recompensa."
+ ],
+ "comecar": "Escreva em quatro linhas o que o agente observa, o que pode fazer, o que ganha e quando o episódio acaba. Depois pilote você mesmo só com essas informações.",
+ "desafio": {
+  "pergunta": "O ambiente mostra só a velocidade, sem a curva. O agente freia tarde ou cedo demais. Você mexe primeiro no algoritmo ou no ciclo?",
+  "resposta": "No ciclo. Com só a velocidade não há como saber quando a curva chega. Acrescente a distância até a curva à observação e treine de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

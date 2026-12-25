@@ -6,12 +6,22 @@
  "lugar": "Baseados em valor fica dentro de Aprendizado por reforço porque é uma das duas grandes famílias de métodos, ao lado dos baseados em política.",
  "patente": 3,
  "motivo": "Escolhem a ação pela nota que esperam dela. São uma das duas grandes famílias do reforço.",
- "frase": "Métodos que estimam o valor de cada ação e escolhem a de maior valor.",
+ "frase": "Métodos baseados em valor aprendem uma nota para cada ação em cada situação e agem escolhendo, quase sempre, a de maior nota.",
  "explicacao": [
-  "Os métodos baseados em valor aprendem uma função que diz quanto vale tomar uma ação em um estado. Com essa função, a política é implícita: basta escolher, em cada estado, a ação de maior valor, em geral com algum grau de exploração.",
-  "A base teórica é a equação de Bellman, que relaciona o valor de um estado ao valor dos estados seguintes. Quando a função é aproximada por uma rede, o aprendizado usa o erro de diferença temporal, que compara a estimativa atual com o alvo calculado pela recompensa e pelo próximo estado."
+  "O semáforo não recebeu regra de quando trocar. Ele guardou quanto espera ganhar, daqui para a frente, com cada ação em cada estado. A política, a regra de agir, fica implícita nas notas: basta pegar a maior, explorando um pouco.",
+  "As notas se apoiam na equação de Bellman: o valor de agora é a recompensa imediata mais o valor, descontado, do que vem depois. Por isso a troca que custa segundos hoje pode ganhar nota alta.",
+  "Para corrigir a nota se usa o erro de diferença temporal: o alvo, feito da recompensa e da estimativa do próximo estado, menos a estimativa atual. Quando há estados demais para uma tabela, uma rede calcula as notas.",
+  "Escolher a maior nota é fácil com poucas ações, como manter ou trocar. Com ação contínua, procurar o máximo vira um problema à parte, e os métodos baseados em política costumam ser mais diretos."
  ],
- "exemplo": "Um agente em um corredor estima que andar para a direita vale 10 e para a esquerda vale 2, e escolhe a direita.",
+ "exemplo": {
+  "cena": "Num cruzamento simulado, há 8 carros esperando ao norte e verde aberto no leste, onde restam 2. O controlador ganha um ponto por carro que passa. Números inventados para o exemplo.",
+  "passos": [
+   "Ele olha o estado: tamanho das duas filas e qual rua está com verde.",
+   "Consulta as notas aprendidas: manter o verde vale 12, trocar vale 20.",
+   "Troca, que tem a maior nota. Em uma pequena parte das vezes, sorteia a outra ação para testar.",
+   "Conta os carros que passaram, vê o novo estado e corrige a nota da ação que tomou."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +30,70 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um semáforo com tempo fixo segura o verde numa rua vazia enquanto a fila cresce na outra. Trocar custa segundos de amarelo, e o efeito da troca só aparece nos ciclos seguintes. Olhar apenas os carros de agora leva a escolhas ruins.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o semáforo decide e aprende",
+   "passos": [
+    [
+     "dado",
+     "Estado",
+     "filas e rua com verde"
+    ],
+    [
+     "dado",
+     "Notas aprendidas",
+     "manter 12, trocar 20"
+    ],
+    [
+     "decisao",
+     "Explorar desta vez?",
+     "quase sempre não: pega a maior"
+    ],
+    [
+     "passo",
+     "Troca o verde",
+     "conta os carros que passam"
+    ],
+    [
+     "fim",
+     "Corrige a nota",
+     "com o que aconteceu"
+    ]
+   ],
+   "volta": "Recomeça no novo estado."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Quanto vale cada ação neste estado",
+   "itens": [
+    [
+     "Manter o verde",
+     12
+    ],
+    [
+     "Trocar de rua",
+     20
+    ]
+   ],
+   "nota": "Notas inventadas para o exemplo."
+  }
+ ],
+ "partes": {
+  "n-ql": "o jeito de aprender as notas de cada ação passo a passo, sem precisar de um modelo do trânsito",
+  "n-fval": "a estimativa de quanto se espera ganhar a partir de um estado, que diz se a situação é boa antes do fim"
+ },
+ "erros": [
+  "Escolher sempre a maior nota desde o começo. Sem explorar, a ação mal avaliada por azar nunca é testada de novo.",
+  "Confundir a nota com a recompensa do momento. Ela inclui o que se espera ganhar depois.",
+  "Usar uma rede e esperar a mesma estabilidade da tabela. O alvo muda junto com a própria rede."
+ ],
+ "comecar": "Liste os estados e as ações. Se as ações forem poucas e os estados couberem numa tabela, teste Q-learning tabular numa simulação antes de pensar em rede.",
+ "desafio": {
+  "pergunta": "Agora o semáforo deve escolher a duração do verde, qualquer valor entre 5 e 60 segundos. Você mantém o método baseado em valor?",
+  "resposta": "Só se der para trocar o contínuo por poucas opções, como 10, 30 e 50 segundos, e comparar as notas. Se a duração exata importa, é melhor um método de política, que produz o número direto."
+ },
+ "padrao": true
 }

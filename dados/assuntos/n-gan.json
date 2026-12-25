@@ -6,12 +6,89 @@
  "lugar": "É uma arquitetura generativa, em que duas redes competem.",
  "patente": 2,
  "motivo": "Perdeu espaço para difusão na geração de imagem.",
- "frase": "Duas redes em disputa: uma cria exemplos falsos e a outra tenta descobrir.",
+ "padrao": true,
+ "frase": "Duas redes treinadas em disputa: o gerador cria exemplos falsos e o discriminador tenta separar os falsos dos reais.",
  "explicacao": [
-  "Na GAN, o gerador tenta criar exemplos falsos e o discriminador tenta separar os falsos dos reais. O treino é uma competição, e quando o discriminador não consegue distinguir, o gerador ficou bom.",
-  "O treino pode ser instável, por isso é difícil de ajustar. A técnica é usada em geração de imagem e em síntese de dados."
+  "O gerador transforma números sorteados num exemplo. O discriminador recebe exemplos reais e falsos e responde quais são quais. Cada um se ajusta para vencer o outro.",
+  "Depois do treino, só o gerador é usado, e cria cada exemplo numa única passada. O preço é um treino instável. Um problema comum é o colapso de modos: o gerador repete poucos tipos que enganam bem."
  ],
- "exemplo": "O gerador produz rostos que não existem, e o discriminador compara com fotos reais até não achar diferença.",
+ "exemplo": "Um jogo precisa de texturas de pedra novas e tem 5 mil fotos. No começo, o discriminador separa tudo. Com o treino, o gerador produz pedras que ele já confunde com as fotos.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A disputa nas texturas de pedra",
+   "nos": [
+    [
+     "ruido",
+     "dado",
+     "Sorteio",
+     "Números aleatórios. Cada sorteio vira uma textura diferente."
+    ],
+    [
+     "ger",
+     "passo",
+     "Gerador",
+     "Cria a textura falsa e aprende a enganar."
+    ],
+    [
+     "fotos",
+     "dado",
+     "Fotos",
+     "As 5 mil fotos reais de pedra."
+    ],
+    [
+     "disc",
+     "decisao",
+     "Discriminador",
+     "Julga se a imagem é real ou falsa."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ruido",
+     null
+    ],
+    [
+     "ger",
+     "fotos"
+    ],
+    [
+     "disc"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ruido",
+     "ger",
+     "Um sorteio entra no gerador."
+    ],
+    [
+     "ger",
+     "disc",
+     "A textura falsa vai para julgamento."
+    ],
+    [
+     "fotos",
+     "disc",
+     "Fotos reais também vão para julgamento.",
+     "dado"
+    ],
+    [
+     "disc",
+     "ger",
+     "O julgamento indica como ajustar o gerador."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o discriminador em 50% de acerto prova um bom gerador. Um discriminador fraco também fica assim.",
+  "Olhar só a qualidade de uma imagem e não conferir a variedade do conjunto."
+ ],
+ "desafio": {
+  "pergunta": "As pedras geradas parecem reais, mas quase todas são o mesmo granito cinza. As fotos têm muitos tipos. Você publica o gerador?",
+  "resposta": "Não. É colapso de modos. Meça a variedade, ajuste o treino ou troque de técnica antes de usar as texturas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

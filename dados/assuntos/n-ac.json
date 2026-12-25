@@ -6,12 +6,22 @@
  "lugar": "Actor-critic fica dentro de Baseados em política porque o ator é uma política, e o crítico entra para reduzir a variância desse método.",
  "patente": 3,
  "motivo": "Junta as duas famílias. Interessa a quem treina agentes de reforço.",
- "frase": "Ator escolhe ações e crítico estima valores para guiar e reduzir a variância.",
+ "frase": "Actor-critic junta duas partes: um ator, que escolhe as ações, e um crítico, que estima quanto vale cada situação e avalia a escolha.",
  "explicacao": [
-  "No actor-critic, o ator é a política que escolhe as ações, e o crítico é a função que estima o valor do estado. Os dois colaboram: o crítico dá o sinal de vantagem que orienta o ator, e o ator gera os dados que o crítico avalia.",
-  "Ator e crítico podem ter redes separadas ou compartilhar camadas, o que reduz o custo e melhora a generalização. No treino multiagente, o crítico pode ver o estado global, enquanto o ator usa apenas observações locais."
+  "O ator é a política; o crítico é uma função de valor. O erro positivo ou negativo serve de sinal de vantagem, isto é, quanto a ação foi melhor que o esperado, e chega sem esperar o fim da manobra.",
+  "Um depende do outro: o ator gera os dados que o crítico avalia, e o crítico orienta o ator. Isso reduz a variância do gradiente, mas um crítico ruim empurra o ator para o lado errado.",
+  "As duas redes podem ser separadas ou dividir camadas, o que poupa cálculo, mas faz os dois objetivos disputarem os mesmos pesos. Com vários agentes, o crítico pode ver o estado global no treino, e cada ator só o que ele observa."
  ],
- "exemplo": "O crítico avalia que a ação tomada rendeu mais do que o esperado, e o ator aumenta a chance dessa ação no futuro.",
+ "exemplo": {
+  "cena": "O robô está perto da vaga. O crítico dá a essa posição o valor 4. O ator gira o volante, o robô recebe 1 ponto e chega a uma posição de valor 5. Gama é 0,9. Números inventados para o exemplo.",
+  "passos": [
+   "O ator olha a posição e sorteia um movimento pela política atual.",
+   "O ambiente devolve a recompensa 1 e a nova posição.",
+   "O crítico calcula o erro: 1 + 0,9 × 5 - 4 = 1,5, melhor que o esperado.",
+   "O ator aumenta a chance daquele giro naquela posição.",
+   "O crítico sobe sua estimativa da posição anterior, rumo a 5,5."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +29,72 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um robô aprende a estacionar e só recebe nota no fim da manobra. Se deu errado, não sabe qual dos vinte movimentos foi o culpado. Esperar o fim e repartir a nota por todos torna o aprendizado lento e ruidoso.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem informa quem na manobra",
+   "nos": [
+    [
+     "ator",
+     "passo",
+     "Ator",
+     "A política: escolhe o movimento."
+    ],
+    [
+     "amb",
+     "passo",
+     "Vaga simulada",
+     "Recebe o movimento e devolve o resultado."
+    ],
+    [
+     "crit",
+     "passo",
+     "Crítico",
+     "Estima o valor de cada posição."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ator",
+     "amb"
+    ],
+    [
+     "crit"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ator",
+     "amb",
+     "Gira o volante."
+    ],
+    [
+     "amb",
+     "crit",
+     "Recompensa 1 e a nova posição, de valor 5.",
+     "dado"
+    ],
+    [
+     "crit",
+     "ator",
+     "Erro de 1,5: reforce esse giro."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-ppo": "a versão que limita quanto o ator muda a cada atualização, para o treino não desandar"
+ },
+ "erros": [
+  "Achar que o crítico escolhe a ação. Ele só avalia; quem age é o ator.",
+  "Confiar no sinal do crítico no começo do treino, quando ele ainda estima quase ao acaso."
+ ],
+ "comecar": "Treine num ambiente pequeno e acompanhe, além da recompensa, o erro do crítico. Se ele não cai, o sinal que chega ao ator não presta.",
+ "desafio": {
+  "pergunta": "O mesmo giro agora leva a uma posição de valor 2, com a mesma recompensa de 1. O que o ator faz?",
+  "resposta": "Reduz a chance desse giro: o erro é 1 + 0,9 × 2 - 4 = -1,2. Mesmo ganhando 1 ponto, a ação ficou abaixo do que o crítico esperava da posição."
+ },
+ "padrao": true
 }

@@ -3,15 +3,15 @@
  "nome": "Clipping da razão",
  "pai": "n-ppo",
  "ordem": 1,
- "lugar": "É a parte do PPO que impede mudanças grandes demais.",
+ "lugar": "É a parte do PPO que desestimula mudanças grandes demais.",
  "patente": 2,
- "motivo": "É a trava que impede o PPO de mudar demais num passo só. Vem pronta em quem o implementa.",
- "frase": "Corte na razão entre políticas nova e antiga, que impede atualizações grandes demais.",
+ "motivo": "É o freio que desestimula o PPO a mudar demais num passo só. Já vem pronto nas implementações.",
+ "frase": "Clipping da razão é o corte que tira do PPO o incentivo de afastar demais a política nova da antiga numa única atualização.",
  "explicacao": [
-  "O clipping limita a razão entre a probabilidade da ação na política nova e na antiga ao intervalo entre 1 menos épsilon e 1 mais épsilon. Quando a razão sai desse intervalo, o ganho do ajuste deixa de crescer, e o gradiente não empurra a política mais longe.",
-  "A perda final usa o mínimo entre a versão original e a cortada, o que torna o objetivo conservador. Com isso, mesmo com minibatches grandes, o agente aprende de forma incremental e segura, sem derrubar o progresso já feito."
+  "A razão é a probabilidade da ação na política nova dividida pela probabilidade na antiga. A vantagem diz se a ação foi melhor ou pior que o esperado. O objetivo multiplica as duas.",
+  "O PPO calcula esse produto com a razão original e com a razão presa entre 1 menos épsilon e 1 mais épsilon, e fica com o menor. O resultado é conservador: passado o limite na direção que já melhorava, o gradiente zera e para de empurrar."
  ],
- "exemplo": "Com épsilon 0,2, a razão é cortada entre 0,8 e 1,2, então uma ação não ganha de uma vez mais de 20 por cento de probabilidade.",
+ "exemplo": "Com épsilon 0,2, a ação passou de 20% para 50%: razão 2,5. Com vantagem 2, o produto original é 5 e o cortado é 1,2 × 2 = 2,4. Vale 2,4, e empurrar mais não rende nada.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,36 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quando o corte age, com épsilon 0,2",
+   "colunas": [
+    [
+     "Ação boa (vantagem +2)",
+     [
+      "razão 2,5: corta, para de subir",
+      "razão 0,4: não corta, puxa para cima"
+     ]
+    ],
+    [
+     "Ação ruim (vantagem -2)",
+     [
+      "razão 2,5: não corta, puxa para baixo",
+      "razão 0,4: corta, para de descer"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o corte é uma trava dura. Ele só tira o incentivo; várias épocas ou pesos compartilhados ainda podem levar a razão além.",
+  "Ler 1,2 como 20 pontos percentuais. É relativo: de 20% o limite fica em 24%."
+ ],
+ "desafio": {
+  "pergunta": "A mesma ação foi de 20% para 50%, mas a vantagem agora é -2. O corte zera o gradiente?",
+  "resposta": "Não. O original é 2,5 × -2 = -5 e o cortado é -2,4. O menor é -5, sem corte, e o gradiente puxa a probabilidade para baixo, corrigindo o exagero."
+ },
+ "padrao": true
 }

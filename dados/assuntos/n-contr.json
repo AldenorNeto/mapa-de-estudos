@@ -6,14 +6,82 @@
  "lugar": "É a forma padronizada de programar esse ciclo.",
  "patente": 3,
  "motivo": "É só a interface comum dos ambientes de treino.",
- "frase": "Interface padronizada entre agente e ambiente, com reset, step e espaços de observação e ação.",
+ "padrao": true,
+ "frase": "Interface padrão entre agente e ambiente, com as funções reset e step e a descrição do que se pode observar e fazer.",
  "explicacao": [
-  "O Gym é uma interface padrão que o ambiente implementa para conversar com o agente. Ele expõe reset, que começa um episódio, e step, que recebe uma ação e devolve observação, recompensa, sinal de término e informações extras.",
-  "O contrato é mais do que a função de recompensa. Inclui o formato da observação, o formato da ação, a semântica de step e reset, a consistência temporal e os limites do que é visível e acionável. Com isso, pode-se trocar o simulador, o mapa ou o agente sem reescrever o outro lado.",
-  "O agente não manipula o mundo diretamente. Ele pede uma ação, e o wrapper valida, aplica e devolve o resultado. O wrapper é o componente que implementa esse contrato sobre um simulador específico."
+  "A biblioteca Gym definiu esse formato, mantido hoje pela Gymnasium. O reset começa um episódio. O step recebe uma ação e devolve observação, recompensa, dois sinais de fim e informações extras.",
+  "O sinal terminated diz que a tarefa acabou. O truncated diz que o episódio foi cortado, por exemplo por tempo. Os espaços de observação e de ação descrevem o formato de cada um.",
+  "Quem decide o que o agente vê é o ambiente, a camada de código sobre o simulador. Trocar o agente não exige reescrevê-lo."
  ],
- "exemplo": "Em um simulador de física, o wrapper avança alguns passos da física, lê o estado global e devolve ao agente apenas a observação parcial.",
- "valeConferir": "O texto atribui ao Gym o mascaramento do que o agente vê, mas em outro ponto diz que o Gym só fornece o contêiner e que o ambiente decide a visão parcial, então a atribuição fica ambígua.",
+ "exemplo": "Num carrinho que equilibra uma haste, o agente pede para empurrar à esquerda. O ambiente avança a física, lê o estado e devolve só o ângulo e a posição, sem as velocidades.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um step no carrinho com haste",
+   "nos": [
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "Pede uma ação e recebe o resultado."
+    ],
+    [
+     "amb",
+     "passo",
+     "Ambiente",
+     "Cumpre o contrato e escolhe o que mostrar."
+    ],
+    [
+     "sim",
+     "dado",
+     "Simulador",
+     "Guarda o estado completo da física."
+    ]
+   ],
+   "fileiras": [
+    [
+     "agente"
+    ],
+    [
+     "amb"
+    ],
+    [
+     "sim"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "agente",
+     "amb",
+     "step: empurrar à esquerda."
+    ],
+    [
+     "amb",
+     "sim",
+     "Valida a ação e avança a física."
+    ],
+    [
+     "sim",
+     "amb",
+     "Estado completo, com velocidades.",
+     "dado"
+    ],
+    [
+     "amb",
+     "agente",
+     "Ângulo, posição, recompensa e sinais de fim."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o padrão garante um bom ambiente. Ele fixa o formato, não a qualidade da recompensa nem da observação.",
+  "Marcar o corte por tempo como fim de tarefa. O algoritmo passa a supor que não viria mais nada depois."
+ ],
+ "desafio": {
+  "pergunta": "A haste segue em pé, mas o episódio para no limite de 500 passos. O step deve marcar terminated ou truncated?",
+  "resposta": "truncated. A tarefa não fracassou, só foi cortada, e o algoritmo ainda deve considerar o valor que viria depois."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,13 @@
  "lugar": "GAE fica dentro de PPO porque é o método que o PPO usa para estimar a vantagem que alimenta a função objetivo.",
  "patente": 2,
  "motivo": "Equilibra confiar na previsão ou no que de fato aconteceu. É um número a ajustar dentro do PPO.",
- "frase": "Estimativa de vantagem que soma erros de diferença temporal ponderados por um fator lambda.",
+ "frase": "GAE é uma forma de estimar quanto uma ação foi melhor que o esperado, misturando a previsão do crítico com as recompensas observadas.",
  "explicacao": [
-  "A vantagem mede quão melhor foi uma ação em relação ao esperado para aquele estado. O GAE, ou Generalized Advantage Estimation, calcula essa vantagem como uma soma de erros de diferença temporal, cada um multiplicado por gama vezes lambda elevado ao número de passos.",
-  "O parâmetro lambda controla o equilíbrio entre viés e variância: lambda perto de zero confia mais no valor estimado, e lambda perto de um confia mais nas recompensas observadas. Como esse equilíbrio funciona bem, o GAE é praticamente o padrão em PPO."
+  "Essa diferença se chama vantagem. A cada passo dá para medir o erro de diferença temporal: recompensa, mais gama vezes o valor do próximo estado, menos o valor do atual. O crítico é quem estima esses valores.",
+  "O GAE (Generalized Advantage Estimation) soma o erro do passo com os erros seguintes, cada um multiplicado por gama vezes lambda elevado à distância.",
+  "Lambda regula o equilíbrio. Perto de 0, confia no crítico: pouca variância, mas viés se ele errar. Perto de 1, confia nas recompensas observadas: menos viés e mais ruído. No PPO é comum usar 0,95."
  ],
- "exemplo": "Se a recompensa de um passo foi 1 e o valor do próximo estado é 0,5 maior que o atual, o erro de diferença temporal é positivo e a ação tende a ser reforçada.",
+ "exemplo": "Três passos têm erros 1, 0 e 2, com gama 0,9. Com lambda 0,5 cada passo pesa 0,45 do anterior: 1 + 0,45 × 0 + 0,2025 × 2 = 1,405. Positivo, a primeira ação é reforçada.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,32 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Vantagem da primeira ação conforme lambda",
+   "itens": [
+    [
+     "lambda 0",
+     1
+    ],
+    [
+     "lambda 0,5",
+     1.405
+    ],
+    [
+     "lambda 1",
+     2.62
+    ]
+   ],
+   "max": 3,
+   "nota": "Erros 1, 0 e 2 e gama 0,9. Com lambda 1: 1 + 0,81 × 2 = 2,62."
+  }
+ ],
+ "desafio": {
+  "pergunta": "No começo do treino o crítico ainda erra muito. Nos três passos do exemplo, você puxa lambda para 0 ou para 1?",
+  "resposta": "Para perto de 1, sem exagerar: assim o erro de 2, visto dois passos depois, pesa quase inteiro e depende menos do crítico ruim. O preço é mais variância entre coletas."
+ },
+ "padrao": true
 }

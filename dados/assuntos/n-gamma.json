@@ -14,6 +14,31 @@
  ],
  "exemplo": "Um agente sobrevive a um ciclo de 170 passos e ganha 1,5 no fim. Com gamma 0,995, esse ganho ainda pesa 43% no começo do ciclo; com 0,99, pesa 18%, e o agente não se prepara cedo. Contas: 0,995 elevado a 170 dá 0,43; 0,99 elevado a 170 dá 0,18.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quanto ainda pesa um ganho distante",
+   "colunas": [
+    [
+     "gamma 0,99",
+     [
+      "50 passos depois: 61%",
+      "170 passos depois: 18%",
+      "500 passos depois: 0,7%"
+     ]
+    ],
+    [
+     "gamma 0,995",
+     [
+      "50 passos depois: 78%",
+      "170 passos depois: 43%",
+      "500 passos depois: 8%"
+     ]
+    ]
+   ],
+   "nota": "Cada valor é gamma elevado ao número de passos, arredondado."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

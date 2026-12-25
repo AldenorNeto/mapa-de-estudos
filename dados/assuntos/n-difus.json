@@ -6,12 +6,44 @@
  "lugar": "É uma arquitetura generativa, que cria a partir de ruído.",
  "patente": 2,
  "motivo": "É a base de muitos geradores de imagem, fora do foco em agentes.",
- "frase": "Modelos que geram dados removendo ruído passo a passo, a partir de ruído puro.",
+ "padrao": true,
+ "frase": "Modelos que geram dados removendo ruído passo a passo, começando de ruído puro.",
  "explicacao": [
-  "O processo tem duas direções. No sentido direto, ruído é adicionado aos dados de forma progressiva até virar quase ruído puro. No sentido reverso, a rede aprende a remover um pouco de ruído de cada vez, até reconstruir um dado realista.",
-  "Como cada passo é pequeno, o resultado tende a ser coerente e diverso, e o modelo aprende uma distribuição, não um único exemplo. A desvantagem é que gerar exige muitos passos, o que custa tempo de inferência."
+  "O processo tem duas direções. Na direta, usada no treino, ruído é somado aos dados aos poucos até quase nada sobrar. Na reversa, a rede desfaz um pouco de ruído de cada vez.",
+  "Como cada passo é pequeno, o resultado tende a ser coerente e variado. O custo é rodar a rede muitas vezes por imagem. Amostradores mais novos cortam passos, e cortar demais piora a qualidade."
  ],
- "exemplo": "Partindo de uma imagem só de chuvisco, o modelo tira um pouco de ruído a cada passo e, após algumas dezenas de passos, surge uma imagem nítida.",
+ "exemplo": "Um app cria cartazes a partir de chuvisco. Cada passo leva 0,2 segundo. Com 50 passos, são 10 segundos por cartaz. Com 20 passos, são 4 segundos.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tempo por cartaz conforme os passos",
+   "unidade": " s",
+   "max": 200,
+   "itens": [
+    [
+     "20 passos",
+     4
+    ],
+    [
+     "50 passos",
+     10
+    ],
+    [
+     "1000 passos",
+     200
+    ]
+   ],
+   "nota": "Número inventado de 0,2 s por passo: 20 x 0,2 = 4; 50 x 0,2 = 10; 1000 x 0,2 = 200."
+  }
+ ],
+ "erros": [
+  "Achar que o modelo guarda uma imagem escondida no ruído. Ele aprendeu a distribuição e cria uma nova.",
+  "Cortar passos sem comparar as imagens antes e depois."
+ ],
+ "desafio": {
+  "pergunta": "O app de cartazes precisa responder em até 5 segundos, sem trocar a máquina. Quantos passos você usa e o que confere?",
+  "resposta": "No máximo 25, pois 25 x 0,2 = 5. Comece com 20, que dá 4 segundos, e compare a qualidade com os de 50 passos nos mesmos pedidos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

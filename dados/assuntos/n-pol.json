@@ -6,12 +6,21 @@
  "lugar": "Baseados em política fica dentro de Aprendizado por reforço porque é a segunda grande família, que trata a própria política como alvo.",
  "patente": 3,
  "motivo": "Ajustam direto a chance de cada ação, em vez de dar notas. É a família de onde vem o PPO.",
- "frase": "Métodos que ajustam diretamente a política, a distribuição de ações do agente, por gradiente.",
+ "frase": "Métodos baseados em política ajustam diretamente a regra que escolhe as ações, aumentando a chance das que deram bom resultado.",
  "explicacao": [
-  "Em vez de estimar valores, os métodos de política otimizam diretamente a política, uma função que dá a probabilidade de cada ação dado o estado. O ajuste segue o gradiente do retorno esperado, aumentando a chance de ações que deram bons resultados.",
-  "A vantagem é lidar bem com ações contínuas e com políticas estocásticas. A desvantagem é a variância alta do gradiente, que se reduz com um crítico que estima o valor, como no actor-critic. O PPO é o representante mais usado desse grupo."
+  "A política é uma função que dá a probabilidade de cada ação em cada estado. Nenhuma nota por ação é necessária: o ajuste segue o gradiente do retorno esperado, a soma de recompensas que se quer aumentar.",
+  "Por produzir uma distribuição, ela lida bem com ação contínua, como o ângulo, e pode ser estocástica, isto é, agir por sorteio, o que já traz exploração.",
+  "O preço é a variância: a mesma ação parece boa numa rodada e ruim em outra. Comparar com uma linha de base ajuda, e um crítico ajuda mais. O PPO, um dos métodos mais usados dessa família, ainda limita o tamanho de cada mudança."
  ],
- "exemplo": "Um agente de navegação aumenta a probabilidade de virar à esquerda quando essa escolha levou a melhores retornos.",
+ "exemplo": {
+  "cena": "Antes da curva, a política sorteia o ângulo em torno de 10 graus à esquerda. O carro ganha mais pontos quanto mais longe vai sem sair da pista. Números inventados para o exemplo.",
+  "passos": [
+   "A política recebe a posição do carro e sorteia um ângulo perto de 10 graus.",
+   "Numa tentativa de 15 graus, o carro completa a curva; numa de 5 graus, sai da pista.",
+   "O ajuste puxa o centro do sorteio para os ângulos que renderam mais que a média.",
+   "Depois de muitas rodadas, o sorteio se concentra perto do ângulo que faz a curva."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +28,53 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um carro de brinquedo precisa fazer uma curva, e o volante aceita qualquer ângulo. Dar uma nota a cada ângulo possível e procurar a maior não é prático. Falta um jeito de o próprio modelo dizer qual ângulo tentar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que puxa o ângulo do volante",
+   "colunas": [
+    [
+     "REINFORCE",
+     [
+      "retorno do episódio inteiro",
+      "espera a tentativa acabar",
+      "muito ruído"
+     ]
+    ],
+    [
+     "Actor-critic",
+     [
+      "vantagem dada por um crítico",
+      "pode ajustar antes do fim",
+      "menos ruído, mas o crítico erra"
+     ]
+    ],
+    [
+     "PPO",
+     [
+      "vantagem com corte da razão",
+      "reusa o lote em poucas épocas",
+      "muda pouco por rodada"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-ac": "acrescenta um crítico que avalia cada passo e reduz o ruído do ajuste",
+  "n-gauss": "a forma da política para o volante: média e espalhamento de um sorteio de ângulos",
+  "n-reinf": "o ponto de partida: joga a tentativa inteira e reforça as ações conforme o retorno"
+ },
+ "erros": [
+  "Zerar o sorteio cedo demais. Sem variar o ângulo, o carro não descobre curvas melhores.",
+  "Julgar uma ação por uma única tentativa boa. O resultado pode ter sido sorte."
+ ],
+ "comecar": "Implemente REINFORCE com linha de base num ambiente pequeno para ver a variância. Depois compare com um PPO pronto no mesmo ambiente.",
+ "desafio": {
+  "pergunta": "O volante do carro passa a ter só três posições: esquerda, reto e direita. A política ainda deve sortear um ângulo?",
+  "resposta": "Não. A política passa a dar uma probabilidade para cada uma das três posições e sorteia entre elas. O ajuste é o mesmo, e um método baseado em valor também vira boa opção."
+ },
+ "padrao": true
 }

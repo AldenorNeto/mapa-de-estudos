@@ -9,7 +9,7 @@
  "frase": "Política gaussiana é uma política que escolhe ações contínuas sorteando de uma distribuição normal, com média e desvio aprendidos pela rede.",
  "explicacao": [
   "Quando a ação é um número real, como a força de um motor, a rede não devolve um valor fixo. Ela devolve dois números: a média, que é a intenção, e o espalhamento. Depois, a ação é sorteada dessa normal.",
-  "A rede produz o logaritmo do desvio, chamado log_std, e não o desvio direto. O desvio precisa ser positivo, e a exponencial garante isso para qualquer número que a rede produza.",
+  "A rede produz o logaritmo do desvio, chamado log_std, e não o desvio direto. O desvio precisa ser positivo, e a exponencial garante isso para qualquer número que a rede produza. Em muitas implementações, o log_std é um número aprendido à parte, igual para todos os estados.",
   "O sorteio é o que dá exploração. Se a ação fosse sempre a média, o agente nunca testaria algo diferente. Um desvio grande demais, porém, faz ações quase aleatórias. Por isso muitos projetos limitam log_std a uma faixa."
  ],
  "exemplo": "Uma rede devolve média 0,72 e log_std -0,8 para a força de um motor. O desvio é exp(-0,8), que dá 0,449. A ação sorteada pode ser 0,68. Com log_std -2,0, o desvio fica perto de 0,135 e as ações caem quase sempre perto de 0,72. Números inventados para o exemplo.",
@@ -25,5 +25,71 @@
  "erros": [
   "Achar que a ação sorteada fica sempre entre -1 e 1. A normal não tem limite; a faixa vem de um recorte ou de uma função depois do sorteio.",
   "Confundir log_std com desvio. A rede produz o logaritmo, e o desvio vem da exponencial."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Os dois números que viram uma ação",
+   "nos": [
+    [
+     "rede",
+     "passo",
+     "Rede",
+     "Recebe o estado e devolve média e log_std."
+    ],
+    [
+     "media",
+     "dado",
+     "Média 0,72",
+     "A intenção para a força do motor."
+    ],
+    [
+     "desvio",
+     "dado",
+     "Desvio 0,449",
+     "O espalhamento, obtido pela exponencial de log_std."
+    ],
+    [
+     "acao",
+     "fim",
+     "Ação 0,68",
+     "A força sorteada da normal."
+    ]
+   ],
+   "fileiras": [
+    [
+     "rede"
+    ],
+    [
+     "media",
+     "desvio"
+    ],
+    [
+     "acao"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "rede",
+     "media",
+     "Sai direto da rede."
+    ],
+    [
+     "rede",
+     "desvio",
+     "A rede dá log_std -0,8, e a exponencial dá 0,449."
+    ],
+    [
+     "media",
+     "acao",
+     "Centro do sorteio."
+    ],
+    [
+     "desvio",
+     "acao",
+     "Largura do sorteio."
+    ]
+   ]
+  }
  ]
 }

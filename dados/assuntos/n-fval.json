@@ -6,13 +6,60 @@
  "lugar": "Fica dentro de Baseados em valor porque define o que esses métodos estimam. Os outros assuntos desse grupo usam essa estimativa para escolher ações.",
  "patente": 4,
  "motivo": "Muitos métodos de aprendizado por reforço usam uma estimativa de valor, e ela é a base para comparar estados.",
+ "padrao": true,
  "frase": "Função de valor diz quanto vale estar em cada estado, isto é, quanta recompensa futura se espera a partir dele.",
+ "problema": "Um personagem de jogo escolhe entre duas portas. A vermelha paga 2 pontos na hora. A azul não paga nada agora. Quem olha só o próximo ponto escolhe a vermelha e nunca chega ao tesouro.",
  "explicacao": [
-  "Em aprendizado por reforço, a recompensa nem sempre aparece logo. Um estado pode levar a boas recompensas só depois de vários passos. A função V(s) resume isso em um número por estado. Com ela, o agente sabe se estar num lugar é bom ou ruim, sem esperar o fim.",
-  "Há três formas de guardar essa função. Pode ser uma tabela, com um número escrito para cada estado. Pode ser uma soma ponderada de features. Ou pode ser uma rede neural, que calcula o valor a cada consulta. As duas últimas generalizam, mas erram quando as features ou a rede são mal escolhidas.",
-  "Para calcular o valor há dois caminhos: a diferença temporal, que aprende com a experiência, e a iteração de valor, que varre os estados e exige o modelo do ambiente. A aproximação trata de outra parte: como representar o valor quando a tabela não cabe."
+  "A história mostra que a recompensa pode demorar, e a função V(s) resume esse futuro num número por estado. O agente compara os lugares sem precisar esperar o fim.",
+  "O número não é propriedade fixa do lugar. Se o personagem sempre fosse pela vermelha, a entrada valeria 2. O valor depende da política, a regra que escolhe as ações, e de como o ambiente responde.",
+  "Há dois caminhos comuns para calcular: aprender com a experiência, pela diferença temporal, ou varrer os estados com um modelo conhecido do ambiente, pela iteração de valor. Para escolher a ação só com V, é preciso saber aonde cada uma leva.",
+  "Falta guardar os números. Com poucos estados, uma tabela basta. Com muitos, usa-se uma soma ponderada de features, que são medidas do estado, ou uma rede neural. As duas generalizam, e erram se forem mal escolhidas."
  ],
- "exemplo": "Um robô de entrega anda por 3 corredores. Estar perto do carregador tem valor alto, porque a bateria dura mais. Estar longe tem valor baixo. A função de valor guarda esses números, e o robô escolhe a ação que leva ao estado de maior valor. Números inventados para ilustrar.",
+ "exemplo": {
+  "cena": "Atrás da porta azul há um corredor, uma antessala e um tesouro de 10 pontos. O desconto é 0,9: cada passo de espera multiplica o valor por 0,9.",
+  "passos": [
+   "Na antessala, o tesouro está a uma ação: o valor é 10.",
+   "No corredor, falta um passo a mais: 0,9 x 10 = 9.",
+   "Na entrada, pela porta azul: 0,9 x 9 = 8,1. A porta vermelha paga 2 e encerra.",
+   "Como 8,1 é maior que 2, o personagem vai pela azul e o valor da entrada é 8,1."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto vale cada lugar no caminho azul",
+   "max": 10,
+   "itens": [
+    [
+     "Antessala",
+     10
+    ],
+    [
+     "Corredor",
+     9
+    ],
+    [
+     "Entrada",
+     8.1
+    ]
+   ],
+   "nota": "Números inventados. Desconto 0,9: 0,9 x 10 = 9 e 0,9 x 9 = 8,1."
+  }
+ ],
+ "partes": {
+  "n-td": "aprende o valor andando pelo jogo, corrigindo cada estimativa com a seguinte",
+  "n-iter": "calcula os valores varrendo todos os estados quando as regras do jogo são conhecidas",
+  "n-aprox": "guarda o valor numa função quando há estados demais para uma tabela"
+ },
+ "erros": [
+  "Achar que o valor é uma propriedade fixa do estado. Ele depende da política, da dinâmica e da representação escolhida.",
+  "Confundir valor com recompensa imediata. O valor soma o que se espera depois."
+ ],
+ "comecar": "Num problema pequeno, desenhe os estados e calcule os valores de trás para a frente, à mão. Isso mostra se o desconto escolhido leva ao comportamento desejado.",
+ "desafio": {
+  "pergunta": "No mesmo jogo, o desconto cai para 0,4. O personagem ainda escolhe a porta azul?",
+  "resposta": "Não. Pela azul, a entrada vale 0,4 x 0,4 x 10 = 1,6, menos que os 2 da vermelha. Se o tesouro importa, o desconto precisa ser maior."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -21,9 +68,5 @@
    27
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Achar que o valor é uma propriedade fixa do estado. Ele depende da política, da dinâmica e da representação escolhida.",
-  "Confundir valor com recompensa imediata. O valor soma o que se espera depois."
- ]
+ }
 }

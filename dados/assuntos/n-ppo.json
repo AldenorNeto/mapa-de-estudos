@@ -6,13 +6,21 @@
  "lugar": "É um método actor-critic: tem uma política que age e um crítico que avalia.",
  "patente": 3,
  "motivo": "Fica em manutenção: é bom conhecer, mas não puxa o trabalho com agentes de LLM.",
- "frase": "Método on-policy que limita a mudança da política em cada atualização, dando estabilidade ao treino.",
+ "frase": "PPO é um método de aprendizado por reforço que melhora a política aos poucos, desencorajando que uma única atualização a mude demais.",
  "explicacao": [
-  "O Proximal Policy Optimization, ou PPO, é um método de policy gradient on-policy, com uma função objetivo cortada para dar estabilidade. Ele coleta dados com a política atual, calcula vantagens e otimiza a política por algumas épocas sobre o mesmo lote.",
-  "A ideia central é impedir atualizações grandes. A razão entre a probabilidade nova e a antiga é cortada num intervalo, por exemplo entre 0,8 e 1,2, e o mínimo entre as versões cortada e não cortada define a perda. Assim a política muda pouco por vez e não destrói o que já aprendeu.",
-  "O PPO escala para ambientes distribuídos com muitos workers, como na infraestrutura Rapid, usada em treinos de grande porte."
+  "PPO, de Proximal Policy Optimization, é um método de gradiente de política on-policy: aprende com dados da própria política. Ele é um ator-crítico, em que o ator escolhe e o crítico avalia.",
+  "Para aproveitar o lote caro, ele treina várias vezes sobre os mesmos dados. Isso é arriscado, porque a política se afasta de quem coletou. A resposta é o corte da razão entre a probabilidade nova e a antiga, por exemplo entre 0,8 e 1,2.",
+  "O corte não proíbe mudar, só deixa de premiar a mudança além da faixa. Um bônus de entropia mantém alguma exploração. A coleta se espalha bem por muitos trabalhadores em paralelo, o que permite treinos grandes, como na infraestrutura Rapid."
  ],
- "exemplo": "Se uma ação ficou dez vezes mais provável que antes, o PPO corta a razão em 1,2 e impede que esse passo domine o ajuste.",
+ "exemplo": {
+  "cena": "São 16 cópias do robô em simulação. Cada uma dá 128 passos com a política atual, o que soma 2048 transições. Números inventados para o exemplo.",
+  "passos": [
+   "As cópias coletam estados, ações e recompensas, e o sistema guarda a probabilidade de cada ação.",
+   "O crítico estima valores, e o GAE calcula quanto cada ação foi melhor que o esperado.",
+   "A rede treina 4 épocas em mini-lotes de 256, o que dá 32 atualizações, com o corte da razão.",
+   "O lote é descartado e uma nova coleta começa com a política atualizada."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -21,5 +29,56 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um robô de quatro patas em simulação já anda alguns metros. Uma atualização exagerada, puxada por poucas tentativas de sorte, muda o jeito de andar e ele passa a cair. Como os próximos dados vêm dessa política ruim, recuperar é difícil.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma rodada do PPO no robô",
+   "passos": [
+    [
+     "passo",
+     "Coleta",
+     "16 cópias, 128 passos cada"
+    ],
+    [
+     "dado",
+     "Lote de 2048",
+     "transições e probabilidades"
+    ],
+    [
+     "passo",
+     "Calcula vantagens",
+     "crítico e GAE"
+    ],
+    [
+     "passo",
+     "Treina 4 épocas",
+     "32 atualizações com corte"
+    ],
+    [
+     "fim",
+     "Descarta o lote",
+     "a política mudou"
+    ]
+   ],
+   "volta": "Nova coleta com a política atualizada."
+  }
+ ],
+ "partes": {
+  "n-clip": "o freio: tira o incentivo de levar a probabilidade de uma ação para muito longe da anterior",
+  "n-gae": "diz quais ações do lote reforçar, equilibrando a previsão do crítico e o que aconteceu",
+  "n-entb": "mantém o robô testando movimentos variados, para não se fechar cedo num passo ruim",
+  "n-roll": "a coleta que alimenta cada rodada e é descartada depois do treino"
+ },
+ "erros": [
+  "Aumentar muito o número de épocas para economizar simulação. A política se afasta dos dados e o treino piora.",
+  "Achar que o corte garante estabilidade sozinho. Taxa de aprendizado, lote e escala das recompensas também contam."
+ ],
+ "comecar": "Use uma implementação pronta de PPO num ambiente simples, com épsilon 0,2. Acompanhe recompensa, entropia e a fração de razões cortadas antes de mexer no resto.",
+ "desafio": {
+  "pergunta": "Para gastar menos simulação, alguém propõe subir de 4 para 40 épocas sobre as mesmas 2048 transições do robô. Você aceita?",
+  "resposta": "Não de uma vez. Seriam 320 atualizações sobre dados de uma política cada vez mais distante. Teste poucas épocas a mais, olhando quanto a política mudou, ou colete um lote novo."
+ },
+ "padrao": true
 }

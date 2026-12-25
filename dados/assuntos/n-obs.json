@@ -6,12 +6,104 @@
  "lugar": "É a parte do ciclo que o agente recebe para decidir.",
  "patente": 3,
  "motivo": "É o pedaço do mundo que o agente enxerga. Lembra o contexto de um agente com LLM.",
- "frase": "Parte do estado que o agente percebe, muitas vezes parcial e com ruído.",
+ "padrao": true,
+ "frase": "Observação é a parte do estado do ambiente que o agente percebe para decidir, muitas vezes incompleta e com ruído.",
+ "problema": "Um agente treina num labirinto com duas bifurcações de aparência igual. Numa a saída fica à esquerda, na outra à direita. Ele erra uma das duas sempre, por mais que treine.",
  "explicacao": [
-  "A observação é a representação do ambiente que chega ao agente. Ela pode ser um vetor contínuo, um valor discreto, uma imagem ou uma sequência de frames empilhados. O PPO não exige que a observação seja completa, mas ruído aumenta a variância do aprendizado.",
-  "Quando o ambiente é parcialmente observável, o agente não vê tudo e por isso precisa de memória. Na prática, a observação é filtrada pelo ambiente, com campo de visão limitado, sensores e mascaramento de entidades escondidas. No caso multiagente, o agente vê o local, e o estado global fica disponível apenas para o crítico."
+  "A história mostra que o agente não decide sobre o estado do mundo, e sim sobre o que chega até ele. O ambiente filtra o estado: campo de visão limitado, sensores com ruído e coisas escondidas que são mascaradas, ou seja, deixadas de fora.",
+  "Essa entrada pode ter vários formatos: um vetor de números, um valor discreto, uma imagem ou vários quadros empilhados. Empilhar quadros mostra movimento, que uma foto sozinha não mostra.",
+  "Quando falta informação que muda a melhor ação, a saída é memória ou uma entrada mais rica. Algoritmos como o PPO rodam com observação incompleta, mas ruído e lacunas deixam o aprendizado mais instável.",
+  "Com vários agentes, cada um vê só o seu entorno. Em muitos métodos, o crítico, a rede que avalia as jogadas durante o treino, recebe o estado global. Na hora de agir, o agente fica só com o local."
  ],
- "exemplo": "Um agente em um labirinto vê apenas os cômodos vizinhos, e não o mapa completo.",
+ "exemplo": {
+  "cena": "O agente vê apenas os cômodos vizinhos, nunca o mapa completo do labirinto.",
+  "passos": [
+   "Nas duas bifurcações, a entrada da rede é idêntica. Para a política, a regra que escolhe a ação, são a mesma situação.",
+   "A equipe confere o que o ambiente mostra e percebe que falta saber por onde o agente veio.",
+   "Ela dá à rede uma memória dos cômodos anteriores. Agora os dois históricos são diferentes.",
+   "O agente aprende a virar à esquerda em uma e à direita na outra."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem vê o quê no labirinto",
+   "nos": [
+    [
+     "estado",
+     "dado",
+     "Estado",
+     "O labirinto inteiro, com a posição do agente."
+    ],
+    [
+     "obs",
+     "dado",
+     "Observação",
+     "Só os cômodos vizinhos."
+    ],
+    [
+     "critico",
+     "passo",
+     "Crítico",
+     "Avalia as jogadas e só existe no treino."
+    ],
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "Escolhe para onde andar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "estado"
+    ],
+    [
+     "obs",
+     "critico"
+    ],
+    [
+     "agente"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "estado",
+     "obs",
+     "O ambiente recorta os cômodos vizinhos."
+    ],
+    [
+     "estado",
+     "critico",
+     "O mapa inteiro, apenas durante o treino.",
+     "dado"
+    ],
+    [
+     "obs",
+     "agente",
+     "O agente decide só com os vizinhos."
+    ],
+    [
+     "critico",
+     "agente",
+     "A avaliação ajusta a política."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-pomdp": "trata do que falta na observação e de como lembrar ou estimar o que não aparece",
+  "n-sensor": "decide o formato em que a medida do sensor entra na rede, o que muda custo e arquitetura"
+ },
+ "erros": [
+  "Trocar de algoritmo quando o problema é que a observação não distingue duas situações.",
+  "Dar ao agente no treino uma informação que ele não terá quando for usado."
+ ],
+ "comecar": "Liste o que a melhor ação precisa saber e marque o que a observação entrega. Para cada falta, decida entre acrescentar um sinal ou guardar memória.",
+ "desafio": {
+  "pergunta": "No mesmo labirinto, cada bifurcação ganha uma placa de cor diferente, que o agente enxerga. A memória ainda é necessária para essa escolha?",
+  "resposta": "Não para essa escolha. A cor já separa as duas situações na própria observação. Uma memória só se justifica se restar outra ambiguidade."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
