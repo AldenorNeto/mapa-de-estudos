@@ -6,12 +6,70 @@
  "lugar": "É uma área da computação, a que produz imagens a partir de dados.",
  "patente": 2,
  "motivo": "Transformar cenas em imagens é uma carreira própria, com matemática e ferramentas próprias.",
- "frase": "Como transformar descrições de cenas em imagens.",
+ "padrao": true,
+ "frase": "Computação gráfica é a área que transforma descrições de formas, como pontos, triângulos e cores, nas imagens que aparecem na tela.",
+ "problema": "Um exame de tomografia entrega uma pilha de números, um para cada ponto de dentro do corpo. O médico quer ver o osso e girá-lo na tela, mas a placa de vídeo desenha triângulos, não uma pilha de números.",
  "explicacao": [
-  "A computação gráfica estuda como representar formas e transformá-las em imagem. Um objeto 3D começa como dados: pontos, triângulos e cores.",
-  "Duas partes aparecem nas suas anotações: criar a malha de triângulos e levar essa malha até os pixels da tela."
+  "A história mostra duas perguntas separadas. A primeira é como representar a forma. Aqui ela começa como volume, valores espalhados no espaço, e vira malha, uma casca feita de triângulos. Muitos objetos, como os de um filme de animação, já nascem como malha.",
+  "A segunda é como chegar da forma à imagem. O pipeline gráfico é a sequência de etapas da placa de vídeo. Ele posiciona os vértices para o ângulo da câmera, forma os triângulos e calcula a cor dos pixels que cada um cobre.",
+  "Separar as duas economiza trabalho. Construir a malha é caro e só precisa ser refeito quando a forma muda. Desenhar acontece de novo a cada quadro, muitas vezes por segundo. Outro caminho para a imagem, o ray tracing, segue raios a partir da câmera e costuma custar mais."
  ],
- "exemplo": "Um filme de animação calcula, para cada quadro, a cor de milhões de pixels.",
+ "exemplo": {
+  "cena": "Um programa de visualização recebe a tomografia de um joelho e precisa mostrar o osso em 3D, girando quando o médico arrasta o mouse.",
+  "passos": [
+   "O programa escolhe um valor de corte: ponto acima dele é osso, ponto abaixo não é.",
+   "Marching cubes percorre os valores e gera os triângulos que formam a superfície do osso.",
+   "O pipeline gráfico leva os triângulos até os pixels, com a cor e a sombra de cada um.",
+   "Quando o médico gira o joelho, só o pipeline roda de novo, porque a malha continua a mesma."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do exame até o osso na tela",
+   "passos": [
+    [
+     "dado",
+     "Tomografia",
+     "um número em cada ponto do joelho"
+    ],
+    [
+     "passo",
+     "Marching cubes",
+     "separa o que é osso e gera a casca"
+    ],
+    [
+     "dado",
+     "Malha",
+     "triângulos que formam o osso"
+    ],
+    [
+     "passo",
+     "Pipeline gráfico",
+     "projeta, preenche e colore"
+    ],
+    [
+     "fim",
+     "Imagem",
+     "pixels do osso na tela"
+    ]
+   ],
+   "volta": "Ao girar, recomeça no pipeline com a mesma malha."
+  }
+ ],
+ "partes": {
+  "w-gpipe": "leva os triângulos do osso até os pixels, de novo a cada quadro",
+  "m-march": "constrói a malha do osso a partir dos valores do exame, antes de desenhar"
+ },
+ "erros": [
+  "Achar que a placa de vídeo desenha qualquer dado: volumes e fórmulas costumam precisar virar triângulos ou passar por código próprio.",
+  "Refazer a malha a cada giro da câmera, quando a forma do objeto não mudou."
+ ],
+ "comecar": "Desenhe um único triângulo colorido na tela e depois gire-o. Isso faz você passar por todas as etapas antes de lidar com modelos grandes.",
+ "desafio": {
+  "pergunta": "Agora o médico quer ver a pele do mesmo joelho, e não o osso. O que precisa ser refeito?",
+  "resposta": "Trocar o valor de corte, rodar marching cubes de novo para gerar outra malha e então desenhar. Só rodar o pipeline mostraria o mesmo osso."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

@@ -6,18 +6,28 @@
  "lugar": "Fica dentro de Configuração declarativa porque é a aplicação dessa ideia ao ambiente de nuvem.",
  "patente": 4,
  "motivo": "Deixa a infraestrutura revisável, e a IA escreve bem esse tipo de arquivo.",
- "frase": "Infraestrutura como código descreve recursos de nuvem em arquivos versionados e revisados.",
+ "frase": "Infraestrutura como código é descrever servidores e recursos de nuvem em arquivos revisados e versionados, em vez de clicar em painéis.",
  "explicacao": [
-  "Infraestrutura como código, ou IaC, descreve recursos de nuvem e servidores em arquivos, em vez de clicar em painéis. Terraform, OpenTofu, Pulumi, CloudFormation, Ansible e Helm são exemplos de ferramentas.",
-  "Os ganhos são versionamento, review, reprodutibilidade, automação e auditoria. O Terraform converge quando é executado: o plan mostra o diff e o apply aplica. Um controller do Kubernetes, por outro lado, converge continuamente.",
-  "Na prática, cada camada, como rede, cluster e aplicação, fica em um módulo, com o mesmo código para todos os ambientes. Segredos ficam fora do Git, e o pipeline roda lint, plan revisado em PR e policy as code, com estado remoto e lock."
+  "A sigla é IaC. Exemplos: Terraform, OpenTofu, Pulumi, CloudFormation, Ansible e Helm. Em arquivo, dá para revisar, reproduzir, automatizar e auditar.",
+  "No Terraform, o plan mostra a diferença entre o arquivo e o que existe, e o apply faz a mudança. Só age quando executado, diferente de um controller do Kubernetes, que corrige continuamente.",
+  "Rede, cluster e aplicação ficam em módulos, iguais entre ambientes. O estado, o registro do que a ferramenta criou, fica remoto e com lock.",
+  "Segredos ficam fora do Git, e o estado pede proteção, pois pode conter senhas. O pipeline roda lint, plan revisado e policy as code, regras automáticas sobre o que criar."
  ],
- "exemplo": "Um arquivo .tf pede um banco de dados; o plan mostra a diferença e o apply cria o recurso só depois de revisado.",
+ "exemplo": "Um arquivo .tf pede um banco de dados com 20 GB. O time revisa o plan no pull request e só então roda o apply, que cria o banco.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11,
    69
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Mudar pelo painel e deixar o arquivo como estava.",
+  "Guardar o estado só na máquina de uma pessoa."
+ ],
+ "desafio": {
+  "pergunta": "Numa urgência, alguém aumentou o banco de 20 GB para 50 GB pelo painel. O que fazer antes do próximo apply?",
+  "resposta": "Rodar o plan e ler: ele vai querer voltar para 20 GB, o que é arriscado. Se os 50 GB devem ficar, altere o arquivo, revise e confirme que o plan não mostra mais diferença."
  }
 }

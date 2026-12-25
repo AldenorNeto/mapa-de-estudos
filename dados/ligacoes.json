@@ -31,7 +31,7 @@
  {"de":"w-auto","para":"dimens","motivo":"Escalar pods e dimensionar workers respondem à mesma pergunta: quanta concorrência a carga pede."},
  {"de":"w-auto","para":"fila","motivo":"O tamanho da fila pode ser o gatilho para subir mais pods, como faz o KEDA."},
  {"de":"w-cache","para":"mvcc","motivo":"Nos dois casos existe mais de uma cópia do dado, e é preciso decidir qual versão é válida."},
- {"de":"w-recon","para":"antient","motivo":"As duas comparam o estado atual com o desejado e corrigem a diferença, em ciclos."},
+ {"de":"w-recon","para":"antient","motivo":"As duas comparam dois estados e corrigem só a diferença: uma, o real com o desejado; a outra, uma réplica com a outra."},
  {"de":"w-dora","para":"budget","motivo":"O error budget ajuda a decidir quando acelerar deploys e quando priorizar estabilidade."},
  {"de":"w-canary","para":"metr","motivo":"O canary só funciona se as métricas mostrarem cedo que a versão nova piorou algo."},
  {"de":"w-gsync","para":"sinc","motivo":"CPU e GPU também precisam coordenar quem usa um recurso e quando."},

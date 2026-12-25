@@ -8,13 +8,98 @@
  "motivo": "Deixa a decisão de um inimigo em partes que se leem de cima para baixo, o que facilita testar e mudar a IA dele.",
  "frase": "Árvore de comportamento é uma estrutura em forma de árvore que decide, a cada quadro, qual ação um personagem de jogo deve executar.",
  "explicacao": [
-  "Cada nó é uma regra ou uma ação. Um nó de sequência executa as ações em ordem e para se um falhar. Um nó de seleção tenta as ações uma a uma e para no primeiro que dá certo. As folhas são ações, como andar ou atirar.",
+  "Cada nó é uma regra ou uma ação. Um nó de sequência executa as ações em ordem e para se uma falhar. Um nó de seleção tenta as ações uma a uma e para na primeira que dá certo. As folhas são ações, como andar ou atirar, ou testes, como conferir a vida.",
   "A árvore é percorrida de cima para baixo a cada quadro. Por isso o personagem reavalia a decisão o tempo todo. Uma condição como vida abaixo de 30 por cento pode fazer o inimigo fugir no meio de um ataque.",
   "Ela é fácil de ler e de dividir entre designers e programadores. O risco é crescer demais, com condições repetidas. Ações que levam vários quadros precisam de um jeito de continuar, senão recomeçam do zero."
  ],
  "exemplo": "O inimigo tem seleção entre fugir se vida abaixo de 30 e atacar. Atacar é uma sequência: mirar, esperar meio segundo, disparar. Com vida em 25, ele foge. Com vida em 80, mira, espera e dispara.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A árvore do inimigo",
+   "nos": [
+    [
+     "sel",
+     "decisao",
+     "Seleção",
+     "Tenta fugir primeiro. Se a fuga não se aplica, tenta atacar."
+    ],
+    [
+     "fugir",
+     "passo",
+     "Fugir",
+     "Só vale com vida abaixo de 30."
+    ],
+    [
+     "atacar",
+     "decisao",
+     "Atacar",
+     "Sequência: faz os três passos em ordem e para se um falhar."
+    ],
+    [
+     "mirar",
+     "passo",
+     "Mirar",
+     "Primeiro passo do ataque."
+    ],
+    [
+     "esperar",
+     "passo",
+     "Esperar",
+     "Espera meio segundo."
+    ],
+    [
+     "atirar",
+     "passo",
+     "Disparar",
+     "Último passo do ataque."
+    ]
+   ],
+   "fileiras": [
+    [
+     "sel"
+    ],
+    [
+     "fugir",
+     "atacar"
+    ],
+    [
+     "mirar",
+     "esperar",
+     "atirar"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "sel",
+     "fugir",
+     "Primeira opção: com vida em 25, ele foge e para aqui."
+    ],
+    [
+     "sel",
+     "atacar",
+     "Segunda opção: com vida em 80, a fuga não vale e ele ataca."
+    ],
+    [
+     "atacar",
+     "mirar",
+     "Primeiro, mira."
+    ],
+    [
+     "atacar",
+     "esperar",
+     "Depois, espera meio segundo."
+    ],
+    [
+     "atacar",
+     "atirar",
+     "Por fim, dispara."
+    ]
+   ]
+  }
+ ],
  "erros": [
-  "Achar que sequência e seleção fazem a mesma coisa. A sequência exige todas as ações; a seleção basta uma.",
+  "Achar que sequência e seleção fazem a mesma coisa. A sequência exige todas as ações; para a seleção, basta uma.",
   "Achar que a árvore guarda sozinha o estado entre quadros. O estado costuma ficar em variáveis do personagem."
  ],
  "padrao": true,

@@ -3,21 +3,69 @@
  "nome": "JavaScript no navegador",
  "pai": "w-front",
  "ordem": 1,
- "lugar": "Fica dentro de Frontend porque é o motor que executa qualquer código de tela no navegador.",
+ "lugar": "Fica dentro de Frontend porque é a linguagem do código de tela que o navegador executa.",
  "patente": 3,
  "motivo": "O que importa está no event loop. A sintaxe a IA cobre.",
- "frase": "JavaScript roda em uma única thread, então qualquer trabalho longo trava a interface.",
+ "frase": "JavaScript no navegador é o código que reage ao que a pessoa faz na página, numa única linha de execução que também atende a tela.",
  "explicacao": [
-  "JavaScript no navegador executa o código em uma única linha de execução, chamada main thread. Ela também desenha a tela, então um laço pesado impede cliques, animações e atualizações de layout enquanto roda.",
-  "Para não travar, a main thread delega tarefas assíncronas, como requisições e timers, às APIs do navegador, e pode criar Web Workers, que são threads paralelas de verdade. A main thread, o event loop, o aproveitamento do tempo ocioso e a montagem em lote do DOM tratam dessa convivência.",
-  "Na prática, a regra é dividir o trabalho pesado em pedaços pequenos e liberar a thread entre eles, usando filas de eventos, requestIdleCallback ou workers."
+  "O JavaScript da página roda na main thread, a linha principal, uma tarefa de cada vez. Ela também trata cliques e desenha a tela, então um laço longo faz tudo isso esperar.",
+  "Esperar é diferente de calcular. Pedidos de rede e timers são aguardados pelo navegador, e o event loop, que escolhe o próximo código a rodar, só pega a resposta quando a thread está livre.",
+  "Para o trabalho pesado há duas saídas. Cálculo que não precisa da página vai para um Web Worker, outra thread. Trabalho que mexe na página fica na principal, dividido em pedaços curtos com pausas entre eles.",
+  "As pausas podem vir de um timer ou de requestIdleCallback, que aproveita folgas da thread. O DocumentFragment ajuda a montar cada lote, mas não torna o desenho mais leve por si só."
  ],
- "exemplo": "Renderizar mil itens em um único laço congela a tela; o mesmo trabalho em lotes mantém a interface respondendo.",
+ "exemplo": {
+  "cena": "O extrato busca 5.000 lançamentos, soma os valores por categoria e desenha uma linha para cada um. Números inventados.",
+  "passos": [
+   "A busca leva 2 segundos, mas a espera fica fora da thread principal. A página continua respondendo.",
+   "Os dados chegam. A soma prende a thread por 400 milissegundos, e criar e desenhar as linhas, por mais 800.",
+   "O time leva a soma para um Web Worker, que roda em paralelo e devolve os totais por mensagem.",
+   "As linhas ficam na thread principal, em 20 lotes de 250, cada um montado num fragmento e com uma pausa entre eles."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    7,
    8
   ]
+ },
+ "padrao": true,
+ "problema": "Uma tela de extrato trava ao abrir. A rolagem não responde e o botão de filtrar ignora o clique. O time culpa a internet, mas o travamento continua depois que os dados já chegaram.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto cada etapa do extrato prende a thread",
+   "unidade": " ms",
+   "max": 1000,
+   "itens": [
+    [
+     "Esperar a busca",
+     0
+    ],
+    [
+     "Somar por categoria",
+     400
+    ],
+    [
+     "Criar e desenhar linhas",
+     800
+    ]
+   ],
+   "nota": "Antes da correção. A busca dura 2.000 ms, mas não ocupa a thread. Números inventados."
+  }
+ ],
+ "partes": {
+  "w-main": "a fila única onde soma, desenho e clique no filtro disputam a vez",
+  "w-frag": "junta as 250 linhas de um lote fora da página e as insere de uma vez"
+ },
+ "erros": [
+  "Achar que tornar a função assíncrona faz o cálculo rodar em paralelo.",
+  "Tentar desenhar as linhas dentro do worker, que não tem acesso à página.",
+  "Culpar a rede por um travamento que acontece depois da resposta."
+ ],
+ "comecar": "Abra o painel de desempenho do navegador, grave a abertura da tela lenta e veja quais tarefas longas sobram depois que a resposta chega.",
+ "desafio": {
+  "pergunta": "Antes de criar os lotes, o time só levou a soma do extrato para o worker. Ela agora ocupa 5 milissegundos da main thread, mas a tela ainda engasga. Adicionar outro worker resolve?",
+  "resposta": "Não. O que resta é criar e desenhar 5.000 linhas, e isso é da main thread. Divida em lotes ou mostre só as linhas visíveis, carregando o resto ao rolar."
  }
 }

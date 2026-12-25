@@ -6,12 +6,22 @@
  "lugar": "Constrói uma malha de triângulos, que é o que a computação gráfica desenha. Pode ser usado em terrenos e também em exames médicos.",
  "patente": 1,
  "motivo": "Transforma dados de volume em malha 3D, útil em jogos de voxel e exames médicos.",
- "frase": "Algoritmo que transforma um campo de valores em uma malha de triângulos.",
+ "padrao": true,
+ "frase": "Marching cubes é um algoritmo que transforma valores medidos num volume em uma malha de triângulos, o formato que a tela sabe desenhar.",
  "explicacao": [
-  "Marching cubes percorre um volume dividido em cubos e, em cada cubo, decide como a superfície o corta, conforme os valores nos vértices estão acima ou abaixo de um limiar. Com isso gera uma malha de triângulos que representa a superfície. Marching squares faz o mesmo em duas dimensões.",
-  "Jogos voxel usam variantes desse algoritmo para construir blocos e superfícies a partir de dados de ruído. A ideia é converter um campo contínuo em geometria que a placa de vídeo consegue desenhar."
+  "Um jogo de escavação guarda em cada ponto um número que diz quanta terra há ali. Acima do limiar, um valor de corte, é terra; abaixo é ar. O algoritmo percorre o volume em cubos.",
+  "Os 8 cantos, cada um acima ou abaixo, dão 256 combinações. Uma tabela pronta diz quais triângulos usar, e a proporção entre os valores diz onde fica cada vértice na aresta.",
+  "Quando o jogador cava, só os cubos afetados são refeitos. Em duas dimensões, a ideia se chama marching squares e gera contornos."
  ],
- "exemplo": "Jogos voxel, como o Minecraft, usam variantes desse algoritmo para construir blocos e superfícies.",
+ "exemplo": "Limiar 100. Um canto vale 140 e os outros sete, 60. Sai um triângulo isolando esse canto, com vértices no meio de três arestas: (100 - 60) / (140 - 60) = 0,5.",
+ "erros": [
+  "Achar que jogo de blocos precisa dele: cubos inteiros dispensam o algoritmo.",
+  "Pôr todo vértice no meio da aresta deixa a superfície em degraus."
+ ],
+ "desafio": {
+  "pergunta": "O canto que valia 140 passa a valer 220, e o resto não muda. O triângulo cresce, encolhe ou fica igual?",
+  "resposta": "Cresce. A conta vira (100 - 60) / (220 - 60) = 0,25 a partir do canto de fora, então cada vértice se afasta do canto alto."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,17 +6,48 @@
  "lugar": "Fica dentro de Configuração declarativa porque é o laço que faz o motor levar o sistema ao estado descrito.",
  "patente": 4,
  "motivo": "Explica como o Kubernetes corrige o estado sozinho, padrão bom de conhecer.",
- "frase": "Reconciliação compara o estado desejado com o real e age só no que falta.",
+ "frase": "Reconciliação é um laço que compara o estado desejado com o real e age só sobre a diferença.",
  "explicacao": [
-  "Reconciliação é um laço que observa a realidade, calcula a diferença com o estado desejado e aplica as ações que faltam. Como ele se repete continuamente, a convergência não depende de um comando isolado.",
-  "A regra de bolso é usar level-triggered, que olha o estado a cada ciclo, em vez de edge-triggered, que reage a eventos. Perder um evento é inofensivo no primeiro caso, mas pode deixar o sistema divergindo em silêncio no segundo. Por isso os controllers do Kubernetes são level-based.",
-  "Para funcionar, aplicar precisa ser idempotente e o cálculo do diff precisa ser determinístico. Repetir a mesma ação não deve causar efeito duplicado."
+  "O laço observa a realidade, calcula a diferença para o que foi declarado, aplica as ações e repete. Por isso chegar ao desejado não depende de um comando dar certo de primeira.",
+  "O jeito level-triggered olha o estado atual a cada ciclo. O edge-triggered reage ao aviso de que algo mudou. Se um aviso se perde, o primeiro corrige depois, e o segundo pode ficar errado em silêncio.",
+  "Os controllers do Kubernetes seguem a lógica de nível: eventos servem para acordá-los, mas a decisão vem do estado. Aplicar precisa ser idempotente, sem efeito dobrado ao repetir, e o cálculo da diferença precisa ser determinístico."
  ],
- "exemplo": "Um controller vê três pods quando o desejado são cinco e cria dois; se um evento de morte se perder, o próximo ciclo corrige.",
+ "exemplo": "O desejado são 5 pods, as cópias da aplicação. Sobram 3. O controller conta e cria 2. Depois morre 1 e o aviso se perde; no ciclo seguinte ele conta 4 e cria 1.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ]
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Morre 1 dos 5 pods e o aviso se perde",
+   "colunas": [
+    [
+     "Só reage a avisos",
+     [
+      "não fica sabendo",
+      "continua com 4 pods"
+     ]
+    ],
+    [
+     "Confere o estado",
+     [
+      "no ciclo seguinte conta 4",
+      "cria 1 e volta a 5"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Criar um pod a cada aviso de morte, sem contar quantos existem.",
+  "Comparar campos que mudam sozinhos e ver diferença em todo ciclo."
+ ],
+ "desafio": {
+  "pergunta": "Alguém reescreve o controller: cada aviso de morte cria um pod. Com 5 desejados, um pod morre e o aviso chega duas vezes. O que acontece?",
+  "resposta": "Ele cria 2 e fica com 6. O certo é o aviso só disparar uma conferência: contar os pods, comparar com 5 e criar apenas o que falta."
  }
 }

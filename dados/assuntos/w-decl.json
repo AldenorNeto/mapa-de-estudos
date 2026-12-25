@@ -6,17 +6,68 @@
  "lugar": "Fica dentro de Infraestrutura porque manifests de deploy e recursos de nuvem são o caso mais visível dessa ideia.",
  "patente": 4,
  "motivo": "A ideia de declarar o resultado aparece em várias ferramentas. O conceito basta.",
- "frase": "Configuração declarativa descreve o que se quer em dados, e um motor genérico aplica.",
+ "frase": "Configuração declarativa é escrever em dados o resultado que se quer e deixar um programa genérico, o motor, cuidar de como fazer.",
  "explicacao": [
-  "Configuração declarativa separa a definição do comportamento do mecanismo que o executa. A configuração diz o que se deseja, como um nginx.conf, um manifest do Kubernetes, um biome.json ou um arquivo Terraform, e um motor genérico lê, valida e aplica.",
-  "Quem escreve a descrição precisa conhecer o contrato, não o motor. O poder do sistema, porém, é o poder do motor, e capacidades novas exigem estender o motor. Esse ganho aparece quando há muitas configurações parecidas.",
-  "Duas ideias completam o quadro: IaC aplica a ideia à infraestrutura de nuvem, e a reconciliação é o laço que compara o estado desejado com o atual repetidamente."
+  "A ideia separa o que se quer do mecanismo que executa. Um nginx.conf, um manifest do Kubernetes, um biome.json e um arquivo Terraform seguem esse desenho: o motor lê, valida e aplica.",
+  "Quem escreve a descrição precisa conhecer o contrato, isto é, quais campos existem e o que significam, e não o código do motor. O limite é que só se pode pedir o que o motor sabe fazer.",
+  "O ganho aparece quando há muitas configurações parecidas. Com um serviço só, criar e manter um motor costuma custar mais que o próprio script.",
+  "Essa base se desdobra. Na nuvem, vira infraestrutura como código. Quando o sistema vivo pode se afastar do descrito, um laço de reconciliação compara os dois repetidamente. Como os arquivos duram, o formato precisa de versão."
  ],
- "exemplo": "Um Deployment que pede cinco réplicas faz o controller criar as que faltam até o estado real igualar o declarado.",
+ "exemplo": {
+  "cena": "O time troca os 20 scripts por um motor e 20 descrições curtas, uma por serviço. Caso inventado.",
+  "passos": [
+   "A descrição diz só o desejado: endereço a vigiar, intervalo de 60 segundos e alerta depois de 3 falhas seguidas.",
+   "O motor lê cada arquivo e valida. Um intervalo escrito como texto é recusado antes de entrar em uso.",
+   "O erro na lógica de alerta é corrigido uma vez, no motor, e vale para os 20 serviços.",
+   "Depois querem avisar quando um certificado estiver para vencer. A descrição não basta: alguém precisa ensinar isso ao motor."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ]
+ },
+ "padrao": true,
+ "problema": "Um time tem 20 serviços e um script de vigia para cada um, copiado do anterior. Aparece um erro na lógica de alerta. É preciso corrigir 20 arquivos, um fica para trás, e esse serviço cai sem ninguém ser avisado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde mexer em cada mudança",
+   "colunas": [
+    [
+     "Um script por serviço",
+     [
+      "corrigir o alerta: 20 arquivos",
+      "novo serviço: copiar um script",
+      "vigiar certificado: 20 arquivos"
+     ]
+    ],
+    [
+     "Motor e descrições",
+     [
+      "corrigir o alerta: só o motor",
+      "novo serviço: nova descrição",
+      "vigiar certificado: estender o motor"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-iac": "aplica a ideia à nuvem: banco, rede e servidores descritos em arquivo",
+  "w-recon": "mantém o real igual ao descrito, conferindo a diferença repetidamente",
+  "i-verscfg": "permite mudar o formato das 20 descrições sem quebrar as antigas",
+  "i-motor": "o caso em que a descrição é uma lista de condições e ações de negócio"
+ },
+ "erros": [
+  "Enfiar laços e condições na configuração até ela virar um programa difícil de testar.",
+  "Criar um motor próprio para um caso só.",
+  "Aplicar o arquivo sem validar, e descobrir o campo errado em produção."
+ ],
+ "comecar": "Ache três ou mais scripts quase iguais. Liste o que muda de um para outro: esses são os campos da descrição. Antes de escrever um motor, procure um que já exista.",
+ "desafio": {
+  "pergunta": "Só um dos 20 serviços precisa de um login em três passos antes de ser vigiado. Você põe passos, variáveis e condições no formato das descrições?",
+  "resposta": "Em princípio, não. Para um caso único, o formato viraria uma linguagem. Melhor um script à parte para esse serviço, ou uma extensão pequena no motor se outros passarem a precisar."
  }
 }

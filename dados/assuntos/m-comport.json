@@ -6,13 +6,70 @@
  "lugar": "Mover os personagens de forma convincente é uma parte do desenvolvimento de jogos.",
  "patente": 1,
  "motivo": "Mostra que regras curtas geram movimento convincente, ideia curiosa para personagens de jogo.",
- "frase": "Regras que fazem personagens e grupos se moverem de forma convincente.",
+ "padrao": true,
+ "frase": "Movimento de agentes é o conjunto de regras curtas que faz personagens e grupos andarem de um jeito que parece esperto.",
+ "problema": "Num jogo de aquário, cada peixe segue um trajeto desenhado à mão. Eles se repetem, atravessam a pedra do cenário e nunca parecem um cardume. Desenhar um trajeto para cada situação não acaba.",
  "explicacao": [
-  "São técnicas que fazem personagens e grupos se moverem de forma convincente. O objetivo é que o movimento pareça inteligente, mesmo que cada agente siga regras simples.",
-  "Boids produz movimento de grupo a partir de três regras locais: separação, alinhamento e coesão. A repulsão afasta cada um dos obstáculos.",
-  "As duas mostram que movimentos complexos podem nascer de regras curtas."
+  "Cada regra produz uma seta: para onde ela quer levar o peixe e com quanta força. A cada quadro o jogo soma as setas com pesos e atualiza a velocidade. Trocar os pesos muda o temperamento do grupo sem criar animação nova.",
+  "O modelo boids cuida da relação entre os peixes. A repulsão cuida do cenário. Separadas, cada uma é curta; somadas, dão um movimento que ninguém desenhou.",
+  "O limite é que essas regras só reagem ao que está perto. Para sair de um labirinto ou chegar a um ponto distante, é preciso um algoritmo de caminho, que planeja a rota antes."
  ],
- "exemplo": "Um cardume de dez peixes se move junto sem líder, porque cada peixe só observa os vizinhos próximos.",
+ "exemplo": {
+  "cena": "A equipe troca os trajetos por regras. São dez peixes, uma pedra no meio do aquário e nenhum peixe líder.",
+  "passos": [
+   "Cada peixe olha só os vizinhos próximos e aplica as regras de cardume: não encostar, seguir a direção e ficar junto.",
+   "Perto da pedra, uma força de repulsão empurra o peixe para longe dela.",
+   "No primeiro teste, os peixes do meio entram na pedra, porque a coesão vence a repulsão.",
+   "A equipe aumenta o peso da repulsão, e o cardume passa a contornar a pedra."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que cada peixe faz a cada quadro",
+   "passos": [
+    [
+     "dado",
+     "Vizinhos e pedra",
+     "só o que está perto"
+    ],
+    [
+     "passo",
+     "Regras do cardume",
+     "separar, alinhar e juntar"
+    ],
+    [
+     "passo",
+     "Repulsão",
+     "afasta da pedra, com peso maior"
+    ],
+    [
+     "passo",
+     "Soma as forças",
+     "nova direção e velocidade"
+    ],
+    [
+     "fim",
+     "Peixe se move",
+     ""
+    ]
+   ],
+   "volta": "No quadro seguinte, olha de novo."
+  }
+ ],
+ "partes": {
+  "m-boids": "mantém os peixes juntos como cardume, sem líder",
+  "m-repul": "faz cada peixe desviar da pedra"
+ },
+ "erros": [
+  "Achar que movimento convincente exige um comando central para o grupo.",
+  "Ajustar os pesos com um só peixe: os conflitos entre regras aparecem com o grupo."
+ ],
+ "comecar": "Coloque dez pontos na tela com uma só regra, a separação. Acrescente as outras uma a uma e observe o que cada uma muda.",
+ "desafio": {
+  "pergunta": "Entra um tubarão no aquário e o cardume de dez precisa fugir dele. Você desenha trajetos de fuga?",
+  "resposta": "Não. Trate o tubarão como um obstáculo que se move e dê à repulsão dele um peso maior que o da coesão. O cardume se abre e se afasta sozinho."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

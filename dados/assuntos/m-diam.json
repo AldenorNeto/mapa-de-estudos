@@ -6,12 +6,52 @@
  "lugar": "É uma técnica de geração procedural, usada para criar mapas de altura.",
  "patente": 1,
  "motivo": "Gera montanhas dividindo um quadrado várias vezes. É simples e bonito de ver, mas só serve para mapas de altura.",
- "frase": "Método de subdivisão que cria mapas de altura com montanhas e vales.",
+ "padrao": true,
+ "frase": "Diamond-square é um método que cria um mapa de alturas partindo dos quatro cantos e preenchendo os meios, cada vez com menos sorteio.",
  "explicacao": [
-  "O algoritmo diamond-square gera um mapa de altura, ou heightmap, por subdivisão. Começa com valores nos cantos de uma grade e, em cada etapa, calcula o centro de cada quadrado (diamante) e depois o ponto médio das arestas (quadrado), somando um ruído que diminui a cada nível.",
-  "O resultado simula montanhas e vales de forma natural. Um parente próximo é o midpoint displacement, mais simples, que serve para paisagens em uma dimensão, como perfis de montanha, ou em duas dimensões."
+  "A grade tem lado de 2 elevado a n mais 1 pontos, como 5 ou 129. No passo diamante, o centro de cada quadrado recebe a média dos quatro cantos mais um sorteio.",
+  "No passo quadrado, o meio de cada lado recebe a média dos vizinhos em cruz, três na borda e quatro dentro, mais um sorteio. Depois os quadrados ficam com metade do lado, e o processo repete.",
+  "O sorteio diminui a cada nível: os primeiros definem montanhas e vales, os últimos só a aspereza. O midpoint displacement é a ideia parecida em uma linha: desloca o meio de cada trecho, bom para o perfil de uma serra."
  ],
- "exemplo": "Uma grade de 5 por 5 pontos, após uma etapa de subdivisão, vira uma grade de 9 por 9 pontos.",
+ "exemplo": "Cantos 10, 20, 30 e 40. O centro é a média 25 mais um sorteio de 5: 30. O meio do lado de cima, sem sorteio, é (10 + 20 + 30) / 3 = 20.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma rodada da subdivisão",
+   "passos": [
+    [
+     "dado",
+     "Cantos",
+     "10, 20, 30 e 40"
+    ],
+    [
+     "passo",
+     "Diamante",
+     "centro: média 25 mais sorteio 5 dá 30"
+    ],
+    [
+     "passo",
+     "Quadrado",
+     "meios dos lados: média dos vizinhos"
+    ],
+    [
+     "passo",
+     "Reduz o sorteio",
+     "e passa aos quadrados menores"
+    ]
+   ],
+   "volta": "Repete até não sobrar ponto vazio.",
+   "nota": "Alturas inventadas para o exemplo."
+  }
+ ],
+ "erros": [
+  "Manter o sorteio do mesmo tamanho em todos os níveis: o resultado vira ruído cheio de espinhos.",
+  "Esperar um resultado sem marcas: podem aparecer vincos alinhados à grade."
+ ],
+ "desafio": {
+  "pergunta": "O jogo precisa de um mapa de 100 por 100 pontos. Que grade você gera com diamond-square?",
+  "resposta": "Uma de 129 por 129, que é 2 elevado a 7 mais 1, e recorta 100 por 100. A de 65 por 65 é pequena demais."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -5,18 +5,140 @@
  "ordem": 2,
  "lugar": "Fica dentro de Infraestrutura porque é um modelo de computação que a própria infraestrutura oferece.",
  "patente": 4,
- "motivo": "É opção boa para carga irregular. Escolha de plataforma.",
- "frase": "Serverless executa funções sob demanda, cria o ambiente quando chamado e escala a zero.",
+ "motivo": "Decide se vale pagar por execução em vez de manter um servidor ligado, o que depende de quão irregular é a carga.",
+ "frase": "Serverless é rodar código em funções que a plataforma liga quando há trabalho, sem você administrar o servidor.",
  "explicacao": [
-  "Serverless, ou Function as a Service, executa funções sob demanda, sem servidor que o usuário precise gerenciar. A plataforma provisiona o ambiente quando a função é chamada e cobra pelo uso.",
-  "O tema percorre o ciclo de vida de uma invocação: gatilho, invocação, cold start ou warm start, execução e término ou reuso. Os gatilhos incluem eventos, filas e agendamentos, e o cron tem subtema próprio.",
-  "O ambiente nem sempre morre ao fim: na maioria das plataformas ele fica congelado e pode ser reaproveitado, então variáveis globais não são confiáveis como estado. Quando o serviço só existe enquanto há trabalho, o termo é scale to zero."
+  "Serverless, aqui no sentido de Function as a Service, separa o código do servidor. Você entrega a função, e a plataforma provisiona o ambiente quando ela é chamada e cobra pelo uso. Quando nada roda, ela pode reduzir a zero: é o scale to zero.",
+  "Cada chamada segue um ciclo. Um gatilho avisa, como um envio de arquivo, uma fila ou um horário. A plataforma invoca a função num ambiente pronto, o warm start, ou cria um novo, o cold start.",
+  "Ao terminar, o ambiente nem sempre morre. Muitas vezes fica congelado e pode ser reaproveitado, sem garantia. Por isso, o que precisa durar, como a miniatura pronta, vai para um armazenamento de fora, e não para uma variável global.",
+  "A conta favorece a carga irregular, como a das fotos. Com trabalho constante o dia todo, um servidor ou contêiner sempre ligado pode sair mais barato. Compare os preços com o seu volume."
  ],
- "exemplo": "Uma função é chamada por um agendador às 3 da manhã, roda e termina, sem servidor ligado o dia todo.",
+ "exemplo": {
+  "cena": "O app recebe 1.000 fotos por dia, e cada miniatura leva 2 segundos para ser gerada. Números inventados.",
+  "passos": [
+   "O time troca o servidor por uma função e liga o envio de cada foto como gatilho dela.",
+   "A primeira foto da manhã não encontra ambiente pronto. A plataforma cria um, e essa miniatura demora mais.",
+   "No almoço, várias fotos chegam juntas. A plataforma abre mais ambientes para atendê-las em paralelo e reaproveita os que ficam livres.",
+   "De madrugada não há envios. Nenhuma função roda e não há cobrança de execução."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    70
   ]
+ },
+ "padrao": true,
+ "problema": "Um app de fotos aluga um servidor só para gerar miniaturas. Os envios se concentram no almoço e quase param de madrugada. A máquina fica ligada e paga o dia inteiro, mas passa quase todo o tempo sem nada para fazer.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tempo ligado ou trabalhando em um dia",
+   "unidade": " min",
+   "max": 1440,
+   "itens": [
+    [
+     "Servidor ligado",
+     1440
+    ],
+    [
+     "Gerando miniaturas",
+     33
+    ]
+   ],
+   "nota": "1.000 fotos de 2 s somam 2.000 s, cerca de 33 min. O dia tem 1.440 min. Números inventados."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "O que acontece quando uma foto chega",
+   "nos": [
+    [
+     "envio",
+     "pessoa",
+     "Envio da foto",
+     "É o gatilho: avisa a plataforma de que há trabalho."
+    ],
+    [
+     "plat",
+     "decisao",
+     "Plataforma",
+     "Vê se há um ambiente pronto e livre para esta chamada."
+    ],
+    [
+     "frio",
+     "passo",
+     "Ambiente novo",
+     "Precisa ser criado e carregar o código antes de rodar."
+    ],
+    [
+     "quente",
+     "passo",
+     "Ambiente pronto",
+     "Sobrou de uma chamada anterior e é reaproveitado."
+    ],
+    [
+     "mini",
+     "fim",
+     "Miniatura",
+     "O resultado, gravado num armazenamento fora da função."
+    ]
+   ],
+   "fileiras": [
+    [
+     "envio"
+    ],
+    [
+     "plat"
+    ],
+    [
+     "frio",
+     "quente"
+    ],
+    [
+     "mini"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "envio",
+     "plat",
+     "Chega uma foto nova."
+    ],
+    [
+     "plat",
+     "frio",
+     "Sem ambiente livre: cria um, e há cold start."
+    ],
+    [
+     "plat",
+     "quente",
+     "Com ambiente livre: reaproveita, é o warm start."
+    ],
+    [
+     "frio",
+     "mini",
+     "Carrega o código e gera a miniatura."
+    ],
+    [
+     "quente",
+     "mini",
+     "Gera a miniatura direto."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-cron": "o gatilho por horário, que aqui poderia apagar toda noite as miniaturas de fotos removidas",
+  "i-cold": "a espera extra da foto que não achou ambiente pronto e aguardou a criação de um"
+ },
+ "erros": [
+  "Guardar um contador de fotos em variável global, como se sempre houvesse um único ambiente.",
+  "Ler serverless como sem servidor: ele existe, só não é você quem o administra.",
+  "Achar que pagar por uso sai sempre mais barato, sem olhar o volume."
+ ],
+ "comecar": "Escolha um trabalho curto e esporádico que hoje ocupa uma máquina ligada. Meça quantas vezes ele roda por dia e quanto dura, e compare o preço dos dois jeitos.",
+ "desafio": {
+  "pergunta": "O app de fotos cresce e passa a receber 30 fotos por segundo, dia e noite, ainda com 2 segundos cada. A função continua sendo a melhor escolha?",
+  "resposta": "Talvez não. São cerca de 60 miniaturas em andamento o tempo todo, sem ociosidade para aproveitar. Vale orçar contêineres sempre ligados e comparar a conta mensal com a da função."
  }
 }

@@ -6,13 +6,48 @@
  "lugar": "É uma regra de movimento: afasta o agente dos obstáculos. Não organiza o espaço, como faz a quadtree.",
  "patente": 1,
  "motivo": "Afasta o personagem do obstáculo usando só o sinal do gradiente, um atalho de cálculo.",
- "frase": "Força que empurra um agente para longe de obstáculos, usando o sinal do gradiente.",
+ "padrao": true,
+ "frase": "Repulsão por gradiente é empurrar um personagem para o lado em que o perigo diminui, como se o obstáculo o repelisse.",
  "explicacao": [
-  "Repulsão por gradiente trata cada obstáculo como uma função de custo C(x, y). O gradiente de C aponta para onde o perigo mais cresce, e a força de repulsão é F = -k * gradiente de C, com k como ganho. Assim o agente se afasta do obstáculo.",
-  "Na versão simplificada, o gradiente é aproximado por um vetor direcional discreto: se o obstáculo está à esquerda, empurra para a direita, e assim por diante. É uma quantização do gradiente contínuo que reduz o custo computacional, mantendo o comportamento repulsivo.",
-  "O preço é perder precisão vetorial, em troca de complexidade O(n) em vez de O(n * m), com n agentes e m obstáculos."
+  "Cada lugar recebe um custo, alto perto do obstáculo. O gradiente aponta para onde ele mais cresce. A força vai ao contrário: F = -k vezes o gradiente, em que k regula a intensidade.",
+  "Na versão simples, guarda-se só o sinal: empurra para a direita, para a esquerda, para cima ou para baixo. A conta fica menor, mas perigo forte e fraco empurram igual.",
+  "Se o custo de todos os obstáculos for calculado antes numa grade, cada personagem lê só as casas vizinhas. Assim obstáculos parados a mais não pesam em cada quadro."
  ],
- "exemplo": "Se o obstáculo está à esquerda, o agente recebe um empurrão para a direita, sem cálculo de derivada.",
+ "exemplo": "Um guarda está ao lado de uma fogueira. A casa à esquerda custa 8 e a da direita, 2. O gradiente em x é (2 - 8) / 2 = -3. Com k = 1, a força é +3: para a direita.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Custo das casas em volta do guarda",
+   "max": 10,
+   "itens": [
+    [
+     "Esquerda",
+     8
+    ],
+    [
+     "Direita",
+     2
+    ],
+    [
+     "Cima",
+     5
+    ],
+    [
+     "Baixo",
+     5
+    ]
+   ],
+   "nota": "Números inventados. Cima e baixo se anulam, então o empurrão é só para a direita."
+  }
+ ],
+ "erros": [
+  "Esperar que a repulsão ache o caminho: ela só reage ao que está perto.",
+  "Usar ganho alto demais: o personagem salta e treme junto ao obstáculo."
+ ],
+ "desafio": {
+  "pergunta": "O guarda precisa chegar a uma porta atrás de um muro em forma de U e fica parado dentro dele, atraído pela porta. Aumentar k resolve?",
+  "resposta": "Não. A atração e a repulsão se anulam num ponto de equilíbrio. Calcule uma rota com um algoritmo de caminho e deixe a repulsão só para desvios curtos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,73 @@
  "lugar": "Criar mundos por regras, em vez de desenhar cada detalhe, é uma parte do desenvolvimento de jogos.",
  "patente": 1,
  "motivo": "Cria mundos sem desenhar cada ponto. Rende em jogos e cenários 3D, longe do seu foco.",
- "frase": "Técnicas que criam terrenos e mapas de forma procedural, sem modelar cada ponto.",
+ "padrao": true,
+ "frase": "Geração procedural é criar terrenos, mapas e objetos com regras e sorteios, em vez de desenhar cada detalhe à mão.",
+ "problema": "Um jogo de exploração deixa o jogador andar para onde quiser. Ninguém consegue modelar à mão um chão sem fim, e sortear cada altura sozinha enche o mapa de espinhos.",
  "explicacao": [
-  "Geração procedural cria mundos por regras matemáticas em vez de desenhar cada detalhe. Com ela, um terreno pode ser grande, variado e até infinito, gerado sob demanda conforme o jogador anda.",
-  "Os algoritmos principais são ruídos como Perlin e Simplex, que produzem variação suave; Worley, que cria padrões de células; Diamond-square e midpoint displacement, que criam mapas de altura por subdivisão; marching cubes, que transforma campos em malhas; e L-systems, que modelam plantas por regras recursivas.",
-  "Em geral, um ruído serve de base e os demais algoritmos transformam esse dado em relevo, textura ou malha."
+  "O mundo inteiro cabe em poucas regras e uma semente. Como a altura depende só da semente e da posição, o trecho pode ser apagado da memória e recriado idêntico depois.",
+  "Primeiro vem a base, quase sempre um ruído suave como Perlin ou Simplex. A camada larga faz montanhas, as menores fazem morros e pedregulhos. O ruído Worley, outro tipo, cria padrões de células, como chão rachado.",
+  "Sobre o relevo entram os objetos, espalhados por Poisson disk ou grade com jitter. Há outras técnicas: diamond-square e midpoint displacement subdividem para criar alturas, marching cubes transforma valores em malha e L-systems crescem plantas por regras repetidas."
  ],
- "exemplo": "Um gerador soma ruídos de escalas diferentes e obtém a altura de cada coluna do terreno.",
+ "exemplo": {
+  "cena": "Uma equipe pequena faz um jogo de ilhas sem fim. Cada trecho do mapa precisa ser criado só quando o jogador chega perto, e ser igual quando ele voltar.",
+  "passos": [
+   "O mundo ganha uma semente, um número que fixa todos os sorteios.",
+   "Cada coluna soma três camadas de ruído, cada uma de 0 a 1. Com 0,6, 0,5 e 0,5, a altura é 40 x 0,6 + 10 x 0,5 + 2 x 0,5 = 30 metros.",
+   "As árvores são espalhadas com Poisson disk, para não nascerem umas dentro das outras.",
+   "Os tufos de capim partem de uma grade e recebem jitter, um empurrão sorteado que esconde as fileiras."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como nasce um trecho da ilha",
+   "passos": [
+    [
+     "dado",
+     "Semente e posição",
+     "o mesmo par dá o mesmo trecho"
+    ],
+    [
+     "passo",
+     "Soma de ruídos",
+     "40 x 0,6 + 10 x 0,5 + 2 x 0,5"
+    ],
+    [
+     "dado",
+     "Altura",
+     "30 metros nesta coluna"
+    ],
+    [
+     "passo",
+     "Espalha objetos",
+     "árvores e capim sobre o relevo"
+    ],
+    [
+     "fim",
+     "Trecho pronto",
+     "desenhado perto do jogador"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "m-perlin": "dá a base suave do relevo, somada em camadas largas e finas",
+  "m-diam": "alternativa para o relevo de um mapa de tamanho fixo, feito de uma vez",
+  "m-poisson": "espalha as árvores da ilha sem amontoá-las",
+  "m-jitter": "disfarça a grade do capim com um custo muito baixo"
+ },
+ "erros": [
+  "Sortear sem semente: o jogador volta e encontra outro lugar.",
+  "Achar que sorteio basta: sem regras, o mapa não fica interessante nem jogável.",
+  "Usar diamond-square num mundo sem fim sem resolver como os trechos se encaixam."
+ ],
+ "comecar": "Gere só o relevo com uma camada de ruído e uma semente fixa. Olhe o resultado, mude a escala e só então acrescente camadas e objetos.",
+ "desafio": {
+  "pergunta": "Na ilha, um jogador volta ao seu acampamento e o morro de 30 metros agora tem outra altura. A semente é a mesma. O que você verifica?",
+  "resposta": "Se algum sorteio depende da ordem em que os trechos foram visitados, como um gerador de números compartilhado. A altura deve sair só da semente e da posição."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

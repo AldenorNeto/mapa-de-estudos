@@ -6,13 +6,14 @@
  "lugar": "Fica dentro de Serverless porque é a forma de gatilho mais comum para funções que rodam pontualmente.",
  "patente": 3,
  "motivo": "Marcar o horário é fácil. O cuidado está em não rodar duas vezes e em notar quando não rodou.",
- "frase": "Gatilho agendado faz a função rodar em horários fixos, como um cron.",
+ "frase": "Gatilho agendado é a regra que chama uma função em horários fixos, sem que ninguém precise pedir.",
  "explicacao": [
-  "Gatilho agendado é o trigger que decide quando a função deve ser chamada, por uma expressão cron ou rate. Três momentos costumam ser confundidos: o gatilho que decide, a invocação que a plataforma faz e o cold start que prepara o ambiente.",
-  "Cada plataforma tem seu agendador: EventBridge Scheduler na AWS, Cloud Scheduler no Google Cloud, timer trigger no Azure, Cron Triggers no Cloudflare e CronJob no Kubernetes, que cria um Job por horário.",
-  "Como o agendador pode disparar duas vezes, o código precisa ser idempotente. Também é preciso evitar sobreposição com lock, tratar timeout e retry, usar UTC e monitorar a ausência de execução."
+  "O horário vem de uma expressão cron ou, em alguns agendadores, de um intervalo (rate). O gatilho decide, a plataforma invoca e, sem ambiente pronto, há cold start.",
+  "Exemplos: EventBridge Scheduler na AWS, Cloud Scheduler no Google Cloud, timer trigger no Azure, Cron Triggers na Cloudflare e CronJob no Kubernetes, que cria um Job por horário.",
+  "Um disparo pode chegar repetido, então o código precisa ser idempotente: rodar duas vezes dá o mesmo resultado que uma. Use lock contra sobreposição, trate timeout e retry, e escreva o horário em UTC.",
+  "Se a função nem rodar, nada gera erro: crie um alerta para a ausência."
  ],
- "exemplo": "Uma função que fecha o caixa às 23h, em UTC, é disparada pelo cron e termina ao final do processamento.",
+ "exemplo": "O cron 0 2 * * *, em UTC, chama às 23h locais (três horas atrás) a função que fecha o caixa e envia o resumo à gerente.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +21,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "padrao": true,
+ "erros": [
+  "Supor que o agendador dispara exatamente uma vez.",
+  "Vigiar só os erros: se a função nem for chamada, não há erro para ver."
+ ],
+ "desafio": {
+  "pergunta": "Numa noite, o disparo das 23h chega duas vezes e a gerente recebe dois resumos. Como mudar a função?",
+  "resposta": "Antes de enviar, registrar a data do fechamento com chave única. A segunda execução encontra o registro e sai. Marque quando o envio terminar: um registro muito tempo sem essa marca indica falha e pode ser retomado."
  }
 }

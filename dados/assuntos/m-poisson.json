@@ -6,12 +6,22 @@
  "lugar": "É a técnica de geração procedural que espalha objetos sem deixá-los colados.",
  "patente": 1,
  "motivo": "Espalha pontos sem amontoar, bom para árvores num mapa ou amostras numa imagem.",
- "frase": "Amostragem aleatória que distribui pontos sem que fiquem muito próximos uns dos outros.",
+ "padrao": true,
+ "frase": "Poisson disk é um jeito de sortear pontos ao acaso garantindo que nenhum par fique mais perto que uma distância mínima.",
  "explicacao": [
-  "Poisson disk sampling distribui pontos aleatórios com uma distância mínima entre eles. O resultado parece espalhado de forma natural, sem aglomerados nem vazios grandes. É útil para colocar árvores, pedras e inimigos.",
-  "Blue noise é uma técnica parecida, com distribuição visual melhor em grandes áreas. Ambas evitam o padrão regular da grade e o acúmulo de pontos num mesmo lugar."
+  "O sorteio puro faz moitas e clareiras, e a grade parece plantação. O Poisson disk fica no meio: o resultado é irregular, mas sem amontoados. Essa distribuição uniforme sem padrão visível é chamada de blue noise, ou ruído azul.",
+  "A forma simples sorteia uma posição e a descarta se estiver perto demais de uma já aceita. Para depois de muitas recusas seguidas. O algoritmo de Bridson é mais rápido: só tenta posições em volta dos pontos já aceitos.",
+  "Serve para árvores, pedras e inimigos num mapa, e para escolher amostras numa imagem."
  ],
- "exemplo": "Para espalhar 50 árvores sem que duas fiquem a menos de 2 metros, o sorteio rejeita posições muito próximas das já escolhidas.",
+ "exemplo": "Uma clareira de 20 por 20 metros recebe 50 árvores a pelo menos 2 metros. O sorteio propõe um ponto a 1,4 metro de outra árvore: recusado. O próximo fica a 3 metros: aceito.",
+ "erros": [
+  "Sortear sem limite de tentativas: se não couber mais nenhum ponto, o programa nunca termina.",
+  "Esperar o mesmo mapa a cada execução sem fixar a semente do sorteio."
+ ],
+ "desafio": {
+  "pergunta": "O artista pede 200 árvores na mesma clareira, ainda a 2 metros. O que você responde?",
+  "resposta": "Não cabem. Cada árvore pede um círculo de raio 1 metro, cerca de 3,14 metros quadrados, e 200 pedem 628. Mesmo deixando os círculos passarem da borda, a área é só 22 por 22, ou 484. Reduza a distância ou aumente a clareira."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

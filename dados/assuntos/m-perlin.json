@@ -6,12 +6,49 @@
  "lugar": "É uma técnica de geração procedural: cria variação suave para relevo, nuvens e texturas.",
  "patente": 1,
  "motivo": "É o ruído clássico de terrenos e nuvens, encontrado pronto em bibliotecas.",
- "frase": "Ruído suave e contínuo, muito usado para gerar terrenos, nuvens e texturas naturais.",
+ "padrao": true,
+ "frase": "O ruído de Perlin é uma função que gera valores aleatórios que mudam aos poucos, bons para fazer relevo, nuvens e texturas.",
  "explicacao": [
-  "O ruído de Perlin é um ruído de gradientes criado por Ken Perlin. Gera valores que variam de forma suave e contínua, sem a aparência de um ruído aleatório puro. É o clássico usado em muitos jogos para terrenos, nuvens e texturas.",
-  "O ruído Simplex é uma evolução do Perlin, mais eficiente em dimensões altas e com menos artefatos visuais, por isso é muito usado em shaders e na geração de terrenos 3D."
+  "Sortear a altura de cada coluna do terreno sozinha cria espinhos. O ruído de Perlin, criado por Ken Perlin, sorteia uma inclinação em cada ponto inteiro de uma grade e interpola, isto é, faz a passagem suave entre eles.",
+  "O tamanho dos morros vem da escala da entrada. Dividir a posição por 100 faz cada quadrado da grade cobrir 100 colunas. Somar camadas com escalas menores e menos peso acrescenta detalhes.",
+  "O ruído simplex, do mesmo autor, usa triângulos no lugar de quadrados em 2D. Custa menos em muitas dimensões e mostra menos marcas alinhadas aos eixos."
  ],
- "exemplo": "O ruído de Perlin é usado em Minecraft para gerar terrenos naturais.",
+ "exemplo": "Para quatro colunas vizinhas, o sorteio solto pode dar 10, 82, 5 e 90. O ruído de Perlin dá algo como 40, 46, 53 e 57, uma encosta.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Altura de quatro colunas vizinhas",
+   "colunas": [
+    [
+     "Sorteio solto",
+     [
+      "coluna 1: 10",
+      "coluna 2: 82",
+      "coluna 3: 5",
+      "coluna 4: 90"
+     ]
+    ],
+    [
+     "Ruído de Perlin",
+     [
+      "coluna 1: 40",
+      "coluna 2: 46",
+      "coluna 3: 53",
+      "coluna 4: 57"
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Passar só posições inteiras: nos pontos da grade o ruído de Perlin vale sempre zero.",
+  "Trocar a semente a cada consulta: o mesmo lugar deixa de ter a mesma altura."
+ ],
+ "desafio": {
+  "pergunta": "O gerador pede o ruído nas colunas 1, 2, 3 e 4, sem dividir a posição, e o terreno sai todo plano. O que fazer?",
+  "resposta": "Dividir a posição, por exemplo por 100, antes de pedir o ruído. Posições inteiras caem nos pontos da grade, onde o valor é zero."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,51 @@
  "lugar": "É um modelo de movimento em grupo.",
  "patente": 1,
  "motivo": "É simulação bonita e curiosa, sem uso no foco.",
- "frase": "Modelo de grupos em que cada agente segue três regras de vizinhança, sem líder.",
+ "padrao": true,
+ "frase": "Boids é um modelo de bando em que cada ave segue três regras olhando apenas as vizinhas, sem líder nenhum.",
  "explicacao": [
-  "O algoritmo boids, criado por Craig Reynolds em 1986, simula cardumes e bandos de pássaros. Cada agente segue três regras: separação, para não colidir com os vizinhos próximos; alinhamento, para seguir a direção média do grupo; e coesão, para ficar perto do centro do grupo.",
-  "Nenhuma regra é global. Cada agente vê apenas os vizinhos próximos, e o padrão de grupo surge sozinho. Por isso o modelo é usado em jogos para dar vida a multidões de animais e inimigos."
+  "Criado por Craig Reynolds em 1986, o modelo dá a cada agente três regras. Separação afasta de quem está perto demais. Alinhamento puxa para a direção média das vizinhas. Coesão puxa para o centro delas.",
+  "As três são somadas com pesos a cada quadro e viram a nova velocidade. O desenho do bando não está escrito em lugar nenhum: ele aparece da repetição.",
+  "Se cada ave comparar com todas as outras, o custo cresce com o quadrado do bando. Uma grade espacial, que guarda quem está em cada região, limita a busca aos arredores."
  ],
- "exemplo": "Um pássaro que se aproxima demais de outro se afasta, copia a direção média dos vizinhos e se aproxima do centro do bando.",
+ "exemplo": "Uma ave do bando fica perto demais de outra: se afasta. Vê que as vizinhas voam para o norte: vira para lá. Está na borda: volta um pouco para o meio.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As três regras de cada ave",
+   "colunas": [
+    [
+     "Separação",
+     [
+      "ave perto demais",
+      "afasta-se dela"
+     ]
+    ],
+    [
+     "Alinhamento",
+     [
+      "vizinhas vão ao norte",
+      "vira para o norte"
+     ]
+    ],
+    [
+     "Coesão",
+     [
+      "está na borda",
+      "volta para o meio"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Programar um líder ou uma rota para o bando: as três regras já produzem o grupo.",
+  "Deixar cada ave ver o bando inteiro: o movimento fica rígido e a conta, cara."
+ ],
+ "desafio": {
+  "pergunta": "No teste, o bando vira uma bola e as aves atravessam umas às outras. Qual peso você ajusta primeiro?",
+  "resposta": "O da separação, para cima, pois é a única regra que afasta. Se ainda embolar, reduza o da coesão."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -3,20 +3,29 @@
  "nome": "DocumentFragment",
  "pai": "w-js",
  "ordem": 2,
- "lugar": "Fica dentro de JavaScript no navegador porque é a técnica de montagem em lote que evita travamento.",
+ "lugar": "Fica dentro de JavaScript no navegador porque é uma API do navegador para montar elementos fora da página antes de inseri-los.",
  "patente": 2,
- "motivo": "Os frameworks já evitam esse trabalho manual.",
- "frase": "DocumentFragment monta vários elementos em memória e só então os insere na página.",
+ "motivo": "Os frameworks já montam a tela por você, e o ganho de desempenho sobre um laço comum costuma ser pequeno.",
+ "frase": "DocumentFragment é um recipiente em memória onde se montam vários elementos antes de inseri-los de uma vez na página.",
  "explicacao": [
-  "DocumentFragment é um container leve, em memória, que funciona como um mini DOM temporário. Você cria vários elementos dentro dele e só depois o anexa ao DOM real, de uma vez.",
-  "Isso evita reflows e repaints sucessivos, porque cada inserção direta no DOM real pode obrigar o navegador a recalcular o layout. Com o fragmento, o custo de renderização acontece uma vez, na hora do anexo.",
-  "A função createTimelineElement, que é de aplicação e não nativa, costuma ser chamada várias vezes para preencher o fragmento antes de ele entrar na página."
+  "O fragmento não faz parte da página, então mexer nele não altera o que está na tela. Ao anexá-lo, os elementos de dentro passam para a página e o fragmento fica vazio, sem criar uma caixa extra em volta deles.",
+  "Inserir um a um num mesmo laço não redesenha a tela a cada item. O que pode forçar o cálculo do layout repetidas vezes é ler medidas, como offsetHeight, entre as inserções.",
+  "Por isso o fragmento organiza a montagem, mas o ganho de velocidade costuma ser pequeno. A documentação da MDN avisa que ele é muitas vezes superestimado."
  ],
- "exemplo": "Anexar mil itens com appendChild em um loop força mil atualizações; anexar um fragmento com os mil itens força uma só.",
+ "exemplo": "Uma tela monta a linha do tempo de um pedido com 1.000 eventos. O código cria cada item, guarda no fragmento e anexa tudo à lista numa única chamada.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    7
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Esperar que o fragmento acabe com um travamento causado por criar elementos demais.",
+  "Tentar reutilizar os itens do fragmento depois de anexá-lo: ele já está vazio."
+ ],
+ "desafio": {
+  "pergunta": "A linha do tempo usa o fragmento, mas depois lê a altura de cada item e ajusta a margem do seguinte, um por um. Ainda trava. O que mudar?",
+  "resposta": "Separar leitura e escrita: ler todas as alturas primeiro e só depois ajustar todas as margens. O fragmento não evita o recálculo causado por alternar as duas."
  }
 }

@@ -3,15 +3,96 @@
  "nome": "Desenvolvimento de jogos",
  "pai": "comp",
  "ordem": 6,
- "lugar": "É uma área de aplicação da computação. Ficaram aqui só as técnicas voltadas a criar mundos e mover personagens.",
+ "lugar": "É uma área de aplicação da computação. Aqui ficam as técnicas para criar mundos, mover personagens e decidir o que eles fazem.",
  "patente": 2,
  "motivo": "Junta geometria, probabilidade e grafos em tempo real. É outra carreira, boa como passatempo.",
- "frase": "Técnicas para criar mundos e mover personagens em tempo real.",
+ "padrao": true,
+ "frase": "Desenvolver jogos é fazer um mundo que responde ao jogador dezenas de vezes por segundo, com gráficos, física, som e regras.",
+ "problema": "Um jogo de sobrevivência roda bem com cinco lobos. Com duzentos, cada lobo testa se enxerga o jogador a todo instante, a imagem engasga e o comando do controle chega atrasado.",
  "explicacao": [
-  "Desenvolver um jogo junta gráficos, física, som e regras. Nas suas anotações, a parte presente é a de algoritmos que criam o mundo e movem os personagens. Muitos vêm de geometria, probabilidade e teoria dos grafos, adaptados para rodar em tempo real.",
-  "Vários algoritmos usados em jogos ficam em outras áreas, porque servem para muito mais que jogos: caminho mínimo, quadtree, ray casting e números pseudoaleatórios."
+  "Um jogo é um laço: lê o controle, atualiza o mundo, desenha e recomeça. Tudo o que acontece num quadro divide o mesmo tempo curto, e o que estoura aparece como engasgo.",
+  "Por isso muitas técnicas trocam exatidão por rapidez. Testar a visão a cada 5 quadros atrasa a reação em até uns 83 milissegundos, pouco para um lobo e muito barato para o processador.",
+  "As partes daqui se encadeiam: criar o mundo, saber o que o personagem vê, decidir o que fazer e se mover. Caminho mínimo, quadtree, ray casting e números pseudoaleatórios também são muito usados, mas ficam em outras áreas porque servem para mais que jogos."
  ],
- "exemplo": "Um jogo de sobrevivência combina um gerador de terreno, um algoritmo de caminho para os inimigos e um teste de colisão para as balas.",
+ "exemplo": {
+  "cena": "O jogo quer 60 quadros por segundo, então cada quadro tem cerca de 16,7 milissegundos. A equipe reserva 2 deles para a visão dos lobos. Números inventados para o exemplo.",
+  "passos": [
+   "O gerador cria o trecho de floresta perto do jogador.",
+   "Cada teste de visão custa 0,05 milissegundo. Para 200 lobos, seriam 10 milissegundos, cinco vezes a reserva.",
+   "Cabem 40 testes em 2 milissegundos, então cada lobo passa a olhar uma vez a cada 5 quadros.",
+   "A árvore de comportamento de cada lobo usa a última resposta para atacar ou procurar.",
+   "As regras de movimento levam o bando até o jogador sem um lobo atravessar o outro."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Um quadro do jogo de lobos",
+   "passos": [
+    [
+     "passo",
+     "Lê o controle",
+     "o que o jogador quer fazer"
+    ],
+    [
+     "passo",
+     "Atualiza o mundo",
+     "floresta, visão, decisão e movimento"
+    ],
+    [
+     "passo",
+     "Desenha",
+     "a cena vira imagem"
+    ],
+    [
+     "fim",
+     "Quadro na tela",
+     "em até 16,7 ms"
+    ]
+   ],
+   "volta": "60 vezes por segundo."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Para onde vai o tempo de um quadro",
+   "unidade": " ms",
+   "max": 16.7,
+   "itens": [
+    [
+     "Desenho",
+     9
+    ],
+    [
+     "Física",
+     3
+    ],
+    [
+     "Visão dos lobos",
+     2
+    ],
+    [
+     "Regras e som",
+     2
+    ]
+   ],
+   "nota": "Números inventados: somam 16 ms e deixam 0,7 ms de folga."
+  }
+ ],
+ "partes": {
+  "m-terr": "cria a floresta por regras, só perto de onde o jogador está",
+  "m-comport": "move o bando de um jeito que parece vivo",
+  "j-los": "responde se cada lobo enxerga o jogador",
+  "j-bt": "escolhe se o lobo ataca, procura ou foge"
+ },
+ "erros": [
+  "Calcular tudo para todos a cada quadro, mesmo o que está longe do jogador.",
+  "Otimizar antes de medir qual parte gasta o tempo do quadro."
+ ],
+ "comecar": "Faça um jogo minúsculo com um laço, um personagem que se move e um inimigo que o persegue. Meça o tempo do quadro desde o começo.",
+ "desafio": {
+  "pergunta": "O bando sobe para 400 lobos, metade deles do outro lado da floresta. A reserva de visão continua em 2 milissegundos. O que você faz?",
+  "resposta": "Primeiro descarta os lobos distantes com uma checagem barata de distância. Sobram 200, testados a cada 5 quadros como antes. Testar todos dobraria o atraso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,49 @@
  "lugar": "É a técnica de geração procedural mais simples para quebrar um padrão regular.",
  "patente": 1,
  "motivo": "Bagunça de leve uma grade para ela não parecer uma grade. É um truque visual.",
- "frase": "Pequeno deslocamento aleatório de posições regulares, para quebrar padrões de grade.",
+ "padrao": true,
+ "frase": "Jitter é um pequeno deslocamento sorteado em posições regulares, para que uma grade deixe de parecer uma grade.",
  "explicacao": [
-  "Jitter é uma perturbação aleatória controlada aplicada a uma posição regular. Se a posição é (x0, y0) e a célula tem tamanho c, a nova posição é (x0 + dx, y0 + dy), com dx e dy sorteados de uma distribuição uniforme entre -alfa * c e alfa * c.",
-  "O alfa é a intensidade relativa, por exemplo 0,2 ou 0,3. O objetivo é evitar padrões rígidos no grid e introduzir um ruído espacial não correlacionado, que melhora a diversidade de obstáculos. A média do deslocamento é zero e sua variância é (alfa * c)^2 / 3.",
-  "Na prática, o jitter é ruído intencional, que ajuda a espalhar elementos sem perder a estrutura geral."
+  "Cada ponto parte do centro de sua célula e anda, em x e em y, um valor sorteado entre menos alfa vezes c e mais alfa vezes c. Aqui c é o lado da célula e alfa é a intensidade, como 0,2.",
+  "O sorteio é uniforme, com todos os valores igualmente prováveis. Em média o ponto não sai do lugar, e a variância, a medida do espalhamento, é (alfa vezes c) ao quadrado, dividido por 3.",
+  "Cada ponto continua perto de sua célula, então a cobertura do mapa se mantém. Com alfa abaixo de 0,5, vizinhos nunca se encontram. É mais barato que o Poisson disk, mas a grade ainda pode transparecer."
  ],
- "exemplo": "Com alfa = 0,2, o deslocamento vai até 20% do tamanho da célula em cada eixo.",
+ "exemplo": "Pedras numa grade de células de 10 metros com alfa 0,2: cada uma anda até 2 metros por eixo. Duas vizinhas nunca ficam a menos de 10 - 2 - 2 = 6 metros.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Menor distância possível entre pedras vizinhas",
+   "unidade": " m",
+   "max": 10,
+   "itens": [
+    [
+     "alfa 0,1",
+     8
+    ],
+    [
+     "alfa 0,2",
+     6
+    ],
+    [
+     "alfa 0,3",
+     4
+    ],
+    [
+     "alfa 0,4",
+     2
+    ]
+   ],
+   "nota": "Célula de 10 m. Conta: 10 menos duas vezes alfa vezes 10."
+  }
+ ],
+ "erros": [
+  "Usar alfa maior que 0,5: pontos vizinhos podem se sobrepor ou trocar de ordem.",
+  "Deslocar todos pelo mesmo valor: a grade só muda de lugar."
+ ],
+ "desafio": {
+  "pergunta": "As pedras de 10 em 10 metros precisam ficar a pelo menos 7 metros umas das outras. Qual o maior alfa?",
+  "resposta": "0,15. A menor distância é 10 menos 2 vezes alfa vezes 10, e 10 - 3 = 7. Com 0,2, podem chegar a 6."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
