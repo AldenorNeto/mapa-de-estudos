@@ -6,13 +6,22 @@
  "lugar": "Cuida de como os dados são classificados, acessados e guardados. O controle de acesso é uma das ferramentas dela, e a ligação ficou como lateral.",
  "patente": 6,
  "motivo": "Define quem pode ver cada dado, questão que cresce quando a IA consulta a base.",
- "frase": "Governança de dados controla acesso, classificação e retenção dos dados em lakes e catálogos.",
+ "padrao": true,
+ "frase": "Governança de dados define quem pode acessar cada dado, como ele é classificado e por quanto tempo fica guardado.",
  "explicacao": [
-  "Em data lakes, muitas equipes leem a mesma base, então o controle de acesso precisa existir na camada de dados, e não só na aplicação. Ferramentas como Lake Formation, na AWS, e Unity Catalog, no Databricks, aplicam permissões por tabela e por tags.",
-  "O catálogo de dados guarda metadados que orientam a segurança: a classificação, como PII, PCI ou confidencial; máscaras para colunas sensíveis; a proveniência, que mostra de onde o dado veio; e o tempo de retenção, que dispara a exclusão automática, como exigem leis como a LGPD.",
-  "O fluxo descrito autentica o usuário, aplica a permissão por tags, executa a consulta já filtrada e grava a auditoria. Assim o acesso é limitado antes de chegar ao relatório."
+  "Em um data lake, muitas equipes leem a mesma base, então o acesso precisa ser controlado na própria camada de dados. Ferramentas como Lake Formation, na AWS, e Unity Catalog, no Databricks, aplicam permissões por tabela e por tags.",
+  "O catálogo guarda metadados que orientam a segurança: a classificação, máscaras para colunas sensíveis e o tempo de retenção. A classificação marca o dado como pessoal (PII) ou de cartão (PCI). A retenção apaga o dado quando a finalidade acaba, salvo exceções que a LGPD prevê.",
+  "Na prática, o acesso passa por quatro passos: autenticar o usuário, aplicar a permissão por tag, executar a consulta já filtrada e gravar a auditoria."
  ],
- "exemplo": "Um grant de leitura na tabela de vendas traz uma cláusula WHERE com a região do usuário, então o analista recebe só as linhas da própria região.",
+ "exemplo": "Uma analista do Nordeste tem leitura na tabela de vendas do país inteiro. A permissão filtra por região, então a consulta devolve só as linhas do Nordeste. Caso inventado para ilustrar.",
+ "erros": [
+  "Controlar acesso só na aplicação, deixando de fora outras ferramentas que leem o lake.",
+  "Guardar dado pessoal sem classificação, e por isso sem máscara nem prazo de retenção."
+ ],
+ "desafio": {
+  "pergunta": "A equipe de marketing quer ver o e-mail dos clientes, só para campanhas autorizadas. Que controle você aplica primeiro?",
+  "resposta": "Classifique o e-mail como dado pessoal e mascare a coluna para o marketing. A permissão por tag decide quem vê o valor real, e a auditoria registra cada acesso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

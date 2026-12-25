@@ -6,13 +6,42 @@
  "lugar": "Fica dentro de limites do agente porque é a camada de contenção que complementa a whitelist quando ela não é suficiente.",
  "patente": 8,
  "motivo": "Limita o estrago quando o agente erra ou é enganado, sem depender do bom comportamento dele.",
+ "padrao": true,
  "frase": "Sandboxing executa o agente ou seus processos em ambiente isolado, com acesso e recursos limitados.",
  "explicacao": [
   "Sandbox é um ambiente isolado de execução. O processo roda com acesso restrito ao sistema de arquivos, limites de CPU e memória, controle de rede e separação de processos. Assim, uma operação inesperada fica contida dentro dessa caixa.",
-  "A whitelist diz o que pode ser feito; o sandbox limita o estrago quando algo escapa dessa regra. Ele não substitui a validação das operações e funciona como camada adicional de contenção, pensada para o caso em que o agente já foi comprometido.",
-  "Um script para analisar um repositório pode rodar em um container com acesso apenas aos arquivos necessários e sem permissão de alterar outros recursos. Mesmo que o script faça algo indevido, o alcance do dano fica pequeno."
+  "A whitelist diz o que pode ser feito; o sandbox limita o estrago quando algo escapa dessa regra. Ele não substitui a validação das operações. É uma camada extra, pensada para o caso em que o agente já foi comprometido.",
+  "Com as duas camadas juntas, um erro precisa passar pela lista e pela caixa. Se a lista falhar, o alcance do dano continua pequeno."
  ],
- "exemplo": "Um script para analisar um repositório roda em um container com acesso apenas aos arquivos necessários e sem permissão de alterar outros recursos.",
+ "exemplo": "Um script que analisa um repositório roda em um container com acesso só aos arquivos do projeto. Um bug o leva a tentar apagar uma pasta do computador. O container não enxerga essa pasta, e o estrago não sai dele.",
+ "desafio": {
+  "pergunta": "O script do repositório precisa de internet para baixar uma biblioteca. Você libera a rede para ele?",
+  "resposta": "Não de forma geral. Libere só o endereço da biblioteca, por um tempo curto, e registre a chamada. Rede livre dá ao processo um canal para enviar dados para fora."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo bug, com e sem a caixa",
+   "colunas": [
+    [
+     "Sem sandbox",
+     [
+      "alcança todos os arquivos da máquina",
+      "usa a rede e a memória que quiser",
+      "o estrago pode ser a máquina inteira"
+     ]
+    ],
+    [
+     "Com sandbox",
+     [
+      "alcança só os arquivos do projeto",
+      "rede e memória têm limite",
+      "o estrago fica no projeto"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

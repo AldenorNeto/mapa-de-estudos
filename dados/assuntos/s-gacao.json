@@ -14,6 +14,30 @@
  ],
  "exemplo": "Um assistente de loja gera uma resposta que cita o nome de um concorrente. O validador reprova, e a ação é pedir de novo, com a instrução de não citar outras marcas. Na segunda tentativa a resposta passa. Se falhar de novo, o caso passa para um atendente.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho de uma resposta reprovada",
+   "nos": [
+    ["modelo", "passo", "Modelo", "Gera a resposta da loja."],
+    ["valida", "decisao", "Validador", "Procura o nome de um concorrente."],
+    ["cliente", "fim", "Cliente", "Recebe a resposta que passou."],
+    ["atendente", "pessoa", "Atendente", "Olha o caso que falhou de novo."]
+   ],
+   "fileiras": [
+    ["modelo"],
+    ["valida"],
+    ["cliente", "atendente"]
+   ],
+   "ligacoes": [
+    ["modelo", "valida", "Entrega a resposta."],
+    ["valida", "modelo", "Reprova: pede de novo, com a instrução."],
+    ["valida", "cliente", "Passa: segue para o cliente."],
+    ["valida", "atendente", "Falha de novo: vai para uma pessoa."]
+   ],
+   "nota": "Na história, a segunda tentativa passa. O número de tentativas deve ser limitado."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

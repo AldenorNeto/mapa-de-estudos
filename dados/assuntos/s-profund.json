@@ -14,6 +14,31 @@
  ],
  "exemplo": "Um golpista descobre a senha de uma conta. A confirmação no aplicativo barra a segunda etapa. Se ela também falhar, o limite noturno de R$ 1.000, valor de exemplo, reduz o prejuízo.",
  "padrao": true,
+ "erros": [
+  "Montar camadas que dependem da mesma coisa, como duas checagens baseadas na mesma regex.",
+  "Confiar numa única barreira forte e achar que o resto é desnecessário."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que o golpista precisa vencer",
+   "camadas": [
+    [
+     "Senha",
+     "ele já descobriu esta"
+    ],
+    [
+     "Confirmação no aplicativo",
+     "barra quem não tem o celular"
+    ],
+    [
+     "Limite noturno de R$ 1.000",
+     "reduz o prejuízo se o resto falhar"
+    ]
+   ],
+   "nota": "Cada camada depende de uma coisa diferente. O valor é de exemplo."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -21,9 +46,5 @@
    70
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Montar camadas que dependem da mesma coisa, como duas checagens baseadas na mesma regex.",
-  "Confiar numa única barreira forte e achar que o resto é desnecessário."
- ]
+ }
 }

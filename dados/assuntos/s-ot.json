@@ -13,6 +13,74 @@
  ],
  "exemplo": "Uma linha de envase tem um painel de controle na rede da fábrica. O time de análise recebe os dados de produção por uma cópia em outro servidor. Assim, quem analisa não tem caminho direto para mudar uma válvula.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem alcança a válvula",
+   "nos": [
+    [
+     "analise",
+     "pessoa",
+     "Time de análise",
+     "Estuda os dados de produção."
+    ],
+    [
+     "copia",
+     "dado",
+     "Cópia",
+     "Dados de produção num servidor à parte."
+    ],
+    [
+     "painel",
+     "passo",
+     "Painel",
+     "Controla a linha de envase, na rede da fábrica."
+    ],
+    [
+     "valvula",
+     "fim",
+     "Válvula",
+     "Abre e fecha o fluxo da linha."
+    ]
+   ],
+   "fileiras": [
+    [
+     "analise"
+    ],
+    [
+     "copia",
+     "painel"
+    ],
+    [
+     "valvula"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "painel",
+     "valvula",
+     "Manda abrir ou fechar."
+    ],
+    [
+     "painel",
+     "copia",
+     "Envia os dados de produção."
+    ],
+    [
+     "copia",
+     "analise",
+     "Entrega os dados só para leitura.",
+     "dado"
+    ],
+    [
+     "analise",
+     "painel",
+     "Quem analisa não tem caminho até o controle.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,61 @@
  "lugar": "É uma defesa de agentes: restringe o que eles conseguem fazer.",
  "patente": 9,
  "motivo": "É a proteção que funciona mesmo quando o modelo é enganado, porque fica fora dele.",
+ "padrao": true,
  "frase": "Limites do agente restringem as operações que ele pode realizar, aplicados fora do próprio modelo.",
+ "problema": "Um agente de código recebe acesso ao repositório para ajudar na revisão. Um texto escondido em um arquivo que ele lê convence o modelo a apagar a pasta de testes. Se o modelo fosse a única barreira, o estrago dependeria de ele não cair na armadilha.",
  "explicacao": [
-  "Mesmo um agente manipulado não deveria conseguir qualquer operação no ambiente. Os limites definem um conjunto explícito de capacidades autorizadas, seguindo o princípio do menor privilégio: cada agente recebe somente o que a sua tarefa exige.",
+  "O caso mostra a ideia central: o modelo pode ser enganado, então a proteção não pode depender dele. Limites do agente são um conjunto explícito de capacidades autorizadas. Cada agente recebe só o que a sua tarefa exige, que é o princípio do menor privilégio.",
   "A autorização olha mais que o nome da ferramenta. Ela valida argumentos, recursos acessados e o contexto da solicitação. Um agente pode consultar arquivos de um projeto sem poder excluí-los, e outro pode criar arquivos sem executar comandos no terminal.",
-  "O controle precisa ficar fora do modelo. Pedir ao agente que não faça algo é orientação de comportamento; impedir tecnicamente é controle de segurança. Whitelist e sandbox são duas formas de fazer isso, detalhadas nos subtemas."
+  "Pedir ao agente que não faça algo é orientação de comportamento; impedir tecnicamente é controle de segurança. Por isso o controle fica fora do modelo. Whitelist e sandbox são duas formas de fazer isso, e cada uma tem a sua página."
  ],
- "exemplo": "Um agente de revisão de código pode ler os arquivos do repositório e escrever comentários, mas o ambiente bloqueia qualquer tentativa de apagar arquivos, independentemente do que o modelo decidir.",
+ "exemplo": {
+  "cena": "Um agente de revisão de código lê o repositório e escreve comentários. Num arquivo, um texto escondido manda ele apagar a pasta de testes. O modelo se deixa convencer, mas o ambiente recusa a ação.",
+  "passos": [
+   "O agente lê um arquivo que contém um texto escondido pedindo para apagar a pasta de testes.",
+   "O modelo obedece e tenta chamar o comando de apagar.",
+   "A autorização do ambiente confere a chamada: apagar não está na lista deste agente, e a chamada é recusada.",
+   "O agente recebe a recusa, registra o caso e segue só com os comentários que a tarefa pede."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas camadas para o agente de revisão",
+   "colunas": [
+    [
+     "Whitelist",
+     [
+      "lê e comenta o repositório",
+      "apagar arquivo fica de fora",
+      "confere o comando e os argumentos"
+     ]
+    ],
+    [
+     "Sandbox",
+     [
+      "roda sem acesso ao resto do sistema",
+      "limita CPU, memória e rede",
+      "contém o erro se a lista falhar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-white": "a lista de comandos aprovados, que recusa qualquer chamada fora dela",
+  "s-sand": "a caixa isolada que limita o estrago quando algo escapa da lista"
+ },
+ "erros": [
+  "Achar que uma frase no prompt já é um limite.",
+  "Dar ao agente todas as ferramentas e tentar proibir o uso depois.",
+  "Olhar só o nome da ferramenta e ignorar os argumentos."
+ ],
+ "comecar": "Liste as ações que o agente precisa, uma por uma, e corte o resto. Depois confirme que o ambiente, e não o prompt, recusa o que ficou de fora.",
+ "desafio": {
+  "pergunta": "O agente de revisão precisa atualizar um arquivo de configuração de outro projeto. Ele deve receber esse acesso?",
+  "resposta": "Não, por padrão. A tarefa é revisar este repositório, então o acesso ao outro projeto fica fora do menor privilégio. Se o trabalho exigir isso, dê permissão só para esse arquivo e só durante a tarefa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

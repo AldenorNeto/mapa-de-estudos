@@ -6,13 +6,18 @@
  "lugar": "É uma defesa de agentes: percebe quando as outras falharam.",
  "patente": 6,
  "motivo": "Permite notar desvio e reconstruir o que o agente fez.",
+ "padrao": true,
  "frase": "Monitorar o agente registra o que ele fez e detecta desvios de comportamento.",
  "explicacao": [
   "Nenhuma camada, isoladamente, garante que o sistema continue seguro. Por isso é preciso observar continuamente as atividades dos agentes e os efeitos de suas operações. O registro deve permitir reconstruir o que aconteceu: instruções recebidas, ferramentas acionadas, argumentos, recursos acessados e resultados produzidos.",
-  "Além do log, valem políticas de detecção de comportamento anômalo. Um agente que sempre consulta um diretório específico e, de repente, tenta acessar outros recursos deve gerar alerta. Também convém observar padrões de falha, tentativas repetidas de acesso negado e alterações inesperadas no ambiente.",
+  "Além do log, valem políticas de detecção de comportamento anômalo. Um agente que sempre consulta um diretório específico e, de repente, tenta acessar outros recursos deve gerar alerta. Também convém observar padrões de falha, como tentativas repetidas de acesso negado e alterações inesperadas no ambiente.",
   "Em operações de maior impacto, o monitoramento se combina com aprovação humana, o chamado human-in-the-loop, que interrompe a execução até que a ação seja autorizada. O objetivo é detectar, interromper e investigar, e não apenas registrar o incidente depois que ele acontece."
  ],
  "exemplo": "Um agente que costuma consultar a pasta de um projeto gera alerta ao tentar acessar recursos fora desse escopo.",
+ "desafio": {
+  "pergunta": "Um agente tenta abrir várias pastas negadas em sequência rápida. Ele deve ser só registrado ou interrompido?",
+  "resposta": "Interrompido e revisado. Tentativas repetidas de acesso negado são sinal de desvio. Se a ação tiver alto impacto, uma pessoa decide antes de a execução continuar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

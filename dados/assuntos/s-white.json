@@ -6,13 +6,64 @@
  "lugar": "Fica dentro de limites do agente porque é o mecanismo concreto que define as capacidades autorizadas.",
  "patente": 6,
  "motivo": "É um limite simples e forte: o que não está na lista não executa.",
+ "padrao": true,
  "frase": "Whitelist de comandos permite só uma lista explícita de ferramentas e argumentos previamente aprovados.",
  "explicacao": [
-  "Whitelist é uma lista de permissão: em vez de bloquear o que é perigoso, o sistema libera apenas o que foi aprovado antes. Para agentes, isso significa definir de antemão quais comandos e ferramentas podem ser chamados, em vez de deixar o agente executar qualquer operação disponível.",
-  "A abordagem combina com o menor privilégio. Cada agente recebe apenas as permissões que sua responsabilidade exige. A lista não deve ser só de nomes: também precisa validar os argumentos e os recursos que a chamada toca, porque uma ferramenta permitida pode ser usada de forma perigosa.",
-  "O controle deve ser aplicado pelo sistema, fora do modelo, porque o modelo pode ser convencido a ignorar uma regra escrita no prompt. Uma whitelist bem feita é simples de auditar."
+  "Whitelist é uma lista de permissão: em vez de bloquear o que é perigoso, o sistema libera só o que foi aprovado antes. Para agentes, isso quer dizer definir de antemão quais comandos podem ser chamados.",
+  "A lista não deve ser só de nomes. Também precisa validar os argumentos e os recursos que a chamada toca, porque uma ferramenta permitida pode ser usada de forma perigosa. Permitir apagar é diferente de permitir apagar só dentro da pasta do projeto.",
+  "O controle fica fora do modelo, porque o modelo pode ser convencido a ignorar uma regra escrita no prompt."
  ],
  "exemplo": "Um agente de manutenção pode rodar apenas testes e formatadores de código aprovados; qualquer outro comando é recusado pelo ambiente, mesmo que o pedido pareça legítimo.",
+ "erros": [
+  "Confiar numa regra escrita no prompt e chamar isso de limite.",
+  "Liberar a ferramenta inteira quando só um comando dela é necessário.",
+  "Montar a lista com tudo o que o agente pode querer, em vez do que ele precisa."
+ ],
+ "desafio": {
+  "pergunta": "Um dia o agente de manutenção pede para apagar a pasta de build. Esse comando deve entrar na whitelist?",
+  "resposta": "Não, por padrão. Apagar não está na lista de testes e formatadores, então o ambiente recusa. Se a tarefa exigir isso, uma pessoa aprova o comando, com os argumentos e a pasta exatos, antes de ele entrar na lista."
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "A lista confere o comando e o argumento",
+   "linhas": [
+    "Comando na lista",
+    "Comando fora da lista"
+   ],
+   "colunas": [
+    "Dentro do projeto",
+    "Fora do projeto"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Executa",
+      "rodar os testes do projeto"
+     ],
+     [
+      "erro",
+      "Recusa",
+      "formatar arquivo de outra pasta"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Recusa",
+      "apagar a pasta de build"
+     ],
+     [
+      "erro",
+      "Recusa",
+      "apagar uma pasta do sistema"
+     ]
+    ]
+   ],
+   "nota": "Só executa quando as duas condições valem."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,65 @@
  "lugar": "É uma área da computação com conceitos próprios, embora apareça em todas as outras.",
  "patente": 8,
  "motivo": "Quanto mais autonomia os sistemas ganham, maior o estrago de uma falha.",
+ "padrao": true,
  "frase": "Proteger sistemas contra abuso, falhas e comprometimento durante todo o ciclo de vida.",
+ "problema": "Um time lança um sistema de pagamentos que funciona bem. Uma biblioteca de terceiros nele tem uma falha conhecida havia meses, e ninguém conferiu. Um atacante encontra a falha e acessa dados de clientes. Ninguém tinha olhado para o que o sistema depende.",
  "explicacao": [
   "Segurança de software é o conjunto de práticas que impede que um sistema seja usado de forma indevida, tenha seus dados revelados ou pare de funcionar. Ela cobre o código escrito pela equipe, as bibliotecas de terceiros, a infraestrutura e a forma como as pessoas usam o produto.",
-  "A área se organiza em blocos: criptografia, controle de acesso, análise de risco, ataques, cadeia de suprimentos, gestão de vulnerabilidades, testes e segurança de agentes de inteligência artificial. Cada bloco responde a uma pergunta diferente, como proteger dados, saber quem é quem ou confiar no que foi instalado.",
+  "A área se organiza em blocos: criptografia, controle de acesso, análise de risco, ataques, cadeia de suprimentos, gestão de vulnerabilidades, testes e segurança de agentes de IA, entre outros. Cada bloco responde a uma pergunta diferente, como proteger dados, saber quem é quem ou confiar no que foi instalado.",
   "Na prática, o objetivo é reduzir o dano possível, porque nenhum sistema é perfeitamente seguro. Por isso a defesa combina prevenção, detecção e resposta."
  ],
- "exemplo": "Um sistema de pagamentos combina senhas fortes, criptografia do tráfego, conferência de pacotes e alertas para acessos estranhos.",
+ "exemplo": {
+  "cena": "Um sistema de pagamentos combina senhas fortes, criptografia do tráfego, conferência de pacotes e alertas para acessos estranhos. Cada controle cobre um caminho diferente.",
+  "passos": [
+   "Senhas fortes e autenticação impedem que alguém entre com uma conta qualquer.",
+   "A criptografia do tráfego protege os dados enquanto trafegam pela rede.",
+   "A conferência de pacotes garante que a biblioteca instalada é a que foi publicada.",
+   "Os alertas avisam quando alguém acessa o sistema de um jeito fora do normal."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Três tempos da defesa do pagamento",
+   "camadas": [
+    [
+     "Prevenção",
+     "senhas, criptografia do tráfego e conferência de pacotes"
+    ],
+    [
+     "Detecção",
+     "alertas para acessos estranhos"
+    ],
+    [
+     "Resposta",
+     "bloquear o acesso suspeito e investigar o que aconteceu"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-cripto": "o que protege o sigilo e a integridade dos dados quando eles circulam ou ficam guardados",
+  "s-acesso": "decidir quem é a pessoa e o que ela pode fazer no sistema",
+  "risco": "decidir o que proteger primeiro, já que nenhum sistema se defende de tudo",
+  "s-ataq": "mostrar os caminhos que um atacante usa para entrar ou derrubar o serviço",
+  "s-supply": "cuidar das peças de terceiros que chegam até o software em execução",
+  "s-vuln": "priorizar as falhas conhecidas nos componentes que o sistema usa",
+  "s-teste": "verificar o sistema contra ataques antes que ele chegue ao usuário",
+  "s-agent": "proteger sistemas de IA que interpretam dados externos e agem com ferramentas",
+  "s-profund": "manter defesas independentes, para que a falha de uma não baste para causar dano",
+  "s-ot": "proteger máquinas e processos físicos, com redes de controle separadas da rede de escritório"
+ },
+ "erros": [
+  "Achar que criptografia basta: ela não impede quem já tem acesso autorizado de agir mal.",
+  "Confundir login correto com ação permitida.",
+  "Tratar a segurança como etapa final, quando ela precisa estar em todo o ciclo."
+ ],
+ "comecar": "Liste os ativos do sistema, quem deve acessá-los e de onde vem cada peça de software. Com isso, escolha as defesas pelo risco, começando pelo que causaria o maior dano.",
+ "desafio": {
+  "pergunta": "O sistema de pagamentos já tem senhas fortes e criptografia. Por que ainda precisa de alertas e de um plano de resposta?",
+  "resposta": "Porque nenhuma barreira é perfeita. Alertas detectam o que passou, e o plano de resposta limita o dano. Por isso as defesas devem ser camadas que não dependem da mesma falha."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
