@@ -4,7 +4,7 @@
  "pai": "workers",
  "ordem": 1,
  "lugar": "É um tipo de consumidor, o que aguenta receber a mesma mensagem duas vezes. Não é uma garantia de entrega: é o que torna a repetição segura.",
- "patente": 9,
+ "patente": 8,
  "motivo": "É a defesa prática contra ação repetida, e vale para filas, APIs e agentes que tentam de novo.",
  "frase": "Repetir a mesma mensagem não repete o efeito.",
  "explicacao": [

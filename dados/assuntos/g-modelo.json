@@ -1,0 +1,26 @@
+{
+ "id": "g-modelo",
+ "nome": "Modelagem de domínio",
+ "pai": "eng",
+ "ordem": 11,
+ "lugar": "Fica em Engenharia de software porque é a parte do projeto que representa o negócio dentro do programa.",
+ "patente": 8,
+ "motivo": "Dar nome certo às coisas e regras do negócio é conhecimento que não está no código genérico que a IA já viu.",
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Modelagem de domínio é dar nomes certos e regras claras às coisas do negócio, para o código falar a mesma língua de quem usa o sistema.",
+ "explicacao": [
+  "Antes de escrever código, é preciso saber quais coisas existem no negócio e como elas se relacionam. Um pedido tem itens, um item tem preço, e um pedido só pode ser cancelado antes da entrega.",
+  "Esse conhecimento costuma estar com as pessoas que usam o sistema, e não no código genérico. Por isso a modelagem começa numa conversa curta, com os termos usados no dia a dia.",
+  "Quando o código usa os mesmos nomes do negócio, fica mais fácil achar onde cada regra mora e conferir se ela está certa. Se o nome for técnico e vago, cada leitor entende de um jeito."
+ ],
+ "exemplo": "Uma loja fala em reserva, mas o código chama tudo de registro. Ao modelar, a equipe decide que reserva tem prazo curto e só vira venda se houver estoque. Esses nomes e regras passam para o código.",
+ "erros": [
+  "Dar a uma mesma coisa um nome diferente no código e na conversa.",
+  "Usar nome técnico e vago, como registro ou dado, no lugar do termo do negócio.",
+  "Modelar sozinho, sem ouvir quem usa o sistema no dia a dia."
+ ],
+ "padrao": true
+}

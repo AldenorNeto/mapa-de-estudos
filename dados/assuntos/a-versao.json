@@ -4,8 +4,8 @@
  "pai": "w-api",
  "ordem": 1,
  "lugar": "Versionamento é um dos aspectos do desenho de APIs, porque decide como a interface evolui sem quebrar os clientes.",
- "patente": 4,
- "motivo": "Evita quebrar quem usa a API. Poucas regras resolvem.",
+ "patente": 7,
+ "motivo": "Quebrar quem já consome a API é um defeito que aparece longe de quem mudou, e a mudança gerada depressa esconde isso.",
  "frase": "Estratégia para publicar mudanças de uma API sem quebrar quem já a consome.",
  "explicacao": [
   "Versionar uma API é deixar explícito que a interface pode mudar com o tempo. A forma mais comum é colocar a versão na URL, como /v1 e /v2, e manter as duas funcionando durante uma transição. Mudanças que não quebram nada, como acrescentar um campo opcional na resposta, podem entrar na versão atual.",

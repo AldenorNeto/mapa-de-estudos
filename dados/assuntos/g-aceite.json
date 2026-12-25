@@ -1,0 +1,26 @@
+{
+ "id": "g-aceite",
+ "nome": "Critérios de aceitação",
+ "pai": "eng",
+ "ordem": 8,
+ "lugar": "Fica em Engenharia de software porque é a parte que define o que o programa precisa fazer antes de alguém o construir.",
+ "patente": 9,
+ "motivo": "Entrou porque a IA constrói exatamente o que foi descrito, e é o critério escrito que diz se o que saiu está certo.",
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Critérios de aceitação são condições escritas e testáveis, combinadas antes do trabalho, que dizem quando uma entrega está pronta.",
+ "explicacao": [
+  "Um critério de aceitação responde a uma pergunta simples: como saber que isso ficou pronto? Cada critério descreve um comportamento que pode ser testado, com uma entrada e um resultado esperado.",
+  "Sem critério escrito, cada pessoa imagina uma coisa diferente. Quem constrói entrega o que entendeu, quem pede aceita o que imaginou, e a discussão começa só depois do erro.",
+  "Com a IA gerando código, esse papel cresce. O gerador faz o que foi pedido, nem mais nem menos. Se o pedido for vago, o resultado também será vago. O critério separa o certo do errado."
+ ],
+ "exemplo": "Uma tela de login precisa aceitar e-mail e senha. Critério 1: com senha errada, a tela mostra a mensagem de erro e não deixa entrar. Critério 2: com e-mail e senha certos, a pessoa cai na área inicial.",
+ "erros": [
+  "Escrever o critério depois de construir, só para bater com o que saiu.",
+  "Usar palavras vagas, como rápido ou bonito, que ninguém consegue testar.",
+  "Juntar várias regras num critério só, o que impede saber qual delas falhou."
+ ],
+ "padrao": true
+}

@@ -1,0 +1,26 @@
+{
+ "id": "g-delega",
+ "nome": "Delegação a agentes de código",
+ "pai": "eng",
+ "ordem": 10,
+ "lugar": "Fica em Engenharia de software porque é um jeito de produzir o software, com tarefas entregues a um agente e conferidas depois.",
+ "patente": 8,
+ "motivo": "O resultado de um agente de código depende do tamanho da tarefa, do contexto entregue e da conferência no fim.",
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Delegar a um agente de código é entregar a ele uma tarefa escrita, com contexto e critério de pronto, e conferir o resultado antes de aceitar.",
+ "explicacao": [
+  "Um agente de código lê o pedido e o que consegue ver do projeto, e então escreve as mudanças. Ele não sabe o que ficou só na cabeça de quem pediu. Tudo que importa precisa estar escrito no pedido.",
+  "Tarefa pequena e clara costuma sair bem. Tarefa grande, vaga ou que mexe em muitas partes ao mesmo tempo tende a sair com erros espalhados. Divida antes de pedir.",
+  "O último passo é a conferência. Quem delegou roda os testes, lê a mudança e confere se ela faz o que o pedido dizia. Sem esse passo, a delegação só empurra o problema para frente."
+ ],
+ "exemplo": "Pedido ruim: arrume o cadastro. Pedido bom: na tela de cadastro, o campo de telefone aceita só números e mostra erro quando passa de onze dígitos. Depois rode os testes de cadastro e leia a mudança antes de aceitar.",
+ "erros": [
+  "Pedir algo vago, como melhore o sistema, e esperar uma solução boa.",
+  "Não informar as regras do projeto, e o agente cria um padrão próprio.",
+  "Aceitar o resultado sem rodar os testes nem ler a mudança."
+ ],
+ "padrao": true
+}

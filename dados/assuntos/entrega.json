@@ -4,8 +4,8 @@
  "pai": "msg",
  "ordem": 2,
  "lugar": "É uma propriedade da mensageria: quantas vezes e em que ordem a mensagem chega.",
- "patente": 9,
- "motivo": "Define se uma ação se perde ou se repete, o erro que mais custa caro quando há dinheiro ou agente envolvido.",
+ "patente": 7,
+ "motivo": "Define se uma mensagem pode se perder ou chegar repetida, e quem consome a fila precisa decidir o que aceitar.",
  "frase": "Quantas vezes uma mensagem pode ser perdida ou repetida.",
  "explicacao": [
   "A garantia de entrega define se uma mensagem pode ser perdida ou duplicada. At-most-once tenta uma vez e aceita perda. At-least-once repete até haver confirmação e aceita duplicata. Exactly-once só existe dentro de uma fronteira bem definida, como as transações internas do Kafka.",

@@ -58,7 +58,9 @@
   "dec-prio": "é onde a fila de pedidos é cortada, para o tempo ir ao que mais importa",
   "dec-inc": "é o que regula o tamanho do passo quando a certeza não chega",
   "dec-resp": "é o que garante que exista uma pessoa para responder quando o sistema age sozinho",
-  "dec-incid": "é o que protege as pessoas quando uma decisão já deu errado"
+  "dec-incid": "é o que protege as pessoas quando uma decisão já deu errado",
+  "dec-medir": "é o que mostra se a decisão mudou algo para quem usa",
+  "dec-desc": "é de onde vem o que se sabe sobre o problema de quem usa"
  },
  "erros": [
   "Aceitar a solução pedida como se fosse o problema real, sem perguntar por quê.",

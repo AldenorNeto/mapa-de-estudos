@@ -1,0 +1,26 @@
+{
+ "id": "g-revisao",
+ "nome": "Revisão de código",
+ "pai": "w-qual",
+ "ordem": 5,
+ "lugar": "Fica em Qualidade de software porque é um dos meios de barrar defeito antes de ele chegar ao usuário.",
+ "patente": 9,
+ "motivo": "Com a IA escrevendo mais código do que se consegue digitar, ler e julgar mudanças alheias vira o ponto em que o defeito é barrado ou passa.",
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Revisão de código é outra pessoa ler uma mudança antes de ela entrar no projeto, para achar defeito, risco e falta de clareza.",
+ "explicacao": [
+  "Quem escreveu o código conhece a intenção, mas costuma enxergar menos os próprios erros. Quem revisa chega sem essa história e lê o que está escrito, que é o que vai rodar.",
+  "A revisão confere se a mudança resolve o problema pedido e se não quebra o resto. Também pergunta se o código será fácil de entender daqui a um tempo.",
+  "Com a IA escrevendo mais código, a revisão fica mais importante. Uma mudança grande gerada depressa pode parecer certa e esconder um defeito. Por isso a mudança precisa ser pequena o bastante para ser lida de verdade."
+ ],
+ "exemplo": "Uma colega muda a função que calcula o desconto. A revisão nota que o caso de desconto zero deixou de ser tratado. Ela pede um teste para esse caso. Depois da correção, a mudança entra.",
+ "erros": [
+  "Aprovar sem ler, só porque os testes passaram.",
+  "Gastar a revisão com estilo e deixar passar um defeito de verdade.",
+  "Revisar uma mudança enorme de uma vez e deixar escapar o que importa."
+ ],
+ "padrao": true
+}
