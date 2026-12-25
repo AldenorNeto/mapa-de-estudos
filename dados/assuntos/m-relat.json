@@ -6,14 +6,45 @@
  "lugar": "É um termo da função de fitness que compara o agente com a população.",
  "patente": 2,
  "motivo": "Compara cada agente com a média do grupo, então a régua se move sozinha. Só vale dentro da simulação.",
- "frase": "Penalidade ajustada pela posição do agente em relação à média da população.",
+ "frase": "Fitness relativo é ajustar a penalidade de um agente conforme a posição dele em relação à média da população.",
  "explicacao": [
-  "O fator relativo compara um agente com a média da população. Se d(a) passa da média, a penalidade cresce linearmente com a diferença: 1 + alfa * (d(a) - media). Se fica igual ou abaixo, usa um fator fixo rho, que atenua a penalidade.",
-  "O efeito é concentrar a pressão nos melhores e proteger os novatos, que podem aprender sem punição excessiva. A média se move conforme a população muda, e os critérios se ajustam sozinhos.",
-  "Outra forma apresentada é a razão M(a) / media, em que M(a) é uma métrica, como número de erros, dividida pela média da população."
+  "Numa forma por partes, compara-se a experiência d do agente com a média do grupo. Acima da média, o fator é 1 + alfa vezes a diferença. Na média ou abaixo, é um valor fixo rho, menor que 1.",
+  "Isso concentra a pressão nos experientes e poupa os novatos. Como a média muda a cada geração, a régua se move sozinha.",
+  "Outra fórmula, diferente, divide uma métrica do agente, como erros, pela média da população. Com média de 2 erros, quem fez 4 recebe fator 2. As duas não dão o mesmo número: escolha uma e registre qual."
  ],
- "exemplo": "Se a média é 2 erros e um agente tem 4 erros, a razão M(a) / media vale 2.",
- "valeConferir": "As duas formulações apresentadas para o mesmo fator não batem: uma usa alfa e rho com uma regra por partes, a outra é uma razão simples, e não fica claro qual é a válida.",
+ "exemplo": "A média de d é 4, alfa = 0,5, rho = 0,5 e cada erro custa 10 pontos vezes o fator. Quem tem d = 6 recebe fator 2 e paga 20. Quem tem d = 2 paga 5.",
+ "padrao": true,
+ "erros": [
+  "Comparar notas de gerações diferentes como se a régua fosse a mesma. A média mudou.",
+  "Usar a razão quando a média é zero: a divisão não existe."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Multa por um erro, com média de experiência 4",
+   "unidade": " pontos",
+   "max": 20,
+   "itens": [
+    [
+     "d = 2, abaixo",
+     5
+    ],
+    [
+     "d = 4, na média",
+     5
+    ],
+    [
+     "d = 5, acima",
+     15
+    ],
+    [
+     "d = 6, acima",
+     20
+    ]
+   ],
+   "nota": "Regra por partes, alfa 0,5 e rho 0,5. Há um salto logo acima da média. Números inventados."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -5,18 +5,110 @@
  "ordem": 2,
  "lugar": "Fica dentro da preparação porque é o componente que transforma os trechos em vetores e os guarda para a busca.",
  "patente": 4,
- "motivo": "O banco vetorial cuida de quase tudo.",
+ "motivo": "O banco vetorial faz boa parte do serviço, mas manter o índice em dia ainda é trabalho seu.",
  "frase": "Indexação grava os vetores e os metadados dos trechos para a busca responder rápido.",
  "explicacao": [
-  "O indexador é o componente que prepara os documentos para a busca. Ele faz o trabalho offline, antes de qualquer consulta: divide os textos, gera um embedding para cada trecho com um modelo do tipo bi-encoder e envia os vetores, com metadados como origem e data, para o banco vetorial.",
-  "Como é um processo em lote, costuma rodar em segundo plano sempre que chegam documentos novos. A ordem das etapas importa, porque um trecho mal dividido gera um vetor ruim que nenhuma etapa posterior corrige. Por isso a indexação deve guardar metadados suficientes para filtrar e citar a fonte depois."
+  "Indexação é o trabalho feito antes das perguntas. Cada trecho passa por um modelo de embedding, que transforma o texto em um vetor, uma lista de números que representa o sentido. O vetor vai para o banco vetorial junto com o texto e os metadados.",
+  "Metadados são os dados sobre o trecho, como origem, página e data. Com eles dá para filtrar, citar a fonte e achar o que precisa ser removido, como as 3 páginas do manual.",
+  "Na hora da pergunta, ela vira vetor pelo mesmo modelo, e o banco procura os vetores próximos. Por isso a versão do modelo faz parte do índice: se mudar, todos os trechos são gerados de novo.",
+  "Costuma rodar em lote, em segundo plano. Um trecho mal cortado gera um vetor ruim, e é melhor corrigir o corte do que esperar que a busca compense."
  ],
- "exemplo": "Quando uma nova versão de um manual é publicada, só as páginas alteradas são reindexadas e as antigas são removidas.",
+ "exemplo": {
+  "cena": "O manual tem 80 páginas, com 5 trechos por página, o que dá 400 trechos no índice. A versão nova altera 3 páginas.",
+  "passos": [
+   "O indexador compara cada página nova com a anterior e separa as 3 que mudaram.",
+   "Ele corta essas páginas e manda os 15 trechos, 3 vezes 5, para o mesmo modelo de embedding de antes.",
+   "Antes de dar o trabalho por encerrado, remove os 15 trechos antigos e grava os novos com página, versão e data.",
+   "Os outros 385 trechos ficam como estavam."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "problema": "Um programa de estoque ganha uma versão nova, e o manual muda o jeito de dar baixa em um produto. O assistente continua ensinando o jeito antigo, porque o índice nunca foi atualizado. Quem segue a resposta erra o lançamento.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que a versão nova do manual percorre",
+   "nos": [
+    [
+     "manual",
+     "dado",
+     "Manual",
+     "A versão nova, com 3 páginas alteradas."
+    ],
+    [
+     "indexador",
+     "passo",
+     "Indexador",
+     "Compara as versões, corta, remove o antigo e grava o novo."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Gera o vetor de cada trecho recebido."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco vetorial",
+     "Guarda os 400 trechos com vetores e metadados."
+    ]
+   ],
+   "fileiras": [
+    [
+     "manual"
+    ],
+    [
+     "indexador",
+     "modelo"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "manual",
+     "indexador",
+     "Entrega a versão nova."
+    ],
+    [
+     "indexador",
+     "modelo",
+     "Envia só os 15 trechos das páginas alteradas."
+    ],
+    [
+     "modelo",
+     "indexador",
+     "Devolve 15 vetores."
+    ],
+    [
+     "indexador",
+     "banco",
+     "Troca os 15 trechos antigos pelos novos."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-bdvet": "onde os 400 trechos ficam guardados e são comparados com a pergunta",
+  "l-versemb": "o controle que impede comparar vetores gerados por modelos diferentes"
+ },
+ "erros": [
+  "Gravar os trechos novos e deixar os antigos, que continuam aparecendo na busca.",
+  "Guardar só o vetor, sem origem nem data, e não saber o que remover.",
+  "Trocar o modelo de embedding e atualizar apenas as páginas novas."
+ ],
+ "comecar": "Defina um identificador para cada documento e página, grave junto de cada trecho e teste uma atualização: depois dela, o texto antigo não pode mais aparecer.",
+ "desafio": {
+  "pergunta": "A versão seguinte do manual apaga uma página inteira, sem pôr outra no lugar. O que o indexador faz?",
+  "resposta": "Remove os 5 trechos dessa página. Procurar só páginas alteradas não basta: é preciso notar também as que sumiram, ou o assistente segue citando um texto que não existe mais."
+ },
+ "padrao": true
 }

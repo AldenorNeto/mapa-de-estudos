@@ -8,15 +8,26 @@
  "motivo": "É caro e raro, para documentos difíceis.",
  "frase": "Chunking por LLM pede ao próprio modelo que escolha onde dividir o documento.",
  "explicacao": [
-  "Nesse método o modelo lê o documento e decide os cortes, guiado por um pedido como dividir este documento em unidades semânticas que possam responder perguntas de forma independente. Ele devolve blocos como definição, exemplo e aplicação, que costumam ser muito coerentes porque o modelo entende o conteúdo.",
-  "As desvantagens são claras: o custo é alto, porque cada documento passa pelo modelo, e a ingestão fica lenta. Por isso ele é reservado para documentos muito complexos ou de alto valor, em que a qualidade compensa o gasto. Em volume grande, quase sempre se usa uma das estratégias mais baratas."
+  "O modelo lê o documento e recebe um pedido como: separe em unidades que respondam perguntas sozinhas. Por entender o conteúdo, ele pode juntar o que o formato separou.",
+  "O preço é passar todo o texto por um modelo na ingestão, o que custa mais e demora. O resultado também pode variar entre execuções.",
+  "Peça de preferência só onde cortar, como o número das frases, e corte o original com o seu programa. Se o modelo reescrever os trechos, pode omitir ou alterar uma condição sem ninguém notar.",
+  "Fica reservado a documentos difíceis e valiosos. Em volume grande, teste antes um corte mais barato."
  ],
- "exemplo": "Um contrato longo é enviado ao modelo, que devolve as cláusulas agrupadas por tema, como pagamento, prazo e rescisão.",
+ "exemplo": "Um escritório tem um contrato longo, sem títulos, com multa e rescisão misturadas. O modelo marca onde cada tema começa, e saem blocos de pagamento, prazo e rescisão.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "erros": [
+  "Gravar o texto devolvido pelo modelo sem conferir com o original.",
+  "Usar em todo o acervo sem estimar o custo e o tempo da ingestão."
+ ],
+ "desafio": {
+  "pergunta": "O escritório recebe agora 40 mil contratos padronizados, todos com cláusulas numeradas e tituladas. Vale mandar cada um ao modelo?",
+  "resposta": "Em princípio não. A estrutura já marca os limites, então o corte por estrutura é mais barato. O modelo fica para os que o teste de busca mostrar que saíram mal."
+ },
+ "padrao": true
 }

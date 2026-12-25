@@ -6,13 +6,56 @@
  "lugar": "Fica dentro de SQL porque é o último passo do ciclo, que age quando os filtros anteriores deixam passar um erro.",
  "patente": 3,
  "motivo": "É um laço simples de correção pelo erro do banco.",
- "frase": "Autocorreção devolve o erro do banco ao modelo para reescrever a consulta.",
+ "frase": "Autocorreção devolve ao modelo a mensagem de erro do banco para que ele reescreva a consulta e tente de novo.",
  "explicacao": [
-  "A autocorreção é o laço que fecha o pipeline. Se a consulta falha na execução, a mensagem de erro volta ao LLM, que gera uma versão corrigida e a executa de novo. O fluxo é gerar, executar, receber o erro e corrigir. Num caso típico, uma coluna que não existe, como oee, é substituída pela expressão que a calcula.",
-  "Costuma-se limitar o ciclo a duas ou três tentativas. Esse teto evita que o agente fique preso num laço caro, e é o que se espera de uma correção pontual, não de uma reescrita completa. A ferramenta é um reforço, e não substitui a validação prévia."
+  "O ciclo é gerar, executar, ler o erro e corrigir. A consulta nova passa pelas mesmas validações e barreiras da primeira.",
+  "Coloque um teto de poucas tentativas, como três, para não gastar sem fim. Esse número é regra prática: ajuste olhando quantas correções dão certo em cada rodada.",
+  "O laço só enxerga o que o banco recusa. Consulta que roda e responde errado não gera mensagem, por isso ele não substitui a validação."
  ],
- "exemplo": "Ao receber o erro de que a coluna oee não existe, o modelo troca essa referência pela expressão availability vezes performance vezes quality.",
- "valeConferir": "O limite de duas ou três tentativas não vem acompanhado de justificativa, então deve ser tratado como regra prática e não como medida.",
+ "exemplo": "Num cinema, perguntam quantos ingressos cada sala vendeu no sábado. O banco responde que a coluna ingressos_vendidos não existe. O modelo passa a contar as linhas da tabela de ingressos.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O laço na pergunta do cinema",
+   "passos": [
+    [
+     "passo",
+     "Gera o SQL",
+     "usa ingressos_vendidos"
+    ],
+    [
+     "passo",
+     "Executa no banco",
+     "erro: a coluna não existe"
+    ],
+    [
+     "decisao",
+     "Restam tentativas?",
+     "se não, avisa a pessoa"
+    ],
+    [
+     "passo",
+     "Reescreve",
+     "conta as linhas de ingressos"
+    ],
+    [
+     "fim",
+     "Ingressos por sala",
+     "consulta aceita"
+    ]
+   ],
+   "volta": "A consulta reescrita passa de novo pela validação e pelo banco."
+  }
+ ],
+ "erros": [
+  "Repetir a tentativa sem mandar a mensagem de erro, o que só sorteia outra consulta.",
+  "Tratar consulta que rodou sem erro como resposta conferida."
+ ],
+ "desafio": {
+  "pergunta": "A consulta corrigida roda, mas conta também ingressos cancelados. Mais uma tentativa do laço resolve?",
+  "resposta": "Não, porque o banco não acusa erro. É preciso definir que ingresso vendido exclui cancelado e conferir o filtro contra essa definição."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

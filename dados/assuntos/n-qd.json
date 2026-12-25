@@ -14,15 +14,43 @@
  ],
  "exemplo": "Um robô andarilho tem uma grade de 10 por 10: 10 faixas de velocidade e 10 de altura dos pés. Cada uma das 100 células guarda o agente de maior nota que caiu nela. Ao fim, a grade mostra caminhos variados, e não só o mais rápido. Números inventados.",
  "padrao": true,
+ "erros": [
+  "Achar que quality diversity é só guardar notas altas. Sem nichos bem definidos, ela vira uma busca comum.",
+  "Achar que a variedade surge sozinha. Ela depende da escolha dos nichos."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como um agente novo entra na grade",
+   "passos": [
+    [
+     "passo",
+     "Testa o agente",
+     "mede nota, velocidade e altura dos pés"
+    ],
+    [
+     "passo",
+     "Acha a célula",
+     "uma das 100 da grade"
+    ],
+    [
+     "decisao",
+     "Vazia ou nota maior?",
+     "compara só com quem está ali"
+    ],
+    [
+     "fim",
+     "Entra na célula",
+     "se não, é descartado"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    5
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Achar que quality diversity é só guardar notas altas. Sem nichos bem definidos, ela vira uma busca comum.",
-  "Achar que a variedade surge sozinha. Ela depende da escolha dos nichos."
- ]
+ }
 }

@@ -8,15 +8,47 @@
  "motivo": "É opção mais cara, que precisa provar ganho no teste.",
  "frase": "Chunking semântico corta o texto quando o assunto muda, medido pela similaridade entre frases.",
  "explicacao": [
-  "Em vez de olhar o tamanho, esse método olha o sentido. Cada sentença vira um embedding, e a similaridade de cosseno entre sentenças vizinhas mostra se o tema continua. Enquanto a similaridade é alta, as frases ficam no mesmo bloco; quando ela cai bastante, começa um novo bloco.",
-  "O resultado é que cada bloco tende a conter uma ideia completa, o que melhora a precisão da recuperação e a coerência do contexto. O custo é maior, porque exige gerar embeddings já na ingestão, e é preciso calibrar o limiar de corte, que muda de um conjunto de documentos para outro."
+  "Cada frase vira um embedding, uma lista de números que representa o sentido. Depois se mede a similaridade de cosseno, que diz quanto duas frases vizinhas apontam para o mesmo lado.",
+  "Enquanto a similaridade fica acima de um limite, as frases seguem no mesmo bloco. Quando cai abaixo dele, começa outro. O limite precisa ser ajustado para cada conjunto de documentos.",
+  "Custa mais que o corte por tamanho, porque gera embeddings de frases só para decidir onde cortar. Só vale se um teste com perguntas reais mostrar ganho."
  ],
- "exemplo": "Num texto sobre um produto, as frases sobre instalação formam um bloco e as frases sobre garantia formam outro, porque a similaridade cai entre elas.",
+ "exemplo": "Num texto sobre uma cafeteira, há duas frases sobre instalação e depois duas sobre garantia. Com limite 0,5, o único corte cai entre a segunda e a terceira frase.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Similaridade entre frases vizinhas da cafeteira",
+   "max": 1,
+   "itens": [
+    [
+     "Frases 1 e 2",
+     0.82
+    ],
+    [
+     "Frases 2 e 3",
+     0.31
+    ],
+    [
+     "Frases 3 e 4",
+     0.78
+    ]
+   ],
+   "nota": "Só a queda entre 2 e 3 fica abaixo do limite 0,5. Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Copiar o limite de corte de outro conjunto de documentos sem testar.",
+  "Supor que o bloco semântico é sempre melhor, sem comparar a busca com um corte mais barato."
+ ],
+ "desafio": {
+  "pergunta": "Na cafeteira, a equipe sobe o limite de 0,5 para 0,8. O que muda nos blocos?",
+  "resposta": "A similaridade 0,78, entre as frases 3 e 4, passa a ficar abaixo do limite. A garantia é partida em dois blocos, além do corte que já existia."
+ },
+ "padrao": true
 }

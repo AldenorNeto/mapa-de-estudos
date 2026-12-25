@@ -8,14 +8,24 @@
  "motivo": "É o corte mais simples. Serve para protótipo e para comparar com os outros.",
  "frase": "Tamanho fixo corta o texto em blocos iguais com sobreposição, sem olhar o sentido.",
  "explicacao": [
-  "O método mais simples divide o documento em blocos de número fixo de tokens, por exemplo 500, e repete uma parte do bloco anterior no início do seguinte, o chamado overlap. A sobreposição existe para que uma ideia cortada no meio apareça inteira em algum bloco.",
-  "A vantagem é ser trivial de implementar, rápido na ingestão e suficiente para protótipos. A desvantagem é que o corte ignora a estrutura: quebra frases e raciocínios, mistura tópicos num mesmo bloco e pode separar a resposta em dois pedaços. Por isso aparece muito em protótipos e raramente é a melhor escolha em produção."
+  "O documento é dividido em blocos com o mesmo número de tokens, os pedacinhos de palavra que o modelo conta. Cada bloco repete o fim do anterior, e essa repetição se chama sobreposição.",
+  "Ela garante inteiro em algum bloco o trecho que não passa do tamanho repetido. Uma ideia maior pode ficar partida em dois.",
+  "É fácil de programar e rápido, por isso serve a protótipos e de base de comparação. Como ignora a estrutura, quebra frases, mistura tópicos e separa a resposta do seu contexto."
  ],
- "exemplo": "Com tamanho 500 e sobreposição 50, os blocos vão de 0 a 500, de 450 a 950 e de 900 a 1400.",
+ "exemplo": "Um regulamento é cortado em blocos de 500 tokens com sobreposição de 50. Os blocos vão de 0 a 500, de 450 a 950 e de 900 a 1400.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ]
- }
+ },
+ "erros": [
+  "Achar que a sobreposição impede qualquer ideia de ser cortada.",
+  "Levar o corte fixo para produção sem comparar com um corte que respeite o texto."
+ ],
+ "desafio": {
+  "pergunta": "No regulamento, uma regra vai do token 420 ao 520. Com blocos de 500 e sobreposição de 50, algum bloco a tem inteira?",
+  "resposta": "Não. O primeiro acaba no 500 e o segundo começa no 450. Com sobreposição de pelo menos 80, o segundo começaria no 420 ou antes e teria a regra inteira."
+ },
+ "padrao": true
 }

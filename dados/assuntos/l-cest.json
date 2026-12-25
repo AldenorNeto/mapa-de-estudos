@@ -8,14 +8,24 @@
  "motivo": "Aproveita os títulos do próprio documento para cortar. Só funciona se ele for bem organizado.",
  "frase": "Chunking por estrutura usa títulos, seções e blocos do próprio documento para definir os limites.",
  "explicacao": [
-  "Aqui os limites vêm do próprio documento. Títulos, seções, listas, tabelas e blocos de código marcam onde um assunto começa e termina, e cada seção pode virar um bloco. Como o autor já organizou o conteúdo, esses limites costumam ser semânticos sem nenhum cálculo extra.",
-  "Funciona bem em documentação técnica, manuais, contratos e wikis. O problema é que nem todo documento tem boa estrutura, e seções podem ficar grandes demais para caber no contexto. Por isso, na prática, essa estratégia costuma ser combinada com a divisão recursiva, que quebra as seções grandes."
+  "Os limites vêm das marcas que o autor deixou: títulos, seções, listas, tabelas e blocos de código. Cada seção pode virar um bloco, sem calcular nada sobre o sentido.",
+  "Funciona bem em manuais, contratos e wikis organizados. Em texto corrido, ou em PDF que perdeu os títulos na extração, não há onde cortar.",
+  "Uma seção também pode ser grande demais. Nesse caso ela é quebrada pelo corte recursivo, que tenta parágrafo e depois frase. Vale repetir o título em cada pedaço, para ele não perder o assunto."
  ],
- "exemplo": "Um artigo com as seções Introdução, Métodos, Resultados e Conclusão vira quatro blocos, um por seção.",
+ "exemplo": "A documentação de um serviço de pagamentos tem as seções Autenticação, Cobrança, Estorno e Erros. Ela vira quatro blocos, um por seção. A pergunta sobre como devolver dinheiro encontra o bloco Estorno inteiro.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ]
- }
+ },
+ "erros": [
+  "Usar o corte por estrutura sem conferir se os títulos sobreviveram à extração do texto.",
+  "Partir uma tabela ao meio e perder o cabeçalho que explica as colunas."
+ ],
+ "desafio": {
+  "pergunta": "A seção Erros cresce para 3 mil tokens e o máximo por bloco é 500. O que você faz com ela?",
+  "resposta": "Quebro só essa seção pelo corte recursivo, por parágrafo ou linha de erro, repetindo o título em cada pedaço. As outras três continuam inteiras, se couberem no limite."
+ },
+ "padrao": true
 }

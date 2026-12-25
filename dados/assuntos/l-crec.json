@@ -8,15 +8,25 @@
  "motivo": "Tenta cortar no parágrafo antes de cortar no meio da frase. Costuma ser o padrão das bibliotecas.",
  "frase": "Chunking recursivo tenta cortar primeiro por parágrafo e só corta menor quando necessário.",
  "explicacao": [
-  "O chunking recursivo combina estrutura natural com limite de tamanho. O algoritmo divide primeiro por parágrafos; se um parágrafo ainda for maior que o limite, divide por frases; se a frase continuar grande, divide por tokens. Assim as unidades naturais do texto são preservadas sempre que possível, e o corte arbitrário fica só para o caso extremo.",
-  "Esse método é relativamente simples, mantém a coerência para muitos tipos de documento e por isso virou uma base comum em pipelines de RAG. Bibliotecas costumam oferecer algo parecido, como um divisor de texto recursivo por caracteres. Ele costuma ser combinado com a divisão por estrutura quando o documento tem seções grandes."
+  "Há um tamanho máximo por bloco. O algoritmo separa o texto em parágrafos e junta vizinhos enquanto couberem no máximo.",
+  "Se um parágrafo sozinho passa do limite, só ele é dividido por frases. Se uma frase ainda não cabe, divide por tokens, os pedacinhos de palavra que o modelo conta. O corte no meio da frase fica como último recurso.",
+  "É simples e não precisa de modelo, por isso costuma ser o ponto de partida. Bibliotecas trazem divisores recursivos, e a ordem dos separadores varia: confira qual a sua usa."
  ],
- "exemplo": "Um documento com parágrafos curtos fica com blocos de parágrafos inteiros, e só um parágrafo muito longo é quebrado em frases.",
+ "exemplo": "Um manual de biblioteca tem três parágrafos, de 200, 150 e 900 tokens, e o máximo é 500. Os dois primeiros formam um bloco de 350. O terceiro é quebrado por frases em dois blocos de cerca de 450.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "erros": [
+  "Achar que o corte recursivo entende o assunto. Ele só segue separadores e tamanho.",
+  "Usar em texto sem parágrafos marcados e esperar que ele preserve as ideias."
+ ],
+ "desafio": {
+  "pergunta": "No manual da biblioteca, o máximo sobe para 1000 tokens. Quantos blocos saem?",
+  "resposta": "Dois. Os parágrafos de 200 e 150 formam um bloco de 350. O de 900 cabe sozinho e fica inteiro, mas não cabe junto dos outros, porque a soma daria 1250."
+ },
+ "padrao": true
 }

@@ -6,12 +6,64 @@
  "lugar": "Preparação é uma parte de Entrevista de emprego, a fase que vem antes da conversa.",
  "patente": 4,
  "motivo": "Reduz nervosismo e improviso. É tarefa curta.",
- "frase": "Ações que você faz antes da conversa para chegar seguro e preparado.",
+ "padrao": true,
+ "frase": "Preparação é o que você faz antes da entrevista para chegar com exemplos organizados e sem surpresas.",
+ "problema": "Um dev é chamado para uma vaga e só relê o próprio currículo. Perguntam por que aquela empresa e que exemplo ele tem de trabalho com testes. Ele tem o exemplo, mas só lembra quando a chamada já acabou.",
  "explicacao": [
-  "A preparação reúne o trabalho feito antes da entrevista. Inclui estudar a empresa e a vaga, separar três ou quatro pontos de conexão entre a experiência e o que a empresa precisa, preparar perguntas para o entrevistador e ter as versões curta e longa da apresentação. Quanto mais cedo começar, menos a conversa depende da memória no momento.",
-  "Os cuidados práticos entram aqui também, como conferir horário, formato e link da chamada e deixar o currículo à mão. A preparação não é decorar respostas, e sim chegar com exemplos organizados que possam ser adaptados a cada pergunta."
+  "Tudo parte da vaga e da empresa. Sem saber o que elas pedem, não há como escolher qual das suas experiências contar. Três ou quatro pontos de ligação entre você e a vaga já dão rumo à conversa.",
+  "Para cada ponto, escolha um episódio que aconteceu e considere o porte e o momento da empresa. Onde não houver caso, decida antes como dizer isso com clareza. Prepare também a apresentação curta, a longa e as suas perguntas.",
+  "Só então vale treinar em voz alta. O objetivo não é decorar, e sim lembrar os fatos e adaptá-los a cada pergunta. Começar cedo deixa menos coisa dependendo da memória na hora.",
+  "Na véspera sobra conferir o que já existe e os cuidados práticos: horário, formato, link e currículo à mão."
  ],
- "exemplo": "Ler a descrição da vaga, marcar três tecnologias pedidas e preparar um exemplo para cada uma.",
+ "exemplo": {
+  "cena": "Caso inventado. Na segunda, uma dev recebe convite para uma entrevista na sexta, em uma empresa grande com um sistema antigo de matrículas.",
+  "passos": [
+   "Na segunda, ela lê a vaga e marca três pedidos: testes, acessibilidade e conversa com outras áreas.",
+   "Na terça, liga cada pedido a um episódio seu. Em acessibilidade só estudou, então vai dizer exatamente isso.",
+   "Como a empresa tem sistema antigo, põe primeiro a história em que cobriu uma tela velha com testes antes de mudá-la.",
+   "Na quarta, fala a apresentação e as respostas em voz alta, grava e corta o que sobra.",
+   "Na quinta à noite, confere o link, o horário, o currículo e as perguntas que quer fazer."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que se apoia em quê",
+   "camadas": [
+    [
+     "Conferência da véspera",
+     "link, horário, currículo e perguntas"
+    ],
+    [
+     "Treino em voz alta",
+     "falar, gravar, ouvir e cortar"
+    ],
+    [
+     "Histórias escolhidas",
+     "as suas, na ordem que a empresa precisa"
+    ],
+    [
+     "Vaga e empresa",
+     "o que pedem e em que momento estão"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "e-check": "fecha a preparação conferindo, na noite anterior, o material e os detalhes práticos",
+  "e-treino": "transforma as anotações em fala clara e no tempo certo",
+  "e-ctx": "decide quais histórias entram primeiro, conforme o porte e o momento da empresa"
+ },
+ "erros": [
+  "Decorar respostas prontas, que desabam quando a pergunta vem de outro jeito.",
+  "Estudar só a tecnologia e não saber dizer por que se interessa por aquela vaga.",
+  "Afirmar experiência que não tem para cobrir um item da vaga."
+ ],
+ "comecar": "Abra a descrição da vaga, marque três coisas que ela pede e escreva ao lado de cada uma um episódio seu. Se não houver, anote o que você tem de mais próximo.",
+ "desafio": {
+  "pergunta": "O convite da mesma dev chega só na quinta, para sexta de manhã. O que ela mantém e o que deixa de lado?",
+  "resposta": "Mantém a leitura da vaga, dois ou três episódios reais em tópicos, a apresentação falada em voz alta e o teste do link. Deixa de lado textos longos e frases lapidadas. Não vira a noite."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

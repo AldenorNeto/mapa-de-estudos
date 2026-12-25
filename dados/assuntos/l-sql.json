@@ -6,12 +6,115 @@
  "lugar": "Fica dentro de dados porque é a etapa que escreve a consulta, depois de a pergunta já estar ligada ao esquema.",
  "patente": 4,
  "motivo": "O modelo já faz bem o simples. O cuidado está em validar.",
- "frase": "Geração de SQL transforma a pergunta em consulta, com camadas de validação.",
+ "frase": "Geração de SQL transforma uma pergunta em consulta ao banco, passando por etapas que procuram erros antes da resposta.",
  "explicacao": [
-  "A geração de SQL é o passo em que o modelo transforma o plano em consulta. O erro comum não é a sintaxe, que os modelos já acertam bem, mas a combinação de tabelas, joins e agregações. Por isso a abordagem em camadas trata cada tipo de erro separadamente, em vez de confiar numa única geração.",
-  "O fluxo é pergunta, interpretação semântica, planejamento da consulta, geração, validação sintática com um parser, validação contra o esquema, execução controlada e, se necessário, autocorreção. Cada etapa funciona como um filtro de erro. Em comparação com a geração direta de SQL, o pipeline em camadas tem taxa de erro bem menor e é mais fácil de depurar."
+  "Escrever SQL simples costuma sair bem. O risco maior está em juntar tabelas e agregar: a consulta é válida, mas responde outra pergunta. Por isso o trabalho é dividido em etapas, e cada uma procura um tipo de erro.",
+  "Primeiro vem o plano, que registra o que se quer medir. Depois o modelo escreve o SQL, e a validação confere escrita e nomes antes de rodar. A execução acontece com barreiras, e o erro que o banco levantar volta para correção.",
+  "Nenhuma etapa garante que o número está certo. A junção com parcelas passou por todas, porque não havia erro de escrita nem de nome. Só a comparação com o plano e com casos de resposta conhecida a revela."
  ],
- "exemplo": "Um SELECT em que falta a vírgula entre a coluna e a função AVG é pego pelo parser antes de chegar ao banco.",
+ "exemplo": {
+  "cena": "Pergunta: quantas consultas cada médica fez em março? O banco da clínica tem tabelas de médicas, consultas e parcelas. Nomes e números inventados.",
+  "passos": [
+   "O plano anota: contar consultas realizadas, separar por médica, período março.",
+   "A primeira versão usa a coluna medica, que não existe. A validação barra, e o modelo troca por id_medica.",
+   "A consulta roda só com leitura e tempo máximo. Um registro com data mal escrita faz a conversão falhar.",
+   "O erro do banco volta ao modelo, que ajusta o tratamento da data e tenta de novo.",
+   "A médica A aparece com 50, mas fez 40: dez consultas pagas em duas parcelas viraram duas linhas. Comparando com o plano, o SQL passa a contar cada consulta uma vez."
+  ]
+ },
+ "problema": "Uma clínica pergunta quantas consultas cada médica fez em março. O modelo escreve um SQL que roda sem reclamar, mas conta duas vezes as consultas pagas em duas parcelas. O número errado chega com cara de certo.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho da pergunta da clínica",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Clínica",
+     "Faz a pergunta e recebe a contagem."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Faz o plano, escreve o SQL e corrige quando algo é recusado."
+    ],
+    [
+     "valida",
+     "decisao",
+     "Validação",
+     "Confere escrita e nomes antes de rodar."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Executa só leitura, com tempo máximo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa"
+    ],
+    [
+     "modelo"
+    ],
+    [
+     "valida",
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "modelo",
+     "Quantas consultas cada médica fez em março?"
+    ],
+    [
+     "modelo",
+     "valida",
+     "SQL com a coluna medica."
+    ],
+    [
+     "valida",
+     "modelo",
+     "A coluna medica não existe."
+    ],
+    [
+     "valida",
+     "banco",
+     "SQL corrigido, com id_medica."
+    ],
+    [
+     "banco",
+     "modelo",
+     "Falha ao converter uma data mal escrita."
+    ],
+    [
+     "modelo",
+     "pessoa",
+     "Depois de corrigir a data e a junção: médica A, 40."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-qplan": "registra o que medir, por quem e quando, e serve de referência para conferir o SQL",
+  "l-valid": "barra erro de escrita e nome inexistente antes que a consulta chegue a rodar",
+  "l-exec": "limita o estrago de uma consulta pesada ou destrutiva enquanto ela roda",
+  "l-autoc": "aproveita a mensagem de erro do banco para tentar de novo, com número limitado de tentativas"
+ },
+ "erros": [
+  "Achar que consulta que roda sem erro respondeu à pergunta.",
+  "Gerar o SQL direto, sem plano, e não ter com o que comparar o resultado."
+ ],
+ "comecar": "Junte perguntas reais com a resposta já conferida à mão. Rode cada uma pelo sistema e anote em que etapa o erro apareceu, ou se passou por todas.",
+ "desafio": {
+  "pergunta": "A clínica agora quer somar o valor pago por médica. Juntar a tabela de parcelas ainda é um erro?",
+  "resposta": "Não: cada parcela é um valor diferente e todas entram na soma. O cuidado é não contar linhas de parcela como se fossem consultas."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

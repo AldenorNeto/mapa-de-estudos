@@ -6,12 +6,44 @@
  "lugar": "Fica dentro de SQL porque é o filtro entre a geração e a execução, que impede consultas inválidas de rodar.",
  "patente": 4,
  "motivo": "Pega coluna que não existe antes de a consulta rodar. As regras são diretas.",
- "frase": "Validação confere a sintaxe e o esquema da consulta antes de executá-la no banco.",
+ "frase": "Validação confere a escrita e os nomes usados na consulta antes de ela ser executada no banco.",
  "explicacao": [
-  "A validação acontece antes de qualquer execução e tem duas partes. A validação sintática usa um parser, como SQLGlot, sqlparse ou o EXPLAIN do próprio banco, para confirmar que a consulta é válida. A validação contra o esquema confere se tabelas, colunas e joins existem, usando introspecção do banco e o grafo de esquema.",
-  "Esse filtro evita executar consultas quebradas e pega erros comuns, como uma coluna que não existe ou um campo com nome parecido. Como nenhum modelo acerta tudo de primeira, a validação funciona como rede de segurança barata: custa pouco e impede que o erro chegue ao usuário ou ao banco."
+  "São duas conferências. A de sintaxe usa um parser, programa que lê a consulta e acusa erro de escrita, como o SQLGlot, que é tolerante e pode aceitar o que o banco recusa. A de esquema verifica se as tabelas e colunas citadas existem no banco.",
+  "Em bancos como o PostgreSQL, o comando EXPLAIN, sem ANALYZE, monta o plano de execução sem rodar a consulta e já acusa coluna que não existe.",
+  "É um filtro barato, mas só olha a forma. Uma consulta com nomes corretos e filtro errado passa."
  ],
- "exemplo": "Uma consulta que seleciona machine_type de uma tabela sem esse campo é barrada aqui, com a mensagem de coluna inexistente.",
+ "exemplo": "Num hotel, perguntam quantas reservas de quarto duplo houve em julho. O SQL filtra por tipo_quarto, mas a coluna se chama categoria. A validação barra e informa que a coluna não existe.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que a validação enxerga na consulta do hotel",
+   "colunas": [
+    [
+     "Barra",
+     [
+      "palavra SELECT escrita errada",
+      "coluna tipo_quarto que não existe"
+     ]
+    ],
+    [
+     "Deixa passar",
+     [
+      "filtro de junho em vez de julho",
+      "contar reservas canceladas como válidas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que consulta validada é consulta certa: a validação não sabe o que a pessoa quis perguntar.",
+  "Validar contra uma cópia antiga do esquema e aprovar coluna que já mudou de nome."
+ ],
+ "desafio": {
+  "pergunta": "A consulta agora usa a coluna categoria, mas filtra junho. A validação barra? Onde você pegaria o erro?",
+  "resposta": "Não barra, porque nomes e escrita estão certos. O erro aparece ao comparar o período da consulta com o do plano, que diz julho."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,49 @@
  "lugar": "Negociação da oferta é uma parte de Depois da entrevista, o momento de decidir as condições.",
  "patente": 4,
  "motivo": "Pode mudar bastante o salário, mas acontece poucas vezes.",
- "frase": "Como discutir salário e benefícios com base no valor que você entrega à empresa.",
+ "padrao": true,
+ "frase": "Discutir salário e condições de uma oferta apoiado no que o cargo exige e no que você sabe entregar.",
  "explicacao": [
-  "Ao receber uma oferta, a pessoa pode negociar salário, benefícios e escopo, mas o argumento deve ser o impacto e a responsabilidade do cargo, e não apenas o desejo de ganhar mais. Antes da conversa, vale pesquisar faixas de mercado para a função e definir uma faixa mínima aceitável.",
-  "Também é possível negociar pelo escopo, por exemplo mais autonomia de decisão, uma data para revisão salarial ou apoio para formação."
+  "Antes de responder, pesquise a faixa de mercado da função e defina o mínimo que você aceita.",
+  "No pedido, o argumento é a responsabilidade do cargo e algo que você já fez, não só a vontade de ganhar mais.",
+  "Também dá para negociar benefícios e escopo: autonomia, data de revisão salarial ou apoio para formação."
  ],
- "exemplo": "Pedi uma faixa salarial acima da proposta inicial, justificada pelas responsabilidades do cargo, e aceitei um ajuste intermediário.",
+ "exemplo": "Oferta de 8.000, mínimo pessoal de 8.500. A pessoa pede 9.500, porque o cargo inclui responder pelos pagamentos e ela já fez isso. Fecham em 9.000.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "A oferta, o mínimo e o acordo",
+   "unidade": " reais",
+   "max": 10000,
+   "itens": [
+    [
+     "Oferta inicial",
+     8000
+    ],
+    [
+     "Mínimo pessoal",
+     8500
+    ],
+    [
+     "Pedido",
+     9500
+    ],
+    [
+     "Acordo",
+     9000
+    ]
+   ],
+   "nota": "Números inventados para o exemplo, sem relação com faixas reais de mercado."
+  }
+ ],
+ "erros": [
+  "Inventar outra proposta para pressionar, pois a empresa pode pedir detalhes ou desistir.",
+  "Definir o mínimo só depois de ouvir a contraproposta."
+ ],
+ "desafio": {
+  "pergunta": "A empresa responde que o salário não passa de 8.200. O mínimo da pessoa é 8.500. O que ela faz?",
+  "resposta": "Pergunta o que mais pode entrar, como revisão com data e critério por escrito ou benefícios. Aceita só se o conjunto cobrir, para ela, os 300 que faltam. Se não cobrir, recusa com cordialidade."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

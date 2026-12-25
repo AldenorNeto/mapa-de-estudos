@@ -6,12 +6,37 @@
  "lugar": "É a computação evolutiva aplicada a redes neurais.",
  "patente": 2,
  "motivo": "Deixa a evolução desenhar a própria rede, como no NEAT. No uso comum, o gradiente venceu.",
- "frase": "Evolução de topologias e pesos de redes, como o NEAT, por seleção, cruzamento e mutação.",
+ "frase": "Neuroevolução é criar redes neurais por evolução, variando os pesos e, se preciso, o próprio desenho da rede.",
  "explicacao": [
-  "Neuroevolução é a aplicação de algoritmos evolutivos a redes neurais. Em vez de treinar pesos por gradiente, uma população de redes evolui por seleção, cruzamento e mutação, e a topologia também pode mudar.",
-  "O NEAT é o método clássico desse campo, com variações como HyperNEAT e ES-HyperNEAT. A ideia de combinar evolução para a arquitetura com RL para os pesos é um caminho para aproveitar o melhor dos dois mundos."
+  "Em vez de ajustar pesos por gradiente, uma população de redes joga, recebe nota, e as melhores geram as próximas por cruzamento e mutação.",
+  "O método clássico é o NEAT. Ele começa com redes mínimas e acrescenta neurônios e ligações aos poucos. Agrupa redes parecidas em espécies, para uma novidade ter tempo de melhorar.",
+  "O HyperNEAT evolui uma rede pequena que gera os pesos de uma maior, e o ES-HyperNEAT também decide onde ficam os neurônios do meio. Outra saída é evoluir o desenho e treinar os pesos com aprendizado por reforço."
  ],
- "exemplo": "Um agente que evolui a própria rede por NEAT para jogar Mario, como no projeto MarI/O, mostra o método em ação.",
+ "exemplo": "No MarI/O, redes evoluídas por NEAT jogam Mario, e a nota vem do quanto o personagem avança na fase. Uma mutação pode pôr um neurônio no meio de uma ligação que já existia.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Uma mutação que aumenta a rede",
+   "colunas": [
+    [
+     "Antes",
+     [
+      "sensor de inimigo ligado ao botão de pular"
+     ]
+    ],
+    [
+     "Depois",
+     [
+      "sensor ligado a um neurônio novo",
+      "neurônio novo ligado ao botão",
+      "ligação antiga desativada"
+     ]
+    ]
+   ],
+   "nota": "Ligação escolhida para ilustrar."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

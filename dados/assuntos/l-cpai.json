@@ -29,5 +29,83 @@
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que é buscado e o que é entregue",
+   "nos": [
+    [
+     "pergunta",
+     "pessoa",
+     "Pergunta",
+     "Quer saber o limite de conexões."
+    ],
+    [
+     "p7",
+     "dado",
+     "Pedaço 7",
+     "Pequeno e indexado. Fala do limite de conexões."
+    ],
+    [
+     "p8",
+     "dado",
+     "Pedaço 8",
+     "Pequeno e indexado. Traz a exceção."
+    ],
+    [
+     "secao",
+     "dado",
+     "Seção",
+     "Trecho maior, com os 10 pedaços."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Lê o que recebe e responde."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pergunta",
+     null
+    ],
+    [
+     "p7",
+     "p8"
+    ],
+    [
+     "secao",
+     null
+    ],
+    [
+     "modelo",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pergunta",
+     "p7",
+     "A busca acha o pedaço 7."
+    ],
+    [
+     "p7",
+     "secao",
+     "Aponta para a seção que o contém."
+    ],
+    [
+     "p8",
+     "secao",
+     "Também aponta para a mesma seção."
+    ],
+    [
+     "secao",
+     "modelo",
+     "Entrega a seção inteira, com a exceção."
+    ]
+   ]
+  }
+ ]
 }

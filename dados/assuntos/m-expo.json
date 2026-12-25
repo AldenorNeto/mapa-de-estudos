@@ -5,14 +5,46 @@
  "ordem": 1,
  "lugar": "É um termo da função de fitness que cobra mais de quem tem mais experiência.",
  "patente": 2,
- "motivo": "Cobra mais de quem tem mais experiência. É uma escolha de fórmula do seu projeto de simulação.",
- "frase": "Penalidade que cresce exponencialmente com a experiência do agente, com base beta.",
+ "motivo": "Cobra mais de quem tem mais experiência. É uma escolha de fórmula para o treino numa simulação, não uma regra geral.",
+ "frase": "Penalidade exponencial é uma multa por erro que cresce cada vez mais rápido conforme o agente ganha experiência.",
  "explicacao": [
-  "A escala exponencial usa E(a) = beta^d(a), em que d(a) é a experiência acumulada do agente. A derivada dE/dd é ln(beta) * beta^d, então o crescimento é proporcional ao próprio valor, o que gera uma curva que se acelera sozinha.",
-  "Para evitar valores extremos, o fator costuma ser limitado por um máximo, E = min(beta^d, Emax). Assim, a penalidade cresce no começo e depois estabiliza.",
-  "A ideia é cobrar mais dos agentes experientes, porque se espera que aprendam mais rápido e possam ser desafiados com mais rigor."
+  "O fator é E = beta elevado a d, em que d é a experiência acumulada do agente e beta é uma base maior que 1. O iniciante tem d = 0 e fator 1.",
+  "Cada unidade de experiência multiplica o fator por beta, então o salto aumenta a cada passo. A ideia é exigir mais de quem já deveria saber.",
+  "Sem limite, a multa engole o resto da nota. Por isso se usa um teto: E é o menor valor entre beta elevado a d e o máximo escolhido."
  ],
- "exemplo": "Com beta = 1,8 e d = 5, beta^5 vale cerca de 18,9, quase 19 vezes a penalidade de um iniciante.",
+ "exemplo": "Num treino simulado, bater numa parede custa 10 pontos vezes E, com beta = 1,8. Com d = 5, E vale cerca de 18,9 e a batida custa 189 pontos. Com teto 10, custa 100.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto custa uma batida",
+   "unidade": " pontos",
+   "max": 200,
+   "itens": [
+    [
+     "d = 0, iniciante",
+     10
+    ],
+    [
+     "d = 1",
+     18
+    ],
+    [
+     "d = 3",
+     58
+    ],
+    [
+     "d = 5, sem teto",
+     189
+    ],
+    [
+     "d = 5, com teto 10",
+     100
+    ]
+   ],
+   "nota": "10 pontos vezes 1,8 elevado a d, arredondado. Valores inventados para o exemplo."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

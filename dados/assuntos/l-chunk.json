@@ -8,15 +8,67 @@
  "motivo": "Afeta a busca e se resolve testando algumas opções.",
  "frase": "Chunking divide documentos em trechos, e o tamanho e o corte afetam a busca.",
  "explicacao": [
-  "Chunking é a divisão de um documento em pedaços que serão vetorizados e recuperados separadamente. A unidade escolhida define o que o sistema consegue encontrar: se o pedaço é pequeno demais, perde contexto; se é grande demais, traz informação irrelevante junto com a resposta. Não existe tamanho universal, e a escolha depende do tipo de pergunta.",
-  "As estratégias se dividem em três famílias: baseadas em tokens, como tamanho fixo e janela deslizante; baseadas em estrutura, como parágrafo, seção, título ou bloco de código; e semânticas, que usam embeddings ou um LLM para achar onde o assunto muda. Cada família tem custo e risco próprios, e o recursivo costuma ser o ponto de partida."
+  "Antes da busca, o documento é dividido em trechos, e cada um vira um vetor, uma lista de números que representa o seu sentido. A busca devolve trechos, não o documento. Por isso o corte define o que o sistema consegue encontrar.",
+  "Trecho pequeno demais perde o contexto, como a exceção separada da regra. Trecho grande demais mistura assuntos e leva ao modelo texto que não responde a pergunta. Não há tamanho que sirva para todos os casos.",
+  "O corte pode se guiar por três coisas. Pelo tamanho, contando tokens, os pedacinhos de palavra que o modelo lê. Pela estrutura, como parágrafos e títulos. Ou pelo sentido, com embeddings ou um modelo apontando onde o assunto muda.",
+  "Também dá para buscar num trecho pequeno e entregar ao modelo o trecho maior que o contém. A escolha sai de um teste com perguntas reais, como o da loja, e não da opção mais sofisticada."
  ],
- "exemplo": "Um manual com capítulos bem marcados pode ser dividido por capítulo, enquanto um texto corrido precisa de tamanho fixo ou de divisão por frases.",
+ "exemplo": {
+  "cena": "A loja tem uma política de trocas com títulos por tipo de produto. A equipe monta 20 perguntas de clientes e anota qual trecho responde cada uma.",
+  "passos": [
+   "Primeiro testa o tamanho fixo. A busca traz o trecho completo em 13 das 20 perguntas, e a exceção dos personalizados sai separada da regra.",
+   "Depois testa o recursivo, que respeita os parágrafos. Sobe para 16 das 20.",
+   "Por fim corta pelos títulos do documento. A regra e a exceção dos personalizados ficam juntas, e o acerto chega a 18 das 20.",
+   "A equipe fica com o corte por estrutura e lê as 2 perguntas que ainda falham antes de mexer em mais alguma coisa."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "problema": "O assistente de uma loja online diz que um tênis personalizado pode ser trocado. A regra geral está num trecho e a exceção ficou no seguinte, porque o documento foi cortado a cada tantas palavras. A busca trouxe só a primeira metade.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Perguntas com o trecho completo, em 20",
+   "max": 20,
+   "itens": [
+    [
+     "Tamanho fixo",
+     13
+    ],
+    [
+     "Recursivo",
+     16
+    ],
+    [
+     "Por estrutura",
+     18
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. Com outro documento, a ordem pode mudar."
+  }
+ ],
+ "partes": {
+  "l-cfix": "a base de comparação mais barata, que mostra o quanto os outros cortes melhoram",
+  "l-csem": "o caminho quando o texto muda de assunto sem avisar por título ou parágrafo",
+  "l-crec": "o ponto de partida usual, que aproveita parágrafos sem estourar o tamanho",
+  "l-cest": "a saída para documentos organizados, como a política de trocas da loja",
+  "l-cllm": "o recurso caro para poucos documentos difíceis que os outros cortes partem mal",
+  "l-cpai": "separa o trecho usado para achar do trecho entregue ao modelo"
+ },
+ "erros": [
+  "Escolher o tamanho por costume, sem testar com perguntas reais.",
+  "Culpar o modelo pela resposta errada sem olhar quais trechos a busca entregou.",
+  "Mudar o corte e não indexar os documentos de novo."
+ ],
+ "comecar": "Junte 20 perguntas reais e marque onde está a resposta de cada uma. Corte com o recursivo, veja quantas vezes a busca traz a resposta completa e só então compare outras opções.",
+ "desafio": {
+  "pergunta": "A política de trocas passa a chegar como texto corrido, sem nenhum título, mas com parágrafos. Qual corte você testa primeiro?",
+  "resposta": "O recursivo, que aproveita os parágrafos que restaram. Sem títulos, o corte por estrutura perde o que o fazia funcionar. Rodo de novo as 20 perguntas, porque os 18 acertos não valem para o texto novo."
+ },
+ "padrao": true
 }

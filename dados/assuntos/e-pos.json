@@ -6,12 +6,66 @@
  "lugar": "Depois da entrevista é uma parte de Entrevista de emprego, a etapa de acompanhamento que vem após a conversa.",
  "patente": 4,
  "motivo": "Agradecer e perguntar o próximo passo ajuda, mas a decisão já depende do que foi dito antes.",
- "frase": "O que fazer nas horas e dias seguintes, até a decisão final da empresa.",
+ "padrao": true,
+ "frase": "Depois da entrevista vêm o agradecimento, o acompanhamento do prazo e, se houver oferta, a decisão sobre as condições.",
+ "problema": "Um candidato sai animado da entrevista, para de procurar outras vagas e não anota o prazo que ouviu. Três semanas depois, não sabe se deve perguntar, esperar ou desistir.",
  "explicacao": [
-  "O período depois da entrevista também faz parte do processo. A recomendação é enviar um e-mail curto em até 24 horas, agradecendo o tempo, lembrando um ponto de impacto da conversa e dizendo que a pessoa segue à disposição. O texto deve ser breve e não deve pressionar por resposta.",
-  "Sinais fortes de interesse incluem perguntas sobre encaixe com os times, propostas de próximo passo concreto e perguntas sobre quando a contratação pode acontecer. Esses sinais ajudam a decidir quanto investir na vaga enquanto se aguarda o retorno."
+  "O processo não acaba quando a chamada termina. Um e-mail curto, em até 24 horas, agradece, lembra um ponto real da conversa e mostra disponibilidade, sem cobrar resposta.",
+  "Depois, o prazo combinado manda. Antes dele, espere. Se passar em silêncio, uma pergunta educada é razoável.",
+  "Perguntas sobre encaixe no time, data de início ou um próximo passo concreto sugerem interesse. São pistas, não promessa. Ajudam a decidir quanto tempo investir nesta vaga, sem abandonar as outras.",
+  "Se vier a oferta, começa a negociação. Se vier a recusa, anote as perguntas que foram difíceis e use na próxima preparação."
  ],
- "exemplo": "Obrigado pela conversa de hoje. Fiquei interessado no desafio de escalar o front-end e sigo à disposição para o próximo passo.",
+ "exemplo": {
+  "cena": "Caso inventado. Na terça, um dev conversa sobre uma vaga em que o desafio é fazer o front-end aguentar mais uso. A gestora promete retorno até a sexta da semana seguinte.",
+  "passos": [
+   "Na terça, ele anota o prazo, o que foi discutido e o que ficou sem responder bem.",
+   "Na quarta, envia: \"Obrigado pela conversa. Fiquei interessado no desafio de escalar o front-end e sigo à disposição.\"",
+   "Como perguntaram quando ele poderia começar, vê interesse, mas continua em outros processos.",
+   "Na segunda depois do prazo, sem resposta, manda uma mensagem curta perguntando como está o processo.",
+   "A oferta chega na quarta. Ele agradece, pede um dia para analisar e compara com o mínimo que já tinha definido."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da despedida à resposta",
+   "passos": [
+    [
+     "dado",
+     "Anotações",
+     "prazo, temas e pontos fracos"
+    ],
+    [
+     "passo",
+     "Agradecimento",
+     "curto, em até 24 horas"
+    ],
+    [
+     "decisao",
+     "O prazo passou em silêncio?",
+     "se sim, pergunte com educação"
+    ],
+    [
+     "fim",
+     "Resposta",
+     "oferta para avaliar ou recusa para aprender"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "e-oferta": "entra quando a resposta é sim, para acertar salário, benefícios e escopo antes de aceitar"
+ },
+ "erros": [
+  "Escrever um e-mail longo tentando refazer a entrevista inteira.",
+  "Tratar um sinal de interesse como contratação e encerrar os outros processos.",
+  "Cobrar resposta todo dia antes do prazo que foi combinado."
+ ],
+ "comecar": "Antes de encerrar a chamada, pergunte qual é o próximo passo e até quando. Logo depois, anote a resposta e três pontos da conversa.",
+ "desafio": {
+  "pergunta": "Na mesma vaga, ninguém informou prazo e já se passou uma semana desde o agradecimento. O que o dev faz?",
+  "resposta": "Manda uma mensagem curta, reafirma o interesse e pergunta qual é a previsão. Segue nos outros processos. Se não houver retorno, não insiste várias vezes e trata a vaga como incerta."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

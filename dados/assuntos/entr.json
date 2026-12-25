@@ -6,12 +6,74 @@
  "lugar": "Entrevista de emprego é uma parte de Carreira, o momento de seleção que vem depois do currículo.",
  "patente": 4,
  "motivo": "É decisiva por pouco tempo e depende do conhecimento dos outros ramos.",
- "frase": "Conversa com a equipe para avaliar se você se encaixa na vaga.",
+ "padrao": true,
+ "frase": "Entrevista de emprego é a conversa, às vezes em várias etapas, em que você e a empresa avaliam se a vaga serve.",
+ "problema": "Uma desenvolvedora sabe fazer o trabalho, mas conta a mesma história longa ao recrutador, à gestora e ao time técnico. Ninguém descobre com clareza o que ela fez, como decide e por que quer a vaga.",
  "explicacao": [
-  "A entrevista de emprego é uma conversa em que a empresa avalia habilidades técnicas, forma de trabalho e alinhamento com o time. Costuma haver mais de uma etapa, com recrutador, gestor e às vezes colegas. Quem se prepara bem organiza a própria história em poucas respostas claras, conhece a vaga e sabe o que perguntar no final.",
-  "O trabalho vai da preparação antes da conversa até a negociação da oferta, passando pelo jeito de estruturar cada resposta."
+  "As etapas variam, mas é comum falar com recrutador, gestor e colegas. Cada um quer saber algo diferente: se o perfil combina, como você trabalha com os outros e como decide tecnicamente.",
+  "Por isso a preparação vem antes: entender a vaga e escolher episódios que aconteceram. Com os fatos separados, a mesma experiência atende várias perguntas. Muda o trecho em destaque, nunca o que de fato houve.",
+  "Na hora, a resposta precisa de ordem: o que você resolveu, qual era o problema, o que fez e o que mudou. Se não mediu o resultado ou não fez uma parte, diga. A próxima pergunta costuma pedir o detalhe.",
+  "A conversa tem dois lados. Suas perguntas mostram se a vaga serve a você, e o que vem depois vai até a resposta e a negociação."
  ],
- "exemplo": "Uma entrevista com a gestora, seguida de duas rodadas técnicas em dias diferentes.",
+ "exemplo": {
+  "cena": "Caso inventado. Uma candidata concorre a uma vaga de front-end. No emprego anterior, mudou um formulário de reserva de biblioteca que apagava tudo quando dava erro. Um colega cuidou da API.",
+  "passos": [
+   "Antes, ela lê a vaga, vê que pede cuidado com quem usa o sistema e escolhe o caso do formulário.",
+   "Ao recrutador, dá uma apresentação curta: o que faz, o exemplo do formulário e por que a vaga interessa.",
+   "À gestora, conta como notou o problema, o que ela mesma mudou e o que o colega fez.",
+   "Na rodada técnica, explica por que guardou os dados na tela, o que isso custa e quando faria diferente.",
+   "No fim, pergunta sobre o dia a dia do time, anota o prazo e depois envia um agradecimento."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo fato em três conversas",
+   "colunas": [
+    [
+     "Recrutador",
+     [
+      "resumo do que ela faz",
+      "formulário em uma frase",
+      "por que quer a vaga"
+     ]
+    ],
+    [
+     "Gestora",
+     [
+      "como notou o problema",
+      "a parte dela e a do colega",
+      "o que mudaria hoje"
+     ]
+    ],
+    [
+     "Time técnico",
+     [
+      "onde guardou os dados",
+      "o que a escolha custa",
+      "quando escolheria outra"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "e-prep": "junta antes da conversa a leitura da vaga, as histórias, o treino e os cuidados práticos",
+  "e-narr": "dá a ordem de cada resposta, para o que você fez aparecer sem rodeio",
+  "e-comp": "cobrem casos vividos, que mostram como você age com erro, prazo e discordância",
+  "e-tec": "mostram como você decide, o que a escolha custa e o que ainda não sabe",
+  "e-pos": "leva do agradecimento ao prazo, à resposta e à negociação"
+ },
+ "erros": [
+  "Responder com qualidades gerais em vez de um caso que aconteceu.",
+  "Assumir como seu o que foi feito por outra pessoa do time.",
+  "Chegar sem perguntas e perder a chance de avaliar a vaga."
+ ],
+ "comecar": "Escolha um problema que você resolveu e escreva quatro linhas: situação, o que você fez, resultado e o que mudaria. Depois conte em voz alta.",
+ "desafio": {
+  "pergunta": "Na rodada técnica, perguntam à mesma candidata como a API do formulário validava a reserva. Essa parte foi do colega. O que ela responde?",
+  "resposta": "Diz que a API foi feita pelo colega, conta o que sabe por ter integrado a tela, separa o que é suposição e explica como confirmaria. Não se apresenta como autora."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

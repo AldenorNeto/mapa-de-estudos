@@ -20,7 +20,7 @@
  ],
  "desafio": {
   "pergunta": "Você tem notas de 0 a 3 para cada par. Qual perda faz mais sentido, e por quê?",
-  "resposta": "Uma para notas contínuas, como o erro quadrático médio, porque guarda a diferença entre 2 e 3."
+  "resposta": "Uma para notas contínuas, como o erro quadrático médio, porque guarda a diferença entre 2 e 3. A perda de lista também serve."
  },
  "padrao": true,
  "origem": {
@@ -29,5 +29,34 @@
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada perda julga nos três documentos",
+   "colunas": [
+    [
+     "Pontual",
+     [
+      "3 notas, uma por documento",
+      "cada uma conferida sozinha"
+     ]
+    ],
+    [
+     "Comparativa",
+     [
+      "2 duelos: o relevante contra cada irrelevante",
+      "os irrelevantes não duelam entre si"
+     ]
+    ],
+    [
+     "Por lista",
+     [
+      "1 ordem com os 3 documentos",
+      "o erro é da ordem inteira"
+     ]
+    ]
+   ]
+  }
+ ]
 }

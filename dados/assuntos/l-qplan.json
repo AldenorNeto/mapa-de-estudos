@@ -6,13 +6,45 @@
  "lugar": "Fica dentro de SQL porque o plano é o intermediário entre a interpretação semântica e a escrita da consulta.",
  "patente": 3,
  "motivo": "Escreve métrica e período antes do SQL, e assim dá para ver se o erro foi no plano ou na tradução.",
- "frase": "Plano da consulta descreve métrica, dimensão, período e agregação antes de gerar o SQL.",
+ "frase": "Plano da consulta é um rascunho com métrica, dimensão, período e agregação, escrito antes de o modelo gerar o SQL.",
  "explicacao": [
-  "O planejador de consulta constrói um plano lógico antes do SQL. Esse plano lista a métrica, a dimensão, o intervalo de tempo e a agregação, e é muito mais estável do que o SQL, porque um mesmo plano pode gerar consultas diferentes sem mudar o significado. Só depois o modelo transforma o plano em SQL.",
-  "Separar as duas coisas ajuda a depurar: se o resultado está errado, dá para ver se o erro está no plano, por exemplo uma agregação trocada, ou na tradução para SQL. Esse é um dos motivos de a camada de plano existir antes da geração."
+  "Métrica é o que se mede, dimensão é por onde se separa, período é o intervalo e agregação é a conta que junta as linhas. O modelo preenche esses quatro itens e só depois escreve o SQL.",
+  "O plano muda menos que o SQL, porque consultas escritas de formas diferentes podem cumprir o mesmo plano. Com os dois lado a lado, dá para ver se o erro nasceu no entendimento ou na tradução."
  ],
- "exemplo": "Qual setor teve o melhor OEE este mês gera um plano com dimensão setor, período mês atual e agregação max, e só depois a consulta.",
- "valeConferir": "O plano de exemplo diz agregação max, mas a consulta de exemplo usa AVG, então o exemplo se contradiz.",
+ "exemplo": "Qual turma teve a melhor média no segundo bimestre? Plano: métrica nota, dimensão turma, período segundo bimestre, agregação média, ficando com a maior.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde a resposta da turma se perdeu",
+   "colunas": [
+    [
+     "Erro no plano",
+     [
+      "o plano pede a maior nota",
+      "o SQL obedece e usa MAX(nota)",
+      "corrige o plano"
+     ]
+    ],
+    [
+     "Erro na tradução",
+     [
+      "o plano pede a média",
+      "o SQL usa MAX(nota)",
+      "corrige o SQL"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Conferir só se o SQL roda, sem comparar a consulta com o que o plano pedia.",
+  "Deixar o período em branco e o modelo escolher um sem avisar."
+ ],
+ "desafio": {
+  "pergunta": "A pergunta vira: qual turma teve a maior nota individual no segundo bimestre? O que muda no plano?",
+  "resposta": "Só a agregação, que passa de média para máximo. Métrica, dimensão e período continuam os mesmos."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

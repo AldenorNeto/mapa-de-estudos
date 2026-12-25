@@ -6,12 +6,50 @@
  "lugar": "Adaptação ao tipo de empresa é uma parte de Preparação, o ajuste feito com base no contexto da vaga.",
  "patente": 3,
  "motivo": "É ajuste de discurso, feito em minutos.",
- "frase": "Ajustar o discurso e as histórias conforme o porte e o momento da empresa.",
+ "padrao": true,
+ "frase": "Escolher e destacar as suas histórias conforme o porte e o momento da empresa.",
  "explicacao": [
-  "Empresas diferentes valorizam coisas diferentes. Uma companhia grande, com sistema legado, costuma priorizar previsibilidade, redução de dívida técnica, diplomacia com as áreas de negócio e onboarding rápido de novos devs. Uma empresa em crescimento valoriza produtividade, custo e arquitetura pensada para escala. Uma startup procura adaptabilidade, entregas rápidas e resiliência diante de crises.",
-  "Antes da conversa, a pessoa lê sobre o porte e o momento da empresa e escolhe, entre as próprias histórias, as que mais se encaixam. A ideia não é inventar experiência, e sim destacar o aspecto dela que responde ao que aquele tipo de empresa precisa."
+  "O momento da empresa muda o que ela costuma valorizar. São tendências, não regra: a descrição da vaga e a própria conversa valem mais que o rótulo.",
+  "Antes da entrevista, leia sobre a empresa e escolha, entre as suas histórias, as que respondem ao que ela precisa. Os fatos não mudam. Muda qual história entra primeiro e qual parte dela você detalha."
  ],
- "exemplo": "Para uma startup, a história de uma entrega feita em poucas semanas, com a decisão de registrar a dívida técnica para depois.",
+ "exemplo": "Caso inventado. Um dev entregou uma exportação de relatórios em três semanas, anotou a dívida técnica e escreveu um guia. Para a startup, destaca o prazo. Para a empresa grande, o guia e a dívida registrada.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada momento costuma valorizar",
+   "colunas": [
+    [
+     "Grande, com legado",
+     [
+      "previsibilidade",
+      "reduzir dívida técnica",
+      "diálogo com o negócio",
+      "integrar devs novos rápido"
+     ]
+    ],
+    [
+     "Em crescimento",
+     [
+      "produtividade",
+      "custo",
+      "arquitetura para escala"
+     ]
+    ],
+    [
+     "Startup",
+     [
+      "adaptabilidade",
+      "entregas rápidas",
+      "resiliência em crises"
+     ]
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "A startup da vaga diz que o problema agora são falhas seguidas em um sistema já no ar. O que o dev da exportação destaca?",
+  "resposta": "O que responde às falhas, mais que o prazo: a dívida que ele registrou e o guia. Se testou ou corrigiu falhas na exportação, conta isso. Se não, não acrescenta."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

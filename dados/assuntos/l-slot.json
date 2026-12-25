@@ -6,12 +6,55 @@
  "lugar": "Fica dentro de dados porque a pergunta de esclarecimento impede que a consulta rode com um campo faltando.",
  "patente": 3,
  "motivo": "É perguntar o que falta, prática de interface mais do que técnica.",
- "frase": "Slot filling faz perguntas de esclarecimento quando faltam dados para cumprir a tarefa.",
+ "frase": "Slot filling é descobrir quais informações obrigatórias faltam num pedido e perguntar por elas antes de agir.",
  "explicacao": [
-  "Slot filling é a técnica de identificar os campos obrigatórios, ou slots, de uma tarefa e pedir ao usuário o que falta. Em vez de adivinhar, o agente percebe a informação ausente e gera uma pergunta de esclarecimento. É a camada humana de um pipeline de consulta ou de ação, e costuma ser a última defesa contra erro.",
-  "Quando a informação se perde entre componentes, o sistema pode falhar sem explicação visível. Por isso os slots devem ficar no estado do agente, validados por um esquema tipado, e não espalhados em configurações de serviços diferentes."
+  "Cada tarefa tem campos obrigatórios, chamados slots. O agente preenche o que a conversa já disse e pergunta só o que falta, em vez de adivinhar.",
+  "Os valores ficam no estado do agente, num formato com tipos definidos, para que um período seja um período e não um texto solto. Espalhados em serviços diferentes, eles se perdem sem aviso.",
+  "O cuidado compensa porque o número do período errado parece tão correto quanto o certo."
  ],
- "exemplo": "Se o pedido de relatório não diz o período, o agente pergunta se é o mês atual ou o trimestre anterior, antes de consultar.",
+ "exemplo": "Numa transportadora, alguém pergunta quantas entregas atrasaram. A consulta exige período e região. O agente pergunta os dois, recebe este mês e Sul, e só então consulta.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Preenchendo o pedido das entregas",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "quantas entregas atrasaram?"
+    ],
+    [
+     "decisao",
+     "Falta período ou região?",
+     "olha o estado da conversa"
+    ],
+    [
+     "passo",
+     "Pergunta só o que falta",
+     "a pessoa diz: este mês, Sul"
+    ],
+    [
+     "passo",
+     "Guarda no estado",
+     "período e região preenchidos"
+    ],
+    [
+     "fim",
+     "Consulta",
+     "com os dois campos"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Perguntar tudo de novo a cada mensagem, inclusive o que a pessoa já disse.",
+  "Preencher o campo com um valor padrão sem contar à pessoa."
+ ],
+ "desafio": {
+  "pergunta": "Três mensagens antes a pessoa disse este mês. Agora pergunta: e no Norte, quantas atrasaram? O agente pergunta o período?",
+  "resposta": "Não: o período está no estado. Ele usa este mês, troca a região para Norte e informa na resposta os dois valores usados."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

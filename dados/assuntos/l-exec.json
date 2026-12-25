@@ -6,12 +6,49 @@
  "lugar": "Fica dentro de SQL porque é a etapa que executa a consulta já validada, com as barreiras de segurança.",
  "patente": 4,
  "motivo": "Protege o banco de consulta pesada ou destrutiva, com limites simples.",
- "frase": "Execução controlada limita linhas, tempo e tipo de comando antes de rodar a consulta.",
+ "frase": "Execução controlada roda a consulta gerada com limites de permissão, de linhas, de tempo e de custo.",
  "explicacao": [
-  "A execução controlada roda a consulta num ambiente com proteções. As mais comuns são limite de linhas, como um LIMIT de mil resultados, timeout, limite de custo e permissão somente de leitura, para que só SELECT seja aceito. Essas barreiras evitam consultas destrutivas e consultas gigantes que derrubam o banco.",
-  "Também é comum registrar cada consulta em logs de auditoria, com a pergunta, o SQL gerado e o resultado, para que a análise de erros seja possível depois. Nesse ponto, a segurança do banco é tratada como parte do desenho do agente, e não como um detalhe da ferramenta."
+  "Permissão só de leitura, dada no próprio banco, impede que a consulta apague ou altere dados, mesmo que o modelo escreva um DELETE.",
+  "O LIMIT corta as linhas devolvidas, mas não garante pouco trabalho: ordenar ou somar pode exigir ler a tabela inteira. Para isso servem o tempo máximo e o limite de custo.",
+  "Guardar pergunta, SQL e resultado num log de auditoria permite investigar depois o que deu errado."
  ],
- "exemplo": "Uma consulta sem filtro de data numa tabela de milhões de linhas devolve só as primeiras mil linhas por causa do LIMIT, e é cancelada pelo timeout se demorar demais.",
+ "exemplo": "Numa loja online, alguém pede os pedidos, sem filtro, numa tabela de 5 milhões de linhas. O LIMIT devolve no máximo mil, e o banco cancela a consulta se passar de 30 segundos.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada barreira segura na loja",
+   "colunas": [
+    [
+     "Só leitura",
+     [
+      "apagar ou alterar pedidos"
+     ]
+    ],
+    [
+     "LIMIT",
+     [
+      "devolver milhões de linhas"
+     ]
+    ],
+    [
+     "Tempo máximo",
+     [
+      "consulta presa lendo a tabela"
+     ]
+    ]
+   ],
+   "nota": "Loja e números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Pedir no prompt para o modelo não apagar nada, em vez de tirar a permissão no banco.",
+  "Mostrar mil linhas cortadas como se fossem o resultado completo."
+ ],
+ "desafio": {
+  "pergunta": "A soma das vendas de todo o histórico passa dos 30 segundos e é cancelada. Aumentar o LIMIT resolve?",
+  "resposta": "Não: a soma devolve uma linha só, e o custo está em ler os pedidos. Restrinja o período ou consulte uma tabela já resumida."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

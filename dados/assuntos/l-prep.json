@@ -8,15 +8,76 @@
  "motivo": "Documento mal preparado estraga o RAG, mas é trabalho mais operacional.",
  "frase": "Preparar os documentos é o trabalho offline que deixa a busca rápida depois.",
  "explicacao": [
-  "Preparar os documentos é a etapa que acontece antes de qualquer pergunta chegar. O documento bruto, como PDF, página web, banco de dados ou arquivo de texto, passa por três passos: é dividido em pedaços menores, cada pedaço vira um vetor e os vetores são gravados junto com metadados num banco vetorial.",
-  "Esse processo roda em lote, geralmente em segundo plano, e é refeito quando entram documentos novos. A qualidade começa aqui: se o texto estiver sujo, duplicado ou sem estrutura, nenhuma etapa posterior compensa. Por isso vale limpar o conteúdo e guardar a origem de cada trecho, que serve depois para citar a fonte."
+  "A preparação acontece antes de qualquer pergunta. Ela pega arquivos como PDF, página web ou texto e os deixa prontos para a busca. Primeiro vêm a extração e a limpeza, porque o que entra errado continua errado.",
+  "Depois vem o chunking, o corte em trechos. Ele define o que a busca pode devolver: um artigo do regulamento inteiro é mais útil que duas metades.",
+  "Por último vem a indexação. Cada trecho vira um vetor, uma lista de números que representa o sentido, gravado com a origem num banco vetorial.",
+  "A ordem importa porque cada etapa usa a saída da anterior. Se a resposta vem errada, vale olhar de trás para frente: que trecho chegou, como foi cortado e de que arquivo veio."
  ],
- "exemplo": "Uma pasta com manuais em PDF é lida toda noite, e só os manuais novos são divididos, vetorizados e gravados.",
+ "exemplo": {
+  "cena": "A pasta tem 12 PDFs. Três são versões antigas, um é a foto escaneada de uma ata e todos repetem o mesmo rodapé em cada página.",
+  "passos": [
+   "A equipe retira as 3 versões antigas e fica com 9 documentos.",
+   "Passa reconhecimento de texto na ata escaneada, que antes entrava vazia, e confere o resultado.",
+   "Remove o rodapé repetido e corta cada documento pelos títulos e artigos.",
+   "Gera os vetores e grava cada trecho com o nome do documento e a data.",
+   "Toda noite, um processo repete o caminho só para o que entrou, mudou ou saiu."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "problema": "Um assistente responde a moradores de um condomínio e informa um horário de mudança que já não vale. A pasta tinha o regulamento antigo e o novo, os dois foram indexados, e a busca trouxe o antigo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da pasta do condomínio ao índice",
+   "passos": [
+    [
+     "dado",
+     "12 PDFs",
+     "antigos, escaneado e rodapés"
+    ],
+    [
+     "passo",
+     "Limpa",
+     "sai o antigo, o escaneado vira texto"
+    ],
+    [
+     "passo",
+     "Corta",
+     "por título e artigo"
+    ],
+    [
+     "passo",
+     "Gera vetores e grava",
+     "com documento e data"
+    ],
+    [
+     "fim",
+     "Pronto para a busca",
+     ""
+    ]
+   ],
+   "volta": "Toda noite, refaz só o que entrou, mudou ou saiu."
+  }
+ ],
+ "partes": {
+  "l-chunk": "decide em que pedaços o regulamento será encontrado",
+  "l-index": "transforma os pedaços em vetores, grava e mantém o índice em dia"
+ },
+ "erros": [
+  "Indexar a pasta inteira sem tirar versões antigas e cópias.",
+  "Não ler o texto extraído e descobrir tarde que um PDF entrou vazio.",
+  "Deixar no índice o documento que foi apagado da pasta."
+ ],
+ "comecar": "Abra o texto extraído de alguns documentos e leia como a máquina vai ler. Procure páginas vazias, rodapés repetidos e versões antigas antes de escolher modelo ou banco.",
+ "desafio": {
+  "pergunta": "Na semana seguinte chega o regulamento revisado, com outro nome de arquivo, e o anterior continua na pasta. O processo noturno resolve sozinho?",
+  "resposta": "Não, se ele só olha o que é novo ou mudou. Os dois ficariam no índice. Alguém precisa marcar qual substitui qual, e os trechos do anterior devem ser removidos."
+ },
+ "padrao": true
 }

@@ -6,12 +6,94 @@
  "lugar": "É uma forma de inteligência artificial que não depende de gradiente, e por isso fica ao lado do aprendizado de máquina.",
  "patente": 4,
  "motivo": "Testa muitas soluções e mantém as melhores, sem precisar de gradiente. Tem uso, mas em poucos problemas.",
- "frase": "Resolver problemas com populações que variam e são selecionadas.",
+ "frase": "Computação evolutiva resolve problemas com um grupo de soluções que variam, são avaliadas e deixam descendentes.",
  "explicacao": [
-  "A computação evolutiva imita a seleção natural. Uma população de soluções é avaliada, as melhores se combinam e sofrem pequenas mudanças, e o ciclo se repete.",
-  "Não precisa de gradiente, só de uma nota para cada solução. Por isso funciona mesmo quando a função de erro não é derivável."
+  "O ciclo imita a seleção natural: variar, avaliar e escolher. Ele só pede uma nota por solução, por isso funciona quando a função de erro não é derivável.",
+  "Tudo depende dessa nota, porque é ela que decide quem deixa descendentes. Os métodos diferem no que variam e no que guardam: listas de genes, redes inteiras, números reais ou uma coleção de soluções diferentes.",
+  "O preço é o número de avaliações. São 50 partidas por geração, e 100 gerações pedem 5000. Como cada partida é independente, o trabalho pode ser dividido entre computadores."
  ],
- "exemplo": "Uma população de 50 redes joga o mesmo mapa, e as 10 melhores geram a próxima geração.",
+ "exemplo": {
+  "cena": "São 50 redes, cada uma controlando o personagem no mesmo mapa. A nota é quanto do mapa ele percorre em uma partida de um minuto.",
+  "passos": [
+   "As 50 redes começam com valores sorteados e quase todas param logo no início.",
+   "Cada uma joga uma partida e recebe a nota.",
+   "As 10 melhores são guardadas e geram 40 filhas, com mistura e pequenas mudanças.",
+   "As 50 redes jogam de novo. Depois de muitas gerações, as melhores avançam mais no mapa."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um time quer um personagem que atravesse um mapa de jogo. A única medida é onde ele parou ao fim da partida, e não há como calcular em que direção mudar a rede que o controla.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma geração",
+   "passos": [
+    [
+     "dado",
+     "50 redes",
+     "a população atual"
+    ],
+    [
+     "passo",
+     "Joga e dá nota",
+     "uma partida cada"
+    ],
+    [
+     "decisao",
+     "Ficam as 10 melhores",
+     "as outras saem"
+    ],
+    [
+     "passo",
+     "Cria 40 filhas",
+     "mistura e mutação"
+    ],
+    [
+     "fim",
+     "Nova população",
+     "10 guardadas e 40 filhas"
+    ]
+   ],
+   "volta": "A nova população volta a jogar.",
+   "nota": "Números inventados para o exemplo."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Vale usar evolução?",
+   "colunas": [
+    [
+     "Gradiente",
+     [
+      "o erro é derivável",
+      "cada ajuste tem direção calculada"
+     ]
+    ],
+    [
+     "Evolução",
+     [
+      "só há uma nota",
+      "há tempo para milhares de testes"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-ga": "a forma clássica: mistura e altera as melhores listas de genes",
+  "n-evo": "leva o ciclo para redes neurais, que podem até ganhar neurônios",
+  "m-ajuste": "a nota que decide quem deixa descendentes, e que a população segue ao pé da letra",
+  "n-es": "ajusta muitos números reais com pequenas variações, fácil de dividir entre máquinas",
+  "n-qd": "para quando se quer várias soluções boas e diferentes, e não uma só"
+ },
+ "erros": [
+  "Usar evolução quando dá para calcular o gradiente e cada avaliação é cara.",
+  "Achar que mais gerações consertam uma nota que premia a coisa errada."
+ ],
+ "comecar": "Escreva a função que dá a nota e meça quanto dura uma avaliação. Multiplique por população e gerações antes de escolher o método.",
+ "desafio": {
+  "pergunta": "Cada partida dura 1 minuto e você tem 10 horas para 100 gerações das 50 redes. Um computador basta? Se não, o que faz?",
+  "resposta": "Não: são 5000 minutos, mais de 83 horas. Como as partidas são independentes, 10 computadores fazem cada geração em 5 minutos, ou 500 minutos no total."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

@@ -3,15 +3,94 @@
  "nome": "Função de fitness",
  "pai": "evo",
  "ordem": 3,
- "lugar": "É a nota que decide quem sobrevive em um método evolutivo. Suas métricas foram pensadas para isso, e não para otimização em geral.",
+ "lugar": "Fica dentro de Computação evolutiva porque é a nota que a seleção usa para decidir quem sobrevive.",
  "patente": 3,
  "motivo": "Define o que conta como bom na evolução. Se a nota estiver torta, a população inteira entorta junto.",
- "frase": "Nota que mede o quão bom é cada agente e decide quem passa adiante.",
+ "frase": "Função de fitness é a nota que mede o quão bom é cada agente e decide quem passa para a próxima geração.",
  "explicacao": [
-  "Em um método evolutivo, a função de fitness dá uma nota a cada agente, e a nota decide quem segue para a próxima geração. Essa nota costuma somar métricas de naturezas diferentes, como distância, tempo e contagem, e a escala maior domina a soma. O ajuste de métricas coloca todas na mesma escala, e com isso o peso de cada uma passa a refletir sua importância. Assim a soma fica justa.",
-  "Os passos típicos são normalização estatística, limites que evitam valores extremos, escala exponencial para penalidades que crescem com a experiência, e ajuste pela média da população."
+  "A nota é o único recado que a evolução recebe. Ela não sabe o que o projetista queria, só quem tirou mais. Por isso a população segue qualquer atalho que a conta permita.",
+  "Métricas de naturezas diferentes precisam da mesma escala antes da soma. Senão a de números maiores domina. Dividir pelo máximo serve quando ele é conhecido. A normalização estatística usa a média e o desvio do grupo.",
+  "Com a escala igualada, o peso passa a dizer o que importa. Limites seguram valores extremos.",
+  "Penalidades também entram na nota. Elas podem crescer com a experiência do agente ou mudar conforme a posição dele na população."
  ],
- "exemplo": "Distância em metros, com valores até 1000, e entregas, com valores até 50, só podem ser somadas depois de normalizadas.",
+ "exemplo": {
+  "cena": "Numa simulação, a distância vai até 1000 metros e as entregas até 50. O agente A anda 900 metros e faz 5 entregas. O agente B anda 300 metros e faz 40.",
+  "passos": [
+   "Somando direto, A tira 905 e B tira 340. A passa adiante, embora B entregue oito vezes mais.",
+   "A equipe põe cada métrica numa escala de 0 a 100, dividindo pelo máximo e multiplicando por 100.",
+   "Agora A tira 90 + 10 = 100 e B tira 30 + 80 = 110. B passa na frente.",
+   "Para uma falha da simulação não render nota, a distância é cortada em 1000 antes da conta."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um time quer agentes que entreguem pacotes, e a nota soma metros andados com entregas feitas. A população aprende a rodar muito e entregar pouco, porque os metros valem muito mais na soma.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem passa adiante",
+   "colunas": [
+    [
+     "Soma direta",
+     [
+      "A: 900 + 5 = 905, vence",
+      "B: 300 + 40 = 340"
+     ]
+    ],
+    [
+     "Cada métrica de 0 a 100",
+     [
+      "A: 90 + 10 = 100",
+      "B: 30 + 80 = 110, vence"
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Do resultado à nota",
+   "passos": [
+    [
+     "dado",
+     "Métricas brutas",
+     "metros e entregas"
+    ],
+    [
+     "passo",
+     "Corta extremos",
+     "distância até 1000"
+    ],
+    [
+     "passo",
+     "Iguala as escalas",
+     "cada uma de 0 a 100"
+    ],
+    [
+     "passo",
+     "Aplica pesos e penalidades",
+     "o que importa e o que custa"
+    ],
+    [
+     "fim",
+     "Nota",
+     "decide quem segue"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-expo": "faz a multa por erro pesar muito mais em quem já tem experiência",
+  "m-relat": "ajusta a multa pela posição do agente no grupo, numa régua que muda a cada geração"
+ },
+ "erros": [
+  "Somar metros com contagens sem igualar as escalas e achar que os pesos valem o que parecem.",
+  "Premiar um sinal fácil, como andar, no lugar do objetivo, que é entregar."
+ ],
+ "comecar": "Liste as métricas com o máximo de cada uma. Depois calcule à mão a nota de um agente bom e de um esperto que você não quer premiar.",
+ "desafio": {
+  "pergunta": "Um agente C anda 1000 metros e faz 15 entregas. Na escala de 0 a 100 ele tira 130 e passa o B. O que interessa é entregar. O que você muda?",
+  "resposta": "O peso das entregas, por exemplo para 2. C passa a tirar 100 + 2 x 30 = 160 e B tira 30 + 2 x 80 = 190. A escala fica igual: o peso é que diz a importância."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

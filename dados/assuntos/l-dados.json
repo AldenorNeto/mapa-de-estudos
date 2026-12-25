@@ -6,12 +6,133 @@
  "lugar": "É um tipo de sistema com LLM, o que responde consultando um banco.",
  "patente": 4,
  "motivo": "É um uso concreto e procurado, embora seja uma aplicação entre muitas.",
- "frase": "Conversar com dados é perguntar em linguagem natural e receber consultas, análises e relatórios.",
+ "frase": "Conversar com dados é perguntar em linguagem comum e receber de um sistema a consulta ao banco, a análise e o relatório.",
  "explicacao": [
-  "Conversar com dados é o ramo em que o usuário faz perguntas em linguagem natural e o sistema traduz a pergunta em consultas, análises e relatórios. Um agente de dados combina um tradutor de linguagem para SQL, uma camada semântica que define métricas e relações e uma forma de executar e checar o resultado. Esse tipo de sistema já é um padrão relativamente consolidado.",
-  "O BI tradicional serve de contraste. Um painel clássico é fixo, feito por um engenheiro e um analista, e só responde às perguntas previstas. Um agente explorador escreve o SQL, gera o gráfico e trata exceções nos dados, com resposta em segundos ou minutos, ao custo de exigir controles de segurança e de validação."
+  "A pessoa fala em termos do negócio e o banco fala em tabelas e colunas. O sistema precisa atravessar essa distância sem inventar: saber o que cada termo significa, onde o dado está e o que falta perguntar.",
+  "No caso das bicicletas, contar toda retirada daria a vitória à Praça, 1200 contra 1000. Com a definição de viagem, ganha a Parque, 950 contra 900. A consulta errada rodaria igual, sem nenhum aviso.",
+  "Um painel fixo responde bem às perguntas previstas. O agente aceita perguntas novas em segundos ou minutos, mas exige permissão restrita, validação e um jeito de a pessoa conferir como o número foi calculado."
  ],
- "exemplo": "Pergunta sobre qual setor teve o melhor indicador no mês: o agente gera a consulta, executa e devolve a tabela com o gráfico.",
+ "exemplo": {
+  "cena": "Alguém digita: qual estação teve mais viagens no mês passado? Estações e números inventados.",
+  "passos": [
+   "O agente vê que viagem pode ser contada na saída ou na chegada, pergunta qual, e a pessoa escolhe a saída.",
+   "A definição do negócio diz que retirada devolvida em menos de um minuto não é viagem.",
+   "O agente liga estação e viagem às colunas certas, gera a consulta, confere e executa.",
+   "A estação Praça teve 1200 retiradas e 300 curtas demais: 900 viagens. A Parque teve 1000 e 50 curtas: 950.",
+   "A resposta é Parque, com a tabela, o gráfico, o período e a definição usada."
+  ]
+ },
+ "problema": "A equipe de um serviço de bicicletas compartilhadas quer saber qual estação teve mais viagens no mês passado. O painel pronto não mostra isso, e cada pergunta nova vira um pedido na fila de um analista.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem fala com quem na pergunta das estações",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Pessoa",
+     "Pergunta e confere a resposta."
+    ],
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "Esclarece, monta a consulta e apresenta o resultado."
+    ],
+    [
+     "defin",
+     "dado",
+     "Definições",
+     "Guarda o que o negócio chama de viagem."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda as retiradas e devoluções."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa"
+    ],
+    [
+     "agente"
+    ],
+    [
+     "defin",
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "agente",
+     "Qual estação teve mais viagens no mês passado?"
+    ],
+    [
+     "agente",
+     "pessoa",
+     "Conto pela saída ou pela chegada?"
+    ],
+    [
+     "defin",
+     "agente",
+     "Retirada de menos de um minuto não é viagem.",
+     "dado"
+    ],
+    [
+     "agente",
+     "banco",
+     "Consulta só de leitura, por estação de saída."
+    ],
+    [
+     "banco",
+     "agente",
+     "Parque 950, Praça 900."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Painel fixo ou agente",
+   "colunas": [
+    [
+     "Painel fixo",
+     [
+      "perguntas previstas",
+      "contas revisadas por quem o montou",
+      "pergunta nova espera um analista"
+     ]
+    ],
+    [
+     "Agente de dados",
+     [
+      "perguntas novas na hora",
+      "conta montada a cada pedido",
+      "precisa de controles e conferência"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-semant": "diz o que viagem significa e como contá-la, para que todos recebam o mesmo número",
+  "l-schema": "aponta em que tabela e coluna está cada termo da pergunta",
+  "l-sql": "transforma o pedido já esclarecido em consulta, confere e executa",
+  "l-slot": "pergunta o que falta, como saída ou chegada, antes de consultar"
+ },
+ "erros": [
+  "Ligar o modelo direto ao banco sem definir os termos do negócio.",
+  "Entregar só o número, sem mostrar período, filtro e definição usados."
+ ],
+ "comecar": "Escolha um assunto pequeno do banco, escreva as definições com quem cuida do negócio e monte uma lista de perguntas reais com respostas conferidas para testar.",
+ "desafio": {
+  "pergunta": "Agora perguntam só qual estação teve mais viagens, contando pela saída, sem dizer o período. O agente consulta o mês passado?",
+  "resposta": "Não sem combinar. O período é obrigatório e ele pergunta qual. Se a equipe tiver um padrão acordado, pode usá-lo, avisando na resposta."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

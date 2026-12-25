@@ -6,12 +6,46 @@
  "lugar": "É o método clássico da computação evolutiva.",
  "patente": 3,
  "motivo": "Cruza e modifica soluções até melhorar. Bom quando só dá para dar nota, e não calcular o erro.",
- "frase": "Busca evolutiva que combina indivíduos por seleção, cruzamento e mutação ao longo de gerações.",
+ "frase": "Algoritmo genético é uma busca que mistura e altera as melhores soluções de um grupo, geração após geração.",
  "explicacao": [
-  "O algoritmo genético mantém uma população de soluções candidatas. Em cada geração, as melhores são selecionadas, combinadas por cruzamento e alteradas por mutação, formando a próxima população. Essa busca não usa gradiente, por isso funciona mesmo quando a função de erro não é derivável.",
-  "Além da seleção, costuma-se usar elitismo, que preserva os melhores sem alteração. Variantes como o CMA-ES ajustam uma distribuição de busca e são estudadas como próximo passo. Um clássico da área é o livro de Goldberg sobre algoritmos genéticos."
+  "Cada solução da população é escrita como uma sequência de genes. A seleção escolhe as de nota alta como pais, o cruzamento junta pedaços de dois e a mutação troca um gene ao acaso.",
+  "O elitismo copia as melhores sem alteração, para não perdê-las. Só a nota é usada, sem gradiente. Nada garante achar a melhor solução possível. Um clássico da área é o livro de Goldberg."
  ],
- "exemplo": "Uma população de 50 redes é avaliada, as 10 melhores geram filhos por cruzamento e mutação, e o ciclo se repete por 100 gerações.",
+ "exemplo": "Cada 1 ou 0 diz se um de seis pacotes vai num caminhão de 100 kg. Os pais 100100 e 011001 valem 75 cada. Um filho, 011100, vale 90. A mutação liga o último pacote: 011101, 90 kg, vale 100.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como nasce um filho",
+   "passos": [
+    [
+     "dado",
+     "Pais 100100 e 011001",
+     "valor 75 cada"
+    ],
+    [
+     "passo",
+     "Cruza no meio",
+     "011 do segundo, 100 do primeiro"
+    ],
+    [
+     "passo",
+     "Muta o último gene",
+     "011100 vira 011101"
+    ],
+    [
+     "fim",
+     "Filho 011101",
+     "90 kg, valor 100"
+    ]
+   ],
+   "nota": "Pacotes: 40, 30, 30, 20, 20, 10 kg, valendo 50, 35, 30, 25, 20, 10. Acima de 100 kg, nota zero. Inventado."
+  }
+ ],
+ "erros": [
+  "Mutar demais: a busca vira sorteio. Mutar de menos: a população fica toda igual.",
+  "Chamar o CMA-ES de algoritmo genético. Ele é uma estratégia evolutiva."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -8,15 +8,75 @@
  "motivo": "Só compensa com muitos dados próprios.",
  "frase": "Fine-tuning do reranker treina o cross-encoder com pares de relevância do seu domínio.",
  "explicacao": [
-  "Um reranker genérico ajuda, mas o ganho maior vem de treinar o cross-encoder com exemplos do próprio domínio. Os dados são triplas, como pergunta, passagem relevante e passagem irrelevante, ou pares com score, por exemplo de 0 a 3. As fontes comuns são benchmarks como MS MARCO, dados sintéticos gerados por um LLM a partir dos documentos e logs reais de uso, que são o melhor dado.",
-  "O treino parte de um modelo base já ajustado no MS MARCO, usa uma função de perda adequada ao formato dos dados e um avaliador para acompanhar o progresso. Para dados binários, a escolha prática é a entropia cruzada binária com hard negatives. O ganho típico é de 15% a 30% em NDCG@10 quando há dados do domínio."
+  "A busca traz candidatos, e o reranker os reordena. Ele costuma ser um cross-encoder, um modelo que lê a pergunta e a passagem juntas e dá uma nota. Um modelo genérico pode não perceber diferenças que só importam no seu domínio, como entrega e troca.",
+  "Fine-tuning é continuar o treino de um modelo pronto com exemplos seus. Eles podem ser pares com rótulo, pares com nota, como de 0 a 3, ou trios de pergunta, passagem certa e passagem errada.",
+  "Os exemplos vêm de registros reais de uso, de dados criados por um LLM a partir dos documentos ou de coleções públicas. Os registros são os mais próximos do uso, mas precisam de conferência e de cuidado com dados pessoais.",
+  "Depois vêm a função de perda, que mede o erro no formato dos seus dados, e a avaliação. Uma medida comum é o NDCG, que vai de 0 a 1 e sobe quando os relevantes ficam no topo."
  ],
- "exemplo": "Pares formados pela pergunta sobre prazo de entrega e pelo trecho da política de entrega recebem rótulo 1, e pares com trechos de outra área recebem rótulo 0.",
+ "exemplo": {
+  "cena": "A equipe tem registros de perguntas reais e sabe qual trecho resolveu cada uma. Ela quer que o reranker aprenda a diferença entre os prazos.",
+  "passos": [
+   "Para a pergunta sobre entrega, marca a política de entrega com 1 e a política de troca, parecida e errada, com 0.",
+   "Repete com muitas perguntas e separa uma parte delas, que o treino nunca vê.",
+   "Mede o reranker atual nessas perguntas separadas e anota a nota.",
+   "Treina a partir do modelo pronto e mede de novo nas mesmas perguntas.",
+   "Só troca o modelo em uso se a nota subir e o tempo de resposta continuar aceitável."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    51
   ],
   "exemploDaIA": true
- }
+ },
+ "problema": "Numa loja online, o cliente pergunta o prazo de entrega, e o assistente responde com o prazo de troca. A busca até trouxe o trecho certo, mas o reranker genérico o deixou abaixo do trecho sobre troca.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a loja decide trocar o reranker",
+   "passos": [
+    [
+     "dado",
+     "Pares da loja",
+     "perguntas, trechos e rótulos"
+    ],
+    [
+     "passo",
+     "Separa o teste",
+     "perguntas fora do treino"
+    ],
+    [
+     "passo",
+     "Treina",
+     "a partir do modelo pronto"
+    ],
+    [
+     "decisao",
+     "Melhorou no teste?",
+     "nota e tempo de resposta"
+    ],
+    [
+     "fim",
+     "Troca o modelo",
+     "senão, fica o atual"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-hard": "os exemplos parecidos e errados, como a troca, que ensinam a diferença",
+  "l-perdas": "a forma de medir o erro, escolhida pelo formato dos exemplos da loja"
+ },
+ "erros": [
+  "Medir o ganho nas mesmas perguntas usadas no treino.",
+  "Treinar o reranker quando o trecho certo nem chega entre os candidatos.",
+  "Esperar um ganho fixo antes de medir no próprio domínio."
+ ],
+ "comecar": "Separe perguntas em que o trecho certo veio entre os candidatos, mas ficou mal colocado. Se forem muitas, junte pares e meça o reranker atual antes de treinar.",
+ "desafio": {
+  "pergunta": "Na loja, o trecho sobre prazo de entrega nem aparece entre os candidatos que a busca entrega. O fine-tuning do reranker resolve?",
+  "resposta": "Não. O reranker só reordena o que recebe. O conserto é antes dele: olhar o corte dos documentos, o modelo de embedding, a busca ou o número de candidatos."
+ },
+ "padrao": true
 }
