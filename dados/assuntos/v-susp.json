@@ -6,13 +6,18 @@
  "lugar": "Suspense é um recurso de componentes Vue voltado a operações assíncronas, parte da coordenação de renderização.",
  "patente": 2,
  "motivo": "Coordena esperas assíncronas na tela, mas ainda é tratado como experimental no Vue 3.",
- "frase": "Componente do Vue que coordena esperas assíncronas e mostra um conteúdo alternativo.",
+ "frase": "Suspense é um componente do Vue que espera partes assíncronas da tela e, enquanto elas não chegam, mostra um conteúdo provisório.",
  "explicacao": [
-  "Suspense espera que componentes assíncronos, como os que usam await no setup, fiquem prontos antes de mostrar o conteúdo final. Enquanto isso, exibe um conteúdo alternativo definido no slot fallback. Ele coordena várias dependências assíncronas de uma vez, e não apenas exibe um spinner.",
-  "O fallback é uma interface temporária, e não só um indicador de carregamento. O recurso também ajuda na hidratação consistente em SSR. Como a documentação do Vue 3 ainda o trata como experimental, o uso em produção pede cautela e alinhamento com a versão adotada."
+  "Ele espera dois tipos de filho: componente com setup assíncrono, como o que usa await, e componente carregado sob demanda. Enquanto há pendência, aparece o slot fallback; quando todos terminam, entra o conteúdo.",
+  "Cada slot aceita um único filho direto. Depois de pronto, ele só volta a esperar se a raiz do conteúdo for trocada.",
+  "A documentação do Vue 3 o marca como experimental: a API pode mudar. Ele também não trata erros, que você captura no pai com onErrorCaptured."
  ],
- "exemplo": "Uma página espera dois componentes que fazem chamadas à API e exibe um esqueleto de carregamento até os dois ficarem prontos.",
- "valeConferir": "O texto apresenta Suspense como solução consolidada, mas a documentação do Vue ainda o marca como experimental.",
+ "exemplo": "Uma página põe Perfil e Pedidos, que buscam dados com await, dentro de uma div no Suspense. O esqueleto do fallback fica na tela até os dois terminarem.",
+ "padrao": true,
+ "desafio": {
+  "pergunta": "Na mesma página, a busca de Pedidos falha. Dá para contar com o Suspense para mostrar uma mensagem de erro?",
+  "resposta": "Não. O fallback é só a espera. O componente pai precisa capturar o erro com onErrorCaptured e trocar o conteúdo por uma mensagem, de preferência com opção de tentar de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

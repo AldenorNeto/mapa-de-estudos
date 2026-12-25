@@ -10,19 +10,92 @@
  "explicacao": [
   "Dados que chegam de fora podem vir de um cliente modificado, de outro sistema ou de um arquivo editado à mão. O formulário no navegador ajuda o usuário, mas qualquer pessoa pode mandar uma requisição sem passar por ele.",
   "O schema descreve a forma e os limites do dado: tipo, faixa e campos obrigatórios. Na entrada do serviço, o dado passa por esse schema uma vez. Se falhar, o pedido é recusado com um erro que diz qual campo está errado.",
-  "Depois dessa checagem, o resto do código pode confiar no dado. Repetir a conferência em todo lugar cria código duplicado e regras que divergem. Por isso o ponto de entrada é o lugar certo."
+  "Depois dessa checagem, o resto do código pode confiar na forma e nos limites do dado. Repetir a conferência em todo lugar cria código duplicado e regras que divergem. Por isso o ponto de entrada é o lugar certo."
  ],
  "exemplo": "Um endpoint recebe POST /pedidos com quantidade igual a -3. O tipo é número, então o JavaScript não reclama. O schema exige inteiro positivo, e o serviço responde 400 dizendo que quantidade precisa ser maior que zero.",
  "padrao": true,
+ "erros": [
+  "Confiar que o formulário do site já validou tudo. Qualquer requisição pode ser montada sem o formulário.",
+  "Validar só o tipo e esquecer a faixa. Um número negativo passa num campo do tipo número."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Dois caminhos até o POST /pedidos",
+   "nos": [
+    [
+     "form",
+     "passo",
+     "Formulário",
+     "Confere no navegador, para ajudar o usuário."
+    ],
+    [
+     "manual",
+     "pessoa",
+     "Pedido manual",
+     "Requisição montada sem passar pelo formulário."
+    ],
+    [
+     "schema",
+     "decisao",
+     "Schema",
+     "Exige quantidade inteira e positiva na entrada."
+    ],
+    [
+     "regras",
+     "passo",
+     "Regras",
+     "Recebem só o que passou pelo schema."
+    ],
+    [
+     "erro",
+     "fim",
+     "Erro 400",
+     "Diz que a quantidade precisa ser maior que zero."
+    ]
+   ],
+   "fileiras": [
+    [
+     "form",
+     "manual"
+    ],
+    [
+     "schema"
+    ],
+    [
+     "regras",
+     "erro"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "form",
+     "schema",
+     "Envia uma quantidade válida."
+    ],
+    [
+     "manual",
+     "schema",
+     "Envia quantidade -3."
+    ],
+    [
+     "schema",
+     "regras",
+     "A quantidade válida segue."
+    ],
+    [
+     "schema",
+     "erro",
+     "O -3 é recusado."
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Confiar que o formulário do site já validou tudo. Qualquer requisição pode ser montada sem o formulário.",
-  "Validar só o tipo e esquecer a faixa. Um número negativo passa num campo do tipo número."
- ]
+ }
 }

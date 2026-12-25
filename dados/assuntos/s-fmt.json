@@ -5,13 +5,118 @@
  "ordem": 1,
  "lugar": "É a parte da SBOM que define como o inventário é escrito.",
  "patente": 2,
- "motivo": "A escolha entre CycloneDX e SPDX depende de o foco ser falha ou licença, e muitas ferramentas geram os dois.",
- "frase": "Padrões de arquivo para escrever uma SBOM.",
+ "motivo": "A escolha costuma seguir quem vai ler o arquivo, se é a segurança ou o jurídico, e muitas ferramentas geram os dois.",
+ "frase": "Formatos de SBOM são padrões de arquivo para escrever o inventário de um software, de modo que outra ferramenta consiga ler.",
  "explicacao": [
-  "Para uma ferramenta ler o inventário gerado por outra, as duas precisam do mesmo formato. Os dois principais são CycloneDX e SPDX.",
-  "A escolha depende de o foco ser segurança ou conformidade de licença. Muitas ferramentas exportam nos dois."
+  "Uma ferramenta só lê o inventário de outra se as duas concordam sobre onde fica o nome, a versão, a licença e a dependência. O formato é esse acordo.",
+  "Os dois principais são CycloneDX, da OWASP, e SPDX, da Linux Foundation. O primeiro nasceu voltado a vulnerabilidades e o segundo a licenças. Hoje ambos conseguem registrar as duas coisas, então o foco de origem não decide sozinho.",
+  "O que decide é quem vai ler: a ferramenta do cliente, o que o contrato exige e a versão do padrão que ela aceita. Quando há dois leitores, gerar os dois no mesmo build evita converter depois."
  ],
- "exemplo": "O Syft gera o inventário, e um scanner de outro fabricante o lê porque os dois usam CycloneDX.",
+ "padrao": true,
+ "problema": "Um time entrega a um hospital a lista de componentes do seu sistema de agendamento. O painel do hospital não abre o arquivo, porque só lê outro formato, e a compra para até alguém reconverter tudo.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem lê cada arquivo do sistema de agendamento",
+   "nos": [
+    [
+     "build",
+     "passo",
+     "Build",
+     "Gera o inventário do sistema de agendamento."
+    ],
+    [
+     "cdx",
+     "dado",
+     "CycloneDX",
+     "Arquivo pedido pelo painel do hospital."
+    ],
+    [
+     "spdx",
+     "dado",
+     "SPDX",
+     "Arquivo que o jurídico usa."
+    ],
+    [
+     "painel",
+     "passo",
+     "Painel do hospital",
+     "Importa apenas CycloneDX."
+    ],
+    [
+     "juri",
+     "pessoa",
+     "Jurídico",
+     "Confere as licenças."
+    ]
+   ],
+   "fileiras": [
+    [
+     "build"
+    ],
+    [
+     "cdx",
+     "spdx"
+    ],
+    [
+     "painel",
+     "juri"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "build",
+     "cdx",
+     "Exporta o inventário em CycloneDX."
+    ],
+    [
+     "build",
+     "spdx",
+     "Exporta o mesmo inventário em SPDX."
+    ],
+    [
+     "cdx",
+     "painel",
+     "O painel importa os componentes.",
+     "dado"
+    ],
+    [
+     "spdx",
+     "juri",
+     "O jurídico lê as licenças.",
+     "dado"
+    ],
+    [
+     "spdx",
+     "painel",
+     "O painel recusa este formato.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-cdx": "o arquivo que o painel do hospital importa para acompanhar vulnerabilidades dos componentes",
+  "s-spdx": "o arquivo que o jurídico usa para conferir licenças, com versão antiga registrada como norma ISO"
+ },
+ "erros": [
+  "Escolher o formato pelo gosto do time, sem perguntar qual formato e versão o destinatário consegue importar.",
+  "Supor que converter de um formato para o outro preserva tudo."
+ ],
+ "comecar": "Pergunte a quem vai receber o arquivo qual formato e qual versão a ferramenta dele importa. Depois gere um exemplo e peça que ele importe antes da entrega.",
+ "desafio": {
+  "pergunta": "O hospital passa a aceitar os dois formatos, mas o contrato novo exige o SPDX na versão publicada como norma ISO. O arquivo está em SPDX 3.0. O que você faz?",
+  "resposta": "Exporto também em SPDX 2.2.1, a versão publicada como ISO/IEC 5962:2021, ou peço que o contrato aceite outra. A linha 3.0 não é essa versão."
+ },
+ "exemplo": {
+  "cena": "O contrato com o hospital pede uma SBOM. O time gera o inventário só em SPDX, para atender ao jurídico, e envia o arquivo sem perguntar quem vai lê-lo.",
+  "passos": [
+   "O painel de segurança do hospital foi configurado para importar apenas CycloneDX e recusa o arquivo.",
+   "Converter o arquivo pronto parece rápido, mas a conversão pode perder campos que o outro formato representa de outro jeito.",
+   "O time altera o pipeline para que a ferramenta geradora exporte os dois formatos a partir do mesmo build.",
+   "O hospital importa o CycloneDX e o jurídico continua lendo o SPDX. Os dois arquivos listam os mesmos componentes."
+  ]
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

@@ -6,13 +6,84 @@
  "lugar": "É a lista das peças que vieram pela cadeia.",
  "patente": 3,
  "motivo": "É inventário gerado por ferramenta, exigido em alguns contratos.",
- "frase": "SBOM é a lista de ingredientes formal do software, com componentes diretos e transitivos.",
+ "frase": "SBOM, a lista de materiais de software, é o inventário formal dos componentes de um sistema, diretos e transitivos.",
  "explicacao": [
-  "SBOM, sigla de Software Bill of Materials, é um inventário estruturado dos componentes de um software, incluindo dependências diretas e, quando possível, transitivas. Ela registra nome, versão, fornecedor, licença, hash e relações de dependência.",
-  "Ela serve para transparência, rastreabilidade, compliance e resposta a incidentes, porque permite descobrir rapidamente quais sistemas usam uma biblioteca em determinada versão. O primeiro passo é saber o que existe, antes de analisar o risco.",
-  "Existem dois formatos principais, CycloneDX e SPDX, tratados nos subtemas. Uma SBOM é um retrato do momento em que foi gerada, e por isso precisa ser atualizada a cada build."
+  "A SBOM registra de cada componente o nome, a versão, o fornecedor, a licença, o hash e quem depende de quem. A dependência direta é a que o time escolheu. A transitiva veio junto com outra e costuma ser a esquecida.",
+  "Com o inventário pronto, a pergunta \"onde usamos isso?\" vira consulta. Ela não diz se a falha é explorável no seu caso, só onde começar a olhar. Serve também para auditoria de licença e exigência de cliente.",
+  "Três escolhas sustentam isso: o formato do arquivo, o identificador de cada pacote e o momento da geração. Cada build muda o retrato, então o arquivo acompanha a versão que roda."
  ],
- "exemplo": "A SBOM de uma aplicação mostra que ela usa a versão 4.17.21 da biblioteca lodash, identificada como pkg:npm/lodash@4.17.21.",
+ "padrao": true,
+ "problema": "Anunciam uma falha numa biblioteca popular. A empresa tem 30 serviços e ninguém sabe quais a usam. O time abre repositório por repositório enquanto a falha continua exposta.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Onde o lodash se escondia num serviço da loja",
+   "camadas": [
+    [
+     "Serviço de pedidos",
+     "o código que o time escreveu"
+    ],
+    [
+     "Biblioteca de relatórios",
+     "dependência direta, escolhida pelo time"
+    ],
+    [
+     "lodash 4.17.20",
+     "transitiva, veio junto com a de relatórios"
+    ]
+   ],
+   "nota": "Serviço e bibliotecas inventados para o exemplo, exceto o lodash."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Do build à resposta sobre a falha",
+   "passos": [
+    [
+     "passo",
+     "Build do serviço",
+     "gera a SBOM"
+    ],
+    [
+     "dado",
+     "SBOM guardada",
+     "ligada à versão em produção"
+    ],
+    [
+     "passo",
+     "Consulta",
+     "procura o lodash nos 30"
+    ],
+    [
+     "fim",
+     "4 serviços atingidos",
+     "corrigir primeiro"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-fmt": "o acordo sobre como escrever o arquivo, para que outra ferramenta ou o cliente consiga ler o inventário",
+  "s-ident": "o nome padronizado de cada pacote, que permite procurar o lodash e ligá-lo à falha conhecida",
+  "s-gera": "a etapa que cria o arquivo no pipeline, a cada build, a partir do que de fato foi empacotado"
+ },
+ "erros": [
+  "Achar que ter SBOM corrige vulnerabilidade. Ela mostra onde o componente está, e a correção ainda é trabalho.",
+  "Guardar um só arquivo antigo e consultá-lo como se fosse o sistema atual."
+ ],
+ "comecar": "Escolha um serviço em produção, gere a SBOM da imagem que está rodando e procure nela uma biblioteca que você sabe que ele usa, e outra que você não esperava.",
+ "desafio": {
+  "pergunta": "A consulta da loja aponta 4 serviços, mas um dos outros 26 não tem SBOM da versão que está no ar. Você o declara livre?",
+  "resposta": "Não. Sem o inventário da versão em produção, ele é desconhecido. Gere a SBOM da imagem que está rodando e refaça a consulta antes de declarar."
+ },
+ "exemplo": {
+  "cena": "Uma loja virtual tem 30 serviços. É publicada a CVE-2021-23337, que atinge o lodash, uma biblioteca de JavaScript, em versões anteriores à 4.17.21. Os números são inventados.",
+  "passos": [
+   "Sem inventário, o time olha os arquivos de dependência à mão e não vê o lodash onde ele entra por outra biblioteca.",
+   "A partir daí, o pipeline gera uma SBOM a cada build e a guarda com a versão que foi para produção.",
+   "Numa nova consulta, o time procura pkg:npm/lodash nos 30 inventários e compara as versões.",
+   "Aparecem 4 serviços com versão anterior à 4.17.21. A correção começa por eles, e os outros 26 ficam fora desta falha."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

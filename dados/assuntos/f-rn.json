@@ -6,12 +6,18 @@
  "lugar": "É o React aplicado a aplicativos de celular, por isso é um caso dele.",
  "patente": 2,
  "motivo": "Só interessa se for fazer aplicativo nativo.",
- "frase": "Framework para criar aplicativos móveis nativos usando React e JavaScript.",
+ "frase": "React Native é um framework para criar aplicativos de Android e iOS escrevendo a interface com React e JavaScript.",
  "explicacao": [
-  "React Native usa React para escrever a interface, e os componentes são convertidos em elementos de interface nativos de Android e iOS. Uma base de código única pode atender às duas plataformas, o que acelera o desenvolvimento e facilita o compartilhamento de lógica.",
-  "A escolha por React Native faz sentido quando a velocidade de entrega e o reuso de código pesam mais que o desempenho máximo. Já um app nativo é mais indicado quando há necessidade de desempenho crítico, uso intenso de APIs específicas do aparelho ou interface muito complexa. Vale avaliar caso a caso."
+  "O jeito de pensar é o do React, com componentes, estado e props. A diferença é o que aparece: no lugar de elementos HTML, componentes como View e Text viram os elementos nativos de interface de cada sistema.",
+  "Uma base de código atende as duas plataformas. Recursos do aparelho vêm de bibliotecas, e o que faltar pode exigir código nativo. Para um app novo, a documentação recomenda usar um framework, como o Expo.",
+  "Vale quando reaproveitar código e entregar rápido pesam mais que controle total. Desempenho crítico ou muita dependência do aparelho favorecem o app nativo."
  ],
- "exemplo": "Uma equipe pequena mantém um app de pedidos para Android e iOS com uma só base em React Native, e o módulo de câmera usa uma biblioteca nativa.",
+ "exemplo": "Uma equipe pequena mantém um app de pedidos para Android e iOS com uma só base. A foto do comprovante usa uma biblioteca de câmera que traz código nativo pronto.",
+ "padrao": true,
+ "desafio": {
+  "pergunta": "O app de pedidos precisa agora falar com uma impressora cujo fabricante só entrega kits nativos, sem biblioteca para React Native. É preciso abandonar o framework?",
+  "resposta": "Não necessariamente. Dá para escrever um módulo nativo para Android e outro para iOS e chamá-lo do JavaScript. Antes, estime esse trabalho e teste com a impressora real."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

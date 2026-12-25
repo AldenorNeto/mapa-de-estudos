@@ -10,19 +10,100 @@
  "explicacao": [
   "Se o servidor guarda a sessão do usuário na memória, só aquela cópia reconhece o usuário. Quando o balanceador manda o próximo pedido para outra cópia, o login se perde. Um serviço stateless evita isso porque não depende da memória local.",
   "Na prática, o estado vai para fora: sessões em Redis, dados em banco, arquivos em armazenamento de objetos. Um token assinado, como o JWT, leva a informação junto com o pedido, sem depender da memória do servidor.",
-  "Com isso, o time pode subir ou derrubar cópias sem perder dado, e o crescimento horizontal fica simples. O custo é uma ida extra ao armazenamento externo sempre que um pedido precisa de estado."
+  "Com isso, o time pode subir ou derrubar cópias sem perder dado, e o crescimento horizontal fica simples. O custo é uma ida extra ao armazenamento externo quando o estado não vem no próprio pedido."
  ],
  "exemplo": "Um carrinho de compras guarda os itens no Redis, não na memória da API. Quando a API roda em três cópias, o cliente pode pedir o carrinho em qualquer uma delas, e ele aparece igual.",
  "padrao": true,
+ "erros": [
+  "Achar que stateless quer dizer sem dados. O dado existe, só não mora na memória do servidor.",
+  "Guardar um cache local e tratá-lo como fonte da verdade, porque ele some quando a cópia reinicia."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O mesmo carrinho em qualquer cópia",
+   "nos": [
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Faz pedidos sem escolher a cópia."
+    ],
+    [
+     "balanceador",
+     "passo",
+     "Balanceador",
+     "Manda cada pedido para uma das cópias."
+    ],
+    [
+     "a",
+     "passo",
+     "API cópia 1",
+     "Não guarda o carrinho na memória."
+    ],
+    [
+     "b",
+     "passo",
+     "API cópia 3",
+     "Lê o mesmo armazenamento que as outras."
+    ],
+    [
+     "redis",
+     "dado",
+     "Redis",
+     "Guarda o carrinho fora das cópias."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cliente"
+    ],
+    [
+     "balanceador"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "redis"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cliente",
+     "balanceador",
+     "Põe um item e depois pede o carrinho."
+    ],
+    [
+     "balanceador",
+     "a",
+     "O pedido de pôr o item cai na cópia 1."
+    ],
+    [
+     "a",
+     "redis",
+     "Grava o item no carrinho."
+    ],
+    [
+     "balanceador",
+     "b",
+     "O pedido seguinte cai na cópia 3."
+    ],
+    [
+     "redis",
+     "b",
+     "Entrega o carrinho com o item.",
+     "dado"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Achar que stateless quer dizer sem dados. O dado existe, só não mora na memória do servidor.",
-  "Guardar um cache local e tratá-lo como fonte da verdade, porque ele some quando a cópia reinicia."
- ]
+ }
 }

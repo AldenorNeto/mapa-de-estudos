@@ -6,12 +6,40 @@
  "lugar": "key é um atributo de renderização do Vue, usado para controlar a identidade de elementos e componentes.",
  "patente": 2,
  "motivo": "É regra curta: usar identificador estável em listas.",
- "frase": "Atributo que define a identidade de um elemento ou componente na renderização.",
+ "frase": "key é o atributo que diz ao Vue quem é cada elemento ou componente, para ele saber qual reaproveitar, mover ou recriar.",
  "explicacao": [
-  "O key informa ao Vue quem é cada item, para que ele reaproveite ou recrie o elemento certo quando a lista muda. Sem key estável, como um índice que muda ao reordenar, o Vue pode reaproveitar componentes com estado de forma errada. Por isso, o id do item costuma ser a escolha correta.",
-  "O key também funciona fora de listas. Se ele muda, o Vue destrói a instância antiga e cria outra, o que reseta o estado interno. Esse recurso serve para forçar a recriação de um componente, como um formulário que deve voltar ao estado inicial. O key não define a ordem, define a identidade."
+  "Sem key, o Vue reaproveita no lugar os elementos de uma lista. Ao reordenar, ele troca o conteúdo ligado aos dados, mas o que mora no próprio campo ou componente fica na posição antiga.",
+  "O índice como key tem o mesmo defeito, porque o número pertence à posição. Use o id do item, único entre os vizinhos.",
+  "Fora de listas, trocar a key faz o Vue destruir o componente e criar outro, com o estado zerado."
  ],
- "exemplo": "Uma lista de tarefas usa o id de cada tarefa como key, e ao reordenar, cada linha mantém o próprio campo de texto.",
+ "exemplo": "Uma lista de tarefas tem em cada linha um campo de rascunho sem ligação com os dados. A pessoa escreve urgente em Pagar conta e depois move Regar plantas para o topo.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde o urgente aparece depois de reordenar",
+   "colunas": [
+    [
+     "key igual ao índice",
+     [
+      "1ª linha: Regar plantas, urgente",
+      "2ª linha: Pagar conta, vazio"
+     ]
+    ],
+    [
+     "key igual ao id",
+     [
+      "1ª linha: Regar plantas, vazio",
+      "2ª linha: Pagar conta, urgente"
+     ]
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "Ao lado da lista, DetalheDaTarefa tem uma caixa de comentário. Ao trocar de tarefa, o rascunho da anterior continua nela. O que mudar?",
+  "resposta": "Passar :key com o id da tarefa ao DetalheDaTarefa. A cada troca o Vue cria outra instância, com a caixa vazia. Se o rascunho precisar voltar depois, guarde-o junto da tarefa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

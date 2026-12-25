@@ -6,12 +6,46 @@
  "lugar": "Ciclo de vida é um aspecto dos componentes Vue, que define quando o código de cada etapa é executado.",
  "patente": 3,
  "motivo": "Importa ao abrir e fechar recursos, como um timer que precisa parar quando o componente sai.",
- "frase": "Sequência de etapas pelas quais um componente Vue passa, do nascimento à remoção.",
+ "frase": "Ciclo de vida é a sequência de etapas de um componente Vue, do nascimento à remoção, com pontos onde você pode rodar o seu código.",
  "explicacao": [
-  "Um componente Vue passa por criação, montagem, atualização e desmontagem. Os hooks, como onMounted e onUnmounted, permitem executar código em cada uma dessas etapas. O onMounted roda quando o elemento já está no DOM, por isso é o lugar para medir elementos.",
-  "Hooks de ciclo de vida servem para efeitos externos e limpeza, como assinar um serviço, iniciar um timer ou criar um observer, e exigem um cleanup no onUnmounted. Estado e valores derivados pertencem à reatividade, e não aos hooks. Misturar as duas coisas gera código frágil, porque a ordem de execução fica difícil de prever."
+  "O componente é criado, montado na página, atualizado quando os dados mudam e, no fim, desmontado. Cada ponto aceita um hook, uma função que o Vue chama naquela hora, registrada durante o setup sem adiar.",
+  "onMounted roda depois que os elementos foram criados, então ali dá para medi-los. O que você abre por conta própria, como timer ou conexão, precisa ser fechado em onUnmounted.",
+  "Valor calculado a partir de outro dado não é assunto de hook: use computed."
  ],
- "exemplo": "Um componente abre um WebSocket no onMounted e fecha a conexão no onUnmounted, para não deixar conexões abertas.",
+ "exemplo": "PainelDePedidos abre um WebSocket, uma conexão que fica aberta com o servidor, em onMounted. Se não fechar em onUnmounted, entrar e sair 5 vezes deixa 5 conexões abertas.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A vida do PainelDePedidos",
+   "passos": [
+    [
+     "passo",
+     "setup",
+     "prepara o estado e registra os hooks"
+    ],
+    [
+     "passo",
+     "onMounted",
+     "abre o WebSocket"
+    ],
+    [
+     "passo",
+     "onUpdated",
+     "a tela mudou com um pedido novo"
+    ],
+    [
+     "fim",
+     "onUnmounted",
+     "fecha o WebSocket"
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O PainelDePedidos passa a ficar dentro de KeepAlive, que guarda o componente ao trocar de aba. A conexão deve parar fora da aba. onUnmounted basta?",
+  "resposta": "Não. O painel guardado não é desmontado, só desativado. Abra a conexão em onActivated, que também roda na primeira montagem, e feche em onDeactivated."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

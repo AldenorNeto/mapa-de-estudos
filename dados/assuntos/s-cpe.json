@@ -6,12 +6,21 @@
  "lugar": "É um identificador de produto, no formato usado pelo NVD.",
  "patente": 2,
  "motivo": "É o nome que as bases de vulnerabilidade dão ao produto. Aparece quando o alerta não casa com o pacote.",
- "frase": "Identificador de produto usado pelas bases de vulnerabilidade.",
+ "frase": "CPE, ou Common Platform Enumeration, é o identificador de produto que o NVD, a base americana de vulnerabilidades, usa para dizer o que uma falha atinge.",
  "explicacao": [
-  "CPE, ou Common Platform Enumeration, é um identificador usado principalmente no ecossistema de vulnerabilidades, como o NVD.",
-  "O formato começa por cpe:2.3 e segue com fornecedor, produto e versão."
+  "A versão 2.3 começa com cpe:2.3 e tem 11 campos: parte (a para aplicação, o para sistema operacional, h para hardware), fornecedor, produto, versão e outros sete. O asterisco significa qualquer valor.",
+  "Os nomes de fornecedor e produto vêm de um dicionário e nem sempre coincidem com o nome do pacote. Por isso a ferramenta pode errar a correspondência, para mais ou para menos."
  ],
- "exemplo": "O NVD usa o CPE para dizer quais versões de um produto uma falha atinge.",
+ "padrao": true,
+ "erros": [
+  "Montar o CPE adivinhando o fornecedor. Se o nome não bate com o do dicionário, a falha não é encontrada.",
+  "Ignorar o campo da plataforma e aceitar alerta de um produto homônimo."
+ ],
+ "desafio": {
+  "pergunta": "O scanner não mostra alerta para um componente cujo fornecedor no CPE foi preenchido por palpite. Dá para liberar?",
+  "resposta": "Ainda não. Confira no dicionário de CPE o fornecedor e o produto, ou consulte também pelo PURL. Silêncio com nome errado não prova ausência de falha."
+ },
+ "exemplo": "O lodash 4.17.21 aparece no NVD como cpe:2.3:a:lodash:lodash, seguido da versão 4.17.21 e, no campo de plataforma, node.js. Esse campo separa essa biblioteca de um produto de mesmo nome em outra plataforma.",
  "origem": {
   "tipo": "separado",
   "issues": [

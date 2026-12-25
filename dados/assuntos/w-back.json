@@ -6,13 +6,123 @@
  "lugar": "É a metade da aplicação web que roda no servidor.",
  "patente": 4,
  "motivo": "Fica abaixo porque o peso está nas partes dele: dados, serviços e segurança.",
- "frase": "Backend executa regras de negócio e manipula dados fora da interface do usuário.",
+ "frase": "Backend é a parte do sistema que roda no servidor, aplica as regras do negócio e cuida dos dados, porque a tela não pode decidir tudo sozinha.",
  "explicacao": [
-  "Backend é a parte do sistema que executa regras de negócio e manipula recursos que não ficam na interface. Ele vai além de uma API e inclui banco, filas, cache, workers, cron jobs e serviços externos.",
-  "A organização em camadas separa o cliente, a API, a aplicação, o domínio e a infraestrutura. Um estilo comum é Controller, depois Service ou caso de uso, depois Repository e o banco. Clean, DDD e monólito modular tratam de como manter essas fronteiras.",
-  "Arquitetura em camadas, APIs e cache são as partes que mais pedem decisões de projeto, e valem também fora da web. Na prática, o caminho recomendado é começar por um monólito modular e extrair serviços só quando escala ou time justificarem o custo."
+  "O navegador está nas mãos do usuário, que pode alterar ou pular a tela. Por isso o servidor confere de novo quem pede, o que foi enviado e se a regra permite.",
+  "Backend é mais que uma API, a porta por onde os pedidos entram. Inclui banco, cache, filas, tarefas agendadas e chamadas a serviços de fora.",
+  "Separar em camadas ajuda a mudar uma sem quebrar as outras: a entrada recebe o pedido, o serviço aplica a regra e o repositório fala com o banco.",
+  "Comece com um monólito modular, um só programa com fronteiras internas claras. Separe serviços quando escala ou tamanho do time pagarem o custo."
  ],
- "exemplo": "Um pedido de compra passa pelo controller, pelo service que aplica o desconto, pelo repositório e é gravado no PostgreSQL.",
+ "exemplo": {
+  "cena": "Bia se inscreve na turma 7, que tem 1 vaga. A API roda em três cópias, e o comprovante é um PDF que exige bastante processamento.",
+  "passos": [
+   "O pedido cai em qualquer cópia, que lê a sessão de Bia no Redis, um armazenamento externo.",
+   "A entrada é validada: turma e campos obrigatórios precisam ter o formato certo.",
+   "O banco tira uma vaga somente se ainda houver e grava a inscrição na mesma transação, em que tudo vale ou nada vale.",
+   "Uma worker thread, linha de execução à parte, gera o PDF sem travar os outros pedidos.",
+   "A API responde com a confirmação e o comprovante."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um curso aceita 30 inscritos e só a tela confere as vagas. Duas pessoas com a página aberta clicam na última, e a turma fica com 31.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A inscrição de Bia no servidor",
+   "nos": [
+    [
+     "nav",
+     "pessoa",
+     "Navegador",
+     "Onde Bia clica. O servidor não confia no que vem daqui sem conferir."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Três cópias que validam o pedido e aplicam a regra."
+    ],
+    [
+     "redis",
+     "dado",
+     "Redis",
+     "Guarda as sessões fora das cópias."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda vagas e inscrições."
+    ],
+    [
+     "pdf",
+     "passo",
+     "Worker",
+     "Gera o PDF fora da thread principal."
+    ]
+   ],
+   "fileiras": [
+    [
+     "nav"
+    ],
+    [
+     "api"
+    ],
+    [
+     "redis",
+     "banco",
+     "pdf"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "nav",
+     "api",
+     "Pede a inscrição de Bia na turma 7."
+    ],
+    [
+     "redis",
+     "api",
+     "Informa que a sessão é de Bia.",
+     "dado"
+    ],
+    [
+     "api",
+     "banco",
+     "Tira a última vaga e grava a inscrição."
+    ],
+    [
+     "api",
+     "pdf",
+     "Pede o comprovante."
+    ],
+    [
+     "pdf",
+     "api",
+     "Devolve o PDF pronto."
+    ],
+    [
+     "api",
+     "nav",
+     "Confirma a inscrição."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-stateless": "deixa qualquer uma das três cópias atender Bia, porque a sessão fica fora delas",
+  "i-valida": "barra o pedido malformado na entrada, antes da regra e do banco",
+  "i-wthr": "gera o comprovante sem prender a thread que atende os outros pedidos"
+ },
+ "erros": [
+  "Confiar na conferência da tela e gravar o que o navegador mandou.",
+  "Criar vários serviços antes de o monólito mostrar um limite de escala ou de time."
+ ],
+ "comecar": "Escolha uma ação, como a inscrição, e escreva quem pode pedi-la, o que é validado, qual regra decide e o que precisa ser gravado junto.",
+ "desafio": {
+  "pergunta": "Dois pedidos pela última vaga da turma 7 chegam juntos, em cópias diferentes da API. Uma trava na memória de cada cópia resolve?",
+  "resposta": "Não. Uma cópia não enxerga a trava da outra. A garantia deve ficar no banco: diminuir a vaga só se for maior que zero e gravar a inscrição apenas quando isso der certo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

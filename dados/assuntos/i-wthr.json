@@ -14,15 +14,81 @@
  ],
  "exemplo": "Um endpoint gera um PDF que leva 800 ms de CPU. Sem worker, 20 pedidos seguidos ocupam a thread principal por 16 segundos. Com um pool de 4 workers, a conta roda em paralelo e a API responde às outras rotas. Números inventados para ilustrar.",
  "padrao": true,
+ "erros": [
+  "Criar um worker para cada requisição. O custo de subir a thread pode superar o ganho.",
+  "Achar que worker deixa as consultas ao banco mais rápidas. Ele só tira a CPU pesada da thread principal."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde a conta do PDF roda",
+   "nos": [
+    [
+     "pdf",
+     "pessoa",
+     "Pedido de PDF",
+     "Exige 800 ms de CPU."
+    ],
+    [
+     "outra",
+     "pessoa",
+     "Outra rota",
+     "Pedido leve que não deve esperar o PDF."
+    ],
+    [
+     "main",
+     "passo",
+     "Thread principal",
+     "Roda o event loop e atende os pedidos."
+    ],
+    [
+     "pool",
+     "passo",
+     "Pool de workers",
+     "Quatro threads prontas para a conta pesada."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pdf",
+     "outra"
+    ],
+    [
+     "main"
+    ],
+    [
+     "pool"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pdf",
+     "main",
+     "Pede o relatório em PDF."
+    ],
+    [
+     "main",
+     "pool",
+     "Envia os dados numa mensagem, que copia o conteúdo."
+    ],
+    [
+     "outra",
+     "main",
+     "É atendida enquanto um worker gera o PDF."
+    ],
+    [
+     "pool",
+     "main",
+     "Devolve o PDF pronto."
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Criar um worker para cada requisição. O custo de subir a thread pode superar o ganho.",
-  "Achar que worker deixa as consultas ao banco mais rápidas. Ele só tira a CPU pesada da thread principal."
- ]
+ }
 }

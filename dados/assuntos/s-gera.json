@@ -6,13 +6,21 @@
  "lugar": "Fica dentro de SBOM porque é a etapa que cria o inventário, depois da escolha do formato e antes da análise de risco.",
  "patente": 2,
  "motivo": "É um comando no pipeline. O que não pode é gerar uma vez e deixar envelhecer.",
- "frase": "Gerar SBOM é extrair automaticamente o inventário de manifestos, artifacts ou imagens de contêiner.",
+ "frase": "Gerar SBOM é extrair automaticamente o inventário de componentes a partir de manifestos, artifacts ou imagens de contêiner.",
  "explicacao": [
-  "A geração pode começar pelos manifestos, como package.json, package-lock.json, pom.xml e requirements.txt, que declaram as dependências. Também pode começar pelos artifacts, como jar e wheel, ou pelas imagens de contêiner, que trazem o sistema operacional e as bibliotecas.",
-  "O Syft é uma ferramenta geradora conhecida. Ele é um CLI rápido que lê diretórios, arquivos, contêineres e imagens OCI, e exporta em CycloneDX ou SPDX. Um exemplo é gerar a SBOM de uma imagem Docker em CycloneDX JSON e entregar o arquivo aos scanners.",
-  "A geração deve acontecer dentro do pipeline de CI, a cada build, porque a SBOM envelhece rápido. Uma SBOM gerada uma única vez e nunca atualizada descreve um sistema que já não existe."
+  "O ponto de partida muda o que aparece. O manifesto, como pom.xml, mostra dependências declaradas. O arquivo de trava, como package-lock.json, registra também as versões instaladas. O artifact, como jar ou wheel, mostra o que foi empacotado. A imagem de contêiner inclui também pacotes do sistema operacional.",
+  "Ferramentas como o Syft leem diretórios e imagens e exportam em CycloneDX ou SPDX. Rode no CI a cada build e guarde o arquivo junto do que foi entregue, porque inventário velho descreve um sistema que já não existe."
  ],
- "exemplo": "Um pipeline de CI gera a SBOM de cada imagem construída com o Syft e a grava junto ao artifact para auditoria futura.",
+ "padrao": true,
+ "erros": [
+  "Gerar do código e assumir que vale para a imagem em produção.",
+  "Gerar uma vez para um contrato e nunca mais atualizar."
+ ],
+ "desafio": {
+  "pergunta": "A API troca só a imagem base, sem mudar o código. É preciso gerar a SBOM de novo?",
+  "resposta": "Sim. A imagem base traz pacotes do sistema, que mudaram mesmo com o package-lock.json igual. Gere sobre a imagem final."
+ },
+ "exemplo": "Uma API é entregue como imagem. A SBOM feita do package-lock.json não lista o OpenSSL do sistema. O time passa a rodar syft na imagem final com -o cyclonedx-json, e o pacote do sistema aparece.",
  "origem": {
   "tipo": "anotacao",
   "issues": [

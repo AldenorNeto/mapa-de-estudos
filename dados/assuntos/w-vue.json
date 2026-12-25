@@ -6,13 +6,97 @@
  "lugar": "Fica dentro de Frontend porque é um dos frameworks que montam a interface no navegador.",
  "patente": 3,
  "motivo": "É ferramenta de trabalho, e framework muda mais rápido que fundamento.",
- "frase": "Vue organiza a comunicação entre componentes com props descendo e eventos subindo.",
+ "frase": "Vue é um framework JavaScript para montar interfaces com componentes, em que a tela se atualiza sozinha quando os dados mudam.",
  "explicacao": [
-  "Vue é um framework JavaScript para interfaces, que organiza a tela em componentes reutilizáveis, cada um com seu template, script e estilo. Ele já vem com reatividade e ciclo de vida, usa convenções fortes, e o roteamento fica num pacote oficial à parte, o Vue Router.",
-  "Na comunicação entre componentes a regra é clara: dados descem do pai para o filho por props, e eventos sobem do filho para o pai por emit. O filho avisa o que aconteceu, e o pai decide o que fazer.",
-  "Além da comunicação, o que mais define o Vue é a reatividade, que atualiza a tela quando um dado muda, e a Composition API, que organiza a lógica por funcionalidade."
+  "O Vue divide a tela em componentes, cada um com template, script e estilo, em geral num arquivo .vue. Você descreve como a tela fica para os dados, em vez de mandar alterar cada elemento.",
+  "Isso funciona por causa da reatividade: o Vue anota quem leu cada dado e refaz só o que dependia dele. A Composition API é um jeito de juntar esse estado e a lógica por assunto.",
+  "Entre componentes, o dado desce por props e o aviso sobe por eventos. Assim o total tem um dono, a página, e ninguém guarda uma cópia que envelhece.",
+  "O restante cuida dos detalhes: diretivas ligam dados ao template, key identifica itens, e o ciclo de vida marca quando abrir e fechar recursos. Para várias telas, há o Vue Router, um pacote oficial à parte."
  ],
- "exemplo": "Um componente ButtonStyled recebe label e valor por props e avisa o clique com emit, sem saber quem escuta.",
+ "exemplo": {
+  "cena": "A página da loja tem dois componentes filhos: a lista de plantas e o cabeçalho com o total. Uma samambaia custa R$ 25, e o carrinho começa vazio.",
+  "passos": [
+   "A página guarda o carrinho num dado reativo, que o Vue observa.",
+   "A lista recebe as plantas por prop, um dado entregue pelo pai.",
+   "O clique em Adicionar faz a lista emitir um evento com a samambaia.",
+   "A página põe a planta no carrinho, e o total calculado passa de 0 para 25.",
+   "O cabeçalho recebe 25 por prop e é redesenhado, sem código que mexa no texto dele."
+  ]
+ },
+ "padrao": true,
+ "problema": "Numa loja de plantas, o total do carrinho aparece no cabeçalho, na lista e no botão de fechar compra. Atualizando cada lugar à mão, um deles é esquecido e mostra o valor antigo.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um clique em Adicionar",
+   "nos": [
+    [
+     "pagina",
+     "passo",
+     "Página",
+     "Dona do carrinho e do total."
+    ],
+    [
+     "lista",
+     "passo",
+     "Lista",
+     "Mostra as plantas e avisa o clique."
+    ],
+    [
+     "topo",
+     "passo",
+     "Cabeçalho",
+     "Mostra o total que recebe."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pagina"
+    ],
+    [
+     "lista",
+     "topo"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pagina",
+     "lista",
+     "Entrega as plantas por prop."
+    ],
+    [
+     "lista",
+     "pagina",
+     "Emite o evento adicionar com a samambaia de R$ 25."
+    ],
+    [
+     "pagina",
+     "topo",
+     "Entrega o novo total, 25, por prop."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "v-comun": "leva a lista de plantas para baixo e o pedido de adicionar para cima",
+  "v-reat": "percebe a mudança do carrinho e refaz o total e o cabeçalho",
+  "v-compo": "permite juntar a lógica do carrinho num bloco e reaproveitá-la em outra tela",
+  "v-sfc": "é o arquivo onde a lista ou o cabeçalho guardam tela, lógica e estilo",
+  "v-ciclo": "marca quando a página pode buscar as plantas e quando fechar o que abriu",
+  "v-rend": "decide o que aparece, como o aviso de carrinho vazio",
+  "v-key": "mantém cada linha ligada à planta certa quando a lista é reordenada",
+  "v-susp": "mostra um conteúdo provisório enquanto partes assíncronas carregam, ainda como recurso experimental",
+  "v-diret": "ligam o total ao texto e o clique ao botão dentro do template"
+ },
+ "erros": [
+  "Reatribuir uma prop no filho em vez de avisar o pai, que é o dono do dado.",
+  "Guardar o total como dado solto em vez de calculá-lo a partir do carrinho."
+ ],
+ "comecar": "Monte a loja com três componentes. Antes de escrever o código, anote para cada dado quem é o dono, quem só lê e qual evento pede a mudança.",
+ "desafio": {
+  "pergunta": "O cabeçalho ganha um botão Esvaziar carrinho. Ele deve zerar o total que recebeu por prop?",
+  "resposta": "Não. O cabeçalho emite um evento, a página esvazia o carrinho e o total calculado vira 0. O cabeçalho recebe o novo valor por prop."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

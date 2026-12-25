@@ -6,12 +6,22 @@
  "lugar": "Renderização condicional é um recurso de template do Vue, usado para controlar o que aparece na tela.",
  "patente": 3,
  "motivo": "A dúvida é só entre v-if, que tira o elemento, e v-show, que o esconde.",
- "frase": "Recursos do Vue que mostram ou escondem elementos conforme uma condição.",
+ "frase": "Renderização condicional é mostrar ou não um pedaço da tela do Vue conforme uma condição, com v-if ou v-show.",
  "explicacao": [
-  "v-if cria ou destrói o elemento e seus componentes conforme a condição. v-show apenas alterna o display do elemento, mantendo tudo no DOM. A escolha não é só de desempenho: ela afeta o custo de criação, o estado interno que se perde e a frequência com que a condição muda.",
-  "Alternância frequente pede v-show, porque evita recriar o componente a cada troca. Renderização condicional de verdade, em que o conteúdo pode nem ser carregado, pede v-if. Evite usar v-if e v-for no mesmo elemento, porque a precedência confunde a leitura."
+  "v-if cria o bloco quando a condição é verdadeira e o destrói quando é falsa. Se ela começa falsa, nada é montado. Ao recriar, o componente volta do zero.",
+  "v-show monta o elemento sempre e só alterna o display do CSS, a propriedade que o esconde. Custa mais no começo e pouco a cada troca.",
+  "Logo, o que abre e fecha muito pede v-show, e o que raramente aparece pede v-if. Esconder não protege dados: quem autoriza é o servidor."
  ],
- "exemplo": "Um painel de filtros aberto e fechado várias vezes usa v-show, e uma seção restrita a administradores usa v-if.",
+ "exemplo": "Num painel de filtros, a pessoa digita caneca, fecha e reabre. Com v-if num componente que guarda o texto, o campo volta vazio. Com v-show, caneca continua lá.",
+ "padrao": true,
+ "erros": [
+  "Usar v-if e v-for no mesmo elemento. O v-if é avaliado primeiro e não enxerga o item do v-for.",
+  "Achar que v-if numa área de administrador impede alguém de pedir os dados ao servidor."
+ ],
+ "desafio": {
+  "pergunta": "O painel de filtros ganha um gráfico pesado, e quase ninguém chega a abrir o painel. v-if ou v-show?",
+  "resposta": "v-if. Quem nunca abre não paga a montagem do gráfico. Quem abre paga na hora e perde o que digitou ao fechar, a menos que o texto fique guardado no componente pai."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

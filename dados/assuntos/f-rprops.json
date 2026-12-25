@@ -3,7 +3,7 @@
  "nome": "Render props",
  "pai": "f-react",
  "ordem": 2,
- "lugar": "Fica dentro de React porque é um padrão para compartilhar lógica entre componentes. React Native não tem relação com ele; usa só o mesmo modelo de componentes.",
+ "lugar": "Fica dentro de React porque é um padrão para compartilhar lógica entre componentes.",
  "patente": 2,
  "motivo": "Explica por que muito código antigo de React passa uma função como children, algo que os hooks substituíram em grande parte.",
  "frase": "Padrão em React em que um componente recebe uma função como prop e chama essa função para decidir o que desenhar.",
@@ -14,15 +14,69 @@
  ],
  "exemplo": "Um componente Rastreador guarda a posição do mouse e chama props.render(x, y). Uma tela mostra o número; outra desenha um quadrado que segue o cursor. A lógica é a mesma, e só muda a função passada.",
  "padrao": true,
+ "erros": [
+  "Criar render prop quando um hook customizado resolve melhor, com menos aninhamento.",
+  "Achar que children e render prop são coisas diferentes. children é só uma prop com nome especial, que aqui recebe uma função."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem chama quem no Rastreador",
+   "nos": [
+    [
+     "tela",
+     "passo",
+     "Tela",
+     "Usa o Rastreador e escreve a função de desenho."
+    ],
+    [
+     "rastreador",
+     "passo",
+     "Rastreador",
+     "Guarda a posição do mouse e não sabe desenhar."
+    ],
+    [
+     "render",
+     "passo",
+     "Função render",
+     "Recebe x e y e decide o que mostrar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "tela"
+    ],
+    [
+     "rastreador"
+    ],
+    [
+     "render"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "tela",
+     "rastreador",
+     "Entrega a função na prop render."
+    ],
+    [
+     "rastreador",
+     "render",
+     "Chama a função com a posição x e y do mouse."
+    ],
+    [
+     "render",
+     "rastreador",
+     "Devolve o número ou o quadrado a desenhar."
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    23
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Criar render prop quando um hook customizado resolve melhor, com menos aninhamento.",
-  "Achar que children e render prop são coisas diferentes. children é só uma prop com nome especial, que aqui recebe uma função."
- ]
+ }
 }

@@ -6,12 +6,60 @@
  "lugar": "É a parte da SBOM que diz exatamente qual é cada componente.",
  "patente": 2,
  "motivo": "Sem um nome padrão, a ferramenta não liga o pacote à falha conhecida. Quem usa isso é o scanner.",
- "frase": "Nomes padronizados para reconhecer o mesmo pacote em ferramentas diferentes.",
+ "frase": "Identificadores de pacote são nomes padronizados para que ferramentas diferentes reconheçam que falam do mesmo componente.",
  "explicacao": [
-  "O mesmo componente pode aparecer com nomes diferentes em cada ferramenta. Um identificador padronizado resolve isso e permite ligar o inventário à base de vulnerabilidades.",
-  "PURL e CPE têm propósitos diferentes, por isso costumam coexistir numa mesma SBOM."
+  "O nome solto de um componente é ambíguo. Ele muda entre a ferramenta que gerou o inventário, o repositório de pacotes e a base de falhas. O identificador padronizado troca adivinhação por comparação.",
+  "PURL e CPE respondem a perguntas diferentes. O PURL diz qual pacote foi baixado, de qual ecossistema. O CPE diz qual produto a base de falhas catalogou, por fornecedor e nome.",
+  "Como as bases não usam todas o mesmo, uma boa SBOM leva os dois quando é possível. Um resultado sem alertas só vale se os identificadores estiverem presentes e corretos."
  ],
- "exemplo": "Um scanner lê pkg:npm/lodash@4.17.21 na SBOM e o liga às vulnerabilidades dessa mesma versão, sem precisar adivinhar o nome.",
+ "padrao": true,
+ "problema": "Sai uma falha grave numa biblioteca de log. O inventário a chama de \"log4j-core\", a base de falhas a registra como produto \"log4j\", da Apache. A busca por texto igual não acha nada, e o time acha que está livre.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os dois nomes do log4j do sistema de cobrança",
+   "colunas": [
+    [
+     "PURL",
+     [
+      "identifica o pacote no Maven",
+      "org.apache.logging.log4j / log4j-core",
+      "versão 2.14.1"
+     ]
+    ],
+    [
+     "CPE",
+     [
+      "identifica o produto no NVD",
+      "fornecedor apache, produto log4j",
+      "versão 2.14.1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-purl": "o endereço do pacote no seu ecossistema, que liga o log4j-core do inventário ao que foi de fato baixado",
+  "s-cpe": "o nome do produto no NVD, que permite achar as falhas catalogadas para o log4j da Apache"
+ },
+ "erros": [
+  "Ler zero alertas como zero falhas sem conferir se os componentes têm identificador.",
+  "Gerar o CPE por palpite a partir do nome do pacote, o que produz alerta falso ou falta de alerta."
+ ],
+ "comecar": "Abra uma SBOM que você já gera e conte quantos componentes estão sem PURL e sem CPE. Investigue primeiro os que não têm nenhum dos dois.",
+ "desafio": {
+  "pergunta": "No sistema de cobrança, o time só pode preencher um identificador e a base que vai consultar indexa por pacote Maven. Qual preenche?",
+  "resposta": "O PURL, do tipo maven, grupo org.apache.logging.log4j e nome log4j-core, na versão 2.14.1, porque a base procura pelo pacote. O CPE seria necessário numa consulta por produto, como no NVD."
+ },
+ "exemplo": {
+  "cena": "Um sistema de cobrança em Java usa o log4j-core 2.14.1, atingido pela falha CVE-2021-44228. A SBOM guarda só o nome e a versão, sem identificador.",
+  "passos": [
+   "O scanner tenta casar o texto \"log4j-core\" com a base de falhas, que usa outro nome de produto, e não emite alerta.",
+   "O time acrescenta o PURL do tipo maven, grupo org.apache.logging.log4j e nome log4j-core, na versão 2.14.1. Ele aponta o pacote exato.",
+   "Também acrescenta o CPE, que começa por cpe:2.3:a:apache:log4j e traz a versão 2.14.1. É o nome de produto usado pelo NVD.",
+   "Cada base passa a ser consultada pelo identificador que entende, e o sistema de cobrança aparece como atingido."
+  ]
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

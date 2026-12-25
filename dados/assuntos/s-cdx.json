@@ -6,12 +6,17 @@
  "lugar": "É um formato de SBOM, voltado a segurança.",
  "patente": 2,
  "motivo": "É o formato de inventário para quem procura vulnerabilidades. A ferramenta gera o arquivo.",
- "frase": "Formato de SBOM da OWASP, voltado a segurança e vulnerabilidades.",
+ "frase": "CycloneDX é um formato de SBOM da OWASP, nascido com foco em segurança e em ligar componentes a vulnerabilidades.",
  "explicacao": [
-  "CycloneDX é um padrão de dados, não uma ferramenta. Ele é estruturado em JSON, XML ou Protocol Buffers, e representa componentes, dependências com relações, hashes, licenças, referências externas e vulnerabilidades.",
-  "O formato cobre vulnerabilidades por meio do VEX, serviços externos, modelos de machine learning, com o ML-BOM, e criptografia, com o CBOM. Essa amplitude o torna forte para DevSecOps. Na comparação com o SPDX, é mais leve e prático."
+  "É um padrão de dados, não uma ferramenta. O arquivo sai em JSON, XML ou Protocol Buffers e descreve componentes, dependências entre eles, hashes e licenças. A norma ECMA-424 registra o padrão.",
+  "Além dos componentes, o formato registra vulnerabilidades e VEX, que é a declaração de se uma falha afeta ou não o produto. Também inventaria serviços externos, modelos de aprendizado de máquina (ML-BOM) e criptografia (CBOM)."
  ],
- "exemplo": "Um pipeline gera uma SBOM em CycloneDX JSON e a envia a um painel de monitoramento, que a compara com bases de vulnerabilidade a cada nova publicação.",
+ "padrao": true,
+ "erros": [
+  "Achar que o arquivo CycloneDX procura falhas sozinho. Ele só descreve, e quem compara é outra ferramenta.",
+  "Tratar VEX como apagar o alerta. A declaração precisa dizer o motivo, para alguém poder contestar."
+ ],
+ "exemplo": "O painel de uma loja virtual guarda o arquivo CycloneDX de cada versão. Sai uma falha nova numa biblioteca listada. O painel acha a versão atingida sem refazer o build. O time analisa e registra em VEX que a função vulnerável não é usada.",
  "origem": {
   "tipo": "anotacao",
   "issues": [

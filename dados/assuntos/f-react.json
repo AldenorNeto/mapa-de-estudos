@@ -6,13 +6,99 @@
  "lugar": "React é uma das principais bibliotecas de interface, ao lado do Vue, e ambos seguem a ideia de componentes.",
  "patente": 3,
  "motivo": "É muito usado e a IA o escreve bem. Vale conhecer a ideia, não cada recurso.",
- "frase": "Biblioteca de interface que renderiza componentes a partir de estado e props.",
+ "frase": "React é uma biblioteca para montar interfaces com componentes, em que a tela é calculada a partir do estado e das props.",
  "explicacao": [
-  "React é uma biblioteca para construir interfaces com componentes, usando JSX. Ao mudar o estado com setState ou com hooks como useState, o componente é renderizado de novo. A atualização segue a estrutura de componentes, e o React compara a nova saída com a anterior.",
-  "Em comparação com o Vue, o React não tem reatividade automática: a atualização depende do código escrito, e a imutabilidade do estado é importante. Por padrão, quando um componente renderiza, seus filhos também renderizam, a menos que sejam memoizados. Hooks como useMemo, useCallback e React.memo ajudam a evitar esse trabalho extra."
+  "Cada componente é uma função que devolve a descrição da tela, em geral em JSX, uma escrita parecida com HTML. Props são o que vem do pai, e estado é o que o componente lembra.",
+  "O estado muda pela função que o useState devolve. Alterar o objeto direto não avisa o React. Crie um valor novo e entregue a essa função.",
+  "A mudança faz o React chamar o componente e, por padrão, quem está dentro dele. Depois ele compara o resultado e altera no navegador só o que ficou diferente. Ser chamado de novo não é o mesmo que ser redesenhado.",
+  "Memoizar é guardar um resultado para não refazê-lo, com memo, useMemo ou useCallback. O React Compiler, ferramenta opcional, faz boa parte disso automaticamente. Meça antes de otimizar à mão."
  ],
- "exemplo": "Um botão de contagem usa useState para guardar o número, e cada clique gera uma nova renderização com o valor atualizado.",
- "valeConferir": "A tabela trata a memoização do React como sempre manual, mas o React Compiler automatiza boa parte dela; dizer que a memoização do Vue é sempre automática também é exagero.",
+ "exemplo": {
+  "cena": "A tela Receita mostra o seletor de porções, a lista de ingredientes e um gráfico de nutrientes por porção, pesado de desenhar. São 100 g de arroz por porção.",
+  "passos": [
+   "Receita guarda porcoes em useState, com valor 2, e a lista mostra 200 g de arroz.",
+   "A pessoa escolhe 4, e o código chama setPorcoes(4).",
+   "O React chama Receita de novo e, com ela, a lista, que agora mostra 400 g.",
+   "O gráfico também é chamado de novo, embora os valores por porção não tenham mudado, e a troca fica lenta.",
+   "Com o gráfico memoizado e recebendo os mesmos dados, o React pode pular o seu cálculo."
+  ]
+ },
+ "padrao": true,
+ "problema": "Numa tela de receita, mudar as porções de 2 para 4 deveria atualizar ingredientes e textos. Alterando cada elemento à mão, um deles fica com a quantidade antiga.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que é chamado quando as porções mudam",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Pessoa",
+     "Escolhe o número de porções."
+    ],
+    [
+     "receita",
+     "passo",
+     "Receita",
+     "Guarda o estado porcoes."
+    ],
+    [
+     "lista",
+     "passo",
+     "Ingredientes",
+     "Recebe as porções por prop."
+    ],
+    [
+     "grafico",
+     "passo",
+     "Gráfico",
+     "Recebe valores por porção, que não mudam."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa"
+    ],
+    [
+     "receita"
+    ],
+    [
+     "lista",
+     "grafico"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "receita",
+     "Muda as porções de 2 para 4."
+    ],
+    [
+     "receita",
+     "lista",
+     "É chamada com 4 e mostra 400 g de arroz."
+    ],
+    [
+     "receita",
+     "grafico",
+     "Sem memoização, é chamado de novo com os mesmos valores."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "f-rn": "leva o mesmo modelo de estado e componentes para uma receita em aplicativo de celular",
+  "f-rprops": "deixa quem usa um componente com lógica pronta decidir como desenhar o resultado"
+ },
+ "erros": [
+  "Usar push na lista de ingredientes do estado e esperar que a tela mude.",
+  "Memoizar tudo por precaução, sem medir qual componente é lento."
+ ],
+ "comecar": "Monte a receita com um estado só, as porções, e calcule as quantidades durante a renderização. Depois meça com as ferramentas do React antes de memoizar algo.",
+ "desafio": {
+  "pergunta": "O gráfico já usa memo, mas agora recebe um objeto de opções criado dentro de Receita. Ao mudar as porções, ele volta a ser calculado. Por quê, e o que fazer?",
+  "resposta": "O objeto é novo a cada chamada de Receita, e memo compara cada prop por identidade. Como as opções não mudam, declare-as fora do componente ou guarde-as com useMemo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
