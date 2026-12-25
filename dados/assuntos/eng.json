@@ -6,15 +6,90 @@
  "lugar": "É uma área da computação, a que trata do processo de construir software.",
  "patente": 8,
  "motivo": "Com a IA escrevendo código, pesa mais saber projetar, revisar e manter o sistema.",
- "frase": "Como projetar, construir, entregar e manter software em equipe.",
+ "frase": "Engenharia de software é o conjunto de práticas para projetar, construir, entregar e manter software em equipe ao longo do tempo.",
  "explicacao": [
-  "Escrever código é só uma parte. A engenharia de software trata do resto: como organizar o sistema, manter a qualidade, levar o código à produção e entender o que acontece lá.",
-  "O foco é o custo ao longo do tempo. Um sistema costuma ser mudado muitas vezes depois da primeira versão, por pessoas que não o escreveram."
+  "A história mostra um caminho só. Antes de escrever código, a equipe precisa dos nomes e das regras do negócio e de um jeito de saber quando o trabalho está pronto. Por isso a engenharia começa pela modelagem de domínio e pelos critérios de aceitação.",
+  "Depois vem a estrutura. A regra de frete sai das três telas e vai para um só lugar, com a divisão entre regra e detalhe técnico. A arquitetura em camadas e a organização por domínio tratam dessa divisão, e a refatoração de legado faz a mudança sem parar o sistema.",
+  "A mudança não vai ao ar sem passar por portões. Testes e revisão decidem se ela segue, e a entrega contínua faz isso em ciclos curtos. A troca de versão acontece por etapas, sem derrubar o sistema.",
+  "Quando algo falha no ar, a observabilidade mostra onde. A depuração por hipóteses confirma a causa antes de qualquer mudança. Tudo isso só funciona se o código for fácil de mudar, o que a qualidade de software garante."
  ],
- "exemplo": "Decidir que toda mudança passa por testes antes de ir ao ar é uma decisão de engenharia, não de linguagem.",
+ "exemplo": {
+  "cena": "Uma equipe pequena mantém um sistema de vendas há cinco anos. Mostrar o frete no carrinho parece simples, mas a regra de cálculo está copiada em três telas, e uma das cópias está velha.",
+  "passos": [
+   "A equipe escreve o critério: o frete aparece no carrinho com o mesmo valor que será cobrado.",
+   "Antes de mexer, testa a regra atual e descobre que as três cópias dão resultados diferentes.",
+   "A regra vai para um só módulo de entregas, com uma função pública que as telas chamam.",
+   "A mudança passa por testes e sobe por etapas, com a versão nova trocada sem derrubar o sistema.",
+   "Depois do ar, os sinais de erro mostram se algum pedido real ainda cai na cópia antiga."
+  ]
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
- }
+ },
+ "problema": "Uma regra de frete está copiada em três telas. Quando uma cópia muda e as outras não, o cliente vê dois valores e ninguém sabe qual está certo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do pedido à produção",
+   "passos": [
+    [
+     "passo",
+     "Entender o negócio",
+     "modelar os nomes e as regras"
+    ],
+    [
+     "passo",
+     "Escrever o critério",
+     "o que significa pronto"
+    ],
+    [
+     "passo",
+     "Construir por camadas",
+     "regra longe dos detalhes"
+    ],
+    [
+     "passo",
+     "Testar e entregar",
+     "pipeline com portões"
+    ],
+    [
+     "decisao",
+     "Algo falhou no ar?",
+     "os sinais mostram onde"
+    ],
+    [
+     "fim",
+     "Corrigido e no ar",
+     "com a causa confirmada"
+    ]
+   ],
+   "volta": "Se a falha não é explicada pelos sinais, volta à hipótese."
+  }
+ ],
+ "partes": {
+  "w-cama": "a forma de separar a regra de negócio dos detalhes técnicos, para que a regra não dependa do banco ou da tela",
+  "g-dominio": "a divisão do código por área do negócio, para que cada regra fique num lugar só",
+  "g-legado": "o jeito seguro de melhorar código antigo sem parar o sistema em produção",
+  "w-qual": "as propriedades que tornam o código fácil de entender, mudar e testar",
+  "w-entrega": "a progressão que leva cada mudança à produção com risco e tempo baixos",
+  "obs": "a capacidade de entender o estado interno do sistema a partir dos dados que ele emite",
+  "e-nullo": "a versão vazia de um objeto, que deixa o código chamar o mesmo método sem verificar null",
+  "g-aceite": "a lista escrita e testável que diz quando uma entrega está pronta",
+  "g-depura": "o método de achar a causa de um defeito testando uma suposição por vez",
+  "g-delega": "a forma de entregar tarefas a um agente de código e conferir o resultado antes de aceitar",
+  "g-modelo": "a conversa que dá nomes certos às coisas do negócio antes de escrever código"
+ },
+ "erros": [
+  "Tratar engenharia de software como sinônimo de escrever código, e deixar critério e entrega para depois.",
+  "Copiar a mesma regra em várias telas e achar que uma mudança pequena não precisa de módulo.",
+  "Escolher a ferramenta da moda antes de entender o problema que ela resolve."
+ ],
+ "comecar": "Escolha uma mudança recente que deu problema e descubra em qual etapa ela falhou: nome, critério, estrutura, teste, entrega ou observação.",
+ "desafio": {
+  "pergunta": "Um agente de código se oferece para juntar as três cópias da regra de frete num módulo só, em minutos. Você aceita a mudança agora?",
+  "resposta": "Ainda não. As três cópias dão valores diferentes, e o agente não sabe qual está certa. Primeiro alguém do negócio diz o valor correto, e isso vira critério e teste. Depois o agente junta as cópias, e o teste mostra se o frete ficou como combinado."
+ },
+ "padrao": true
 }

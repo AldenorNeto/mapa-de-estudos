@@ -23,5 +23,27 @@
  "erros": [
   "Devolver null na versão vazia. Ela deve devolver valores válidos, como lista vazia.",
   "Deixar a versão vazia engolir erros que precisam aparecer em produção."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Com e sem a versão vazia",
+   "colunas": [
+    [
+     "Sem a versão vazia",
+     [
+      "cada uso vira um if para checar se existe",
+      "a mesma verificação se repete"
+     ]
+    ],
+    [
+     "Com a versão vazia",
+     [
+      "o código chama os mesmos métodos sempre",
+      "a versão vazia não produz efeito"
+     ]
+    ]
+   ]
+  }
  ]
 }

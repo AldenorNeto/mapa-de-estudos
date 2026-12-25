@@ -20,7 +20,32 @@
   "Se algum teste falha, o mutante morreu, e isso é bom. Se todos passam, o mutante sobreviveu: o código foi estragado e nenhum teste percebeu. A proporção de mutantes mortos mostra a força dos testes.",
   "Cobertura alta não basta, porque um teste pode passar por uma linha sem checar o resultado. Mutação custa caro, pois roda os testes muitas vezes, então costuma ser usada em partes críticas."
  ],
- "exemplo": "Uma função dá 10% de desconto para compras acima de 100 reais. O mutante troca o maior por maior ou igual. Se o teste usa só 150 e 50, passa e o mutante sobrevive. Com um teste no valor 100, o teste falha e o mutante morre.",
+ "exemplo": "Uma função dá 10% de desconto para compras acima de 100 reais. O mutante troca o maior por maior ou igual. Se o teste usa só 150 e 50, passa e o mutante sobrevive. Com um teste no valor 100, o teste falha e o mutante morre. Regra inventada para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Quando o teste pega o mutante",
+   "linhas": [
+    "Teste com 150 ou 50",
+    "Teste com 100"
+   ],
+   "colunas": [
+    "Código original",
+    "Mutante"
+   ],
+   "celulas": [
+    [
+     ["certo", "Passa", "Com desconto de 150 e sem desconto de 50."],
+     ["erro", "Também passa", "O mutante sobrevive."]
+    ],
+    [
+     ["certo", "Passa", "Sem desconto, como deve ser."],
+     ["certo", "Falha", "O mutante morre."]
+    ]
+   ],
+   "nota": "Cada célula mostra o resultado do teste naquele código."
+  }
+ ],
  "erros": [
   "Olhar só a cobertura de linhas e achar que os testes estão bons.",
   "Contar todo mutante sobrevivente como falha do teste. Alguns não mudam o comportamento e não podem ser mortos."

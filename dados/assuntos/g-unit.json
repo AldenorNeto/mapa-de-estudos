@@ -5,13 +5,22 @@
  "ordem": 1,
  "lugar": "Teste de unidade é um tipo de teste automatizado, o mais barato e o mais numeroso na base da pirâmide.",
  "patente": 5,
- "motivo": "É a base dos testes e também a parte que a IA mais escreve sozinha.",
+ "motivo": "É a checagem mais rápida e barata de uma regra gerada pela IA, nos casos que você escolheu testar.",
+ "padrao": true,
  "frase": "Teste que verifica uma função ou regra isolada, sem depender de outras partes.",
  "explicacao": [
-  "Teste de unidade verifica a menor parte testável do código, como uma função, um cálculo ou um composable do Vue. Dependências externas, como banco ou rede, são substituídas por dublês, para que o teste seja rápido e sempre dê o mesmo resultado.",
-  "Ferramentas comuns no ecossistema Vue são o Vitest, que roda sobre o Vite e é rápido, e o Jest em outros projetos. Esses testes garantem a lógica pura e são baratos de manter. Não convém cobrir com teste de unidade o que depende de integração real, como a resposta de uma API."
+  "Teste de unidade verifica a menor parte testável do código, como uma função, um cálculo ou um composable do Vue. Banco de dados e rede são trocados por dublês, assim o teste fica rápido e dá sempre o mesmo resultado.",
+  "As ferramentas mais usadas são o Vitest, que roda sobre o Vite, e o Jest em outros projetos. Esses testes garantem a lógica pura e são baratos de manter. Não convém usá-los para o que depende de integração real, como a resposta de uma API."
  ],
- "exemplo": "Uma função que calcula desconto por faixa de valor recebe números de entrada, e o teste confere o resultado esperado para cada faixa.",
+ "exemplo": "Uma função calcula o frete pelo peso: até 1 kg custa 15 reais, e cada kg extra soma 5 reais. O teste confere 1 kg e 2 kg, e espera 15 e 20 reais. Regra inventada para o exemplo.",
+ "erros": [
+  "Testar com banco ou rede reais. Aí o teste vira de integração, mais lento e instável.",
+  "Testar só um peso típico e esquecer a borda da faixa, como o exato 1 kg."
+ ],
+ "desafio": {
+  "pergunta": "A função de frete chama um serviço de CEP pela rede. Como testar só a conta do frete?",
+  "resposta": "Troque o serviço de CEP por um dublê que devolve um valor fixo. O teste passa a conferir só a conta, sempre com o mesmo resultado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -22,5 +22,34 @@
   "Aceitar a suspeita favorita como causa, sem testar.",
   "Parar na primeira explicação que parece certa, sem checar se ela explica todos os sintomas."
  ],
- "padrao": true
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma hipótese por vez",
+   "passos": [
+    [
+     "passo",
+     "Escreve uma hipótese",
+     "uma causa clara, em uma frase"
+    ],
+    [
+     "passo",
+     "Prepara um teste",
+     "confirma ou derruba a hipótese"
+    ],
+    [
+     "decisao",
+     "O teste confirma?",
+     "compara com o resultado esperado"
+    ],
+    [
+     "fim",
+     "Corrige a causa",
+     "só depois de confirmada"
+    ]
+   ],
+   "volta": "Se a hipótese cai, a próxima sai do que o teste mostrou."
+  }
+ ]
 }

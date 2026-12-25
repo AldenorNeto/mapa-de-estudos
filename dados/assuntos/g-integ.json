@@ -5,13 +5,22 @@
  "ordem": 2,
  "lugar": "Teste de integração é um nível dos testes automatizados, situado entre o teste unitário e o ponta a ponta.",
  "patente": 6,
- "motivo": "Pega erros entre as partes, que são os que mais escapam em código gerado.",
+ "motivo": "Pega o erro que nasce entre duas partes certas, como um campo renomeado, e que o teste de unidade não vê.",
+ "padrao": true,
  "frase": "Teste que verifica se partes do sistema funcionam juntas, como módulos ou serviços.",
  "explicacao": [
-  "Teste de integração confirma que dois ou mais componentes se comunicam corretamente. Pode envolver um serviço com seu banco real, ou um componente com a API que ele consome. Ele pega erros de contrato que os testes unitários não veem, como um campo renomeado.",
-  "Por ser mais lento e depender de infraestrutura, costuma ser menor em quantidade que o teste unitário. Ele garante que o sistema funciona como um todo, enquanto o unitário garante a lógica isolada. O teste de integração fica no meio da pirâmide de testes."
+  "Teste de integração confirma que dois ou mais componentes se comunicam corretamente. Pode envolver um serviço com um banco de teste, ou um componente com a API que ele consome. Pega erros de contrato que o teste unitário não vê, como um campo renomeado na resposta.",
+  "Por ser mais lento e depender de infraestrutura, costuma haver menos desses testes do que de unidade. O unitário garante a lógica isolada, e o de integração garante que as partes funcionam como um todo. Ele fica no meio da pirâmide de testes."
  ],
  "exemplo": "Um teste sobe o endpoint de pedidos com um banco de teste e confere se o pedido é gravado e devolvido no formato esperado.",
+ "erros": [
+  "Usar o banco de produção no teste. Um erro de gravação atinge dados reais de clientes.",
+  "Achar que testes unitários verdes bastam. Eles não veem se o formato da resposta mudou entre dois serviços."
+ ],
+ "desafio": {
+  "pergunta": "O teste de pedidos falha só na máquina da equipe, porque o banco de teste tem dados antigos. O que fazer antes de culpar o código?",
+  "resposta": "Recriar o banco de teste com dados conhecidos, rodar de novo e só então investigar o código. Um teste que depende de dados herdados não prova nada."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

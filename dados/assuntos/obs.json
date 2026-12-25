@@ -6,17 +6,98 @@
  "lugar": "Faz parte da engenharia de software: preparar o sistema para ser entendido em produção.",
  "patente": 8,
  "motivo": "Não dá para confiar em sistema ou agente que você não consegue enxergar por dentro.",
- "frase": "Entender o que está acontecendo dentro do sistema.",
+ "frase": "Observabilidade é a capacidade de entender o que acontece dentro de um sistema a partir dos dados que ele emite.",
  "explicacao": [
-  "Observabilidade é a capacidade de entender o estado interno de um sistema a partir dos dados que ele emite. Telemetria é o dado bruto produzido pelo sistema, enquanto observabilidade é a capacidade de usar esses dados para responder perguntas que não estavam previstas de antemão.",
-  "O sistema emite três sinais principais: logs, métricas e traces. Um serviço de telemetria deve ficar atrás de uma abstração, para que o código de negócio não dependa de um fornecedor. A consequência é que a instrumentação precisa ser barata, segura e tolerante a falhas do próprio sistema de observação."
+  "Telemetria é o dado bruto que o sistema produz. Observabilidade é a capacidade de usar esses dados para responder perguntas que ninguém previu antes. Um painel pronto só responde as perguntas que alguém imaginou.",
+  "O sistema emite três sinais principais: logs, métricas e traces. Cada um responde uma pergunta diferente, como mostra a figura de comparação.",
+  "Um serviço de telemetria deve ficar atrás de uma abstração. Assim o código de negócio não depende de um fornecedor, e trocar a ferramenta não obriga a mexer em todo o sistema. A instrumentação também precisa ser barata, segura e tolerante a falhas, porque uma coleta que derruba o sistema piora o problema."
  ],
- "exemplo": "Um alerta de taxa de erro alta leva ao trace de uma requisição de checkout, que aponta o serviço de pagamento lento.",
+ "exemplo": {
+  "cena": "Numa sexta à tarde, a taxa de erro do checkout sobe. Um alerta dispara, e a equipe abre o trace de uma compra que demorou demais. O trace aponta o serviço de pagamento como o gargalo.",
+  "passos": [
+   "O alerta mostra a taxa de erro acima do normal, uma medida numérica acompanhada no tempo.",
+   "A equipe abre o trace de uma compra lenta e vê o caminho dela por todos os serviços.",
+   "Um dos saltos concentra quase toda a espera, e é o serviço de pagamento.",
+   "O log desse serviço mostra a mensagem de cada pedido recusado, para confirmar a causa."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    65,
    53
   ]
- }
+ },
+ "problema": "O checkout fica lento numa sexta à tarde. Os servidores parecem normais, e a equipe não sabe onde o tempo se perde. Sem dados que o próprio sistema emite, a resposta vira palpite.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a equipe chega à causa",
+   "passos": [
+    [
+     "dado",
+     "Alerta de erro",
+     "taxa acima do normal"
+    ],
+    [
+     "passo",
+     "Trace de uma compra lenta",
+     "mostra o caminho pelos serviços"
+    ],
+    [
+     "decisao",
+     "Qual salto demora?",
+     "compara o tempo de cada um"
+    ],
+    [
+     "fim",
+     "Serviço de pagamento",
+     "onde a espera se concentra"
+    ]
+   ],
+   "volta": "Se o trace não basta, volta aos logs do serviço apontado."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Três sinais, três perguntas",
+   "colunas": [
+    [
+     "Logs",
+     [
+      "registram o que aconteceu num evento",
+      "servem para ler o detalhe de um erro"
+     ]
+    ],
+    [
+     "Métricas",
+     [
+      "medem valores ao longo do tempo",
+      "servem para alertas e tendências"
+     ]
+    ],
+    [
+     "Traces",
+     [
+      "seguem uma operação por vários serviços",
+      "servem para achar o salto lento"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "sinais": "os tipos de dado que o sistema emite sobre si mesmo, cada um para uma pergunta diferente",
+  "g-sentry": "a parte que captura os erros de produção e os agrupa para priorizar a correção"
+ },
+ "erros": [
+  "Achar que ter logs já é observabilidade, sem métrica para alerta e sem trace para seguir a operação.",
+  "Pôr a ferramenta de telemetria direto no código de negócio, o que prende o sistema a um fornecedor.",
+  "Gravar todos os traces sempre, o que faz o custo crescer junto com o tráfego."
+ ],
+ "comecar": "Escolha uma tela ou operação importante e liste o que hoje sai dela: log, métrica ou trace. Depois veja qual pergunta do time não tem resposta.",
+ "desafio": {
+  "pergunta": "A taxa de erro do checkout subiu, mas o log só mostra a recusa do cartão. Qual sinal descobre em qual serviço a espera começa?",
+  "resposta": "O trace. Ele segue a compra pelos serviços e mostra qual salto leva o tempo. A métrica confirma que o problema é recorrente, mas não aponta o serviço."
+ },
+ "padrao": true
 }

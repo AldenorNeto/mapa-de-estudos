@@ -5,14 +5,83 @@
  "ordem": 1,
  "lugar": "É uma decisão de arquitetura, que faz parte de projetar software. Vale para o backend e para qualquer outro sistema.",
  "patente": 4,
- "motivo": "É um bom padrão de partida, bem conhecido e fácil para a IA seguir.",
+ "motivo": "Decide onde a regra de negócio mora e o que fica fora dela, antes de escolher microserviços.",
  "frase": "Camadas separam interface, aplicação, domínio e infraestrutura, com dependências apontando para dentro.",
  "explicacao": [
-  "Organizar o backend em camadas separa a regra de negócio dos detalhes técnicos. A ordem típica é cliente, API, aplicação, domínio, infraestrutura e, por fim, banco, fila, cache e serviços externos.",
-  "Os estilos Clean, Onion e Hexagonal colocam o domínio no centro, com portas e adaptadores, para que as dependências apontem para dentro. DDD traz linguagem ubíqua, agregados e contextos delimitados. O monólito modular tem um deploy com módulos de fronteira forte, e os microserviços têm um deploy por serviço.",
-  "O custo dos microserviços é rede, consistência distribuída e operação. Por isso o caminho recomendado é começar pelo monólito modular e extrair serviço só quando escala ou time justificarem."
+  "Organizar o backend em camadas separa a regra de negócio dos detalhes técnicos. A ordem típica vai do cliente à API, depois à aplicação e ao domínio, e termina na infraestrutura: banco, fila, cache e serviços externos.",
+  "Clean, Onion e Hexagonal são estilos que põem o domínio no centro. Tudo que fala com o mundo de fora passa por portas, que são contratos, e adaptadores, que fazem a ligação com cada tecnologia. Assim as dependências apontam para dentro. DDD organiza o domínio com linguagem própria e agregados, que são grupos de objetos tratados como uma unidade.",
+  "Um monólito modular é um sistema só, com módulos de fronteira forte. Microserviços são vários sistemas, cada um com seu deploy, e custam rede, consistência distribuída e operação. Por isso o caminho recomendado é começar pelo monólito modular e separar um serviço só quando escala ou o tamanho do time justificarem."
  ],
- "exemplo": "Um controller recebe o pedido HTTP, o service aplica o desconto e o repositório grava no PostgreSQL.",
+ "exemplo": "Um controller, a parte que recebe o pedido HTTP, passa para o service, que aplica o desconto. O repositório grava o resultado no PostgreSQL.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Para onde apontam as dependências",
+   "nos": [
+    [
+     "tela",
+     "passo",
+     "Interface",
+     "O controller que recebe o pedido HTTP."
+    ],
+    [
+     "infra",
+     "passo",
+     "Banco e fila",
+     "Os adaptadores, como o repositório que grava no PostgreSQL."
+    ],
+    [
+     "app",
+     "passo",
+     "Aplicação",
+     "O service que coordena o caso de uso e define as portas."
+    ],
+    [
+     "dominio",
+     "fim",
+     "Domínio",
+     "A regra de negócio, como o cálculo do desconto."
+    ]
+   ],
+   "fileiras": [
+    [
+     "tela",
+     "infra"
+    ],
+    [
+     "app"
+    ],
+    [
+     "dominio"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "tela",
+     "app",
+     "Conhece a aplicação e chama o service."
+    ],
+    [
+     "infra",
+     "app",
+     "Cumpre o contrato que a aplicação definiu."
+    ],
+    [
+     "app",
+     "dominio",
+     "Usa a regra do desconto."
+    ],
+    [
+     "dominio",
+     "app",
+     "O domínio não conhece quem o usa.",
+     "barrada"
+    ]
+   ],
+   "nota": "A seta diz quem conhece quem, e não o caminho do dado."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

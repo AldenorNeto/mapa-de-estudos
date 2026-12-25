@@ -22,5 +22,39 @@
   "Não informar as regras do projeto, e o agente cria um padrão próprio.",
   "Aceitar o resultado sem rodar os testes nem ler a mudança."
  ],
- "padrao": true
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da tarefa à aceitação",
+   "passos": [
+    [
+     "passo",
+     "Escreve o pedido",
+     "contexto e critério de pronto"
+    ],
+    [
+     "passo",
+     "Agente escreve a mudança",
+     "só com o que está no pedido"
+    ],
+    [
+     "decisao",
+     "Os testes passam?",
+     "roda os testes do projeto"
+    ],
+    [
+     "passo",
+     "Lê a mudança",
+     "confere se faz o que foi pedido"
+    ],
+    [
+     "fim",
+     "Aceita",
+     "só depois da conferência"
+    ]
+   ],
+   "volta": "Se os testes falham, volta ao pedido com o erro descrito."
+  }
+ ]
 }

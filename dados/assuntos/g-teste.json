@@ -5,13 +5,88 @@
  "ordem": 4,
  "lugar": "É uma das formas de verificação automática de código. O linter lê o código sem executar; o teste executa e confere o resultado.",
  "patente": 8,
- "motivo": "Com mais código gerado por IA, o teste vira a principal prova de que ele funciona.",
+ "motivo": "Código de IA chega rápido e parece certo. O teste repetível é o que mostra se ele faz o combinado.",
+ "padrao": true,
  "frase": "Prática de escrever código que verifica o próprio sistema de forma repetível.",
+ "problema": "Uma equipe mexe na regra de cancelamento de um app de agenda e publica sem testes. Ninguém conferia o horário cancelado, então ele continuou ocupado. O erro só apareceu no dia seguinte, quando os usuários começaram a reclamar.",
+ "exemplo": {
+  "cena": "O mesmo app de agenda muda outra vez a regra de cancelamento. Agora o pipeline, que é a sequência automática antes de publicar, roda os testes a cada mudança.",
+  "passos": [
+   "A pessoa envia a mudança, e o pipeline roda os testes sozinho.",
+   "Um teste cancela o horário das 14h e confere se ele volta a ficar livre.",
+   "O horário continua ocupado. O teste reprova, e a publicação para ali.",
+   "A equipe corrige a regra, e o mesmo teste passa.",
+   "Ele continua no projeto e vai conferir essa regra em toda mudança futura."
+  ]
+ },
  "explicacao": [
-  "Testes automatizados são programas que executam o sistema e conferem se o resultado é o esperado. Rodam a cada mudança, dentro do pipeline de integração, e avisam rápido quando algo quebra. Isso dá segurança para refatorar e entregar com frequência.",
-  "Os testes se organizam em níveis, geralmente descritos como uma pirâmide. Na base ficam muitos testes unitários, rápidos e isolados. No meio, os testes de integração verificam a comunicação entre partes. No topo, poucos testes ponta a ponta cobrem fluxos críticos do usuário, porque são lentos e mais frágeis. Vale testar o comportamento visível, e não detalhes internos."
+  "Testes automatizados são programas que executam o sistema e conferem se o resultado é o esperado. Rodam a cada mudança, dentro do pipeline de integração, e avisam logo quando algo quebra. Isso dá segurança para refatorar e entregar com frequência.",
+  "Os testes se organizam em níveis, geralmente desenhados como uma pirâmide. Na base ficam muitos testes de unidade, rápidos e isolados. No meio, os testes de integração verificam a comunicação entre partes. No topo, poucos testes ponta a ponta cobrem os fluxos críticos, porque são lentos e mais frágeis.",
+  "Vale testar o comportamento visível, e não os detalhes internos. Um teste que depende de como o cálculo foi escrito quebra a cada refatoração, mesmo sem erro. Um teste que confere só o resultado continua valendo quando o código muda por dentro."
  ],
- "exemplo": "Um teste confere que o total do carrinho muda quando um item é removido, sem depender de como o cálculo foi escrito.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Os níveis de teste, do topo para a base",
+   "camadas": [
+    [
+     "Ponta a ponta",
+     "poucos, lentos, só nos fluxos críticos"
+    ],
+    [
+     "Integração",
+     "partes que se comunicam"
+    ],
+    [
+     "Unidade",
+     "muitos, rápidos e isolados"
+    ]
+   ],
+   "nota": "Quanto mais alto o nível, menos testes e mais lentos eles são."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Que erro do cancelamento cada nível pega",
+   "colunas": [
+    [
+     "Unidade",
+     [
+      "a regra não libera o horário"
+     ]
+    ],
+    [
+     "Integração",
+     [
+      "a regra libera, mas o banco não grava"
+     ]
+    ],
+    [
+     "Ponta a ponta",
+     [
+      "tudo grava, mas o botão não chama a regra"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-unit": "a base da pirâmide, com a maior quantidade de testes, rápidos e baratos de manter",
+  "g-integ": "o meio da pirâmide, onde se confere se as partes se comunicam como combinado",
+  "g-e2e": "o topo da pirâmide, poucos testes para os fluxos que o usuário não pode perder",
+  "e-prop": "um complemento aos exemplos fixos, que testa uma regra geral com muitas entradas",
+  "e-mut": "uma medida da força dos testes, que mostra se eles pegam defeitos de propósito",
+  "e-carga": "a medida de quanto o sistema aguenta antes de ficar lento ou falhar"
+ },
+ "erros": [
+  "Achar que cobertura alta de linhas prova que os testes são bons.",
+  "Escrever muitos testes ponta a ponta e poucos de unidade. A suíte fica lenta e frágil.",
+  "Testar detalhes internos. Eles quebram em cada refatoração, mesmo sem erro real."
+ ],
+ "comecar": "Liste os fluxos que não podem quebrar, como cadastro e pagamento, e escreva um teste ponta a ponta para cada um. Depois cubra as regras de cálculo com testes de unidade.",
+ "desafio": {
+  "pergunta": "O teste de unidade do cancelamento passa. Mesmo assim, no app publicado, o botão Cancelar não faz nada. Que teste faltou, e vale a pena ter um desses para cada botão?",
+  "resposta": "Faltou um de ponta a ponta, que clica no botão e vê o horário livre na tela. O de unidade só conferiu a regra. Não vale ter um para cada botão, porque são lentos e quebram com a tela. Cubra os fluxos que não podem falhar, como agendar e cancelar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

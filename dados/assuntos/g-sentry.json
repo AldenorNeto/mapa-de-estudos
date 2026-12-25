@@ -5,18 +5,24 @@
  "ordem": 2,
  "lugar": "Monitoramento de erros é uma parte da observabilidade, voltada a detectar falhas reais em produção.",
  "patente": 4,
- "motivo": "É muito prático, porém é uso de ferramenta.",
- "frase": "Ferramenta que captura erros de produção com contexto para priorizar correções.",
+ "motivo": "Sem ele, o erro chega pelo cliente. É uma ferramenta prática, e o conceito por trás dela cabe em poucas frases.",
+ "frase": "Monitoramento de erros captura as falhas que acontecem em produção e mostra o contexto de cada uma para priorizar a correção.",
  "explicacao": [
-  "Sentry é uma plataforma de monitoramento de erros. Ela captura exceções que acontecem em produção e agrupa ocorrências parecidas, para que um mesmo bug não gere centenas de alertas separados. Cada registro traz a pilha de chamadas e o contexto da execução.",
-  "O contexto inclui o usuário afetado, as ações anteriores e a versão publicada, o que ajuda a reproduzir o problema. Com os dados de impacto, é possível priorizar correções pelo número de usuários atingidos e integrar com canais de alerta. O objetivo é reduzir o tempo médio de recuperação, o MTTR."
+  "Um erro em produção costuma chegar primeiro como reclamação de cliente. Sem registro, a equipe descobre tarde e sem pistas. Uma ferramenta como o Sentry captura cada exceção e guarda a pilha de chamadas, que é a sequência de funções até o erro, e o contexto da execução.",
+  "Ocorrências parecidas são agrupadas num mesmo problema, para que um bug não gere centenas de alertas separados. Cada registro traz a versão publicada, as ações anteriores e o usuário afetado, o que ajuda a reproduzir a falha.",
+  "Com o número de usuários atingidos, a equipe decide o que corrigir primeiro e manda o alerta ao canal certo. O objetivo é reduzir o MTTR, o tempo médio para recuperar o serviço."
  ],
- "exemplo": "Uma exceção em produção aparece no painel com a versão, o navegador e os cliques feitos antes do erro, e um alerta vai para o canal da equipe.",
+ "exemplo": "Uma exceção nova aparece no painel com a versão publicada, o navegador e os cliques feitos antes do erro. Um alerta chega ao canal da equipe logo em seguida.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
- }
+ },
+ "desafio": {
+  "pergunta": "Um erro atinge poucos usuários, mas trava o pagamento. O que pesa mais para decidir a correção: a quantidade de ocorrências ou o impacto?",
+  "resposta": "O impacto. Um erro raro que trava o pagamento vem antes de um erro frequente numa tela secundária. A quantidade de ocorrências é só um dos critérios."
+ },
+ "padrao": true
 }

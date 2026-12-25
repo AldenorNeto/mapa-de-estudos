@@ -5,13 +5,37 @@
  "ordem": 2,
  "lugar": "Organização por domínio é uma forma de estruturar a engenharia de software, decidindo como o código se divide entre áreas do negócio.",
  "patente": 4,
- "motivo": "Ajuda pessoas e agentes a achar o código certo. É uma convenção, não um tema extenso.",
+ "motivo": "Quem mexe numa regra de negócio acha o código num lugar só, sem caçar pastas por tipo.",
  "frase": "Organizar o código em módulos por área de negócio, não por tipo técnico.",
  "explicacao": [
-  "Organizar por domínio é agrupar o código pelo contexto do negócio, como faturamento, perfil do usuário ou estoque. Cada módulo reúne seus componentes, serviços e estado. Assim, quem mexe em faturamento encontra tudo em um lugar só, em vez de espalhar arquivos por pastas de componentes, serviços e stores.",
-  "A separação por tipo técnico cresce mal, porque uma mudança de regra de negócio costuma tocar vários diretórios. Com módulos, as dependências entre áreas ficam explícitas e surgem contratos claros, como uma interface pública que cada módulo expõe. Isso reduz o acoplamento e facilita dividir o trabalho entre equipes."
+  "Organizar por domínio é agrupar o código pelo contexto do negócio, como faturamento, perfil do usuário ou estoque. Cada módulo reúne suas telas, seus serviços e seu estado. Quem mexe em faturamento encontra tudo num lugar só.",
+  "Separar por tipo técnico, com uma pasta de telas, outra de serviços e outra de estado, cresce mal. Uma mudança de regra costuma tocar vários diretórios. Com módulos, as dependências entre áreas ficam explícitas, e cada módulo expõe uma interface pública."
  ],
  "exemplo": "Um módulo de faturamento contém sua tela, o serviço que chama a API de cobrança e a store de faturas, e expõe apenas uma função pública.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Mudar uma regra de faturamento",
+   "colunas": [
+    [
+     "Pastas por tipo técnico",
+     [
+      "mexe na pasta de telas",
+      "mexe na pasta de serviços",
+      "mexe na pasta de estado"
+     ]
+    ],
+    [
+     "Módulos por domínio",
+     [
+      "mexe só no módulo de faturamento",
+      "os outros usam a função pública"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -22,5 +22,46 @@
   "Usar palavras vagas, como rápido ou bonito, que ninguém consegue testar.",
   "Juntar várias regras num critério só, o que impede saber qual delas falhou."
  ],
- "padrao": true
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Os quatro casos do login",
+   "linhas": [
+    "Senha certa",
+    "Senha errada"
+   ],
+   "colunas": [
+    "Entra",
+    "Não entra"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Entra",
+      "cai na área inicial"
+     ],
+     [
+      "erro",
+      "Não entra",
+      "falha, o login deveria passar"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Entra",
+      "deixa entrar quem não deve"
+     ],
+     [
+      "certo",
+      "Não entra",
+      "mostra a mensagem de erro"
+     ]
+    ]
+   ],
+   "nota": "Os dois critérios do exemplo cobrem a diagonal. Os outros dois casos também precisam de critério."
+  }
+ ]
 }

@@ -6,12 +6,21 @@
  "lugar": "Teste ponta a ponta é um nível dos testes automatizados, no topo da pirâmide, com menos casos e maior alcance.",
  "patente": 5,
  "motivo": "Confere o fluxo real do usuário, mas é lento e deve ser usado em poucos casos.",
+ "padrao": true,
  "frase": "Teste que simula o usuário percorrendo um fluxo inteiro pela interface.",
  "explicacao": [
-  "Teste ponta a ponta executa o sistema real, normalmente em um navegador, e segue um fluxo como fazer login até finalizar uma compra. Ferramentas como Cypress e Playwright automatizam esses passos e verificam o que aparece na tela.",
-  "Como são lentos e sensíveis a mudanças na interface, convém limitar os testes ponta a ponta aos fluxos críticos, como cadastro, pagamento e acesso. Esses testes validam que as partes trabalham juntas do ponto de vista do usuário, algo que nenhum teste de unidade faz sozinho."
+  "Teste ponta a ponta executa o sistema real, normalmente em um navegador, e segue um fluxo do começo ao fim, como entrar na conta até finalizar uma compra. Ferramentas como Cypress e Playwright automatizam esses passos e conferem o que aparece na tela.",
+  "São lentos e quebram quando a interface muda, então convém usá-los só nos fluxos críticos, como cadastro, pagamento e acesso. Nenhum teste de unidade mostra sozinho que as partes funcionam juntas do ponto de vista do usuário."
  ],
  "exemplo": "Um teste abre a página de login, entra com um usuário de teste, adiciona um produto ao carrinho e confirma o pedido.",
+ "erros": [
+  "Cobrir todas as telas com ponta a ponta. Cada teste lento aumenta o tempo do pipeline e a manutenção.",
+  "Usar dados reais de cliente no teste. Crie um usuário de teste só para isso."
+ ],
+ "desafio": {
+  "pergunta": "O teste de compra quebrou porque um botão mudou de nome, mas a compra funciona. O que você ajusta: o teste ou o sistema?",
+  "resposta": "O teste, porque a regra de negócio não mudou. Só o jeito de achar o botão precisa acompanhar a tela. Se a compra falhasse de verdade, aí o problema estaria no sistema."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
