@@ -6,12 +6,13 @@
  "lugar": "São uma propriedade da matriz: dizem o que ela faz em suas direções especiais.",
  "patente": 2,
  "motivo": "Aparece em análise de dados, raramente à mão.",
- "frase": "Direções que uma matriz só estica ou inverte, sem girar.",
+ "frase": "Autovalor é o número que diz quanto uma matriz estica ou inverte um vetor que ela não tira da própria linha.",
  "explicacao": [
-  "Um autovetor de uma matriz é um vetor que continua na mesma linha quando a matriz é aplicada; ele só é multiplicado por um número, o autovalor. Os autovalores indicam quanto cada direção é esticada ou invertida.",
-  "Essas direções resumem o efeito da matriz. O PCA usa essa ideia para reduzir a dimensão de dados, guardando as direções de maior variação."
+  "Um autovetor é um vetor diferente de zero que continua na mesma linha depois de multiplicado pela matriz. Ele só é multiplicado por um número, o autovalor dessa direção.",
+  "Autovalor maior que 1 estica, entre 0 e 1 encolhe, negativo inverte o sentido e zero achata a direção. Há matrizes, como um giro de 90 graus, sem nenhum autovetor real.",
+  "Essas direções resumem o efeito da matriz. O PCA, técnica que reduz a quantidade de colunas dos dados, usa autovetores para achar as direções em que os dados mais variam."
  ],
- "exemplo": "Para a matriz com linhas (2, 0) e (0, 3), os autovalores são 2 e 3, e os autovetores são os eixos x e y.",
+ "exemplo": "Na matriz de linhas (2, 1) e (1, 2), o vetor (1, 0) vira (2, 1) e muda de direção. Já (1, 1) vira (3, 3), autovalor 3, e (1, -1) não muda, autovalor 1.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Achar que todo vetor é só esticado. Isso vale apenas para os autovetores.",
+  "Esperar um autovetor único: qualquer múltiplo dele, fora o zero, também é autovetor."
+ ],
+ "desafio": {
+  "pergunta": "A mesma matriz, de linhas (2, 1) e (1, 2), será aplicada três vezes ao vetor (2, 0). Como prever o resultado usando os autovetores?",
+  "resposta": "(2, 0) é (1, 1) mais (1, -1). Três aplicações multiplicam a primeira parte por 27 e a segunda por 1. A soma de (27, 27) com (1, -1) é (28, 26)."
+ },
+ "padrao": true
 }

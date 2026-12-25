@@ -6,14 +6,47 @@
  "lugar": "É a equação da teoria dos jogos evolutiva: mostra como estratégias crescem ou encolhem numa população.",
  "patente": 1,
  "motivo": "Descreve em equação como uma estratégia se espalha numa população. É teoria de jogos evolutiva.",
- "frase": "Modelo em que a proporção de uma estratégia cresce quando seu fitness supera a média.",
+ "padrao": true,
+ "frase": "A dinâmica replicadora diz que uma estratégia ganha espaço numa população quando rende mais que a média, e perde quando rende menos.",
  "explicacao": [
-  "A equação replicadora descreve como a proporção xi de uma estratégia muda numa população: dxi/dt = xi * (fi - fmedia). Se o fitness da estratégia está acima da média, ela cresce; se está abaixo, ela diminui.",
-  "É a base da evolução contínua em modelos de jogos evolutivos. Ela mostra que o sucesso gera mais sucesso e que estratégias ruins perdem espaço de forma gradual, sem serem eliminadas de uma vez.",
-  "Um sistema de agentes com essa dinâmica se autorregula: a pressão seletiva surge da própria comparação com a média, sem regra explícita."
+  "A equação é dxi/dt = xi * (fi - fmedia). O xi é a fração da população que usa a estratégia i, fi é o rendimento dela, chamado fitness, e fmedia é a média de todos. O lado esquerdo é a velocidade com que a fração muda.",
+  "A média inclui a própria estratégia. Quando ela domina, a média chega perto do rendimento dela e o avanço fica lento. A que rende menos encolhe aos poucos, sem sumir de uma vez. Em jogos evolutivos, o rendimento costuma mudar com as proporções."
  ],
- "exemplo": "Com xi = 0,5, fi = 2 e média 1, a derivada vale 0,5 * (2 - 1) = 0,5, então a proporção sobe.",
- "valeConferir": "A descrição de que uma estratégia abaixo da média desaparece está imprecisa: para uma diferença constante, a proporção cai de forma exponencial e nunca chega a zero.",
+ "exemplo": "Metade dos agentes usa A, que rende 2, e metade usa B, que rende 0. A média é 1. Para A: 0,5 * (2 - 1) = 0,5, então a fração de A sobe.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Velocidade de A conforme a fração que já usa A",
+   "itens": [
+    [
+     "A em 20%",
+     0.32
+    ],
+    [
+     "A em 50%",
+     0.5
+    ],
+    [
+     "A em 80%",
+     0.32
+    ],
+    [
+     "A em 90%",
+     0.18
+    ]
+   ],
+   "max": 1,
+   "nota": "Com A rendendo 2 e B rendendo 0, a média é 2x. Velocidade: x * (2 - 2x). Em 90%: 0,9 * 0,2 = 0,18."
+  }
+ ],
+ "erros": [
+  "Achar que rendimento positivo basta para crescer: o que conta é a comparação com a média.",
+  "Achar que uma estratégia ausente pode surgir: com fração zero, a equação a mantém em zero."
+ ],
+ "desafio": {
+  "pergunta": "A continua rendendo 2 e ocupa metade, mas B passa a render 3. A fração de A sobe ou desce?",
+  "resposta": "Desce. A média é 0,5 * 2 + 0,5 * 3 = 2,5, e 0,5 * (2 - 2,5) = -0,25. A rende algo positivo, mas menos que a média."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

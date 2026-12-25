@@ -6,16 +6,26 @@
  "lugar": "Fica dentro de Derivada porque combina derivadas parciais ao longo de um caminho, e por isso depende das parciais.",
  "patente": 2,
  "motivo": "Soma os efeitos diretos e indiretos de uma variável. No treino de redes, quem aparece é a regra da cadeia.",
- "frase": "Variação de uma função quando suas variáveis dependem de um mesmo parâmetro.",
+ "frase": "Derivada total é a taxa de mudança de uma função quando todas as suas variáveis mudam junto com um mesmo parâmetro, como o tempo.",
  "explicacao": [
-  "A derivada total mede a variação de f quando as variáveis dependem de um parâmetro, como o tempo t. Ela soma os efeitos diretos e indiretos: df/dt = (df/dx) * (dx/dt) + (df/dy) * (dy/dt). Cada termo mostra a contribuição de uma variável.",
-  "A parcial mede o efeito isolado de uma variável, com as outras paradas, enquanto a total acompanha o trajeto real. A soma generaliza para n variáveis intermediárias."
+  "Se f depende de x e de y, e os dois dependem de t, a derivada total soma a contribuição de cada caminho: df/dt = (∂f/∂x)(dx/dt) + (∂f/∂y)(dy/dt).",
+  "A parcial mede o efeito de uma variável com as outras paradas. A total acompanha o que acontece de verdade, com todas se mexendo. Se f também usa t diretamente, a parcial em t entra na soma.",
+  "Com mais variáveis, a soma ganha um termo para cada uma."
  ],
- "exemplo": "Para f(x, y) = x^2 * y, com x = t^2 e y = sen(t), a derivada total é 4t^3 sen(t) + t^4 cos(t).",
+ "exemplo": "Uma mancha retangular mede 8 m por 5 m. O comprimento cresce 2 m por minuto e a largura encolhe 1 m por minuto. A área muda 5 vezes 2 mais 8 vezes (-1), ou 2 m² por minuto.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    18
   ]
- }
+ },
+ "erros": [
+  "Usar só uma parcial quando outras variáveis também estão mudando.",
+  "Tomar a taxa de um instante como válida por muito tempo. As medidas mudam, e a taxa muda junto."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma mancha de 8 m por 5 m, o comprimento segue crescendo 2 m por minuto, mas a largura passa a encolher 2 m por minuto. A área cresce?",
+  "resposta": "Não, ela diminui: 5 vezes 2 mais 8 vezes (-2) dá -6 m² por minuto. O ganho no comprimento não compensa a perda na largura."
+ },
+ "padrao": true
 }

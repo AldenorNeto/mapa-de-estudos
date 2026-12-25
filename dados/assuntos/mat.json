@@ -6,13 +6,71 @@
  "lugar": "É um campo próprio, que não depende de computador para existir. Por isso fica ao lado de Computação, e não dentro dela.",
  "patente": 4,
  "motivo": "Sustenta IA e algoritmos. Basta entender as ideias, porque as contas são feitas por bibliotecas.",
- "frase": "Estudo de quantidades, estruturas e relações, base da computação e da IA.",
+ "padrao": true,
+ "frase": "Matemática estuda quantidades, formas e relações, e é o que há por baixo da IA, da criptografia e dos jogos.",
+ "problema": "Um app diz ter 90% de certeza sobre o que há numa foto e erra com frequência. O código roda sem erro, e ninguém sabe se o defeito está na conta, no treino ou na forma de medir.",
  "explicacao": [
-  "A matemática estuda quantidades, formas, estruturas e relações. Nas suas anotações ela aparece pelo lado que sustenta a inteligência artificial, a criptografia e os jogos. As áreas aqui são fundamentos, teoria dos números, trigonometria, álgebra linear, cálculo, funções, otimização, probabilidade, estatística, matemática discreta e teoria dos jogos.",
-  "A ordem sugerida começa pelos fundamentos e avança para o núcleo técnico, com álgebra linear, otimização, probabilidade e grafos. Assuntos mais avançados, como aprendizado de máquina e gráficos, exigem essas bases.",
-  "Na prática, cada conceito aparece em alguma tarefa de programação: gráficos 3D usam álgebra linear, o treino de redes neurais usa cálculo e otimização, a criptografia usa teoria dos números e as simulações usam probabilidade."
+  "Nenhuma dessas etapas exige fazer conta à mão. Exige saber o que cada conta promete. A biblioteca calcula o 90% corretamente, mas esse número não garante que o app acerte 9 em cada 10.",
+  "As áreas se apoiam. Lógica e conjuntos dizem o que é uma afirmação válida. Sobre eles vêm álgebra linear, cálculo, funções, probabilidade e grafos. Otimização, estatística e teoria dos jogos combinam essas peças.",
+  "Outras tarefas pedem outras áreas. Criptografia usa teoria dos números, gráficos e jogos usam trigonometria e álgebra linear, e rotas e dependências usam matemática discreta.",
+  "Por isso não é preciso estudar tudo em ordem até o fim. Parta da decisão que precisa tomar, ache a área que a sustenta e volte à base só quando faltar."
  ],
- "exemplo": "Um jogo que gira um personagem em 3D calcula a nova posição multiplicando um vetor por uma matriz de rotação.",
+ "exemplo": {
+  "cena": "Um time monta um app que diz qual é a planta de uma foto. As bibliotecas fazem as contas, e alguém precisa decidir se ele pode ser publicado.",
+  "passos": [
+   "A foto vira uma lista de números, que é multiplicada por tabelas de números. Isso é álgebra linear.",
+   "No treino, o cálculo indica para que lado mudar cada número, e a otimização repete o ajuste até o erro cair.",
+   "Uma função chamada softmax transforma o resultado em probabilidades, e o app mostra: samambaia, 90%.",
+   "Num teste com 100 fotos novas, o app mostrou cerca de 90% em todas, mas acertou 72. A estatística revela que a certeza anunciada não vale."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que se apoia em quê no app de plantas",
+   "camadas": [
+    [
+     "Decidir se publica",
+     "estatística sobre fotos novas"
+    ],
+    [
+     "Aprender com exemplos",
+     "cálculo e otimização"
+    ],
+    [
+     "Calcular a resposta",
+     "álgebra linear, funções e probabilidade"
+    ],
+    [
+     "Base de tudo",
+     "lógica e conjuntos"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-base": "dá a lógica e os conjuntos, com que se sabe se um argumento ou uma condição faz sentido",
+  "m-num": "cuida dos inteiros, primos e restos que sustentam a criptografia",
+  "m-trig": "liga ângulos a posições, para girar objetos e descrever ondas",
+  "m-alg": "representa fotos, textos e movimentos como vetores e matrizes",
+  "m-calc": "mede a variação e diz para que lado ajustar um modelo",
+  "m-func": "transforma a saída bruta de um modelo em valores que se podem ler",
+  "m-otim": "procura o ajuste que deixa o erro o menor possível",
+  "m-prob": "dá número à incerteza, como a certeza que o app mostra",
+  "m-estat": "confere com dados se o que foi prometido se confirma",
+  "m-disc": "trata de ligações, contagens e códigos, coisas que se contam uma a uma",
+  "m-jogo": "trata de decisões em que o resultado depende também da escolha dos outros"
+ },
+ "erros": [
+  "Achar que o programa rodar sem erro prova que a conta responde à pergunta certa.",
+  "Ler a probabilidade que o modelo mostra como taxa de acerto, sem medir em dados novos.",
+  "Esperar dominar toda a matemática antes de começar a decidir."
+ ],
+ "comecar": "Pegue um número que o seu sistema mostra, como uma porcentagem ou uma nota, e escreva o que ele promete. Depois ache um jeito de conferir com casos novos.",
+ "desafio": {
+  "pergunta": "O teste tinha só 10 fotos, e o app acertou 9. Com 90% de certeza anunciada, já dá para publicar confiando no número?",
+  "resposta": "Ainda não. Com 10 fotos, um acerto a mais ou a menos muda a taxa em 10 pontos. Um intervalo de 95% para 9 em 10 vai de perto de 60% a 98%. Teste muito mais fotos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

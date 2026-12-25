@@ -6,13 +6,22 @@
  "lugar": "Fica dentro de Cálculo porque é a operação central do cálculo, que as derivadas parciais e totais estendem a várias variáveis.",
  "patente": 3,
  "motivo": "É a ideia por trás do gradiente, e basta a intuição.",
- "frase": "Taxa instantânea de variação de uma função, medida pelo limite de quocientes.",
+ "frase": "Derivada é a taxa com que uma grandeza muda em um instante, obtida pelo limite de variações cada vez menores.",
  "explicacao": [
-  "Se y = f(x), a derivada dy/dx é o limite de (f(x + dx) - f(x)) / dx quando dx tende a zero. Ela mede a taxa instantânea de variação de y em relação a x e, geometricamente, é a inclinação da tangente ao gráfico.",
-  "Leibniz introduziu a notação dy/dx, pensando nas diferenças dx e dy como quantidades muito pequenas. Hoje a notação é entendida como limite, mas continua prática porque lembra a razão entre variações.",
-  "No aprendizado, a derivada diz se um ajuste de parâmetro aumenta ou diminui o erro, e é a base do gradiente descendente."
+  "A derivada de y = f(x) é o limite de (f(x + dx) - f(x)) / dx quando dx tende a zero. O quociente é a média num trecho, e o limite é o valor no ponto.",
+  "No gráfico, ela é a inclinação da reta tangente. Positiva, a função está subindo. Negativa, está descendo. Zero indica um ponto plano, que pode ser máximo, mínimo ou nenhum dos dois.",
+  "A notação dy/dx, de Leibniz, lembra uma razão entre variações pequenas. Para calcular, há regras prontas, e a da cadeia trata contas em etapas.",
+  "Quando há várias variáveis, as parciais medem uma de cada vez e a total junta os efeitos. No treino de modelos, a derivada diz para que lado ajustar um parâmetro."
  ],
- "exemplo": "Para f(x) = x^2, a derivada é 2x, então em x = 3 a inclinação vale 6.",
+ "exemplo": {
+  "cena": "Depois de t segundos, o carrinho percorreu t ao quadrado metros. Queremos a velocidade exatamente em t = 3.",
+  "passos": [
+   "Entre 3 s e 4 s, ele vai de 9 m a 16 m: média de 7 m/s.",
+   "Entre 3 s e 3,1 s, vai de 9 m a 9,61 m: média de 6,1 m/s.",
+   "Entre 3 s e 3,01 s, a média é 6,01 m/s. Quanto menor o trecho, mais perto de 6.",
+   "A derivada de t ao quadrado é 2t. Em t = 3, a velocidade é 6 m/s."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +29,44 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um carrinho desce uma rampa cada vez mais rápido. Um sensor precisa saber a velocidade dele no instante 3 segundos, mas dividir distância por tempo só dá a média de um trecho inteiro.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Velocidade média a partir de t = 3",
+   "unidade": " m/s",
+   "max": 7,
+   "itens": [
+    [
+     "Trecho de 1 s",
+     7
+    ],
+    [
+     "Trecho de 0,1 s",
+     6.1
+    ],
+    [
+     "Trecho de 0,01 s",
+     6.01
+    ]
+   ],
+   "nota": "Para t ao quadrado, a média de 3 até 3 + h vale 6 + h."
+  }
+ ],
+ "partes": {
+  "m-parc": "mede o efeito de uma variável quando a função tem várias",
+  "m-total": "junta os efeitos quando todas as variáveis mudam ao mesmo tempo",
+  "m-cadeia": "calcula a taxa de uma conta feita em etapas"
+ },
+ "erros": [
+  "Trocar a velocidade num instante pela média desde o começo.",
+  "Substituir dx por zero antes de simplificar, o que gera uma divisão de zero por zero."
+ ],
+ "comecar": "Calcule o quociente com dx igual a 0,1, 0,01 e 0,001 e veja para onde vai. Depois confira com a regra de derivação.",
+ "desafio": {
+  "pergunta": "O carrinho precisa passar por um sensor em t = 5 s a no máximo 8 m/s. A média desde a largada até ali é 5 m/s. Ele está dentro do limite?",
+  "resposta": "Não. A média de 25 m em 5 s esconde que ele acelerou. A velocidade no instante é 2 vezes 5, ou 10 m/s, acima do limite."
+ },
+ "padrao": true
 }

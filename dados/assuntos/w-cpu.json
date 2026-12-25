@@ -6,12 +6,77 @@
  "lugar": "O processador é a parte do hardware que executa instruções.",
  "patente": 4,
  "motivo": "Ajuda a entender por que IA usa GPU, e pouco mais no dia a dia.",
- "frase": "Componentes que executam instruções, como a CPU e a GPU.",
+ "padrao": true,
+ "frase": "Processador é a peça que executa as instruções dos programas. Os dois tipos mais citados são a CPU e a GPU.",
+ "problema": "Um programa de fotos demora para clarear um álbum. A equipe compra uma placa de vídeo, mas o programa continua fazendo tudo na CPU e nada muda.",
  "explicacao": [
-  "O processador é a parte do computador que executa instruções. Os dois tipos que aparecem nas suas anotações são a CPU, otimizada para controle e baixa latência, e a GPU, otimizada para throughput e paralelismo massivo.",
-  "A diferença é arquitetural, não só de quantidade de núcleos. A CPU decide o fluxo e prepara o trabalho, e a GPU aplica a mesma operação a grandes volumes de dados ao mesmo tempo."
+  "Os dois executam instruções, mas são construídos de modos diferentes. Não é só a quantidade de núcleos. A CPU gasta o chip para terminar depressa uma sequência cheia de decisões. A GPU gasta o chip em muitas unidades que repetem a mesma operação.",
+  "Na história, eles trabalham juntos. A CPU comanda e a GPU recebe o trecho grande e regular. A GPU não entra sozinha: o programa precisa ser escrito, ou usar uma biblioteca, para mandar trabalho a ela.",
+  "O envio também custa. Só compensa quando o trabalho é grande o bastante e os pontos não dependem uns dos outros. É o mesmo motivo que leva a IA a usar GPU: muitas contas iguais sobre grandes tabelas de números."
  ],
- "exemplo": "Um laço cheio de decisões roda melhor na CPU, e somar matrizes gigantes elemento a elemento roda melhor na GPU.",
+ "exemplo": {
+  "cena": "Um programa abre 200 fotos de 4000 por 3000 pontos, escolhe quais precisam de ajuste e clareia essas. Números inventados.",
+  "passos": [
+   "A CPU percorre a lista e decide foto a foto: ignora arquivo quebrado, pula a que já está clara e escolhe o ajuste.",
+   "Cada foto escolhida tem 4000 x 3000 = 12.000.000 de pontos, e todos recebem a mesma conta.",
+   "A CPU envia os pontos e o pedido para a GPU, que clareia muitos deles ao mesmo tempo.",
+   "O resultado volta, e a CPU decide o nome do arquivo e grava."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Para onde vai a tarefa",
+   "linhas": [
+    "Muito dado, mesma conta",
+    "Pouco dado ou conta variada"
+   ],
+   "colunas": [
+    "Passos independentes",
+    "Um espera o outro"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "GPU",
+      "clarear 12 milhões de pontos"
+     ],
+     [
+      "certo",
+      "CPU",
+      "a fila não se divide"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "CPU",
+      "decidir foto a foto"
+     ],
+     [
+      "certo",
+      "CPU",
+      "gravar só depois do resultado"
+     ]
+    ]
+   ],
+   "nota": "Regra para uma primeira escolha. Medir o tempo confirma."
+  }
+ ],
+ "partes": {
+  "cpu": "conduz o programa: decide o que fazer, faz o que é variado e prepara o trabalho",
+  "w-gpu": "recebe o trabalho grande e regular e aplica a mesma conta a muitos dados ao mesmo tempo"
+ },
+ "erros": [
+  "Achar que instalar uma GPU acelera um programa que não foi feito para usá-la.",
+  "Achar que a GPU é uma CPU com mais núcleos: os núcleos e o modo de trabalhar são diferentes."
+ ],
+ "comecar": "Meça onde o tempo está indo. Para o trecho mais lento, veja quantos dados ele trata, se a conta é a mesma e se um passo espera o outro.",
+ "desafio": {
+  "pergunta": "Agora o programa só precisa renomear as 200 fotos pela data, sem mexer nos pontos. A GPU ajuda?",
+  "resposta": "Não. Renomear é ler a data, montar o nome e gravar, poucas contas e passos variados. Fica na CPU, e o que limita o tempo tende a ser o disco."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

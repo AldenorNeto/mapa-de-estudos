@@ -6,12 +6,13 @@
  "lugar": "É uma forma de decompor uma matriz para entender o que ela faz.",
  "patente": 2,
  "motivo": "Mostra quais direções de uma matriz guardam mais informação, ideia por trás do PCA.",
- "frase": "Decomposição que separa qualquer matriz em rotação, escala e outra rotação.",
+ "frase": "SVD é a decomposição que separa qualquer matriz em três passos: uma rotação, um esticamento por eixo e outra rotação.",
  "explicacao": [
-  "A decomposição em valores singulares (SVD) generaliza a ideia de autovalores para qualquer matriz. Ela separa a transformação em rotação, escala e outra rotação, e os maiores valores singulares mostram as direções mais importantes dos dados.",
-  "Isso sustenta o PCA, que reduz a dimensão de dados guardando as direções de maior variação, e também a compressão de imagens."
+  "A decomposição em valores singulares vale para qualquer matriz, inclusive as retangulares, que não têm autovalores. As duas rotações podem incluir um espelhamento.",
+  "Os fatores do esticamento são os valores singulares, nunca negativos e ordenados do maior para o menor. Cada um tem um par de direções, e os maiores carregam a maior parte da matriz.",
+  "Cortar os menores dá uma aproximação mais leve. É a base da compressão de imagens e do PCA, que reduz dados guardando as direções de maior variação."
  ],
- "exemplo": "Guardar só os 50 maiores valores singulares de uma foto a deixa menor e ainda reconhecível.",
+ "exemplo": "Uma foto em cinza de 1000 por 800 tem 800.000 números. Cada valor singular mantido custa 1000 + 800 + 1 = 1.801. Com 50 deles são 90.050, quase nove vezes menos.",
  "origem": {
   "tipo": "separado",
   "issues": [
@@ -19,5 +20,36 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Confundir valor singular com autovalor. Só coincidem em casos especiais, como matrizes simétricas sem autovalor negativo.",
+  "Achar que cortar valores singulares não perde nada. A imagem vira uma aproximação."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Números guardados para a foto de 1000 por 800",
+   "max": 900500,
+   "itens": [
+    [
+     "Foto original",
+     800000
+    ],
+    [
+     "50 valores",
+     90050
+    ],
+    [
+     "500 valores",
+     900500
+    ]
+   ],
+   "nota": "Cada valor singular custa 1.801 números: uma coluna de 1.000, uma linha de 800 e o próprio valor."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Para a foto ficar mais nítida, alguém propõe manter 500 valores singulares em vez de 50. Ainda compensa para economizar espaço?",
+  "resposta": "Não. 500 vezes 1.801 dá 900.500 números, mais que os 800.000 da foto original. Guarde a foto, ou use bem menos valores e confira se a qualidade serve."
+ },
+ "padrao": true
 }

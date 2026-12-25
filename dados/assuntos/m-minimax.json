@@ -6,12 +6,46 @@
  "lugar": "É uma regra de decisão da teoria dos jogos, para dois adversários em que um ganha o que o outro perde.",
  "patente": 1,
  "motivo": "Decide jogadas em xadrez e afins, supondo um adversário perfeito. Longe de jogos assim, aparece pouco.",
- "frase": "Algoritmo que escolhe a melhor jogada supondo que o adversário também jogue bem.",
+ "padrao": true,
+ "frase": "Minimax escolhe a jogada cujo pior resultado é o melhor, supondo que o adversário responda da forma mais dura para você.",
  "explicacao": [
-  "Minimax decide jogadas em jogos de duas pessoas, como xadrez e damas. Ele supõe que cada lado escolhe a jogada que mais o favorece, e percorre a árvore de possibilidades para escolher o movimento de melhor resultado garantido.",
-  "A poda alfa-beta descarta ramos da árvore que não podem mudar a decisão final, o que reduz muito o número de posições avaliadas. Por isso a técnica é viável em jogos de tabuleiro, mesmo com muitas jogadas possíveis."
+  "Vale para dois jogadores em turnos, em que o ganho de um é a perda do outro. Você pega o maior valor na sua vez e o menor na vez do rival, subindo das posições finais até a jogada de agora.",
+  "A poda alfa-beta pula ramos que não podem mudar a escolha, sem alterar o resultado. No jogo da velha dá para olhar até o fim, e dois jogadores perfeitos empatam. No xadrez é preciso parar antes e estimar a posição com uma função de avaliação."
  ],
- "exemplo": "No jogo da velha, o minimax percorre as jogadas possíveis e encontra a que leva a empate ou vitória garantida.",
+ "exemplo": "Na jogada A, o rival pode deixar você com 3 ou 12 pontos. Na B, com 2 ou 9. Ele escolherá 3 ou 2, então você joga A. Visto o 2, o 9 nem precisa ser olhado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O pior de cada jogada",
+   "colunas": [
+    [
+     "Jogada A",
+     [
+      "rival responde: 3 ou 12",
+      "ele escolhe 3",
+      "vale 3, a escolhida"
+     ]
+    ],
+    [
+     "Jogada B",
+     [
+      "rival responde: 2 ou 9",
+      "ele escolhe 2",
+      "vale 2"
+     ]
+    ]
+   ],
+   "nota": "Pontos inventados. Quanto maior, melhor para você."
+  }
+ ],
+ "erros": [
+  "Escolher B por causa do 9: um rival atento não deixa você chegar lá.",
+  "Achar que a poda alfa-beta troca qualidade por velocidade: a escolha é a mesma."
+ ],
+ "desafio": {
+  "pergunta": "Na jogada B, a primeira resposta vale 4 em vez de 2. Ainda dá para ignorar o 9, e qual jogada escolher?",
+  "resposta": "Não dá. O 4 supera o 3 de A, mas a outra resposta poderia ser menor que 3, então é preciso olhar. Como ela é 9, o rival fica com o 4, e você escolhe B."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -3,15 +3,64 @@
  "nome": "GPU",
  "pai": "w-cpu",
  "ordem": 2,
- "lugar": "É um tipo de processador, feito para muitas contas iguais ao mesmo tempo. É hardware, e por isso não divide mais o assunto com o Vulkan, que é software.",
+ "lugar": "É um tipo de processador, feito para muitas contas iguais ao mesmo tempo. É hardware, usado pelos programas por meio de uma API e de um driver.",
  "patente": 3,
  "motivo": "Explica custo e velocidade da IA. Quem usa modelo por API não lida com ela.",
- "frase": "Processador com muitas unidades simples, feito para repetir a mesma conta em paralelo.",
+ "padrao": true,
+ "frase": "GPU é um processador com muitas unidades simples, feito para repetir a mesma conta sobre muitos dados ao mesmo tempo.",
+ "problema": "Um jogo calcula a cor de cada ponto da tela no processador principal. São poucos núcleos para milhões de pontos, e a imagem engasga.",
  "explicacao": [
-  "GPU é um processador com muitas unidades de execução mais simples que as de uma CPU. Ela é otimizada para throughput e para paralelismo massivo em operações repetitivas, como calcular a cor de milhões de pixels ou multiplicar matrizes grandes.",
-  "A aplicação não fala direto com a GPU. O pedido passa por uma API, como o Vulkan, depois pelo driver, e só então chega ao hardware."
+  "A GPU troca poucas unidades sofisticadas por muitas simples. Cada conta isolada não fica mais rápida. O ganho é de vazão, a quantidade de trabalho terminada por segundo.",
+  "Isso serve quando há muitos dados independentes e a mesma operação, como as cores dos pontos ou a multiplicação de matrizes grandes. É por isso que modelos de IA usam GPU, e ela pesa no custo e na velocidade deles.",
+  "Há um preço de entrada. O programa não fala direto com o chip, e os dados precisam chegar à memória que a GPU lê. Para pouco trabalho, preparar e enviar custa mais que fazer a conta no lugar.",
+  "Quem usa um modelo por API de um serviço não lida com nada disso: a GPU está do outro lado."
  ],
- "exemplo": "Um jogo 3D envia vértices e shaders pela API, e a GPU desenha os triângulos em paralelo.",
+ "exemplo": {
+  "cena": "Um jogo 3D quer mostrar 60 imagens por segundo numa tela de 1920 por 1080 pontos.",
+  "passos": [
+   "São 1920 x 1080 = 2.073.600 pontos por imagem, ou 124.416.000 cores por segundo.",
+   "O jogo envia os vértices, que são os cantos dos triângulos, e os shaders, pequenos programas que rodam na GPU.",
+   "O pedido passa pela API, como o Vulkan, e pelo driver, o programa que traduz para aquele chip.",
+   "A GPU desenha os triângulos e calcula as cores de muitos pontos em paralelo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Por onde o pedido do jogo passa",
+   "camadas": [
+    [
+     "Jogo",
+     "diz o que desenhar"
+    ],
+    [
+     "API, como o Vulkan",
+     "comandos que o programa usa"
+    ],
+    [
+     "Driver",
+     "traduz para o chip instalado"
+    ],
+    [
+     "GPU",
+     "calcula muitos pontos em paralelo"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-simt": "explica como o chip anda em grupos de threads, e por que desvios diferentes dentro do grupo custam tempo"
+ },
+ "erros": [
+  "Achar que a GPU acelera qualquer código. Passos que dependem um do outro não se dividem.",
+  "Medir só o tempo da conta e esquecer o tempo de preparar e enviar os dados.",
+  "Confundir a API com a GPU: o Vulkan é software, a GPU é a peça."
+ ],
+ "comecar": "Pergunte quantos dados há e se a conta é a mesma para todos. Depois meça o tempo total, com o envio dos dados incluído.",
+ "desafio": {
+  "pergunta": "O mesmo jogo precisa somar os pontos de 4 jogadores ao fim de cada rodada. Vale mandar essa soma para a GPU?",
+  "resposta": "Não. São 4 números, uma vez por rodada. Preparar e enviar o pedido custaria mais que somar no processador principal. A GPU continua com os 2.073.600 pontos da tela."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

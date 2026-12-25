@@ -24,5 +24,27 @@
  "erros": [
   "Achar que a simulação aleatória é perfeita. Ela é uma estimativa, que melhora com mais partidas.",
   "Confundir UCT com uma regra de só escolher a jogada que venceu mais. Ela também pesa a exploração."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Vitórias por visita em cada jogada",
+   "unidade": "%",
+   "itens": [
+    [
+     "A, 120 visitas",
+     58
+    ],
+    [
+     "B, 90 visitas",
+     44
+    ],
+    [
+     "C, 90 visitas",
+     39
+    ]
+   ],
+   "nota": "Contas do exemplo: 70 em 120, 40 em 90 e 35 em 90, arredondadas. Números inventados."
+  }
  ]
 }

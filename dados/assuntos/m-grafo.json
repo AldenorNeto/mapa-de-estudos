@@ -6,13 +6,109 @@
  "lugar": "Fica dentro de Matemática discreta porque é a estrutura finita que descreve conexões entre elementos.",
  "patente": 3,
  "motivo": "Ajuda a modelar dependências e fluxos de agentes, com pouca teoria.",
- "frase": "Conjunto de nós ligados por arestas, base de rotas, redes e buscas em mapas.",
+ "padrao": true,
+ "frase": "Grafo é um conjunto de pontos ligados por linhas, usado para representar quem se conecta com quem e calcular caminhos.",
+ "problema": "Um entregador sai do depósito e escolhe o caminho que passa por menos ruas. Ele chega tarde, porque as ruas não têm o mesmo tamanho e o caminho com menos trechos era o mais longo.",
  "explicacao": [
-  "Um grafo é formado por nós e arestas que os ligam. Ele pode ser direcionado ou não, e ter pesos nas arestas quando há custo. Conectividade diz se há caminho entre dois nós, e árvores são grafos conectados sem ciclos.",
-  "Grafos bipartidos têm dois conjuntos de nós, sem arestas dentro de cada um. Os algoritmos clássicos são BFS, DFS, Dijkstra e Floyd-Warshall, que percorrem ou calculam caminhos.",
-  "Essas estruturas aparecem em redes, sistemas distribuídos, rotas e bancos de dados."
+  "Um grafo guarda duas coisas: os nós e as arestas. A aresta pode ter direção, como a rua de mão única, ou valer nos dois sentidos. Pode ter peso, como distância, tempo ou custo, ou não ter nenhum.",
+  "Com o desenho pronto, a pergunta define o algoritmo. BFS acha o caminho com menos arestas. DFS segue um ramo até o fim antes de voltar. Dijkstra acha o menor custo quando nenhum peso é negativo. Floyd-Warshall calcula o menor custo entre todos os pares.",
+  "Duas formas aparecem muito. A árvore é um grafo sem direção, conectado e sem ciclos: há um só caminho entre dois nós. O bipartido separa os nós em dois grupos, como pessoas e tarefas, e só liga um grupo ao outro.",
+  "A mesma ideia serve fora de mapas. Tarefas que dependem de outras formam um grafo, e o fluxo entre agentes de IA também. Se as dependências dão uma volta, nenhuma tarefa da volta consegue começar."
  ],
- "exemplo": "Um mapa de cidades em que cada estrada liga duas cidades é um grafo com pesos nas arestas, que são as distâncias.",
+ "exemplo": {
+  "cena": "O depósito e a loja são ligados por ruas de mão única, que passam pelo Centro e pela Ponte. Cada rua tem sua distância. Números inventados.",
+  "passos": [
+   "Cada lugar vira um nó, que é um ponto do grafo. Cada rua vira uma aresta, a linha entre dois pontos, com um peso: a distância.",
+   "Há três caminhos. Pela Ponte direto são 4 + 5 = 9 km. Pelo Centro direto são 1 + 8 = 9 km. Pelo Centro e pela Ponte são 1 + 2 + 5 = 8 km.",
+   "A busca em largura, chamada BFS, conta só trechos e escolhe um caminho de 2 ruas, com 9 km.",
+   "O algoritmo de Dijkstra soma os pesos e escolhe o caminho de 3 ruas, com 8 km, o mais curto."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Ruas de mão única do depósito à loja",
+   "nos": [
+    [
+     "dep",
+     "passo",
+     "Depósito",
+     "De onde o entregador sai."
+    ],
+    [
+     "centro",
+     "passo",
+     "Centro",
+     "Passagem com saída para a Ponte e para a Loja."
+    ],
+    [
+     "ponte",
+     "passo",
+     "Ponte",
+     "Passagem com saída para a Loja."
+    ],
+    [
+     "loja",
+     "fim",
+     "Loja",
+     "Destino da entrega. O menor caminho até ela tem 8 km."
+    ]
+   ],
+   "fileiras": [
+    [
+     "dep"
+    ],
+    [
+     "centro",
+     "ponte"
+    ],
+    [
+     "loja"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "dep",
+     "centro",
+     "Rua de 1 km até o Centro."
+    ],
+    [
+     "dep",
+     "ponte",
+     "Rua de 4 km direto até a Ponte."
+    ],
+    [
+     "centro",
+     "ponte",
+     "Rua de 2 km do Centro à Ponte."
+    ],
+    [
+     "centro",
+     "loja",
+     "Rua de 8 km do Centro à Loja."
+    ],
+    [
+     "ponte",
+     "loja",
+     "Rua de 5 km da Ponte à Loja."
+    ]
+   ],
+   "nota": "Distâncias inventadas. Menor caminho: 1 + 2 + 5 = 8 km."
+  }
+ ],
+ "partes": {
+  "m-mundop": "mostra como a forma das ligações muda a distância: poucos atalhos numa rede agrupada encurtam muito os caminhos"
+ },
+ "erros": [
+  "Achar que o caminho com menos arestas é o mais curto quando as arestas têm pesos diferentes.",
+  "Usar Dijkstra com peso negativo: o resultado pode sair errado.",
+  "Esquecer a direção da aresta e traçar um caminho na contramão."
+ ],
+ "comecar": "Escreva o que é nó, o que é aresta, se a aresta tem direção e o que o peso mede. Depois escreva a pergunta: existe caminho, qual tem menos trechos ou qual custa menos.",
+ "desafio": {
+  "pergunta": "Uma obra encurta a rua do Centro à Loja de 8 km para 6 km. Qual passa a ser o menor caminho, e contar só os trechos basta para achá-lo?",
+  "resposta": "Depósito, Centro e Loja, com 1 + 6 = 7 km, menos que os 8 km pela Ponte. Contar trechos não basta: há dois caminhos de 2 ruas, um com 7 km e outro com 9 km."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

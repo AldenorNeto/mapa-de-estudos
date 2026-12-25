@@ -6,12 +6,66 @@
  "lugar": "É a área da matemática que trata de coisas separadas e contáveis, em vez de valores contínuos.",
  "patente": 3,
  "motivo": "Dá a base de grafos e de contagem, usada dentro dos algoritmos e quase nunca sozinha.",
- "frase": "Matemática de coisas separadas e contáveis, como grafos e combinações.",
+ "padrao": true,
+ "frase": "Matemática discreta estuda coisas separadas e contáveis, como ligações, grupos e sequências de 0 e 1.",
+ "problema": "Uma estufa instala sensores que enviam leituras por rádio. Um deles não alcança a central, e um bit trocado faz a leitura de um sensor ser gravada como se fosse de outro.",
  "explicacao": [
-  "Matemática discreta trata de objetos separados, como inteiros, grafos e conjuntos finitos, em vez de valores contínuos. É a linguagem de algoritmos, porque computadores trabalham com passos contáveis.",
-  "Grafos modelam conexões, e combinatória conta possibilidades."
+  "As três perguntas da estufa tratam de coisas que se contam uma a uma. Não existe meio sensor, meio par de aparelhos nem meio bit. É esse o campo da matemática discreta, e por isso ela é a linguagem dos algoritmos.",
+  "Cada pergunta pede uma ferramenta. Saber se a leitura chega é um problema de grafo. Saber quantos testes fazer é combinatória. Saber se um erro passa despercebido usa a distância de Hamming, que conta as posições diferentes entre dois números.",
+  "As ferramentas se apoiam. O desenho diz quais ligações importam, a contagem diz se dá para conferir todas, e a distância protege o que trafega por elas."
  ],
- "exemplo": "Uma rede de cidades ligadas por estradas é um grafo, com cidades como nós e estradas como arestas.",
+ "exemplo": {
+  "cena": "A estufa tem 6 sensores e 1 central. Cada sensor manda o seu número junto com a leitura, e pode repassar a leitura de outro sensor.",
+  "passos": [
+   "A equipe desenha os aparelhos como pontos e os alcances de rádio como linhas. Um sensor sem nenhum caminho até a central aparece no desenho.",
+   "Antes de medir o rádio, conta os pares possíveis entre os 7 aparelhos: C(7, 2) = 21. Dá para testar todos.",
+   "Com números de 3 bits, um bit trocado transforma um sensor em outro: 000 vira 001, que também é usado.",
+   "A equipe passa a 4 bits, sempre com quantidade par de 1. Assim dois números válidos diferem em pelo menos 2 posições, e um bit trocado é percebido."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três perguntas da estufa",
+   "colunas": [
+    [
+     "A leitura chega?",
+     [
+      "grafo de aparelhos e alcances",
+      "procura um caminho até a central"
+     ]
+    ],
+    [
+     "Quantos testes?",
+     [
+      "combinatória",
+      "21 pares entre 7 aparelhos"
+     ]
+    ],
+    [
+     "O erro aparece?",
+     [
+      "distância de Hamming",
+      "mínimo de 2 entre números válidos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-grafo": "representa quem se liga com quem e permite calcular se há caminho e qual é o menor",
+  "m-comb": "conta os casos antes de testar, para saber se dá para conferir todos",
+  "m-hamm": "mede em quantas posições dois códigos diferem, e com isso se um erro será percebido"
+ },
+ "erros": [
+  "Tentar testar todos os casos sem contar antes quantos são.",
+  "Achar que perceber um erro é o mesmo que corrigir: com distância 2, só se sabe que houve erro."
+ ],
+ "comecar": "Liste o que se conta no seu problema e escreva a pergunta: há caminho, quantos casos existem ou em que dois códigos diferem.",
+ "desafio": {
+  "pergunta": "A estufa passa a ter 9 sensores. Os números de 4 bits com quantidade par de 1 ainda bastam?",
+  "resposta": "Não. Dos 16 números de 4 bits, só 8 têm quantidade par de 1, e há 9 sensores. Use 5 bits, que dão 16 números válidos e mantêm a distância mínima de 2."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

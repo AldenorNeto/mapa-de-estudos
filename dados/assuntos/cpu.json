@@ -6,12 +6,21 @@
  "lugar": "É um tipo de processador, o de uso geral.",
  "patente": 4,
  "motivo": "Conhecer núcleos e cache explica gargalos, mas poucas tarefas chegam a esse nível.",
- "frase": "Processador com poucos núcleos poderosos, bom em decisões e tarefas variadas.",
+ "padrao": true,
+ "frase": "CPU é o processador de uso geral, com poucos núcleos poderosos, bom em tarefas variadas e cheias de decisões.",
  "explicacao": [
-  "A CPU tem poucos núcleos muito poderosos, otimizados para controle, branching, baixa latência e execução geral. É ela que decide o fluxo do programa e prepara o trabalho para os outros componentes.",
-  "Trabalho com muitos desvios e pouca paralelização vai melhor na CPU do que na GPU."
+  "Cada núcleo executa a própria sequência de instruções e é feito para terminá-la logo, o que se chama baixa latência. Para não esperar, a CPU tenta adivinhar o caminho de cada decisão e guarda dados usados há pouco no cache, uma memória pequena e rápida.",
+  "Por isso ela conduz o programa e prepara o trabalho dos outros componentes. Ganha da GPU quando há muitos desvios e pouco que fazer ao mesmo tempo."
  ],
- "exemplo": "Um laço cheio de decisões roda melhor na CPU do que na GPU.",
+ "exemplo": "Um programa fecha o extrato de uma conta, lançamento por lançamento. A tarifa de cada um depende do saldo anterior. Os passos formam uma fila, e um núcleo rápido resolve.",
+ "erros": [
+  "Achar que mais núcleos aceleram um programa que só faz um passo de cada vez.",
+  "Comparar processadores só pelo número de núcleos, sem olhar a velocidade de cada um e o cache."
+ ],
+ "desafio": {
+  "pergunta": "Esse programa leva muito tempo numa única conta. Trocar uma CPU de 8 núcleos por uma de 16, com núcleos iguais, resolve?",
+  "resposta": "Não. Cada lançamento espera o anterior, então só um núcleo trabalha nessa conta. Melhore o código ou use um núcleo mais rápido. Mais núcleos ajudariam a fechar várias contas ao mesmo tempo."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

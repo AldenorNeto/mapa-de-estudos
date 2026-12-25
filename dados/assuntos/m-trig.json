@@ -6,12 +6,22 @@
  "lugar": "É uma área da matemática, que estuda ângulos e as funções ligadas a eles.",
  "patente": 2,
  "motivo": "É usada em gráficos e jogos, fora do foco.",
- "frase": "Relações entre ângulos e lados, base para descrever círculos, ondas e rotações.",
+ "padrao": true,
+ "frase": "Trigonometria relaciona ângulos com distâncias, e por isso descreve direções, círculos, ondas e rotações.",
  "explicacao": [
-  "Trigonometria estuda as relações entre ângulos e lados de triângulos. No círculo unitário, o cosseno é a coordenada horizontal de um ponto e o seno é a vertical, quando o ângulo é medido em radianos.",
-  "Radianos medem ângulo pelo comprimento do arco: uma volta completa vale 2 pi radianos, ou 360 graus. Essas funções são periódicas, o que as torna úteis para ondas, sinais e movimentos circulares em jogos."
+  "Num triângulo retângulo, seno e cosseno comparam cada um dos lados menores com o maior. O círculo estende isso a qualquer ângulo.",
+  "Num círculo de raio 1, o ponto no ângulo dado tem o cosseno como posição horizontal e o seno como posição vertical. Para um comprimento qualquer, multiplique os dois por ele.",
+  "Radiano mede o ângulo pelo arco percorrido no círculo de raio 1. Uma volta vale 2 pi radianos, ou 360 graus. Depois de uma volta os valores se repetem, o que serve para ondas e movimentos circulares."
  ],
- "exemplo": "Um vetor de comprimento 10 que forma 60 graus com o eixo x tem componente horizontal 10 * cos(60 graus), que vale 5.",
+ "exemplo": "Um personagem anda 10 unidades a 60 graus do eixo horizontal. Ele avança 10 * cos(60 graus) = 5 para o lado e 10 * sen(60 graus), cerca de 8,66, para cima.",
+ "erros": [
+  "Passar graus a uma função que espera radianos, como é comum nas bibliotecas de programação.",
+  "Trocar seno por cosseno: o personagem anda para cima quando devia andar para o lado."
+ ],
+ "desafio": {
+  "pergunta": "O código chama cos(60) numa função que usa radianos e o personagem vai para trás, com -9,52 no lado. O que corrigir?",
+  "resposta": "Converta antes: 60 graus vezes pi, dividido por 180, dá cerca de 1,047 radiano. Com ele, 10 * cos devolve 5."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

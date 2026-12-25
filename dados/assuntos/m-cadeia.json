@@ -6,17 +6,49 @@
  "lugar": "É uma regra para calcular derivadas, no caso de funções compostas.",
  "patente": 3,
  "motivo": "Explica o backpropagation. Só interessa a quem quer ir fundo.",
- "frase": "Regra que decompõe a derivada de uma composição em um produto de derivadas.",
+ "frase": "Regra da cadeia é a forma de derivar uma conta feita em etapas, multiplicando a derivada de cada etapa.",
  "explicacao": [
-  "A regra da cadeia trata da derivada de uma função composta. Se z = f(y(x)), então dz/dx = (df/dy) * (dy/dx). A derivada da composição é o produto das derivadas de cada etapa.",
-  "Com várias variáveis intermediárias, cada caminho de dependência contribui com um produto, e os caminhos se somam. Esse é o princípio que conecta derivadas parciais e totais.",
-  "Ele é a base do backpropagation, o método que calcula o gradiente de um erro em relação a cada peso de uma rede neural."
+  "Se z depende de y e y depende de x, então dz/dx = (dz/dy)(dy/dx). Cada fator diz quanto uma etapa amplia a mudança que recebe da anterior.",
+  "Quando há vários caminhos até o resultado, multiplica-se ao longo de cada um e somam-se os produtos, como na derivada total.",
+  "O backpropagation, método que calcula o gradiente do erro em cada peso de uma rede neural, aplica essa regra de trás para a frente."
  ],
- "exemplo": "Com y = t^2 e z = y^3, dz/dt = 3y^2 * 2t, que vale 6t^5 ao substituir y.",
+ "exemplo": "Um peso w = 3 gera a saída y = 2w + 1 = 7. O erro é (y - 10)² = 9. Aqui de/dy = 2(y - 10) = -6 e dy/dw = 2, então de/dw = -12: aumentar w reduz o erro.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    18
   ]
- }
+ },
+ "erros": [
+  "Somar as derivadas de etapas em sequência. Em sequência multiplica-se, e só caminhos paralelos se somam.",
+  "Calcular a derivada de fora no ponto x, e não no valor que sai da etapa de dentro."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do peso ao erro",
+   "passos": [
+    [
+     "dado",
+     "Peso w = 3",
+     "dy/dw = 2"
+    ],
+    [
+     "passo",
+     "Saída y = 7",
+     "de/dy = -6"
+    ],
+    [
+     "fim",
+     "Erro 9",
+     "de/dw = -6 vezes 2 = -12"
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "Na mesma conta, com w = 3 e y = 7, o alvo passa de 10 para 5. O peso deve subir ou descer?",
+  "resposta": "Descer. Agora de/dy = 2(7 - 5) = 4 e de/dw = 4 vezes 2 = 8. A derivada positiva diz que aumentar w aumentaria o erro."
+ },
+ "padrao": true
 }

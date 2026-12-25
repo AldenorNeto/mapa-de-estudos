@@ -6,12 +6,44 @@
  "lugar": "É a parte da matemática discreta que conta possibilidades.",
  "patente": 2,
  "motivo": "Ajuda a perceber quando testar todas as combinações ficou inviável.",
- "frase": "Contagem de arranjos, permutações e escolhas, que mede possibilidades.",
+ "padrao": true,
+ "frase": "Combinatória conta quantas possibilidades existem sem precisar listar uma por uma.",
  "explicacao": [
-  "Combinatória conta possibilidades sem listar todas. Uma permutação é uma ordem de n elementos, e há n! delas. Um coeficiente binomial C(n, k) conta quantas formas existem de escolher k elementos entre n, sem importar a ordem.",
-  "Ferramentas como o princípio da casa dos pombos e a inclusão-exclusão permitem provar que algo existe ou calcular quantos casos se sobrepõem. Com isso, dá para estimar o custo de buscas exaustivas."
+  "A primeira pergunta é se a ordem importa. Permutação é uma ordem de n itens, e há n! delas: n vezes n menos 1, até chegar a 1. Combinação é um grupo de k itens entre n, sem ordem, contado por C(n, k).",
+  "Essa conta mostra se dá para testar tudo. Há ainda duas ferramentas. A casa dos pombos diz que 13 pessoas em 12 meses obrigam duas no mesmo mês. A inclusão-exclusão soma grupos e desconta o que foi contado duas vezes."
  ],
- "exemplo": "Com três letras A, B e C, há 3! = 6 ordens diferentes. Escolher 2 entre 5 dá C(5, 2) = 10 grupos.",
+ "exemplo": "Um programa testa todas as ordens de entrega: 5 paradas dão 120, 10 dão 3.628.800 e 15 passam de 1,3 trilhão. A 1 milhão por segundo, 15 paradas levam uns 15 dias.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A ordem importa?",
+   "colunas": [
+    [
+     "Sim: permutação",
+     [
+      "rota com 5 paradas",
+      "5! = 5 x 4 x 3 x 2 x 1 = 120"
+     ]
+    ],
+    [
+     "Não: combinação",
+     [
+      "escolher 2 paradas entre 5",
+      "C(5, 2) = 10 grupos"
+     ]
+    ]
+   ],
+   "nota": "O ritmo de 1 milhão de ordens por segundo é inventado."
+  }
+ ],
+ "erros": [
+  "Usar permutação quando a ordem não importa, e contar o mesmo grupo várias vezes.",
+  "Achar que uma máquina 10 vezes mais rápida resolve um número de casos que cresce como n!."
+ ],
+ "desafio": {
+  "pergunta": "Com 10 paradas, são 3.628.800 ordens. A 1 milhão por segundo, ainda vale testar todas?",
+  "resposta": "Vale: 3.628.800 dividido por 1.000.000 dá uns 3,6 segundos. Com 15 paradas já não vale, e é melhor um método que não teste tudo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,79 @@
  "lugar": "É uma área da matemática, a que estuda decisões estratégicas. Não trata de desenvolver jogos.",
  "patente": 2,
  "motivo": "É boa para pensar em agentes que competem, mas bem teórica.",
- "frase": "Estudo de decisões em que o resultado depende também dos outros.",
+ "padrao": true,
+ "frase": "Teoria dos jogos estuda decisões em que o que você ganha depende também do que os outros escolhem.",
+ "problema": "Uma padaria dá desconto para vender mais que a vizinha. A vizinha faz o mesmo, e as duas passam a lucrar menos do que antes. A conta feita olhando só para si deu errado.",
  "explicacao": [
-  "A teoria dos jogos analisa situações em que cada participante escolhe pensando no que os outros vão fazer. Vale para jogos de tabuleiro, leilões, economia e biologia.",
-  "Nas suas anotações ela aparece de duas formas: escolher a melhor jogada contra um adversário e acompanhar como estratégias crescem em uma população."
+  "Um jogo, aqui, tem jogadores, escolhas e um ganho para cada combinação. Não precisa ser brincadeira: preço, leilão e disputa entre espécies cabem nesse molde.",
+  "Quando ninguém ganha mudando sozinho de escolha, há um equilíbrio de Nash. Desconto contra desconto é um. Ele é estável, mas pode ser ruim para todos, como mostra o lucro de 6 contra 10.",
+  "A ferramenta muda com a situação. No xadrez, o ganho de um é a perda do outro, e o minimax supõe o pior. Quando a árvore de jogadas é grande demais, a busca Monte Carlo simula partidas. Em populações, a dinâmica replicadora acompanha qual estratégia se espalha.",
+  "As padarias não são o caso do minimax, porque as duas podem ganhar ou perder juntas. Antes de escolher o método, veja se o interesse do outro é de fato o contrário do seu."
  ],
- "exemplo": "No par ou ímpar, não existe uma escolha boa sem considerar a do adversário.",
+ "exemplo": {
+  "cena": "Duas padarias da mesma rua escolhem, sem combinar, manter o preço ou dar desconto. O lucro por dia de cada uma depende das duas escolhas. Números inventados.",
+  "passos": [
+   "Se as duas mantêm o preço, cada uma lucra 10. Se as duas dão desconto, cada uma lucra 6.",
+   "Se só uma dá desconto, ela lucra 14 e a outra fica com 4.",
+   "A dona pensa nos dois casos. Se a rival mantém, o desconto rende 14 em vez de 10. Se a rival baixa, rende 6 em vez de 4.",
+   "O desconto parece melhor em qualquer caso. A rival pensa igual, e as duas terminam com 6, menos que os 10 que tinham à mão."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Seu lucro em cada combinação",
+   "linhas": [
+    "Você mantém",
+    "Você dá desconto"
+   ],
+   "colunas": [
+    "Rival mantém",
+    "Rival dá desconto"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Lucro 10",
+      "a rival também ganha 10"
+     ],
+     [
+      "erro",
+      "Lucro 4",
+      "a rival ganha 14"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Lucro 14",
+      "a rival fica com 4"
+     ],
+     [
+      "erro",
+      "Lucro 6",
+      "a rival também ganha 6"
+     ]
+    ]
+   ],
+   "nota": "Lucros inventados. Em cada coluna, a linha do desconto rende mais para você."
+  }
+ ],
+ "partes": {
+  "m-minimax": "escolhe a jogada quando o adversário quer o contrário de você e dá para calcular a árvore de respostas",
+  "m-repl": "sai da decisão de um jogador e mostra como uma estratégia se espalha ou encolhe numa população",
+  "a-mcts": "escolhe jogadas por simulação quando a árvore é grande demais para calcular por inteiro"
+ },
+ "erros": [
+  "Decidir como se os outros não fossem reagir à sua escolha.",
+  "Achar que equilíbrio é o melhor resultado: ele só diz que ninguém ganha mudando sozinho."
+ ],
+ "comecar": "Monte a tabela: quem decide, quais escolhas cada um tem e quanto cada um ganha em cada combinação. Depois pergunte o que o outro faria no seu lugar.",
+ "desafio": {
+  "pergunta": "Se só uma padaria dá desconto, ela agora lucra 9 em vez de 14. O resto não muda. Ainda compensa baixar o preço em qualquer caso?",
+  "resposta": "Não. Se a rival mantém, ficar no preço rende 10 contra 9. Se ela baixa, o desconto rende 6 contra 4. Agora o melhor é acompanhar a rival, e há dois equilíbrios: as duas mantêm ou as duas baixam."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

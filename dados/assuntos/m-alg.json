@@ -6,13 +6,22 @@
  "lugar": "É a área da matemática que estuda vetores, matrizes e as transformações entre eles.",
  "patente": 3,
  "motivo": "É a linguagem dos embeddings. Basta entender vetor e semelhança.",
- "frase": "Vetores, matrizes e transformações lineares, a linguagem de gráficos e aprendizado.",
+ "frase": "Álgebra linear estuda vetores, matrizes e as transformações lineares entre eles, a linguagem dos gráficos 3D e do aprendizado de máquina.",
  "explicacao": [
-  "Álgebra linear estuda vetores, matrizes e transformações lineares. Uma transformação linear leva vetores a vetores e preserva somas e multiplicações por escalar. Ela pode ser representada por uma matriz, o que permite calcular muitas transformações de uma vez.",
-  "Os conceitos de espaço vetorial, base e transformação formam a estrutura do tema. A partir deles aparecem composição de transformações, autovalores, autovetores e decomposição SVD, que reduzem dados às suas direções mais importantes.",
-  "Na computação, essas ideias aparecem em gráficos 3D, processamento de imagens, análise de componentes principais (PCA), redes neurais e sistemas de recomendação."
+  "Um vetor guarda vários números como um objeto só, que se pode somar e multiplicar por um número. Uma matriz leva um vetor a outro, aqui de produtos a ingredientes.",
+  "A transformação é linear porque preserva somas e múltiplos: dobrar o pedido dobra os ingredientes, e juntar dois pedidos soma os consumos. É essa regra que permite representá-la por uma matriz.",
+  "Transformações se encadeiam. Os preços levam ingredientes a reais, e compostos com as receitas dão o custo por unidade: 5,50 por bolo e 3,50 por pão. A conta 10 vezes 5,50 mais 20 vezes 3,50 também dá 125.",
+  "A mesma estrutura gira modelos 3D, filtra imagens e calcula camadas de redes neurais. Com autovalores e SVD, ela também resume dados em poucas direções."
  ],
- "exemplo": "Uma imagem de 100 por 100 pixels vira uma matriz de 100 linhas e 100 colunas, e um filtro é uma transformação linear aplicada a ela.",
+ "exemplo": {
+  "cena": "Cada bolo leva 0,3 kg de farinha e 4 ovos. Cada pão leva 0,5 kg de farinha e 1 ovo. O pedido do dia é de 10 bolos e 20 pães.",
+  "passos": [
+   "O pedido vira um vetor, uma lista ordenada de números: (10, 20).",
+   "As receitas viram uma matriz: a linha da farinha é (0,3; 0,5) e a linha dos ovos é (4, 1).",
+   "A matriz vezes o pedido dá (13, 60): são 13 kg de farinha e 60 ovos.",
+   "Com farinha a 5 reais o quilo e ovo a 1 real, o dia custa 13 vezes 5 mais 60, ou seja, 125 reais."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +29,54 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Uma padaria recebe pedidos de vários produtos e calcula à mão quanta farinha e quantos ovos separar. Cada produto novo vira mais contas soltas na planilha, e um ingrediente esquecido só aparece no meio da produção.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do pedido ao custo",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "10 bolos e 20 pães"
+    ],
+    [
+     "passo",
+     "Matriz de receitas",
+     "converte produtos em ingredientes"
+    ],
+    [
+     "dado",
+     "Ingredientes",
+     "13 kg de farinha e 60 ovos"
+    ],
+    [
+     "passo",
+     "Preços",
+     "5 reais o quilo, 1 real o ovo"
+    ],
+    [
+     "fim",
+     "Custo",
+     "125 reais"
+    ]
+   ],
+   "nota": "Quantidades e preços inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "m-vet": "guardam o pedido e os ingredientes como listas que se somam e se comparam",
+  "m-matriz": "guardam as receitas como a regra que leva um vetor a outro"
+ },
+ "erros": [
+  "Trocar a ordem das coordenadas entre o vetor e as colunas da matriz. A conta roda e dá errado.",
+  "Chamar de linear uma conta com parcela fixa, como taxa mais preço por unidade."
+ ],
+ "comecar": "Pegue um cálculo repetido de uma planilha e escreva as entradas como vetor, os coeficientes como matriz e confira uma linha à mão.",
+ "desafio": {
+  "pergunta": "O custo do dia passa a incluir 20 reais fixos de gás, somados aos 125. Dobrar o pedido agora dobra o custo?",
+  "resposta": "Não. O pedido dobrado custa 250 mais 20, ou 270, e não 290. A parcela fixa quebra a linearidade: calcule os ingredientes com a matriz e some o gás à parte."
+ },
+ "padrao": true
 }

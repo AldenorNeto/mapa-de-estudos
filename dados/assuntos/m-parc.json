@@ -6,16 +6,25 @@
  "lugar": "Fica dentro de Derivada porque é uma derivada aplicada a funções de mais de uma variável.",
  "patente": 2,
  "motivo": "É passo para entender gradiente, e a noção basta.",
- "frase": "Variação de uma função em relação a uma variável, mantendo as outras fixas.",
+ "frase": "Derivada parcial é a taxa com que uma função de várias variáveis muda quando só uma delas varia e as outras ficam fixas.",
  "explicacao": [
-  "Quando uma função depende de várias variáveis, a derivada parcial mede o efeito de apenas uma delas. A regra prática é derivar como de costume, congelando as outras variáveis. O símbolo usado é um d arredondado, como em df/dx.",
-  "Geometricamente, a derivada parcial é a inclinação da superfície na direção de um eixo. Ela é a peça que o cálculo de gradientes reúne em um vetor, com uma componente para cada variável."
+  "Para calcular, derive como de costume, tratando as outras variáveis como números constantes. Escreve-se ∂f/∂x, com um d arredondado, para não confundir com df/dx, a derivada total.",
+  "Em uma função de duas variáveis, a parcial é a inclinação da superfície na direção de um eixo. O gradiente reúne essas derivadas num vetor, uma para cada variável."
  ],
- "exemplo": "Para f(x, y) = x^2 * y, a derivada parcial em relação a x é 2xy e em relação a y é x^2.",
+ "exemplo": "Um resistor dissipa P = R vezes I ao quadrado. Com R = 10 ohms e I = 3 A, são 90 W. A parcial em I é 2RI = 60 W por ampere. A parcial em R é I ao quadrado = 9 W por ohm.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    18
   ]
- }
+ },
+ "erros": [
+  "Derivar também a variável que devia ficar congelada.",
+  "Comparar parciais sem olhar as unidades e o tamanho do ajuste que dá para fazer em cada variável."
+ ],
+ "desafio": {
+  "pergunta": "Para o resistor de 10 ohms com 3 A esquentar menos, há duas opções: baixar 0,1 A na corrente ou 0,5 ohm na resistência. Qual reduz mais a potência?",
+  "resposta": "A corrente. A estimativa é 60 vezes 0,1 = 6 W, contra 9 vezes 0,5 = 4,5 W. A conta exata dá 5,9 W e 4,5 W."
+ },
+ "padrao": true
 }

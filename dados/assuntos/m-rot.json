@@ -6,13 +6,13 @@
  "lugar": "É um tipo de matriz: a que gira pontos sem mudar o tamanho deles.",
  "patente": 2,
  "motivo": "Só aparece ao girar objetos em 3D, e a biblioteca gráfica monta a matriz.",
- "frase": "Matriz que gira pontos em torno de um eixo, usada para girar objetos em 3D.",
+ "frase": "Matriz de rotação é a matriz que gira pontos em torno de um eixo sem mudar o tamanho do objeto, usada para girar modelos em 3D.",
  "explicacao": [
-  "Uma rotação 3D é uma matriz 3 por 3 que gira todos os pontos de um objeto em torno de um eixo, geralmente X, Y ou Z. Cada eixo tem sua própria matriz, e o eixo fixo não se move.",
-  "A rotação em torno de Z, por exemplo, mantém a coordenada z e mistura x e y pelo cosseno e pelo seno do ângulo. Rotações combinadas são obtidas multiplicando as matrizes, e a ordem da multiplicação muda o resultado final.",
-  "No jogo, essa matriz é aplicada a cada vértice de um modelo antes da projeção na tela."
+  "Uma rotação 3D é uma matriz 3 por 3 aplicada às coordenadas de cada ponto. Cada eixo tem sua matriz, e os pontos sobre ele não se movem.",
+  "Girar em torno de Z mantém z e mistura x e y pelo cosseno e pelo seno do ângulo. Em 90 graus, o ponto (x, y, z) vira (menos y, x, z).",
+  "Giros se combinam multiplicando matrizes, e a ordem muda o resultado. No jogo, a matriz final move cada vértice antes da projeção na tela."
  ],
- "exemplo": "Girar o ponto (1, 0, 0) noventa graus em torno do eixo Z resulta em (0, 1, 0).",
+ "exemplo": "A ponta da espada de um personagem está em (2, 0, 1). Um giro de 90 graus em torno de Z a leva para (0, 2, 1): a altura continua 1.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Achar que a ordem de dois giros não importa. Em eixos diferentes, ela muda onde o ponto termina.",
+  "Passar o ângulo em graus para uma função de seno que espera radianos."
+ ],
+ "desafio": {
+  "pergunta": "A ponta em (2, 0, 1) gira 90 graus em Z e depois 90 graus em X, que leva (x, y, z) a (x, menos z, y). Trocar a ordem dá no mesmo?",
+  "resposta": "Não. Z e depois X passa por (0, 2, 1) e termina em (0, -1, 2). X primeiro passa por (2, -1, 0) e termina em (1, 2, 0). A animação precisa fixar uma ordem."
+ },
+ "padrao": true
 }
