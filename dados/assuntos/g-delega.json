@@ -16,7 +16,7 @@
   "Tarefa pequena e clara costuma sair bem. Tarefa grande, vaga ou que mexe em muitas partes ao mesmo tempo tende a sair com erros espalhados. Divida antes de pedir.",
   "O último passo é a conferência. Quem delegou roda os testes, lê a mudança e confere se ela faz o que o pedido dizia. Sem esse passo, a delegação só empurra o problema para frente."
  ],
- "exemplo": "Pedido ruim: arrume o cadastro. Pedido bom: na tela de cadastro, o campo de telefone aceita só números e mostra erro quando passa de onze dígitos. Depois rode os testes de cadastro e leia a mudança antes de aceitar.",
+ "exemplo": "Pedido ruim: arrume o cadastro. Pedido bom: na tela de cadastro, o campo de telefone aceita só números e mostra erro quando passa de onze dígitos. Ao terminar, rode os testes de cadastro. Antes de aceitar, quem pediu lê a mudança.",
  "erros": [
   "Pedir algo vago, como melhore o sistema, e esperar uma solução boa.",
   "Não informar as regras do projeto, e o agente cria um padrão próprio.",
