@@ -3,15 +3,50 @@
  "nome": "MVCC",
  "pai": "mec",
  "ordem": 2,
- "lugar": "É um dos mecanismos de controle de concorrência, o que guarda versões para ninguém esperar.",
+ "lugar": "É um dos mecanismos de controle de concorrência, o que guarda versões para que quem lê não espere quem grava.",
  "patente": 6,
  "motivo": "Explica como vários bancos conhecidos deixam ler e gravar ao mesmo tempo.",
- "frase": "Manter várias versões do dado para leitores não esperarem escritores.",
+ "padrao": true,
+ "frase": "MVCC é a técnica em que o banco guarda várias versões de uma linha, para que quem lê não precise esperar quem está gravando.",
  "explicacao": [
-  "MVCC, ou Multi-Version Concurrency Control, guarda versões diferentes de uma mesma linha. Quando um escritor altera um dado, o valor anterior continua disponível para quem começou antes. Assim o leitor recebe uma versão consistente sem disputar o lock com o escritor.",
-  "A frase usual é que leitores não bloqueiam escritores e vice-versa, e ela é uma simplificação, porque ainda existem locks em algumas situações. A regra de qual versão cada consulta enxerga é o snapshot. Bancos como PostgreSQL, Oracle e SQL Server implementam o MVCC de formas diferentes, então o comportamento precisa ser conferido em cada um."
+  "A sigla vem de Multi-Version Concurrency Control, controle de concorrência por várias versões. Quem grava cria uma versão nova, e a anterior continua disponível. Cada leitura enxerga a versão definida pelo seu snapshot, a foto do que estava confirmado num certo momento.",
+  "Leitores não bloqueiam escritores, e vice-versa, mas isso é uma simplificação. Duas gravações na mesma linha ainda esperam uma pela outra, e mudanças na tabela podem travar.",
+  "As versões antigas ocupam espaço até serem limpas. PostgreSQL, Oracle e SQL Server implementam de formas diferentes, então confira cada um."
  ],
- "exemplo": "Enquanto uma transação atualiza o saldo para 500, uma leitora ainda enxerga a versão 100 e recebe um resultado consistente sem esperar.",
+ "exemplo": "A conta 7 tem 100. Uma transação grava 500 e ainda não confirmou. O relatório lê a conta nesse instante, recebe 100 e segue sem esperar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O relatório lê a conta 7 de novo, depois do COMMIT",
+   "colunas": [
+    [
+     "READ COMMITTED",
+     [
+      "1ª leitura: 100",
+      "foto nova a cada comando",
+      "2ª leitura: 500"
+     ]
+    ],
+    [
+     "REPEATABLE READ",
+     [
+      "1ª leitura: 100",
+      "uma foto para a transação toda",
+      "2ª leitura: 100"
+     ]
+    ]
+   ],
+   "nota": "Comportamento do PostgreSQL. Outros bancos podem diferir."
+  }
+ ],
+ "erros": [
+  "Achar que MVCC impede que uma gravação apague a outra: isso depende do nível de isolamento e do código.",
+  "Deixar uma transação aberta por horas e impedir a limpeza das versões antigas."
+ ],
+ "desafio": {
+  "pergunta": "O relatório da conta 7 soma vários totais em comandos separados, e todos precisam refletir o mesmo instante. Que nível usar no PostgreSQL?",
+  "resposta": "REPEATABLE READ. A foto vale para a transação inteira, e o depósito confirmado no meio não aparece. Com READ COMMITTED, cada comando poderia ver um estado diferente."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

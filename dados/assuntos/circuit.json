@@ -6,12 +6,79 @@
  "lugar": "É uma forma de contenção, aplicada nas chamadas a uma dependência.",
  "patente": 7,
  "motivo": "É a contenção mais usada na prática e serve também para chamadas a modelos de IA.",
- "frase": "Para de chamar uma dependência que provavelmente falha.",
+ "padrao": true,
+ "frase": "Circuit breaker é um disjuntor que para de chamar uma dependência que está falhando e testa depois se ela voltou.",
  "explicacao": [
-  "Circuit breaker observa falhas e latência de uma dependência e, quando o número de erros passa de um limite, abre o circuito. Com o circuito aberto, as chamadas falham rápido ou usam um fallback, sem consumir recursos do chamador.",
-  "O modelo tem três estados. Fechado é o normal. Aberto é a falha rápida, mantida durante um cooldown. Meio-aberto deixa passar poucas chamadas de teste, que decidem se o circuito volta a fechar. A consequência é que a dependência ganha tempo para se recuperar, sem receber um tráfego que provavelmente falharia."
+  "Ele conta erros e lentidão nas chamadas. Fechado é o normal: tudo passa. Se as falhas passam de um limite, ele abre, e as chamadas falham na hora ou usam um fallback, uma resposta reserva.",
+  "Assim quem chama não prende recursos, e a dependência ganha tempo para se recuperar. Depois de uma pausa, o circuito fica meio aberto e deixa passar poucas chamadas de teste. Se dão certo, ele fecha. Se falham, abre de novo."
  ],
- "exemplo": "Após uma sequência de erros no serviço de pagamento, o circuito abre por 30 segundos e as novas compras recebem resposta rápida de indisponibilidade.",
+ "exemplo": "Numa loja, o cálculo de frete começa a falhar. Com 10 erros em 20 chamadas, o circuito abre por 30 segundos e a tela mostra um frete estimado. Depois, 3 chamadas de teste decidem.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Os três estados no cálculo de frete",
+   "nos": [
+    [
+     "f",
+     "passo",
+     "Fechado",
+     "As chamadas vão ao serviço de frete e as falhas são contadas."
+    ],
+    [
+     "a",
+     "decisao",
+     "Aberto",
+     "Nada vai ao serviço. A loja mostra o frete estimado."
+    ],
+    [
+     "m",
+     "passo",
+     "Meio aberto",
+     "Só 3 chamadas de teste vão ao serviço."
+    ]
+   ],
+   "fileiras": [
+    [
+     "f"
+    ],
+    [
+     "a",
+     "m"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "f",
+     "a",
+     "Foram 10 erros em 20 chamadas: o circuito abre."
+    ],
+    [
+     "a",
+     "m",
+     "Passados 30 segundos, ele libera os testes."
+    ],
+    [
+     "m",
+     "f",
+     "Os 3 testes dão certo: ele fecha."
+    ],
+    [
+     "m",
+     "a",
+     "Um teste falha: ele abre de novo."
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Criar o circuito sem decidir o que o usuário recebe enquanto ele está aberto.",
+  "Confundir com retry: repetir insiste na chamada, o circuito para de fazê-la."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de frete não dá erro, mas passa a responder em 20 segundos. Um circuito que só conta erros abre?",
+  "resposta": "Não, porque para ele nada falhou. Ponha um prazo curto na chamada e conte o estouro como falha. Assim o circuito abre e a loja mostra o frete estimado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

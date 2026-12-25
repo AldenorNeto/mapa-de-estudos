@@ -6,12 +6,123 @@
  "lugar": "É uma técnica de sistemas distribuídos: manter cópias em vários nós. Consistência é a consequência a administrar, não o assunto maior.",
  "patente": 7,
  "motivo": "Ter cópias dá disponibilidade, mas cria atraso e divergência que alguém precisa saber tratar.",
- "frase": "Manter cópias do dado em mais de um nó.",
+ "padrao": true,
+ "frase": "Replicação é manter cópias do mesmo dado em máquinas diferentes, para continuar atendendo e não perder informação quando uma delas falha.",
+ "problema": "Uma escola guarda as notas num único servidor. Numa sexta, o disco dele quebra. O sistema sai do ar e tudo o que foi lançado desde a última cópia de segurança se perde.",
  "explicacao": [
-  "Replicação é manter cópias do mesmo dado em nós diferentes para ganhar disponibilidade e durabilidade. A cópia pode ser síncrona, quando a escrita só é confirmada após as réplicas gravarem, ou assíncrona, quando a réplica é atualizada depois.",
-  "Os modelos mais comuns são leader-follower, em que um líder aceita escritas e seguidores copiam, multi-leader, em que mais de um nó aceita escrita, e quorum, em que uma leitura ou escrita precisa de uma maioria de réplicas. A consequência prática é que cada modelo muda o que acontece quando um nó cai e quanto tempo as cópias levam para convergir."
+  "Na cópia síncrona, a escrita só é confirmada depois que a réplica grava. É o caso de R1: espera um pouco mais e não perde a nota se o líder quebrar. Na assíncrona, como em R2, ninguém espera, mas o que ainda não chegou pode se perder.",
+  "No modelo da escola, líder e seguidores, só um nó aceita escritas. No multi-líder, vários aceitam, e é preciso uma regra para quando dois mudam o mesmo dado. No quorum, leitura e escrita precisam da resposta de um número mínimo de réplicas, muitas vezes a maioria.",
+  "Cópias atrasadas podem mostrar dado antigo. Isso é assunto da consistência. Quando elas ficam diferentes, um processo de reparo compara e acerta os dados."
  ],
- "exemplo": "Um banco com um líder e duas réplicas confirma a escrita quando o líder e uma réplica a gravam, e a outra réplica recebe depois.",
+ "exemplo": {
+  "cena": "A escola passa a ter três servidores: o líder, que recebe as notas, a cópia R1, no mesmo prédio, e a cópia R2, em outra cidade. Tempos inventados para o exemplo.",
+  "passos": [
+   "A professora lança a nota 8 de um aluno. O líder grava em 5 milissegundos.",
+   "O líder envia a nota a R1, que confirma 2 milissegundos depois. Só então a professora vê \"salvo\".",
+   "R2 fica longe e recebe a nota depois, sem que ninguém espere por ela.",
+   "O disco do líder quebra. R1 já tem a nota 8 e é promovida a novo líder."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto a professora espera pelo \"salvo\"",
+   "unidade": " ms",
+   "max": 205,
+   "itens": [
+    [
+     "Só o líder",
+     5
+    ],
+    [
+     "Líder e R1",
+     7
+    ],
+    [
+     "Líder e R2",
+     205
+    ]
+   ],
+   "nota": "Números inventados. O líder leva 5 ms; R1 responde em mais 2 ms e R2 em mais 200 ms."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "Para onde vai a nota",
+   "nos": [
+    [
+     "prof",
+     "pessoa",
+     "Professora",
+     "Lança a nota e espera o \"salvo\"."
+    ],
+    [
+     "lider",
+     "passo",
+     "Líder",
+     "Recebe todas as escritas e as repassa."
+    ],
+    [
+     "r1",
+     "dado",
+     "Cópia R1",
+     "No mesmo prédio. É esperada antes de confirmar."
+    ],
+    [
+     "r2",
+     "dado",
+     "Cópia R2",
+     "Em outra cidade. Recebe depois."
+    ]
+   ],
+   "fileiras": [
+    [
+     "prof"
+    ],
+    [
+     "lider"
+    ],
+    [
+     "r1",
+     "r2"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "prof",
+     "lider",
+     "Lança a nota 8."
+    ],
+    [
+     "lider",
+     "r1",
+     "Envia a nota e espera a confirmação."
+    ],
+    [
+     "lider",
+     "prof",
+     "Depois de R1 confirmar, responde \"salvo\"."
+    ],
+    [
+     "lider",
+     "r2",
+     "Envia a nota sem esperar."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "antient": "o conserto periódico que compara as réplicas e copia o que falta até elas ficarem iguais"
+ },
+ "erros": [
+  "Tratar réplica como cópia de segurança: uma nota apagada por engano é apagada nas cópias também.",
+  "Supor que a leitura numa cópia assíncrona já mostra a última escrita.",
+  "Nunca testar a troca de líder e descobrir na falha que ninguém sabe fazê-la."
+ ],
+ "comecar": "Para cada dado, escreva quanto se pode perder numa queda e quanto a escrita pode demorar. Essas duas respostas dizem quais cópias precisam ser síncronas.",
+ "desafio": {
+  "pergunta": "A cópia R1 vai ficar um dia em manutenção, e a escola não aceita perder nenhuma nota. O líder deve confirmar sozinho ou esperar R2?",
+  "resposta": "Esperar R2. A professora passa de 7 para 205 milissegundos, mas a nota existe em duas máquinas antes do \"salvo\". Confirmar sozinho deixaria a nota num só disco."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,70 @@
  "lugar": "É o conjunto de defesas que a resiliência usa para limitar uma falha.",
  "patente": 7,
  "motivo": "Reúne as técnicas que impedem uma falha local de virar queda geral.",
- "frase": "Limitar o dano de uma falha para que ela não se espalhe.",
+ "padrao": true,
+ "frase": "Contenção é o conjunto de defesas que limita o dano de uma falha ou sobrecarga, para que ela não vire queda geral.",
+ "problema": "No dia do resultado de um vestibular, o portal atende até 900 pedidos por segundo e chegam 1000. Ele aceita todos, a fila cresce e as respostas passam a expirar depois de 30 segundos.",
+ "exemplo": {
+  "cena": "O portal mostra a nota, busca a foto do candidato em outro serviço, gera um boletim em PDF e envia um e-mail de aviso.",
+  "passos": [
+   "A entrada passa a aceitar 900 pedidos por segundo e recusa 100 na hora, com o código 503, de serviço indisponível.",
+   "A busca da foto ganha um prazo de 1 segundo. Sem resposta, a nota aparece sem foto.",
+   "A foto continua falhando, e o portal para de pedi-la por um tempo.",
+   "Os PDFs, que são lentos, recebem uma cota própria de conexões. A consulta de nota não espera por eles.",
+   "A fila de e-mails cresce mais do que o envio aguenta, e quem a alimenta reduz o ritmo."
+  ]
+ },
  "explicacao": [
-  "Contenção reúne as defesas que impedem uma falha de tomar conta do sistema. A ideia é preferir rejeitar ou degradar uma parte pequena da carga a deixar tudo expirar. As defesas atuam em pontos diferentes: a entrada, a chamada a uma dependência, o tempo de espera e os recursos compartilhados.",
-  "O controle de admissão recusa ou limita trabalho na entrada, o circuit breaker para de chamar uma dependência que está falhando, o timeout budget limita a espera, e o bulkhead separa os recursos para que um tipo de carga não consuma tudo. A consequência é que o sistema perde uma parcela de requisições de forma controlada, em vez de falhar por completo."
+  "Conter é escolher o que perder. Recusar 10 por cento dos pedidos na hora é melhor do que aceitar 100 por cento e deixar todos expirarem.",
+  "Cada defesa age num ponto. Na entrada, o controle de admissão decide quem passa. Na espera por outro serviço, o timeout budget põe o limite, e o circuit breaker deixa de chamar quem está falhando.",
+  "Por dentro, o bulkhead impede que um tipo de trabalho tome os recursos dos outros. Entre quem produz e quem consome, o backpressure pede para ir mais devagar.",
+  "Elas se completam. Só com prazo, cada chamada condenada ainda gasta 1 segundo. E o circuit breaker da foto não segura a multidão que chega à entrada."
  ],
- "exemplo": "Recusar 10 por cento das requisições com HTTP 503 é melhor do que aceitar 100 por cento e deixar todas expirarem após 30 segundos.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Onde cada defesa age no portal",
+   "camadas": [
+    [
+     "Entrada: controle de admissão",
+     "recusa o que passa de 900 por segundo"
+    ],
+    [
+     "Espera: timeout budget",
+     "a foto tem 1 segundo"
+    ],
+    [
+     "Chamada: circuit breaker",
+     "para de pedir a foto que só falha"
+    ],
+    [
+     "Recursos: bulkhead",
+     "o PDF tem cota própria"
+    ],
+    [
+     "Fila: backpressure",
+     "os e-mails entram mais devagar"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "timeout": "limita quanto cada espera pode durar, dentro do prazo que o candidato aceita",
+  "circuit": "corta as chamadas a um serviço que está falhando, como o de foto, e testa depois se voltou",
+  "bulk": "reserva recursos para que a geração de PDFs não pare a consulta de nota",
+  "w-adm": "decide na entrada quais pedidos passam quando chega mais do que o portal aguenta",
+  "d-backp": "faz quem produz os e-mails diminuir o ritmo em vez de deixar a fila crescer"
+ },
+ "erros": [
+  "Aceitar tudo para não recusar ninguém. No pico, isso pode deixar todos sem resposta.",
+  "Aplicar uma defesa só e achar que os outros pontos estão cobertos."
+ ],
+ "comecar": "Desenhe o caminho de um pedido e marque onde ele espera e o que divide com os outros. Em cada ponto, escreva o que o sistema recusa ou deixa de mostrar.",
+ "desafio": {
+  "pergunta": "No portal, a capacidade cai para 800 pedidos por segundo e continuam chegando 1000, entre consultas de nota e pedidos de PDF. O que a entrada faz?",
+  "resposta": "Recusa 200 por segundo, 20 por cento, começando pelos PDFs, que podem ser pedidos depois. A nota é o que o candidato veio buscar. Se os PDFs não somam 200, recusa na hora também parte das consultas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

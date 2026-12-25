@@ -6,12 +6,41 @@
  "lugar": "É uma defesa: limita quanto tempo uma falha pode prender quem espera. Não é um tipo de falha em cascata.",
  "patente": 6,
  "motivo": "Sem prazo dividido, uma etapa lenta consome tudo. Aparece em qualquer cadeia de serviços.",
- "frase": "Dividir o prazo total entre as etapas da chamada.",
+ "padrao": true,
+ "frase": "Timeout budget é dividir entre as etapas de uma chamada o prazo total que quem pediu aceita esperar.",
  "explicacao": [
-  "Timeout budget é a decomposição de um deadline de ponta a ponta em janelas menores para cada etapa. O erro clássico é cada serviço ter um timeout independente maior que o SLA do request, o que faz o cliente desistir enquanto o servidor continua trabalhando.",
-  "Para definir os valores, a recomendação é partir do prazo visto pelo chamador, medir a distribuição real de latência em p50, p95 e p99, e reservar tempo para rede e serialização. O downstream deve receber o tempo restante, e não um valor fixo. Os retries também precisam caber no orçamento total."
+  "Se cada serviço tem um timeout próprio, maior que a espera do cliente, o cliente desiste e o servidor continua trabalhando para ninguém.",
+  "O orçamento parte do prazo de quem chama. Cada etapa recebe no máximo o tempo que resta, e não só um valor fixo, com folga para a rede e para converter os dados. Novas tentativas saem desse mesmo orçamento.",
+  "Para escolher os valores, meça a latência real. Os percentis p50, p95 e p99 dizem em quanto tempo terminam 50, 95 e 99 de cada 100 pedidos."
  ],
- "exemplo": "Se o cliente desiste em 800 ms, o gateway reserva 100 ms, o serviço B recebe no máximo 500 ms e o acesso ao banco no máximo 180 ms.",
+ "exemplo": "Num app de hotéis, o cliente desiste em 800 ms. O gateway, a porta de entrada, usa até 100 ms. O serviço de busca recebe no máximo 500 ms, e dentro deles o banco tem 180 ms.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto cada um pode esperar",
+   "unidade": " ms",
+   "max": 800,
+   "itens": [
+    [
+     "Cliente, no total",
+     800
+    ],
+    [
+     "Serviço de busca",
+     500
+    ],
+    [
+     "Banco, dentro da busca",
+     180
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. O gateway usa até 100 ms antes da busca."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Num dia ruim, o gateway gasta 400 ms numa fila. O serviço de busca ainda deve receber 500 ms?",
+  "resposta": "Não. Restam 800 menos 400, ou seja, 400 ms. A busca recebe menos que isso, com folga para a resposta voltar. Com 500 ms fixos, ela poderia trabalhar depois que o cliente desistiu."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

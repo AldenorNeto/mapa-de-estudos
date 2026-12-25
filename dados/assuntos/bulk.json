@@ -6,12 +6,96 @@
  "lugar": "É uma forma de contenção, que separa os recursos em compartimentos.",
  "patente": 5,
  "motivo": "Boa técnica de isolamento, usada menos que timeout e circuit breaker.",
- "frase": "Isolar recursos para que uma carga não consuma tudo.",
+ "padrao": true,
+ "frase": "Bulkhead é dar a cada tipo de trabalho uma cota própria de recursos, para que um deles não consuma tudo.",
  "explicacao": [
-  "Bulkhead é o isolamento de recursos, inspirado nos compartimentos de um navio. A ideia é que a saturação de uma dependência ou de um tipo de trabalho não derrube as áreas não relacionadas. Cada recurso compartilhado recebe uma cota própria.",
-  "Os exemplos clássicos são um pool de conexões separado para relatórios pesados e para o login, filas separadas para jobs rápidos e jobs de 30 minutos, e um limite de concorrência por downstream. Sem essa separação, um único tipo de carga pode travar o sistema inteiro. A consequência é que a capacidade total fica dividida de propósito."
+  "O nome vem dos compartimentos de um navio: a água que entra em um não enche os outros. No sistema, o que se divide são recursos, como conexões com o banco, filas e chamadas simultâneas a uma dependência.",
+  "O preço é repartir a capacidade de propósito. Uma cota pode lotar enquanto outra sobra. Em troca, o estrago para na borda do compartimento.",
+  "Vale também para filas: tarefas rápidas não devem esperar atrás de tarefas de 30 minutos."
  ],
- "exemplo": "Em vez de um pool de 100 conexões para tudo, relatórios pesados recebem uma cota própria, e o login continua funcionando mesmo quando os relatórios saturam a cota.",
+ "exemplo": "Uma loja tinha 100 conexões para tudo. Relatórios lentos pegaram todas, e ninguém conseguia entrar. Agora os relatórios têm 20 e o login tem 80. Se os relatórios lotam, só eles esperam.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Cada trabalho com a sua cota",
+   "nos": [
+    [
+     "rel",
+     "passo",
+     "Relatórios",
+     "Consultas pesadas, que demoram."
+    ],
+    [
+     "log",
+     "passo",
+     "Login",
+     "A entrada dos clientes na loja."
+    ],
+    [
+     "c20",
+     "dado",
+     "20 conexões",
+     "Cota só dos relatórios."
+    ],
+    [
+     "c80",
+     "dado",
+     "80 conexões",
+     "Cota só do login."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Atende as consultas das duas cotas."
+    ]
+   ],
+   "fileiras": [
+    [
+     "rel",
+     "log"
+    ],
+    [
+     "c20",
+     "c80"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "rel",
+     "c20",
+     "Os relatórios só usam esta cota e esperam quando ela lota."
+    ],
+    [
+     "log",
+     "c80",
+     "O login usa a sua cota, mesmo com os relatórios parados na fila."
+    ],
+    [
+     "c20",
+     "banco",
+     "No máximo 20 consultas de relatório por vez."
+    ],
+    [
+     "c80",
+     "banco",
+     "As consultas de login seguem até o banco."
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Separar as filas e deixar todas no mesmo pool de conexões. O gargalo continua compartilhado.",
+  "Criar cotas sem definir o que acontece quando uma enche: esperar ou recusar."
+ ],
+ "desafio": {
+  "pergunta": "Os relatórios lotam as suas 20 conexões, e o login usa só 10 das 80. Você deixa os relatórios pegarem as que sobram?",
+  "resposta": "Não. Um relatório lento segura a conexão, e num pico de login ela não volta a tempo. Se a fila incomoda, aumente a cota fixa dos relatórios, mantendo para o login o que ele precisa no pico."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

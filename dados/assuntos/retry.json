@@ -6,12 +6,43 @@
  "lugar": "É uma forma de falha em cascata, causada pelas próprias tentativas de repetir.",
  "patente": 6,
  "motivo": "Tentar de novo sem cuidado piora a queda, erro comum também em chamadas a modelos.",
- "frase": "Tentativas simultâneas que aumentam a carga da falha.",
+ "padrao": true,
+ "frase": "Retry storm é quando muitos clientes repetem ao mesmo tempo uma chamada que falhou, e isso aumenta a carga de quem já está mal.",
  "explicacao": [
-  "Retry storm é a amplificação de uma falha por tentativas de recuperação. Quando uma dependência degrada, milhares de clientes repetem a mesma chamada, e a carga efetiva cresce mesmo sem novos usuários. Em uma cadeia de três serviços com várias tentativas em cada camada, a multiplicação é rápida.",
-  "Os controles são timeout ou deadline, limite de tentativas, backoff exponencial, jitter para espalhar as retomadas, circuit breaker e retry budget, que limita a fração do tráfego que pode ser retry. A idempotência torna o retry seguro quando a operação pode ter sido aplicada antes da falha. A consequência é que retry é ao mesmo tempo política de confiabilidade e fonte de carga."
+  "Repetir ajuda quando a falha é passageira. Num serviço sobrecarregado, cada repetição é trabalho a mais, justo quando ele precisa de folga. Entre camadas as tentativas se multiplicam, porque cada uma repete a repetição da outra.",
+  "Para conter, repita em uma camada só e poucas vezes. Aumente a espera a cada tentativa, o backoff exponencial, e sorteie parte dela, o jitter, para os clientes não voltarem juntos. O retry budget limita quanto do tráfego pode ser repetição. Prazo e circuit breaker também ajudam.",
+  "Só repita uma operação que grava se ela for idempotente: rodar duas vezes tem o efeito de uma."
  ],
- "exemplo": "Com 1.000 req/s e metade das requisições falhando, três tentativas em cada camada de A para B e de B para C podem multiplicar o tráfego várias vezes.",
+ "exemplo": "Num app de cinema, o app chama a API, que chama o serviço de poltronas, que consulta o banco. Os três fazem até 3 tentativas. Com o banco falhando, um toque vira 3 × 3 × 3 = 27 consultas.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Consultas ao banco por toque, com o banco falhando",
+   "itens": [
+    [
+     "Só o app repete",
+     3
+    ],
+    [
+     "App e API repetem",
+     9
+    ],
+    [
+     "As três camadas repetem",
+     27
+    ]
+   ],
+   "nota": "3, depois 3 × 3, depois 3 × 3 × 3. Até 3 tentativas em cada camada que repete."
+  }
+ ],
+ "erros": [
+  "Repetir na hora, sem espera: a nova tentativa cai no mesmo aperto.",
+  "Achar que 3 tentativas são poucas. Em três camadas, podem virar 27."
+ ],
+ "desafio": {
+  "pergunta": "O app de cinema põe backoff e jitter nas três camadas e mantém 3 tentativas em cada. Isso basta?",
+  "resposta": "Não. As tentativas se espalham no tempo, mas um toque ainda pode virar 27 consultas. Deixe só uma camada repetir, e o máximo cai para 3."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

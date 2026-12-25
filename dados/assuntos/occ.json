@@ -6,12 +6,51 @@
  "lugar": "É um dos mecanismos de controle de concorrência: confere o conflito só na hora de gravar.",
  "patente": 6,
  "motivo": "É a solução simples para conflito raro e funciona também em APIs.",
- "frase": "Não bloqueia na leitura e confere, ao gravar, se alguém mudou o dado.",
+ "padrao": true,
+ "frase": "Controle otimista é deixar todos lerem sem travar e, na hora de gravar, só aceitar a mudança se ninguém alterou o dado nesse meio tempo.",
  "explicacao": [
-  "O controle otimista não bloqueia nada na leitura. Ele guarda uma versão junto com o dado e faz o UPDATE apenas se a versão ainda for a mesma. Se o número de linhas afetadas for zero, a aplicação sabe que houve conflito e repete a operação. Em ORMs isso aparece como concurrency token, como rowversion no SQL Server.",
-  "O oposto é o controle pessimista, que bloqueia o dado antes de decidir. O otimista compensa quando o conflito é raro, porque ninguém espera à toa."
+  "O dado carrega um número de versão. O UPDATE muda o registro e a versão só se a versão ainda for a que foi lida. Se afetar zero linhas, houve conflito, e a aplicação relê e decide o que fazer.",
+  "Ferramentas que ligam código e banco chamam isso de concurrency token. No SQL Server, o tipo rowversion muda sozinho a cada gravação.",
+  "O oposto é o controle pessimista, que trava o dado antes de decidir. O otimista compensa quando o conflito é raro, porque ninguém espera."
  ],
- "exemplo": "Um UPDATE com WHERE version = 7 afeta zero linhas quando outra transação já gravou a versão 8, e a aplicação relê o registro.",
+ "exemplo": "Bia e Caio abrem a ficha do cliente na versão 7. Caio grava o endereço e ela vira 8. O telefone de Bia vai com WHERE version = 7, afeta zero linhas, e ela relê antes de gravar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A gravação de Bia",
+   "passos": [
+    [
+     "dado",
+     "Ficha lida",
+     "versão 7"
+    ],
+    [
+     "decisao",
+     "Ainda é a versão 7?",
+     "conferido no próprio UPDATE"
+    ],
+    [
+     "passo",
+     "Não: zero linhas, relê",
+     "Caio já gravou a versão 8"
+    ],
+    [
+     "fim",
+     "Grava o telefone",
+     "a ficha passa à versão 9"
+    ]
+   ],
+   "volta": "Se mudar outra vez antes de gravar, relê de novo."
+  }
+ ],
+ "erros": [
+  "Conferir a versão com um SELECT antes e gravar depois: outra gravação cabe entre os dois.",
+  "Ignorar a contagem de linhas afetadas: o conflito acontece e ninguém percebe."
+ ],
+ "desafio": {
+  "pergunta": "Um robô passa a atualizar a mesma ficha do cliente a cada segundo, e Bia quase nunca consegue gravar. O que mudar?",
+  "resposta": "O conflito deixou de ser raro. Vale separar os campos do robô em outro registro. Se não der, trave a linha só na hora de salvar: releia, grave o telefone e libere. Segurar a trava enquanto Bia digita pararia o robô."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

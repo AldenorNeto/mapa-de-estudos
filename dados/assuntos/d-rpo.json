@@ -18,6 +18,34 @@
   "Confundir RPO com RTO. Um mede dado perdido, o outro mede tempo parado."
  ],
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que se perde para trás e o que se espera para a frente",
+   "passos": [
+    [
+     "dado",
+     "Backup das 12h",
+     "último ponto que dá para restaurar"
+    ],
+    [
+     "passo",
+     "Banco quebra às 15h10",
+     "3h10 de dados perdidos, RPO de 4h"
+    ],
+    [
+     "passo",
+     "Restaura e religa",
+     "1h40 mais 15 minutos"
+    ],
+    [
+     "fim",
+     "No ar às 17h05",
+     "1h55 parado, RTO de 2h"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

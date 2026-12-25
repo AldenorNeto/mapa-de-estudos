@@ -6,12 +6,119 @@
  "lugar": "É o problema que a resiliência procura evitar.",
  "patente": 7,
  "motivo": "É o jeito mais comum de uma falha pequena derrubar tudo.",
- "frase": "Lentidão de uma dependência derruba os vizinhos.",
+ "padrao": true,
+ "frase": "Falha em cascata é quando a lentidão ou a queda de uma parte sobrecarrega as vizinhas, que passam a falhar também.",
+ "problema": "Um site de notícias mostra sugestões de leitura em cada matéria. O serviço de sugestões fica lento, e de repente ninguém consegue nem fazer login, que não usa sugestões.",
+ "exemplo": {
+  "cena": "O servidor do site atende até 200 pedidos ao mesmo tempo e recebe 100 pedidos de matéria por segundo. Cada um consulta o serviço de sugestões, que costuma responder em 0,1 segundo.",
+  "passos": [
+   "Em um dia normal, cada pedido de matéria ocupa uma vaga por 0,1 segundo. São só 10 vagas em uso.",
+   "As sugestões passam a responder em 30 segundos. O servidor espera, e cada pedido segura a sua vaga.",
+   "Em 2 segundos chegam 200 pedidos, e todas as vagas ficam ocupadas. Quem tenta fazer login não é atendido.",
+   "Os leitores recarregam a página. Chegam ainda mais pedidos, e o servidor segue preso em respostas que ninguém mais espera."
+  ]
+ },
  "explicacao": [
-  "Falha em cascata acontece quando uma dependência lenta ocupa conexões, sockets e memória dos serviços que a chamam. Esses serviços ficam lentos também, e o efeito sobe a cadeia. O mecanismo típico é a saturação por espera, e não uma falha direta.",
-  "Uma amplificação comum é o retry storm, a multiplicação de tentativas, que aumenta a carga exatamente quando a dependência precisa se recuperar. A defesa mais direta é dividir o prazo total entre as etapas, para que nenhuma chamada interna espere mais do que o cliente vai esperar. Sem essas defesas, um serviço saudável cai só porque a dependência ficou lenta."
+  "O serviço de sugestões não derrubou o site diretamente. Ele só ficou lento. Cada pedido em espera segura vaga, conexão e memória de quem chama. É a saturação por espera: o recurso acaba porque demora a ser devolvido.",
+  "Quando as vagas acabam, falha tudo o que depende delas, até o que não usa sugestões. E o efeito sobe a cadeia: quem chama esse servidor também começa a esperar.",
+  "A reação piora o quadro. Pessoas e programas repetem o pedido que não respondeu, e a carga cresce na hora errada. Essa avalanche de repetições é o retry storm.",
+  "A defesa mais direta é nunca esperar mais do que o cliente espera. Um prazo curto devolve a vaga, e a matéria pode sair sem as sugestões."
  ],
- "exemplo": "Um cliente desiste em 800 ms, mas o serviço interno ainda aguarda 30 segundos por uma resposta que ninguém mais espera.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Vagas ocupadas conforme a demora das sugestões",
+   "max": 200,
+   "itens": [
+    [
+     "Resposta em 0,1 s",
+     10
+    ],
+    [
+     "Resposta em 1 s",
+     100
+    ],
+    [
+     "Resposta em 2 s",
+     200
+    ]
+   ],
+   "nota": "100 pedidos por segundo vezes os segundos de espera. O limite é 200 vagas. Números inventados."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "Por que o login cai junto",
+   "nos": [
+    [
+     "leitor",
+     "pessoa",
+     "Leitor",
+     "Abre uma matéria do site."
+    ],
+    [
+     "login",
+     "pessoa",
+     "Assinante",
+     "Só quer entrar na conta."
+    ],
+    [
+     "serv",
+     "passo",
+     "Servidor do site",
+     "Tem 200 vagas, divididas entre matéria e login."
+    ],
+    [
+     "sug",
+     "passo",
+     "Sugestões",
+     "Ficou lento: responde em 30 segundos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "leitor",
+     "login"
+    ],
+    [
+     "serv"
+    ],
+    [
+     "sug"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "leitor",
+     "serv",
+     "Pede uma matéria e ocupa uma vaga."
+    ],
+    [
+     "serv",
+     "sug",
+     "Consulta as sugestões e espera com a vaga presa."
+    ],
+    [
+     "login",
+     "serv",
+     "Não há vaga livre, e o login não entra.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "retry": "a repetição dos pedidos sem resposta, que engrossa a cascata justo quando o sistema precisa se recuperar"
+ },
+ "erros": [
+  "Achar que só uma queda atinge os vizinhos. Um erro rápido devolve a vaga, mas a lentidão a prende.",
+  "Deixar o prazo de uma chamada interna maior que a paciência do cliente.",
+  "Tentar resolver só com mais vagas. Se a espera é longa, elas apenas demoram um pouco mais para acabar."
+ ],
+ "comecar": "Liste as chamadas que o seu serviço faz e ponha um prazo curto em cada uma. Depois decida, para cada uma, o que mostrar quando a resposta não vier.",
+ "desafio": {
+  "pergunta": "O time do site de notícias aumenta as vagas de 200 para 2000 e mantém a espera de 30 segundos nas sugestões. Resolve?",
+  "resposta": "Não. São 100 pedidos por segundo por 30 segundos, ou 3000 vagas, e as 2000 enchem em 20 segundos. Com prazo de 0,5 segundo, ficam 50 vagas em uso, e a matéria sai sem sugestões."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

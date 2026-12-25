@@ -6,12 +6,95 @@
  "lugar": "Ordem é uma das garantias de entrega, e por isso fica sob entrega, pois depende de como as mensagens são distribuídas.",
  "patente": 5,
  "motivo": "Assumir ordem global é erro comum, mas o tema é um recorte das garantias de entrega.",
- "frase": "Garantida por chave ou partição, não globalmente.",
+ "padrao": true,
+ "frase": "Ordem das mensagens é a garantia de que certas mensagens sejam tratadas na sequência em que aconteceram, dentro de um limite definido.",
  "explicacao": [
-  "Ordem é uma propriedade com escopo. Mensagens saem de ordem por causa de produtores concorrentes, consumidores com durações diferentes, requeue e partições que avançam separadamente. Em alta escala, a ordem global costuma brigar com o paralelismo.",
-  "As estratégias para manter a ordem são particionar pela chave, usar um consumidor por sequência, guardar número de versão, usar um buffer de resequenciamento ou enviar estado absoluto. No Kafka, a garantia clássica é por partição, então a chave de partição deve ser a entidade que precisa de ordem."
+  "A ordem tem escopo. No Kafka, ela vale dentro de uma partição, que é uma das fatias em que um tópico, o canal de mensagens, é dividido. Entre partições diferentes não há garantia.",
+  "Por isso a chave, que decide a partição, deve ser a entidade que precisa de ordem. Ordem global exigiria uma fila única com um consumidor, e isso acaba com o paralelismo.",
+  "A sequência também se perde com produtores concorrentes, consumidores de velocidades diferentes e mensagens devolvidas à fila. Um número de versão ou o envio do estado completo permite ignorar o que chegou velho."
  ],
- "exemplo": "Todos os eventos do pedido 42 vão para a mesma partição do Kafka, de modo que a ordem entre eles é preservada.",
+ "exemplo": "O pedido 42 gera \"pago\" e depois \"cancelado\". Sem chave, um consumidor lento grava \"pago\" por último. Com o número 42 como chave, os dois vão para a mesma partição e são lidos em ordem.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que fica em ordem e o que não fica",
+   "nos": [
+    [
+     "loja",
+     "passo",
+     "Loja",
+     "Publica os eventos usando o número do pedido como chave."
+    ],
+    [
+     "p0",
+     "dado",
+     "Fatia A",
+     "Partição que guarda os eventos do pedido 42, na ordem de chegada."
+    ],
+    [
+     "p1",
+     "dado",
+     "Fatia B",
+     "Partição que guarda os eventos do pedido 43."
+    ],
+    [
+     "c1",
+     "passo",
+     "Leitor 1",
+     "Consumidor que lê a fatia A, um evento por vez."
+    ],
+    [
+     "c2",
+     "passo",
+     "Leitor 2",
+     "Consumidor que lê a fatia B, no seu próprio ritmo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "loja"
+    ],
+    [
+     "p0",
+     "p1"
+    ],
+    [
+     "c1",
+     "c2"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "loja",
+     "p0",
+     "Pedido 42: pago, depois cancelado."
+    ],
+    [
+     "loja",
+     "p1",
+     "Pedido 43: pago."
+    ],
+    [
+     "p0",
+     "c1",
+     "Entrega pago e só depois cancelado."
+    ],
+    [
+     "p1",
+     "c2",
+     "Entrega pago do 43, antes ou depois do 42."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Supor que um tópico com várias partições entrega tudo na ordem de envio.",
+  "Aumentar o número de partições sem ver que a mesma chave pode passar a cair em outra."
+ ],
+ "desafio": {
+  "pergunta": "O pedido 42 falha no \"pago\", e esse evento vai para uma fila de nova tentativa. O \"cancelado\" segue normal. O que protege o resultado?",
+  "resposta": "Um número de versão no pedido. \"Cancelado\" é a versão 2, e o \"pago\" atrasado, versão 1, é ignorado. A chave sozinha não basta, porque a nova tentativa saiu da partição."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

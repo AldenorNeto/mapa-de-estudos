@@ -6,12 +6,62 @@
  "lugar": "É o caso extremo da entrega repetida: a mensagem que falha toda vez.",
  "patente": 4,
  "motivo": "É um caso específico, resolvido com limite de tentativas e DLQ.",
- "frase": "Mensagem que falha sempre e não pode girar em loop.",
+ "padrao": true,
+ "frase": "Poison message é uma mensagem que falha toda vez que é processada e, sem um limite, volta para a fila para sempre.",
  "explicacao": [
-  "Poison message é uma mensagem que falha de forma determinística, como um schema inválido, uma referência impossível ou um payload corrompido. Se o consumidor a recoloca na fila sem limite, ela gira para sempre e consome CPU, broker e downstream.",
-  "O tratamento robusto classifica o erro em transitório ou permanente, aplica retry com backoff para o transitório e, após o limite de tentativas, envia a mensagem para a DLQ com contexto. A DLQ isola a mensagem, mas não a resolve: é preciso diagnosticar, corrigir e fazer replay idempotente, com alerta sobre a taxa de entrada. Uma DLQ silenciosa é dívida operacional."
+  "A falha se repete porque o problema está na própria mensagem: formato inválido, referência a algo que não existe ou conteúdo corrompido. Recolocada sem limite, ela gasta processador e broker e pode travar as que vêm atrás.",
+  "O consumidor precisa separar dois erros. O transitório, como um banco fora do ar, merece nova tentativa com espera crescente. O permanente não muda com o tempo.",
+  "O erro permanente vai direto para a DLQ, e o transitório, só depois do limite de tentativas. Essa fila à parte guarda o motivo. Isso isola o problema, mas não resolve: alguém precisa ser avisado, corrigir e reenviar sem repetir efeitos."
  ],
- "exemplo": "Um evento com CPF em formato inválido falha sempre; depois de algumas tentativas ele vai para a DLQ com o motivo, e um alerta avisa o time.",
+ "exemplo": "A mensagem da nota do pedido 907 traz a quantidade \"duas\" em vez de 2. O consumidor não consegue ler e a envia para a DLQ com o motivo. Um alerta avisa o time.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Falhou: tentar de novo ou separar?",
+   "linhas": [
+    "Erro transitório",
+    "Erro permanente"
+   ],
+   "colunas": [
+    "Tentar de novo",
+    "Mandar já para a DLQ"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Espera e repete",
+      "com limite de tentativas"
+     ],
+     [
+      "erro",
+      "Desiste cedo",
+      "o banco voltaria logo"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Gira à toa",
+      "\"duas\" nunca vira número"
+     ],
+     [
+      "certo",
+      "Separa com o motivo",
+      "e avisa o time"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Repetir sem limite, achando que um dia a mensagem passa.",
+  "Criar a DLQ e não vigiar: os trabalhos ficam parados sem ninguém saber."
+ ],
+ "desafio": {
+  "pergunta": "A nota do pedido 907 está correta, mas o serviço de impostos ficou fora do ar por uma hora e as 3 tentativas acabaram. O que fazer?",
+  "resposta": "É erro transitório. A nota pode esperar na DLQ e ser reenviada quando o serviço voltar, sem gerar duas notas. Vale também aumentar a espera entre tentativas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

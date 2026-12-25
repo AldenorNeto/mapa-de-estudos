@@ -6,12 +6,163 @@
  "lugar": "É a base de um sistema distribuído: sem comunicação, são só máquinas isoladas.",
  "patente": 7,
  "motivo": "A forma de um serviço chamar o outro define como as falhas se espalham.",
- "frase": "Como um serviço pede algo ou avisa algo a outro.",
+ "padrao": true,
+ "frase": "Comunicação entre serviços é o jeito de um programa pedir ou avisar algo a outro pela rede, esperando a resposta ou seguindo em frente.",
+ "problema": "Uma clínica marca consultas pela internet. Para confirmar, a agenda chama o serviço de lembretes e fica esperando. Quando ele cai por dez minutos, ninguém consegue marcar consulta, embora o lembrete só fosse sair no dia seguinte.",
  "explicacao": [
-  "Serviços separados precisam conversar pela rede. Há duas formas principais: a direta, em que um pede e espera a resposta, e a indireta, em que um publica uma mensagem e segue em frente.",
-  "A direta é mais simples de entender. A indireta desacopla no tempo: o outro serviço pode estar lento ou fora do ar por alguns minutos sem travar quem enviou."
+  "Há duas formas principais. Na direta, quem pede espera a resposta, como numa chamada de API. Ela é simples de entender, mas os dois precisam estar no ar ao mesmo tempo, e a lentidão de um passa para o outro.",
+  "Na indireta, quem envia publica uma mensagem num broker, um intermediário que a guarda, e segue. O outro pode estar lento ou fora do ar por alguns minutos. Em troca, a resposta não vem na hora e a mensagem pode chegar repetida.",
+  "A escolha depende de uma pergunta: dá para continuar sem a resposta? A cobertura decide se a consulta existe, então a chamada é direta. O lembrete só precisa acontecer depois, então é mensagem. Nos dois casos, o formato do que se troca precisa ser combinado.",
+  "Quando vários serviços passam a reagir aos avisos publicados, o desenho inteiro vira uma arquitetura orientada a eventos."
  ],
- "exemplo": "Consultar o preço usa uma API; avisar que um pedido foi feito usa uma mensagem.",
+ "exemplo": {
+  "cena": "Uma paciente marca uma consulta. A agenda precisa saber se o convênio cobre o atendimento e depois precisa que o lembrete seja programado. Tempos inventados para o exemplo.",
+  "passos": [
+   "A paciente escolhe o horário e a agenda pergunta ao convênio, direto, se há cobertura.",
+   "O convênio responde em 1 segundo que sim. Sem essa resposta, a agenda não poderia confirmar.",
+   "A agenda grava a consulta, publica o aviso \"consulta marcada\" num broker e confirma à paciente.",
+   "O serviço de lembretes está fora do ar. O aviso fica guardado no broker.",
+   "Dez minutos depois, o serviço volta, lê o aviso e programa o lembrete."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem espera quem ao marcar a consulta",
+   "nos": [
+    [
+     "paciente",
+     "pessoa",
+     "Paciente",
+     "Pede o horário e recebe a confirmação."
+    ],
+    [
+     "convenio",
+     "passo",
+     "Convênio",
+     "Responde se o atendimento é coberto."
+    ],
+    [
+     "agenda",
+     "passo",
+     "Agenda",
+     "Marca a consulta e publica o aviso."
+    ],
+    [
+     "broker",
+     "dado",
+     "Broker",
+     "Guarda o aviso até ele ser lido."
+    ],
+    [
+     "lembrete",
+     "passo",
+     "Lembrete",
+     "Programa a mensagem do dia anterior."
+    ]
+   ],
+   "fileiras": [
+    [
+     "paciente"
+    ],
+    [
+     "convenio",
+     "agenda",
+     "broker"
+    ],
+    [
+     null,
+     null,
+     "lembrete"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "paciente",
+     "agenda",
+     "Pede o horário."
+    ],
+    [
+     "agenda",
+     "convenio",
+     "Pergunta se há cobertura e espera."
+    ],
+    [
+     "convenio",
+     "agenda",
+     "Responde em 1 segundo que sim."
+    ],
+    [
+     "agenda",
+     "broker",
+     "Publica \"consulta marcada\" e não espera o lembrete."
+    ],
+    [
+     "agenda",
+     "paciente",
+     "Confirma a consulta."
+    ],
+    [
+     "broker",
+     "lembrete",
+     "Entrega o aviso quando o serviço volta."
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Chamada direta ou mensagem?",
+   "linhas": [
+    "Cobertura do convênio",
+    "Programar o lembrete"
+   ],
+   "colunas": [
+    "Chamada direta",
+    "Mensagem"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Resposta na hora",
+      "a consulta depende dela"
+     ],
+     [
+      "erro",
+      "Confirma sem saber",
+      "a resposta vem tarde"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Trava a marcação",
+      "se o lembrete cair"
+     ],
+     [
+      "certo",
+      "Fica guardado",
+      "e sai depois"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-api": "o contrato pelo qual um serviço chama outro e recebe a resposta, como na pergunta ao convênio",
+  "msg": "o caminho indireto, com broker, filas e garantias, que deixa o aviso do lembrete esperar",
+  "d-evt": "o desenho em que vários serviços reagem a fatos publicados, sem que quem publica os conheça"
+ },
+ "erros": [
+  "Fazer tudo por chamada direta, em cadeia, e deixar um serviço lento parar todos os anteriores.",
+  "Usar mensagem para algo de que se precisa agora, como saber se há cobertura.",
+  "Achar que a mensagem dispensa combinar o formato entre quem envia e quem lê."
+ ],
+ "comecar": "Desenhe um pedido do começo ao fim e marque, em cada chamada, se o passo seguinte depende da resposta. O que não depende é candidato a mensagem.",
+ "desafio": {
+  "pergunta": "A clínica passa a cobrar um sinal no cartão, e a consulta só vale se o pagamento passar. Essa chamada é direta ou por mensagem?",
+  "resposta": "Direta, porque a confirmação depende do resultado, com tempo limite para não travar. Se a clínica aceitar confirmar depois, mostrando \"aguardando pagamento\", pode ser mensagem."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

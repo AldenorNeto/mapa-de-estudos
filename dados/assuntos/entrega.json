@@ -6,12 +6,77 @@
  "lugar": "É uma propriedade da mensageria: quantas vezes e em que ordem a mensagem chega.",
  "patente": 7,
  "motivo": "Define se uma mensagem pode se perder ou chegar repetida, e quem consome a fila precisa decidir o que aceitar.",
- "frase": "Quantas vezes uma mensagem pode ser perdida ou repetida.",
+ "padrao": true,
+ "frase": "Garantia de entrega é a promessa sobre quantas vezes uma mensagem pode chegar: no máximo uma, pelo menos uma ou exatamente uma.",
+ "problema": "Um clube de pontos recebe a mensagem \"some 50 pontos ao cliente 12\". O programa que soma cai no meio do trabalho. Ninguém decidiu o que acontece: os pontos somem ou o cliente ganha duas vezes.",
  "explicacao": [
-  "A garantia de entrega define se uma mensagem pode ser perdida ou duplicada. At-most-once tenta uma vez e aceita perda. At-least-once repete até haver confirmação e aceita duplicata. Exactly-once só existe dentro de uma fronteira bem definida, como as transações internas do Kafka.",
-  "Como a janela entre o commit no banco e o ACK no broker sempre existe, a escolha prática quase sempre é at-least-once com consumidor idempotente. Perder trabalho costuma ser pior do que executá-lo de novo. A consequência é que a garantia real vale para o efeito de negócio, e não para a mensagem em si."
+  "O momento do ACK decide a garantia. At-most-once, no máximo uma vez, confirma antes de trabalhar e aceita perder. At-least-once, pelo menos uma vez, confirma depois e aceita repetir. Exactly-once, exatamente uma vez, só existe dentro de uma fronteira definida, como as transações internas do Kafka.",
+  "Entre gravar no banco e mandar o ACK sempre há uma brecha, porque são dois sistemas diferentes. Por isso a escolha comum é pelo menos uma vez com consumidor idempotente, aquele em que repetir a mensagem não repete o efeito. A garantia que importa é a do efeito no negócio.",
+  "Repetir traz duas consequências. A mensagem pode voltar depois de outras mais novas, o que é um problema de ordem. E uma que falha sempre voltaria sem fim, a chamada poison message, que precisa de limite de tentativas."
  ],
- "exemplo": "Um pagamento consumido em at-least-once pode ser cobrado duas vezes se o consumidor não usar uma chave de idempotência no gateway.",
+ "exemplo": {
+  "cena": "O cliente 12 tem 0 pontos e faz uma compra que vale 50. Um consumidor lê a mensagem, soma os pontos e confirma ao broker com um ACK, o aviso de que já tratou. Números inventados para o exemplo.",
+  "passos": [
+   "Na primeira versão, o consumidor manda o ACK antes de somar. Ele cai, o broker não reenvia e o cliente fica com 0.",
+   "Na segunda, ele soma e só depois manda o ACK. Ele cai entre as duas coisas, o broker reenvia e o cliente fica com 100.",
+   "Na terceira, ele grava o número da mensagem junto com os pontos, na mesma transação do banco.",
+   "A mensagem volta, o consumidor reconhece o número, não soma e manda o ACK. O cliente fica com 50."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Se o consumidor cair no meio, quantos pontos ficam?",
+   "linhas": [
+    "ACK antes de somar",
+    "ACK depois de somar"
+   ],
+   "colunas": [
+    "Sem guardar o número",
+    "Guardando o número"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "0 pontos",
+      "a mensagem se perdeu"
+     ],
+     [
+      "erro",
+      "0 pontos",
+      "guardar não recupera a perda"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "100 pontos",
+      "somou duas vezes"
+     ],
+     [
+      "certo",
+      "50 pontos",
+      "a repetição é ignorada"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "ordem": "diz até onde a sequência das mensagens é mantida quando elas são divididas ou reenviadas",
+  "poison": "a mensagem que sempre falha e que, sem limite de tentativas, volta para sempre e prende o consumidor"
+ },
+ "erros": [
+  "Achar que escolher exatamente uma vez no broker protege um banco ou uma cobrança que estão fora dele.",
+  "Confirmar a mensagem ao recebê-la e só depois perceber que o trabalho se perdeu.",
+  "Procurar o número da mensagem na memória do programa, que se apaga na queda."
+ ],
+ "comecar": "Para cada mensagem, pergunte o que custa mais: perder ou repetir. Se for perder, confirme só depois de gravar e torne o consumidor idempotente.",
+ "desafio": {
+  "pergunta": "O clube passa a mandar um aviso \"você tem pontos novos\" no celular. Perder um aviso incomoda pouco, receber dois irrita. Onde vai o ACK?",
+  "resposta": "Antes de enviar o aviso, no máximo uma vez. Uma queda perde o aviso, mas não repete. A soma dos pontos continua em pelo menos uma vez com o número guardado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

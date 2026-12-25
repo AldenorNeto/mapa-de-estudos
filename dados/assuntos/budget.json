@@ -6,12 +6,45 @@
  "lugar": "Fica dentro de SLI, SLO e SLA porque é calculado a partir do SLO: quanto de falha ainda cabe na meta.",
  "patente": 6,
  "motivo": "Transforma confiabilidade em decisão de negócio: quando entregar e quando parar para corrigir.",
- "frase": "Quanto de falha o SLO permite antes de estourar.",
+ "padrao": true,
+ "frase": "Error budget, ou orçamento de erro, é quanto um serviço ainda pode falhar sem quebrar a meta de confiabilidade combinada.",
  "explicacao": [
-  "Error budget é a quantidade de falha que um serviço pode ter sem quebrar seu SLO. Se o SLO é de 99,9 por cento de sucesso no mês, o orçamento é a fração restante de 0,1 por cento. Ele transforma uma meta de confiabilidade em um número que o time consegue gastar ou poupar.",
-  "Ele depende de SLI e SLO: o SLI mede o comportamento, e o SLO define a meta sobre o SLI. A consequência prática é que um orçamento esgotado pede mais cautela com mudanças e priorização de confiabilidade, enquanto um orçamento sobrando permite testar com mais liberdade. Por ser uma ferramenta de decisão, ele aproxima produto e operação."
+  "O SLI mede o serviço, e o SLO é a meta sobre essa medida. O orçamento é o que falta até 100%: com meta de 99,9% de pedidos certos no mês, 0,1% pode falhar.",
+  "Cada falha gasta parte desse saldo, venha de um deploy ruim ou de um servidor caído. Com saldo sobrando, o time lança com mais liberdade. Com saldo no fim, segura mudanças arriscadas e corrige o que falha. A regra é combinada antes, entre produto e operação.",
+  "Medido em tempo fora do ar, 99,9% em 30 dias deixa cerca de 43 minutos."
  ],
- "exemplo": "Um serviço com SLO de 99,9 por cento no mês pode ficar cerca de 43 minutos indisponível antes de estourar o orçamento.",
+ "exemplo": "Uma API de pagamentos espera 2.000.000 de pedidos no mês, com meta de 99,9%. Podem falhar 2.000. Um deploy ruim derruba 1.500, outras falhas somam 200, e sobram 300.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Para onde foram as 2.000 falhas permitidas",
+   "unidade": " falhas",
+   "max": 2000,
+   "itens": [
+    [
+     "Deploy ruim",
+     1500
+    ],
+    [
+     "Outras falhas",
+     200
+    ],
+    [
+     "Saldo que sobra",
+     300
+    ]
+   ],
+   "nota": "Números inventados. Conta: 2.000.000 vezes 0,1% dá 2.000, e 2.000 menos 1.500 menos 200 dá 300."
+  }
+ ],
+ "erros": [
+  "Tratar o orçamento como meta a zerar. Ele é um limite, e sobrar não é defeito.",
+  "Não combinar antes o que muda quando o saldo acaba. Sem regra, o número não decide nada."
+ ],
+ "desafio": {
+  "pergunta": "Restam 300 falhas na API, e uma versão arriscada, se der errado para todos os usuários, causa cerca de 1.000. Como lançar?",
+  "resposta": "Liberar primeiro para 10% dos usuários, com volta automática. No mesmo cenário ruim seriam cerca de 100 falhas, dentro do saldo. Se não der para liberar em partes, adie."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
