@@ -6,12 +6,70 @@
  "lugar": "São as técnicas para um sistema com LLM responder melhor em problemas de vários passos.",
  "patente": 6,
  "motivo": "Ajuda a decidir quando pagar por mais raciocínio, tarefa que os modelos vão assumindo.",
- "frase": "Estratégias de raciocínio tratam decisões sequenciais e ganham qualidade com mais passos.",
+ "frase": "Raciocínio, num sistema com LLM, é resolver um problema em etapas até chegar a uma decisão que atinja o objetivo.",
  "explicacao": [
-  "Raciocinar, aqui, é transformar a descrição de um problema, com objetivos e conhecimento disponível, em decisões que atingem o objetivo de forma confiável. A história vem da programação dinâmica de Bellman, que decompõe decisões sequenciais em subproblemas, e da busca heurística de Simon e Newell, que usa estimativas para escolher caminhos.",
-  "Em modelos de linguagem, o raciocínio aparece como cadeia de pensamento, reflexão, verificação externa e deliberação em vários estágios. Esses mecanismos tendem a melhorar a precisão em tarefas compostas, mas aumentam custo e latência. O resto do ramo trata dessas trocas: quando raciocinar, o que pode dar errado e como verificar."
+  "Raciocinar é ir do problema, com seu objetivo e o que se sabe, até uma decisão. No bolo, isso foi quebrar a pergunta em etapas que dependem umas das outras.",
+  "A ideia é antiga. A programação dinâmica de Bellman divide decisões em sequência em problemas menores. A busca heurística de Simon e Newell usa estimativas para escolher que caminho tentar.",
+  "Num modelo de linguagem, isso aparece como passos escritos antes da resposta, revisão do que foi escrito e checagem por fora. Tarefas com várias partes tendem a melhorar.",
+  "O preço é mais custo e espera, e um texto convincente pode esconder erro. Por isso o ramo trata de quando raciocinar, como conferir e o que pode dar errado."
  ],
- "exemplo": "Para uma pergunta de cálculo em três passos, o modelo escreve cada passo e confere o resultado final antes de responder.",
+ "exemplo": {
+  "cena": "O bolo será servido às 16h. Assar leva 40 minutos, esfriar 60 e cobrir 20. Qual o último horário para pôr no forno?",
+  "passos": [
+   "Respondendo direto, o assistente diz 15h. Ele descontou uma hora e deixou o resto de fora.",
+   "Em etapas, ele parte das 16h e volta: para cobrir, o bolo precisa estar frio às 15h40.",
+   "Para esfriar, precisa sair do forno às 14h40. Para assar, precisa entrar às 14h.",
+   "Uma soma por código confere: 40 mais 60 mais 20 são 120 minutos, ou duas horas antes das 16h."
+  ]
+ },
+ "padrao": true,
+ "problema": "Alguém pergunta a um assistente a que horas pôr um bolo no forno para servir no horário. Ele responde direto, esquece uma etapa, e o bolo chega quente, com a cobertura derretendo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do horário de servir até o forno",
+   "passos": [
+    [
+     "dado",
+     "Servir às 16h",
+     "o objetivo"
+    ],
+    [
+     "passo",
+     "Cobrir: 20 minutos",
+     "frio às 15h40"
+    ],
+    [
+     "passo",
+     "Esfriar: 60 minutos",
+     "sair do forno às 14h40"
+    ],
+    [
+     "fim",
+     "Forno às 14h",
+     "40 minutos para assar"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-cot": "faz o modelo escrever a volta das 16h até o forno, etapa por etapa",
+  "l-refl": "revisa a resposta das 15h e procura a etapa que ficou de fora",
+  "l-verif": "confere a soma dos tempos com algo que não é o próprio modelo",
+  "l-custo": "pesa os tokens e a espera para decidir se a pergunta merece as etapas",
+  "l-falha": "mostra como as etapas podem enganar, por exemplo com um tempo inventado",
+  "l-metac": "faz o modelo estimar o quanto confia no horário e apontar o que falta saber"
+ },
+ "erros": [
+  "Achar que mais passos sempre dão resposta melhor.",
+  "Tratar o texto das etapas como prova de que o resultado está certo.",
+  "Gastar raciocínio longo em pergunta que é só buscar um fato."
+ ],
+ "comecar": "Pegue perguntas reais com mais de uma etapa e compare respostas diretas e em etapas, anotando acerto, tokens e tempo.",
+ "desafio": {
+  "pergunta": "Depois de coberto, o bolo agora precisa de 30 minutos na geladeira. Qual o último horário do forno e como conferir?",
+  "resposta": "13h30: são 40 mais 60 mais 20 mais 30, ou 150 minutos antes das 16h. Vale raciocinar em etapas e conferir a soma por código."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

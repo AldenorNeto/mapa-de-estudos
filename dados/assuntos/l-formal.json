@@ -8,10 +8,48 @@
  "motivo": "Dá prova em vez de opinião e ganha valor com código gerado, mas serve a poucos casos.",
  "frase": "Verificação formal checa a resposta com solvers SAT ou SMT e provas simbólicas.",
  "explicacao": [
-  "A verificação formal usa solucionadores lógicos para checar restrições de modo determinístico. Integrações com SAT e SMT verificam restrições formais, executam lógica proposicional e provam correção local, e provers simbólicos e checagens de invariantes fazem o mesmo para programas. Ela é útil em programação, segurança e matemática.",
-  "O padrão híbrido combina as partes: o modelo sugere, o solver verifica e o modelo ajusta. Isso reduz alucinações e melhora a consistência, mas exige traduzir o problema para uma linguagem formal, o que nem sempre é simples. Por isso a técnica é reservada a tarefas críticas, em que a prova vale o esforço."
+  "Solvers SAT e SMT são programas que decidem se um conjunto de condições lógicas pode ser satisfeito. Em vez de opinar, eles procuram um caso que quebre a regra. Se não existe nenhum, a regra está provada para aquele modelo do problema.",
+  "O uso comum é híbrido: o modelo propõe, o solver verifica e o modelo ajusta. O custo está em traduzir o problema para a linguagem formal. Uma tradução errada prova a coisa errada, então a técnica fica para tarefas críticas."
  ],
- "exemplo": "Uma regra de negócio, como o desconto nunca passar de 30%, é traduzida em restrição, e o solver confirma se a proposta respeita a regra.",
+ "exemplo": "A regra é desconto máximo de 30%. O modelo propõe somar 20% de cupom com 15% de fidelidade. O solver acha o caso em que o cliente tem os dois: 35%.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O modelo propõe e o solver confere o desconto",
+   "passos": [
+    [
+     "passo",
+     "Modelo propõe",
+     "cupom 20% mais fidelidade 15%"
+    ],
+    [
+     "decisao",
+     "Algum caso passa de 30%?",
+     "o solver procura"
+    ],
+    [
+     "passo",
+     "Modelo ajusta",
+     "com o caso que quebrou"
+    ],
+    [
+     "fim",
+     "Regra provada",
+     "nenhum caso passa"
+    ]
+   ],
+   "volta": "Depois do ajuste, o solver confere de novo."
+  }
+ ],
+ "erros": [
+  "Dizer que o programa está correto quando só uma propriedade foi provada.",
+  "Testar alguns clientes e chamar isso de prova para todos."
+ ],
+ "desafio": {
+  "pergunta": "O modelo ajusta a regra do desconto: quem tem cupom e fidelidade recebe no máximo 30%. O que o solver precisa mostrar?",
+  "resposta": "Que não existe combinação de cupom e fidelidade com desconto acima de 30%. Conferir só o cliente que tem os dois não cobre os outros caminhos da regra."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

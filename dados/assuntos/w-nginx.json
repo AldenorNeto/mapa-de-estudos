@@ -5,18 +5,27 @@
  "ordem": 2,
  "lugar": "Fica dentro de Servidores web como a alternativa orientada a eventos, comparada ao Apache.",
  "patente": 2,
- "motivo": "É ferramenta comum, com configuração fácil de pedir à IA.",
- "frase": "NGINX atende muitas conexões com poucos workers, cada um com um event loop não bloqueante.",
+ "motivo": "Saber como ele atende conexões explica por que um único trecho bloqueante atrasa muita gente de uma vez.",
+ "frase": "NGINX é um servidor web que atende muitas conexões com poucos processos, cada um revezando entre as que têm algo a fazer.",
  "explicacao": [
-  "NGINX foi criado por Igor Sysoev, com primeira versão pública em 2004, para resolver o problema C10K. A arquitetura é orientada a eventos: um processo master lê a configuração e gerencia os workers, e cada worker roda um event loop.",
-  "Não há thread por conexão. A I/O é não bloqueante e usa a notificação do kernel, com epoll no Linux. Uma operação bloqueante dentro do loop trava todas as conexões daquele worker.",
-  "O NGINX faz servidor estático, reverse proxy, balanceamento, cache, compressão e terminação TLS. O nginx -s reload troca a configuração sem derrubar conexões, e uma configuração inválida é recusada."
+  "Criado por Igor Sysoev para lidar com o problema C10K, teve a primeira versão pública em 2004. Um processo principal, o master, lê a configuração e comanda os processos que atendem, os workers.",
+  "Cada worker roda um event loop, um ciclo que recebe do sistema operacional os avisos de quais conexões estão prontas, com epoll no Linux. Não há thread por conexão. Por isso uma operação que bloqueia o loop atrasa todas as conexões daquele worker.",
+  "Ele entrega arquivos, repassa pedidos à aplicação como reverse proxy, reparte carga, guarda cache, comprime e termina TLS. O upstream é o bloco da configuração que lista os servidores de destino."
  ],
- "exemplo": "Ao rodar nginx -s reload depois de editar o upstream, os workers antigos terminam as conexões atuais e os novos já usam a configuração nova.",
+ "exemplo": "Você troca um servidor no upstream e roda nginx -s reload. Os workers novos usam a lista nova, e os antigos terminam o que já atendiam e saem.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que o reload derruba as conexões abertas. Os workers antigos terminam o que estavam fazendo.",
+  "Pôr espera ou cálculo pesado dentro do worker com um módulo ou script."
+ ],
+ "desafio": {
+  "pergunta": "Ao trocar o servidor no upstream, você esqueceu um ponto e vírgula e rodou nginx -s reload. O site cai?",
+  "resposta": "Não. O master testa a configuração, recusa a inválida e mantém os workers com a anterior. Rode nginx -t antes para ver o erro."
  }
 }

@@ -6,17 +6,109 @@
  "lugar": "É a peça que recebe os pedidos HTTP e os entrega ao backend.",
  "patente": 5,
  "motivo": "São peças prontas. Importa saber o papel e o modelo de conexões.",
- "frase": "Servidor web recebe requisições HTTP, entrega arquivos e encaminha o resto ao backend.",
+ "frase": "Servidor web é o programa que recebe os pedidos HTTP, entrega os arquivos prontos e repassa o resto para a aplicação.",
  "explicacao": [
-  "Servidor web recebe requisições HTTP e HTTPS e responde. Ele serve arquivos estáticos diretamente, com cabeçalhos e compressão, e encaminha o restante para a aplicação. Não executa regra de negócio.",
-  "Os dois servidores comparados são Apache e NGINX. O Apache é modular, aceita .htaccess e escolhe a concorrência pelo MPM. O NGINX é orientado a eventos, com poucos workers e um event loop em cada um.",
-  "Dois assuntos ajudam a entender essa diferença: o problema C10K, que é manter muitas conexões simultâneas, e o epoll, o mecanismo do kernel que permite isso. Não existe vencedor absoluto, porque o resultado depende de módulos, carga e configuração."
+  "O servidor web separa duas coisas: o que já está pronto em disco e o que precisa ser calculado. O primeiro ele entrega sozinho. O segundo ele encaminha, e a regra de negócio continua na aplicação.",
+  "Como fica na frente, ele segura as conexões de todos os navegadores, inclusive as paradas. Manter milhares delas abertas ficou conhecido como problema C10K.",
+  "Por isso importa o modelo de concorrência, ou seja, como o servidor divide o atendimento. Um processo por conexão gasta muita memória. Vigiar várias conexões por vez, com recursos como o epoll do Linux, gasta bem menos.",
+  "O NGINX nasceu nesse modelo de eventos. O Apache deixa escolher o modelo, inclusive um que libera a thread nas esperas. Nenhum vence sempre: depende dos módulos, da carga e da configuração."
  ],
- "exemplo": "Um NGINX serve os arquivos da pasta dist e manda /api para o Node na porta 3000.",
+ "exemplo": {
+  "cena": "A equipe põe o NGINX na frente. A tela já compilada fica na pasta dist, e a aplicação Node continua na porta 3000.",
+  "passos": [
+   "O navegador pede a página inicial. O NGINX lê o arquivo de dist e responde, sem chamar o Node.",
+   "A página pede /api/produtos. O NGINX repassa o pedido para a porta 3000.",
+   "O Node consulta os produtos e devolve a resposta, que o NGINX envia ao navegador.",
+   "O HTTPS e a compressão ficam no NGINX, e o Node cuida só das regras."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ]
+ },
+ "padrao": true,
+ "problema": "Um site roda só com um processo Node, que entrega imagens, cuida do HTTPS e executa as regras. Com muita gente baixando arquivo em rede lenta, ele fica ocupado com o que não é regra de negócio.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que o NGINX resolve e o que repassa",
+   "nos": [
+    [
+     "nav",
+     "pessoa",
+     "Navegador",
+     "Pede a página e os produtos."
+    ],
+    [
+     "ng",
+     "decisao",
+     "NGINX",
+     "Olha o caminho e decide quem responde."
+    ],
+    [
+     "dist",
+     "dado",
+     "Pasta dist",
+     "Arquivos prontos da tela."
+    ],
+    [
+     "node",
+     "passo",
+     "Node na 3000",
+     "Executa as regras da aplicação."
+    ]
+   ],
+   "fileiras": [
+    [
+     "nav"
+    ],
+    [
+     "ng"
+    ],
+    [
+     "dist",
+     "node"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "nav",
+     "ng",
+     "Pede a página e depois /api/produtos."
+    ],
+    [
+     "dist",
+     "ng",
+     "Entrega o arquivo da página.",
+     "dado"
+    ],
+    [
+     "ng",
+     "node",
+     "Repassa o que começa com /api."
+    ],
+    [
+     "ng",
+     "nav",
+     "Devolve o arquivo ou a resposta do Node."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-apache": "o servidor de módulos, que deixa escolher como atender e aceita ajuste por pasta",
+  "w-nginx": "o servidor de eventos, muito usado na frente da aplicação para entregar arquivos e repassar pedidos",
+  "w-c10k": "a dificuldade de manter muitas conexões abertas, que explica a escolha do modelo"
+ },
+ "erros": [
+  "Pôr regra de negócio na configuração do servidor web, onde é difícil testar.",
+  "Escolher entre Apache e NGINX por um teste de velocidade que não usa a sua carga."
+ ],
+ "comecar": "Sirva a pasta compilada do seu projeto com um servidor web e encaminhe só as rotas de API para a aplicação. Confira no log quem atendeu cada pedido.",
+ "desafio": {
+  "pergunta": "No site com NGINX, a página abre, mas /api/produtos devolve erro 502. Onde você procura primeiro?",
+  "resposta": "No caminho até o Node: se ele está rodando na porta 3000 e se o NGINX aponta para lá. A página abre porque sai da pasta dist, sem passar pelo Node."
  }
 }

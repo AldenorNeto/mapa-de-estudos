@@ -6,13 +6,13 @@
  "lugar": "Ajuda a gestão a separar a falha que afeta o produto da que não afeta.",
  "patente": 3,
  "motivo": "Reduz alarme falso, ainda em uso restrito.",
- "frase": "VEX informa se uma vulnerabilidade conhecida realmente afeta o produto no contexto em que está.",
+ "frase": "VEX é uma declaração, em geral de quem fornece o software, dizendo se uma falha conhecida afeta ou não aquele produto.",
  "explicacao": [
-  "VEX, sigla de Vulnerability Exploitability eXchange, é um documento que comunica se um componente vulnerável realmente afeta um produto. Enquanto a SBOM diz que o componente existe, o VEX responde se a vulnerabilidade é explorável naquele produto.",
-  "Os estados típicos são afetado, não afetado, em investigação e corrigido. O uso mais útil é reduzir ruído: se o código vulnerável não é alcançado, o VEX justifica a não correção e evita alarmes repetidos para o mesmo time.",
-  "O CycloneDX suporta VEX dentro do próprio arquivo, o que permite publicar a SBOM e a justificativa juntas. Assim quem recebe o software entende o risco sem refazer a análise."
+  "A sigla vem de Vulnerability Exploitability eXchange. A SBOM diz que o componente está lá, e o VEX diz o que a falha dele significa naquele produto e naquela versão.",
+  "A CISA descreve quatro estados: não afetado, afetado, corrigido e em investigação. Não afetado pede o motivo, como o código vulnerável não ser executado. Afetado pede o que o cliente deve fazer.",
+  "Não há um formato único: CSAF, OpenVEX e CycloneDX carregam VEX, e os nomes dos estados podem variar. O ganho é menos alarme repetido, desde que a declaração seja revista quando o produto muda."
  ],
- "exemplo": "Uma biblioteca tem uma falha crítica, mas o produto nunca chama a função afetada; o VEX marca a vulnerabilidade como não afetada e registra a justificativa.",
+ "exemplo": "Um sistema de estoque usa uma biblioteca de imagens com falha crítica na leitura de TIFF, mas só aceita PNG e nem inclui o leitor de TIFF. O fornecedor publica não afetado: o código vulnerável não está presente.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Marcar não afetado para limpar o painel, sem prova do motivo.",
+  "Aplicar a declaração de uma versão a todas as seguintes sem conferir."
+ ],
+ "desafio": {
+  "pergunta": "A próxima versão do sistema de estoque passa a incluir o leitor de TIFF para importar fotos. O VEX antigo continua valendo?",
+  "resposta": "Não para a nova versão, porque o motivo deixou de existir. Publique em investigação enquanto analisa e depois afetado, com a orientação, ou corrigido, quando a biblioteca for atualizada."
+ },
+ "padrao": true
 }

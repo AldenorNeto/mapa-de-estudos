@@ -6,12 +6,94 @@
  "lugar": "Fica dentro de raciocínio porque é a forma de dar fonte independente à deliberação, que sozinha não se corrige.",
  "patente": 6,
  "motivo": "Conferir com algo de fora do modelo é mais confiável do que pedir para ele revisar.",
- "frase": "Verificação externa confere a resposta com ferramentas independentes, não só com o próprio modelo.",
+ "frase": "Verificação externa confere a resposta com uma fonte independente, e não só com o próprio modelo.",
  "explicacao": [
-  "A verificação externa usa uma fonte independente para checar o raciocínio do modelo. Podem ser solvers simbólicos, executores de código, bases de fatos, simuladores ou outro modelo. O princípio é que o modelo sozinho tende a aumentar a confiança sem aumentar a factualidade, e uma fonte externa pode corrigir erros que a autoavaliação não enxerga.",
-  "Na prática, o pipeline vira geração, depois verificação externa e, quando necessário, aprovação humana. Para aplicações críticas, como medicina, direito e finanças, a verificação determinística é preferida, porque é auditável. O custo de cada verificador soma latência e chamadas, então ela deve ser acionada com critério."
+  "Revisar sozinho tende a aumentar a confiança sem aumentar o acerto. No pedido, o modelo não tinha informação nova, então só defendeu o que já dissera. A correção veio de algo de fora.",
+  "Essa fonte pode ser um cálculo por código, um solver, uma base de fatos, um simulador ou outro modelo. O caminho fica: gerar, verificar e, quando preciso, pedir aprovação humana.",
+  "Em áreas críticas, como medicina, direito e finanças, prefere-se a checagem determinística, que dá o mesmo resultado para a mesma entrada e pode ser auditada. Ela só vale se a entrada e a regra estiverem certas.",
+  "Cada verificador soma espera e custo. Acione conforme o risco da resposta: um imposto cobrado do cliente merece; uma saudação, não."
  ],
- "exemplo": "Uma resposta com um valor de imposto passa por uma API de cálculo; se o número divergir, a resposta é corrigida antes de sair.",
+ "exemplo": {
+  "cena": "Num pedido de 1000 reais, o assistente diz que o imposto é 180. A alíquota cadastrada é 12%. Números inventados para o exemplo.",
+  "passos": [
+   "Perguntado se tem certeza, o modelo repete 180 e acrescenta uma justificativa.",
+   "O sistema passa o pedido a um serviço de cálculo, que usa a alíquota cadastrada e devolve 120.",
+   "Os valores divergem, então a resposta é corrigida para 120 antes de sair.",
+   "Pedidos fora do cadastro vão para uma pessoa aprovar."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um assistente de vendas informa o imposto de um pedido. A equipe pede que ele revise o valor, ele confirma com mais certeza, e o número continua errado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O imposto antes de chegar ao cliente",
+   "passos": [
+    [
+     "passo",
+     "Modelo responde",
+     "imposto de 180"
+    ],
+    [
+     "passo",
+     "Serviço calcula",
+     "12% de 1000 dá 120"
+    ],
+    [
+     "decisao",
+     "Os dois batem?",
+     "180 não é 120"
+    ],
+    [
+     "fim",
+     "Sai 120",
+     "o valor calculado"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Que fonte de fora usar",
+   "colunas": [
+    [
+     "Ancoragem",
+     [
+      "afirmação sobre um documento",
+      "ex.: a política de troca"
+     ]
+    ],
+    [
+     "Verificação formal",
+     [
+      "regra que vale em todo caso",
+      "ex.: desconto nunca passa do teto"
+     ]
+    ],
+    [
+     "Debate",
+     [
+      "argumento sem gabarito à mão",
+      "ex.: a lógica de um parecer"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-debate": "usa outros modelos como críticos quando não há cálculo nem documento que decida",
+  "l-formal": "prova com um solver que uma regra, como o teto de desconto, não é quebrada",
+  "l-ground": "prende cada afirmação a um trecho ou dado que possa ser conferido"
+ },
+ "erros": [
+  "Chamar de verificação externa o mesmo modelo relendo a própria resposta.",
+  "Confiar no cálculo sem conferir se os dados enviados a ele estão certos.",
+  "Verificar e, quando os valores divergem, entregar a resposta mesmo assim."
+ ],
+ "comecar": "Liste as afirmações que causam prejuízo se saírem erradas e, para cada uma, escreva qual fonte fora do modelo pode confirmá-la.",
+ "desafio": {
+  "pergunta": "O serviço que calcula o imposto do pedido de 1000 reais saiu do ar. O assistente pode responder com o próprio cálculo?",
+  "resposta": "Não como valor conferido. Segure a resposta e avise que o imposto será confirmado, ou mande para uma pessoa. Sem a fonte de fora, o número é só uma sugestão."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

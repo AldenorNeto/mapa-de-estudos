@@ -8,10 +8,19 @@
  "motivo": "Custa várias chamadas e nem sempre melhora.",
  "frase": "Debate e críticos fazem modelos diferentes contestar um ao outro para expor falhas.",
  "explicacao": [
-  "No raciocínio adversarial, dois ou mais modelos competem para expor falhas no raciocínio um do outro. As contradições encontradas são agregadas e convertidas em refinamentos. Um caso típico é um conjunto de críticos heterogêneos, com especialistas em lógica formal, matemática, fatos e estilo, que avaliam a mesma resposta.",
-  "A diversidade importa porque um crítico do mesmo modelo tende a compartilhar o mesmo viés, o chamado self-bias. Por isso os críticos devem ser diferentes entre si. A limitação é que o debate ainda pode convergir para um erro comum, e, sem uma fonte externa, a discussão não garante que a resposta esteja certa."
+  "Um modelo responde e outros atacam a resposta, cada um por um ângulo, como lógica, contas, fatos ou estilo. As contradições achadas viram correções antes da entrega.",
+  "Use críticos diferentes: um crítico igual ao autor tende a repetir o mesmo viés, chamado self-bias. Mesmo assim o grupo pode concordar no erro, e cada rodada custa mais chamadas. Sem fonte de fora, acordo não é prova."
  ],
- "exemplo": "Um modelo afirma que uma data é certa e outro aponta a incoerência com o ano anterior; o sistema pede revisão antes de responder.",
+ "exemplo": "Um modelo diz que dar 15% de desconto e depois subir 15% volta ao preço inicial. O crítico testa com 100 reais: cai para 85 e sobe para 97,75. A resposta é refeita.",
+ "padrao": true,
+ "erros": [
+  "Decidir por votação entre cópias do mesmo modelo e chamar isso de verificação.",
+  "Deixar o debate sem número máximo de rodadas."
+ ],
+ "desafio": {
+  "pergunta": "Sobre o desconto de 15%, três críticos concordam que o preço volta a 100. O sistema pode publicar?",
+  "resposta": "Não só pelo acordo. A conta mostra 100 vezes 0,85 vezes 1,15, que dá 97,75. Onde há cálculo, rode o cálculo, pois ele vale mais que o número de votos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

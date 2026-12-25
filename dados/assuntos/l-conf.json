@@ -8,10 +8,58 @@
  "motivo": "O tom seguro engana quem lê, por isso pede checagem fora do modelo.",
  "frase": "Excesso de confiança faz o modelo afirmar com certeza o que deveria apontar como incerto.",
  "explicacao": [
-  "Excesso de confiança, ou overconfidence, é a tendência do modelo a mostrar certeza alta mesmo quando o processo interno tem muita incerteza. Ele se manifesta em números fabricados, em justificativas excessivamente refinadas e em explicações retroativas, que ajustam o raciocínio ao resultado desejado. Na prática, a resposta soa segura sem ser.",
-  "As mitigações mais comuns são prompts de incerteza, calibração de saída com ensembles ou redução de temperatura em tarefas factuais, regularização pela incerteza verbalizada e checagens automáticas de consistência por meta-verificadores. Penalizar fluxos que mantêm certeza extrema diante de vários caminhos possíveis também ajuda."
+  "O excesso de confiança, ou overconfidence, é mostrar certeza alta quando há muita incerteza por trás. Na geladeira, o texto soava seguro, mas cinco tentativas deram três causas diferentes. O tom não informa o quanto a resposta é sólida.",
+  "Os sinais são números inventados, justificativas refinadas demais e explicações montadas depois, para combinar com o resultado. O preço exato de um defeito que ninguém examinou é um deles.",
+  "Para conter isso, peça no prompt que o modelo declare dúvida e informação faltante, e compare várias respostas. Outro modelo pode checar a consistência. Baixar a temperatura só reduz a variação das respostas, e não torna a confiança correta.",
+  "Essas medidas reduzem o problema sem zerar. Para saber se a confiança declarada merece crédito, é preciso compará-la com os acertos reais, que é o trabalho da calibração."
  ],
- "exemplo": "Num pedido de estimativa com dados incompletos, o modelo responde com um número exato, sem avisar que é um chute.",
+ "exemplo": {
+  "cena": "Um cliente escreve que a geladeira parou de gelar. O assistente responde na hora: é o compressor, o conserto custa 900 reais. Números inventados para o exemplo.",
+  "passos": [
+   "A equipe faz a mesma pergunta cinco vezes. Duas respostas culpam o compressor, duas o ventilador e uma o sensor.",
+   "Cada uma das cinco vem no mesmo tom seguro, com justificativa detalhada e preço exato.",
+   "A equipe cria uma regra: se menos de quatro respostas concordarem, o assistente não aponta a causa.",
+   "O cliente passa a receber: há três causas possíveis, e só uma visita permite saber qual é."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma oficina usa um modelo para responder clientes. Ele diz que o defeito é o compressor e dá o preço, sem ter visto o aparelho. O cliente acredita, porque a resposta não mostra dúvida.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "A mesma pergunta feita cinco vezes",
+   "unidade": " vezes",
+   "max": 5,
+   "itens": [
+    [
+     "Compressor",
+     2
+    ],
+    [
+     "Ventilador",
+     2
+    ],
+    [
+     "Sensor",
+     1
+    ]
+   ],
+   "nota": "Números inventados. Todas as respostas vieram em tom seguro."
+  }
+ ],
+ "partes": {
+  "l-calconf": "mede se a certeza que o assistente declara sobre os defeitos bate com os acertos reais"
+ },
+ "erros": [
+  "Ler um tom firme ou um número exato como prova de que o modelo sabe.",
+  "Achar que respostas iguais estão certas: o modelo pode repetir o mesmo engano.",
+  "Pedir ao modelo uma nota de confiança e usá-la sem medir contra casos reais."
+ ],
+ "comecar": "Pegue perguntas reais sem informação suficiente, faça cada uma cinco vezes e veja quantas respostas concordam e quantas admitem a falta de dados.",
+ "desafio": {
+  "pergunta": "Agora as cinco respostas sobre a geladeira dizem compressor. O assistente já pode informar ao cliente que essa é a causa?",
+  "resposta": "Não como fato. A concordância mostra que o modelo não oscila, mas ninguém examinou o aparelho. Informe como hipótese e só confie mais depois de medir quantas unanimidades a visita confirmou."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

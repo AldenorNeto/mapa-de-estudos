@@ -8,10 +8,19 @@
  "motivo": "É o erro mais perigoso para o usuário, porque vem com cara de certo.",
  "frase": "Alucinação estruturada cria dados falsos com aparência de raciocínio lógico sólido.",
  "explicacao": [
-  "Alucinação estruturada acontece quando o raciocínio interno produz dados falsos, relações inexistentes ou conclusões tiradas de premissas espúrias. O que a torna perigosa é a forma: a estrutura do raciocínio dá impressão de lógica sólida e dificulta a checagem humana. Ela aparece mais em domínios técnicos, com pouca informação no prompt ou com espaço de busca amplo.",
-  "Como o CoT pode ser a própria fonte da falha, a checagem não pode depender só do modelo. Detectores externos, como modelos verificadores, pipelines de recuperação para confirmar fatos, validadores lógicos e detectores de raciocínio sem sustentação baseados em embeddings, reduzem o problema. A regra prática é tratar o modelo como gerador, e nunca como juiz da própria veracidade."
+  "O modelo parte de um dado que inventou, ou de uma relação que não existe, e constrói passos coerentes em cima. A lógica entre os passos parece boa, por isso quem lê deixa de conferir o ponto de partida.",
+  "Aparece mais em domínios técnicos, com pouca informação no pedido ou muitas respostas possíveis. Como o próprio raciocínio pode ser a falha, confira com algo de fora: documentação, execução do código ou outro verificador. O modelo gera, mas não julga a própria veracidade."
  ],
- "exemplo": "Um modelo cita um artigo que não existe e deduz a conclusão a partir dele, com um raciocínio que parece coerente.",
+ "exemplo": "Um programador pergunta como repetir um envio que falha. O modelo afirma que a biblioteca tem a opção repetir_sempre, que não existe, e conclui que basta ativá-la.",
+ "padrao": true,
+ "erros": [
+  "Confiar na conclusão porque cada passo segue do anterior.",
+  "Pedir ao mesmo modelo se a opção existe e aceitar o sim como prova."
+ ],
+ "desafio": {
+  "pergunta": "O modelo agora mostra um trecho de documentação sobre repetir_sempre, escrito na própria resposta. Isso basta para usar a opção?",
+  "resposta": "Não. O trecho saiu do mesmo gerador e pode ser inventado. Abra a documentação oficial da versão em uso ou rode o código e veja se a opção é aceita."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,13 @@
  "lugar": "É o cadastro que dá um nome único a cada falha conhecida. A gestão depende dele para saber do que se fala.",
  "patente": 3,
  "motivo": "Basta saber ler o código e procurar a correção.",
- "frase": "Código único que identifica uma falha conhecida em um produto real.",
+ "frase": "CVE é um código público que identifica uma falha conhecida em um produto real, para todos falarem da mesma coisa.",
  "explicacao": [
-  "CVE é a identidade de uma falha concreta em um produto real, como a CVE-2021-44228, que é a Log4Shell. Com esse código, ferramentas e pessoas sabem que estão falando da mesma falha.",
-  "A triagem acompanha as bases públicas, como NVD e OSV, que publicam as CVEs, e cruza o código com o tipo de fraqueza (CWE), a gravidade (CVSS) e a informação de alcance."
+  "O código tem o ano e um número, como CVE-2021-44228, a falha Log4Shell na biblioteca Log4j. O ano é o da reserva ou publicação do código, não o ano em que o erro foi escrito.",
+  "Quem atribui os códigos são as CNAs, organizações autorizadas pelo programa CVE, muitas delas os próprios fabricantes. O registro publicado descreve o produto e as versões afetadas, no formato 5.2.",
+  "Para quem defende, o código é a chave de busca: com ele se acha o aviso do fabricante, a versão corrigida e se há exploração conhecida. Outras bases, como NVD e OSV, completam o registro."
  ],
- "exemplo": "CVE-2021-44228 é o registro da Log4Shell.",
+ "exemplo": "Um alerta cita CVE-2021-44228. O time procura o código, confirma que um serviço usa uma versão afetada da Log4j e atualiza para a versão indicada no aviso atual do fabricante.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
    66
   ],
   "completado": true
- }
+ },
+ "erros": [
+  "Achar que sem CVE não há falha. Erro no seu próprio código normalmente não recebe um.",
+  "Parar na primeira correção publicada. Na Log4Shell vieram outras atualizações depois."
+ ],
+ "desafio": {
+  "pergunta": "O time atualizou a Log4j meses atrás pela CVE-2021-44228 e nunca mais olhou. Isso encerra o assunto?",
+  "resposta": "Não. A primeira correção foi incompleta e depois surgiram novos códigos. Confira o aviso atual do fabricante, a versão em uso hoje e se outros serviços ou pacotes internos ainda carregam a versão antiga."
+ },
+ "padrao": true
 }

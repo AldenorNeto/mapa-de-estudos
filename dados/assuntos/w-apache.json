@@ -6,17 +6,51 @@
  "lugar": "Fica dentro de Servidores web porque é uma das duas implementações comparadas no ramo.",
  "patente": 1,
  "motivo": "É alternativa mais antiga ao NGINX, estudada só se aparecer.",
- "frase": "Apache é um servidor web modular que escolhe o modelo de concorrência pelo MPM.",
+ "frase": "Apache é um servidor web feito de módulos, em que você escolhe como ele divide o trabalho entre processos e threads.",
  "explicacao": [
-  "Apache HTTP Server é o servidor tradicional, modular e extensível. Ele suporta .htaccess, que muda a configuração por diretório sem reiniciar o servidor, e usa a abstração apr_pollset para a I/O.",
-  "O comportamento depende do MPM. Prefork usa um processo por conexão, com isolamento total e compatibilidade com código não thread-safe, mas gasta muita memória. Worker combina processos com threads e usa menos memória. Event libera a thread enquanto o Keep-Alive espera.",
-  "O custo do .htaccess é que o Apache procura o arquivo em cada diretório do caminho a cada requisição. Se você controla a configuração, o melhor é colocar as regras no Directory do arquivo principal e desligar AllowOverride."
+  "Essa escolha é o MPM, o módulo que define quem atende cada conexão. No prefork, cada processo cuida de uma conexão por vez: isola bem e aceita código que não funciona com threads, mas gasta muita memória.",
+  "No worker, cada processo tem várias threads, o que economiza memória. O event parte do worker e libera a thread enquanto uma conexão mantida aberta, o Keep-Alive, espera o próximo pedido.",
+  "O Apache também aceita .htaccess, um arquivo que muda a configuração de uma pasta sem reiniciar. Em troca, ele procura esse arquivo em cada pasta do caminho, a cada pedido. Se a configuração é sua, ponha a regra no arquivo principal e desligue AllowOverride."
  ],
- "exemplo": "Um sistema legado com mod_php costuma rodar em prefork, que isola cada processo e aceita código antigo.",
+ "exemplo": "Um sistema antigo em PHP, rodando dentro do Apache com mod_php, usa prefork porque nem toda extensão dele é segura com threads.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ]
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os três MPM",
+   "colunas": [
+    [
+     "prefork",
+     [
+      "um processo por conexão",
+      "isola bem, gasta memória"
+     ]
+    ],
+    [
+     "worker",
+     [
+      "uma thread por conexão",
+      "gasta menos memória"
+     ]
+    ],
+    [
+     "event",
+     [
+      "a espera do Keep-Alive não prende thread",
+      "bom para muitas conexões paradas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O sistema PHP saiu do mod_php e agora roda em um processo separado, o PHP-FPM. Há muitas conexões paradas. Qual MPM usar?",
+  "resposta": "O event. O motivo do prefork era o PHP dentro do Apache, que acabou. O event não prende uma thread em cada conexão que só espera."
  }
 }

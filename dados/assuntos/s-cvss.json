@@ -6,12 +6,13 @@
  "lugar": "É a medida que a gestão usa para comparar a gravidade das falhas.",
  "patente": 3,
  "motivo": "A nota ajuda, mas não decide sozinha a prioridade.",
- "frase": "Nota de 0 a 10 para a gravidade de uma falha.",
+ "frase": "CVSS é um padrão que dá uma nota de 0 a 10 para a gravidade de uma falha, a partir de critérios públicos.",
  "explicacao": [
-  "CVSS é uma escala de 0 a 10 que combina impacto técnico e facilidade de exploração. A pontuação é genérica e não considera se o código vulnerável é usado.",
-  "Por isso a fila de correção deve ser ordenada pelo risco real, e não só pela pontuação."
+  "A versão atual é a 4.0, mantida pela FIRST, e muitas bases ainda mostram notas 3.1. A nota vai de baixa (0,1 a 3,9) a crítica (9,0 a 10), passando por média (4,0 a 6,9) e alta (7,0 a 8,9).",
+  "A nota publicada quase sempre é a Base: como se ataca e o que se perde, sem saber nada do seu sistema. Ameaça e ambiente ajustam esse valor.",
+  "Gravidade não é risco. Para ordenar a fila, some à nota a exploração conhecida, a exposição do sistema e se o código vulnerável roda."
  ],
- "exemplo": "Uma falha com nota 9,8 em uma função que o produto nunca chama pode esperar mais que uma de nota 7 em uso.",
+ "exemplo": "Duas falhas chegam juntas: uma com nota 9,8 em uma função que o produto nunca chama, outra com 7,0 na tela de login, aberta à internet. O time corrige primeiro a de 7,0.",
  "origem": {
   "tipo": "separado",
   "issues": [
@@ -20,5 +21,35 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que entra na nota no CVSS 4.0",
+   "camadas": [
+    [
+     "Ambiente",
+     "o peso da falha no seu sistema"
+    ],
+    [
+     "Ameaça",
+     "o que se sabe sobre exploração"
+    ],
+    [
+     "Base",
+     "a falha em si, igual para todos"
+    ]
+   ],
+   "nota": "Há ainda métricas suplementares, que informam mas não mudam a nota."
+  }
+ ],
+ "erros": [
+  "Corrigir só na ordem da nota Base, do 10 para baixo.",
+  "Comparar uma nota 3.1 com uma 4.0 como se fossem a mesma régua."
+ ],
+ "desafio": {
+  "pergunta": "A função da falha 9,8 passa a ser chamada por uma nova importação aberta a qualquer visitante. A ordem muda?",
+  "resposta": "Sim. Agora ela roda e está exposta, além de ter a nota maior. Vai para o topo, à frente da falha 7,0 do login, que continua na fila com prazo curto."
+ },
+ "padrao": true
 }

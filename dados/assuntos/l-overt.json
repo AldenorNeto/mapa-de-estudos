@@ -8,10 +8,48 @@
  "motivo": "É aviso útil sobre custo, já coberto por Quando raciocinar.",
  "frase": "Overthinking acontece quando o raciocínio longo piora a resposta em vez de melhorá-la.",
  "explicacao": [
-  "Overthinking é o excesso de raciocínio: o modelo pensa além do necessário, gera loops internos, cria inconsistências que tenta reconciliar e acaba errando. Em vez de corrigir o erro, a deliberação extra o amplia. Também se descrevem ataques deliberados que forçam esse comportamento.",
-  "Os sintomas são piora da resposta, aumento extremo de custo e comportamento errático. As defesas são limites rígidos de profundidade, heurísticas que detectam caminhos improváveis e um fallback para respostas curtas em cenários suspeitos. Monitorar a taxa de loops detectados e abortados ajuda a perceber o problema cedo."
+  "O modelo pensa além do necessário, volta aos mesmos pontos, cria dúvidas que depois tenta conciliar e pode terminar errado. O custo e a espera sobem muito. Há também ataques que plantam no texto de entrada tarefas que forçam essa volta.",
+  "As defesas são um limite firme de tokens, a detecção de repetição e uma saída curta quando o limite estoura. Acompanhe quantas respostas são cortadas por isso."
  ],
- "exemplo": "Uma pergunta simples recebe mais de 20 mil tokens de raciocínio em círculos, e a resposta final fica pior que a primeira tentativa.",
+ "exemplo": "Pedem a soma de 12, 15 e 20 reais. O modelo acha 47, passa a discutir se há taxa ou desconto não citados, gasta 20 mil tokens e responde 52. Números inventados.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a soma de três itens se perde",
+   "passos": [
+    [
+     "passo",
+     "Soma 12, 15 e 20",
+     "acha 47"
+    ],
+    [
+     "decisao",
+     "Há algo não citado?",
+     "taxa, desconto, embalagem"
+    ],
+    [
+     "passo",
+     "Supõe uma taxa",
+     "de 5 reais"
+    ],
+    [
+     "fim",
+     "Responde 52",
+     "errado"
+    ]
+   ],
+   "volta": "Sem limite, a dúvida recomeça várias vezes."
+  }
+ ],
+ "erros": [
+  "Tratar resposta longa como resposta mais cuidadosa.",
+  "Cortar o raciocínio sem avisar e entregar o texto pela metade."
+ ],
+ "desafio": {
+  "pergunta": "Na soma de 12, 15 e 20, o time põe limite de 500 tokens, mas o modelo o atinge ainda em dúvida. O que o sistema deve fazer?",
+  "resposta": "Ir para a saída curta: responder direto a soma pedida, sem taxas que ninguém citou, e registrar o corte. Aumentar o limite só daria mais espaço à volta."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

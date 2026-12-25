@@ -6,13 +6,22 @@
  "lugar": "É a parte da segurança que procura falhas antes de um atacante achar.",
  "patente": 6,
  "motivo": "Encontrar a falha antes do atacante é valioso, embora parte do trabalho já seja feita por ferramentas.",
- "frase": "Testes de segurança procuram falhas antes que o sistema chegue ao usuário.",
+ "frase": "Testes de segurança procuram falhas de propósito, antes que um atacante as encontre no sistema em uso.",
  "explicacao": [
-  "Testes de segurança são a etapa do ciclo que verifica o sistema contra ataques. Eles podem ser automáticos, como a análise estática e a dinâmica, ou manuais, como o pentest. A combinação cobre o que cada abordagem deixa de ver.",
-  "Os testes automáticos rodam cedo e com frequência, mas geram falsos positivos. Os testes manuais são mais lentos, mas encontram falhas lógicas e cadeias de exploração que as ferramentas não percebem. Por isso as equipes costumam combinar os dois e tratar os achados por gravidade.",
-  "Os resultados alimentam os security gates, pontos do pipeline que bloqueiam uma entrega quando um critério de segurança não é atendido. Assim o teste deixa de ser um relatório que ninguém lê e vira parte do fluxo de entrega."
+  "Cada teste da história achou algo que o outro não acharia. A análise automática é barata e repetível, mas só reconhece o que foi programada para buscar e acusa alarmes falsos que pedem triagem.",
+  "O pentest gasta tempo de especialista para provar que uma falha pode ser explorada. O red teaming provoca comportamentos ruins, sobretudo de agentes, mesmo sem uma exploração limpa. Por isso eles se somam.",
+  "O resultado só protege se mudar a entrega. Um portão de segurança é um ponto do pipeline que bloqueia a versão quando um critério não é atendido, como um achado crítico em aberto.",
+  "Falha corrigida vira teste fixo, para não voltar. E nenhum conjunto de testes prova que o sistema está seguro: ele mostra o que foi procurado e encontrado."
  ],
- "exemplo": "Um pipeline roda testes automáticos a cada pull request e só libera o merge quando não há achado crítico novo.",
+ "exemplo": {
+  "cena": "A loja vai lançar cupons de desconto e um agente de atendimento que responde clientes. Antes do lançamento, o time testa em um ambiente separado. A história é inventada.",
+  "passos": [
+   "A análise automática roda a cada mudança e acha a chave do serviço de pagamento escrita no repositório. O time troca a chave e a tira do código.",
+   "No pentest, o testador envia o pedido do cupom várias vezes ao mesmo tempo e o desconto é aplicado mais de uma vez.",
+   "No red teaming, alguém convence o agente de atendimento a prometer um desconto que a loja não oferece.",
+   "O time corrige as duas falhas, cria um teste fixo para cada uma e só então libera a entrega."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +29,96 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Uma loja virtual passa em todos os testes de funcionamento e vai ao ar. Dias depois, descobrem que o mesmo cupom podia ser usado várias vezes. Ninguém tinha testado o sistema como quem quer abusar dele.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como um achado vira proteção na loja",
+   "nos": [
+    [
+     "mudanca",
+     "dado",
+     "Mudança",
+     "O código novo da loja, com o cupom e o agente."
+    ],
+    [
+     "auto",
+     "passo",
+     "Análise automática",
+     "Roda a cada mudança: procura padrões conhecidos e repete os testes fixos."
+    ],
+    [
+     "portao",
+     "decisao",
+     "Portão",
+     "Bloqueia a entrega com achado crítico em aberto."
+    ],
+    [
+     "gente",
+     "pessoa",
+     "Teste manual",
+     "Pentest e red teaming, feitos por pessoas em ambiente separado."
+    ],
+    [
+     "ar",
+     "fim",
+     "Loja no ar",
+     "A versão que os clientes usam."
+    ]
+   ],
+   "fileiras": [
+    [
+     "mudanca"
+    ],
+    [
+     "auto"
+    ],
+    [
+     "portao",
+     "gente"
+    ],
+    [
+     "ar"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "mudanca",
+     "auto",
+     "Envia o código novo para ser examinado."
+    ],
+    [
+     "auto",
+     "portao",
+     "Entrega os achados, como a chave escrita no repositório."
+    ],
+    [
+     "gente",
+     "auto",
+     "A falha do cupom vira um teste fixo."
+    ],
+    [
+     "portao",
+     "ar",
+     "Libera a versão sem achado crítico em aberto."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-auto": "a primeira peneira, que roda a cada mudança e pega cedo os padrões de falha já conhecidos",
+  "s-pentest": "prova, com autorização e escopo, o que um atacante conseguiria fazer no sistema rodando",
+  "s-red": "provoca mau comportamento de propósito, sobretudo do agente, e alimenta a lista de casos de teste"
+ },
+ "erros": [
+  "Trocar o teste manual pela ferramenta. Falha de regra de negócio, como o cupom repetido, costuma passar pela análise automática.",
+  "Bloquear a entrega por qualquer alerta. Sem triagem e sem critério por gravidade, o time acaba ignorando o portão."
+ ],
+ "comecar": "Ligue a busca de segredos e a análise do código em cada mudança. Defina o que bloqueia a entrega e reserve teste manual para o que mexe com dinheiro, acesso ou dados pessoais.",
+ "desafio": {
+  "pergunta": "O agente de atendimento da loja passa a poder aplicar descontos sozinho, e a análise automática segue sem alertas. O que fazer antes de liberar?",
+  "resposta": "Fazer red teaming do agente, tentando obter descontos fora da regra por várias formas de pedir, e limitar no servidor o valor que ele pode aplicar. Cada ataque que funcionar vira teste fixo."
+ },
+ "padrao": true
 }

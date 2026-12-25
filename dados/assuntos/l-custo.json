@@ -6,12 +6,81 @@
  "lugar": "Fica dentro de raciocínio porque é o preço das técnicas anteriores, e decide quando elas valem a pena.",
  "patente": 5,
  "motivo": "Pensar mais custa dinheiro e tempo, e o ganho diminui.",
- "frase": "Raciocinar custa tokens e latência, e cada ganho adicional tem um retorno decrescente.",
+ "frase": "Raciocinar custa tokens e tempo de espera, e cada esforço extra costuma melhorar menos que o anterior.",
  "explicacao": [
-  "Raciocinar mais tem custo direto em tokens, em infraestrutura e em latência, que cresce quase linearmente com o número de passes internos. O ganho de acurácia por token adicional é sublinear: há um ponto em que mais raciocínio só gera redundância ou loops. Por isso o orçamento de pensamento, o thought budget, precisa ser calibrado.",
-  "O cálculo de retorno considera o ganho incremental de acurácia, o custo marginal em relação a um baseline sem raciocínio e o impacto em métricas como pass@k e exact match. Tarefas matemáticas e lógicas costumam ter retorno alto, tarefas de recuperação de fatos têm retorno baixo, e tarefas abertas variam conforme o prompt."
+  "Token é o pedaço de texto que o modelo lê ou escreve, e é o que costuma ser cobrado. O raciocínio gera texto antes da resposta, então soma dinheiro, máquina e latência, que é o tempo de espera.",
+  "O ganho não acompanha o gasto. Na livraria, pensar não melhorou nenhuma pergunta simples e melhorou muito as contas. Depois de certo ponto, mais texto só repete ideias ou entra em voltas.",
+  "Por isso se define um orçamento de pensamento, o limite de tokens para raciocinar. Para calibrá-lo, compare com a versão sem raciocínio: quantos acertos a mais aparecem e quanto custa cada um.",
+  "O acerto pode ser medido por exact match, resposta igual à esperada, ou pass@k, ao menos um acerto em k tentativas. Matemática e lógica costumam compensar; buscar um fato, pouco; tarefas abertas variam com o pedido."
  ],
- "exemplo": "Uma pergunta de fato simples custa 50 tokens sem raciocínio e 900 com ele, sem ganho de acerto, então o raciocínio não compensa.",
+ "exemplo": {
+  "cena": "O assistente da livraria recebe 1000 perguntas por dia: 800 são de fato simples e 200 pedem conta, como somar descontos e frete. Números inventados para o exemplo.",
+  "passos": [
+   "Sem raciocínio, cada resposta gasta 50 tokens. Ele acerta 760 das perguntas simples e 120 das contas, 880 ao todo.",
+   "Com raciocínio em tudo, cada resposta gasta 900 tokens. As contas sobem para 180 acertos, e as simples continuam em 760.",
+   "A equipe deixa o raciocínio só nas contas: 800 vezes 50 mais 200 vezes 900 dá 220 mil tokens.",
+   "Os acertos ficam em 940, iguais aos do raciocínio em tudo, que gastava 900 mil tokens por dia."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma livraria liga o raciocínio em todas as perguntas do atendimento. A conta do modelo dispara e o cliente espera mais, até para saber o horário de funcionamento, que já saía certo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tokens gastos por dia",
+   "unidade": " mil",
+   "max": 900,
+   "itens": [
+    [
+     "Nunca raciocinar",
+     50
+    ],
+    [
+     "Raciocinar sempre",
+     900
+    ],
+    [
+     "Só nas contas",
+     220
+    ]
+   ],
+   "nota": "Números inventados. Só nas contas: 800 x 50 + 200 x 900 = 220 mil."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Respostas certas em 1000",
+   "max": 1000,
+   "itens": [
+    [
+     "Nunca raciocinar",
+     880
+    ],
+    [
+     "Raciocinar sempre",
+     940
+    ],
+    [
+     "Só nas contas",
+     940
+    ]
+   ],
+   "nota": "Números inventados. 760 simples mais 120 ou 180 contas."
+  }
+ ],
+ "partes": {
+  "l-quando": "escolhe quais perguntas da livraria pagam o raciocínio e quais saem direto",
+  "l-sis12": "dá nome aos dois modos: a resposta rápida do horário e a lenta da conta com descontos"
+ },
+ "erros": [
+  "Ligar o raciocínio em tudo porque melhorou um conjunto de problemas de matemática.",
+  "Olhar só o acerto e esquecer o custo e a espera de cada resposta.",
+  "Supor que dobrar o orçamento de pensamento dobra a qualidade."
+ ],
+ "comecar": "Separe uma amostra de perguntas por tipo, rode com e sem raciocínio e anote acertos, tokens e tempo de cada tipo.",
+ "desafio": {
+  "pergunta": "Na livraria, dar 3600 tokens a cada conta, em vez de 900, leva os acertos de 180 para 182 em 200. Vale a pena?",
+  "resposta": "Em geral não. São 200 vezes 2700, ou 540 mil tokens a mais por dia, para 2 acertos. Só valeria se cada erro desses custasse mais que isso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

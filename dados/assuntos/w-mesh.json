@@ -6,18 +6,107 @@
  "lugar": "É um conjunto de intermediários, um ao lado de cada serviço.",
  "patente": 3,
  "motivo": "Resolve problema de quem tem muitos serviços. Para a maioria, complica.",
- "frase": "Service mesh adiciona mTLS, retries e circuit breakers à comunicação entre serviços.",
+ "frase": "Service mesh é uma camada que cuida da conversa entre serviços, pondo ao lado de cada um um proxy que protege e controla as chamadas.",
  "explicacao": [
-  "Service mesh é uma camada de infraestrutura que cuida da comunicação entre serviços, com sidecars em cada um e um plano de controle que os configura. A aplicação continua fazendo chamadas comuns.",
-  "As funções principais são mTLS, que cifra ponto a ponto; retries com budget, backoff exponencial e jitter; circuit breakers, que evitam chamar serviços caídos; e bulkheads, que isolam recursos por domínio.",
-  "Um exemplo com Resilience4j, em Java, abre o circuito quando a taxa de falha passa de 50 por cento e o mantém aberto por 30 segundos. O ganho é tirar essa lógica de dentro de cada serviço."
+  "No formato mais comum, o proxy se chama sidecar: ele roda junto do serviço e intercepta o que entra e sai. Um plano de controle configura todos. Há também meshes sem sidecar.",
+  "Os proxies aplicam mTLS, em que os dois lados provam quem são e a conversa vai cifrada. Também repetem chamadas que falharam e param de chamar uma instância que só dá erro, o que se chama circuit breaker.",
+  "Assim cada equipe deixa de reescrever essas regras em cada linguagem. O custo é mais uma peça para operar, com consumo e demora extras, que só se paga com muitos serviços."
  ],
- "exemplo": "Um serviço de pagamento que falha em 60% das chamadas tem o circuito aberto, e o pedido falha rápido em vez de travar.",
+ "exemplo": "O serviço de pedidos chama o de estoque. Uma das instâncias do estoque só devolve erro, e o sidecar de pedidos para de mandar chamadas para ela.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2,
    11
   ]
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A chamada passa pelos dois proxies",
+   "nos": [
+    [
+     "ctl",
+     "dado",
+     "Plano de controle",
+     "Guarda as regras e configura os proxies."
+    ],
+    [
+     "pp",
+     "passo",
+     "Proxy de pedidos",
+     "Sidecar de quem chama. Repete e desvia."
+    ],
+    [
+     "pe",
+     "passo",
+     "Proxy de estoque",
+     "Sidecar de quem recebe."
+    ],
+    [
+     "ped",
+     "passo",
+     "Pedidos",
+     "Faz uma chamada comum."
+    ],
+    [
+     "est",
+     "passo",
+     "Estoque",
+     "Responde quantos itens há."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ctl"
+    ],
+    [
+     "pp",
+     "pe"
+    ],
+    [
+     "ped",
+     "est"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ctl",
+     "pp",
+     "Envia as regras de repetição e certificados.",
+     "dado"
+    ],
+    [
+     "ctl",
+     "pe",
+     "Envia as mesmas regras ao outro lado.",
+     "dado"
+    ],
+    [
+     "ped",
+     "pp",
+     "Pede o estoque de um item."
+    ],
+    [
+     "pp",
+     "pe",
+     "Leva o pedido cifrado com mTLS."
+    ],
+    [
+     "pe",
+     "est",
+     "Entrega a chamada ao serviço."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Repetir no código e também no mesh: 3 tentativas em cada um podem virar 9 chamadas.",
+  "Repetir uma cobrança sem proteção contra duplicidade."
+ ],
+ "desafio": {
+  "pergunta": "São só os serviços de pedidos e de estoque, e falta apenas repetir a chamada que falha. Vale instalar um service mesh?",
+  "resposta": "Em geral não. Uma repetição com limite no próprio serviço resolve. O mesh passa a compensar quando há muitos serviços pedindo as mesmas regras."
  }
 }

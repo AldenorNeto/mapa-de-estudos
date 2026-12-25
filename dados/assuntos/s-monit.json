@@ -6,18 +6,104 @@
  "lugar": "É a parte da gestão que continua depois da entrega.",
  "patente": 3,
  "motivo": "Avisa quando surge falha nova em algo que já está no ar. Liga-se uma vez e responde-se aos alertas.",
- "frase": "Monitoramento contínuo avisa quando uma vulnerabilidade nova atinge um componente já em produção.",
+ "frase": "Monitoramento contínuo avisa quando uma falha nova atinge um componente que já está em produção.",
  "explicacao": [
-  "Um scanner responde se há vulnerabilidade agora. O monitoramento responde se uma vulnerabilidade apareceu depois, sem nova análise do código. Para isso, o inventário é guardado e comparado de forma contínua com as bases de falhas.",
-  "O gerenciamento de SBOM envolve armazenar as SBOMs por versão, comparar um release com o anterior para ver o diff e detectar o dependency drift, que é a mudança silenciosa de versões. Assim fica claro o que mudou entre as versões de um mesmo sistema.",
-  "O Dependency-Track, projeto da OWASP, implementa esse conceito: ingere SBOMs, mantém histórico, calcula risco, aplica políticas, gera alertas e oferece um explorador visual. Com ele, uma CVE nova dispara alerta para todos os sistemas que usam o componente, sem novo build."
+  "Um scanner no build responde se há falha conhecida naquele momento. Depois disso o sistema fica no ar, o código não muda e as bases de falhas continuam crescendo.",
+  "Por isso cada versão entregue guarda sua SBOM, a lista de componentes e versões. Essas listas são comparadas de novo sempre que chega uma falha, sem gerar outro build.",
+  "Comparar a SBOM de duas versões também mostra o que mudou, inclusive troca silenciosa de dependências. O Dependency-Track, da OWASP, faz isso: recebe SBOMs, guarda o histórico, aplica políticas e gera alertas."
  ],
- "exemplo": "Um componente está em produção há meses; quando surge uma CVE crítica para ele, o Dependency-Track avisa o time responsável sem que ninguém rode uma nova análise.",
+ "exemplo": "Um serviço de boletos está no ar há oito meses. Sai uma CVE crítica para a biblioteca de PDF que ele usa, e o responsável é avisado sem ninguém rodar nova análise.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2,
    66
   ]
- }
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como o aviso chega sem novo build",
+   "nos": [
+    [
+     "build",
+     "passo",
+     "Build",
+     "Gera a lista de componentes a cada versão entregue."
+    ],
+    [
+     "sbom",
+     "dado",
+     "SBOM",
+     "A lista guardada da versão do serviço de boletos que está no ar."
+    ],
+    [
+     "bases",
+     "dado",
+     "Base de falhas",
+     "Recebe falhas novas todos os dias."
+    ],
+    [
+     "compara",
+     "passo",
+     "Monitor",
+     "Cruza as listas guardadas com as falhas."
+    ],
+    [
+     "time",
+     "pessoa",
+     "Responsável",
+     "Recebe o alerta e decide o que fazer."
+    ]
+   ],
+   "fileiras": [
+    [
+     "build"
+    ],
+    [
+     "sbom",
+     "bases"
+    ],
+    [
+     "compara"
+    ],
+    [
+     "time"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "build",
+     "sbom",
+     "Guarda a lista da versão entregue."
+    ],
+    [
+     "sbom",
+     "compara",
+     "Informa que os boletos usam a biblioteca de PDF.",
+     "dado"
+    ],
+    [
+     "bases",
+     "compara",
+     "Traz a CVE nova da biblioteca de PDF.",
+     "dado"
+    ],
+    [
+     "compara",
+     "time",
+     "Avisa o responsável pelo serviço de boletos."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar só a SBOM mais recente, quando há versões antigas ainda instaladas.",
+  "Gerar alerta sem dono nem prazo. Ele vira ruído."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de boletos tem uma versão nova em teste, mas a produção roda a anterior. Qual SBOM o monitor deve acompanhar?",
+  "resposta": "As duas, e sem falta a da produção, porque é ela que está exposta. Marque cada SBOM com a versão e o ambiente e só retire a antiga quando ela sair do ar."
+ },
+ "padrao": true
 }

@@ -9,7 +9,7 @@
  "frase": "Regra que o balanceador usa para escolher qual instância recebe cada pedido novo, como um atendente que decide para qual caixa mandar o próximo cliente.",
  "explicacao": [
   "O algoritmo mais simples é o round-robin: cada pedido novo vai para a próxima instância da lista, em ordem circular. Ele funciona bem quando os pedidos custam mais ou menos o mesmo e as instâncias têm a mesma força.",
-  "Quando os pedidos variam muito, o round-robin erra. Uma instância pode receber vários uploads pesados enquanto outra fica ociosa. O algoritmo de menos conexões manda o pedido para quem tem menos trabalho aberto naquele momento.",
+  "Quando os pedidos variam muito, o round-robin erra. Uma instância pode receber vários uploads pesados enquanto outra fica ociosa. O algoritmo de menos conexões manda o pedido para quem tem menos conexões abertas naquele momento.",
   "Hash escolhe o destino pelo IP ou pelo usuário, então o mesmo cliente cai sempre na mesma instância. Isso ajuda em sessão fixa. Com hash comum, quando uma instância sai do grupo, muitos clientes mudam de destino. O hash consistente reduz esse efeito."
  ],
  "exemplo": "Três instâncias recebem 9 pedidos. Com round-robin, cada uma recebe 3. Se os pedidos da instância A duram 2 segundos e os das outras duram 50 milissegundos, A acumula trabalho e as outras ficam quase paradas. Números inventados para ilustrar.",
@@ -24,5 +24,28 @@
  "erros": [
   "Achar que round-robin divide a carga igualmente. Ele divide pedidos, não trabalho.",
   "Usar hash para sessão sem considerar que, ao cair uma instância, parte dos clientes perde a sessão local."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Trabalho recebido com round-robin",
+   "unidade": " ms",
+   "max": 6000,
+   "itens": [
+    [
+     "Instância A",
+     6000
+    ],
+    [
+     "Instância B",
+     150
+    ],
+    [
+     "Instância C",
+     150
+    ]
+   ],
+   "nota": "Números inventados. Cada uma recebe 3 pedidos: A soma 3 vezes 2.000 ms; B e C somam 3 vezes 50 ms."
+  }
  ]
 }

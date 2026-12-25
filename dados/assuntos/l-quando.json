@@ -6,12 +6,61 @@
  "lugar": "Fica dentro de custo de raciocinar porque é a estratégia que decide quanto desse custo vale a pena pagar.",
  "patente": 5,
  "motivo": "É a regra prática para controlar esse custo, e cada modelo pede um ajuste.",
- "frase": "Raciocinar só quando a tarefa pede, com gatilhos baseados em incerteza ou complexidade.",
+ "frase": "Decidir quando raciocinar é ligar o raciocínio em etapas só nas perguntas que dão sinais de precisar dele.",
  "explicacao": [
-  "A decisão de quando raciocinar é o triggering adaptativo. O sistema ativa o raciocínio profundo só quando há sinais de necessidade, como alta entropia na distribuição de logits, divergência entre várias amostras, tipo de tarefa ou domínio de alto risco. Assim evita gastar tokens em perguntas triviais, e a latência fica mais previsível.",
-  "Esse controle é chamado de raciocínio elástico: a profundidade varia conforme a dificuldade percebida, e pode haver um orçamento de tempo ou de custo. O risco é um gatilho mal calibrado suprimir o raciocínio justamente onde ele seria necessário, então a regra de acionamento precisa ser estável e testada."
+  "Essa escolha se chama triggering adaptativo, ou gatilho que se ajusta ao pedido. Os sinais podem ser o tipo de tarefa, o risco do assunto, respostas diferentes entre várias tentativas ou alta entropia, que é o modelo dividido entre muitas continuações.",
+  "É o chamado raciocínio elástico: a profundidade cresce com a dificuldade, dentro de um limite de tempo ou custo. O risco é o gatilho falhar justamente numa pergunta difícil, então a regra precisa ser testada com casos reais."
  ],
- "exemplo": "Uma pergunta de cadastro simples é respondida direto, e uma pergunta sobre cálculo de prazos com feriados ativa o raciocínio em etapas.",
+ "exemplo": "Numa academia, “que horas abre?” é respondida direto. Já “cancelei o plano anual no quarto mês, quanto volta?” cruza multa e meses usados, e ativa o raciocínio em etapas.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que o gatilho pode acertar ou errar",
+   "linhas": [
+    "Pergunta difícil",
+    "Pergunta simples"
+   ],
+   "colunas": [
+    "Raciocinou",
+    "Respondeu direto"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Conta feita",
+      "cancelamento do plano"
+     ],
+     [
+      "erro",
+      "Erro na conta",
+      "o pior caso"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Gasto à toa",
+      "horário de abertura"
+     ],
+     [
+      "certo",
+      "Rápido e barato",
+      ""
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Medir a dificuldade pelo tamanho da pergunta: uma frase curta pode exigir várias contas.",
+  "Criar o gatilho e nunca conferir o que ele deixou passar sem raciocínio."
+ ],
+ "desafio": {
+  "pergunta": "A academia vê que “posso congelar o plano?” sai direto e erra quando o aluno já congelou antes. O que mudar no gatilho?",
+  "resposta": "Ativar o raciocínio quando a pergunta depender do histórico do aluno, e incluir esse caso nos testes da regra."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,16 +6,87 @@
  "lugar": "É um tipo de balanceamento, o que decide pelo conteúdo do pedido.",
  "patente": 4,
  "motivo": "Permite rotear pelo conteúdo do pedido, recurso já pronto nos provedores.",
- "frase": "Balanceamento que lê o pedido HTTP para decidir o destino.",
+ "frase": "Balanceamento L7 é o que abre o pedido HTTP, lê o que está escrito nele e só então escolhe quem vai atender.",
  "explicacao": [
-  "L7 é o balanceamento na camada HTTP ou gRPC. Ele lê o caminho e os cabeçalhos, por isso roteia /api/v1/users para um serviço específico e mede métricas por endpoint.",
-  "Pode terminar o TLS, com latência de 2 a 10 ms. Compensa quando a decisão depende do pedido."
+  "L7 é a camada da aplicação, onde ficam o HTTP e o gRPC. O balanceador lê o caminho, o método e os cabeçalhos, e por isso manda cada tipo de pedido para um grupo de instâncias diferente.",
+  "Para ler um pedido cifrado, ele precisa terminar o TLS, ou seja, abrir a criptografia ali mesmo. Depois de ler, pode aplicar um tempo limite por rota e medir erros e demora de cada caminho.",
+  "Esse trabalho gasta mais processamento e acrescenta mais demora que repassar conexões sem ler. Compensa quando a decisão depende do conteúdo do pedido."
  ],
- "exemplo": "Um balanceador L7 manda /payments para o serviço de pagamento com timeout de 2 segundos.",
+ "exemplo": "Uma loja tem um só endereço. O balanceador manda /pagamentos para o serviço de pagamento, com limite de 2 segundos, e /busca para o serviço de busca.",
  "origem": {
   "tipo": "separado",
   "issues": [
    11
   ]
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um endereço, dois destinos",
+   "nos": [
+    [
+     "cli",
+     "pessoa",
+     "Cliente",
+     "Usa a loja por um endereço só."
+    ],
+    [
+     "lb",
+     "decisao",
+     "Balanceador L7",
+     "Abre o TLS, lê o caminho e escolhe o grupo."
+    ],
+    [
+     "pag",
+     "passo",
+     "Pagamento",
+     "Instâncias que cobram. Limite de 2 segundos."
+    ],
+    [
+     "bus",
+     "passo",
+     "Busca",
+     "Instâncias que procuram produtos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cli"
+    ],
+    [
+     "lb"
+    ],
+    [
+     "pag",
+     "bus"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cli",
+     "lb",
+     "Envia o pedido HTTPS para a loja."
+    ],
+    [
+     "lb",
+     "pag",
+     "Se o caminho é /pagamentos, repassa para o pagamento."
+    ],
+    [
+     "lb",
+     "bus",
+     "Se o caminho é /busca, repassa para a busca."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esperar que um balanceador que não abre o TLS escolha o destino pelo caminho.",
+  "Esquecer que quem termina o TLS vê o conteúdo e precisa guardar o certificado com cuidado."
+ ],
+ "desafio": {
+  "pergunta": "A loja quer que /busca tenha limite de 1 segundo, sem mudar o limite do pagamento. O balanceador L7 dá conta?",
+  "resposta": "Sim. Ele lê o caminho de cada pedido, então aplica um limite em /busca e mantém os 2 segundos em /pagamentos."
  }
 }

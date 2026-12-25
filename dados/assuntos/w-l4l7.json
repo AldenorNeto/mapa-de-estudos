@@ -5,18 +5,29 @@
  "ordem": 1,
  "lugar": "É um tipo de balanceamento, o que decide pela conexão, sem ler o conteúdo.",
  "patente": 4,
- "motivo": "É uma escolha pontual ao montar a entrada do sistema.",
- "frase": "Balanceamento por conexão TCP ou UDP, sem ler o conteúdo.",
+ "motivo": "Decide se a entrada pode escolher o destino pelo conteúdo do pedido ou só repassar conexões.",
+ "frase": "Balanceamento L4 é o que escolhe o destino de cada conexão TCP ou UDP olhando endereço e porta, sem ler o que vai dentro.",
  "explicacao": [
-  "L4 é o balanceamento na camada de transporte, sobre TCP ou UDP. Não lê o conteúdo, por isso é rápido, com latência abaixo de 1 ms, e costuma ser usado para alta vazão, como streaming. Nele o TLS passa direto.",
-  "A escolha é um trade-off: L4 para vazão e menor custo de processamento, L7 quando a decisão depende do pedido. Os dois podem coexistir em camadas diferentes."
+  "L4 é a camada de transporte, onde ficam o TCP e o UDP. O balanceador vê de onde a conexão vem e para qual porta vai, escolhe uma instância e repassa os bytes.",
+  "Como não interpreta o conteúdo, gasta pouco processamento e aguenta muito volume, como em transmissão de vídeo. Em geral o TLS passa direto e só a instância abre a criptografia.",
+  "O preço é que a escolha vale para a conexão inteira. Se um cliente manda mil pedidos pela mesma conexão, como é comum em gRPC, todos caem na mesma instância.",
+  "Se a decisão depende do pedido, use L7. Um L4 pode ficar na frente de vários L7."
  ],
- "exemplo": "Um serviço de streaming usa L4 para repartir milhares de conexões sem abrir o conteúdo delas.",
+ "exemplo": "Um serviço de vídeo recebe 30 mil conexões e tem 3 servidores. O balanceador L4 reparte cerca de 10 mil para cada um, sem abrir o conteúdo.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que L4 equilibra pedidos. Ele equilibra conexões, e uma conexão pode carregar muito mais trabalho que outra.",
+  "Pedir rota por caminho a um balanceador L4, que não lê o caminho."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de vídeo agora quer mandar /ao-vivo para um grupo separado de servidores. O balanceador L4 resolve?",
+  "resposta": "Não, ele não lê o caminho. Use um balanceador L7, atrás do L4, ou uma porta própria para o ao vivo."
  }
 }

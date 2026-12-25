@@ -6,13 +6,23 @@
  "lugar": "Falhas conhecidas existem em qualquer software, não só no de terceiros. Por isso a gestão delas fica direto em Segurança.",
  "patente": 6,
  "motivo": "A lista de falhas nunca acaba, e o valor está em decidir o que corrigir primeiro.",
- "frase": "Gestão de vulnerabilidades reconhece falhas conhecidas nos componentes e decide o que corrigir primeiro.",
+ "frase": "Gestão de vulnerabilidades acompanha as falhas conhecidas nos componentes do sistema e decide o que corrigir primeiro.",
  "explicacao": [
-  "Vulnerabilidade é uma falha que pode ser explorada. Quando ela está em um componente de terceiros, a falha pode ser conhecida há tempo e ter identificador próprio. A gestão compara o inventário com bases públicas e decide o que tratar.",
-  "Os termos centrais são CVE, o identificador da falha; CWE, o tipo de fraqueza; e CVSS, a severidade de 0 a 10. Bases como NVD, OSV, GitHub Advisory Database e OSS Index guardam essas informações e alimentam as ferramentas de análise.",
-  "O maior desafio não é achar a falha, e sim priorizar. Uma dependência vulnerável pode não ser alcançável pelo código, ou pode ser um falso positivo. Para isso existe o VEX, que diz se a falha afeta de fato o produto."
+  "A ordem saiu de perguntas diferentes. CVE diz qual é a falha, CWE diz que tipo de erro a causou e CVSS diz quão grave ela é em geral. Nenhuma das três sabe como o seu sistema usa o componente.",
+  "Por isso entram o contexto e a ameaça. Alcançabilidade pergunta se o trecho vulnerável é executado. O catálogo KEV, da CISA, lista falhas já exploradas na prática, e a EPSS, da FIRST, estima a chance de exploração.",
+  "A decisão precisa ficar registrada. Corrigir, adiar com prazo ou declarar não afetado em um documento VEX evita refazer a mesma análise. O registro é revisto quando o código ou a ameaça mudam.",
+  "As bases não são iguais. A NVD deixou em 2026 de completar os dados de todas as CVEs, então consulte também o aviso do fabricante e fontes como OSV e GitHub Advisory Database."
  ],
- "exemplo": "O scanner encontra uma CVE em uma versão antiga do pacote; o time confere se o trecho vulnerável é usado pelo código e atualiza a versão se for.",
+ "exemplo": {
+  "cena": "O sistema de agendamento de uma clínica guarda exames enviados por pacientes. Uma análise traz três alertas em bibliotecas de terceiros. A história é inventada.",
+  "passos": [
+   "O time cruza a lista de componentes e versões com bases públicas. Cada alerta vem com o código da falha, o tipo de erro e a nota.",
+   "A falha da biblioteca de envio de arquivos já é explorada na prática e a tela é aberta aos pacientes. Vai para correção no mesmo dia.",
+   "A falha do gerador de relatórios é crítica, mas o sistema nunca chama a função. O time registra não afetado, com o motivo.",
+   "A terceira é média e roda só na área interna. Ganha prazo e responsável.",
+   "O inventário continua sendo comparado, e um alerta novo reabre a triagem."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +30,99 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "O scanner de uma clínica mostra dezenas de alertas, vários marcados como críticos. O time corrige na ordem da lista, gasta semanas em código que nunca roda e deixa no ar uma falha que já estava sendo atacada.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "De onde vem cada decisão na clínica",
+   "nos": [
+    [
+     "inv",
+     "dado",
+     "Inventário",
+     "Componentes e versões do sistema de agendamento."
+    ],
+    [
+     "bases",
+     "dado",
+     "Bases públicas",
+     "Falhas conhecidas, com código, tipo, nota e exploração."
+    ],
+    [
+     "triagem",
+     "decisao",
+     "Triagem",
+     "Decide pela exploração, pela exposição e pelo uso do código."
+    ],
+    [
+     "corrige",
+     "fim",
+     "Correção",
+     "O que é atualizado, com prazo e responsável."
+    ],
+    [
+     "registro",
+     "dado",
+     "Registro VEX",
+     "A justificativa do que não afeta o sistema."
+    ]
+   ],
+   "fileiras": [
+    [
+     "inv",
+     "bases"
+    ],
+    [
+     "triagem"
+    ],
+    [
+     "corrige",
+     "registro"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "inv",
+     "triagem",
+     "Mostra as três bibliotecas e suas versões.",
+     "dado"
+    ],
+    [
+     "bases",
+     "triagem",
+     "Informa as três falhas e qual já é explorada.",
+     "dado"
+    ],
+    [
+     "triagem",
+     "corrige",
+     "Envio de arquivos hoje, falha média com prazo."
+    ],
+    [
+     "triagem",
+     "registro",
+     "Relatórios: não afetado, a função não roda."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-cve": "dá o código único de cada falha, para buscar o aviso e a correção sem confusão",
+  "s-cwe": "nomeia o tipo de erro, para atacar a causa quando ele se repete",
+  "s-cvss": "mede a gravidade em uma escala comum, que é só o começo da prioridade",
+  "s-vex": "registra e comunica se a falha afeta o produto, com o motivo",
+  "s-monit": "reabre a triagem quando surge falha nova em algo que já está no ar",
+  "s-reach": "verifica se o sistema chega ao trecho vulnerável, o que muda a urgência"
+ },
+ "erros": [
+  "Ordenar a fila só pela nota de gravidade.",
+  "Fechar um alerta como não afetado sem registrar o motivo e sem revisar quando o sistema mudar."
+ ],
+ "comecar": "Gere o inventário de componentes do sistema mais exposto, cruze com uma base pública e defina prazos, começando pelo que está no catálogo KEV.",
+ "desafio": {
+  "pergunta": "A clínica passa a enviar relatórios aos pacientes usando justamente a função vulnerável do gerador. O que muda no registro e na fila?",
+  "resposta": "O motivo do não afetado caiu. Marque como afetado e leve a falha para o topo, pois é crítica e passa a rodar. Desligue o envio até atualizar se não houver correção imediata."
+ },
+ "padrao": true
 }

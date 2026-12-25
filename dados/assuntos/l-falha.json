@@ -6,12 +6,106 @@
  "lugar": "Fica dentro de raciocínio porque são os riscos que surgem com as técnicas anteriores, e a mitigação faz parte do desenho.",
  "patente": 6,
  "motivo": "Conhecer os modos de errar ajuda a criar avaliações melhores.",
- "frase": "Raciocínio pode falhar com confiança excessiva, racionalizações e alucinações estruturadas.",
+ "frase": "Um raciocínio pode parecer cuidadoso e ainda falhar, com dado inventado, certeza indevida ou voltas sem fim.",
  "explicacao": [
-  "O raciocínio longo cria falhas próprias. Modelos tendem a afirmar com tom de certeza mesmo quando a incerteza interna é alta, e o risco cresce quando a cadeia é longa, porque passos adicionais criam uma falsa narrativa de confiabilidade. Os sinais típicos são números fabricados e justificativas refinadas demais, que se ajustam ao resultado desejado.",
-  "Há também a alucinação estruturada, em que o CoT produz dados falsos ou relações inexistentes com aparência de lógica sólida, e as inconsistências internas, em que partes do raciocínio se contradizem mas a resposta final sai harmonizada. Mitigações incluem verificadores de invariantes, detectores externos e a regra de tratar o modelo como gerador, não como juiz."
+  "No boleto, a conta estava certa e o ponto de partida não. Um dado inventado dentro de passos coerentes é a alucinação estruturada: a boa forma do raciocínio esconde o conteúdo falso.",
+  "O erro passa porque vem em tom seguro, o excesso de confiança. Cadeias longas pioram isso: cada passo a mais parece uma prova a mais. Há ainda a justificativa montada para combinar com o resultado, chamada racionalização.",
+  "Outras falhas aparecem com o texto longo: partes que se contradizem enquanto a resposta final sai arrumada, e o overthinking, quando pensar demais leva ao erro.",
+  "Por isso o modelo é tratado como gerador, e não como juiz. Cheque por fora os dados de partida, confira regras que nunca podem ser quebradas e limite o tamanho do raciocínio."
  ],
- "exemplo": "Um cálculo de juros mostra dez passos corretos e uma taxa inventada no meio, e a resposta final parece segura mesmo assim.",
+ "exemplo": {
+  "cena": "Um cliente pede o valor de um boleto de 1000 reais pago com um mês de atraso. O contrato prevê juros de 1% ao mês. Números inventados para o exemplo.",
+  "passos": [
+   "O modelo escreve vários passos corretos sobre datas e prazo.",
+   "No meio, afirma que a taxa é de 3% ao mês. O contrato não diz isso.",
+   "A conta seguinte está certa: 3% de 1000 são 30 reais, total de 1030. O tom é de certeza.",
+   "Um verificador lê a taxa no contrato, encontra 1% e barra a resposta. O total certo é 1010."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um assistente calcula os juros de um boleto atrasado e mostra cada passo. A equipe aprova porque a explicação é organizada, e o cliente recebe uma cobrança três vezes maior nos juros.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem confere a taxa do boleto",
+   "nos": [
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Pergunta quanto pagar no boleto atrasado."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Gera os passos e o valor. Pode inventar um dado."
+    ],
+    [
+     "verificador",
+     "decisao",
+     "Verificador",
+     "Compara a taxa usada com a do contrato."
+    ],
+    [
+     "contrato",
+     "dado",
+     "Contrato",
+     "Guarda a taxa combinada: 1% ao mês."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cliente"
+    ],
+    [
+     "modelo"
+    ],
+    [
+     "verificador",
+     "contrato"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cliente",
+     "modelo",
+     "Pede o valor do boleto de 1000 reais."
+    ],
+    [
+     "modelo",
+     "verificador",
+     "Propõe 1030 reais, com taxa de 3%."
+    ],
+    [
+     "contrato",
+     "verificador",
+     "A taxa combinada é de 1% ao mês.",
+     "dado"
+    ],
+    [
+     "verificador",
+     "modelo",
+     "Barra e pede a conta com 1%, que dá 1010."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-aluc": "é a taxa de 3% inventada e tratada como fato no meio da conta",
+  "l-conf": "é o tom seguro que faz o cliente aceitar os 1030 reais sem desconfiar",
+  "l-overt": "é o risco de pensar demais: rediscutir o boleto tanto que a conta se perde"
+ },
+ "erros": [
+  "Avaliar só a resposta final e não olhar os dados que o raciocínio usou.",
+  "Achar que o texto do raciocínio mostra o caminho real que o modelo seguiu.",
+  "Pedir ao mesmo modelo que revise e tratar o sim como confirmação."
+ ],
+ "comecar": "Junte respostas erradas de casos reais e marque o tipo de falha de cada uma. Para cada tipo, defina uma checagem que não dependa do próprio modelo.",
+ "desafio": {
+  "pergunta": "No boleto, o modelo agora usa 1% do contrato, mas conta dois meses de atraso em vez de um. O verificador de taxa resolve?",
+  "resposta": "Não. A taxa está certa e o total sai 1020, errado. O verificador também precisa conferir as datas e refazer o cálculo com os dados de origem."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

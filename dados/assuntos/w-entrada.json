@@ -6,18 +6,78 @@
  "lugar": "São os componentes de rede que ficam no caminho entre quem pede e quem responde.",
  "patente": 5,
  "motivo": "Ajudam a entender o caminho do pedido, mas costumam vir prontos da nuvem.",
- "frase": "Componentes que recebem, filtram e encaminham o tráfego entre quem pede e quem responde.",
+ "frase": "Intermediários de rede são as peças que ficam entre quem pede e quem responde, para filtrar, repartir, controlar e repassar o tráfego.",
  "explicacao": [
-  "Em sistemas de grande escala, o ponto de entrada é o mais crítico. A requisição não vai direto ao servidor: passa pela borda, pelo balanceador, pelo API gateway, pelo controle de admissão e pelo service mesh antes de chegar à aplicação.",
-  "Cada camada tem uma função: proteger, filtrar, priorizar, rotear, limitar, observar e responder. Por isso o caminho é hierárquico e defensivo, e cada camada tem redundância e fallbacks.",
-  "O objetivo é manter disponibilidade, latência aceitável e segurança mesmo sob ataque, pico ou falha em cascata. A borda, o proxy, o balanceador, o API gateway e o service mesh são os principais."
+  "Cada peça faz uma parte que o servidor fazia sozinho, e a ordem importa. O que dá para recusar ou responder cedo não gasta o que está lá atrás.",
+  "Borda, balanceador e gateway agem como reverse proxy, um intermediário que recebe no lugar do servidor. Muda a pergunta que cada um responde: é ataque, para qual cópia vai, pode entrar. Um mesmo produto pode juntar papéis.",
+  "Essas peças cuidam da entrada. O mesh cuida do lado de dentro, das chamadas de um serviço a outro, e por isso só faz sentido depois que há vários serviços.",
+  "Toda camada acrescenta um salto, um lugar para configurar e um ponto que pode falhar. Ponha a camada quando houver um problema que ela resolve, e dê redundância a ela."
  ],
- "exemplo": "O tráfego segue a ordem borda, load balancer, API gateway, admission control, service mesh e, por fim, a aplicação.",
+ "exemplo": {
+  "cena": "O site de ingressos passa a pôr intermediários no caminho. Uma compra atravessa cada um antes de chegar ao serviço que reserva o assento.",
+  "passos": [
+   "Na borda, perto do comprador, as imagens saem do cache e pedidos com cara de ataque são barrados.",
+   "Um load balancer reparte o que passou entre as instâncias do API gateway.",
+   "O gateway confere quem é o comprador, limita quantas tentativas ele faz e manda a compra ao serviço de reservas.",
+   "Entre reservas e pagamento, o service mesh cifra a chamada e desvia de uma instância com erro."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2,
    11
   ]
+ },
+ "padrao": true,
+ "problema": "Um site de ingressos expõe o servidor direto na internet. Na abertura das vendas chegam compradores e robôs juntos, o servidor faz tudo sozinho e cai antes de vender.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O caminho de uma compra de ingresso",
+   "passos": [
+    [
+     "passo",
+     "Borda",
+     "barra ataque e entrega cache"
+    ],
+    [
+     "passo",
+     "Load balancer",
+     "escolhe uma instância do gateway"
+    ],
+    [
+     "passo",
+     "API gateway",
+     "identifica, limita e roteia"
+    ],
+    [
+     "passo",
+     "Service mesh",
+     "protege a chamada entre serviços"
+    ],
+    [
+     "fim",
+     "Assento reservado",
+     ""
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-borda": "barra ataques e serve cache perto do usuário, antes de o tráfego chegar à origem",
+  "w-proxy": "é a ideia de base: alguém no meio que repassa o pedido em nome de um dos lados",
+  "w-lb": "reparte o tráfego entre cópias do mesmo serviço e desvia das que caíram",
+  "w-gw": "é a porta única da API, onde se confere quem chama, quanto pode e para onde vai",
+  "w-mesh": "cuida das chamadas internas entre serviços, com um proxy ao lado de cada um"
+ },
+ "erros": [
+  "Montar todas as camadas num sistema pequeno, que ganha mais peças para quebrar do que proteção.",
+  "Achar que a borda substitui a conferência de permissão dentro do sistema."
+ ],
+ "comecar": "Desenhe o caminho de um pedido do seu sistema, anote o que cada intermediário faz e procure funções repetidas ou que ninguém faz.",
+ "desafio": {
+  "pergunta": "No site de ingressos, um mesmo usuário logado tenta comprar centenas de vezes por minuto, com pedidos bem formados. Onde você coloca o limite por usuário?",
+  "resposta": "No API gateway, que sabe quem é o usuário e conhece a rota de compra. A borda pode ajudar com limite por IP, mas um IP não é um usuário."
  }
 }

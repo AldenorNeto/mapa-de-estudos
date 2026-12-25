@@ -6,17 +6,118 @@
  "lugar": "É o intermediário que divide o tráfego entre várias instâncias.",
  "patente": 5,
  "motivo": "Aparece em qualquer sistema com mais de um servidor, e a configuração costuma ser pronta.",
- "frase": "Load balancer distribui o tráfego entre várias instâncias de um mesmo serviço.",
+ "frase": "Load balancer é o intermediário que recebe os pedidos em um endereço só e reparte entre várias cópias do mesmo serviço.",
  "explicacao": [
-  "Load balancer é o primeiro ponto de contato que distribui requisições entre réplicas do mesmo serviço, como as instâncias do API gateway. Ele mantém a centralidade lógica, já que o cliente vê apenas um endereço público.",
-  "Pode fazer health checks, terminação TLS e um limite básico de taxa. Ele opera em L4, na camada de transporte, sem olhar o conteúdo, ou em L7, na camada HTTP, onde roteia por caminho e mede por endpoint.",
-  "Algoritmos como consistent hashing, weighted least connections e o adaptativo do Envoy escolhem o backend. Se uma instância cai, o balanceador manda o tráfego para as outras."
+  "A história mostra as duas funções juntas: repartir o trabalho e desviar de quem caiu. A segunda depende do health check, e até a falha ser percebida alguns pedidos ainda podem dar erro.",
+  "Para repartir, o balanceador precisa decidir o quanto olhar. Em L4 ele vê só a conexão. Em L7 ele lê o pedido HTTP e pode mandar cada caminho para um grupo.",
+  "Escolhido o nível, falta a regra que aponta a instância de cada vez: em ordem, para quem tem menos conexões abertas ou sempre a mesma para o mesmo cliente.",
+  "Como tudo passa por ele, o balanceador também pode terminar o TLS e limitar a taxa de pedidos. Pelo mesmo motivo, precisa de redundância: se for uma cópia única e cair, a loja inteira cai."
  ],
- "exemplo": "Três réplicas de um gateway atrás de um balanceador: se uma falha, o tráfego segue para as outras duas.",
+ "exemplo": {
+  "cena": "A loja põe um load balancer na frente das três instâncias da API, chamadas A, B e C. O aplicativo passa a conhecer um endereço só.",
+  "passos": [
+   "O balanceador consulta cada instância de tempos em tempos para saber se responde. Essa consulta se chama health check.",
+   "Em um dia normal, ele reparte os pedidos entre A, B e C.",
+   "A instância B trava e falha nas consultas seguidas. O balanceador a tira da lista.",
+   "Os pedidos novos vão só para A e C. O aplicativo não muda nada.",
+   "B volta a responder às consultas e entra de novo na lista."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11
   ]
+ },
+ "padrao": true,
+ "problema": "Uma loja roda a API em três máquinas e o aplicativo chama cada uma pelo endereço dela. Uma máquina trava, e quem caiu nela continua recebendo erro, mesmo com duas saudáveis ao lado.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A instância B saiu da lista",
+   "nos": [
+    [
+     "app",
+     "pessoa",
+     "Aplicativo",
+     "Conhece um endereço só."
+    ],
+    [
+     "lb",
+     "decisao",
+     "Load balancer",
+     "Reparte os pedidos e testa a saúde de cada instância."
+    ],
+    [
+     "a",
+     "passo",
+     "API A",
+     "Saudável, recebe pedidos."
+    ],
+    [
+     "b",
+     "passo",
+     "API B",
+     "Travada, não passa no health check."
+    ],
+    [
+     "c",
+     "passo",
+     "API C",
+     "Saudável, recebe pedidos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "lb"
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "lb",
+     "Manda os pedidos para o endereço único."
+    ],
+    [
+     "lb",
+     "a",
+     "Passa parte dos pedidos para A."
+    ],
+    [
+     "lb",
+     "c",
+     "Passa o restante para C."
+    ],
+    [
+     "lb",
+     "b",
+     "Nenhum pedido novo vai para B.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-l4l7": "reparte conexões sem abrir o conteúdo, quando basta espalhar volume entre as instâncias",
+  "l7": "lê o pedido HTTP para mandar cada caminho ao grupo certo",
+  "i-balanc": "é a regra que aponta qual instância recebe o próximo pedido"
+ },
+ "erros": [
+  "Achar que três instâncias bastam sem health check. Pedidos continuam indo para a que caiu.",
+  "Deixar o balanceador como ponto único de falha.",
+  "Guardar a sessão na memória de uma instância e perdê-la quando ela sai da lista."
+ ],
+ "comecar": "Coloque duas instâncias atrás do balanceador, crie uma rota de saúde em cada uma, desligue uma de propósito e confira quantos pedidos falham.",
+ "desafio": {
+  "pergunta": "Na loja, a instância B responde ao health check, mas todo pedido de compra nela dá erro porque perdeu o acesso ao banco. O que você muda?",
+  "resposta": "A rota de saúde passa a conferir se B consegue usar o banco, não só se está de pé. Assim B sai da lista. Cuidado: se o banco cair para todas, as três saem juntas."
  }
 }
