@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a parte do ciclo que o agente recebe para decidir.",
  "patente": 3,
- "motivo": "É vocabulário de reforço, parecido com o contexto de um agente.",
+ "motivo": "É o pedaço do mundo que o agente enxerga. Lembra o contexto de um agente com LLM.",
  "frase": "Parte do estado que o agente percebe, muitas vezes parcial e com ruído.",
  "explicacao": [
   "A observação é a representação do ambiente que chega ao agente. Ela pode ser um vetor contínuo, um valor discreto, uma imagem ou uma sequência de frames empilhados. O PPO não exige que a observação seja completa, mas ruído aumenta a variância do aprendizado.",

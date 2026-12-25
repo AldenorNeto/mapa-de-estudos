@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um formato de SBOM, voltado a segurança.",
  "patente": 2,
- "motivo": "É um formato, consultado quando exigido.",
+ "motivo": "É o formato de inventário para quem procura vulnerabilidades. A ferramenta gera o arquivo.",
  "frase": "Formato de SBOM da OWASP, voltado a segurança e vulnerabilidades.",
  "explicacao": [
   "CycloneDX é um padrão de dados, não uma ferramenta. Ele é estruturado em JSON, XML ou Protocol Buffers, e representa componentes, dependências com relações, hashes, licenças, referências externas e vulnerabilidades.",

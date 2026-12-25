@@ -5,7 +5,7 @@
  "ordem": 8,
  "lugar": "Suspense é um recurso de componentes Vue voltado a operações assíncronas, parte da coordenação de renderização.",
  "patente": 2,
- "motivo": "É recurso pouco usado do Vue.",
+ "motivo": "Coordena esperas assíncronas na tela, mas ainda é tratado como experimental no Vue 3.",
  "frase": "Componente do Vue que coordena esperas assíncronas e mostra um conteúdo alternativo.",
  "explicacao": [
   "Suspense espera que componentes assíncronos, como os que usam await no setup, fiquem prontos antes de mostrar o conteúdo final. Enquanto isso, exibe um conteúdo alternativo definido no slot fallback. Ele coordena várias dependências assíncronas de uma vez, e não apenas exibe um spinner.",

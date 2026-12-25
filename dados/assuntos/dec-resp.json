@@ -37,17 +37,17 @@
     [
      "decisao",
      "Está dentro da alçada?",
-     "o limite foi escrito antes"
+     "se sim, o agente aprova e registra"
     ],
     [
      "passo",
-     "Aprova sozinho",
-     "registra no rastro"
+     "Fora da alçada, ele para",
+     "e pede aprovação"
     ],
     [
      "fim",
-     "Pede aprovação de uma pessoa",
-     "ela responde pelo caso"
+     "Uma pessoa decide",
+     "e responde pelo caso"
     ]
    ]
   }
@@ -69,5 +69,14 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "7a71eb79fa",
+  "fontes": [
+   "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+   "https://artificialintelligenceact.eu/article/14/"
+  ]
  }
 }

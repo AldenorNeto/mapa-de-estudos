@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É o método clássico da computação evolutiva.",
  "patente": 3,
- "motivo": "É técnica clássica para nichos sem gradiente.",
+ "motivo": "Cruza e modifica soluções até melhorar. Bom quando só dá para dar nota, e não calcular o erro.",
  "frase": "Busca evolutiva que combina indivíduos por seleção, cruzamento e mutação ao longo de gerações.",
  "explicacao": [
   "O algoritmo genético mantém uma população de soluções candidatas. Em cada geração, as melhores são selecionadas, combinadas por cruzamento e alteradas por mutação, formando a próxima população. Essa busca não usa gradiente, por isso funciona mesmo quando a função de erro não é derivável.",

@@ -5,7 +5,7 @@
  "ordem": 6,
  "lugar": "Renderização condicional é um recurso de template do Vue, usado para controlar o que aparece na tela.",
  "patente": 3,
- "motivo": "É recurso básico de template.",
+ "motivo": "A dúvida é só entre v-if, que tira o elemento, e v-show, que o esconde.",
  "frase": "Recursos do Vue que mostram ou escondem elementos conforme uma condição.",
  "explicacao": [
   "v-if cria ou destrói o elemento e seus componentes conforme a condição. v-show apenas alterna o display do elemento, mantendo tudo no DOM. A escolha não é só de desempenho: ela afeta o custo de criação, o estado interno que se perde e a frequência com que a condição muda.",

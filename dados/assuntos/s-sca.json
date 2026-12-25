@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É uma análise automática, irmã de SAST e DAST. A diferença é o alvo: o código de terceiros.",
  "patente": 3,
- "motivo": "Cuida das dependências sozinha depois de configurada.",
+ "motivo": "Cruza suas dependências com falhas e licenças conhecidas. O trabalho que sobra é atualizar.",
  "frase": "SCA analisa componentes de terceiros, cruzando o inventário com bases de vulnerabilidade e licenças.",
  "explicacao": [
   "Software Composition Analysis é a análise automatizada do uso de software open source. Ela pega a SBOM e a cruza com bancos de vulnerabilidade para achar riscos, que podem ser falhas ou licenças proibidas. Diferente do SAST, que olha o código próprio, o SCA olha as dependências.",

@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma medida estatística, feita com média e desvio padrão.",
  "patente": 3,
- "motivo": "É uma conta de apoio, fácil de consultar.",
+ "motivo": "Põe métricas de escalas diferentes na mesma régua. A conta é só tirar a média e dividir pelo desvio.",
  "frase": "Transformação que centraliza uma variável na média e a escala pelo desvio padrão.",
  "explicacao": [
   "A normalização por z-score calcula z = (x - media) / desvio padrão. O resultado tem média zero e desvio padrão um. É uma transformação linear afim: translada e escala os valores sem mudar a forma da distribuição.",

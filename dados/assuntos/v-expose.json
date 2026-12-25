@@ -5,7 +5,7 @@
  "ordem": 5,
  "lugar": "defineExpose é um recurso de comunicação entre componentes, usado quando o pai precisa de acesso direto a algo do filho.",
  "patente": 2,
- "motivo": "É recurso para exceções, que convém evitar.",
+ "motivo": "Abre uma porta do filho para o pai chamar, como dar foco num campo. Convém usar pouco.",
  "frase": "Macro do Vue que escolhe quais membros internos um componente expõe ao pai.",
  "explicacao": [
   "Com script setup, um componente é fechado por padrão, e o pai não acessa seus métodos nem seu estado. O defineExpose declara explicitamente o que pode ser acessado por meio de uma referência de template. Assim, o componente mantém um contrato claro com quem o usa.",

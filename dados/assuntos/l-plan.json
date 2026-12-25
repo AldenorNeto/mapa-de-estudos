@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É um tipo de laço: planeja tudo antes de agir.",
  "patente": 4,
- "motivo": "É opção para tarefa longa, uma variação do laço.",
+ "motivo": "Escreve o plano inteiro antes de agir. Ajuda em tarefa longa, mas um plano ruim contamina o resto.",
  "frase": "Plan-and-execute cria um plano completo antes de agir, indicado para tarefas longas.",
  "explicacao": [
   "Nesse motor, o agente primeiro cria um plano com todas as etapas e só depois começa a executá-las. O plano funciona como uma lista de tarefas que pode ser revisada, o que dá visibilidade e controle sobre o trabalho. Ele é ideal para tarefas de longa duração, em que agir sem plano geraria passos desconexos.",

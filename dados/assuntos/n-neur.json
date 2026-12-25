@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Neurônio fica dentro de Redes neurais porque é a unidade de cálculo que, reunida em camadas, forma a rede.",
  "patente": 3,
- "motivo": "É a peça mínima da rede, só para compreender o todo.",
+ "motivo": "É uma soma com um filtro no fim. Entender um basta para ler o desenho da rede inteira.",
  "frase": "Unidade que soma entradas ponderadas, acrescenta um bias e aplica uma função de ativação.",
  "explicacao": [
   "O neurônio artificial é a menor peça de uma rede. Ele recebe vários valores de entrada, multiplica cada um pelo seu peso, soma tudo e acrescenta o bias. Esse total é a entrada da função de ativação, que decide a saída do neurônio.",

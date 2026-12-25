@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um algoritmo de caminho mínimo, o que não usa estimativa.",
  "patente": 2,
- "motivo": "É algoritmo clássico, bom por prazer e entrevista.",
+ "motivo": "É a base do caminho mínimo com custos diferentes. Entendido ele, o A* é um passo a mais.",
  "frase": "Caminho mínimo que explora sempre o ponto mais barato de alcançar.",
  "explicacao": [
   "Dijkstra encontra o caminho de menor custo explorando sempre o nó com menor custo acumulado até ali. Funciona quando nenhum custo é negativo.",

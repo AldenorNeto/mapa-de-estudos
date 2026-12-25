@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Label smoothing fica dentro de Regularização porque também combate a confiança excessiva do modelo, por outro caminho.",
  "patente": 2,
- "motivo": "É ajuste fino de treino.",
+ "motivo": "Tira um pouco da certeza dos rótulos. Nas bibliotecas, é um parâmetro da função de perda.",
  "frase": "Suaviza os rótulos verdadeiros para que a rede não fique confiante demais nas respostas.",
  "explicacao": [
   "Em classificação, o rótulo verdadeiro costuma ser 1 para a classe certa e 0 para as outras. O label smoothing troca esses valores por alvos levemente suavizados. Com três classes, por exemplo, 0, 1, 0 vira épsilon, 1 menos 2 épsilon, épsilon, onde épsilon é um valor pequeno.",

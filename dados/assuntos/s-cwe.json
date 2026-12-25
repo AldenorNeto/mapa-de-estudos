@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É a classificação que a gestão usa para saber que tipo de erro causou a falha.",
  "patente": 3,
- "motivo": "É classificação de apoio para agrupar falhas.",
+ "motivo": "Dá nome ao tipo de erro, e não ao caso. Ajuda a ver que a mesma falha se repete.",
  "frase": "Código que identifica o tipo de erro por trás de uma falha.",
  "explicacao": [
   "CWE é a causa da falha: a classe de erro de design ou de implementação. Muitas falhas diferentes podem ter o mesmo CWE.",

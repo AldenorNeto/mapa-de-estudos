@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Age dentro da atenção entre entidades, zerando o peso do que o agente não vê.",
  "patente": 3,
- "motivo": "É detalhe da atenção em ambientes com visão parcial.",
+ "motivo": "Impede o agente de prestar atenção no que não poderia ver. É um ajuste dentro da conta da atenção.",
  "frase": "Máscara que impede a atenção de usar entidades invisíveis ao agente.",
  "explicacao": [
   "A máscara de visibilidade indica, para cada par de entidades, se uma enxerga a outra, com valor 1 ou 0. Ela serve para evitar vazamento de informação, como oclusões e alcance de sensores, que o agente não teria na prática.",

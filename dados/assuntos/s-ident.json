@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É a parte da SBOM que diz exatamente qual é cada componente.",
  "patente": 2,
- "motivo": "É detalhe usado pelas ferramentas de inventário.",
+ "motivo": "Sem um nome padrão, a ferramenta não liga o pacote à falha conhecida. Quem usa isso é o scanner.",
  "frase": "Nomes padronizados para reconhecer o mesmo pacote em ferramentas diferentes.",
  "explicacao": [
   "O mesmo componente pode aparecer com nomes diferentes em cada ferramenta. Um identificador padronizado resolve isso e permite ligar o inventário à base de vulnerabilidades.",

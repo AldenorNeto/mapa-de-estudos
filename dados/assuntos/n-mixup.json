@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "MixUp fica dentro de Regularização porque também limita a confiança da rede, desta vez por meio de exemplos misturados.",
  "patente": 2,
- "motivo": "É ajuste fino de treino, mais comum em imagens.",
+ "motivo": "Treina com misturas de dois exemplos, truque mais usado em imagens.",
  "frase": "Mistura pares de exemplos e de rótulos, criando uma transição suave entre as classes.",
  "explicacao": [
   "O MixUp sorteia dois exemplos de treino e combina as entradas com uma proporção aleatória, misturando também os rótulos na mesma proporção. Assim a rede aprende com exemplos intermediários entre duas classes, e não só com exemplos puros.",

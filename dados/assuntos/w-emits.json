@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma das formas de comunicação entre componentes: leva avisos do filho para o pai.",
  "patente": 3,
- "motivo": "É o par das props, igualmente básico.",
+ "motivo": "É como o filho avisa o pai no Vue. Fecha o par com as props e se aprende junto.",
  "frase": "Emits são eventos que o filho dispara para o pai reagir, com payload opcional.",
  "explicacao": [
   "Emit é o canal pelo qual o filho avisa que algo aconteceu. O filho declara os eventos com defineEmits, tipados em TypeScript, e dispara com emit('clicked', valor). Ele não sabe quem escuta nem o que o pai faz com isso.",

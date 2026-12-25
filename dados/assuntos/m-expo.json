@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um termo da função de fitness que cobra mais de quem tem mais experiência.",
  "patente": 2,
- "motivo": "É um ajuste específico da função de fitness.",
+ "motivo": "Cobra mais de quem tem mais experiência. É uma escolha de fórmula do seu projeto de simulação.",
  "frase": "Penalidade que cresce exponencialmente com a experiência do agente, com base beta.",
  "explicacao": [
   "A escala exponencial usa E(a) = beta^d(a), em que d(a) é a experiência acumulada do agente. A derivada dE/dd é ln(beta) * beta^d, então o crescimento é proporcional ao próprio valor, o que gera uma curva que se acelera sozinha.",

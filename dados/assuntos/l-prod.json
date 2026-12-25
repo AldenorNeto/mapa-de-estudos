@@ -19,5 +19,16 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "c823e39b98",
+  "fontes": [
+   "https://www.anthropic.com/engineering/building-effective-agents",
+   "https://docs.langchain.com/oss/python/langgraph/persistence",
+   "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+   "https://docs.temporal.io/temporal"
+  ]
  }
 }

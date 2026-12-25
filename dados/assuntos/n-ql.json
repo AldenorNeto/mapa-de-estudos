@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Q-learning fica dentro de Baseados em valor porque é o método mais conhecido dessa família.",
  "patente": 2,
- "motivo": "É ponto de partida didático do reforço.",
+ "motivo": "É o exemplo clássico para entender como um agente aprende a nota de cada ação.",
  "frase": "Método que aprende o valor de cada ação por atualizações baseadas no erro de Bellman.",
  "explicacao": [
   "O Q-learning mantém uma função Q, que dá o valor de tomar uma ação em um estado. A cada passo, o valor atual é corrigido na direção da recompensa mais o melhor valor do próximo estado, descontado pelo fator gama.",

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "ref é uma das duas formas de criar estado reativo no Vue, ao lado de reactive.",
  "patente": 3,
- "motivo": "É a peça mais usada da reatividade, simples de consultar.",
+ "motivo": "É a forma padrão de criar um valor reativo. O tropeço comum é esquecer o .value.",
  "frase": "Função que cria um valor reativo acessado pela propriedade value.",
  "explicacao": [
   "ref cria um invólucro reativo em torno de um valor, seja ele primitivo, como número e texto, seja um objeto. No JavaScript, o valor é lido e alterado por meio de .value. No template, o Vue desembrulha a ref automaticamente, então basta usar o nome.",

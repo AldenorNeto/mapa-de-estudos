@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Fica dentro de análise automática porque é a versão automática que testa o sistema em funcionamento, complemento do SAST.",
  "patente": 3,
- "motivo": "Complementa o SAST, com uso mais ocasional.",
+ "motivo": "Ataca a aplicação rodando e vê o que o código não mostra. Costuma rodar só em homologação.",
  "frase": "DAST testa a aplicação em execução, sem acesso ao código-fonte.",
  "explicacao": [
   "Dynamic Application Security Testing verifica o comportamento da aplicação rodando. Ele observa respostas, cabeçalhos e reações a diferentes entradas, e por isso encontra problemas que só aparecem em tempo de execução, como configurações erradas.",

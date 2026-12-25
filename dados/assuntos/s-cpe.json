@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É um identificador de produto, no formato usado pelo NVD.",
  "patente": 2,
- "motivo": "É detalhe usado pelas bases de vulnerabilidade.",
+ "motivo": "É o nome que as bases de vulnerabilidade dão ao produto. Aparece quando o alerta não casa com o pacote.",
  "frase": "Identificador de produto usado pelas bases de vulnerabilidade.",
  "explicacao": [
   "CPE, ou Common Platform Enumeration, é um identificador usado principalmente no ecossistema de vulnerabilidades, como o NVD.",

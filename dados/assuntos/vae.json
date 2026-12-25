@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma arquitetura generativa, baseada em comprimir e sortear.",
  "patente": 2,
- "motivo": "É peça de modelos de imagem, fora do foco.",
+ "motivo": "Comprime uma imagem e sorteia novas a partir daí. Hoje aparece como peça de geradores maiores.",
  "frase": "Rede que comprime os dados em um espaço de onde dá para sortear novos.",
  "explicacao": [
   "O VAE é a versão probabilística do autoencoder. Ele comprime cada entrada num espaço latente de distribuições, e a amostragem desse espaço gera dados novos.",

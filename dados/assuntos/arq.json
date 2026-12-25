@@ -5,7 +5,7 @@
  "ordem": 10,
  "lugar": "Fica dentro de Computação porque a divisão de um sistema inteiro é o estudo de como programas e máquinas trocam informação.",
  "patente": 10,
- "motivo": "Patente 10 porque quase toda decisão de sistema passa por essa divisão, e errar nela é o mais caro de desfazer.",
+ "motivo": "Quase toda decisão de sistema passa por essa divisão, e errar nela é o mais caro de desfazer.",
  "padrao": true,
  "frase": "Arquitetura de sistemas decide como um sistema inteiro se divide em partes e quais qualidades ele precisa garantir.",
  "problema": "Uma loja online cresce de repente. Cada pedido passa por um único programa que faz tudo: vende, cobra e envia. Quando a campanha começa, o programa trava e a loja inteira sai do ar, sem que ninguém saiba qual parte causou o problema.",
@@ -72,5 +72,15 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "a88e5446d2",
+  "fontes": [
+   "https://martinfowler.com/articles/microservice-trade-offs.html",
+   "https://microservices.io/patterns/data/database-per-service.html",
+   "https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+  ]
  }
 }

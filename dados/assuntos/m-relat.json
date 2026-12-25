@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É um termo da função de fitness que compara o agente com a população.",
  "patente": 2,
- "motivo": "É um ajuste específico da função de fitness.",
+ "motivo": "Compara cada agente com a média do grupo, então a régua se move sozinha. Só vale dentro da simulação.",
  "frase": "Penalidade ajustada pela posição do agente em relação à média da população.",
  "explicacao": [
   "O fator relativo compara um agente com a média da população. Se d(a) passa da média, a penalidade cresce linearmente com a diferença: 1 + alfa * (d(a) - media). Se fica igual ou abaixo, usa um fator fixo rho, que atenua a penalidade.",

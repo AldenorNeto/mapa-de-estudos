@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Incentiva comportamentos novos, que é o objetivo da exploração. Nasceu na computação evolutiva, e a ligação com ela foi mantida.",
  "patente": 2,
- "motivo": "É tema de pesquisa, com uso raro.",
+ "motivo": "Premia ser diferente, e não ser melhor. É ideia de pesquisa, boa para tarefas cheias de becos sem saída.",
  "frase": "Critério que premia comportamentos novos, não apenas os de maior recompensa.",
  "explicacao": [
   "No novelty search, a aptidão de um agente é a distância entre o seu comportamento e o de outros já vistos. Assim a busca valoriza o que é diferente, e não apenas o que pontua mais, o que evita convergência prematura. Como não depende de um gradiente de erro, o método serve até quando a recompensa é rara ou enganosa.",

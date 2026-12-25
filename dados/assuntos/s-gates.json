@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um tipo de quality gate, com critérios de segurança.",
  "patente": 3,
- "motivo": "É configuração do pipeline, com ferramenta pronta.",
+ "motivo": "O difícil é calibrar: rígido demais gera exceção, frouxo vira enfeite. Com os critérios definidos, a checagem é automática.",
  "frase": "Security gates são pontos do pipeline que bloqueiam entregas sem critério de segurança atendido.",
  "explicacao": [
   "Um security gate é uma etapa de decisão no pipeline de entrega. Ele lê os resultados das ferramentas, como SCA, SAST e busca de segredos, e aprova ou reprova a passagem para o próximo estágio. Sem ele, os achados ficam em relatórios que ninguém bloqueia.",

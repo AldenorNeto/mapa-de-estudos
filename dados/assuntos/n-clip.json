@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a parte do PPO que impede mudanças grandes demais.",
  "patente": 2,
- "motivo": "É detalhe interno do PPO.",
+ "motivo": "É a trava que impede o PPO de mudar demais num passo só. Vem pronta em quem o implementa.",
  "frase": "Corte na razão entre políticas nova e antiga, que impede atualizações grandes demais.",
  "explicacao": [
   "O clipping limita a razão entre a probabilidade da ação na política nova e na antiga ao intervalo entre 1 menos épsilon e 1 mais épsilon. Quando a razão sai desse intervalo, o ganho do ajuste deixa de crescer, e o gradiente não empurra a política mais longe.",

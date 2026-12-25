@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Claims são os dados que vão dentro do JWT. A autorização apenas lê esses dados.",
  "patente": 3,
- "motivo": "É detalhe do JWT, importante ao checar permissão.",
+ "motivo": "São os dados que o token carrega, como o papel da pessoa. O cuidado é validar antes de confiar.",
  "frase": "Claims são dados de contexto dentro do token, como departamento e região, usados para decidir.",
  "explicacao": [
   "Claim é uma afirmação sobre o usuário ou a sessão, dentro de um token. A claim sub identifica o usuário, e outras carregam permissões, regiões, departamentos ou limites, como o número máximo de linhas exportadas. Elas transportam o contexto que a autorização precisa sem uma consulta extra.",

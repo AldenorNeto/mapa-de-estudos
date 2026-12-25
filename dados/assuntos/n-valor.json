@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Baseados em valor fica dentro de Aprendizado por reforço porque é uma das duas grandes famílias de métodos, ao lado dos baseados em política.",
  "patente": 3,
- "motivo": "É uma das famílias do reforço, assunto em manutenção.",
+ "motivo": "Escolhem a ação pela nota que esperam dela. São uma das duas grandes famílias do reforço.",
  "frase": "Métodos que estimam o valor de cada ação e escolhem a de maior valor.",
  "explicacao": [
   "Os métodos baseados em valor aprendem uma função que diz quanto vale tomar uma ação em um estado. Com essa função, a política é implícita: basta escolher, em cada estado, a ação de maior valor, em geral com algum grau de exploração.",

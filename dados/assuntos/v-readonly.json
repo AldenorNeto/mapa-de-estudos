@@ -5,7 +5,7 @@
  "ordem": 5,
  "lugar": "readonly é um recurso de controle do sistema de reatividade, usado para proteger o estado contra mutações externas.",
  "patente": 2,
- "motivo": "É proteção simples, pouco usada.",
+ "motivo": "Entrega um dado que os outros leem e não alteram. Bom contrato, usado em poucas telas.",
  "frase": "Função que cria uma cópia somente leitura de um dado, usada como contrato.",
  "explicacao": [
   "readonly devolve uma versão de um objeto ou de uma ref que pode ser lida, mas não alterada. Tentativas de escrita geram um aviso no console. Não é só proteção: é uma forma de declarar que aquele dado pertence a outro lugar.",

@@ -5,7 +5,7 @@
  "ordem": 5,
  "lugar": "Ciclo de vida é um aspecto dos componentes Vue, que define quando o código de cada etapa é executado.",
  "patente": 3,
- "motivo": "Ajuda em limpeza e carregamento, detalhe consultável.",
+ "motivo": "Importa ao abrir e fechar recursos, como um timer que precisa parar quando o componente sai.",
  "frase": "Sequência de etapas pelas quais um componente Vue passa, do nascimento à remoção.",
  "explicacao": [
   "Um componente Vue passa por criação, montagem, atualização e desmontagem. Os hooks, como onMounted e onUnmounted, permitem executar código em cada uma dessas etapas. O onMounted roda quando o elemento já está no DOM, por isso é o lugar para medir elementos.",

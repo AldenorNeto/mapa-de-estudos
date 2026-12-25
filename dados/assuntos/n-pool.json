@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É a última etapa do encoder: a lista de entidades vira um vetor só.",
  "patente": 3,
- "motivo": "É escolha técnica dentro de um encoder específico.",
+ "motivo": "Resume várias entidades em um vetor só, por média, máximo ou atenção. É escolha de quem monta a rede.",
  "frase": "Formas de reduzir as entidades a um vetor fixo para a política do agente.",
  "explicacao": [
   "A política precisa de um vetor de tamanho fixo, mas o encoder produz uma linha por entidade. Há três saídas: o pooling local, que agrega só as entidades visíveis ao agente, em estilo Deep Sets; a entidade âncora, que usa apenas o embedding do próprio agente; e a cross-attention, em que o estado interno do agente é a consulta sobre as entidades.",

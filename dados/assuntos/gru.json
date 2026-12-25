@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É um tipo de rede recorrente, com menos portas que a LSTM.",
  "patente": 2,
- "motivo": "É versão menor da LSTM, também em desuso no texto.",
+ "motivo": "Faz quase o mesmo que a LSTM com menos portas. Ainda serve a séries temporais, mas com linguagem o Transformer tomou o lugar.",
  "frase": "Rede recorrente mais simples que a LSTM, com menos portas.",
  "explicacao": [
   "A GRU é uma versão mais simples da LSTM, com menos portas e menos custo de cálculo. Costuma ter desempenho parecido em muitas tarefas.",

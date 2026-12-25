@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "Rollout fica dentro de PPO porque é o ciclo de coleta e treino que o PPO executa a cada rodada.",
  "patente": 2,
- "motivo": "É etapa interna do PPO.",
+ "motivo": "É a memória curta do PPO: coleta, usa e joga fora. Só quem treina precisa pensar nela.",
  "frase": "Buffer que guarda trajetórias coletadas com a política atual, antes de cada rodada de atualização.",
  "explicacao": [
   "O rollout é a fase de coleta: o agente observa o estado, amostra uma ação da política, executa no ambiente e armazena a transição. Esse processo se repete até o buffer encher, com um número fixo de passos, como 512.",

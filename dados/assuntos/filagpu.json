@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É a peça do Vulkan que recebe os command buffers e os entrega à GPU.",
  "patente": 2,
- "motivo": "É detalhe interno do Vulkan.",
+ "motivo": "Mostra por onde os comandos entram na GPU e que gráficos e cálculo podem ter filas separadas.",
  "frase": "Canal por onde os comandos gravados chegam à GPU.",
  "explicacao": [
   "Depois de gravado, o command buffer é enviado a uma queue, que leva o trabalho para a GPU.",

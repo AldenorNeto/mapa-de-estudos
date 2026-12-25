@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É uma forma de decompor uma matriz para entender o que ela faz.",
  "patente": 2,
- "motivo": "Ajuda a entender compressão de matrizes, como aprofundamento.",
+ "motivo": "Mostra quais direções de uma matriz guardam mais informação, ideia por trás do PCA.",
  "frase": "Decomposição que separa qualquer matriz em rotação, escala e outra rotação.",
  "explicacao": [
   "A decomposição em valores singulares (SVD) generaliza a ideia de autovalores para qualquer matriz. Ela separa a transformação em rotação, escala e outra rotação, e os maiores valores singulares mostram as direções mais importantes dos dados.",

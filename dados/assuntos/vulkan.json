@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É uma API para programar a GPU. Está em um nível de abstração diferente da GPU, que é o hardware controlado por ela.",
  "patente": 1,
- "motivo": "É API muito específica e trabalhosa, fora do foco.",
+ "motivo": "Controla a placa de vídeo em detalhe e exige muito código. Quem faz motor gráfico precisa, você não.",
  "frase": "API que dá controle detalhado sobre a GPU.",
  "explicacao": [
   "Vulkan é uma API de baixo nível mantida pelo Khronos. Ela dá controle explícito de memória, command buffers, filas, sincronização e ciclo de vida dos recursos. Ganha controle e previsibilidade, mas cobra complexidade.",

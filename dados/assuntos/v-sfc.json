@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "SFC é a unidade básica de organização de componentes no Vue, o formato padrão dos projetos.",
  "patente": 2,
- "motivo": "É só o formato do arquivo.",
+ "motivo": "É só o formato .vue, com template, script e estilo no mesmo arquivo.",
  "frase": "Arquivo .vue que reúne template, script e estilo de um componente.",
  "explicacao": [
   "Um Single File Component, ou SFC, é um arquivo .vue com três blocos: template para a estrutura, script para a lógica e style para a aparência. O Vue junta tudo em um único componente na compilação. A organização é feita por componente, e não por tipo de tecnologia.",

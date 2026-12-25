@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um identificador de pacote, no formato de uma URL.",
  "patente": 2,
- "motivo": "É detalhe usado pelas ferramentas de inventário.",
+ "motivo": "É o endereço de um pacote, com tipo, nome e versão. Dá para ler sem estudar.",
  "frase": "Identificador que dá a cada pacote um endereço único, com tipo, nome e versão.",
  "explicacao": [
   "PURL, ou Package URL, identifica um pacote de forma única no formato tipo, namespace, nome e versão. Exemplos são pkg:npm/lodash@4.17.21 e pkg:pypi/requests@2.28.1.",

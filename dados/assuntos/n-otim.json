@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É a etapa do treinamento que corrige os pesos.",
  "patente": 4,
- "motivo": "As bibliotecas já trazem bons padrões, então basta saber o papel.",
+ "motivo": "Decide como os pesos andam a cada passo. As bibliotecas já trazem um bom padrão.",
  "frase": "Algoritmos que atualizam pesos e biases a partir do gradiente, em pequenos passos.",
  "explicacao": [
   "O otimizador decide como usar o gradiente para mudar os pesos. O método mais simples é o gradiente descendente, que move cada peso um passo contrário à inclinação do erro. Outros métodos guardam memória das atualizações anteriores ou ajustam o passo de cada parâmetro separadamente.",

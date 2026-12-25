@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É um tipo de verificação, a que procura problemas no que o código faz.",
  "patente": 3,
- "motivo": "É automático e já vem nos projetos.",
+ "motivo": "Aponta código suspeito enquanto você digita. Escolhem-se as regras uma vez, muitas vezes prontas no projeto.",
  "frase": "Ferramenta que aponta construções suspeitas no código.",
  "explicacao": [
   "Linter responde se existe alguma construção suspeita, como any explícito, variável sem uso, console esquecido ou padrão inseguro. Ele depende de regras configuradas.",

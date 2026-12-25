@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "Fica sob chunking porque o critério é a estrutura do documento, e não o tamanho nem a semelhança entre frases.",
  "patente": 3,
- "motivo": "Funciona bem em documento organizado, escolha pontual.",
+ "motivo": "Aproveita os títulos do próprio documento para cortar. Só funciona se ele for bem organizado.",
  "frase": "Chunking por estrutura usa títulos, seções e blocos do próprio documento para definir os limites.",
  "explicacao": [
   "Aqui os limites vêm do próprio documento. Títulos, seções, listas, tabelas e blocos de código marcam onde um assunto começa e termina, e cada seção pode virar um bloco. Como o autor já organizou o conteúdo, esses limites costumam ser semânticos sem nenhum cálculo extra.",

@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "Baseados em política fica dentro de Aprendizado por reforço porque é a segunda grande família, que trata a própria política como alvo.",
  "patente": 3,
- "motivo": "É a outra família do reforço, base do PPO e em manutenção.",
+ "motivo": "Ajustam direto a chance de cada ação, em vez de dar notas. É a família de onde vem o PPO.",
  "frase": "Métodos que ajustam diretamente a política, a distribuição de ações do agente, por gradiente.",
  "explicacao": [
   "Em vez de estimar valores, os métodos de política otimizam diretamente a política, uma função que dá a probabilidade de cada ação dado o estado. O ajuste segue o gradiente do retorno esperado, aumentando a chance de ações que deram bons resultados.",

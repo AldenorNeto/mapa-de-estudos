@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É uma versão corrigida do Adam.",
  "patente": 2,
- "motivo": "É variação do Adam, muitas vezes a opção pronta.",
+ "motivo": "Corrige um detalhe do Adam e virou padrão ao treinar Transformers. Basta escolher na lista.",
  "frase": "Adam com o decaimento dos pesos aplicado à parte.",
  "explicacao": [
   "No Adam original, a regularização L2 entrava no gradiente e era distorcida pela adaptação do passo. O AdamW separa o decaimento dos pesos da atualização do gradiente, aplicando o decaimento diretamente nos pesos.",

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a parte da SBOM que define como o inventário é escrito.",
  "patente": 2,
- "motivo": "É escolha de formato de arquivo.",
+ "motivo": "A escolha entre CycloneDX e SPDX depende de o foco ser falha ou licença, e muitas ferramentas geram os dois.",
  "frase": "Padrões de arquivo para escrever uma SBOM.",
  "explicacao": [
   "Para uma ferramenta ler o inventário gerado por outra, as duas precisam do mesmo formato. Os dois principais são CycloneDX e SPDX.",

@@ -5,7 +5,7 @@
  "ordem": 6,
  "lugar": "Provide e inject são uma forma de comunicação entre componentes, usada para dados que atravessam a árvore.",
  "patente": 2,
- "motivo": "Resolve um caso específico de passagem de dados.",
+ "motivo": "Evita passar a mesma prop por muitos níveis, como tema ou idioma. Fora disso, esconde a origem do dado.",
  "frase": "Mecanismo para enviar dados de um ancestral a descendentes sem passar por props.",
  "explicacao": [
   "O provide, chamado em um componente ancestral, registra um valor com uma chave. Qualquer descendente pode ler esse valor com inject, independentemente da profundidade da árvore. Isso evita o prop drilling, em que props atravessam componentes que não as usam.",

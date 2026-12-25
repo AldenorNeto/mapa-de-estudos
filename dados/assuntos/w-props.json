@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É uma das formas de comunicação entre componentes: leva dados do pai para o filho.",
  "patente": 3,
- "motivo": "É o básico do Vue, aprendido no uso.",
+ "motivo": "É como o pai manda dados ao filho no Vue. A regra que importa é o filho não alterá-los.",
  "frase": "Props são dados que o pai passa ao filho, e o filho não deve alterá-las.",
  "explicacao": [
   "Props são o canal pelo qual o pai envia dados ao filho. No template, um atributo sem dois-pontos é texto literal, e com dois-pontos vira expressão JavaScript que preserva o tipo: :valor='1' passa número, e valor='1' passa string.",

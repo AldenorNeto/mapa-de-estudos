@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma regra de movimento: afasta o agente dos obstáculos. Não organiza o espaço, como faz a quadtree.",
  "patente": 1,
- "motivo": "É detalhe de movimento em jogos.",
+ "motivo": "Afasta o personagem do obstáculo usando só o sinal do gradiente, um atalho de cálculo.",
  "frase": "Força que empurra um agente para longe de obstáculos, usando o sinal do gradiente.",
  "explicacao": [
   "Repulsão por gradiente trata cada obstáculo como uma função de custo C(x, y). O gradiente de C aponta para onde o perigo mais cresce, e a força de repulsão é F = -k * gradiente de C, com k como ganho. Assim o agente se afasta do obstáculo.",

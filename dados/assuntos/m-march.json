@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Constrói uma malha de triângulos, que é o que a computação gráfica desenha. Pode ser usado em terrenos e também em exames médicos.",
  "patente": 1,
- "motivo": "É algoritmo de nicho em 3D.",
+ "motivo": "Transforma dados de volume em malha 3D, útil em jogos de voxel e exames médicos.",
  "frase": "Algoritmo que transforma um campo de valores em uma malha de triângulos.",
  "explicacao": [
   "Marching cubes percorre um volume dividido em cubos e, em cada cubo, decide como a superfície o corta, conforme os valores nos vértices estão acima ou abaixo de um limiar. Com isso gera uma malha de triângulos que representa a superfície. Marching squares faz o mesmo em duas dimensões.",

@@ -19,7 +19,7 @@
   "passos": [
    "O sistema tira 100 da conta de Ana, que fica com 400 provisórios.",
    "Antes de creditar Bruno, a energia cai e a operação para no meio.",
-   "Quando a energia volta, o banco vê que não houve COMMIT e executa ROLLBACK, desfazendo a primeira parte.",
+   "Quando a energia volta, o banco vê que não houve COMMIT e desfaz a primeira parte, como num ROLLBACK.",
    "Ana volta a ter 500 e Bruno continua com 0, sem nenhum estado intermediário gravado."
   ]
  },
@@ -60,7 +60,7 @@
  "erros": [
   "Achar que uma transação protege de tudo. Ela garante o grupo inteiro, mas não impede decisão errada com dados certos.",
   "Confundir nível de isolamento com mecanismo. READ COMMITTED é uma política, e não um lock.",
-  "Pensar que SERIALIZABLE é sempre a melhor escolha. O nível mais isolado costuma custar mais espera."
+  "Pensar que SERIALIZABLE é sempre a melhor escolha. O nível mais isolado costuma custar mais espera ou mais transações repetidas."
  ],
  "comecar": "Liste quais operações precisam ser confirmadas juntas. Coloque tudo entre o início da transação e o COMMIT, e teste um ROLLBACK no meio para ver o saldo voltar ao valor original.",
  "desafio": {
@@ -71,6 +71,15 @@
   "tipo": "anotacao",
   "issues": [
    19
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "e8308f27cb",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+   "https://www.postgresql.org/docs/current/transaction-iso.html"
   ]
  }
 }

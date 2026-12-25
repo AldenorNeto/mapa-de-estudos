@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Fica dentro de reranking porque é o modelo que dá o score, em oposição ao bi-encoder usado na busca.",
  "patente": 4,
- "motivo": "É o reranker mais comum. Importa saber que é mais preciso e mais lento.",
+ "motivo": "Lê pergunta e documento juntos, por isso acerta mais e demora mais. Fica só para os finalistas.",
  "frase": "Cross-encoder lê a pergunta e o documento juntos e produz um score de relevância.",
  "explicacao": [
   "No cross-encoder, o par formado pela consulta e pelo documento entra concatenado no modelo, e a atenção cruzada entre os tokens dos dois produz um score. Assim o modelo capta contexto, negação, dependências longas e a intenção da pergunta, algo que um vetor comprimido não guarda bem.",

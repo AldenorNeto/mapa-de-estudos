@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "Fica sob chunking porque usa a própria estrutura do texto como primeiro critério, o que o separa do corte cego por tamanho.",
  "patente": 3,
- "motivo": "É um padrão comum das bibliotecas, então basta conhecer.",
+ "motivo": "Tenta cortar no parágrafo antes de cortar no meio da frase. Costuma ser o padrão das bibliotecas.",
  "frase": "Chunking recursivo tenta cortar primeiro por parágrafo e só corta menor quando necessário.",
  "explicacao": [
   "O chunking recursivo combina estrutura natural com limite de tamanho. O algoritmo divide primeiro por parágrafos; se um parágrafo ainda for maior que o limite, divide por frases; se a frase continuar grande, divide por tokens. Assim as unidades naturais do texto são preservadas sempre que possível, e o corte arbitrário fica só para o caso extremo.",

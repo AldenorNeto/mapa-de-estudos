@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É um algoritmo de caminho mínimo. Usa uma estimativa da distância que falta para procurar na direção certa.",
  "patente": 2,
- "motivo": "É mais comum em jogos e robótica.",
+ "motivo": "Acrescenta ao Dijkstra um palpite da distância que falta. Quem mais usa são jogos e robôs.",
  "frase": "Caminho mínimo guiado por uma estimativa da distância que falta.",
  "explicacao": [
   "A* encontra o caminho mais curto entre dois pontos em um grafo. Ele soma o custo já percorrido com uma estimativa, a heurística, da distância restante até o destino, e sempre expande primeiro o nó de menor soma.",

@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "Fica dentro de SBOM porque é a etapa que cria o inventário, depois da escolha do formato e antes da análise de risco.",
  "patente": 2,
- "motivo": "É um comando no pipeline.",
+ "motivo": "É um comando no pipeline. O que não pode é gerar uma vez e deixar envelhecer.",
  "frase": "Gerar SBOM é extrair automaticamente o inventário de manifestos, artifacts ou imagens de contêiner.",
  "explicacao": [
   "A geração pode começar pelos manifestos, como package.json, package-lock.json, pom.xml e requirements.txt, que declaram as dependências. Também pode começar pelos artifacts, como jar e wheel, ou pelas imagens de contêiner, que trazem o sistema operacional e as bibliotecas.",

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um tipo de percurso, o que visita o grafo em camadas.",
  "patente": 2,
- "motivo": "É clássico de entrevista e exercício, com pouco uso direto.",
+ "motivo": "Acha o caminho com menos passos quando todos custam igual. É pergunta comum de entrevista.",
  "frase": "Busca em largura: visita o grafo por camadas, do mais perto ao mais longe.",
  "explicacao": [
   "BFS, busca em largura, visita os nós em camadas, a partir do ponto inicial. Primeiro os vizinhos diretos, depois os vizinhos deles, e assim por diante.",

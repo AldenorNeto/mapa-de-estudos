@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "Slot é um mecanismo de composição de componentes, parte do sistema de comunicação entre componentes do Vue.",
  "patente": 2,
- "motivo": "É recurso de template, consultado quando precisa.",
+ "motivo": "Deixa o pai preencher um pedaço do filho. A ideia é simples, e a sintaxe se consulta.",
  "frase": "Recurso que permite ao pai definir o conteúdo que o filho renderiza.",
  "explicacao": [
   "Slots permitem que um componente filho ofereça espaços onde o pai injeta trechos de template. Isso delega o layout ao pai e mantém no filho a lógica de comportamento. Assim, um mesmo componente de modal ou tabela serve a telas diferentes.",

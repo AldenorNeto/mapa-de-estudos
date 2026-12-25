@@ -8,7 +8,7 @@
  "motivo": "É onde ficam as falhas mais difíceis de entender, e decidir ali exige julgamento que a IA ainda não assume sozinha.",
  "padrao": true,
  "frase": "Sistemas distribuídos são programas que rodam em várias máquinas e precisam funcionar como um só.",
- "problema": "Uma loja tem um único servidor de banco de dados. Quando ele cai no meio de uma compra, tudo para e ninguém sabe se o pagamento foi feito. Com várias máquinas, a queda de uma não derruba tudo, mas surge outra pergunta: quem manda, e o que fazer quando elas discordam?",
+ "problema": "Uma loja tem um único servidor de banco de dados. Quando ele cai no meio de uma compra, tudo para e ninguém sabe se o pagamento foi feito. Com várias máquinas, a queda de uma não precisa derrubar tudo, mas surge outra pergunta: quem manda, e o que fazer quando elas discordam?",
  "explicacao": [
   "A história mostra três decisões que aparecem em qualquer sistema distribuído. A primeira é como os serviços conversam. Se a loja pedisse a cobrança e esperasse a resposta, o pedido ficaria preso até ela terminar. Com um aviso pela fila, o pedido é salvo na hora e a cobrança acontece depois.",
   "A segunda é quantas cópias existem e como elas se atualizam. O pedido fica em mais de um nó, para que a queda de um servidor não apague a compra. Se a cópia for assíncrona, a réplica fica um pouco atrás. Aí uma leitura logo após a compra pode não mostrar o pedido, e uma queda nessa hora pode perdê-lo. Por isso, o quanto as cópias devem concordar é uma escolha que depende do produto.",
@@ -79,6 +79,17 @@
    53,
    19,
    15
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "942c5b309e",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/warm-standby.html",
+   "https://sre.google/sre-book/addressing-cascading-failures/",
+   "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+   "https://microservices.io/patterns/communication-style/idempotent-consumer.html"
   ]
  }
 }

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É o programa que roda na GPU. O pipeline gráfico usa shaders, mas também existem shaders que não desenham nada.",
  "patente": 2,
- "motivo": "É programação gráfica, fora do foco.",
+ "motivo": "Escrever programas que rodam na GPU é ofício de quem faz gráficos ou bibliotecas de cálculo.",
  "frase": "Programa executado na GPU, em paralelo, para muitos elementos ao mesmo tempo.",
  "explicacao": [
   "Shader é um programa que roda na GPU. Os tipos são vertex, fragment, compute, geometry e ray tracing shaders. Uma característica central é executar muitas instâncias desses programas ao mesmo tempo.",

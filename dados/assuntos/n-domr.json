@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Domain randomization fica dentro de Transferência porque é a técnica que faz a política transferir para variações do mesmo mundo.",
  "patente": 2,
- "motivo": "É usada em robótica e simulação.",
+ "motivo": "Varia a física no treino para o robô não estranhar o mundo real. Só importa a quem treina em simulação.",
  "frase": "Varia atrito, massa e gravidade no treino, para a política generalizar.",
  "explicacao": [
   "Domain randomization é uma técnica de robustez: durante o treino, parâmetros físicos como atrito, massa dos objetos, gravidade e até latência de rede mudam aleatoriamente a cada episódio. A política não pode decorar uma configuração fixa.",

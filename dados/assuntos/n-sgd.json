@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É o otimizador básico, do qual os outros partem.",
  "patente": 3,
- "motivo": "É a base histórica dos otimizadores atuais.",
+ "motivo": "É a forma mais simples de treinar com poucos exemplos por vez, e as outras partem dela.",
  "frase": "Gradiente descendente que atualiza os pesos com um lote pequeno de exemplos.",
  "explicacao": [
   "SGD é a sigla de gradiente descendente estocástico, que atualiza os pesos com o gradiente calculado em um lote pequeno de exemplos. É mais barato que usar todos os dados a cada passo.",

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É um dos usos do par de chaves: cifrar com a pública para só a privada abrir.",
  "patente": 3,
- "motivo": "É um uso da criptografia assimétrica, feito por biblioteca.",
+ "motivo": "Só o dono da chave privada lê o que foi cifrado. A biblioteca cifra, e a você cabe guardar essa chave.",
  "frase": "Cifrar com a chave pública do destinatário, para só ele conseguir ler.",
  "explicacao": [
   "Confidencialidade significa que o conteúdo fica protegido contra leitura por quem não tem a chave. Na criptografia assimétrica, isso se obtém cifrando com a chave pública do destinatário, já que só a chave privada correspondente consegue decifrar.",

@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É a nota que decide quem sobrevive em um método evolutivo. Suas métricas foram pensadas para isso, e não para otimização em geral.",
  "patente": 3,
- "motivo": "É o equivalente da recompensa na evolução, útil só ali.",
+ "motivo": "Define o que conta como bom na evolução. Se a nota estiver torta, a população inteira entorta junto.",
  "frase": "Nota que mede o quão bom é cada agente e decide quem passa adiante.",
  "explicacao": [
   "Em um método evolutivo, a função de fitness dá uma nota a cada agente, e a nota decide quem segue para a próxima geração. Essa nota costuma somar métricas de naturezas diferentes, como distância, tempo e contagem, e a escala maior domina a soma. O ajuste de métricas coloca todas na mesma escala, e com isso o peso de cada uma passa a refletir sua importância. Assim a soma fica justa.",

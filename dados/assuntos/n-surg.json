@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma forma de transferência: os pesos passam de uma rede antiga para uma nova.",
  "patente": 2,
- "motivo": "É técnica rara, de treinos muito longos.",
+ "motivo": "Aumenta uma rede no meio do treino sem recomeçar. Só compensa em treinos de meses.",
  "frase": "Transfere pesos de uma rede antiga para uma nova arquitetura, sem recomeçar.",
  "explicacao": [
   "Em treinos de meses, mudar o código ou a arquitetura é inevitável. A surgery mapeia os pesos de uma rede antiga para uma versão modificada, inicializando os novos pesos de forma que a saída inicial fique igual à anterior.",

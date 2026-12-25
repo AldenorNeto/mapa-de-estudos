@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a parte da verificação que prova quem publicou.",
  "patente": 3,
- "motivo": "É passo automático do pipeline.",
+ "motivo": "Prova que o pacote saiu do seu build. O pipeline assina, e o cuidado fica na chave.",
  "frase": "Assinatura de artifact prova a origem do build, verificada com a chave pública.",
  "explicacao": [
   "O processo segue a lógica de qualquer assinatura digital: calcula-se o hash do artifact, assina-se esse hash com a chave privada e gera-se um arquivo de assinatura. Na verificação, o receptor confere o artifact e a assinatura com a chave pública, e o resultado é autêntico ou inválido.",

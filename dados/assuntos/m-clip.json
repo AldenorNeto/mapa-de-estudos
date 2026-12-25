@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "É uma função simples: devolve o próprio valor ou o limite mais próximo. Ajustar métricas é só um dos usos.",
  "patente": 2,
- "motivo": "É operação trivial de programar.",
+ "motivo": "É só um mínimo e um máximo aplicados a um valor. Uma linha de código resolve.",
  "frase": "Função que mantém um valor dentro de um intervalo, cortando o que passa dos limites.",
  "explicacao": [
   "Clipping, ou saturação, força um valor P a ficar entre um mínimo e um máximo: P' = max(Pmin, min(P, Pmax)). É uma função de projeção sobre um intervalo fechado. Valores dentro do intervalo não mudam; os de fora são cortados na borda.",

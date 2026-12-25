@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma técnica de geração procedural, usada para criar mapas de altura.",
  "patente": 1,
- "motivo": "É assunto de jogos, por prazer.",
+ "motivo": "Gera montanhas dividindo um quadrado várias vezes. É simples e bonito de ver, mas só serve para mapas de altura.",
  "frase": "Método de subdivisão que cria mapas de altura com montanhas e vales.",
  "explicacao": [
   "O algoritmo diamond-square gera um mapa de altura, ou heightmap, por subdivisão. Começa com valores nos cantos de uma grade e, em cada etapa, calcula o centro de cada quadrado (diamante) e depois o ponto médio das arestas (quadrado), somando um ruído que diminui a cada nível.",

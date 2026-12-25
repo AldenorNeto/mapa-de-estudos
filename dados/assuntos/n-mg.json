@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É o modelo matemático do RL com vários agentes.",
  "patente": 3,
- "motivo": "É a formalização do reforço com vários agentes, mais teoria do que uso.",
+ "motivo": "É a definição matemática de vários agentes agindo ao mesmo tempo. Serve para ler artigos.",
  "frase": "Modelo formal de jogos com estados compartilhados, ações simultâneas e recompensas individuais.",
  "explicacao": [
   "Um jogo de Markov estende o MDP para vários agentes. Há um estado global, cada agente vê uma observação local que é uma função parcial desse estado, e todos escolhem ações ao mesmo tempo.",

@@ -103,6 +103,7 @@ function tudo(){const erros=[],arv=arvore(),e=(id,t)=>erros.push(`${id}: ${t}`);
  try{mapa=lerJson(AQUI+'/mapa.json')}catch(x){e('mapa.json',x.message)}try{lig=lerJson(AQUI+'/ligacoes.json')}catch(x){e('ligacoes.json',x.message)}
  if(mapa.formato!==FORMATO)e('mapa.json','formato deve ser '+FORMATO);if((mapa.patentes||[]).map(p=>p.valor).join()!=='1,2,3,4,5,6,7,8,9,10')e('mapa.json','patentes: devem ir de 1 a 10');
  for(const {id,p} of arv.values()){if(p.falha){e(id,'JSON inválido: '+p.falha);continue}conferir(p,id,arv).forEach(t=>e(id,t));(p.duvidas||[]).forEach(t=>e(id,'dúvida pendente: '+t))}
+ const motivos=new Map();for(const {id,p} of arv.values())if(p.motivo){const m=p.motivo.trim().toLowerCase();if(motivos.has(m))e(id,`motivo igual ao de ${motivos.get(m)}: escreva um que só sirva para este assunto`);motivos.set(m,id);if(/^patente \d/i.test(m))e(id,'motivo: não repita o número da patente, a tela já mostra')}
  const raizes=[...arv.values()].filter(a=>a.pai==null&&!a.p.falha);if(raizes.length!==1)e('hierarquia','deve ter um assunto sem pai, e tem '+raizes.length);
  const ordem=[];(function desce(id){ordem.push(id);arv.get(id).filhos.forEach(desce)})(raizes[0]?.id??[...arv.keys()][0]);
  const vistos=new Set(ordem);for(const id of arv.keys())if(!vistos.has(id))e(id,'não chega até a raiz: confira o campo pai');

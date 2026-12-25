@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É uma peça do Vulkan: a lista em que os comandos são gravados.",
  "patente": 2,
- "motivo": "É detalhe interno do Vulkan.",
+ "motivo": "É a lista que o programa grava antes de mandar trabalho à GPU. Só quem programa em Vulkan lida com ela.",
  "frase": "Lista em que a aplicação grava comandos antes de enviá-los à GPU.",
  "explicacao": [
   "No Vulkan, a aplicação não manda cada comando na hora. Ela grava os comandos em um command buffer, com bind de pipeline, bind de vertex buffer, bind de descriptors, draw, transição de imagem e cópia de recurso.",

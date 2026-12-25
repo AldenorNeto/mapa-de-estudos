@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É o processo que transforma uma cena em imagem, o centro da computação gráfica. A GPU executa esse processo, mas não é ele.",
  "patente": 1,
- "motivo": "É base de computação gráfica, fora do foco.",
+ "motivo": "Explica o caminho do vértice ao pixel, que só interessa a quem desenha na GPU.",
  "frase": "Pipeline gráfico é a sequência que transforma vértices em pixels na tela.",
  "explicacao": [
   "Pipeline gráfico é a sequência de etapas que transforma os dados de um objeto 3D em pixels. Os vértices passam pelo vertex shader, depois pela primitive assembly, que forma triângulos, e depois pela rasterização.",

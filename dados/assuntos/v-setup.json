@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "setup é o ponto de entrada da Composition API, parte do modo de escrever componentes Vue.",
  "patente": 3,
- "motivo": "É sintaxe da Composition API.",
+ "motivo": "É onde a lógica do componente começa na Composition API. Com script setup, quase some da vista.",
  "frase": "Função principal de um componente na Composition API, executada antes da montagem.",
  "explicacao": [
   "O setup roda uma vez, antes de o componente existir no DOM. Ele define a lógica do componente, como estado, computeds e funções, e retorna o que o template usa. Não há this dentro dele, porque o escopo é o de uma função comum.",

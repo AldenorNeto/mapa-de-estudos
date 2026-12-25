@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É uma regra de decisão da teoria dos jogos, para dois adversários em que um ganha o que o outro perde.",
  "patente": 1,
- "motivo": "É algoritmo de jogos de tabuleiro, bom só por curiosidade.",
+ "motivo": "Decide jogadas em xadrez e afins, supondo um adversário perfeito. Longe de jogos assim, aparece pouco.",
  "frase": "Algoritmo que escolhe a melhor jogada supondo que o adversário também jogue bem.",
  "explicacao": [
   "Minimax decide jogadas em jogos de duas pessoas, como xadrez e damas. Ele supõe que cada lado escolhe a jogada que mais o favorece, e percorre a árvore de possibilidades para escolher o movimento de melhor resultado garantido.",

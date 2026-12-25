@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "É a técnica de geração procedural que espalha objetos sem deixá-los colados.",
  "patente": 1,
- "motivo": "É técnica de nicho para distribuir pontos.",
+ "motivo": "Espalha pontos sem amontoar, bom para árvores num mapa ou amostras numa imagem.",
  "frase": "Amostragem aleatória que distribui pontos sem que fiquem muito próximos uns dos outros.",
  "explicacao": [
   "Poisson disk sampling distribui pontos aleatórios com uma distância mínima entre eles. O resultado parece espalhado de forma natural, sem aglomerados nem vazios grandes. É útil para colocar árvores, pedras e inimigos.",

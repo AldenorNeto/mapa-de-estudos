@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a forma de pedir chain-of-thought sem dar exemplos.",
  "patente": 3,
- "motivo": "É um truque de prompt que os modelos novos quase dispensam.",
+ "motivo": "É o famoso \"pense passo a passo\". Nos modelos que já raciocinam por conta própria, o pedido ajuda pouco.",
  "frase": "Pedir o raciocínio passo a passo sem mostrar nenhum exemplo.",
  "explicacao": [
   "Zero-shot CoT é a capacidade de produzir cadeias de raciocínio sem nenhum exemplo, só com instruções como pense passo a passo. O desempenho costuma ser inferior ao few-shot, mas cresce com a escala do modelo.",

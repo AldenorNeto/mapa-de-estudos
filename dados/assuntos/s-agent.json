@@ -11,7 +11,7 @@
  "problema": "Um agente lê uma página da web para resumi-la. Escondida no texto há uma frase que manda enviar os arquivos do computador para outro endereço. Sem proteção, ele obedece, porque não distingue o que é dado do que é ordem.",
  "explicacao": [
   "Um agente de IA interpreta informações externas, mantém contexto, decide e executa ações com ferramentas. Por isso uma entrada maliciosa pode virar operação real, e não apenas uma resposta ruim. A segurança, portanto, não cabe só no modelo ou no prompt. Ela precisa estar na arquitetura.",
-  "Na história, a frase escondida só vira problema se o agente tratar o texto da página como ordem. A autoridade do contexto resolve isso: dado externo informa a decisão, mas não comanda. Depois, a whitelist e o menor privilégio impedem o envio de arquivos, mesmo se o modelo se confundir.",
+  "Na história, a frase escondida só vira problema se o agente tratar o texto da página como ordem. A autoridade do contexto é a primeira defesa: dado externo informa a decisão, mas não comanda. Ela reduz o risco, e não há garantia de que o modelo sempre acerte. Depois, a whitelist e o menor privilégio impedem o envio de arquivos, mesmo se o modelo se confundir.",
   "O sandbox limita o estrago caso a ação aconteça, e o monitoramento registra a tentativa para investigação. Cada camada cobre o que a anterior deixa passar. Por isso nenhuma delas, sozinha, basta."
  ],
  "exemplo": {
@@ -77,6 +77,15 @@
   "tipo": "anotacao",
   "issues": [
    68
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "9dd8735fbb",
+  "fontes": [
+   "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+   "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
   ]
  }
 }

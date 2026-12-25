@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "toRefs é uma função do sistema de reatividade do Vue, usada quando o estado reativo precisa ser desestruturado.",
  "patente": 1,
- "motivo": "É função auxiliar do Vue, consultada em segundos.",
+ "motivo": "Resolve um tropeço só: perder a reatividade ao desmontar um objeto reativo.",
  "frase": "Função que converte cada propriedade de um objeto reativo em uma ref.",
  "explicacao": [
   "Desestruturar um objeto reativo copia os valores, e a reatividade se perde. Com toRefs, cada propriedade vira uma ref ligada ao objeto original, então a leitura e a escrita continuam reativas. toRef faz o mesmo para uma propriedade só.",

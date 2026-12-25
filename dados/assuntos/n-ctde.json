@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "É uma forma de treinar vários agentes.",
  "patente": 3,
- "motivo": "É técnica específica de reforço multiagente.",
+ "motivo": "Treina com visão de tudo e age só com a visão local. É solução própria do reforço com vários agentes.",
  "frase": "Treinar com informação global e agir só com observação local, separando crítico e ator.",
  "explicacao": [
   "CTDE significa treinamento centralizado com execução descentralizada. Durante o treino, o crítico recebe o estado global, incluindo posições de agentes e objetos escondidos, o que reduz a variância do gradiente. Na execução, só o ator roda, usando apenas observações locais.",

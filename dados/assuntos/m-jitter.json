@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "É a técnica de geração procedural mais simples para quebrar um padrão regular.",
  "patente": 1,
- "motivo": "É truque visual pequeno.",
+ "motivo": "Bagunça de leve uma grade para ela não parecer uma grade. É um truque visual.",
  "frase": "Pequeno deslocamento aleatório de posições regulares, para quebrar padrões de grade.",
  "explicacao": [
   "Jitter é uma perturbação aleatória controlada aplicada a uma posição regular. Se a posição é (x0, y0) e a célula tem tamanho c, a nova posição é (x0 + dx, y0 + dy), com dx e dy sorteados de uma distribuição uniforme entre -alfa * c e alfa * c.",

@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Fica dentro de SQL porque é o filtro entre a geração e a execução, que impede consultas inválidas de rodar.",
  "patente": 4,
- "motivo": "É barreira necessária antes de rodar a consulta, com regras diretas.",
+ "motivo": "Pega coluna que não existe antes de a consulta rodar. As regras são diretas.",
  "frase": "Validação confere a sintaxe e o esquema da consulta antes de executá-la no banco.",
  "explicacao": [
   "A validação acontece antes de qualquer execução e tem duas partes. A validação sintática usa um parser, como SQLGlot, sqlparse ou o EXPLAIN do próprio banco, para confirmar que a consulta é válida. A validação contra o esquema confere se tabelas, colunas e joins existem, usando introspecção do banco e o grafo de esquema.",

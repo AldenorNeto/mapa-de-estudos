@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Fica dentro de Derivada porque combina derivadas parciais ao longo de um caminho, e por isso depende das parciais.",
  "patente": 2,
- "motivo": "É detalhe de cálculo sem aplicação direta no foco.",
+ "motivo": "Soma os efeitos diretos e indiretos de uma variável. No treino de redes, quem aparece é a regra da cadeia.",
  "frase": "Variação de uma função quando suas variáveis dependem de um mesmo parâmetro.",
  "explicacao": [
   "A derivada total mede a variação de f quando as variáveis dependem de um parâmetro, como o tempo t. Ela soma os efeitos diretos e indiretos: df/dt = (df/dx) * (dx/dt) + (df/dy) * (dy/dt). Cada termo mostra a contribuição de uma variável.",

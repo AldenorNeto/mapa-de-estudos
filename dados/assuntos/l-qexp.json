@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "Fica sob recuperação porque atua na consulta antes da busca, para melhorar a lista de candidatos.",
  "patente": 3,
- "motivo": "Ajuda perguntas mal escritas, refinamento depois do básico.",
+ "motivo": "Refaz a pergunta de outras formas para achar mais trechos. Não ajuda se o problema está no documento.",
  "frase": "Expansão da consulta reescreve ou multiplica a pergunta para encontrar mais candidatos relevantes.",
  "explicacao": [
   "Antes da recuperação, a pergunta original pode ser transformada em várias consultas, seja por um LLM, seja por um encoder. O sistema busca com cada variação e junta os resultados. O objetivo é recall: uma pergunta curta ou mal formulada pode não casar com o vocabulário do documento, e a expansão aumenta a chance de achar o trecho certo.",

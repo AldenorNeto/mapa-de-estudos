@@ -62,7 +62,7 @@ O script garante formato, tamanho e contas do placar. Ele não sabe se o conteú
 2. Dá para entender só com esta página?
 3. A história, a figura e o desafio são a mesma história, e os números batem entre si?
 4. Cada parte diz o papel no todo, sem repetir a definição?
-5. O `motivo` e o `lugar` falam deste assunto? Já houve um que falava de outra coisa com o mesmo nome.
+5. O `motivo` e o `lugar` falam deste assunto? Já houve um que falava de outra coisa com o mesmo nome. Tampe o nome: só pelo motivo, dá para saber de que assunto ele fala? "É detalhe" ou "basta reconhecer" serve para qualquer um.
 
 Se o conteúdo foi checado em fonte externa, registre: `node dados/validar.js conferido <id> "<quem conferiu>" <link da fonte>`. O registro deixa de valer se o texto mudar.
 

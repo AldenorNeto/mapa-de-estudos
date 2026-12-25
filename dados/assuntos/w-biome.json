@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É uma ferramenta concreta, e linter é a categoria principal dela. Como também formata, tem ligação com Formatter.",
  "patente": 2,
- "motivo": "É uma ferramenta entre várias, aprendida na documentação.",
+ "motivo": "Junta formatter e linter de JavaScript numa ferramenta só, e rápida. Instala-se uma vez e segue a documentação.",
  "frase": "Biome reúne formatter, linter e análise de código JavaScript e TypeScript em uma só ferramenta.",
  "explicacao": [
   "Biome é um toolchain para JavaScript e TypeScript, escrito em Rust, que junta formatter, linter, analisador e ações automáticas. Ele consolida o que antes exigia ESLint, typescript-eslint, Prettier e vários plugins.",

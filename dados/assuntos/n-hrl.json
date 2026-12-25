@@ -5,7 +5,7 @@
  "ordem": 5,
  "lugar": "É um tipo de aprendizado por reforço, com um nível que define metas e outro que age.",
  "patente": 2,
- "motivo": "É tema de pesquisa em reforço.",
+ "motivo": "Um nível escolhe a meta e outro executa. A ideia lembra o plano de um agente com LLM, mas o método segue em pesquisa.",
  "frase": "Divide a tarefa em subtarefas, com um nível que escolhe metas e outro que age.",
  "explicacao": [
   "No RL hierárquico, a tarefa é decomposta em níveis. O nível alto escolhe uma meta, como coletar uma pedra, e o nível baixo executa as ações necessárias, como mover, girar e agarrar.",

@@ -5,7 +5,7 @@
  "ordem": 3,
  "lugar": "São algoritmos que trabalham com posições e formas no espaço.",
  "patente": 2,
- "motivo": "Serve a mapas e jogos, fora do foco.",
+ "motivo": "Responde o que está perto e o que colide, dúvida de mapas e jogos.",
  "frase": "Algoritmos que respondem perguntas sobre posições e formas no espaço.",
  "explicacao": [
   "Geometria computacional reúne algoritmos que respondem perguntas sobre posições e formas, como quem está perto de quem ou o que um raio atinge. Muitos existem para evitar testar cada objeto contra todos os outros. Sem elas, um jogo com n objetos faz n * (n - 1) / 2 testes por quadro. Com uma divisão espacial, cada objeto só é comparado com os vizinhos próximos.",

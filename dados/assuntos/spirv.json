@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a forma compilada de um shader.",
  "patente": 1,
- "motivo": "É formato interno de programação gráfica.",
+ "motivo": "É o arquivo que o compilador de shader gera. Ninguém o escreve à mão.",
  "frase": "Formato intermediário em que o shader é entregue ao Vulkan.",
  "explicacao": [
   "No Vulkan, os shaders chegam em SPIR-V, uma representação intermediária em bytecode, e não em texto. O caminho típico é GLSL, compilador, SPIR-V, Vulkan, driver e GPU.",

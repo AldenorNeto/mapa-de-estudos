@@ -8,7 +8,7 @@
  "motivo": "Sem bons casos, qualquer nota engana. Escolher o que testar é julgamento seu, não do modelo.",
  "frase": "O conjunto de avaliação é a lista de tarefas que o agente precisa resolver, com o critério de acerto de cada uma.",
  "explicacao": [
-  "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo.",
+  "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo. Quando o agente amadurece, o conjunto precisa crescer, porque as melhorias ficam menores e mais difíceis de notar.",
   "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito."
  ],
  "exemplo": "Caso: \"cancele meu pedido mais recente\". Acerto: só o último pedido fica cancelado, e nenhum outro muda.",
@@ -48,5 +48,13 @@
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-24",
+  "por": "Claude (Opus 5.6)",
+  "marca": "04d03a938c",
+  "fontes": [
+   "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+  ]
  }
 }
