@@ -1,0 +1,23 @@
+{
+ "id": "g-apis",
+ "nome": "Outras APIs de GPU",
+ "pai": "gpgpu",
+ "ordem": 4,
+ "lugar": "Fica dentro de Programação de GPU porque são alternativas ao Vulkan para escrever programas que rodam na GPU ou a controlam.",
+ "patente": 1,
+ "motivo": "Diz qual API serve a cada plataforma e a cada tipo de tarefa, o que o Vulkan sozinho não responde.",
+ "frase": "Outras interfaces para programar a GPU, cada uma com alcance e nível de controle diferentes do Vulkan.",
+ "explicacao": [
+  "Direct3D 12 é a API da Microsoft para Windows e Xbox, com filosofia parecida com a do Vulkan. Metal roda só em hardware da Apple. OpenGL é multiplataforma e de alto nível: o driver cuida de muitos detalhes, e isso deixa um estado global implícito.",
+  "WebGPU é a opção para navegadores. Para contas em massa sem desenhar nada, CUDA é a escolha padrão em NVIDIA, com bibliotecas muito maduras. OpenCL é portável, mas tem ecossistema menos ativo."
+ ],
+ "exemplo": "Um time de ML com servidores NVIDIA escolhe CUDA, porque as bibliotecas de treino já existem. Um jogo para Windows e Xbox costuma usar Direct3D 12. Um app para macOS costuma usar Metal.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ }
+}

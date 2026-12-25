@@ -1,0 +1,53 @@
+{
+ "id": "o-amos",
+ "nome": "Amostragem de rastros",
+ "pai": "trac",
+ "ordem": 2,
+ "patente": 4,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "Amostragem controla o volume de traces e decide quais deles ficam disponíveis para consulta. Por isso fica dentro de tracing, junto com a ideia de seguir cada operação.",
+ "motivo": "Controla o custo dos rastros, e a escolha de quem decide quando guardar define se os erros ficam.",
+ "frase": "Amostragem de rastros é guardar só uma parte dos traces, para que o custo de armazenamento não cresça junto com o tráfego.",
+ "explicacao": [
+  "Com muito tráfego, guardar todo trace pode sair caro. Na prática, escolhe-se uma fração, como 10%, ou regras, como guardar todos os erros e só uma parte das requisições normais.",
+  "No head sampling, a decisão é tomada no início, quando a requisição chega. É simples e barato, mas nesse momento ainda não se sabe se ela vai falhar, então erros podem ser descartados.",
+  "No tail sampling, a decisão vem depois que o trace termina, e então dá para guardar todos os erros e os traces lentos. Em troca, é preciso um componente que segure os traces até decidir."
+ ],
+ "exemplo": "Um serviço recebe 100.000 requisições por segundo. Com head sampling de 1%, ficam 1.000 traces por segundo, e um erro raro pode não ser guardado. Com tail sampling, todos os traces com erro ou acima de 5 s são guardados, e só 1% dos normais.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Head ou tail",
+   "nota": "Mesma história do exemplo: 100.000 requisições por segundo.",
+   "colunas": [
+    [
+     "Head",
+     [
+      "decide no início",
+      "barato e simples",
+      "não sabe se a requisição falha"
+     ]
+    ],
+    [
+     "Tail",
+     [
+      "decide no fim",
+      "guarda erros e traces lentos",
+      "exige componente extra"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que head sampling guarda todos os erros. Ele decide antes de saber se a requisição vai falhar.",
+  "Achar que 10% aleatórios mantêm os erros. Uma falha rara pode cair fora da amostra."
+ ]
+}

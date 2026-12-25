@@ -1,0 +1,79 @@
+{
+ "id": "d-stream",
+ "nome": "Processamento de streams",
+ "pai": "msg",
+ "ordem": 5,
+ "lugar": "Fica dentro de Mensageria porque os eventos chegam por filas e logs. Aqui a pergunta muda: além de entregar a mensagem, o sistema calcula algo com ela enquanto ela chega.",
+ "patente": 5,
+ "motivo": "Sem tempo de evento e janelas, a soma de vendas por minuto muda conforme a rede atrasa, e ninguém percebe.",
+ "frase": "Processar stream é calcular resultados sobre um fluxo de eventos que não termina, enquanto os eventos chegam, em vez de sobre um lote já fechado.",
+ "problema": "Um painel soma as vendas de cada minuto. Um celular perdeu sinal por dois minutos e só enviou as vendas depois. O painel conta cada venda pela hora em que chegou, e o total daquele minuto fica errado.",
+ "exemplo": {
+  "cena": "Uma cafeteria conta as vendas por minuto para o painel do gerente. Uma venda feita às 10h00 chega às 10h04 por causa de uma falha de rede.",
+  "passos": [
+   "A venda chega com a hora em que aconteceu: 10h00.",
+   "O sistema agrupa as vendas em janelas de um minuto, pela hora do evento.",
+   "A marca d'água diz até onde o tempo já avançou: agora, 10h01.",
+   "Quando a marca passa do fim de uma janela, a janela fecha e o total sai.",
+   "Uma venda que chega depois disso só entra se a regra aceitar atraso."
+  ]
+ },
+ "explicacao": [
+  "Num stream, os dados não param de chegar, então nunca dá para somar tudo e fechar a conta de uma vez. O sistema divide o tempo em pedaços e fecha cada um quando tem certeza de que não falta nada. Para isso ele usa duas horas: a do processamento, que é quando o dado foi recebido, e a do evento, que é quando ele aconteceu de verdade.",
+  "A hora do evento é a que importa para o negócio, porque a rede atrasa e reordena as mensagens. A marca d'água é a estimativa de até onde a hora do evento já avançou. Quando ela passa do fim de uma janela, a janela fecha e o resultado sai. Um evento que chega depois é atrasado, e a regra decide se ele entra, se é descartado ou se vai para outro lugar.",
+  "O estado, como o total parcial de cada janela, fica guardado enquanto o fluxo roda. Ele precisa sobreviver a uma queda, e isso leva ao checkpoint. Ferramentas como Apache Flink e Spark Structured Streaming fazem esse trabalho, cada uma com seu modelo. O custo é a complexidade: tempo, estado e reprocessamento precisam estar certos ao mesmo tempo."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que acontece com a venda das 10h00",
+   "passos": [
+    [
+     "dado",
+     "Venda das 10h00",
+     "chega às 10h04"
+    ],
+    [
+     "decisao",
+     "Ainda dentro da tolerância?",
+     "a janela aceita até 10h06"
+    ],
+    [
+     "passo",
+     "Soma no total das 10h00",
+     "o total é corrigido"
+    ],
+    [
+     "fim",
+     "Total publicado",
+     "pode ser publicado de novo"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "d-janela": "Define os pedaços de tempo em que os eventos são agrupados e fechados.",
+  "d-ckpt": "Salva o estado e a posição do fluxo para a conta voltar depois de uma falha.",
+  "marca": "Estima até que hora os eventos já chegaram, para saber quando fechar uma janela."
+ },
+ "erros": [
+  "Usar a hora de processamento achando que é a hora em que o evento aconteceu.",
+  "Tratar o resultado de uma janela como definitivo antes de a marca d'água passar do fim dela.",
+  "Deixar o estado só na memória, sem persistir, e perder tudo numa queda."
+ ],
+ "comecar": "Escolha qual hora conta para o negócio, a do evento ou a do processamento, e escreva isso antes de montar qualquer janela. Depois defina quanto atraso o sistema aceita.",
+ "desafio": {
+  "pergunta": "Uma venda das 10h00 chegou às 10h04, e a marca d'água já tinha passado de 10h01. A janela aceita atraso de cinco minutos. A venda entra no total?",
+  "resposta": "Sim. A janela das 10h00 só fecha de verdade depois de 10h06, então a venda entra e o total é corrigido. Se a tolerância fosse de um minuto, ela ficaria de fora."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53,
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

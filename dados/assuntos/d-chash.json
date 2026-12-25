@@ -1,0 +1,29 @@
+{
+ "id": "d-chash",
+ "nome": "Hash consistente",
+ "pai": "d-shard",
+ "ordem": 1,
+ "lugar": "Fica dentro de Sharding porque é uma das formas de decidir em qual máquina cai cada parte dos dados. Outras formas usam faixas de valores ou uma tabela de rotas.",
+ "patente": 4,
+ "motivo": "Mostra por que adicionar ou remover um servidor não força a reorganização de todos os dados do sistema.",
+ "frase": "Hash consistente é um jeito de distribuir chaves entre servidores de modo que, ao mudar um servidor, só uma parte das chaves troca de lugar.",
+ "explicacao": [
+  "Com o resto da divisão, a regra costuma ser servidor igual a hash da chave, módulo do número de servidores. Se o número passa de 4 para 5, quase todas as chaves mudam de servidor, e os dados precisam ser movidos em massa.",
+  "No hash consistente, servidores e chaves são colocados num anel de valores. Cada chave é atendida pelo primeiro servidor encontrado andando no sentido do anel. Ao entrar ou sair um servidor, só as chaves entre ele e o vizinho mudam de dono.",
+  "Esse método não evita partição quente, em que uma chave recebe quase todo o tráfego. Também não copia dados, que é papel da replicação. Ele só decide quem guarda o quê, com menos movimento quando a quantidade de servidores muda."
+ ],
+ "exemplo": "Um cache de sessões roda em 4 servidores. Passando para 5, o resto da divisão move cerca de 4 em cada 5 chaves. O anel move cerca de 1 em cada 5, porque só o trecho do novo servidor muda de dono.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47,
+   11
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que hash consistente copia dados. Ele só escolhe o servidor de cada chave, e a cópia é outro assunto.",
+  "Tratar máquinas de tamanhos diferentes como iguais. Na prática, dá-se mais posições no anel para as máquinas maiores."
+ ]
+}

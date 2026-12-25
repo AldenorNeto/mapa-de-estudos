@@ -1,0 +1,56 @@
+{
+ "id": "o-otel",
+ "nome": "OpenTelemetry",
+ "pai": "sinais",
+ "ordem": 4,
+ "patente": 5,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "Sinais são os dados que o sistema emite: logs, métricas e traces. OTel é o padrão que gera e transporta esses sinais, por isso fica dentro de sinais.",
+ "motivo": "Escrever a instrumentação uma vez e poder trocar o destino depois evita reescrever o código de rastreio.",
+ "frase": "OpenTelemetry é um padrão aberto para gerar, coletar e enviar logs, métricas e traces, sem prender a aplicação a um fornecedor.",
+ "explicacao": [
+  "OpenTelemetry, abreviado como OTel, é um conjunto de APIs, SDKs e ferramentas de código aberto. Ele padroniza como a aplicação gera e transporta a telemetria. Não é onde os dados ficam guardados.",
+  "A aplicação usa o SDK da linguagem para criar spans e métricas. O exporter envia esses dados por OTLP, o protocolo do OpenTelemetry, até um Collector, que filtra, transforma e entrega a um ou mais backends.",
+  "Sem esse padrão, trocar de fornecedor obriga a mexer na instrumentação. Com ele, a aplicação fala sempre o mesmo idioma, e a troca acontece no Collector."
+ ],
+ "exemplo": "A API de pedidos usava o SDK de um fornecedor. Ao trocar de fornecedor, era preciso reescrever a instrumentação. Com OTel, a API continua igual, e só o destino configurado no Collector muda.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do código ao backend",
+   "passos": [
+    [
+     "passo",
+     "API de pedidos",
+     "gera spans com o SDK"
+    ],
+    [
+     "passo",
+     "Exporter OTLP",
+     "envia a telemetria"
+    ],
+    [
+     "passo",
+     "OTel Collector",
+     "recebe, filtra e amostra"
+    ],
+    [
+     "fim",
+     "Backend",
+     "guarda e mostra os dados"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que OpenTelemetry é o backend onde os dados ficam guardados.",
+  "Instrumentar com o SDK de um fornecedor e chamar isso de OTel."
+ ]
+}

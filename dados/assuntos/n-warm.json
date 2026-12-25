@@ -1,0 +1,27 @@
+{
+ "id": "n-warm",
+ "nome": "Agendamento do learning rate",
+ "pai": "n-lr",
+ "ordem": 1,
+ "lugar": "Fica dentro de Learning rate porque é a regra que muda o tamanho desse passo ao longo do treino, em vez de mantê-lo fixo.",
+ "patente": 3,
+ "motivo": "Explica por que o mesmo valor de passo pode funcionar bem no início e mal no fim do treino, o que faz o agendamento importar.",
+ "frase": "O agendamento do learning rate é a regra que muda o tamanho do passo ao longo do treino, em vez de mantê-lo fixo.",
+ "explicacao": [
+  "Um learning rate fixo é um compromisso. Se for grande, o treino começa rápido, mas pode oscilar perto do mínimo. Se for pequeno, o treino fica lento e pode parar em um ponto ruim. Um agendamento tenta usar passos grandes no início e passos menores no fim.",
+  "Quatro formas aparecem com frequência. O warm-up começa com um passo pequeno e sobe nas primeiras épocas, para evitar saltos bruscos. O cosseno desce o passo em forma de curva até perto de zero. O One-Cycle sobe até um pico e depois desce. O cosseno com reinícios volta a um passo alto de tempos em tempos."
+ ],
+ "exemplo": "Um treino de 30 épocas. Nas 3 primeiras, o passo sobe de 0,0001 até 0,01. Depois ele desce em curva até quase zero na última época. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que um passo alto no meio do treino é sempre erro. Ele pode servir para explorar melhor o espaço.",
+  "Trocar o agendamento sem reajustar o valor inicial, porque os dois mudam juntos o resultado."
+ ]
+}

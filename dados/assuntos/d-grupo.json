@@ -1,0 +1,28 @@
+{
+ "id": "d-grupo",
+ "nome": "Grupo de consumidores",
+ "pai": "log",
+ "ordem": 2,
+ "lugar": "Fica dentro de Log de eventos porque só faz sentido quando o log guarda registros que vários leitores consomem. Diferente de Watermarks, que marcam o tempo, o grupo divide o trabalho.",
+ "patente": 5,
+ "motivo": "Mostra por que escalar consumidores depende do número de partições, e não só de adicionar máquinas.",
+ "frase": "Grupo de consumidores é um conjunto de leitores que dividem o trabalho de um mesmo log, de modo que cada parte é lida por um só membro por vez.",
+ "explicacao": [
+  "Um log guarda registros por um tempo, e vários consumidores podem lê-lo sem apagar nada. Um grupo de consumidores serve para dividir esse trabalho: cada parte do log é entregue a um só membro do grupo de cada vez.",
+  "No Kafka, a unidade de divisão é a partição. Se um tópico tem seis partições e o grupo tem três membros, cada membro fica com duas. Se um membro cai, as partições dele passam para os outros.",
+  "Ter mais membros que partições não ajuda: os extras ficam parados esperando. Escalar só aumenta a capacidade enquanto há trabalho paralelizável e o que vem depois aguenta a carga. Muitas vezes o banco ou a API externa é o limite."
+ ],
+ "exemplo": "Um tópico de pedidos tem seis partições. O grupo de processamento tem três membros, cada um com duas partições. Um membro cai, e os seus pedidos passam para os outros dois, que ficam com três cada. Se o grupo tivesse nove membros, três ficariam parados. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que mais membros sempre aumentam a velocidade. Além do número de partições, os membros extras não consomem nada.",
+  "Confundir grupo com cópia. Num grupo, cada registro é lido por um só membro; outro grupo, com outro nome, lê tudo de novo."
+ ]
+}

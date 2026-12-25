@@ -1,0 +1,28 @@
+{
+ "id": "a-hull",
+ "nome": "Envoltória convexa",
+ "pai": "m-espaco",
+ "ordem": 4,
+ "lugar": "Fica dentro de Geometria computacional porque responde a uma pergunta de forma: qual é o contorno externo de um conjunto de pontos.",
+ "patente": 1,
+ "motivo": "Dá o contorno mais simples de um grupo de pontos, usado para descartar objetos rapidamente antes de um teste mais caro.",
+ "frase": "A envoltória convexa é o menor polígono convexo que contém todos os pontos de um conjunto, como um elástico em volta de pregos.",
+ "explicacao": [
+  "Imagine pregos fixados em pontos de uma mesa e um elástico solto em volta deles. Quando o elástico se acomoda, ele desenha a envoltória convexa. O contorno não tem entradas para dentro.",
+  "Algoritmos como o Graham scan ordenam os pontos e percorrem o conjunto mantendo só as curvas para a esquerda. No caso comum, o custo é de cerca de n vezes log de n.",
+  "Para colisão, a envoltória funciona como uma caixa simples. Se duas formas convexas estão separadas por uma reta, elas não se tocam. Mas um conjunto grande de pontos pode gerar um polígono com muitos vértices."
+ ],
+ "exemplo": "Um drone sobrevoa 200 sensores de exemplo. O contorno que os cerca tem 12 vértices. Um sensor no meio da área não muda o contorno.",
+ "erros": [
+  "Achar que qualquer polígono em volta dos pontos serve. Ele precisa ser convexo e ter a menor área.",
+  "Achar que pontos internos entram na lista de vértices. Só os pontos do contorno formam a envoltória."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7
+  ],
+  "exemploDaIA": true
+ }
+}

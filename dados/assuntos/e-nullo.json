@@ -1,0 +1,27 @@
+{
+ "id": "e-nullo",
+ "nome": "Null Object",
+ "pai": "eng",
+ "ordem": 7,
+ "patente": 2,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "Null Object é uma decisão de como as classes são organizadas, por isso fica dentro de engenharia de software, junto de outras formas de manter o código simples.",
+ "motivo": "Troca um if espalhado pela aplicação por uma classe que não faz nada e cumpre o contrato.",
+ "frase": "Null Object é uma implementação com a mesma forma do objeto real, mas que não faz nada, para o código não precisar verificar null.",
+ "explicacao": [
+  "Sem ele, cada uso do objeto vira um if para checar se ele existe. Com ele, o código chama os mesmos métodos sempre, e a versão vazia simplesmente não produz efeito.",
+  "A versão vazia precisa respeitar o contrato: mesmos métodos e retornos válidos. Um NoopTelemetry, por exemplo, tem captureException vazio, e a aplicação não percebe a diferença."
+ ],
+ "exemplo": "Em testes e no ambiente local, a aplicação recebe NoopTelemetry no lugar da implementação real. O código de negócio continua chamando captureException sem erro e sem envio para fora.",
+ "erros": [
+  "Devolver null na versão vazia. Ela deve devolver valores válidos, como lista vazia.",
+  "Deixar a versão vazia engolir erros que precisam aparecer em produção."
+ ]
+}

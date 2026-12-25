@@ -1,0 +1,91 @@
+{
+ "id": "n-mundo",
+ "nome": "Modelo de mundo",
+ "pai": "n-rl",
+ "ordem": 8,
+ "lugar": "Fica dentro de Aprendizado por reforço porque é um modo de o agente aprender sobre o ambiente, com ou sem modelo dele. Não é um método novo de atualizar a política.",
+ "patente": 4,
+ "motivo": "Sem ele, cada aprendizado depende de testar no ambiente real. Com ele, o agente imagina consequências antes de agir, o que muda a escolha entre planejar e aprender direto.",
+ "frase": "Modelo de mundo é uma previsão interna de como o ambiente reage às ações do agente, usada para imaginar consequências antes de agir.",
+ "explicacao": [
+  "Em RL, o agente costuma aprender só por tentativa e erro no ambiente real. Um modelo de mundo acrescenta uma peça: uma função que, dado o estado atual e uma ação, prevê o próximo estado e a recompensa.",
+  "Com esse modelo, o agente testa caminhos na imaginação e executa só o melhor. Isso reduz as tentativas reais, que podem ser caras ou perigosas em robôs e carros.",
+  "Nem todo método usa modelo. Os que usam podem planejar com ele ou treinar com experiência imaginada; os sem modelo aprendem direto da experiência. O modelo pode prever a imagem inteira ou só um estado latente, um resumo compacto."
+ ],
+ "exemplo": "Um braço robótico empilha caixas. Testar cada movimento no mundo real leva 10 segundos e pode derrubar a pilha. Com um modelo que prevê a queda, ele simula 200 sequências de movimentos em cada passo e executa só a melhor. Os números são inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   36,
+   20
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o modelo de mundo decide sozinho. Ele só prevê; quem escolhe a ação é a política ou o planejador.",
+  "Confiar na previsão longe dos dados vistos. O erro do modelo cresce e o plano sai ruim."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Imaginar antes de agir, no braço que empilha caixas",
+   "nos": [
+    [
+     "robo",
+     "passo",
+     "Robô",
+     "Propõe as sequências de movimentos."
+    ],
+    [
+     "modelo",
+     "dado",
+     "Modelo de mundo",
+     "Prevê se a pilha cai em cada sequência."
+    ],
+    [
+     "plano",
+     "decisao",
+     "Escolhe a melhor",
+     "Compara as previsões e fica com a de menor risco."
+    ],
+    [
+     "real",
+     "fim",
+     "Executa",
+     "Só a sequência escolhida vai para o braço."
+    ]
+   ],
+   "fileiras": [
+    [
+     "robo"
+    ],
+    [
+     "modelo",
+     "plano"
+    ],
+    [
+     "real"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "robo",
+     "modelo",
+     "Propõe 200 sequências de movimentos."
+    ],
+    [
+     "modelo",
+     "plano",
+     "Devolve a previsão de cada uma."
+    ],
+    [
+     "plano",
+     "real",
+     "Manda só a melhor."
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "n-shape",
+ "nome": "Reward shaping",
+ "pai": "n-recomp",
+ "ordem": 2,
+ "lugar": "Fica dentro de Recompensa porque a dica é um número extra somado ao sinal de recompensa. Ela altera o que o agente aprende a valorizar.",
+ "patente": 3,
+ "motivo": "Ajuda em tarefas com prêmio distante, mas cria um risco que só aparece quando o agente acha um jeito de repetir a dica.",
+ "frase": "Reward shaping é acrescentar dicas de recompensa, além do sinal original, para o agente aprender mais rápido quando o prêmio demora.",
+ "explicacao": [
+  "Em algumas tarefas, a recompensa real só aparece no fim, depois de muitos passos. O agente erra por muito tempo sem sinal útil. Para ajudar, o projetista soma uma recompensa extra por progresso, como se aproximar do objetivo.",
+  "O problema é que o agente aprende a dica, não o objetivo. Se a dica paga por algo fácil de repetir, ele passa a repetir isso. Recompensa por ficar perto de um item pode levar o agente a ficar parado ao lado dele.",
+  "Algumas dicas são mais seguras que outras. Uma forma baseada em potencial não muda a política ótima. Dicas arbitrárias podem mudar o que é ótimo, por isso é preciso testar se o agente faz o que foi pedido."
+ ],
+ "exemplo": "Um robô de limpeza ganha 0,1 cada vez que entra num cômodo. Ele passa a entrar e sair pela mesma porta, e a dica soma mais do que a limpeza. Os números são inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   29
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que dica é sempre inofensiva. O agente otimiza o que é pago, não a intenção de quem escreveu a dica.",
+  "Pôr uma dica grande demais. Ela tende a dominar o sinal do objetivo."
+ ]
+}

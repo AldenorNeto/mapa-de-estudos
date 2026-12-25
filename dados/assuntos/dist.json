@@ -61,7 +61,9 @@
   "comunic": "Leva o aviso da compra até a cobrança, sem fazer um serviço esperar pelo outro.",
   "replica": "Garante que o pedido sobreviva à queda de um servidor, mantendo cópias em outros nós.",
   "consist": "Define o que uma leitura pode ver logo depois de uma escrita, e quanto isso custa.",
-  "resil": "Impede que a lentidão da cobrança derrube a loja inteira ao se espalhar pelas chamadas."
+  "resil": "Impede que a lentidão da cobrança derrube a loja inteira ao se espalhar pelas chamadas.",
+  "d-consenso": "Faz várias máquinas concordarem num mesmo valor, como qual delas responde pelo pedido, mesmo se uma cair.",
+  "d-shard": "Divide os pedidos entre servidores quando eles já não cabem numa máquina só."
  },
  "erros": [
   "Achar que uma máquina a mais deixa o sistema sempre mais rápido e mais seguro.",
@@ -82,9 +84,9 @@
   ]
  },
  "conferido": {
-  "em": "2026-12-24",
+  "em": "2026-12-25",
   "por": "Claude (Opus 5.6)",
-  "marca": "942c5b309e",
+  "marca": "f2eb3fca1d",
   "fontes": [
    "https://www.postgresql.org/docs/current/warm-standby.html",
    "https://sre.google/sre-book/addressing-cascading-failures/",

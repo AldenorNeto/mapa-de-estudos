@@ -1,0 +1,28 @@
+{
+ "id": "d-rpo",
+ "nome": "RPO e RTO",
+ "pai": "d-dr",
+ "ordem": 1,
+ "lugar": "Fica dentro de Recuperação de desastres porque são as duas metas que organizam qualquer plano de volta depois de perder tudo.",
+ "patente": 6,
+ "motivo": "Diz quanto dado e quanto tempo o negócio aceita perder, e é isso que escolhe a frequência do backup.",
+ "frase": "RPO e RTO são duas metas que dizem quanto dado a empresa aceita perder e quanto tempo aceita ficar fora do ar depois de um desastre.",
+ "explicacao": [
+  "RPO, de Recovery Point Objective, mede a perda de dados em tempo. Se o RPO é de quatro horas, a volta precisa usar um ponto de restauração de no máximo quatro horas atrás. Esse número define a frequência dos backups ou da replicação.",
+  "RTO, de Recovery Time Objective, mede quanto tempo o serviço pode ficar parado. Se o RTO é de duas horas, a restauração e o religamento precisam caber nesse prazo. Um RTO curto costuma custar mais, porque exige infraestrutura pronta para assumir.",
+  "As duas metas são independentes. Um backup de hora em hora dá RPO de uma hora, mas a restauração pode levar um dia. Só uma restauração testada mostra se as metas são reais."
+ ],
+ "exemplo": "Um sistema de pedidos faz backup às 0h, às 4h, às 8h e às 12h. Às 15h10 o banco quebra. O backup mais recente é o das 12h, então o dado perdido é de 3h10, abaixo do RPO de 4h. A restauração leva 1h40 e o religamento, 15 minutos, dentro do RTO de 2h.",
+ "erros": [
+  "Achar que backup diário dá RPO zero. Ele deixa até um dia de dados de fora.",
+  "Confundir RPO com RTO. Um mede dado perdido, o outro mede tempo parado."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ }
+}

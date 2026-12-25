@@ -1,0 +1,29 @@
+{
+ "id": "n-destil",
+ "nome": "Destilação",
+ "pai": "n-compr",
+ "ordem": 1,
+ "lugar": "Fica dentro de Compressão de modelos porque também deixa o modelo menor e mais barato. Diferente da quantização, troca o modelo por outro, em vez de mexer só nos números do próprio modelo.",
+ "patente": 4,
+ "motivo": "Ensina a trocar um modelo caro por um barato sem começar do zero. Lembra que o aluno aprende com as respostas do professor, e não só com os dados originais.",
+ "frase": "Destilação é treinar um modelo pequeno para imitar as respostas de um modelo grande que já sabe fazer a tarefa.",
+ "explicacao": [
+  "Um modelo grande acerta mais, mas custa caro para rodar. Na destilação, ele vira professor: produz as respostas, e um modelo menor, o aluno, aprende a reproduzi-las. O aluno não vê só o rótulo certo. Ele vê a distribuição de probabilidade que o professor devolve, porque ela mostra quais respostas erradas ficaram perto da certa.",
+  "Em busca, um reordenador lento e preciso (cross-encoder) pode ensinar um buscador rápido (bi-encoder) a ordenar resultados de forma parecida. Assim, o custo do reordenador não se repete em cada consulta.",
+  "Em geral, o aluno fica um pouco atrás do professor, e depende de dados suficientes para imitá-lo. A destilação não substitui a poda, que remove pesos, nem a quantização."
+ ],
+ "exemplo": "Um reordenador grande avalia 100 documentos por pergunta e leva 2 segundos. Um buscador pequeno, treinado com as notas dele, responde em 20 milissegundos e acerta a ordem de topo em 9 de cada 10 casos. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   54,
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o aluno aprende só o rótulo certo. Sem as probabilidades do professor, ele perde o que é parecido com a resposta.",
+  "Confundir destilação com quantização. A destilação treina outro modelo; a quantização mantém o modelo e guarda os números com menos bits."
+ ]
+}

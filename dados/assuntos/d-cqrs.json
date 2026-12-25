@@ -1,0 +1,28 @@
+{
+ "id": "d-cqrs",
+ "nome": "CQRS",
+ "pai": "d-evt",
+ "ordem": 2,
+ "lugar": "Fica dentro de Arquitetura orientada a eventos como uma das duas ideias opcionais, ao lado de event sourcing. Diferente dele, que guarda a história, o CQRS separa quem escreve de quem lê.",
+ "patente": 5,
+ "motivo": "Mostra por que o modelo que recebe mudanças e o modelo que responde consultas podem ter formas diferentes.",
+ "frase": "CQRS é separar o modelo que recebe mudanças do modelo que responde consultas, para que cada um seja feito para o seu trabalho.",
+ "explicacao": [
+  "Num sistema comum, a mesma tabela recebe os pedidos de escrita e também atende as telas de leitura. Essas tarefas pedem coisas diferentes: escrever precisa validar regras, e ler precisa de dados prontos e rápidos.",
+  "No CQRS, o caminho de escrita recebe comandos, como confirmar um pedido, e valida tudo. Depois disso, o resultado é publicado e um outro modelo, pensado para consulta, é atualizado. As telas leem desse modelo.",
+  "O preço é que a leitura pode atrasar em relação à escrita. Quem acabou de confirmar um pedido pode não vê-lo na lista por alguns instantes. Por isso o CQRS não é obrigatório: com pouca leitura, uma única tabela basta."
+ ],
+ "exemplo": "Uma loja recebe 200 pedidos por minuto e tem 20 mil consultas por minuto na tela de acompanhamento. O modelo de escrita valida estoque e pagamento. O modelo de leitura é uma tabela já pronta, com nome do cliente e status. A tela pode mostrar o pedido com um segundo de atraso. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que CQRS exige event sourcing. Os dois combinam bem, mas cada um funciona sozinho.",
+  "Esperar que a leitura esteja sempre atualizada. O modelo de leitura pode ficar atrás por alguns instantes, e a tela precisa lidar com isso."
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "b-mesh",
+ "nome": "Data mesh",
+ "pai": "analise",
+ "ordem": 4,
+ "lugar": "Fica dentro de Repositórios analíticos porque trata de quem mantém os dados usados em relatórios, e não de onde eles são guardados.",
+ "patente": 2,
+ "motivo": "Mostra quem responde quando um número de relatório está errado, o que muda a organização mais que a ferramenta.",
+ "frase": "Organizar os dados analíticos por domínio de negócio, em que cada área é dona dos dados que produz e os publica como produto.",
+ "explicacao": [
+  "Em vez de uma equipe central receber e arrumar tudo, cada domínio, como Vendas ou Marketing, cuida dos próprios dados. Ele os publica como produto, com documentação e dono, para outras áreas usarem.",
+  "Data mesh é mais uma forma de organizar do que uma ferramenta. Não se compra um data mesh. Ele exige dono por domínio, uma plataforma comum de autoatendimento e regras de governança combinadas entre as áreas.",
+  "Não confunda com data fabric. Data fabric é uma camada técnica que conecta e orquestra ambientes distribuídos. Data mesh fala de quem é dono. As duas ideias podem andar juntas, mas são coisas diferentes."
+ ],
+ "exemplo": "O domínio de Vendas publica a tabela de pedidos já limpa, com dono e prazo de atualização. Marketing usa essa tabela sem pedir cópia à equipe central, e sabe a quem perguntar se algo estranho aparecer.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que basta trocar de ferramenta para ter data mesh: sem dono por domínio, nada muda.",
+  "Tratar data mesh como sinônimo de data fabric."
+ ],
+ "desafio": {
+  "pergunta": "Uma mudança no domínio de Vendas quebra a tabela de pedidos. De quem é a responsabilidade?",
+  "resposta": "Do domínio de Vendas, que é o dono e publicou o produto. Marketing avisa, mas não corrige a origem."
+ }
+}

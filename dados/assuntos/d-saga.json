@@ -1,0 +1,28 @@
+{
+ "id": "d-saga",
+ "nome": "Saga",
+ "pai": "consist",
+ "ordem": 2,
+ "lugar": "Fica dentro de Consistência porque é uma forma de manter coerência entre serviços sem bloquear todos ao mesmo tempo. Diferente de CRDT, que deixa os dados convergirem sem coordenar.",
+ "patente": 6,
+ "motivo": "Mostra que uma operação longa entre serviços não volta atrás de uma vez só, e o que isso muda no desenho.",
+ "frase": "Saga é uma transação longa dividida em passos, em que cada passo tem uma ação de desfazer chamada compensação.",
+ "explicacao": [
+  "Em sistemas distribuídos, uma operação pode passar por vários serviços, como reservar um hotel, cobrar um cartão e emitir uma nota. Não existe um único banco que desfaça tudo de uma vez. A saga organiza a sequência passo a passo.",
+  "Se um passo falha, a saga executa as compensações dos passos anteriores, em ordem inversa. Compensar não é rollback: o cartão cobrado é estornado, mas a cobrança e o estorno ficam registrados, e o cliente pode ter visto os dois.",
+  "Por isso uma saga leva a um estado final coerente, mas não a um estado como se nada tivesse acontecido. Ela pode ser coordenada por um orquestrador central, que dita os passos, ou por eventos trocados entre os próprios serviços."
+ ],
+ "exemplo": "Um pedido de viagem reserva um voo, depois um hotel e por último cobra o cartão. O hotel recusa. A saga cancela o voo, que é a compensação do primeiro passo. A cobrança nem chegou a acontecer. Se o cartão já tivesse sido cobrado, a compensação seria um estorno.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Chamar compensação de rollback. O rollback apaga o que foi feito; a compensação registra uma ação nova que desfaz o efeito.",
+  "Esquecer que a compensação também pode falhar. Ela precisa poder ser repetida com segurança."
+ ]
+}

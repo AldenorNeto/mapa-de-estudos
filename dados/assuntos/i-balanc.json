@@ -1,0 +1,28 @@
+{
+ "id": "i-balanc",
+ "nome": "Algoritmos de balanceamento",
+ "pai": "w-lb",
+ "ordem": 3,
+ "lugar": "Fica dentro de Load balancer porque os algoritmos são a regra de decisão dele. L4 e L7 mostram o que ele enxerga; esta página mostra como ele escolhe o destino.",
+ "patente": 4,
+ "motivo": "Escolher mal o algoritmo deixa uma instância sobrecarregada e as outras ociosas, mesmo com capacidade total sobrando no grupo.",
+ "frase": "Regra que o balanceador usa para escolher qual instância recebe cada pedido novo, como um atendente que decide para qual caixa mandar o próximo cliente.",
+ "explicacao": [
+  "O algoritmo mais simples é o round-robin: cada pedido novo vai para a próxima instância da lista, em ordem circular. Ele funciona bem quando os pedidos custam mais ou menos o mesmo e as instâncias têm a mesma força.",
+  "Quando os pedidos variam muito, o round-robin erra. Uma instância pode receber vários uploads pesados enquanto outra fica ociosa. O algoritmo de menos conexões manda o pedido para quem tem menos trabalho aberto naquele momento.",
+  "Hash escolhe o destino pelo IP ou pelo usuário, então o mesmo cliente cai sempre na mesma instância. Isso ajuda em sessão fixa. Com hash comum, quando uma instância sai do grupo, muitos clientes mudam de destino. O hash consistente reduz esse efeito."
+ ],
+ "exemplo": "Três instâncias recebem 9 pedidos. Com round-robin, cada uma recebe 3. Se os pedidos da instância A duram 2 segundos e os das outras duram 50 milissegundos, A acumula trabalho e as outras ficam quase paradas. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que round-robin divide a carga igualmente. Ele divide pedidos, não trabalho.",
+  "Usar hash para sessão sem considerar que, ao cair uma instância, parte dos clientes perde a sessão local."
+ ]
+}

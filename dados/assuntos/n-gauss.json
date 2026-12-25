@@ -1,0 +1,29 @@
+{
+ "id": "n-gauss",
+ "nome": "Política gaussiana",
+ "pai": "n-pol",
+ "ordem": 2,
+ "lugar": "Fica dentro de Baseados em política porque o agente ajusta diretamente a distribuição de ações. Esta página mostra a forma dessa distribuição para ações contínuas.",
+ "patente": 2,
+ "motivo": "Para ações contínuas, o formato da distribuição decide quanto o agente explora. Esse ponto vale para quem escolhe ações com número real.",
+ "frase": "Política gaussiana é uma política que escolhe ações contínuas sorteando de uma distribuição normal, com média e desvio aprendidos pela rede.",
+ "explicacao": [
+  "Quando a ação é um número real, como a força de um motor, a rede não devolve um valor fixo. Ela devolve dois números: a média, que é a intenção, e o espalhamento. Depois, a ação é sorteada dessa normal.",
+  "A rede produz o logaritmo do desvio, chamado log_std, e não o desvio direto. O desvio precisa ser positivo, e a exponencial garante isso para qualquer número que a rede produza.",
+  "O sorteio é o que dá exploração. Se a ação fosse sempre a média, o agente nunca testaria algo diferente. Um desvio grande demais, porém, faz ações quase aleatórias. Por isso muitos projetos limitam log_std a uma faixa."
+ ],
+ "exemplo": "Uma rede devolve média 0,72 e log_std -0,8 para a força de um motor. O desvio é exp(-0,8), que dá 0,449. A ação sorteada pode ser 0,68. Com log_std -2,0, o desvio fica perto de 0,135 e as ações caem quase sempre perto de 0,72. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   20,
+   25
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a ação sorteada fica sempre entre -1 e 1. A normal não tem limite; a faixa vem de um recorte ou de uma função depois do sorteio.",
+  "Confundir log_std com desvio. A rede produz o logaritmo, e o desvio vem da exponencial."
+ ]
+}

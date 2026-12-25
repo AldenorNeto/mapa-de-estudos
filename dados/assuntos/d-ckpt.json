@@ -1,0 +1,52 @@
+{
+ "id": "d-ckpt",
+ "nome": "Checkpoint de stream",
+ "pai": "d-stream",
+ "ordem": 2,
+ "lugar": "Fica dentro de Processamento de streams porque só existe para um cálculo que guarda estado enquanto o fluxo roda.",
+ "patente": 4,
+ "motivo": "Sem checkpoint, uma queda no meio do cálculo zera o total de cada janela e obriga o stream a recomeçar do início.",
+ "frase": "Checkpoint de stream é uma foto periódica do estado e da posição de leitura do fluxo, usada para retomar o cálculo depois de uma falha.",
+ "explicacao": [
+  "Um job de stream guarda estado, como o total parcial de cada janela, e lê o fluxo em certa posição. Se o processo cai, esse estado some, a não ser que tenha sido salvo. O checkpoint grava estado e posição, em intervalos, num armazenamento durável.",
+  "Na retomada, o sistema volta à última foto e lê de novo a partir da posição salva. Os eventos que entraram entre a foto e a queda são refeitos. Por isso a fonte precisa permitir voltar atrás, como um log que guarda as mensagens.",
+  "Checkpoint sozinho não garante efeito único. Se o resultado já foi gravado num banco antes da queda, a volta pode gravar de novo. Para que cada resultado conte uma vez, o destino precisa ser idempotente ou transacional."
+ ],
+ "exemplo": "Um job de vendas por minuto grava uma foto a cada 60 segundos, com o total parcial de 10h00 e a posição 4812 do log. O processo cai às 10h03. Ao voltar, lê de novo a partir da posição 4812 e refaz só o que caiu depois dela.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o job volta depois de cair",
+   "passos": [
+    [
+     "passo",
+     "Grava estado e posição",
+     "a cada 60 segundos"
+    ],
+    [
+     "decisao",
+     "O processo caiu?",
+     "se não, segue e grava de novo"
+    ],
+    [
+     "fim",
+     "Volta à última foto",
+     "refaz só o que caiu depois dela"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Achar que o checkpoint impede qualquer repetição. Ele volta ao estado salvo, e o que veio depois é refeito.",
+  "Salvar a foto raramente e achar que a perda é pequena. Quanto mais longe a última foto, mais eventos são refeitos."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ }
+}

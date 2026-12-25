@@ -1,0 +1,28 @@
+{
+ "id": "n-qd",
+ "nome": "Quality diversity",
+ "pai": "evo",
+ "ordem": 5,
+ "lugar": "Fica dentro de computação evolutiva porque também é uma busca com populações. Difere dos irmãos por guardar o melhor de cada tipo, e não só o melhor do conjunto.",
+ "patente": 1,
+ "motivo": "Mostra por que uma busca pode precisar de soluções diferentes entre si, e não apenas da melhor nota.",
+ "frase": "Busca que guarda, em cada tipo de solução, a melhor que encontrou, em vez de guardar só a melhor do conjunto inteiro.",
+ "explicacao": [
+  "Em uma busca comum, só a nota importa, e a população tende a se concentrar numa única família de soluções. Quality diversity pede duas coisas ao mesmo tempo: soluções boas e soluções diferentes entre si.",
+  "O MAP-Elites divide o espaço em nichos, definidos por características do comportamento, como velocidade e altura de um robô. Em cada nicho fica só a melhor solução encontrada. Assim a busca mantém variedade e evita parar cedo numa única ideia.",
+  "O custo está na definição dos nichos, que o projetista escolhe. Uma divisão ruim deixa nichos vazios ou junta comportamentos muito diferentes."
+ ],
+ "exemplo": "Um robô andarilho tem uma grade de 10 por 10: 10 faixas de velocidade e 10 de altura dos pés. Cada uma das 100 células guarda o agente de maior nota que caiu nela. Ao fim, a grade mostra caminhos variados, e não só o mais rápido. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que quality diversity é só guardar notas altas. Sem nichos bem definidos, ela vira uma busca comum.",
+  "Achar que a variedade surge sozinha. Ela depende da escolha dos nichos."
+ ]
+}

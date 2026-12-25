@@ -1,0 +1,29 @@
+{
+ "id": "n-autoenc",
+ "nome": "Autoencoder",
+ "pai": "n-arq",
+ "ordem": 8,
+ "lugar": "Fica dentro de Arquiteturas de rede porque é uma forma de montar a rede: uma parte comprime e outra reconstrói. A convolucional se define por olhar vizinhanças; esta, pelo gargalo no meio.",
+ "patente": 3,
+ "motivo": "Mostra a ideia de gargalo, que obriga a rede a guardar só o essencial. Ajuda a entender por que comprimir também ensina uma representação.",
+ "frase": "Autoencoder é uma rede que aprende a comprimir os dados num código pequeno e depois a reconstruí-los a partir desse código.",
+ "explicacao": [
+  "O autoencoder tem duas partes. O encoder lê a entrada e a reduz a um vetor pequeno, chamado código latente. O decoder tenta refazer a entrada a partir desse código. O treino compara a entrada com a reconstrução e ajusta a rede para o erro cair. Não precisa de rótulos, porque a própria entrada serve de resposta.",
+  "O código é um gargalo: tem menos dimensões que a entrada. Por isso a rede precisa guardar só o que ajuda a reconstruir o dado. A compressão serve para reduzir dimensão e achar anomalias, porque um dado mal reconstruído destoa do padrão do treino.",
+  "O autoencoder comprime e reconstrói. Ele não gera dados novos com distribuição controlada; isso é o papel do VAE, que codifica o dado como distribuição e sorteia dela."
+ ],
+ "exemplo": "Um sensor industrial envia leituras de 20 valores cada. O autoencoder comprime cada leitura para 4 números. No treino, o erro de reconstrução fica baixo. Uma leitura nova com erro dez vezes maior é marcada como anomalia. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Confundir com VAE. O autoencoder comprime e reconstrói; o VAE aprende uma distribuição para gerar exemplos novos.",
+  "Deixar o gargalo grande demais. A rede copia a entrada e não aprende a representação."
+ ]
+}

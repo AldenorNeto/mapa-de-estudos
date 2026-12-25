@@ -1,0 +1,75 @@
+{
+ "id": "d-consenso",
+ "nome": "Consenso distribuído",
+ "pai": "dist",
+ "ordem": 5,
+ "lugar": "Fica dentro de Sistemas distribuídos porque é o problema de fazer várias máquinas concordarem num valor, mesmo com falhas, e isso define como o sistema inteiro se comporta.",
+ "patente": 6,
+ "motivo": "Sem um valor único e confirmado, duas máquinas podem decidir coisas diferentes ao mesmo tempo, e o dano aparece como dado errado ou dinheiro duplicado.",
+ "frase": "Consenso distribuído é fazer várias máquinas concordarem num mesmo valor, mesmo quando algumas falham ou demoram para responder.",
+ "problema": "Um banco tem três servidores que guardam o saldo. Um cliente faz um saque pelo app enquanto o servidor 2 está fora do ar. Se cada servidor aceitar o saque sem falar com os outros, o saldo fica diferente em cada um e o dinheiro pode sair duas vezes.",
+ "exemplo": {
+  "cena": "Três servidores, A, B e C, guardam a fila de pagamentos. A é o líder. Ele recebe um saque e só pode aceitá-lo se pelo menos dois servidores confirmarem.",
+  "passos": [
+   "A recebe o pedido de saque e grava a entrada no próprio registro.",
+   "A envia a entrada a B e C. B confirma; C está lento e ainda não respondeu.",
+   "Com a confirmação de B, são dois de três. A marca o saque como aceito e avisa o cliente."
+  ]
+ },
+ "explicacao": [
+  "O consenso resolve um problema que só aparece com várias máquinas: decidir um valor que todas aceitem, mesmo com falhas e mensagens atrasadas ou perdidas. Uma máquina sozinha decide sem consultar ninguém. Várias máquinas só sabem o que receberam.",
+  "A regra básica é a maioria. Um valor vale quando mais da metade dos nós o confirma. Com cinco nós, aguentam-se duas falhas, porque os três restantes ainda formam maioria. Duas maiorias sempre têm um nó em comum, e isso impede decisões conflitantes.",
+  "Raft e Paxos são duas soluções para isso. Ambos toleram atraso e falha de alguns nós, mas param de avançar quando não há maioria. Esse é o preço de manter um valor forte e único. Sistemas que aceitam divergência temporária escolhem outra saída, a consistência eventual."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como um valor vira decisão",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "chega ao líder"
+    ],
+    [
+     "passo",
+     "Líder grava",
+     "guarda no próprio registro"
+    ],
+    [
+     "decisao",
+     "Maioria confirmou?",
+     "conta as confirmações"
+    ],
+    [
+     "fim",
+     "Decidido",
+     "todos recebem o mesmo valor"
+    ]
+   ],
+   "volta": "Sem maioria, o líder espera e tenta de novo."
+  }
+ ],
+ "partes": {
+  "d-raft": "Versão de consenso feita para ser fácil de entender, com líder, mandato e registro replicado.",
+  "d-paxos": "Família de algoritmos com propostas numeradas e maioria, conhecida por ser difícil de entender."
+ },
+ "erros": [
+  "Achar que consenso é só copiar o dado para todos. Copiar sem maioria pode deixar máquinas com valores diferentes.",
+  "Achar que dois nós aguentam uma falha. Com dois, a maioria é os dois, e uma falha já trava o sistema."
+ ],
+ "comecar": "Antes de escolher uma solução, pergunte se o sistema pode parar para evitar valores diferentes. Essa resposta decide entre Raft, Paxos e consistência eventual.",
+ "desafio": {
+  "pergunta": "Um sistema de estoque tem cinco nós e precisa aguentar duas falhas. Quantos nós precisam confirmar uma venda?",
+  "resposta": "Três. Com cinco nós, a maioria é três; com dois fora, sobram três e ainda formam maioria."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18,
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

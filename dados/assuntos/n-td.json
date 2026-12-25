@@ -1,0 +1,59 @@
+{
+ "id": "n-td",
+ "nome": "Diferença temporal",
+ "pai": "n-fval",
+ "ordem": 1,
+ "lugar": "Fica dentro de Função de valor porque é uma das formas de aprender o valor que ela descreve. Os outros dois filhos oferecem caminhos diferentes para o mesmo objetivo.",
+ "patente": 3,
+ "motivo": "É a forma de aprender a cada passo, sem esperar o fim do episódio, e aparece em muitos métodos de aprendizado por valor.",
+ "frase": "Diferença temporal, ou TD, é um jeito de atualizar o valor de um estado usando a próxima estimativa, em vez de esperar o fim do caminho.",
+ "explicacao": [
+  "O agente anda do estado s para o estado s' e recebe uma recompensa r. Ele já tinha uma estimativa V(s). Agora tem r mais o valor de s', descontado por um fator gama entre 0 e 1. Essa soma é uma estimativa mais informada, e a diferença para V(s) é o erro temporal.",
+  "O erro move V(s) na direção certa, a cada passo. Isso usa a própria estimativa de s' para atualizar s, e por isso se chama bootstrap. A parte circular é pequena, porque r é um dado real.",
+  "A vantagem é aprender com a experiência, sem modelo do ambiente. A desvantagem é que o erro pode se propagar, sobretudo com valor aproximado por rede."
+ ],
+ "exemplo": "Um robô está perto da porta, com V = 2,0. Ele anda sem receber recompensa, e o novo estado tem V = 2,5. Com gama 0,9, o erro é 0 + 0,9 x 2,5 - 2,0 = 0,25. Com taxa de aprendizado 0,1, V sobe para 2,025. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   20,
+   36
+  ],
+  "exemploDaIA": true
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma atualização TD",
+   "passos": [
+    [
+     "passo",
+     "Estado atual",
+     "perto da porta, V = 2,0"
+    ],
+    [
+     "passo",
+     "Anda, recompensa 0",
+     "sem recompensa neste passo"
+    ],
+    [
+     "decisao",
+     "Calcula o erro",
+     "0 + 0,9 x 2,5 - 2,0 = 0,25"
+    ],
+    [
+     "fim",
+     "V sobe para 2,025",
+     "taxa 0,1 vezes o erro"
+    ]
+   ],
+   "nota": "Números inventados para ilustrar."
+  }
+ ],
+ "erros": [
+  "Achar que o TD espera o fim do episódio para atualizar. Ele atualiza a cada passo.",
+  "Confundir TD com iteração de valor. O TD aprende com a experiência, enquanto a iteração usa o modelo completo do ambiente."
+ ]
+}

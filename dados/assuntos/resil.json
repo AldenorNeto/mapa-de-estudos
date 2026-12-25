@@ -57,7 +57,9 @@
  ],
  "partes": {
   "cascata": "Mostra como a lentidão de uma dependência se propaga pela cadeia e se amplifica pelas tentativas repetidas.",
-  "conter": "Reúne as defesas que impedem a falha de tomar conta do sistema, recusando ou degradando uma parte pequena da carga."
+  "conter": "Reúne as defesas que impedem a falha de tomar conta do sistema, recusando ou degradando uma parte pequena da carga.",
+  "d-dr": "Cobre o caso maior, em que se perde o sistema ou o local inteiro e é preciso voltar por cópias.",
+  "d-caos": "Provoca uma falha controlada, como um banco lento, para conferir se as defesas funcionam de verdade."
  },
  "erros": [
   "Achar que a falha é rara e que basta corrigi-la quando acontecer.",
@@ -77,9 +79,9 @@
   ]
  },
  "conferido": {
-  "em": "2026-12-24",
+  "em": "2026-12-25",
   "por": "Claude (Opus 5.6)",
-  "marca": "b8d70f9326",
+  "marca": "9c9a232a2b",
   "fontes": [
    "https://sre.google/sre-book/addressing-cascading-failures/",
    "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",

@@ -1,0 +1,27 @@
+{
+ "id": "e-omiss",
+ "nome": "Omissão coordenada",
+ "pai": "e-carga",
+ "ordem": 1,
+ "patente": 2,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "É um erro de medição do teste de carga, por isso fica dentro dele: os números de p95 e p99 só valem se o envio seguir um ritmo fixo.",
+ "motivo": "Sem corrigir esse erro, o teste mostra um sistema mais rápido do que ele é para o usuário.",
+ "frase": "Omissão coordenada é o erro de um gerador de carga que espera cada resposta antes de enviar a próxima, e por isso não mede a lentidão.",
+ "explicacao": [
+  "Imagine um gerador que manda um pedido a cada 100 ms. Se o servidor trava por 10 segundos, o gerador fica esperando a resposta e manda só um pedido nesse tempo. Os outros 99 pedidos que deveriam sair nunca entram na conta.",
+  "Os tempos medidos ficam baixos, e o p99 parece bom mesmo com o usuário esperando 10 segundos. Para corrigir, o gerador envia em ritmo fixo e mede cada pedido a partir da hora em que deveria ter saído."
+ ],
+ "exemplo": "Um gerador manda 10 pedidos por segundo. Num travamento de 10 segundos, deveria ter enviado 100 pedidos, com esperas de até 10 segundos. Como só um foi enviado, a medida tem uma linha lenta e 99 medidas ausentes.",
+ "erros": [
+  "Achar que o servidor é rápido porque o p99 está baixo. O gerador pode ter escondido a espera.",
+  "Medir latência de pico com clientes que esperam cada resposta antes de mandar a próxima."
+ ]
+}

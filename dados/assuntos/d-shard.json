@@ -1,0 +1,69 @@
+{
+ "id": "d-shard",
+ "nome": "Sharding",
+ "pai": "dist",
+ "ordem": 6,
+ "lugar": "Fica dentro de Sistemas distribuídos porque é a forma de crescer quando os dados não cabem numa máquina só. Os irmãos tratam do que vem depois, como cópias, comunicação e acordo entre máquinas.",
+ "patente": 6,
+ "motivo": "Sem dividir os dados, o sistema fica preso a uma única máquina, e toda decisão de escala começa aí.",
+ "frase": "Sharding é dividir os dados entre várias máquinas, para que cada uma guarde e atenda só uma parte.",
+ "explicacao": [
+  "Sharding separa os dados por uma chave, chamada chave de partição, e manda cada grupo de registros para uma máquina. Um pedido de um cliente vai ao servidor escolhido pela regra. Assim, cada máquina cuida de uma fatia, e o volume total cresce somando servidores.",
+  "Escolher a chave é a decisão mais difícil. Se a chave for o país, um país grande vira partição quente, que recebe a maior parte do tráfego. Se for o id do cliente, as consultas que atravessam clientes precisam olhar várias máquinas.",
+  "Quando o sistema precisa reorganizar as fatias, como ao acrescentar uma máquina, é preciso mover dados sem parar o serviço. O hash consistente reduz esse movimento. Sharding também não é cópia: ele separa o dado. Para ter cópias, usa-se replicação, que é outro assunto."
+ ],
+ "exemplo": {
+  "cena": "Uma loja tem 90 milhões de pedidos guardados num único banco. Um servidor maior já está no limite, e as consultas da madrugada travam a tela. Números inventados para o exemplo.",
+  "passos": [
+   "A equipe divide os pedidos pelo id do cliente em quatro grupos, cada um num servidor.",
+   "A consulta de um cliente vai direto ao servidor que guarda os pedidos dele, e responde rápido.",
+   "Um relatório de todas as lojas precisa olhar os quatro servidores e juntar o resultado.",
+   "Um cliente muito grande gera tráfego sozinho, e vira partição quente. A equipe precisa de uma regra à parte para ele."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47,
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um banco de pedidos cresce até não caber num disco, ou até um único servidor não dar conta das consultas. Trocar por um servidor maior tem limite. Enquanto isso, as consultas ficam lentas, e uma falha derruba tudo de uma vez.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Fatia por servidor ou cópia por servidor",
+   "colunas": [
+    [
+     "Sharding",
+     [
+      "cada servidor guarda uma fatia dos pedidos",
+      "o total cresce somando servidores"
+     ]
+    ],
+    [
+     "Replicação",
+     [
+      "cada servidor guarda todos os pedidos",
+      "o volume total não cresce"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "d-chash": "o método que escolhe o servidor de cada chave sem reembaralhar tudo quando uma máquina entra ou sai"
+ },
+ "erros": [
+  "Escolher a chave de partição pelo que é mais cômodo, sem olhar o padrão de acesso às consultas.",
+  "Achar que sharding dispensa cópias. Sem replicação, a falha de um servidor tira a sua fatia do ar.",
+  "Fazer consultas que atravessam todas as fatias sem perceber o custo delas."
+ ],
+ "comecar": "Liste as consultas mais frequentes e veja qual chave as responde sem atravessar as máquinas. Teste essa chave com uma amostra dos dados reais antes de dividir o banco inteiro.",
+ "desafio": {
+  "pergunta": "A loja quer dividir os pedidos por país, mas quase dois terços deles são do Brasil. Qual problema aparece e o que você faria?",
+  "resposta": "Aparece uma partição quente: o servidor do Brasil recebe perto de dois terços do tráfego. Uma saída é dividir o Brasil por cliente, dando mais fatias a ele. Os números são de exemplo, sem medição real."
+ },
+ "padrao": true
+}

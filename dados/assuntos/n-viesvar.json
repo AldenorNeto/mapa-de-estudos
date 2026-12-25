@@ -1,0 +1,28 @@
+{
+ "id": "n-viesvar",
+ "nome": "Viés e variância",
+ "pai": "n-general",
+ "ordem": 2,
+ "lugar": "Fica dentro de Generalização porque explica por que um modelo erra em dados novos: pelo viés, pela variância, ou pelas duas.",
+ "patente": 4,
+ "motivo": "Diz se o erro vem de um modelo simples demais ou de um que muda demais com os dados. Esse diagnóstico muda o que se faz para corrigir.",
+ "frase": "Dois jeitos de errar: o modelo simples demais erra sempre para o mesmo lado, e o modelo flexível demais muda muito quando os dados mudam.",
+ "explicacao": [
+  "Viés é o erro que vem de a forma do modelo não conseguir representar o padrão. Uma reta tentando seguir uma curva erra sempre do mesmo lado, mesmo com muitos dados. Esse caso é chamado de subajuste.",
+  "Variância é o quanto a previsão muda quando o conjunto de treino muda um pouco. Um modelo muito flexível se ajusta a cada amostra, e outra amostra dá outra curva. Nesse caso o erro é alto, mesmo que, em média, ele acerte.",
+  "Em geral, quanto mais complexo o modelo, menor o viés e maior a variância. O ponto bom fica no meio, e a validação mostra onde ele está. Na prática, reduzir um costuma aumentar o outro."
+ ],
+ "exemplo": "Três modelos tentam prever a venda de sorvete pela temperatura. Uma reta erra sempre para mais no inverno, o que é viés. Uma curva com 30 termos muda muito a cada mês de dados, o que é variância. Uma curva de grau 3 erra pouco nos dois casos. Exemplo inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que todo erro alto é variância. Pode ser viés.",
+  "Confundir variância com overfitting. A variância é uma das causas do overfitting, não o nome do problema inteiro."
+ ]
+}

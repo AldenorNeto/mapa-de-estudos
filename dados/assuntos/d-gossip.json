@@ -1,0 +1,28 @@
+{
+ "id": "d-gossip",
+ "nome": "Gossip",
+ "pai": "antient",
+ "ordem": 1,
+ "lugar": "Fica dentro de Anti-entropia porque é a troca entre vizinhos que avisa quem está atrasado. O conserto do dado vem depois, na comparação.",
+ "patente": 3,
+ "motivo": "Explica como um cluster sem coordenador espalha informação sem que cada nó precise falar com todos.",
+ "frase": "Gossip é o jeito de os nós de um sistema distribuído espalharem novidades trocando informação com alguns vizinhos, até todos ficarem sabendo.",
+ "explicacao": [
+  "Num cluster grande, nenhum nó fala com todos. A cada rodada, cada um escolhe alguns vizinhos e troca com eles o que sabe, como a versão de um dado. A notícia se espalha em ondas, como um boato que passa de boca em boca.",
+  "Como não há central, o protocolo aguenta falhas: se um nó cai, os outros seguem trocando. Em geral a informação chega a todos em poucas rodadas. No Cassandra, por exemplo, o gossip serve para os nós saberem quem está vivo e em que estado está.",
+  "Gossip espalha informação, mas não corrige sozinho uma divergência entre réplicas. Esse conserto é feito por um reparo de anti-entropia, que compara os dados e corrige o que difere."
+ ],
+ "exemplo": "Um cluster de nove nós. Na rodada 1, o nó A conta ao nó B que a versão 42 de um dado mudou. Na rodada 2, B conta a C e a D. Em poucas rodadas, os nove nós sabem da versão 42.",
+ "erros": [
+  "Achar que gossip é o mesmo que reparo de dados. Um espalha a notícia, o outro compara e corrige.",
+  "Esperar que todos saibam da mudança ao mesmo tempo. A convergência é eventual, não imediata."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   15
+  ],
+  "exemploDaIA": true
+ }
+}

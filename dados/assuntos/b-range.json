@@ -1,0 +1,32 @@
+{
+ "id": "b-range",
+ "nome": "Bloqueio de intervalo",
+ "pai": "serial",
+ "ordem": 1,
+ "lugar": "Fica dentro de Serializable porque é um dos mecanismos que esse nível usa para o resultado equivaler a uma ordem serial.",
+ "patente": 3,
+ "motivo": "Mostra por que travar as linhas não basta: a consulta protege a faixa de valores, e não só os registros que achou.",
+ "frase": "Trava de um intervalo de valores da consulta, para que nenhuma linha nova caia dentro dele até a transação terminar.",
+ "explicacao": [
+  "Travar só as linhas que a consulta encontrou não basta. Se a consulta pega pedidos entre 1000 e 5000, outra transação pode inserir um pedido de 3000, e ele surge no meio da operação. Para impedir isso, o banco trava o intervalo.",
+  "Essa técnica se chama key-range locking. Ela aparece em sistemas baseados em lock, como o SQL Server no nível serializable. Em outros bancos, o mesmo problema é tratado de outro jeito, por detecção de conflito.",
+  "O custo é a concorrência. Um intervalo travado bloqueia inserções que nem conflitam com a consulta, e quanto mais largo o intervalo, mais gente espera."
+ ],
+ "exemplo": "Uma consulta soma os pedidos entre 1000 e 5000 reais. Com o intervalo travado, um pedido novo de 3000 espera o fim da transação. O total fica igual do começo ao fim.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que travar as linhas encontradas basta contra fantasmas.",
+  "Travar intervalos largos sem necessidade: a fila de espera cresce e o sistema fica lento."
+ ],
+ "desafio": {
+  "pergunta": "E se a consulta fosse 'pedidos entre 1000 e 1200'? O que muda?",
+  "resposta": "O intervalo fica menor, então menos inserções esperam. A proteção continua, mas o custo cai."
+ }
+}

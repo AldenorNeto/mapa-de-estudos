@@ -1,0 +1,28 @@
+{
+ "id": "n-snn",
+ "nome": "Redes de pulso",
+ "pai": "n-arq",
+ "ordem": 12,
+ "lugar": "Fica dentro de Arquiteturas de rede porque muda o modo como a rede representa a informação: pelo tempo dos eventos, e não por camadas de números. É uma família própria, não um detalhe de treino.",
+ "patente": 1,
+ "motivo": "Mostra uma rede que trabalha por eventos no tempo, com vantagem possível em hardware especializado. Ajuda a separar essa ideia da rede recorrente, que tem memória mas usa números contínuos.",
+ "frase": "Redes de pulso são redes em que os neurônios se comunicam por pulsos no tempo, e não por números contínuos a cada passo.",
+ "explicacao": [
+  "Um neurônio de pulso acumula a entrada num potencial, que perde um pouco a cada passo. Quando o potencial passa de um limite, o neurônio emite um pulso e volta a zero. A informação fica no tempo dos pulsos e na frequência com que eles aparecem.",
+  "Como o neurônio só age quando dispara, o processamento acontece por eventos. Em hardware próprio, isso pode gastar menos energia, porque o que não pulsa quase não consome. Isso é uma possibilidade, não uma economia garantida.",
+  "O treino é mais difícil, porque o pulso é um corte que não tem derivada útil. Usa-se então um gradiente substituto, uma aproximação. Por isso a maior parte dos modelos atuais ainda usa valores contínuos."
+ ],
+ "exemplo": "Um neurônio com limite 1,0 recebe 0,3 a cada passo e perde 10 por cento do potencial. O potencial sobe para 0,3; 0,57; 0,81 e 1,03. No quarto passo, passa do limite, dispara e volta a zero. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o pulso é um número contínuo. Cada pulso é um evento no tempo, que acontece ou não acontece.",
+  "Esperar economia automática de energia. A vantagem depende de hardware que aproveita os eventos."
+ ]
+}

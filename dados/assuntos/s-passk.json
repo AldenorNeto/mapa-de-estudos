@@ -1,0 +1,29 @@
+{
+ "id": "s-passk",
+ "nome": "Passkeys",
+ "pai": "s-autn",
+ "ordem": 4,
+ "lugar": "Fica dentro de Autenticação porque é uma forma de provar a identidade no login, sem senha digitada. Pode substituir a senha em vez de somar a ela.",
+ "patente": 5,
+ "motivo": "Login por passkey não tem senha para vazar em banco de dados nem para digitar numa página falsa.",
+ "frase": "Passkey é uma credencial de login baseada em WebAuthn: um par de chaves em que a chave privada fica no aparelho e nunca é digitada num site.",
+ "explicacao": [
+  "No cadastro, o site recebe e guarda a chave pública. No login, o site envia um desafio aleatório, e o aparelho assina com a chave privada depois que a pessoa confirma com biometria ou PIN. O site confere a assinatura com a chave pública.",
+  "Não há senha para roubar. O phishing perde força porque a credencial é ligada ao domínio do site: uma página falsa, com outro endereço, não consegue usar a mesma credencial.",
+  "Passkeys sincronizadas por um fornecedor de sistema ficam disponíveis em vários aparelhos. Nesse caso, a chave privada sai do aparelho original. Por isso, vale saber quem sincroniza e como recuperar a conta. O risco de phishing cai muito, mas não chega a zero."
+ ],
+ "exemplo": "Maria cadastra uma passkey no celular, com a digital, no site do banco. Num computador novo, o site pede a confirmação no celular. Se ela cair num site falso com outro endereço, a passkey não funciona, porque foi criada para o domínio do banco.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Gerar o desafio com valor fixo. Ele precisa ser aleatório e vir do servidor a cada login.",
+  "Achar que passkey dispensa plano de recuperação. Perder todos os aparelhos sem alternativa trava o acesso.",
+  "Confundir passkey com senha guardada no navegador. A chave privada não é digitada nem enviada ao site."
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "id": "g-objs",
+ "nome": "Objetos do Vulkan",
+ "pai": "vulkan",
+ "ordem": 4,
+ "lugar": "Fica dentro de Vulkan porque são as peças que a API oferece para controlar a GPU. Sem elas, nenhuma outra parte da API funciona.",
+ "patente": 1,
+ "motivo": "Quem não separa instância, dispositivo físico e dispositivo lógico não consegue ler a parte de inicialização da documentação do Vulkan.",
+ "frase": "Os objetos básicos que a aplicação cria ao usar Vulkan: instância, GPU escolhida, dispositivo lógico e memória.",
+ "explicacao": [
+  "Tudo começa com a instância, o ponto de entrada da API, onde se ligam extensões e camadas de validação. Depois, a aplicação lista as GPUs reais do computador, os dispositivos físicos, e escolhe uma.",
+  "O dispositivo lógico é a conexão com essa GPU, e por ele saem as filas de comandos. A memória também vem do dispositivo: vkAllocateMemory reserva blocos grandes, e buffers e imagens são associados a um pedaço deles depois de criados."
+ ],
+ "exemplo": "Um jogo escolhe a GPU dedicada entre duas disponíveis, cria um dispositivo lógico com uma fila de gráficos e reserva um bloco de 256 MB para texturas. Número inventado para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ }
+}

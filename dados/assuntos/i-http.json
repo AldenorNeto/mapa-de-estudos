@@ -1,0 +1,28 @@
+{
+ "id": "i-http",
+ "nome": "HTTP/2 e HTTP/3",
+ "pai": "redes",
+ "ordem": 3,
+ "lugar": "Fica dentro de Redes porque as duas versões são formas de transportar requisições. Cada uma depende do protocolo que roda por baixo: TCP no HTTP/2 e UDP no HTTP/3.",
+ "patente": 3,
+ "motivo": "Mostra por que muitas requisições podem dividir uma conexão e por que uma perda de pacote pode atrasar várias ao mesmo tempo.",
+ "frase": "Versões do HTTP que levam várias requisições ao mesmo tempo por uma conexão. O HTTP/2 usa TCP, e o HTTP/3 usa QUIC sobre UDP.",
+ "explicacao": [
+  "No HTTP/1.1, uma conexão atende uma requisição por vez. Para não esperar, o navegador abre em geral cerca de seis conexões para cada site. O HTTP/2 põe várias requisições em streams paralelos dentro de uma conexão TCP só, e comprime os cabeçalhos repetidos.",
+  "O TCP entrega os dados em ordem. Se um pacote se perde, todos os streams daquela conexão esperam a retransmissão, mesmo os que não tinham nada a ver com o pacote perdido. Esse é o bloqueio de cabeça de fila, feito na camada TCP.",
+  "O HTTP/3 leva a multiplexação para o QUIC, que roda sobre UDP. Cada stream se recupera sozinho, então a perda atinge só o stream afetado. O handshake também encurta, porque o transporte e o TLS 1.3 são negociados juntos. Para o servidor, o HTTP/2 costuma significar menos conexões, mas mais longas."
+ ],
+ "exemplo": "Uma página pede 60 imagens do mesmo site. Com seis conexões de HTTP/1.1, cada uma atende cerca de 10 imagens em fila. Com HTTP/2, as 60 viajam em streams paralelos numa conexão só. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que HTTP/2 é sempre mais rápido. Em rede com muita perda, o bloqueio no TCP continua pesando, e é isso que o HTTP/3 tenta evitar.",
+  "Achar que HTTP/3 dispensa criptografia. Ele traz o TLS 1.3 dentro do QUIC."
+ ]
+}

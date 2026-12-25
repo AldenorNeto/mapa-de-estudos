@@ -1,0 +1,28 @@
+{
+ "id": "n-overf",
+ "nome": "Overfitting",
+ "pai": "n-general",
+ "ordem": 1,
+ "lugar": "Fica dentro de Generalização porque é a falha mais direta de generalizar: o modelo ajusta o treino e perde o que vale para dados novos.",
+ "patente": 6,
+ "motivo": "É a falha mais comum de quem treina um modelo e olha só o erro do treino. Quando acontece, a nota do treino engana.",
+ "frase": "Quando o modelo decora os exemplos de treino, inclusive o ruído, e erra em dados novos.",
+ "explicacao": [
+  "Um modelo com muitos parâmetros pode ajustar cada ponto do treino, inclusive o barulho que não se repete. O erro no treino fica quase zero, e a sensação é de que ele aprendeu. Em dados novos, o erro sobe, porque o ruído decorado não existe mais.",
+  "Por isso o erro do treino não basta para medir um modelo. É preciso separar os dados em treino, validação e teste. A validação ajuda a escolher o ajuste, e o teste fica guardado até o fim para dar uma nota honesta.",
+  "O overfitting costuma aparecer com poucos dados, muitas variáveis ou treino longo demais. Simplificar o modelo, coletar mais dados e parar o treino no momento certo ajudam, mas nenhum desses itens garante que o problema sumiu."
+ ],
+ "exemplo": "Um modelo acerta 99 de cada 100 notas fiscais de treino, mas só 71 de cada 100 notas de um mês novo. Números inventados para o exemplo, que mostram o padrão.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que erro baixo no treino significa modelo bom.",
+  "Usar o teste para escolher o modelo. Depois dessa escolha, ele deixa de ser um teste de verdade."
+ ]
+}

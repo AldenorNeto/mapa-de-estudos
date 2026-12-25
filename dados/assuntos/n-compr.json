@@ -1,0 +1,64 @@
+{
+ "id": "n-compr",
+ "nome": "Compressão de modelos",
+ "pai": "neu",
+ "ordem": 10,
+ "lugar": "Fica dentro de Aprendizado de máquina porque é o que se faz com um modelo já treinado, para ele caber e custar menos.",
+ "patente": 4,
+ "motivo": "Mostra como deixar um modelo treinado menor e mais barato, com a perda de qualidade medida.",
+ "frase": "Deixar um modelo menor e mais barato de rodar, com o mínimo possível de perda de qualidade.",
+ "explicacao": [
+  "Compressão de modelos reúne formas de reduzir o tamanho e o custo de uso sem refazer o modelo do zero. O ganho vem de menos memória, menos contas por resposta e mais respostas por segundo. Em troca, quase sempre há alguma perda de qualidade, que precisa ser medida.",
+  "As duas formas mais conhecidas são a destilação, que treina um modelo pequeno para imitar um grande, e a quantização, que guarda os números com menos precisão. A poda, que zera conexões pouco úteis, também aparece nessa família. Cada uma mexe num lugar diferente do modelo.",
+  "Comprimir não é um atalho sem custo. Um modelo muito pequeno pode perder justamente os casos raros, e o teste precisa cobrir esses casos. Por isso a versão comprimida é comparada com a original antes de ir para o ar."
+ ],
+ "exemplo": {
+  "cena": "Uma empresa tem um modelo grande que responde bem, mas leva 4 segundos por pergunta e exige uma placa cara. Números inventados.",
+  "passos": [
+   "A equipe treina um modelo menor para imitar o grande. Ele responde em 2 segundos.",
+   "Depois guarda os pesos com menos casas decimais, o que ocupa menos memória.",
+   "A qualidade cai de 92 para 89 pontos, e a equipe decide que a troca vale a pena."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   54
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um modelo muito bom pode ser grande demais para um celular ou caro demais para um servidor. Cada resposta demora e custa, e o produto fica lento ou inviável para muita gente.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tempo por resposta",
+   "unidade": "s",
+   "itens": [
+    [
+     "Modelo original",
+     4
+    ],
+    [
+     "Comprimido",
+     2
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "n-destil": "Mostra como um modelo pequeno aprende a imitar um grande.",
+  "n-quant": "Mostra como guardar os números com menos precisão para ocupar menos memória."
+ },
+ "erros": [
+  "Achar que a versão menor é igual à grande sem medir a qualidade.",
+  "Comprimir sem testar os casos raros, que são os primeiros a sumir."
+ ],
+ "comecar": "Meça o tempo, a memória e a qualidade do modelo original. Depois comprima e compare os três números antes de decidir.",
+ "desafio": {
+  "pergunta": "Uma versão comprimida ficou três vezes mais rápida, mas erra mais em clientes de uma região rara. O que você olharia antes de aceitá-la?",
+  "resposta": "Olharia se o erro maior está concentrado nesse grupo pequeno e se a perda ali é aceitável para o uso. Medir por grupo mostra o que a média esconde."
+ },
+ "padrao": true
+}

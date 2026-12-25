@@ -1,0 +1,32 @@
+{
+ "id": "i-segr",
+ "nome": "Gestão de segredos",
+ "pai": "w-infra",
+ "ordem": 4,
+ "lugar": "Segredos fazem parte da infraestrutura porque é ela que decide onde e como o serviço recebe a credencial para rodar.",
+ "patente": 6,
+ "motivo": "Vazar uma senha de acesso dá a quem a achou o mesmo poder do dono, por isso ela não pode morar no código.",
+ "frase": "Gestão de segredos é guardar senhas, chaves e tokens num cofre próprio, fora do código, e controlar quem e o que pode lê-los.",
+ "explicacao": [
+  "Segredos são credenciais que dão acesso a algo: senha de banco, chave de API, token de nuvem. Se entram no código, ficam no histórico do Git e chegam a quem tem acesso ao repositório, mesmo depois de apagados do arquivo.",
+  "Um gerenciador de segredos guarda esses valores e entrega cada um só ao serviço que precisa, na hora de rodar. O código lê o segredo de uma variável ou arquivo montado, e o valor não aparece no repositório nem na imagem.",
+  "Também é preciso rotacionar. A senha é trocada em intervalos ou logo após um vazamento, e o sistema precisa aceitar a troca sem parar."
+ ],
+ "exemplo": "Um time tem uma chave de API de pagamento. Em vez de colar a chave no código, o serviço pede a chave ao cofre quando inicia. Quando um dev sai da equipe, o time troca a chave, e o serviço pega a nova sem mexer no código.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Apagar a senha num commit novo e achar que acabou. O valor continua no histórico e precisa ser trocado.",
+  "Pôr o segredo em variável de CI sem mascaramento, que pode vazar nos logs."
+ ],
+ "desafio": {
+  "pergunta": "Uma chave de API foi commitada num repositório público por uma hora. O que fazer primeiro?",
+  "resposta": "Trocar a chave. Apagar o commit não resolve, porque ela pode ter sido copiada nesse intervalo."
+ }
+}

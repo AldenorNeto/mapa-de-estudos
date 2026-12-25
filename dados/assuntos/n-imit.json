@@ -1,0 +1,28 @@
+{
+ "id": "n-imit",
+ "nome": "Aprendizado por imitação",
+ "pai": "reuso",
+ "ordem": 4,
+ "lugar": "Fica dentro de Estratégias de aprendizado porque é uma forma de organizar o treino: começar pelo que um especialista já faz. Curriculum, por outro lado, ordena tarefas por dificuldade.",
+ "patente": 3,
+ "motivo": "Mostra por que um agente treinado só com acertos alheios falha ao sair do roteiro, e por que o erro cresce ao longo do caminho.",
+ "frase": "Aprendizado por imitação é treinar o agente a copiar ações mostradas por um especialista, em vez de descobrir tudo por tentativa e erro.",
+ "explicacao": [
+  "Demonstrações são pares de estado e ação registrados por alguém que sabe fazer a tarefa. O modelo aprende a prever a ação do especialista em cada estado. Assim o treino começa com um comportamento bom e evita longos períodos de erro.",
+  "O problema aparece quando o agente sai do caminho das demonstrações. Ele entra em estados que nunca viu, e os erros se acumulam. Esse efeito se chama erro composto ou deriva de distribuição.",
+  "Por isso, muitos métodos combinam imitação com reforço: a imitação dá o ponto de partida, e o reforço ajusta o comportamento no ambiente. Outra saída é pedir ao especialista correções nos estados em que o agente se perdeu."
+ ],
+ "exemplo": "Um braço robótico aprende a servir café com 50 demonstrações de uma pessoa. Treinado só nelas, uma pequena falha leva o braço a uma posição que nunca viu, e ele erra de novo. Com correções do operador em cada desvio, o erro cresce bem menos. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   25
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que basta copiar. A demonstração cobre só os caminhos bons, e o agente precisa de algo para os desvios.",
+  "Usar demonstrações de um especialista ruim. O modelo copia também os erros dele."
+ ]
+}

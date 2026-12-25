@@ -1,0 +1,27 @@
+{
+ "id": "i-confr",
+ "nome": "Perguntas de confronto",
+ "pai": "i-perg",
+ "ordem": 2,
+ "lugar": "Fica dentro de Perguntas porque ainda tem a forma de pergunta, mas a função é acusar, e não pedir informação ou confirmação.",
+ "patente": 2,
+ "motivo": "Ajuda a reconhecer quando alguém está acusando você, antes de responder no mesmo tom sem perceber.",
+ "frase": "Perguntas em inglês que criticam ou acusam a outra pessoa, em vez de pedir uma informação de verdade.",
+ "explicacao": [
+  "How can you let... pergunta como alguém pode permitir algo. Ela mostra incredulidade ou reprovação moral. How can you let him talk to you like that? quer dizer como você deixa ele falar assim com você?",
+  "What gives you the right to... questiona de onde vem a autoridade de quem fala. What gives you the right to decide this? quer dizer com que direito você decide isso? A frase é muito agressiva e pode encerrar a conversa."
+ ],
+ "exemplo": "Durante uma reunião, Carla diz: 'How can you let this happen again?' Tradução: 'Como você pode deixar isso acontecer de novo?'",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Ler How can you let como pergunta neutra. Ela soa como reprovação, não como pedido de ajuda.",
+  "Usar what gives you the right to numa conversa leve. A frase é agressiva e pode parecer um ataque."
+ ]
+}

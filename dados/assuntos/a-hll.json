@@ -1,0 +1,28 @@
+{
+ "id": "a-hll",
+ "nome": "HyperLogLog",
+ "pai": "a-prob",
+ "ordem": 2,
+ "lugar": "Fica dentro de Estruturas probabilísticas porque também troca exatidão por memória. Aqui o objetivo é contar, e não perguntar se um item existe.",
+ "patente": 2,
+ "motivo": "Conta distintos por aproximação, sem guardar cada item.",
+ "frase": "HyperLogLog estima quantos itens distintos chegaram, usando memória praticamente fixa e aceitando um pequeno erro.",
+ "explicacao": [
+  "Contar distintos de forma exata exige guardar cada item já visto. Com bilhões de itens, isso não cabe. O HyperLogLog guarda só alguns milhares de registradores, cada um com poucos bits.",
+  "Para cada item, calcula-se um hash, que parece aleatório. Conta-se a sequência de zeros no início do hash: quanto mais zeros, mais raro o item. Cada registrador guarda o maior número de zeros visto, e uma média harmônica deles dá a estimativa.",
+  "O erro padrão cai com mais registradores, perto de 1,04 dividido pela raiz do número de registradores. Itens repetidos não mudam o resultado, porque o hash de um mesmo item é sempre igual."
+ ],
+ "exemplo": "Um site quer saber quantos visitantes distintos chegaram hoje. Ele usa 16 384 registradores e estima 2 milhões, com erro padrão de cerca de 0,8%, pela conta 1,04 dividido pela raiz de 16 384. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o resultado é exato. É uma estimativa com erro padrão conhecido.",
+  "Achar que a memória cresce junto com o número de itens. O tamanho fica praticamente fixo."
+ ]
+}

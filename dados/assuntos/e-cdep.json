@@ -1,0 +1,32 @@
+{
+ "id": "e-cdep",
+ "nome": "Deploy contínuo",
+ "pai": "cd",
+ "ordem": 1,
+ "lugar": "Deploy contínuo é o passo final de Entrega contínua, em que a aprovação humana sai do caminho. Quem decide se a mudança vai ao ar passa a ser o pipeline.",
+ "patente": 4,
+ "motivo": "Mostra o passo final da automação, quando a mudança vai ao ar sem ninguém apertar botão.",
+ "frase": "Deploy contínuo é a prática em que cada mudança aprovada nos testes vai para a produção sozinha, sem aprovação humana.",
+ "explicacao": [
+  "Num time com deploy contínuo, o desenvolvedor faz merge, os testes rodam e, se tudo passar, a mudança é publicada sem que alguém precise apertar um botão.",
+  "A ideia reduz o tamanho de cada entrega. Mudanças pequenas e frequentes são mais fáceis de revisar e, quando algo quebra, é mais simples achar a causa e reverter.",
+  "O ponto fraco é a confiança nos testes e nos portões do pipeline. Se um teste importante não existe, um erro chega ao usuário sem que ninguém tenha olhado."
+ ],
+ "exemplo": "Uma loja online muda o texto de um botão às 10h. O teste de tela passa, e a mudança vai ao ar às 10h15 sem aprovação. Se o botão sumir no celular, a equipe vê o problema antes do almoço e reverte o commit.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que deploy contínuo é só ter um botão de publicar. Esse botão é entrega contínua, e a decisão continua humana.",
+  "Confundir com integração contínua, que só garante que o código compila e passa nos testes a cada push."
+ ],
+ "desafio": {
+  "pergunta": "Um time quer deploy contínuo, mas o jurídico precisa aprovar cada lançamento por causa de um contrato. Isso ainda é deploy contínuo?",
+  "resposta": "Não, é entrega contínua: o código está pronto, mas uma pessoa decide a hora de publicar."
+ }
+}

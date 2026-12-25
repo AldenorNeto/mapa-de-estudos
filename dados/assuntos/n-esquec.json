@@ -1,0 +1,28 @@
+{
+ "id": "n-esquec",
+ "nome": "Esquecimento catastrófico",
+ "pai": "n-transl",
+ "ordem": 3,
+ "lugar": "Fica dentro de Transferência porque o problema aparece quando se reaproveita uma rede já treinada em outra tarefa. Esquecer o que sabia antes é o custo de reaproveitar sem cuidado.",
+ "patente": 3,
+ "motivo": "Explica por que um modelo ajustado para uma tarefa nova pode perder a habilidade da tarefa antiga, e isso precisa ser tratado antes de reaproveitar qualquer rede.",
+ "frase": "Quando uma rede aprende uma tarefa nova, ela pode esquecer quase tudo o que sabia sobre a tarefa anterior.",
+ "explicacao": [
+  "Uma rede neural guarda o que aprendeu nos seus pesos. Esses números são ajustados a cada passo do treino para reduzir o erro na tarefa atual. Se o treino continua só com dados novos, os mesmos pesos são empurrados para outra direção. O que servia para a tarefa antiga pode ser apagado.",
+  "Esse efeito se chama esquecimento catastrófico. Em muitos casos a queda é rápida, em poucas épocas de treino. Por isso o reaproveitamento precisa de cuidados, como misturar exemplos antigos no treino, congelar parte da rede ou limitar o quanto os pesos importantes podem mudar. Essas técnicas reduzem o problema, mas não garantem que ele desapareça."
+ ],
+ "exemplo": "Uma rede treinada para reconhecer dígitos de 0 a 4 acerta 98 de cada 100. Depois ela treina só com dígitos de 5 a 9. Em seguida, o acerto nos dígitos de 0 a 4 cai para cerca de 10 de cada 100. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   36
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que basta treinar mais épocas na tarefa nova para recuperar a antiga.",
+  "Confundir com overfitting, que é decorar os exemplos de treino e falhar em dados novos da mesma tarefa."
+ ]
+}

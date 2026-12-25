@@ -1,0 +1,28 @@
+{
+ "id": "d-caos",
+ "nome": "Engenharia do caos",
+ "pai": "resil",
+ "ordem": 4,
+ "lugar": "Fica dentro de Resiliência porque testa se o sistema continua de pé quando parte dele falha, que é o que a resiliência promete.",
+ "patente": 4,
+ "motivo": "Mostra que a resiliência se prova com falha real e controlada, e não só com o desenho no papel.",
+ "frase": "Engenharia do caos é provocar uma falha controlada num sistema real ou quase real, para testar uma hipótese sobre como ele reage.",
+ "explicacao": [
+  "Muitos sistemas parecem resilientes até o dia em que uma dependência cai. A engenharia do caos troca essa suposição por um teste. Antes, o time escreve uma hipótese, por exemplo: se a réplica do banco cair, o site continua vendendo. Depois, derruba a réplica de propósito, em horário combinado, e observa.",
+  "O teste começa pequeno, com pouco tráfego e um plano para parar a falha a qualquer momento. Se a hipótese se confirma, a confiança aumenta. Se não, o time achou o problema antes do cliente. Em todos os casos, o resultado vira ação, como um timeout melhor ou um alerta.",
+  "Alguns times fazem isso em exercícios chamados game days, em que todo o time segue um roteiro de crise."
+ ],
+ "exemplo": "Um e-commerce acha que, se o serviço de frete cair, o carrinho continua abrindo. Escreve a hipótese antes. Numa terça às 10h, com 5% do tráfego, o time derruba o serviço de frete por dez minutos. O carrinho abre, mas o pedido não fecha, porque a tela espera o valor do frete. O achado vira uma tarifa padrão de frete como plano B.",
+ "erros": [
+  "Fazer o teste sem hipótese e sem plano de parar. Sem isso, é só derrubar o sistema.",
+  "Começar com o tráfego inteiro na primeira vez. O teste deve crescer aos poucos."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true
+ }
+}

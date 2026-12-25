@@ -1,0 +1,24 @@
+{
+ "id": "s-click",
+ "nome": "Clickjacking",
+ "pai": "s-ataq",
+ "ordem": 10,
+ "lugar": "Ataques reúne formas de explorar falhas de código, rede, pessoas e disponibilidade. O clickjacking engana o gesto do usuário com a tela, não com uma mensagem como na engenharia social.",
+ "patente": 3,
+ "motivo": "Separa um problema de tela, o site ser enquadrado por outro, de um problema de código no botão. A defesa principal vem do cabeçalho do próprio site.",
+ "frase": "Clickjacking é um ataque em que um site legítimo fica invisível por cima de uma página falsa, e o clique do usuário cai num botão que ele não viu.",
+ "explicacao": [
+  "O atacante cria uma página que carrega o site legítimo dentro de um iframe transparente, posicionado sobre um botão falso. A vítima acha que clica na página do atacante, mas o clique cai na ação do site real, como confirmar uma transferência ou ativar uma opção.",
+  "A defesa principal está no próprio site: dizer ao navegador que a página não pode ser exibida dentro de outra. Para isso existem o cabeçalho X-Frame-Options e a diretiva frame-ancestors, da política de conteúdo, que é a mais moderna. Com frame-ancestors 'none' o site não aparece em nenhum iframe.",
+  "Confirmação extra, como senha ou código, também reduz o dano, porque um clique sozinho não basta. Esses recursos nem sempre funcionam em navegadores antigos, por isso a combinação vale mais que um só."
+ ],
+ "exemplo": "Um site de banco tem o botão Confirmar transferência de 500 reais. Um site falso exibe o banco num iframe transparente, com o botão exatamente por cima de um prêmio falso. A vítima clica no prêmio e confirma a transferência sem perceber.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ }
+}

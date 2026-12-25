@@ -1,0 +1,69 @@
+{
+ "id": "n-naosup",
+ "nome": "Aprendizado não supervisionado",
+ "pai": "neu",
+ "ordem": 7,
+ "lugar": "Fica dentro de Aprendizado de máquina porque também aprende com dados, só que sem uma resposta de referência para conferir.",
+ "patente": 4,
+ "motivo": "Explica como achar estrutura quando não há rótulos, como em leituras de sensores que ninguém marcou.",
+ "frase": "Aprender com dados sem resposta conhecida: o algoritmo procura grupos e o que foge do padrão, sem rótulo para conferir.",
+ "explicacao": [
+  "Sem rótulo, o modelo não aprende a acertar uma resposta. Ele aprende a estrutura dos dados: quais pontos andam juntos e quais destoam. Os dois usos mais comuns são agrupar, que separa os dados em grupos, e detectar anomalias, que marca o que foge do padrão.",
+  "Os dois usos respondem perguntas diferentes. O agrupamento responde quais tipos de operação existem. A detecção responde o que não se parece com nenhum deles. Um mesmo conjunto de dados pode servir para as duas coisas.",
+  "A avaliação é mais difícil, porque não há gabarito. Quem decide se o resultado serve é alguém que conhece o processo, e a melhor prova costuma ser um caso verificado no campo."
+ ],
+ "exemplo": {
+  "cena": "Uma linha de produção grava temperatura, vibração e pressão a cada minuto, sem marcar falhas. Os números são inventados.",
+  "passos": [
+   "O sistema separa as leituras em três grupos de operação: ritmo leve, normal e forte.",
+   "Uma hora em que a vibração sobe fora do normal aparece sozinha, fora de todos os grupos.",
+   "A equipe confere esse trecho com o técnico e descobre um rolamento solto."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Uma fábrica grava milhões de leituras de sensores e ninguém marcou quais momentos foram bons ou ruins. Sem rótulo, o modelo não tem certo ou errado para aprender, e a equipe não sabe por onde começar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Agrupar ou detectar: a pergunta muda",
+   "colunas": [
+    [
+     "Agrupamento",
+     [
+      "Separa tudo em grupos",
+      "Pergunta: quais tipos existem?",
+      "Ex.: padrões de operação"
+     ]
+    ],
+    [
+     "Detecção de anomalias",
+     [
+      "Marca o que foge do padrão",
+      "Pergunta: o que não se parece com nada?",
+      "Ex.: vibração fora do normal"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-cluster": "Mostra como separar os dados em grupos quando ninguém disse quais são os grupos.",
+  "n-anomal": "Mostra como marcar o que foge do padrão aprendido, sem exemplo de falha."
+ },
+ "erros": [
+  "Tratar o resultado como verdade sem olhar o processo real.",
+  "Usar aprendizado não supervisionado quando já há rótulos confiáveis. Um modelo supervisionado costuma ser mais direto."
+ ],
+ "comecar": "Pegue um conjunto de dados que você conhece bem, rode um agrupamento simples e veja se os grupos fazem sentido para quem trabalha com aquilo.",
+ "desafio": {
+  "pergunta": "Uma loja quer saber quais clientes compram de forma parecida e também quais compras têm cara de fraude, mas não tem nenhuma fraude marcada no histórico. Qual dos dois usos responde cada pergunta?",
+  "resposta": "O agrupamento responde a primeira, porque separa clientes parecidos. A detecção de anomalias responde a segunda, porque marca as compras que fogem do padrão."
+ },
+ "padrao": true
+}

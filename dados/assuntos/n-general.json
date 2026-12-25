@@ -1,0 +1,63 @@
+{
+ "id": "n-general",
+ "nome": "Generalização",
+ "pai": "neu",
+ "ordem": 6,
+ "lugar": "Fica dentro de Aprendizado de máquina porque é a propriedade que faz um modelo treinado servir para algo além dos exemplos do treino.",
+ "patente": 6,
+ "motivo": "Diz se um modelo serve fora do treino. É o que a equipe mede antes de confiar nele.",
+ "frase": "Capacidade de um modelo acertar em dados que nunca viu, e não só nos exemplos com que foi treinado.",
+ "explicacao": [
+  "Treinar é ajustar o modelo aos exemplos que se tem. O objetivo real, porém, é o desempenho com dados futuros, que o modelo ainda não viu. A generalização é a ponte entre as duas coisas, e ela não fica garantida só porque o erro do treino é baixo.",
+  "Quando o modelo ajusta demais o treino, ele decora o ruído daqueles exemplos e perde o padrão que vale para os novos. Esse é o overfitting. Quando o modelo é simples demais, perde o padrão até no treino. As duas situações fazem o erro subir fora do treino, por caminhos diferentes.",
+  "Para medir a generalização é preciso separar os dados em treino, validação e teste. O teste só é usado no fim, para dar uma nota honesta. Esse cuidado é o que permite dizer se o modelo está pronto."
+ ],
+ "exemplo": {
+  "cena": "Uma equipe treina um modelo para aprovar pedidos de crédito. Ele vê os pedidos antigos e, depois, pedidos de um mês novo.",
+  "passos": [
+   "No treino, o modelo acerta 98 de cada 100 pedidos antigos, e a equipe comemora.",
+   "No mês novo, com clientes de perfil diferente, o acerto cai para 60 de cada 100.",
+   "A equipe guardou um conjunto de teste que nunca entrou no treino e viu a mesma queda, o que confirmou o problema."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um modelo acerta quase tudo nos dados de treino, mas erra muito quando chega um caso de outro perfil. Quem olhou só o treino achou que ele estava pronto, e o problema só apareceu depois do lançamento. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Acerto no treino e em dados novos",
+   "unidade": "%",
+   "itens": [
+    [
+     "Treino",
+     98
+    ],
+    [
+     "Dados novos",
+     60
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "n-overf": "Mostra o caso em que o modelo decora o treino e perde o padrão novo.",
+  "n-viesvar": "Mostra as duas origens do erro: modelo simples demais, ou que muda demais com os dados."
+ },
+ "erros": [
+  "Achar que erro baixo no treino garante bom desempenho em dados novos.",
+  "Usar o conjunto de teste várias vezes para escolher o modelo, o que deixa a nota otimista."
+ ],
+ "comecar": "Separe os dados antes de treinar: treino, validação e teste. Guarde o teste até o fim e compare o erro nos dois conjuntos.",
+ "desafio": {
+  "pergunta": "Um modelo tem 97% de acerto no treino e 62% na validação. O que isso sugere, e o que você faria antes de lançar?",
+  "resposta": "Sugere overfitting: o modelo se ajustou demais ao treino. Antes de lançar, simplificaria o modelo ou coletaria mais dados, e mediria de novo na validação. O teste ficaria para o fim."
+ },
+ "padrao": true
+}

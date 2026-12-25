@@ -1,0 +1,70 @@
+{
+ "id": "d-dr",
+ "nome": "Recuperação de desastres",
+ "pai": "resil",
+ "ordem": 3,
+ "lugar": "Fica dentro de Resiliência porque a resiliência cobre falhas parciais, e esta página cobre o caso em que o local inteiro se perde.",
+ "patente": 7,
+ "motivo": "Mostra que backup só vale se a restauração foi testada, e que replicação não substitui backup.",
+ "frase": "Recuperação de desastres é o conjunto de cópias e planos que permitem voltar a funcionar depois de perder um sistema ou um local inteiro.",
+ "problema": "Um erro de software apaga pedidos de uma loja online. A réplica copia o apagamento em minutos. O backup existe, mas nunca foi restaurado de verdade, e a equipe descobre que o arquivo está corrompido.",
+ "exemplo": {
+  "cena": "Uma loja online guarda o banco de pedidos num datacenter principal, com uma réplica e um backup em outra região.",
+  "passos": [
+   "Todo dia um backup é gravado em outra região, com 30 dias de retenção.",
+   "Uma réplica na outra região recebe cada mudança em poucos minutos.",
+   "Um erro de software apaga pedidos do banco principal.",
+   "A réplica copia o apagamento em minutos. O backup de ontem ainda tem os pedidos.",
+   "A equipe tenta restaurar o backup pela primeira vez e descobre que o arquivo está corrompido."
+  ]
+ },
+ "explicacao": [
+  "Recuperar depois de um desastre é diferente de tolerar uma falha. Quando um servidor cai, o sistema pode trocar de máquina sozinho. Quando o local inteiro se perde, o plano precisa trazer tudo de outro lugar. Para isso existem três peças: backup, replicação e a estratégia de volta.",
+  "Backup é uma cópia pontual e guardada à parte, que permite voltar a um momento antes do erro. Replicação é uma cópia contínua em outro lugar, que mantém o serviço no ar, mas copia também o erro. Por isso replicação não substitui backup. A política de retenção diz por quanto tempo cada cópia fica guardada.",
+  "Junto com a retenção, os dados são separados pela frequência de uso. Dados quentes são os mais acessados e custam mais. Dados frios são acessados pouco. Dados de arquivo são guardados por obrigação legal, demoram horas para voltar e custam pouco.",
+  "Um plano de recuperação só vale se a restauração foi testada. Duas metas medem o plano: o RPO, quanto dado pode ser perdido, e o RTO, quanto tempo pode ficar fora. Elas dão números para as decisões de backup e de replicação."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Backup e replicação não são a mesma coisa",
+   "colunas": [
+    [
+     "Backup",
+     [
+      "Cópia pontual e guardada à parte",
+      "Volta a um momento antes do erro"
+     ]
+    ],
+    [
+     "Replicação",
+     [
+      "Cópia contínua em outra região",
+      "Também copia o erro"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "d-rpo": "Define quanto dado pode ser perdido e quanto tempo o serviço pode ficar parado."
+ },
+ "erros": [
+  "Achar que replicação é backup. Ela copia também o erro, então não recupera um dado apagado.",
+  "Ter backup e nunca testar a restauração. Sem teste, o backup é só uma suposição.",
+  "Tratar um desastre como uma falha comum de servidor. O desastre leva o local inteiro."
+ ],
+ "comecar": "Liste os sistemas críticos e, para cada um, pergunte quanto dado pode perder e quanto tempo pode ficar fora. Depois faça uma restauração de teste e cronometre.",
+ "desafio": {
+  "pergunta": "A réplica copiou o apagamento. Qual cópia pode salvar os pedidos de ontem?",
+  "resposta": "O backup, e só se ele estiver íntegro e a restauração tiver sido testada antes. A réplica não ajuda, porque copiou o erro."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ }
+}

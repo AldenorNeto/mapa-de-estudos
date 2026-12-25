@@ -1,0 +1,24 @@
+{
+ "id": "s-path",
+ "nome": "Path traversal",
+ "pai": "s-ataq",
+ "ordem": 11,
+ "lugar": "Fica dentro de Ataques porque abusa do caminho de um arquivo para sair da pasta permitida. Lembra a injeção, mas aqui a entrada não vira comando nem consulta.",
+ "patente": 4,
+ "motivo": "Mostra que a checagem certa é resolver o caminho completo, e não procurar sequências proibidas. Nomes de arquivo vindos de fora são comuns em telas de download.",
+ "frase": "Path traversal, ou travessia de diretório, é quando uma entrada com caminho de pasta faz o sistema ler ou gravar arquivos fora da pasta permitida.",
+ "explicacao": [
+  "Muitos sistemas recebem um nome de arquivo do usuário e juntam esse nome a uma pasta base. Se o nome traz sequências que sobem de pasta, o caminho final sai da pasta base e aponta para outro lugar do disco, como um arquivo de configuração.",
+  "A defesa não é procurar uma lista de sequências proibidas, porque o mesmo caminho pode ser escrito de muitas formas. O certo é resolver o caminho completo e conferir se ele continua dentro da pasta base. Melhor ainda é usar um identificador que o servidor converte no arquivo real.",
+  "O processo também deve rodar com privilégio mínimo, para que um erro de caminho alcance pouco. Esses cuidados juntos reduzem bastante o risco, mas não garantem que nenhum caso escape."
+ ],
+ "exemplo": "Uma rota de download recebe o parâmetro nome=relatorio.pdf e lê a pasta de relatórios. Se o nome tentar subir para outra pasta, a checagem recusa com erro 400. Com identificador, a rota recebe id=77 e o servidor busca o arquivo 77 numa tabela interna.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "i-short",
+ "nome": "Shortage e missing",
+ "pai": "i-lack",
+ "ordem": 1,
+ "lugar": "Fica dentro de Lack porque shortage e missing são formas de dizer falta, e cada uma mostra um tipo diferente de falta.",
+ "patente": 3,
+ "motivo": "Escolhe a palavra certa de falta em relatório, sem trocar escassez por ausência.",
+ "frase": "Shortage e missing são palavras de falta. Shortage fala de pouca quantidade de um recurso, e missing fala de algo que sumiu ou não aparece.",
+ "explicacao": [
+  "Shortage of significa escassez, falta de algo que existe, mas em quantidade pequena. A shortage of GPUs during peak quer dizer falta de GPUs no horário de pico. Pense em algo que acaba ou não dá para todos.",
+  "Missing significa que algo está ausente ou não foi encontrado. The report is missing the budget section quer dizer falta a seção do orçamento no relatório. Aqui o foco é a peça que não está lá, não a quantidade.",
+  "Os irmãos são lack of, que fala de falta em geral, como lack of governance, e insufficient, que fala de algo abaixo do mínimo, como insufficient memory. Trocar um pelo outro muda o sentido do relatório."
+ ],
+ "exemplo": "Relatório de TI: 'We face a shortage of disk space, and the backup file is missing from the archive.' Tradução: 'Enfrentamos escassez de espaço em disco, e o arquivo de backup não está no acervo.'",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Usar missing para falar de escassez. Missing não fala de quantidade: para espaço em disco, use shortage.",
+  "Usar lack of para falar de recurso que acabou. Quando a falta é de quantidade, shortage of é mais natural."
+ ]
+}

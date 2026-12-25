@@ -1,0 +1,51 @@
+{
+ "id": "n-ucb",
+ "nome": "Bandits e UCB",
+ "pai": "n-expl",
+ "ordem": 3,
+ "lugar": "Fica dentro de Exploração porque o UCB decide quando vale testar opções pouco exploradas. Motivação intrínseca e novelty search usam outros critérios.",
+ "patente": 3,
+ "motivo": "Mostra que a incerteza, e não só a média, pode decidir a próxima escolha. A regra de otimismo diante do desconhecido é o que este assunto ensina.",
+ "frase": "UCB, de Upper Confidence Bound, é um critério de escolha que soma a média de cada opção a um bônus de incerteza, para testar as opções pouco exploradas.",
+ "explicacao": [
+  "Em um problema de bandit, há várias opções, cada uma com recompensa média desconhecida. Escolher sempre a de maior média pode prender o agente numa opção que só parecia boa no começo. Esse é o dilema entre explorar e aproveitar.",
+  "O UCB responde com otimismo diante da incerteza. Para cada opção, calcula a média e soma um termo que é maior quando a opção foi testada poucas vezes. Escolhe a de maior soma. Quanto mais uma opção é testada, menor fica o bônus.",
+  "A fórmula comum é média mais raiz de 2 vezes o logaritmo natural do total de tentativas, dividido pelas tentativas da opção. É uma regra de escolha para opções sem estado, não um método de texto."
+ ],
+ "exemplo": "Três anúncios foram exibidos 13 vezes no total. A foi exibido 10 vezes, com média 0,6. B, 2 vezes, com média 0,5. C, 1 vez, com média 0,4. As somas ficam em cerca de 1,32 para A, 2,10 para B e 2,67 para C, e o escolhido é C. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Escolher a opção de maior média sem olhar quantas vezes ela foi testada.",
+  "Achar que UCB sempre acerta. Ele explora com critério, mas com poucos dados ainda pode escolher mal."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Soma do UCB de cada anúncio",
+   "unidade": "pontos",
+   "itens": [
+    [
+     "A (10 vezes)",
+     1.32
+    ],
+    [
+     "B (2 vezes)",
+     2.1
+    ],
+    [
+     "C (1 vez)",
+     2.67
+    ]
+   ],
+   "max": 3,
+   "nota": "Conta: média mais raiz de (2 vezes ln 13, dividido pelas vezes testadas). Números inventados para o exemplo."
+  }
+ ]
+}

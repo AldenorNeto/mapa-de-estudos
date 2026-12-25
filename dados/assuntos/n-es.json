@@ -1,0 +1,28 @@
+{
+ "id": "n-es",
+ "nome": "Estratégias evolutivas",
+ "pai": "evo",
+ "ordem": 4,
+ "lugar": "Fica dentro de computação evolutiva porque também trabalha com população, avaliação e seleção. Difere dos irmãos pela forma de atualizar a busca, com números reais e, no CMA-ES, uma matriz de direções.",
+ "patente": 2,
+ "motivo": "Mostra como treinar uma rede sem derivadas, útil quando a nota só existe no fim de cada episódio.",
+ "frase": "Família de métodos de otimização que muda os valores de um agente com pequenas variações aleatórias e mantém as versões que dão mais nota.",
+ "explicacao": [
+  "Uma estratégia evolutiva parte de um conjunto atual de parâmetros, como os pesos de uma rede. Ela cria muitas cópias com pequenas perturbações aleatórias, avalia cada uma pela função de fitness e usa as melhores para formar a próxima geração. Em geral, o foco é ajustar números reais, sem trocar partes de indivíduos como no cruzamento genético.",
+  "Em aprendizado por reforço, esse método pode treinar uma rede sem calcular gradiente. Cada cópia joga alguns episódios, e a média das notas indica para onde mover os pesos. Como as avaliações são independentes, o trabalho se divide bem entre muitos computadores.",
+  "O CMA-ES é uma versão mais esperta: aprende também a forma da região de busca, guardando as direções que deram certo. Ajuda quando os parâmetros têm escalas diferentes, mas custa caro com muitos parâmetros."
+ ],
+ "exemplo": "Uma rede tem 1.000 pesos. A população tem 50 cópias. Cada cópia recebe um ruído pequeno, joga 10 episódios e recebe uma nota. As 10 melhores definem a nova média, e o ciclo se repete por 300 gerações. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Tratar ES como algoritmo genético. ES costuma mutar números reais e não depende de cruzamento entre indivíduos.",
+  "Achar que CMA-ES é sempre melhor. Com muitos parâmetros, o custo dele cresce rápido."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "i-soso",
+ "nome": "So and so",
+ "pai": "i-idiom",
+ "ordem": 9,
+ "lugar": "Fica dentro de Expressões idiomáticas porque o sentido de fulano ou aquele sujeito não sai da soma das palavras so, and e so.",
+ "patente": 2,
+ "motivo": "Evita confundir so and so, que fala de uma pessoa, com so-so, que avalia algo como mais ou menos.",
+ "frase": "So and so é uma expressão que significa fulano, para falar de alguém sem dizer o nome, ou aquele infeliz, em tom de irritação.",
+ "explicacao": [
+  "Use so and so para falar de uma pessoa sem nome. I was talking to so and so at the party quer dizer conversei com fulano na festa. A expressão é informal e não tem sentido literal na soma das palavras.",
+  "Com tom de irritação, that so and so vira aquele infeliz. That so and so cut me off! quer dizer aquele infeliz me cortou! A frase é de conversa informal.",
+  "Não confunda com so-so, com hífen, que quer dizer mais ou menos, como em The movie was so-so, o filme foi mais ou menos. So and so não tem esse sentido."
+ ],
+ "exemplo": "Maria reclamou: 'That so and so cut me off in traffic!' Tradução: 'Aquele infeliz me fechou no trânsito!'",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Escrever so-so para falar de uma pessoa. So-so é mais ou menos, não fulano.",
+  "Usar so and so como mais ou menos, como se fosse so-so. Esse sentido não existe na forma sem hífen."
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "id": "n-ebm",
+ "nome": "Redes de energia",
+ "pai": "n-arq",
+ "ordem": 10,
+ "lugar": "Fica dentro de Arquiteturas de rede porque funciona descendo até um estado estável, e não passando a entrada por camadas. Por isso aparece como uma família própria.",
+ "patente": 1,
+ "motivo": "Mostra uma forma de rede que lembra padrões descendo até o mais próximo, em vez de classificar por camadas. Ajuda a ver que nem toda rede trabalha em camadas.",
+ "frase": "Redes de energia são modelos que atribuem um valor de energia a cada configuração: as configurações compatíveis ficam com energia baixa.",
+ "explicacao": [
+  "Uma rede de energia tem uma função de energia, que dá um número para cada configuração possível. Os estados que a rede deve aceitar têm energia baixa. Para lembrar um padrão, a rede parte de uma entrada incompleta e desce até um mínimo de energia.",
+  "O Hopfield guarda padrões como mínimos de energia. Uma entrada com ruído desce até o padrão guardado mais próximo. A Boltzmann é parecida, mas tem ruído aleatório: sorteia estados com probabilidade maior para energia baixa, e serve para aprender distribuições."
+ ],
+ "exemplo": "Uma rede de Hopfield guarda a letra A em 25 pixels. Se 5 dos 25 pixels chegam trocados, a rede desce para o mínimo de A e devolve a letra limpa. Número inventado para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que energia é algo físico. É um número que a rede define para comparar configurações.",
+  "Confundir Hopfield com Boltzmann. O primeiro é determinístico; a segunda é estocástica."
+ ]
+}

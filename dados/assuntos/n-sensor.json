@@ -1,0 +1,23 @@
+{
+ "id": "n-sensor",
+ "nome": "Representação do sensor",
+ "pai": "n-obs",
+ "ordem": 2,
+ "lugar": "Fica dentro de Observação porque é a parte do sensor que chega ao agente. O que o sensor não capta não aparece nesta página.",
+ "patente": 1,
+ "motivo": "Antes de escolher o algoritmo, é preciso decidir o formato da entrada. Esse formato pesa no custo e define que tipo de rede cabe.",
+ "frase": "Representação do sensor é a forma como a medida de um sensor vira a entrada da rede, como um vetor de distâncias ou uma imagem.",
+ "explicacao": [
+  "Um sensor mede o ambiente do seu jeito. O agente precisa de uma forma organizada dessa medida para usá-la na rede neural. Essa escolha é a representação do sensor. Ela é diferente de observação parcial, que trata do que falta na informação.",
+  "Um vetor de distâncias tem um número por raio: é compacto e combina com redes simples. Uma grade de ocupação é uma imagem vista de cima, centrada no agente, e combina com CNNs. A escolha muda o custo de cálculo e a arquitetura."
+ ],
+ "exemplo": "Um robô tem 8 raios que medem a distância até a parede mais próxima, de 0 a 5 metros. O vetor tem 8 números. Uma grade de 20 por 20 células, centrada no robô, teria 400 valores. Os números são inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   29
+  ],
+  "exemploDaIA": true
+ }
+}

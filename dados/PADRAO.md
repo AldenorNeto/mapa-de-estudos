@@ -68,6 +68,19 @@ Se o conteúdo foi checado em fonte externa, registre: `node dados/validar.js co
 
 Para publicar: `node app/montar.js` e `node app/testar.js`. **Print só quando `app/modelo.html` mudar.**
 
+## Criar assuntos novos em lote
+
+Feito em 2026-12-25 com 205 assuntos vindos das issues. A ordem importa:
+
+1. **Achar o que falta:** agentes Haiku comparam cada issue com a lista de assuntos do mapa. Muita coisa volta repetida com outro nome: junte antes de seguir.
+2. **Decidir a hierarquia:** o modelo forte escreve uma linha por assunto: `id | nome | pai | patente | issue e linhas | orientação`. Olhe também os assuntos que já existem: um pai novo pode ser o lugar certo de um antigo.
+3. **Criar os esqueletos:** `id`, `nome`, `pai`, `ordem`, `patente` e `origem` prontos. O Haiku só preenche os textos.
+4. **Escrever em lotes de 10,** todos numa cópia do projeto, fora do repo. Cada lote leva o trecho da issue, o pai e os irmãos.
+5. **Ler, corrigir e revisar:** leitura do modelo forte e depois outro Haiku que não escreveu. Os dois acham erros diferentes.
+6. **Publicar por etapa.** Pai antigo no padrão novo que ganha filho precisa da frase dele em `partes`, e o registro de conferido tem que ser refeito.
+
+A issue é ponto de partida, não fonte: muita anotação veio de outra IA e traz erro. O texto da página nunca cita "a anotação".
+
 ## Revisão de contradições
 
 Fazer em duas leituras separadas, com agentes Haiku, e plantar alguns erros numa cópia para medir quanto eles acham:

@@ -1,0 +1,50 @@
+{
+ "id": "b-blob",
+ "nome": "Arquivos fora do banco",
+ "pai": "guardar",
+ "ordem": 3,
+ "lugar": "Fica dentro de Armazenamento porque responde onde o arquivo fica guardado: no próprio banco ou num sistema separado.",
+ "patente": 4,
+ "motivo": "Decide se foto e PDF entram no banco ou ficam fora, e isso muda o custo e o backup do sistema inteiro.",
+ "frase": "Guardar fotos, PDFs e vídeos num sistema de arquivos à parte e deixar no banco só o endereço de cada um.",
+ "explicacao": [
+  "Um BLOB (Binary Large Object) é uma coluna que guarda um arquivo binário dentro da própria tabela. A maioria dos bancos relacionais tem esse tipo. No PostgreSQL ele se chama BYTEA, e no SQL Server, VARBINARY(MAX).",
+  "A alternativa é guardar o arquivo num object storage, como o S3 ou o Azure Blob, e deixar no banco só o nome e o endereço. O banco fica mais leve, e guardar muito arquivo custa menos por GB.",
+  "O preço dessa separação é a consistência. Se o arquivo é gravado e o registro falha, sobra um arquivo sem dono. Se o registro é apagado e o arquivo não, ele vira lixo. Dentro do banco, a transação garante tudo junto, mas cada leitura e cada backup passam a pesar no banco."
+ ],
+ "exemplo": "Imagine 50 mil usuários, cada um com foto de perfil de 2 MB. Com as fotos no banco, o backup passa de 100 GB. Com as fotos no S3 e só o endereço na tabela, o banco fica com alguns MB de dados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que guardar arquivo no banco é de graça: o custo aparece no backup, na replicação e nas leituras.",
+  "Guardar o arquivo fora e apagar só o registro: o arquivo fica órfão e continua ocupando espaço."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Foto de perfil nos dois caminhos",
+   "colunas": [
+    [
+     "Foto dentro do banco",
+     [
+      "o backup cresce com as fotos",
+      "foto e cadastro entram juntos na mesma transação"
+     ]
+    ],
+    [
+     "Foto no object storage",
+     [
+      "o banco guarda só o endereço",
+      "pode sobrar arquivo órfão se uma gravação falhar"
+     ]
+    ]
+   ]
+  }
+ ]
+}

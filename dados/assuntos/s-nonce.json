@@ -1,0 +1,29 @@
+{
+ "id": "s-nonce",
+ "nome": "Nonce e IV",
+ "pai": "s-sim",
+ "ordem": 1,
+ "lugar": "Fica dentro de Simétrica porque o problema aparece quando a mesma chave cifra muitas mensagens. Não é um algoritmo novo, é uma regra de uso da chave.",
+ "patente": 3,
+ "motivo": "Em AES-GCM, reutilizar o nonce com a mesma chave quebra a proteção de quem usa, e nada no texto cifrado avisa do erro.",
+ "frase": "Nonce e IV são valores usados uma única vez com a chave, para que a mesma chave gere saídas diferentes em cada mensagem.",
+ "explicacao": [
+  "Uma cifra simétrica com a mesma chave e a mesma entrada gera sempre a mesma saída. Isso revela mensagens iguais. Para evitar, cada cifragem recebe um valor extra: o IV (vetor de inicialização) ou o nonce (número usado uma vez).",
+  "O nome muda conforme o modo, mas a regra é a mesma: o valor é único para cada mensagem com aquela chave. Não precisa ser secreto e pode ir junto com o texto cifrado. No CBC, também precisa ser imprevisível. Em AES-GCM, repetir o nonce expõe as mensagens afetadas e pode permitir forjar outras.",
+  "O nonce pode ser um contador, que exige guardar o último valor usado, ou um número aleatório, que dispensa esse controle. Com volume muito grande, o aleatório repete mais, e a chave precisa ser trocada antes."
+ ],
+ "exemplo": "Um app guarda o contador de nonce só na memória. Ao reiniciar, o contador volta para zero e a sessão nova gera um nonce que a sessão antiga já usou com a mesma chave AES-GCM.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o IV precisa ficar em segredo. Ele pode ir em claro; o que precisa ser secreto é a chave.",
+  "Reusar o nonce porque é só um número. Em GCM isso quebra sigilo e autenticidade.",
+  "Confundir nonce com senha. Nonce não prova identidade; só evita que a mesma saída se repita."
+ ]
+}

@@ -12,7 +12,6 @@
   "Para comparar dois vetores, mede-se a distância ou a similaridade, por exemplo pelo cosseno. Quanto mais próximos, mais parecidos os sentidos. A medida herda os limites do modelo."
  ],
  "exemplo": "Um modelo gera vetores curtos só para a conta ficar simples: \"gato\" vira [0,23; -0,91; 0,14] e \"cachorro\" vira [0,20; -0,88; 0,19]. Os dois ficam perto. Os números são inventados.",
- "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

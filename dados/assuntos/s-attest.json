@@ -1,0 +1,24 @@
+{
+ "id": "s-attest",
+ "nome": "Attestation",
+ "pai": "s-integ",
+ "ordem": 3,
+ "lugar": "Verificação de artifacts pergunta se o pacote é o que parece ser. A attestation é a forma de levar essa resposta junto do pacote, em forma de declarações assinadas.",
+ "patente": 3,
+ "motivo": "Quem usa um pacote depende dessa afirmação assinada para saber de onde ele veio e o que foi conferido, sem ter de confiar no servidor de build.",
+ "frase": "Attestation é uma declaração assinada digitalmente sobre um artifact ou sobre um processo, que afirma algo sobre ele.",
+ "explicacao": [
+  "Um artifact é um pacote gerado por um build, como uma imagem de container ou um programa compilado. Quem recebe esse pacote quer saber se ele não foi alterado e se foi produzido do jeito certo. A attestation responde isso com uma afirmação assinada, por exemplo: este artifact foi construído a partir do commit 4f2a e passou nos testes.",
+  "A assinatura, que é outro assunto, prova quem assinou e que o conteúdo não mudou depois. Ela não diz sozinha o que a afirmação significa. Por isso a attestation leva o conteúdo junto, e quem confere usa a chave pública de quem assinou.",
+  "Provenance é um tipo de attestation: descreve de onde o artifact veio, do commit ao pipeline que o construiu. A attestation também pode afirmar outras coisas, como a revisão feita por uma pessoa."
+ ],
+ "exemplo": "Uma imagem de container chega com uma attestation assinada pela equipe de build. Ela diz que a imagem foi construída no commit 4f2a, no pipeline principal, e que passou na análise de vulnerabilidades. Quem instala confere a assinatura antes de usar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ }
+}

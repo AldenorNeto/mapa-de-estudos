@@ -1,0 +1,28 @@
+{
+ "id": "s-privcomp",
+ "nome": "Cálculo sobre dados secretos",
+ "pai": "s-cripto",
+ "ordem": 6,
+ "lugar": "Fica dentro de Criptografia porque protege o dado durante o uso, e não só guardado ou em trânsito. É um caso à parte das cifras tradicionais.",
+ "patente": 1,
+ "motivo": "Permite usar um dado pessoal sem abri-lo, e isso muda o que um sistema precisa guardar.",
+ "frase": "Cálculo sobre dados secretos permite usar informações sem revelá-las, seja calculando sobre dados cifrados, seja provando uma afirmação sem mostrar o dado.",
+ "explicacao": [
+  "Na criptografia homomórfica, quem recebe um dado cifrado faz contas nele. Ao decifrar, o resultado é o mesmo que se a conta fosse feita com o dado aberto. Quem calcula não vê o valor.",
+  "Na prova de conhecimento zero, uma parte convence a outra de que sabe algo sem revelar o dado. Por exemplo, prova que tem mais de 18 anos sem mostrar a data de nascimento.",
+  "Esses métodos são bem mais lentos que as operações comuns e exigem cuidado na implementação. Por isso ainda aparecem em casos específicos."
+ ],
+ "exemplo": "Uma loja quer saber se o cliente tem mais de 18 anos. O cliente envia uma prova dessa afirmação sem enviar a data de nascimento. A loja aceita a prova e não guarda nenhum dado pessoal.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que homomórfico é rápido. Em geral é muito mais lento que a operação com o dado aberto.",
+  "Confundir prova de conhecimento zero com cifragem. A prova confirma uma afirmação; não esconde um arquivo para ler depois."
+ ]
+}

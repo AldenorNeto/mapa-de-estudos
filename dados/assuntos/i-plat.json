@@ -1,0 +1,28 @@
+{
+ "id": "i-plat",
+ "nome": "Engenharia de plataforma",
+ "pai": "w-infra",
+ "ordem": 5,
+ "lugar": "Infraestrutura trata de onde e como o software roda. A engenharia de plataforma é o time que organiza esse ambiente para os outros times.",
+ "patente": 3,
+ "motivo": "Define quem mantém o caminho pronto que os outros times usam, e por que esse papel não é o de DevOps ou de SRE.",
+ "frase": "Engenharia de plataforma é o trabalho de um time que constrói o caminho pronto que outros times usam para colocar software no ar.",
+ "explicacao": [
+  "Em vez de cada time montar sozinho o pipeline, o cofre, o cluster e o monitoramento, um time de plataforma oferece essas peças prontas. O resultado é um caminho pavimentado, chamado de golden path, que o time de produto segue sem virar especialista em infraestrutura.",
+  "A plataforma trata os outros times como clientes. Ela tem documentação, autosserviço e métricas de uso, e busca reduzir a carga cognitiva de quem só quer entregar a funcionalidade.",
+  "Isso se diferencia de DevOps e de SRE. DevOps é a cultura que une desenvolvimento e operação. SRE aplica engenharia à confiabilidade, com SLOs e error budget. Plataforma é o produto interno que facilita o trabalho dos times. Os três não se excluem."
+ ],
+ "exemplo": "Um time de plataforma com quatro pessoas cria um modelo de projeto. Quem abre um serviço escolhe o modelo, e em 20 minutos já tem repositório, pipeline, cofre de segredos e painel de métricas, sem pedir ajuda a ninguém.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que plataforma é só outro nome para DevOps. Uma é o time que constrói o caminho, a outra é a cultura.",
+  "Obrigar todos os times a usar o caminho pronto sem que ele seja melhor que o caminho próprio de cada um."
+ ]
+}

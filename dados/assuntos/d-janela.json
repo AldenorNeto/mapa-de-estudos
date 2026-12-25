@@ -1,0 +1,57 @@
+{
+ "id": "d-janela",
+ "nome": "Janelas de tempo",
+ "pai": "d-stream",
+ "ordem": 1,
+ "lugar": "Fica dentro de Processamento de streams porque a janela é o modo de agrupar os eventos antes de calcular. Sem ela, não há o que fechar.",
+ "patente": 4,
+ "motivo": "Sem janela, um cálculo contínuo não tem começo nem fim, e o número não diz de que período fala.",
+ "frase": "Janela de tempo é um pedaço da linha do tempo que agrupa os eventos para um cálculo, como o total de vendas de cada minuto.",
+ "explicacao": [
+  "Um stream não tem fim, então o cálculo precisa de pedaços de tempo com começo e fim. Há três formas comuns. A fixa corta o tempo em blocos iguais que não se sobrepõem. A deslizante anda com passo menor que o tamanho, então as janelas se sobrepõem. A por sessão fecha quando passa um intervalo sem eventos.",
+  "A escolha muda o que o número significa. Um total por minuto cabe em janelas fixas. Uma média dos últimos cinco minutos, atualizada a cada minuto, pede janelas deslizantes. Uma visita a um site depende do silêncio do usuário, então pede janela por sessão."
+ ],
+ "exemplo": "Vendas de uma cafeteria. Uma janela fixa de 10h00 a 10h01 soma as vendas daquele minuto. Uma média de cinco minutos, deslizando a cada minuto, usa 10h00 a 10h05 e depois 10h01 a 10h06.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três formas de cortar o tempo",
+   "colunas": [
+    [
+     "Fixa",
+     [
+      "Blocos iguais, sem sobrepor",
+      "Ex.: vendas de cada minuto"
+     ]
+    ],
+    [
+     "Deslizante",
+     [
+      "Janelas se sobrepõem",
+      "Ex.: média de 5 min a cada 1 min"
+     ]
+    ],
+    [
+     "Sessão",
+     [
+      "Tamanho variável",
+      "Ex.: pedidos de um cliente sem pausa"
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Achar que a deslizante conta cada evento uma vez só. Ele entra em várias janelas, de propósito.",
+  "Medir a janela pelo relógio da parede, e não pela hora do evento."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ }
+}

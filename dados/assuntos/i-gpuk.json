@@ -1,0 +1,27 @@
+{
+ "id": "i-gpuk",
+ "nome": "GPU no Kubernetes",
+ "pai": "w-k8s",
+ "ordem": 3,
+ "lugar": "Kubernetes agenda containers em nós. Quando o recurso é a GPU, o agendamento segue as regras de recurso finito, mas o nó precisa estar preparado.",
+ "patente": 2,
+ "motivo": "Explica por que um pod de renderização pode ficar pendente mesmo com CPU livre no cluster.",
+ "frase": "GPU no Kubernetes é expor a placa de vídeo do nó como um recurso que o agendador distribui entre os pods.",
+ "explicacao": [
+  "Um container só enxerga a GPU se o host entrega o dispositivo e o driver. Com NVIDIA, isso vem do NVIDIA Container Toolkit, com as capacidades compute e, para Vulkan, graphics.",
+  "O device plugin anuncia a GPU como recurso, por exemplo nvidia.com/gpu. O scheduler trata esse recurso como finito: um pod pede uma unidade e só roda num nó com GPU livre."
+ ],
+ "exemplo": "Um cluster tem dois nós, cada um com uma GPU. Um pod pede nvidia.com/gpu: 1 e fica pendente, porque as duas GPUs estão em uso, mesmo com a CPU livre.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Esquecer a capacidade graphics, e o Vulkan não achar o driver no container.",
+  "Pôr a API e o renderizador no mesmo nó de GPU."
+ ]
+}

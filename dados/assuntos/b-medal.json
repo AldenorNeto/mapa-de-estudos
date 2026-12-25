@@ -1,0 +1,55 @@
+{
+ "id": "b-medal",
+ "nome": "Arquitetura medalhão",
+ "pai": "lake",
+ "ordem": 1,
+ "lugar": "Fica dentro de Data lake porque é uma forma de organizar em etapas o dado bruto que o lago guarda.",
+ "patente": 3,
+ "motivo": "Diz em que etapa o dado é limpo e em que etapa ele vira indicador, o que decide onde um erro deve ser corrigido.",
+ "frase": "Organizar o data lake em três etapas, bronze, prata e ouro, em que cada uma deixa o dado mais limpo e mais pronto para uso.",
+ "explicacao": [
+  "A bronze guarda o dado como chegou da origem, com pouco tratamento. Ela funciona como memória da ingestão: se a regra de limpeza mudar, dá para reprocessar a partir dela.",
+  "A prata limpa, padroniza, remove duplicatas e junta fontes diferentes. É nela que o dado passa a ser confiável para analisar. A ouro traz métricas e tabelas prontas para painel, organizadas pelo uso de negócio.",
+  "O modelo ajuda a ler o nome das tabelas, que indicam o papel de cada uma. Mas ele não garante qualidade sozinho: uma regra errada na prata se espalha até a ouro."
+ ],
+ "exemplo": "Três textos, 'JOAO DA SILVA', 'João Silva' e 'Joao da Silva', chegam na bronze como estão. A prata grava um só cliente, com id 584 e nome 'João da Silva'. A ouro soma as vendas desse cliente no painel do mês.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a ouro é a fonte: ela é derivada, e um erro na prata aparece nela.",
+  "Apagar a bronze para economizar: sem ela, não dá para reprocessar o dado original."
+ ],
+ "desafio": {
+  "pergunta": "Se a regra de unir os cadastros de cliente mudar, qual camada precisa ser refeita, e por quê?",
+  "resposta": "A prata e a ouro, porque é nelas que o cadastro é unido. A bronze não muda, pois guarda o dado como chegou."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do dado bruto ao painel",
+   "passos": [
+    [
+     "dado",
+     "Bronze",
+     "dados como chegaram"
+    ],
+    [
+     "passo",
+     "Prata",
+     "limpos e unidos"
+    ],
+    [
+     "fim",
+     "Ouro",
+     "pronto para o painel"
+    ]
+   ]
+  }
+ ]
+}

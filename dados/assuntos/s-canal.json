@@ -1,0 +1,28 @@
+{
+ "id": "s-canal",
+ "nome": "Ataque de canal lateral",
+ "pai": "s-ataq",
+ "ordem": 7,
+ "lugar": "Fica dentro de Ataques porque explora uma falha de implementação, mesmo com o algoritmo correto. Ele observa o que o sistema vaza ao rodar, como tempo e consumo.",
+ "patente": 3,
+ "motivo": "Uma comparação de segredo que para no primeiro caractere errado é o caso típico, e esse vazamento aparece mesmo com criptografia forte.",
+ "frase": "Ataque de canal lateral extrai segredos observando o que o sistema vaza sem querer, como o tempo de resposta, o consumo de energia ou sinais eletromagnéticos.",
+ "explicacao": [
+  "O algoritmo pode estar matematicamente certo e mesmo assim vazar informação. Uma comparação que para no primeiro caractere errado demora um pouco mais quando os primeiros caracteres estão certos. Medindo esse tempo, o atacante descobre o segredo aos poucos.",
+  "O mesmo vale para o consumo de energia, emissões eletromagnéticas e sons de um chip. Quem tem acesso físico ao aparelho, ou compartilha o servidor, pode medir esses sinais. A falha está na implementação, não na fórmula.",
+  "A defesa é o código de tempo constante: a comparação leva o mesmo tempo, esteja certa ou errada. Bibliotecas auditadas ajudam. Isso reduz o risco, mas não prova que o código está livre de vazamentos."
+ ],
+ "exemplo": "Um serviço compara a chave de acesso recebida com a guardada e para no primeiro caractere diferente. Uma chave com três caracteres certos demora um pouco mais que uma com zero. Com milhares de medições, o atacante descobre um caractere de cada vez.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que canal lateral é só para hardware. Um if que depende do segredo já vaza tempo em software comum.",
+  "Confiar que o vazamento some porque a rede é rápida. O ruído atrapalha, mas medições repetidas ainda revelam o padrão."
+ ]
+}

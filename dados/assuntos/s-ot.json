@@ -1,0 +1,23 @@
+{
+ "id": "s-ot",
+ "nome": "Segurança industrial",
+ "pai": "seg",
+ "ordem": 10,
+ "lugar": "Segurança reúne proteções para todo o ciclo de vida de um sistema. A segurança industrial aplica esse cuidado a máquinas e processos físicos, onde a falha tem efeito no mundo real.",
+ "patente": 2,
+ "motivo": "Mostra o que a segurança de sistemas de produção exige a mais: uma falha aqui pode parar a produção ou ferir alguém.",
+ "frase": "Segurança industrial protege sistemas que controlam processos físicos, como máquinas, válvulas e linhas de produção, contra falhas e acessos indevidos.",
+ "explicacao": [
+  "Nesses sistemas, uma falha de rede pode parar uma fábrica ou causar dano a pessoas. Por isso a rede de escritório, chamada de TI, costuma ser separada da rede de controle das máquinas, chamada de TO. Uma ligação entre as duas deve ser rara, controlada e vigiada.",
+  "Atualizar software nem sempre é possível, porque a máquina pode parar a produção. Então o cuidado passa por segmentar as redes, dar a cada conta só o acesso que ela precisa e usar cópias de dados para leitura, não para comando."
+ ],
+ "exemplo": "Uma linha de envase tem um painel de controle na rede da fábrica. O time de análise recebe os dados de produção por uma cópia em outro servidor. Assim, quem analisa não tem caminho direto para mudar uma válvula.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ }
+}

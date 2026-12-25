@@ -1,0 +1,27 @@
+{
+ "id": "n-bptt",
+ "nome": "Retropropagação no tempo",
+ "pai": "n-sequ",
+ "ordem": 3,
+ "lugar": "Fica dentro de Rede recorrente porque é o método de treino dela, necessário porque a rede lê a sequência em passos.",
+ "patente": 2,
+ "motivo": "Explica por que sequências longas são difíceis de treinar, e por que o truncamento existe.",
+ "frase": "Retropropagação no tempo é o jeito de treinar uma rede recorrente: o erro é levado de volta pelos passos da sequência.",
+ "explicacao": [
+  "Uma rede recorrente lê a sequência um passo por vez e usa o mesmo conjunto de pesos em todos. Para treinar, ela é desenrolada no tempo, como uma cadeia de cópias da mesma rede. O erro do último passo volta por essa cadeia e ajusta os pesos usados em cada passo. Esse é o BPTT.",
+  "O problema é que o sinal encolhe ou explode a cada passo para trás. Depois de muitos passos, o gradiente pode quase desaparecer, e a rede não aprende a ligar um começo distante ao fim. Por isso se usa truncamento: o gradiente volta só alguns passos, por exemplo 32. Redes com portas, como LSTM e GRU, tentam proteger essa memória."
+ ],
+ "exemplo": "Uma frase de 40 palavras começa com não e termina com gostei. Se o treino volta só 10 passos, o erro do fim não alcança a palavra não, e a rede não aprende a inverter o sentido. Frase e números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   20
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o BPTT é um algoritmo diferente da retropropagação. É o mesmo princípio aplicado à cadeia de passos no tempo.",
+  "Achar que truncar não tem custo. Ele torna o treino viável, mas corta dependências longas."
+ ]
+}

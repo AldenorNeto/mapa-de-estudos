@@ -1,0 +1,28 @@
+{
+ "id": "n-anomal",
+ "nome": "Detecção de anomalias",
+ "pai": "n-naosup",
+ "ordem": 2,
+ "lugar": "Fica dentro de Aprendizado não supervisionado porque não exige exemplos rotulados de falha: olha o que é normal e marca o que foge disso.",
+ "patente": 4,
+ "motivo": "Procura o raro sem exemplos de falha, o que ajuda quando as falhas são poucas. Difere do agrupamento, que organiza todos os dados em grupos.",
+ "frase": "Achar o que foge do padrão dos dados, como uma leitura de sensor fora do normal, sem precisar de exemplos de falha.",
+ "explicacao": [
+  "O modelo aprende como é o comportamento normal e marca o que sai dele. O Isolation Forest isola pontos com cortes aleatórios: o que fica isolado com poucos cortes é suspeito. O One-Class SVM desenha uma fronteira em volta dos dados normais.",
+  "Autoencoders são redes que aprendem a reconstruir o normal. Uma entrada que a rede reconstrói mal vira candidata a anomalia. Esses métodos dão uma pontuação, e alguém precisa escolher o limite que dispara o alarme.",
+  "O limite é o ponto fraco. Um limite baixo gera muitos alarmes falsos, e um alto deixa passar falhas reais. Além disso, o que é normal muda com o tempo, então o modelo precisa de revisão."
+ ],
+ "exemplo": "Um motor vibra, em média, 4 mm/s. Numa hora, a leitura sobe para 11 mm/s e o modelo marca a anomalia. O limite foi fixado em 8 mm/s. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que anomalia é sempre falha. Pode ser um evento raro e correto.",
+  "Usar o mesmo limite para todos os equipamentos."
+ ]
+}

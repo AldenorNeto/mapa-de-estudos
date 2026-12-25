@@ -1,0 +1,28 @@
+{
+ "id": "i-stateless",
+ "nome": "Aplicação stateless",
+ "pai": "w-back",
+ "ordem": 1,
+ "lugar": "Backend guarda as regras e os dados. Ser stateless é uma forma de organizar o backend para crescer com mais cópias, sem depender de uma cópia específica.",
+ "patente": 5,
+ "motivo": "Decide se o serviço pode crescer com mais cópias sem que um usuário dependa de uma delas.",
+ "frase": "Aplicação stateless é um serviço que não guarda estado na própria memória, então qualquer cópia consegue atender qualquer pedido.",
+ "explicacao": [
+  "Se o servidor guarda a sessão do usuário na memória, só aquela cópia reconhece o usuário. Quando o balanceador manda o próximo pedido para outra cópia, o login se perde. Um serviço stateless evita isso porque não depende da memória local.",
+  "Na prática, o estado vai para fora: sessões em Redis, dados em banco, arquivos em armazenamento de objetos. Um token assinado, como o JWT, leva a informação junto com o pedido, sem depender da memória do servidor.",
+  "Com isso, o time pode subir ou derrubar cópias sem perder dado, e o crescimento horizontal fica simples. O custo é uma ida extra ao armazenamento externo sempre que um pedido precisa de estado."
+ ],
+ "exemplo": "Um carrinho de compras guarda os itens no Redis, não na memória da API. Quando a API roda em três cópias, o cliente pode pedir o carrinho em qualquer uma delas, e ele aparece igual.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que stateless quer dizer sem dados. O dado existe, só não mora na memória do servidor.",
+  "Guardar um cache local e tratá-lo como fonte da verdade, porque ele some quando a cópia reinicia."
+ ]
+}

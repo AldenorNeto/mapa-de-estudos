@@ -1,0 +1,29 @@
+{
+ "id": "a-bvh",
+ "nome": "BVH",
+ "pai": "m-espaco",
+ "ordem": 6,
+ "lugar": "Fica dentro de Geometria computacional porque responde perguntas sobre formas no espaço, como qual objeto um raio atinge primeiro, descartando grupos inteiros.",
+ "patente": 2,
+ "motivo": "Descarta grupos inteiros de objetos com um teste de caixa, o que deixa o teste de raio barato em cenas com muitos triângulos.",
+ "frase": "BVH é uma árvore em que cada nó guarda uma caixa que envolve tudo o que está abaixo dele, para descartar grupos de objetos de uma vez.",
+ "explicacao": [
+  "As folhas guardam os objetos, por exemplo triângulos. Cada nó de cima guarda uma caixa, geralmente alinhada aos eixos, que cabe em todos os seus filhos. Assim a raiz envolve a cena inteira.",
+  "Num teste de raio, o programa começa pela raiz. Se o raio não atinge a caixa de um nó, descarta tudo abaixo dele. Se atinge, desce para os nós de baixo. Só nas folhas faz o teste exato com o objeto.",
+  "Montar a árvore exige decidir como dividir os objetos. Divisão ruim deixa ramos desbalanceados e lentos. Se os objetos se mexem, as caixas ficam fora de lugar e a árvore precisa ser refeita, o que custa."
+ ],
+ "exemplo": "Uma cena com 1 milhão de triângulos. Os números são de exemplo. O raio atinge só a caixa da raiz e de dois filhos, descarta quase tudo só pelas caixas e faz o teste exato em umas centenas de triângulos.",
+ "erros": [
+  "Achar que a caixa de um nó pode ser menor que o que está dentro dela. Se não envolver tudo, o teste descarta algo que o raio atinge.",
+  "Achar que BVH e octree são a mesma coisa. A octree divide o espaço; a BVH agrupa os objetos."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7,
+   29
+  ],
+  "exemploDaIA": true
+ }
+}

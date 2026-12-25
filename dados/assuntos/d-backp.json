@@ -1,0 +1,57 @@
+{
+ "id": "d-backp",
+ "nome": "Backpressure",
+ "pai": "conter",
+ "ordem": 5,
+ "lugar": "Fica dentro de Contenção porque limita o dano de uma sobrecarga: o sistema desacelera antes de cair.",
+ "patente": 5,
+ "motivo": "Sem sinal de volta, um produtor mais rápido que o consumidor enche a memória e derruba o sistema.",
+ "frase": "Backpressure é o sinal que quem recebe manda de volta para quem envia, pedindo que diminua a velocidade quando não dá conta.",
+ "explicacao": [
+  "Quando um produtor envia mais do que o consumidor processa, a fila cresce sem parar. A memória enche, a espera sobe e, no fim, o sistema cai. Backpressure evita isso avisando quem envia para ir mais devagar, em vez de deixar a fila crescer sozinha.",
+  "Há formas de aplicar isso: limitar quantas mensagens um consumidor recebe de uma vez, usar um semáforo que limita o trabalho em paralelo e fixar o tamanho do pool de conexões. Também dá para reduzir a taxa de consumo quando o destino satura.",
+  "Backpressure é diferente de descartar carga. Ele segura a entrada e não joga nada fora. Quando não dá para esperar, a decisão é outra: descartar, amostrar ou gravar em disco. Essa escolha precisa ser feita de propósito."
+ ],
+ "exemplo": "Um app gera 100 mil eventos de telemetria por segundo, e o coletor só processa 50 mil. A fila cresce 50 mil eventos a cada segundo. Com backpressure, o coletor avisa o app, que reduz a taxa de envio para o que o coletor aguenta.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O sinal que vai do coletor ao app",
+   "passos": [
+    [
+     "dado",
+     "App envia 100 mil por segundo",
+     "o normal do app"
+    ],
+    [
+     "decisao",
+     "Coletor dá conta?",
+     "processa 50 mil por segundo"
+    ],
+    [
+     "passo",
+     "Sinal volta ao app",
+     "o app reduz a taxa"
+    ],
+    [
+     "fim",
+     "Fila para de crescer",
+     "o sistema segue estável"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Confundir backpressure com descarte. Com o sinal, nada se perde, mas quem envia precisa esperar.",
+  "Achar que uma fila maior resolve. Ela só adia o problema e aumenta a espera."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ }
+}

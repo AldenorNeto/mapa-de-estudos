@@ -1,0 +1,28 @@
+{
+ "id": "n-cluster",
+ "nome": "Agrupamento",
+ "pai": "n-naosup",
+ "ordem": 1,
+ "lugar": "Fica dentro de Aprendizado não supervisionado porque não usa rótulos: os grupos saem da própria semelhança entre os dados.",
+ "patente": 4,
+ "motivo": "Mostra como achar grupos em dados sem rótulo, por exemplo padrões de operação numa fábrica. Difere da detecção de anomalias, que procura o raro.",
+ "frase": "Separar os dados em grupos de itens parecidos, sem que ninguém tenha dito antes quais são os grupos.",
+ "explicacao": [
+  "O algoritmo recebe só os dados, sem rótulos, e procura pontos que ficam perto uns dos outros. O K-Means recebe de quem usa o número de grupos, põe cada ponto no centro mais próximo e recalcula os centros até parar.",
+  "O DBSCAN não pede o número de grupos. Ele junta pontos que têm muitos vizinhos por perto e deixa sem grupo os pontos isolados. Por isso lida melhor com formatos que não são bolas, como faixas e curvas.",
+  "O resultado precisa ser lido por uma pessoa. Não existe um agrupamento certo: o número e o formato dependem do algoritmo escolhido e da medida de distância usada."
+ ],
+ "exemplo": "Uma fábrica tem 2 000 leituras de sensores por hora. O K-Means, com 3 grupos, separa a operação em ritmo leve, normal e forte. Se os pontos formam faixas, o DBSCAN encontra grupos parecidos sem precisar do número 3. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Tratar cada grupo como uma categoria verdadeira. O algoritmo separa, mas não diz o que o grupo significa.",
+  "Esquecer de padronizar as variáveis. Colunas com números grandes dominam a distância."
+ ]
+}

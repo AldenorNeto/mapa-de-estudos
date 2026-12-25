@@ -1,0 +1,28 @@
+{
+ "id": "s-class",
+ "nome": "Cifras clássicas",
+ "pai": "s-cripto",
+ "ordem": 5,
+ "lugar": "Fica dentro de Criptografia porque já escondia o conteúdo com uma regra que só quem tem a chave desfaz. É o ponto de partida das cifras modernas.",
+ "patente": 1,
+ "motivo": "Mostra por que esconder o método não basta e por que a chave é o que de fato protege.",
+ "frase": "Cifras clássicas são métodos antigos que trocam ou embaralham letras segundo uma regra, como a cifra de César, que deslocava cada letra três posições.",
+ "explicacao": [
+  "Na cifra de César, A vira D, B vira E e assim por diante. Quem conhece o deslocamento lê a mensagem. A cifra de substituição é mais geral: cada letra vira outra segundo uma tabela.",
+  "A cifra de Vigenère usa uma palavra-chave para variar o deslocamento. Pareceu forte por muito tempo, mas as letras repetidas deixam padrões, e a análise de frequência quebra o texto.",
+  "Essas cifras ajudam a entender a ideia de transformação reversível, mas não protegem dados hoje. A lição é que a segurança depende da chave e da imprevisibilidade dela, não de esconder o método."
+ ],
+ "exemplo": "Com César de deslocamento 3, a palavra CASA vira FDVD. Num texto de 200 letras, a letra mais frequente no código costuma corresponder a A ou E, e isso já revela o deslocamento.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que esconder o método é a defesa. O princípio moderno é o oposto: o método pode ser público e só a chave é secreta.",
+  "Confundir cifra com hash. A cifra volta ao texto com a chave; o hash não volta."
+ ]
+}

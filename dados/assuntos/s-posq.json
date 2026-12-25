@@ -1,0 +1,28 @@
+{
+ "id": "s-posq",
+ "nome": "Criptografia pós-quântica",
+ "pai": "s-cripto",
+ "ordem": 7,
+ "lugar": "Fica dentro de Criptografia porque é um novo conjunto de algoritmos para o mesmo objetivo: proteger dados. Não é uma técnica de uso, é a troca do algoritmo.",
+ "patente": 3,
+ "motivo": "Dados cifrados hoje podem ser guardados e decifrados depois, então a troca de algoritmo não pode esperar o computador quântico chegar.",
+ "frase": "Criptografia pós-quântica são algoritmos pensados para resistir a computadores quânticos, que quebrariam RSA e curvas elípticas com o algoritmo de Shor.",
+ "explicacao": [
+  "O algoritmo de Shor, rodado em um computador quântico grande o bastante, resolve fatoração e logaritmo discreto em tempo viável. Isso atinge RSA, ECC e Diffie-Hellman. Não existe hoje um computador desses, mas dados gravados agora podem ser decifrados mais tarde.",
+  "Os novos algoritmos se apoiam em outras bases, como problemas de reticulados e a segurança de funções hash. A ideia não é usar um mecanismo quântico, e sim problemas que computadores quânticos não resolvem rápido. O NIST publicou padrões nesse caminho, com troca de chaves e assinaturas.",
+  "A criptografia simétrica sofre bem menos. Para ela, a recomendação prática é usar chaves maiores, como AES-256. A migração é gradual, e muitos sistemas combinam o clássico com o pós-quântico."
+ ],
+ "exemplo": "Um arquivo sigiloso é cifrado hoje com RSA-2048 e gravado por um atacante. Se um computador quântico capaz existir daqui a 15 anos, o atacante decifra o arquivo nessa época.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a migração já terminou. Ela ainda está em curso em muitos sistemas.",
+  "Confundir com computação quântica. São algoritmos clássicos, rodando em computadores comuns."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "m-fourier",
+ "nome": "Transformada de Fourier",
+ "pai": "m-calc",
+ "ordem": 2,
+ "lugar": "Fica dentro de cálculo porque é uma integral que mede quanto um sinal combina com cada onda. Difere da derivada, que mede a variação instantânea de uma função, por tratar de frequência.",
+ "patente": 2,
+ "motivo": "Mostra como separar um sinal em frequências, passo inicial de muitos filtros e análises de som e imagem.",
+ "frase": "Transformação que mostra quais frequências existem em um sinal e com que força cada uma aparece.",
+ "explicacao": [
+  "Um sinal, como o som de um violão, é uma função do tempo. A transformada de Fourier reescreve esse sinal como soma de ondas senoidais, cada uma com frequência, amplitude e fase próprias. Em vez da forma no tempo, vê-se quais notas estão presentes e com que força.",
+  "A conta usa integrais. Multiplica-se o sinal por uma onda de cada frequência e mede-se quanto os dois combinam. Quando a combinação é forte, aquela frequência está no sinal. Em computador, usa-se a versão discreta, que trabalha com amostras.",
+  "A FFT, ou transformada rápida de Fourier, é o algoritmo que faz esse cálculo em tempo proporcional a N vezes log de N, em vez de N ao quadrado. Foi ela que tornou a análise de sinais prática. A transformada tem limite: mostra as frequências, mas não diz em que momento cada uma aparece. Por isso existem variantes de curta duração."
+ ],
+ "exemplo": "Um som gravado tem 1.024 amostras. A forma direta exige cerca de 1 milhão de multiplicações, que é 1.024 vezes 1.024. A FFT faz o mesmo com cerca de 10 mil, que é 1.024 vezes 10. Contagem aproximada, sem medição.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a transformada mostra quando cada frequência acontece. Ela perde a informação de tempo.",
+  "Achar que a FFT é outra transformada. Ela é um algoritmo rápido para a mesma transformada discreta."
+ ]
+}

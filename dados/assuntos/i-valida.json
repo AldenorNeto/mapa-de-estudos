@@ -1,0 +1,28 @@
+{
+ "id": "i-valida",
+ "nome": "Validação na borda",
+ "pai": "w-back",
+ "ordem": 2,
+ "lugar": "Backend recebe dados de fora. Validar na borda é a forma de o backend confiar só no que já passou pela checagem.",
+ "patente": 6,
+ "motivo": "Impede que um dado malformado chegue ao banco ou às regras do negócio sem que ninguém perceba.",
+ "frase": "Validação na borda é conferir os dados que chegam de fora, com um schema, antes de o sistema usá-los. Validar só no navegador não basta.",
+ "explicacao": [
+  "Dados que chegam de fora podem vir de um cliente modificado, de outro sistema ou de um arquivo editado à mão. O formulário no navegador ajuda o usuário, mas qualquer pessoa pode mandar uma requisição sem passar por ele.",
+  "O schema descreve a forma e os limites do dado: tipo, faixa e campos obrigatórios. Na entrada do serviço, o dado passa por esse schema uma vez. Se falhar, o pedido é recusado com um erro que diz qual campo está errado.",
+  "Depois dessa checagem, o resto do código pode confiar no dado. Repetir a conferência em todo lugar cria código duplicado e regras que divergem. Por isso o ponto de entrada é o lugar certo."
+ ],
+ "exemplo": "Um endpoint recebe POST /pedidos com quantidade igual a -3. O tipo é número, então o JavaScript não reclama. O schema exige inteiro positivo, e o serviço responde 400 dizendo que quantidade precisa ser maior que zero.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Confiar que o formulário do site já validou tudo. Qualquer requisição pode ser montada sem o formulário.",
+  "Validar só o tipo e esquecer a faixa. Um número negativo passa num campo do tipo número."
+ ]
+}

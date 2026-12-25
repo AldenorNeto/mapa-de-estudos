@@ -1,0 +1,24 @@
+{
+ "id": "s-escal",
+ "nome": "Escalonamento de privilégio",
+ "pai": "s-ataq",
+ "ordem": 9,
+ "lugar": "Ataques reúne formas de atacar por falhas de código, rede, pessoas e disponibilidade. Escalonamento de privilégio é o passo que aumenta o poder dentro do sistema depois que o acesso já existe.",
+ "patente": 5,
+ "motivo": "É o passo que transforma um acesso pequeno em controle maior, por isso um erro de permissão costuma pesar mais que a falha que deu entrada.",
+ "frase": "Escalonamento de privilégio é quando uma conta ganha mais acesso do que deveria ter, como agir como administrador ou ver dados de outro usuário.",
+ "explicacao": [
+  "Existem duas direções. No vertical, uma conta comum passa a ter funções de um papel superior, como as de administrador. No horizontal, a conta continua no mesmo nível, mas passa a acessar dados de outro usuário parecido com ela. Não é a mesma coisa que tomada de conta, em que a conta alheia é usada inteira.",
+  "A causa mais comum é uma checagem que falta ou está no lugar errado. O sistema confere se a pessoa está logada, mas não confere se ela pode fazer aquela ação naquele recurso. Esconder um botão na tela não basta, porque quem chama a rota direto contorna a tela.",
+  "A defesa fica no servidor: controle de acesso por papel ou atributo e checagem de dono em cada consulta. Testes automatizados que tentam acessar recursos de outra conta ajudam a achar essas falhas antes do uso real. Os testes reduzem o risco, mas não eliminam todos os casos."
+ ],
+ "exemplo": "Um app de pedidos mostra a cada cliente só os próprios pedidos, mas o servidor não confere o dono do pedido. Quando o cliente 1041 consulta um pedido do cliente 1042, o servidor responde com os dados dele. Esse é o caso horizontal. Se a mesma falha permitisse virar administrador, seria vertical.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ }
+}

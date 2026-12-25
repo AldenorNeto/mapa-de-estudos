@@ -1,0 +1,28 @@
+{
+ "id": "e-carga",
+ "nome": "Teste de carga",
+ "pai": "g-teste",
+ "ordem": 6,
+ "patente": 5,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   11,
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "Teste de carga trata de capacidade, por isso fica dentro de testes automatizados como um teste que mede limites, e não de funcionamento correto.",
+ "motivo": "Mostra em que carga o sistema começa a falhar, antes que o usuário descubra.",
+ "frase": "Teste de carga envia um volume controlado de requisições a um sistema para ver até onde ele aguenta antes de ficar lento ou falhar.",
+ "explicacao": [
+  "O teste começa com a carga esperada e sobe até o ponto em que o tempo de resposta piora. Esse ponto mostra a capacidade real. A medida principal é o p95 e o p99, porque a média esconde os casos lentos.",
+  "Para que p95 e p99 sejam confiáveis, o gerador de carga precisa enviar pedidos em ritmo fixo. Quando ele espera cada resposta antes de enviar o próximo, acontece a omissão coordenada, e os números parecem melhores do que são.",
+  "Por isso o teste de carga depende de duas escolhas: ritmo fixo de envio e percentis altos. Juntas, mostram a degradação de verdade."
+ ],
+ "exemplo": "Uma loja espera 300 pedidos por segundo no pico. O teste sobe até 600 e vê que o p99 passa de 1 s a partir de 450 pedidos por segundo. Esse número vira o limite conhecido, e a equipe decide escalar o banco antes da campanha.",
+ "erros": [
+  "Testar só a média de tempo de resposta.",
+  "Usar carga bem abaixo do pico real e concluir que o sistema aguenta."
+ ]
+}

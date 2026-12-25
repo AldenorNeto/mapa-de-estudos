@@ -1,0 +1,76 @@
+{
+ "id": "o-slo",
+ "nome": "SLI, SLO e SLA",
+ "pai": "metr",
+ "ordem": 2,
+ "patente": 7,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53,
+   65,
+   11
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "O SLI é a medida e o SLO é a meta sobre ela. Ficam dentro de métricas porque são números medidos ao longo do tempo, e o SLA é o contrato que usa esses números.",
+ "motivo": "Confundir medida, meta e contrato faz a equipe prometer ao cliente um número que nunca mediu.",
+ "frase": "SLI é a medida de um serviço, SLO é a meta sobre essa medida e SLA é o contrato que promete essa meta ao cliente.",
+ "explicacao": [
+  "O SLI, de Service Level Indicator, é um número que descreve o comportamento do serviço, como a fração de pedidos respondidos em até 400 ms. Ele vem da telemetria e só mostra o que aconteceu.",
+  "O SLO, de Service Level Objective, é a meta sobre esse SLI numa janela de tempo, por exemplo 99,5% no mês. Ele é interno: diz se a equipe cumpre o que decidiu. O que ele permite falhar é o error budget.",
+  "O SLA, de Service Level Agreement, é o contrato com o cliente, com consequências como crédito ou multa. Por isso costuma ser menos exigente que o SLO: a equipe quer margem antes de quebrar a promessa."
+ ],
+ "exemplo": {
+  "cena": "A loja mede o checkout: um pedido é bom quando responde em até 400 ms. Os números são inventados.",
+  "passos": [
+   "O SLI do mês mostra a fração de pedidos bons: 99,7%.",
+   "O SLO interno é 99,5%, então a equipe está dentro da meta e segue lançando.",
+   "Uma mudança deixa o checkout lento, e o SLI cai para 99,6%. A equipe investiga antes de perder a meta.",
+   "O SLA com o lojista é 99%. A folga entre 99,5% e 99% deu tempo de corrigir sem pagar crédito."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da medida ao contrato",
+   "passos": [
+    [
+     "dado",
+     "Telemetria",
+     "registra cada pedido"
+    ],
+    [
+     "passo",
+     "SLI",
+     "fração de pedidos em até 400 ms"
+    ],
+    [
+     "passo",
+     "SLO",
+     "meta interna de 99,5% no mês"
+    ],
+    [
+     "fim",
+     "SLA",
+     "contrato com o lojista: 99%"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que SLA e SLO são a mesma coisa. O SLO é interno, e o SLA é o que foi prometido ao cliente.",
+  "Chamar o SLI de meta. Meta é o SLO; o SLI é só a medida.",
+  "Dizer que o SLO garante a disponibilidade. Ele define o alvo e mostra se o alvo está sendo cumprido."
+ ],
+ "problema": "Uma loja virtual prometeu ao lojista parceiro que o checkout responde rápido 99% do tempo. Ninguém media isso, e a equipe só soube da quebra quando o lojista cobrou o crédito.",
+ "partes": {
+  "budget": "Transforma a folga do SLO em um saldo: quanto ainda pode falhar antes de parar as mudanças."
+ },
+ "comecar": "Escolha um caminho que o usuário sente, como fechar a compra. Meça a fração de pedidos bons por algumas semanas e só então fixe a meta, com uma folga antes do contrato.",
+ "desafio": {
+  "pergunta": "A equipe quer simplificar e usar 99% tanto no SLO quanto no SLA. O que ela perde?",
+  "resposta": "Perde a folga. Quando perceber que quebrou a própria meta, já terá quebrado o contrato e pode dever crédito ao cliente."
+ }
+}

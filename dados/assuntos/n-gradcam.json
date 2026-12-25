@@ -1,0 +1,27 @@
+{
+ "id": "n-gradcam",
+ "nome": "Grad-CAM",
+ "pai": "n-debug",
+ "ordem": 1,
+ "lugar": "Fica dentro de Diagnóstico da rede porque mostra onde a rede olhou, e ajuda a conferir se ela se apoia na pista certa da imagem.",
+ "patente": 2,
+ "motivo": "Mostra se a rede decidiu olhando para o objeto ou para um atalho do fundo da imagem.",
+ "frase": "Grad-CAM é uma técnica que mostra, sobre uma imagem, quais regiões mais pesaram na decisão de uma rede convolucional.",
+ "explicacao": [
+  "A rede dá uma nota para cada classe, por exemplo cachorro. Grad-CAM calcula, pelos gradientes, quanto cada canal do último mapa de ativações contribuiu para essa nota. Depois soma os canais com esses pesos e gera um mapa de calor sobre a imagem original.",
+  "O mapa é grosseiro, porque a última camada tem resolução baixa. Ele também não prova o raciocínio da rede. Mostra onde a rede olhou, e isso ajuda a achar atalhos, como um fundo que a rede usa para adivinhar a classe."
+ ],
+ "exemplo": "Um classificador diz vaca para uma foto. O mapa destaca o pasto e não o animal. É sinal de que a rede pode ter usado o pasto como pista. Vale testar com fotos de vacas em outros lugares.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Tomar o mapa como explicação completa do motivo da decisão.",
+  "Esquecer que o mapa tem resolução baixa, por isso a borda da região pode estar imprecisa."
+ ]
+}

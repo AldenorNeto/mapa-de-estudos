@@ -1,0 +1,28 @@
+{
+ "id": "n-quant",
+ "nome": "Quantização",
+ "pai": "n-compr",
+ "ordem": 2,
+ "lugar": "Fica dentro de Compressão de modelos porque também deixa o modelo menor. Diferente da destilação, não troca o modelo: mantém a mesma estrutura e só guarda os números com menos bits.",
+ "patente": 4,
+ "motivo": "Mostra como cortar a memória de um modelo mexendo só no formato dos números. Serve para saber quanto a memória pesa quando ela é o gargalo.",
+ "frase": "Quantização é guardar os pesos de um modelo com menos bits, para ocupar menos memória e fazer as contas mais rápido.",
+ "explicacao": [
+  "Cada peso de um modelo é um número guardado com muitas casas de precisão, em geral 32 bits. Quantizar é trocar esse formato por outro menor, como inteiros de 8 bits. O número fica mais grosseiro, mas ocupa menos espaço e as contas podem rodar em hardware mais simples.",
+  "Na prática, um fator de escala converte os valores para a faixa de inteiros e guarda a conversão de volta. Se o arredondamento for bem feito, a resposta muda pouco. Quanto menos bits, maior o risco de perder qualidade, principalmente em camadas sensíveis.",
+  "Quantização não é destilação, que treina outro modelo, nem a quantização de produto da busca vetorial. Pode ser feita depois do treino, sem treinar de novo, ou durante o treino, o que costuma preservar mais qualidade."
+ ],
+ "exemplo": "Um modelo hipotético tem 7 bilhões de pesos. Em 32 bits, ocupa 28 GB. Em 8 bits, ocupa 7 GB. Em 4 bits, ocupa 3,5 GB. São contas simples, não medição de nenhum modelo real.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que todo corte de bits sai de graça. Cada corte pode tirar qualidade, e quanto menos bits, mais é preciso medir a perda.",
+  "Confundir com a quantização de produto da busca vetorial, que é outra técnica com nome parecido."
+ ]
+}

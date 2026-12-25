@@ -1,0 +1,28 @@
+{
+ "id": "g-perf",
+ "nome": "Depuração de GPU",
+ "pai": "gpgpu",
+ "ordem": 5,
+ "lugar": "Fica dentro de Programação de GPU porque depurar e medir fazem parte de escrever o programa. Os irmãos explicam as APIs; este assunto mostra como ver o que elas fazem.",
+ "patente": 1,
+ "motivo": "Ajuda a achar o quadro que trava e a saber qual ferramenta usar para cada tipo de problema, em vez de chutar.",
+ "frase": "Conjunto de ferramentas para achar erros em código de GPU e medir onde o tempo de cada quadro está sendo gasto.",
+ "explicacao": [
+  "Erros de GPU são difíceis de ver, porque o código roda em outro chip. Camadas de validação, como a camada de validação do Vulkan, ficam entre a aplicação e o driver. Durante o desenvolvimento, elas apontam uso incorreto da API e erros de sincronização.",
+  "Para ver o que foi desenhado, usa-se um capturador de quadro, como o RenderDoc, que grava um quadro e deixa inspecionar cada comando. Os profilers do fabricante, como o Nsight e o Radeon GPU Profiler, mostram ocupação e gargalos.",
+  "Ao medir desempenho, o melhor número é o tempo de quadro, e não a média de FPS. Uma média boa pode esconder quadros longos, que aparecem como travadas para quem joga."
+ ],
+ "exemplo": "Um jogo tem média de 60 FPS, mas a cada dois segundos um quadro leva 120 ms. A média esconde a travada. Olhando o tempo de quadro, o time vê o pico e abre o capturador para achar o comando que o causa. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Confiar só na média de FPS para dizer que o jogo está fluido.",
+  "Deixar a camada de validação ligada em produção. Ela existe para o desenvolvimento e custa desempenho."
+ ]
+}

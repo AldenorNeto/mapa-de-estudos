@@ -1,0 +1,28 @@
+{
+ "id": "j-los",
+ "nome": "Linha de visão",
+ "pai": "m-jogos",
+ "ordem": 3,
+ "lugar": "Fica dentro de Desenvolvimento de jogos porque é o teste que a IA de um personagem usa para saber o que ele pode ver, em tempo real.",
+ "patente": 2,
+ "motivo": "Decide quem vê quem em jogos de stealth e de tiro, e um teste mal feito deixa o inimigo cego ou vendo através da parede.",
+ "frase": "Linha de visão é o teste que responde se um ponto enxerga outro, ou seja, se o segmento entre eles não bate em nenhum obstáculo.",
+ "explicacao": [
+  "O teste mais simples lança um raio do olho do personagem até o alvo. Se algum obstáculo for atingido antes do alvo, a visão está bloqueada. Essa resposta sim ou não serve para stealth, detecção e mira.",
+  "Testar contra toda a geometria é caro. O jogo descarta antes o que não importa: alvos fora do cone de visão, distantes demais ou que não se moveram. Estruturas como BVH e grades reduzem os obstáculos testados.",
+  "Há trade-off. Testar com frequência dá reação rápida, mas gasta processador. Testar pouco economiza, mas o inimigo pode perder um movimento rápido. Muitos jogos testam perto do jogador com frequência alta e longe com frequência baixa."
+ ],
+ "exemplo": "Um guarda a 20 metros do jogador, com uma parede de 3 metros entre eles. O raio bate na parede e o guarda não vê. Quando o jogador anda 2 metros para o lado, o raio passa e o guarda vê.",
+ "erros": [
+  "Achar que linha de visão é o mesmo que oclusão. A linha de visão é o teste; oclusão é o resultado dele.",
+  "Achar que só paredes bloqueiam. Móveis, árvores e o próprio terreno também contam."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   29
+  ],
+  "exemploDaIA": true
+ }
+}

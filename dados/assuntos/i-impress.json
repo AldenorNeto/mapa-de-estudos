@@ -1,0 +1,28 @@
+{
+ "id": "i-impress",
+ "nome": "Explicar um mal-entendido",
+ "pai": "i-polid",
+ "ordem": 2,
+ "lugar": "Fica dentro de Polidez porque explicar um mal-entendido é uma forma de falar sem impor nem acusar a outra pessoa, e isso é o centro da polidez.",
+ "patente": 4,
+ "motivo": "Sem essas frases, qualquer desencontro vira acusação direta, e a conversa em inglês fica mais dura do que a intenção de quem fala.",
+ "frase": "Frases para explicar que a intenção foi outra ou que você entendeu algo de um jeito, sem acusar a outra pessoa.",
+ "explicacao": [
+  "Quando alguém se sente ofendido, use I didn't mean to para dizer que não foi sua intenção. I didn't mean to sound rude quer dizer não quis soar grosseiro. Mean to vem sempre antes de um verbo.",
+  "Para dizer que tinha uma expectativa que pode estar errada, use I was under the impression that, que quer dizer eu tinha a impressão de que. Ela mostra que você acreditava em algo, sem culpar ninguém, e por isso serve para justificar uma surpresa.",
+  "Kind of é outra coisa: ela suaviza uma afirmação, como meio que, e não explica uma intenção ou uma impressão. Não troque uma pela outra."
+ ],
+ "exemplo": "Ana marcou a reunião para terça sem confirmar, e Bruno reclamou porque não podia nesse dia. Ana respondeu: 'I didn't mean to cause trouble. I was under the impression that Tuesday was fine.' Tradução: 'Não foi minha intenção causar problema. Eu tinha a impressão de que terça estava bom.'",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Escrever I didn't mean be rude. A forma certa é I didn't mean to be rude.",
+  "Dizer I was in the impression, calque de estava com a impressão. A forma certa é I was under the impression."
+ ]
+}

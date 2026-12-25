@@ -1,0 +1,32 @@
+{
+ "id": "b-intent",
+ "nome": "Locks de intenção",
+ "pai": "lock",
+ "ordem": 2,
+ "lugar": "Fica dentro de Locking porque é uma trava de aviso usada junto com as travas de linha, para os níveis de cima saberem do conflito.",
+ "patente": 2,
+ "motivo": "Explica por que um ALTER TABLE espera mesmo sem ninguém mexer na tabela inteira.",
+ "frase": "Trava de aviso que marca, no nível de cima, que alguma linha daquela tabela ou página está bloqueada.",
+ "explicacao": [
+  "Os bancos travam em níveis: a linha, a página, a tabela. Um pedido de trava na tabela inteira teria de conferir cada linha. A intenção é um aviso no nível de cima, que diz que há trava de escrita em alguma linha dali. Com esse aviso, o pedido de tabela sabe logo do conflito.",
+  "Os tipos principais são IS, para leitura em linhas, e IX, para escrita em linhas. Dois IX convivem, porque as linhas podem ser diferentes. Um IX não convive com uma trava de leitura da tabela inteira.",
+  "Se muitas linhas de uma transação viram trava, o banco pode trocar tudo por uma trava de tabela. Essa escalada transforma paralelismo em espera. Ela aparece quando um ALTER TABLE fica parado esperando transações abertas."
+ ],
+ "exemplo": "Uma transação atualiza o pedido 10 e outra lê o pedido 20, cada uma com sua trava de linha. Um ALTER TABLE que chega pede a tabela inteira e espera as duas terminarem.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   46
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a trava de intenção protege alguma linha: ela não protege nada, só avisa.",
+  "Esquecer que transação aberta por muito tempo segura as travas e atrasa o ALTER TABLE."
+ ],
+ "desafio": {
+  "pergunta": "Duas transações escrevem linhas diferentes da mesma tabela. Elas se bloqueiam?",
+  "resposta": "Não. Cada uma pega IX na tabela, que convive com outro IX, e trava só a sua linha."
+ }
+}

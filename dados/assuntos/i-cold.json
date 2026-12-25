@@ -1,0 +1,28 @@
+{
+ "id": "i-cold",
+ "nome": "Cold start",
+ "pai": "w-less",
+ "ordem": 2,
+ "lugar": "Serverless cria o ambiente sob demanda. O cold start é o custo que aparece quando esse ambiente ainda não existe no momento da chamada.",
+ "patente": 3,
+ "motivo": "Explica por que a primeira chamada de uma função sob demanda pode demorar mais que as seguintes.",
+ "frase": "Cold start é a demora extra da primeira execução de uma função sem servidor, quando a plataforma precisa criar o ambiente antes de rodar o código.",
+ "explicacao": [
+  "Em serverless, a plataforma cria o ambiente de execução quando a função é chamada. Se não existe nenhuma instância pronta, ela sobe o runtime, carrega o código e só então executa. Esse tempo extra é o cold start.",
+  "Quando já existe uma instância pronta, a chamada reaproveita o ambiente e começa mais rápido. Esse é o warm start. Em muitas plataformas o ambiente não é destruído no fim da chamada: fica congelado e pode ser reaproveitado, por um tempo que não é garantido.",
+  "Por isso, o que roda fora da função principal, como carregar configuração ou abrir conexão, acontece só uma vez por instância. Já um estado guardado em variável global não é confiável, porque a próxima chamada pode cair em outro ambiente."
+ ],
+ "exemplo": "Uma função de relatório fica 10 minutos sem receber chamadas. A próxima leva 2 segundos a mais, porque a plataforma criou um novo ambiente. As chamadas seguidas depois disso levam 150 milissegundos. Os números são inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   70
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que cold start é o mesmo que gatilho agendado. O cron dispara a função, e o cold start é o custo de criar o ambiente para ela.",
+  "Tratar cold start como defeito que sempre some. A reutilização reduz o efeito, mas não o elimina."
+ ]
+}

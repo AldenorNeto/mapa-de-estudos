@@ -1,0 +1,27 @@
+{
+ "id": "n-rms",
+ "nome": "RMSProp e AdaGrad",
+ "pai": "n-otim",
+ "ordem": 4,
+ "lugar": "Fica dentro de Otimizadores porque dá a cada peso um passo próprio, algo que o gradiente descendente simples não faz.",
+ "patente": 2,
+ "motivo": "Explica a ideia de adaptar o passo por parâmetro, que aparece em vários otimizadores da mesma família.",
+ "frase": "RMSProp e AdaGrad são otimizadores que dão a cada peso um tamanho de passo próprio, conforme o histórico dos seus gradientes.",
+ "explicacao": [
+  "No gradiente descendente comum, todos os pesos andam com o mesmo tamanho de passo. Se um peso recebe gradientes grandes e outro quase nada, o primeiro pode oscilar enquanto o segundo quase não se move. Esses dois métodos tratam isso medindo a magnitude dos gradientes passados de cada peso e dividindo o passo por ela.",
+  "A diferença está na memória. AdaGrad soma os quadrados de todos os gradientes desde o início. Com o tempo essa soma cresce e o passo encolhe, às vezes demais. RMSProp usa uma média móvel, que esquece o passado antigo, então o passo não encolhe para sempre."
+ ],
+ "exemplo": "Dois pesos. O peso A recebe gradiente perto de 10 a cada passo. O peso B recebe perto de 0,01. Com passo fixo de 0,1, o peso A anda 1 e o peso B anda 0,001. Com RMSProp, os dois passos ficam perto de 0,1. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que AdaGrad e RMSProp são a mesma coisa. A diferença está em como a memória dos gradientes é guardada.",
+  "Esperar que o passo adaptado dispense escolher a taxa de aprendizado inicial."
+ ]
+}

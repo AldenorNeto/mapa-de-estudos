@@ -1,0 +1,29 @@
+{
+ "id": "n-temporal",
+ "nome": "Séries temporais",
+ "pai": "neu",
+ "ordem": 9,
+ "lugar": "Fica dentro de Aprendizado de máquina porque é um tipo de dado que muda a forma de treinar e testar, não um modelo em si.",
+ "patente": 4,
+ "motivo": "Mostra que, em dados ordenados no tempo, a ordem entra no treino e no teste. Sem isso a nota fica enganosa.",
+ "frase": "Dados medidos em ordem no tempo, em que o valor de hoje depende dos anteriores, como vendas por dia ou temperatura por hora.",
+ "explicacao": [
+  "Uma série temporal tem tendência, como o crescimento das vendas ao longo dos anos, e sazonalidade, como o pico de vendas em dezembro. Esses padrões se repetem no tempo, e o modelo precisa usá-los para prever o que vem depois.",
+  "Por isso a ordem importa. Embaralhar os dados mistura o futuro com o passado e dá uma nota de teste enganosa. O correto é treinar com o período mais antigo e testar com o mais recente.",
+  "Modelos clássicos, como ARIMA e Holt-Winters, funcionam bem quando o padrão é claro. Também se usam árvores com atrasos e janelas móveis. Nada disso dispensa conferir se o padrão de ontem ainda vale hoje, e é aí que entra o drift."
+ ],
+ "exemplo": "Uma padaria tem vendas diárias de três anos. Treina-se com os dados até setembro do último ano e testa-se com outubro e novembro, sem misturar. Aprovado no teste, o modelo prevê dezembro e acompanha o pico de fim de ano, que já apareceu nos anos anteriores. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Embaralhar treino e teste como se os dados não tivessem ordem.",
+  "Usar a média de todo o histórico quando a tendência já mudou."
+ ]
+}

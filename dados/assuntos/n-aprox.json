@@ -1,0 +1,28 @@
+{
+ "id": "n-aprox",
+ "nome": "Aproximação da função de valor",
+ "pai": "n-fval",
+ "ordem": 3,
+ "lugar": "Fica dentro de Função de valor porque é a forma de representar o valor quando a tabela não serve. Os irmãos dizem como aprender o valor; este diz como representá-lo.",
+ "patente": 3,
+ "motivo": "Sem essa aproximação, o aprendizado por valor fica preso a problemas pequenos, com poucos estados.",
+ "frase": "Aproximação da função de valor é representar V(s) com um modelo que generaliza, em vez de guardar um número para cada estado.",
+ "explicacao": [
+  "Quando há muitos estados, ou eles são contínuos, uma tabela não cabe na memória. Então o valor passa a ser calculado por uma função com parâmetros. Pode ser uma soma ponderada de features, uma rede neural, uma árvore que divide o espaço em regiões ou um kernel que compara estados parecidos.",
+  "Com essa forma, estados parecidos tendem a receber valores parecidos, e o modelo generaliza. Mas a generalização tem um preço: um erro numa região pode afetar outras. Também não há garantia de convergência quando se combinam função aproximada, bootstrap e dados fora da política. Essa combinação é chamada de tríade letal.",
+  "Na tabela, cada estado tem seu número e não há erro de generalização. Na aproximação, há menos parâmetros, mas o erro passa a ser compartilhado."
+ ],
+ "exemplo": "Um robô tem 1000 posições possíveis num corredor. Uma tabela guarda 1000 números. Uma aproximação linear usa 3 pesos: um para a distância ao carregador, um para o nível da bateria e um termo fixo. Com esses pesos, o robô estima o valor de qualquer posição. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   37
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que aproximar é sempre melhor que tabela. Quando a tabela cabe, ela é exata e não generaliza mal.",
+  "Achar que estados próximos sempre têm valores próximos. Isso depende das features ou da rede escolhida."
+ ]
+}

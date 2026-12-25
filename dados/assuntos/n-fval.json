@@ -1,0 +1,29 @@
+{
+ "id": "n-fval",
+ "nome": "Função de valor",
+ "pai": "n-valor",
+ "ordem": 2,
+ "lugar": "Fica dentro de Baseados em valor porque define o que esses métodos estimam. Os outros assuntos desse grupo usam essa estimativa para escolher ações.",
+ "patente": 4,
+ "motivo": "Muitos métodos de aprendizado por reforço usam uma estimativa de valor, e ela é a base para comparar estados.",
+ "frase": "Função de valor diz quanto vale estar em cada estado, isto é, quanta recompensa futura se espera a partir dele.",
+ "explicacao": [
+  "Em aprendizado por reforço, a recompensa nem sempre aparece logo. Um estado pode levar a boas recompensas só depois de vários passos. A função V(s) resume isso em um número por estado. Com ela, o agente sabe se estar num lugar é bom ou ruim, sem esperar o fim.",
+  "Há três formas de guardar essa função. Pode ser uma tabela, com um número escrito para cada estado. Pode ser uma soma ponderada de features. Ou pode ser uma rede neural, que calcula o valor a cada consulta. As duas últimas generalizam, mas erram quando as features ou a rede são mal escolhidas.",
+  "Para calcular o valor há dois caminhos: a diferença temporal, que aprende com a experiência, e a iteração de valor, que varre os estados e exige o modelo do ambiente. A aproximação trata de outra parte: como representar o valor quando a tabela não cabe."
+ ],
+ "exemplo": "Um robô de entrega anda por 3 corredores. Estar perto do carregador tem valor alto, porque a bateria dura mais. Estar longe tem valor baixo. A função de valor guarda esses números, e o robô escolhe a ação que leva ao estado de maior valor. Números inventados para ilustrar.",
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   37,
+   20,
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o valor é uma propriedade fixa do estado. Ele depende da política, da dinâmica e da representação escolhida.",
+  "Confundir valor com recompensa imediata. O valor soma o que se espera depois."
+ ]
+}

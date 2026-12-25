@@ -1,0 +1,28 @@
+{
+ "id": "m-huff",
+ "nome": "Codificação de Huffman",
+ "pai": "m-entro",
+ "ordem": 2,
+ "lugar": "Fica dentro de entropia porque é a forma prática de se aproximar do limite que a entropia define. Trata de codificação, enquanto a KL compara duas distribuições.",
+ "patente": 2,
+ "motivo": "Mostra como transformar frequências em códigos curtos para o que aparece mais, sem perda de informação.",
+ "frase": "Método que cria um código binário em que os símbolos mais comuns recebem códigos mais curtos, sem ambiguidade na leitura.",
+ "explicacao": [
+  "Huffman parte da frequência de cada símbolo. Junta sempre os dois símbolos menos prováveis num nó só, até sobrar uma árvore. Lendo a árvore da raiz até cada folha, a sequência de zeros e uns vira o código do símbolo.",
+  "O resultado é um código de prefixo: nenhum código é início de outro, então a sequência de bits se decodifica sem separador. Entre os códigos que tratam cada símbolo separadamente, nenhum tem média de bits por símbolo menor.",
+  "Não dá para ficar abaixo da entropia, que é o limite de Shannon para compressão sem perda. Huffman chega perto, e só fica exatamente no limite quando as probabilidades são potências de 1/2. Para se aproximar mais, codificam-se blocos de símbolos."
+ ],
+ "exemplo": "Uma fonte emite A com 50%, B com 25%, C com 12,5% e D com 12,5%. Huffman dá A = 0, B = 10, C = 110 e D = 111. Em média, cada símbolo usa 1,75 bit, igual à entropia da fonte, que também é 1,75 bit. Conta feita com as probabilidades do próprio exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que Huffman sempre atinge a entropia. Isso só acontece com probabilidades que são potências de 1/2.",
+  "Confundir com a compressão de arquivos inteiros. Huffman trabalha símbolo por símbolo, com a tabela de frequências."
+ ]
+}

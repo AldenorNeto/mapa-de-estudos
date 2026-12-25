@@ -1,0 +1,28 @@
+{
+ "id": "i-overs",
+ "nome": "Oversee e audit",
+ "pai": "i-track",
+ "ordem": 1,
+ "lugar": "Fica dentro de Track porque costuma ser confundido com ele: track é acompanhar, e estes dois são supervisionar e verificar formalmente.",
+ "patente": 3,
+ "motivo": "Evita trocar supervisionar por auditar em relatório, o que muda quem responde e quando a checagem acontece.",
+ "frase": "Oversee e audit são verbos de controle: oversee é supervisionar com responsabilidade, e audit é verificar algo de forma formal.",
+ "explicacao": [
+  "Oversee quer dizer supervisionar, com responsabilidade de coordenar. The manager will oversee the onboarding process quer dizer o gerente vai supervisionar o processo de integração. O foco é quem responde pelo resultado.",
+  "Audit quer dizer auditar, uma checagem formal, muitas vezes de conformidade e feita depois. We will audit the logs next week for compliance quer dizer vamos auditar os registros na semana que vem, por conformidade.",
+  "Em contraste, track é acompanhar itens ou status, e monitor é observar métricas em tempo real. Se o foco é um sistema em tempo real, use monitor. Se é um item que você acompanha, use track."
+ ],
+ "exemplo": "Um gerente avisa a equipe: 'The manager will oversee the onboarding process.' Tradução: 'O gerente vai supervisionar o processo de integração.' Depois, a equipe fala: 'We will audit the logs next week.' Tradução: 'Vamos auditar os registros na semana que vem.'",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Traduzir oversee como ver de longe. O sentido é supervisionar, com responsabilidade pelo resultado.",
+  "Usar audit para qualquer acompanhamento. Audit é checagem formal, não uma olhada no dia a dia."
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "id": "b-feat",
+ "nome": "Feature store",
+ "pai": "analise",
+ "ordem": 5,
+ "lugar": "Fica dentro de Repositórios analíticos porque guarda dados já calculados, separados do banco da aplicação, para uso de modelos.",
+ "patente": 3,
+ "motivo": "Mostra por que um modelo que acerta no teste pode errar em produção: a conta mudou entre o treino e o uso.",
+ "frase": "Repositório de features, que são variáveis calculadas a partir dos dados, guardadas para o modelo usar no treino e na produção.",
+ "explicacao": [
+  "Feature é uma variável que o modelo usa, como o total de compras dos últimos 30 dias. Sem um lugar comum, o time calcula a mesma coisa de um jeito para treinar e de outro jeito quando o modelo responde ao usuário.",
+  "Essa diferença se chama training/serving skew. O modelo aprende com um número e, na produção, recebe outro. A feature store calcula a regra uma vez e serve a mesma conta nos dois lados, com versão e contrato de schema.",
+  "Ela também precisa responder rápido na produção. Por isso, muitas usam uma camada rápida para o uso online e um armazenamento histórico para o treino."
+ ],
+ "exemplo": "Um modelo de crédito usa 'compras nos últimos 30 dias'. No treino, a regra soma só pedidos pagos. Na produção, um script soma também os cancelados. O modelo recebe um número diferente do que aprendeu.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que feature store é só um banco: o que importa é a mesma regra nos dois lados, com versão.",
+  "Calcular a feature no treino com uma consulta e na produção com outra, sem perceber."
+ ],
+ "desafio": {
+  "pergunta": "Se a regra 'compras nos últimos 30 dias' virar 60 dias, o que precisa acontecer com as versões?",
+  "resposta": "A feature ganha nova versão, o modelo é treinado de novo com ela, e a versão antiga continua disponível até a troca."
+ }
+}

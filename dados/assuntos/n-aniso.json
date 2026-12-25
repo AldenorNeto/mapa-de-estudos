@@ -1,0 +1,28 @@
+{
+ "id": "n-aniso",
+ "nome": "Colapso de embeddings",
+ "pai": "l-emb",
+ "ordem": 1,
+ "lugar": "Fica dentro de Embedding porque é um defeito da forma como os vetores de embedding se distribuem no espaço.",
+ "patente": 2,
+ "motivo": "Mostra por que uma similaridade alta não significa, sozinha, que dois itens são parecidos.",
+ "frase": "Colapso de embeddings é quando os vetores de um modelo se concentram em poucas direções, e quase tudo parece parecido.",
+ "explicacao": [
+  "Um embedding transforma um texto ou uma imagem em um vetor com muitos números, por exemplo 768. A distância entre vetores mede se dois itens são parecidos. Quando o modelo colapsa, os vetores se espremem numa faixa estreita do espaço. Então a similaridade do cosseno fica alta até para itens sem relação.",
+  "Esse fenômeno se chama anisotropia. Algumas direções concentram quase toda a variância, e os dados ocupam uma dimensão intrínseca bem menor que a nominal. Olhar os autovalores da matriz de covariância ajuda a ver isso: se poucos autovalores dominam, o espaço está colapsado.",
+  "Na prática, a busca por vizinhos perde utilidade, porque tudo fica parecido com tudo. Antes de mudar o índice de busca, vale olhar a distribuição dos vetores."
+ ],
+ "exemplo": "Um modelo gera vetores de 768 números para frases. Ao comparar pares de frases sem relação, a similaridade do cosseno sai perto de 0,85 quase sempre. Um sistema de busca então recomenda qualquer coisa. Número inventado para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que similaridade alta de 0,85 é sempre boa. Se ela aparece para qualquer par, o espaço pode estar colapsado.",
+  "Confundir com a maldição da dimensionalidade. Essa é a dificuldade geral de alta dimensão; o colapso é um problema de distribuição dos vetores."
+ ]
+}

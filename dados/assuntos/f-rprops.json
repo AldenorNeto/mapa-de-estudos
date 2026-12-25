@@ -1,0 +1,28 @@
+{
+ "id": "f-rprops",
+ "nome": "Render props",
+ "pai": "f-react",
+ "ordem": 2,
+ "lugar": "Fica dentro de React porque é um padrão para compartilhar lógica entre componentes. React Native não tem relação com ele; usa só o mesmo modelo de componentes.",
+ "patente": 2,
+ "motivo": "Explica por que muito código antigo de React passa uma função como children, algo que os hooks substituíram em grande parte.",
+ "frase": "Padrão em React em que um componente recebe uma função como prop e chama essa função para decidir o que desenhar.",
+ "explicacao": [
+  "Um componente de lógica, por exemplo um que acompanha a posição do mouse, guarda o estado e não sabe como desenhar nada. Em vez de desenhar, ele chama a função recebida por prop, que decide a tela, e passa os dados para ela.",
+  "Assim, o mesmo comportamento serve a telas diferentes. A função costuma ir como children ou como uma prop de nome livre, como render. Quem usa o componente escreve a tela dentro dessa função.",
+  "Hoje, hooks customizados cobrem a maioria desses casos, com menos aninhamento de componentes. Mesmo assim, render props ainda aparecem em código antigo e em bibliotecas que expõem componentes com lógica pronta."
+ ],
+ "exemplo": "Um componente Rastreador guarda a posição do mouse e chama props.render(x, y). Uma tela mostra o número; outra desenha um quadrado que segue o cursor. A lógica é a mesma, e só muda a função passada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   23
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Criar render prop quando um hook customizado resolve melhor, com menos aninhamento.",
+  "Achar que children e render prop são coisas diferentes. children é só uma prop com nome especial, que aqui recebe uma função."
+ ]
+}

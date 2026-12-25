@@ -1,0 +1,27 @@
+{
+ "id": "n-uat",
+ "nome": "Teorema da aproximação universal",
+ "pai": "n-rede",
+ "ordem": 5,
+ "lugar": "Fica dentro de Redes neurais porque mostra o que uma rede de uma camada já consegue representar. É um resultado sobre capacidade, e a camada e os neurônios são o que o teorema usa.",
+ "patente": 2,
+ "motivo": "Separa poder representar de conseguir aprender, que é a dúvida central de quem usa uma rede. Lembra que existir uma boa solução não garante achá-la.",
+ "frase": "Diz que uma rede com uma camada escondida pode imitar qualquer função contínua, numa faixa limitada de entradas, com a precisão que se quiser, se tiver neurônios suficientes.",
+ "explicacao": [
+  "É um resultado de existência. Ele garante que a rede pode representar a função, mas não diz como achar os pesos, quantos neurônios seriam precisos nem se a rede vai generalizar para dados novos.",
+  "Por isso não basta ter uma rede grande. Ela ainda precisa ser treinada, e o treino pode não encontrar uma boa solução."
+ ],
+ "exemplo": "Uma curva de temperatura ao longo do dia pode ser imitada por uma rede de uma camada escondida. O teorema garante que existe uma escolha de pesos, mas não diz quantos neurônios seriam precisos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   36
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o teorema garante aprendizagem. Ele só diz que a representação existe.",
+  "Achar que rede grande generaliza sozinha. Generalização é outra questão, sem garantia do teorema."
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "a-prob",
+ "nome": "Estruturas probabilísticas",
+ "pai": "alg",
+ "ordem": 5,
+ "lugar": "Fica dentro de Algoritmos porque trata de custo, isto é, quanto espaço um cálculo exige. Aqui a economia de espaço vem de aceitar um erro controlado.",
+ "patente": 4,
+ "motivo": "Mostra quando trocar exatidão por memória vale a pena numa escala grande.",
+ "frase": "Estruturas probabilísticas guardam um resumo pequeno dos dados, e em troca dão respostas aproximadas, com erro conhecido.",
+ "explicacao": [
+  "Essas estruturas trocam exatidão por pouca memória. A ideia é guardar um resumo do que chegou, e não a lista completa. Como o resumo tem tamanho fixo, ele não cresce com o número de eventos. A resposta pode vir um pouco errada, e cada estrutura erra de um jeito próprio.",
+  "Há três perguntas comuns. Existência: já vi este item? Cardinalidade: quantos itens distintos vi? Frequência: quantas vezes vi este item? O Bloom filter responde a existência, o HyperLogLog a cardinalidade e o Count-Min Sketch a frequência.",
+  "Nenhuma delas dá a resposta exata, e isso precisa estar claro para quem usa. O Bloom filter pode dizer sim para quem não está na lista. O Count-Min Sketch pode dar um número maior que o real. Por isso decisões que não podem errar pedem uma conferência extra."
+ ],
+ "exemplo": {
+  "cena": "Uma loja online recebe 50 milhões de cliques por dia. Ela quer três respostas rápidas: quantos clientes distintos entraram, quantas vezes cada produto foi visto e se um cliente está na lista de bloqueio.",
+  "passos": [
+   "Cada clique chega ao servidor, que atualiza três estruturas pequenas, em vez de gravar tudo.",
+   "O HyperLogLog atualiza seus registradores com o código de cada cliente. No fim do dia, estima 2 milhões de clientes distintos.",
+   "O Count-Min Sketch soma 1 nas células de cada produto visto. Para saber quantas vezes um produto apareceu, pega-se o menor valor entre essas células.",
+   "Quando chega um pedido de bloqueio, o Bloom filter responde. Se disser não, o cliente certamente não está na lista. Se disser sim, a equipe confere a lista completa."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um site recebe milhões de cliques por dia e precisa responder em tempo real: quantos clientes distintos entraram, quantas vezes cada produto foi visto e se um cliente está numa lista. Guardar tudo estoura a memória, e consultar o disco a cada clique fica lento.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Guardar tudo ou aproximar, com 50 milhões de cliques",
+   "colunas": [
+    [
+     "Guardar tudo",
+     [
+      "Cada clique vira uma linha no banco",
+      "Memória cresce com os cliques",
+      "Resposta exata"
+     ]
+    ],
+    [
+     "Estrutura probabilística",
+     [
+      "Poucos kilobytes por pergunta",
+      "Erro pequeno, conhecido",
+      "Resposta rápida"
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "a-bloom": "Responde se um item já foi visto, sem nunca dar falso não.",
+  "a-hll": "Estima quantos itens distintos chegaram, com memória quase fixa.",
+  "a-cms": "Estima quantas vezes um item apareceu, nunca abaixo do real."
+ },
+ "erros": [
+  "Achar que essas estruturas dão a resposta exata. Elas dão uma aproximação com erro conhecido.",
+  "Usar um Bloom filter para contar. Ele responde sim ou não, e não quantas vezes."
+ ],
+ "comecar": "Escolha a pergunta antes da estrutura: existência, distintos ou frequência. Depois veja quanto erro é aceitável para aquele caso.",
+ "desafio": {
+  "pergunta": "A loja quer contar clientes distintos de hoje, mas também precisa de cada compra registrada para o fiscal. Qual estrutura serve para a contagem, e ela substitui o registro?",
+  "resposta": "O HyperLogLog serve para contar distintos. Ele não substitui o registro, porque não guarda nada individual. O registro das compras continua num banco comum."
+ },
+ "padrao": true
+}

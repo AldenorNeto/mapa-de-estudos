@@ -1,0 +1,28 @@
+{
+ "id": "s-bloco",
+ "nome": "Cifra de bloco e de fluxo",
+ "pai": "s-sim",
+ "ordem": 2,
+ "lugar": "Fica dentro de Simétrica porque são duas formas de cifrar com a mesma chave. A escolha muda velocidade e modo de uso, mas a chave continua sendo única.",
+ "patente": 2,
+ "motivo": "Sem saber a diferença, é fácil escolher o modo ECB sem perceber que ele deixa padrões do texto à vista.",
+ "frase": "Cifra de bloco cifra o dado em pedaços de tamanho fixo, e cifra de fluxo gera uma sequência contínua de bytes que se combina com o texto.",
+ "explicacao": [
+  "A cifra de bloco, como o AES, trabalha com blocos de 128 bits. Uma mensagem longa é dividida e cada bloco passa pela cifra. Por isso ela precisa de um modo de uso, como CBC, CTR ou GCM. O GCM também autentica.",
+  "A cifra de fluxo, como o ChaCha20, gera bytes à medida que o texto chega, sem esperar a mensagem inteira. Isso ajuda em dados que chegam aos poucos.",
+  "O modo ECB é inseguro porque blocos iguais geram saídas iguais. Em protocolos novos, usa-se GCM ou ChaCha20-Poly1305. O 3DES é lento e não é recomendado para uso novo."
+ ],
+ "exemplo": "Um arquivo de 1 MB, dividido em blocos de 16 bytes, dá 65.536 blocos para o AES cifrar. Já o ChaCha20 gera bytes conforme o arquivo chega, sem esperar o fim.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Usar ECB porque é o modo mais simples. Blocos iguais viram saídas iguais e o padrão aparece.",
+  "Achar que cifra de fluxo dispensa nonce. Chave e nonce precisam ser únicos em cada uso."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "b-rr",
+ "nome": "Repeatable read",
+ "pai": "isol",
+ "ordem": 5,
+ "lugar": "Fica dentro de Níveis de isolamento porque é um dos quatro níveis que dizem quais anomalias o banco se compromete a evitar.",
+ "patente": 5,
+ "motivo": "Mostra que o mesmo nome pode prometer coisas diferentes em cada banco, o que pesa na hora de escolher o nível.",
+ "frase": "Nível de isolamento em que tudo o que a transação leu continua igual até o fim dela, mesmo com outras transações gravando.",
+ "explicacao": [
+  "Read committed só garante que não se lê dado não confirmado. Se a transação lê o mesmo saldo duas vezes, pode ver valores diferentes, porque outra transação confirmou no meio. Repeatable read elimina essa leitura não repetível: o que foi lido precisa voltar igual.",
+  "O padrão clássico ainda deixa uma brecha, que é a linha nova. Se a consulta pega pedidos com total acima de 1000, uma transação concorrente pode inserir um pedido de 2000, e ele aparece na segunda leitura. Isso é o phantom read, e no modelo clássico só o serializable impede esse caso.",
+  "Mas os bancos variam. No PostgreSQL, o repeatable read usa snapshot: a transação inteira vê uma foto fixa, e nas leituras comuns o phantom read não aparece. Por isso, vale ler a documentação do banco em uso."
+ ],
+ "exemplo": "A transação T1 lê o saldo da conta: 100. Outra transação deposita 50 e confirma. Se T1 ler de novo no repeatable read, continua vendo 100. No read committed, pode ver 150.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que repeatable read impede qualquer mudança: ele protege o que foi lido, não o que a consulta ainda vai encontrar.",
+  "Esperar o mesmo comportamento em todos os bancos. O nome é igual, mas a garantia muda."
+ ]
+}

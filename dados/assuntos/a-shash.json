@@ -1,0 +1,29 @@
+{
+ "id": "a-shash",
+ "nome": "Spatial hashing",
+ "pai": "m-espaco",
+ "ordem": 5,
+ "lugar": "Fica dentro de Geometria computacional porque é uma forma de responder quem está perto de quem, sem comparar cada par de objetos.",
+ "patente": 2,
+ "motivo": "Permite achar vizinhos de muitos objetos pequenos e espalhados, caso comum de partículas e personagens de um jogo.",
+ "frase": "Spatial hashing divide o espaço em células de tamanho fixo e guarda cada objeto numa tabela hash pela célula onde ele está.",
+ "explicacao": [
+  "Para achar vizinhos, o programa não compara um objeto com todos os outros. Cada objeto recebe uma chave calculada pela sua posição, que aponta para a célula da grade. A tabela hash liga a chave à lista de objetos dessa célula.",
+  "Para perguntar quem está perto, basta olhar a própria célula e as vizinhas. Se os objetos se espalham bem, cada célula tem poucos deles e a busca fica rápida, sem crescer com o total.",
+  "O tamanho da célula é o ponto delicado. Grande demais, e cada célula guarda muitos objetos. Pequena demais, e um objeto grande ocupa muitas células. A escolha depende do tamanho típico dos objetos."
+ ],
+ "exemplo": "Um jogo tem 10.000 partículas e células de 1 metro, numa área de 100 por 100 metros. Em média cada célula tem 1 partícula. Para uma partícula, o programa confere 9 células, cerca de 9 partículas, em vez das 10.000.",
+ "erros": [
+  "Achar que a tabela hash guarda todas as células, mesmo as vazias. Ela só guarda as que têm objetos.",
+  "Achar que um tamanho de célula serve para qualquer objeto. Ele precisa combinar com o tamanho típico dos objetos."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7,
+   29
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "id": "b-pess",
+ "nome": "Controle pessimista",
+ "pai": "lock",
+ "ordem": 1,
+ "lugar": "Fica dentro de Locking porque é uma forma de bloquear o dado antes da decisão, e não depois dela.",
+ "patente": 5,
+ "motivo": "Mostra quando não vale a pena travar antes: se o conflito é raro, a trava é custo sem ganho.",
+ "frase": "Bloquear o registro antes de decidir com base nele, para que outra transação espere e não altere o dado no meio do caminho.",
+ "explicacao": [
+  "Com SELECT ... FOR UPDATE, a transação trava as linhas que lê. Outra transação que tentar o mesmo FOR UPDATE espera. Quando a primeira confirma, a segunda vê o estado novo e decide de novo.",
+  "A ideia é: conflito pode acontecer, então bloqueia antes. É o oposto do controle otimista, que trabalha sem trava e verifica no final se alguém mudou o dado, geralmente com uma coluna de versão.",
+  "O preço é a espera, que cresce se a transação ficar aberta por muito tempo. Para escolher entre os dois, olhe a taxa de conflito: se ela é alta, a trava pessimista faz sentido."
+ ],
+ "exemplo": "Há dois médicos de plantão, os dois pedem para sair, e o hospital precisa de pelo menos um. Ambos os pedidos leem a lista com FOR UPDATE. O primeiro vê dois médicos e tira um. O segundo espera, lê de novo, vê só um e é recusado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Usar FOR UPDATE em transação longa: as outras esperam, e o sistema trava na prática.",
+  "Achar que a trava protege o dado depois do commit: ela vale só enquanto a transação está aberta."
+ ],
+ "desafio": {
+  "pergunta": "Se só 1 em cada 10 pedidos conflita, a escolha deve ser pessimista ou otimista?",
+  "resposta": "Otimista, porque 9 de 10 passam sem espera. Com conflito alto, a espera da trava pessimista compensa."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "g-simt",
+ "nome": "SIMT",
+ "pai": "w-gpu",
+ "ordem": 1,
+ "lugar": "Fica dentro de GPU porque descreve como o chip organiza a execução, e não uma API. Explica por que a GPU exige trabalho parecido em todas as threads.",
+ "patente": 2,
+ "motivo": "Explica por que um if dentro de um grupo de threads pode deixar a GPU mais lenta, algo que o código não mostra à primeira vista.",
+ "frase": "Forma de execução da GPU em que um grupo de threads roda a mesma instrução ao mesmo tempo, cada uma sobre os próprios dados.",
+ "explicacao": [
+  "A GPU reúne muitas unidades de execução. Elas não funcionam uma a uma: as threads são agrupadas, e cada grupo executa a mesma instrução no mesmo passo. Na NVIDIA o grupo se chama warp e tem 32 threads. Na AMD, wavefront, com 32 ou 64.",
+  "Se um ramo do código manda parte do grupo por um caminho e o resto por outro, o hardware executa um caminho de cada vez. As threads que não seguem pelo caminho atual esperam. Isso se chama divergência, e custa tempo.",
+  "Por isso a GPU ganha em trabalho regular, em que todas as threads fazem a mesma conta sobre dados diferentes. Em lógica cheia de desvios e passos dependentes, a CPU costuma ser melhor."
+ ],
+ "exemplo": "Num filtro que escurece pixels acima de um limite, cada grupo de 32 pixels roda os dois ramos se houver pixels dos dois lados do limite. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que cada thread da GPU é independente das outras do grupo. Dentro do grupo, elas andam juntas.",
+  "Achar que divergência é sempre grave. Ela pesa mais quando os caminhos são longos e os grupos se dividem muito."
+ ]
+}

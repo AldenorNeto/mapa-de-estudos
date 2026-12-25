@@ -1,0 +1,27 @@
+{
+ "id": "m-hamm",
+ "nome": "Distância de Hamming",
+ "pai": "m-disc",
+ "ordem": 3,
+ "lugar": "Fica em Matemática discreta porque trata de sequências de símbolos separados e contáveis. Usa contagem de posições, mas não é combinatória nem teoria de grafos.",
+ "patente": 1,
+ "motivo": "Conta quantas posições diferem entre duas sequências de bits. Serve para detectar erro de transmissão e comparar códigos.",
+ "frase": "Distância de Hamming é o número de posições em que duas sequências de mesmo tamanho têm símbolos diferentes.",
+ "explicacao": [
+  "Pegue duas sequências do mesmo tamanho, como 1011 e 1001. Compare posição por posição. Na terceira, um tem 1 e o outro tem 0. Só essa posição difere, então a distância é 1.",
+  "A conta só vale entre duas sequências do mesmo tamanho. Para comparar um par curto com um par longo, divide-se a distância pelo tamanho. Assim a distância fica entre 0 e 1. Quanto maior o valor, mais as sequências se afastam."
+ ],
+ "exemplo": "Dois blocos de 8 bits: 10110010 e 10100011. Eles diferem nas posições 4 e 8. A distância é 2, e normalizada fica 2 em 8, ou 0,25.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   25
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a distância mede o quanto dois valores são parecidos. Ela só conta posições diferentes.",
+  "Aplicar a duas sequências de tamanhos diferentes. Para esse caso existe a distância de Levenshtein."
+ ]
+}

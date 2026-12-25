@@ -1,0 +1,32 @@
+{
+ "id": "i-verscfg",
+ "nome": "Versionamento de configuração",
+ "pai": "w-decl",
+ "ordem": 3,
+ "lugar": "Configuração declarativa guarda o desejado em dados, e esses dados mudam de formato com o tempo. Versionar é o cuidado que impede essa mudança de quebrar a leitura.",
+ "patente": 4,
+ "motivo": "Evita que uma mudança de formato quebre silenciosamente as configurações que já estão salvas.",
+ "frase": "Versionamento de configuração é guardar um número de versão junto de cada config e migrar os dados antigos para o formato novo com regras explícitas.",
+ "explicacao": [
+  "Uma configuração salva no banco ou num arquivo vive mais que o código que a lê. Quando o formato muda, os dados antigos continuam lá. Sem um campo de versão, o sistema não sabe como interpretar cada registro.",
+  "A regra prática é colocar um campo versao no próprio dado e escrever migrações puras, como uma função de v1 para v2. A migração roda na leitura e não edita o dado antigo no lugar, para que um backup continue útil.",
+  "Mudança aditiva, como um campo novo opcional com valor padrão, costuma não exigir versão nova. Mudança que quebra a leitura antiga exige. Enquanto houver dado na versão antiga, o validador dela fica."
+ ],
+ "exemplo": "Um relatório salvo tem versao 1 e agregacao igual a media. A versão 2 troca media por media_ponderada. A migração lê o v1 e entrega o v2, sem mexer no dado guardado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Mudar o formato e deixar os dados antigos sem versão, então o sistema lê o registro errado sem avisar.",
+  "Editar o dado antigo no lugar, sem backup."
+ ],
+ "desafio": {
+  "pergunta": "O campo filtros virou lista de objetos. Um registro antigo ainda usa lista simples. O que o sistema faz ao ler?",
+  "resposta": "Ler o campo versao, aplicar a migração de v1 para v2 e só então validar. O dado antigo não é editado."
+ }
+}

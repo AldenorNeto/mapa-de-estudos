@@ -1,0 +1,27 @@
+{
+ "id": "i-sincewhy",
+ "nome": "Since e why not",
+ "pai": "i-conec",
+ "ordem": 2,
+ "lugar": "Fica dentro de Conectivos porque since liga um fato já conhecido à sugestão que vem depois dele.",
+ "patente": 2,
+ "motivo": "Ajuda a entender sugestões em conversa informal, em que a frase parece um convite e não uma ordem.",
+ "frase": "Estrutura para fazer uma sugestão a partir de um fato que a outra pessoa já conhece, com tom de convite leve.",
+ "explicacao": [
+  "Since mostra a razão, dada como certa: since it's raining quer dizer já que está chovendo. Depois vem why not, que faz a sugestão soar leve, como pergunta: por que não ficar para jantar?",
+  "Juntas, as duas partes formam um convite com lógica. Dependendo do tom e da situação, a mesma frase pode soar como convite gentil ou como pressão. O contexto decide."
+ ],
+ "exemplo": "Since it's raining, why not stay for dinner? Tradução: Já que está chovendo, por que você não fica para jantar?",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   16
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que why not pede um motivo. Aqui why not sugere uma ação e não pergunta por que algo aconteceu.",
+  "Usar a estrutura sem um fato que a outra pessoa aceite. Sem o fato, a frase perde a lógica do convite."
+ ]
+}

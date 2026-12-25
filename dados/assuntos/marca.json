@@ -1,9 +1,9 @@
 {
  "id": "marca",
  "nome": "Watermarks",
- "pai": "log",
- "ordem": 1,
- "lugar": "É um recurso usado ao ler um log de eventos em janelas de tempo.",
+ "pai": "d-stream",
+ "ordem": 3,
+ "lugar": "Fica dentro de Processamento de streams porque é o sinal que diz quando uma janela de tempo pode fechar.",
  "patente": 4,
  "motivo": "Só importa em processamento de eventos atrasados.",
  "frase": "Marca de tempo que diz que eventos antigos já não chegam.",

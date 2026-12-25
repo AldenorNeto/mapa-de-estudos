@@ -1,0 +1,28 @@
+{
+ "id": "d-claim",
+ "nome": "Claim check",
+ "pai": "msg",
+ "ordem": 4,
+ "lugar": "Fica dentro de Mensageria porque define o que cabe numa mensagem enviada por fila ou log, e o que fica fora dela.",
+ "patente": 4,
+ "motivo": "Mostra por que a fila deve carregar uma referência, e não o arquivo inteiro. Isso pesa no custo e na velocidade.",
+ "frase": "Claim check é mandar à fila só uma referência ao dado, e deixar o conteúdo pesado num armazenamento externo, como um bucket de objetos ou um banco.",
+ "explicacao": [
+  "Uma mensagem com o arquivo inteiro fica pesada para a fila. Muitas filas têm limite de tamanho por mensagem, e cada consumidor copia o conteúdo inteiro ao ler.",
+  "No claim check, o produtor grava o conteúdo no armazenamento e envia na fila só um identificador. O consumidor usa esse identificador para buscar o conteúdo. A fila fica leve, e o dado pesado fica onde pode crescer.",
+  "O custo é uma busca extra e mais um sistema para manter. Se o arquivo for apagado antes de a mensagem ser lida, o consumidor não encontra nada. Por isso o armazenamento precisa guardar o conteúdo até o fim do processamento."
+ ],
+ "exemplo": "Um serviço recebe uma nota fiscal em PDF de 15 MB. Ele grava o PDF no armazenamento e envia à fila uma mensagem com o identificador NF-4471. O consumidor busca o PDF por esse identificador e processa. Nome e número são inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Mandar o arquivo inteiro na fila por comodidade. A fila passa a carregar o peso de cada cópia da mensagem.",
+  "Apagar o arquivo antes de o consumidor ler. A mensagem fica com um identificador que não aponta para nada."
+ ]
+}

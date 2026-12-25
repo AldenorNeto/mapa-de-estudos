@@ -1,0 +1,28 @@
+{
+ "id": "a-voro",
+ "nome": "Voronoi e Delaunay",
+ "pai": "m-espaco",
+ "ordem": 3,
+ "lugar": "Fica dentro de Geometria computacional porque responde perguntas de posição: qual ponto está mais perto de quem. As duas estruturas são duas faces do mesmo problema.",
+ "patente": 1,
+ "motivo": "Mostra de quem é a região mais próxima de cada ponto, base para saber quais são os vizinhos de um ponto num mapa.",
+ "frase": "Voronoi divide o plano em regiões, uma por ponto, e Delaunay liga os pontos vizinhos em triângulos. Uma é o dual da outra.",
+ "explicacao": [
+  "Dado um conjunto de pontos, como lojas num mapa, a célula de Voronoi de cada ponto reúne os lugares que estão mais perto dele do que de qualquer outro. As bordas entre células ficam à mesma distância de dois pontos.",
+  "A triangulação de Delaunay liga cada ponto a seus vizinhos de Voronoi. Ela segue uma regra: o círculo que passa pelos três vértices de um triângulo não pode conter outro ponto. Isso tende a evitar triângulos muito finos.",
+  "Quem precisa do vizinho mais próximo ou de uma malha de triângulos usa uma das duas. Pontos quase alinhados ou repetidos dão mais trabalho na hora de montar."
+ ],
+ "exemplo": "Uma casa fica a 2 km da loja 3 e a 5 km da loja 1. Ela cai na região de Voronoi da loja 3, então a entrega sai da loja 3. Números de exemplo.",
+ "erros": [
+  "Achar que Voronoi e Delaunay são assuntos sem relação. São duas representações do mesmo conjunto de pontos.",
+  "Tratar qualquer triangulação como Delaunay. Só a que obedece à regra do círculo vazio é Delaunay."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   7
+  ],
+  "exemploDaIA": true
+ }
+}

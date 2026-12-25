@@ -1,9 +1,9 @@
 {
  "id": "budget",
  "nome": "Error budget",
- "pai": "metr",
+ "pai": "o-slo",
  "ordem": 1,
- "lugar": "É um número calculado a partir de métricas: quanto de erro ainda cabe na meta.",
+ "lugar": "Fica dentro de SLI, SLO e SLA porque é calculado a partir do SLO: quanto de falha ainda cabe na meta.",
  "patente": 6,
  "motivo": "Transforma confiabilidade em decisão de negócio: quando entregar e quando parar para corrigir.",
  "frase": "Quanto de falha o SLO permite antes de estourar.",

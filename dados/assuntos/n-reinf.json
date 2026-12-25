@@ -1,0 +1,28 @@
+{
+ "id": "n-reinf",
+ "nome": "REINFORCE",
+ "pai": "n-pol",
+ "ordem": 3,
+ "lugar": "Fica dentro de Baseados em política porque ajusta a política por gradiente, sem estimar valores. É o caso mais simples desse grupo.",
+ "patente": 2,
+ "motivo": "É o ponto de partida para entender por que métodos de política sofrem com variância, e por que o crítico foi criado depois.",
+ "frase": "REINFORCE é o método de gradiente de política mais simples: aumenta a chance das ações que, ao fim do episódio, deram mais retorno.",
+ "explicacao": [
+  "O agente joga um episódio inteiro com a política atual, guardando ações e recompensas. Ao terminar, calcula o retorno de cada passo, que é a soma das recompensas dali em diante. As ações com retorno alto ganham probabilidade.",
+  "A atualização usa o gradiente da probabilidade da ação escolhida, multiplicado pelo retorno. Como o retorno vem de um episódio inteiro, ele varia muito de uma rodada para outra. Isso deixa o aprendizado instável e lento.",
+  "Um truque comum é subtrair uma linha de base, como a média dos retornos. A direção média do gradiente continua a mesma, mas o ruído diminui. Métodos actor-critic vão além: um crítico estima o valor e guia o ator."
+ ],
+ "exemplo": "Um robô tenta chegar a um ponto em 50 passos. Num episódio, recebe 10 ao chegar e 0 se não chegar. Se a sequência deu 10, as ações dela ganham probabilidade. Como uma rodada pode dar sorte, o episódio seguinte pode puxar em outra direção. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Atualizar a rede a cada passo, sem esperar o fim do episódio. REINFORCE usa o retorno completo.",
+  "Esquecer a linha de base e achar que o aprendizado é rápido. Sem ela, a variância costuma ser alta."
+ ]
+}

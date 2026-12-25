@@ -1,0 +1,28 @@
+{
+ "id": "n-vit",
+ "nome": "Vision Transformer",
+ "pai": "n-transf",
+ "ordem": 3,
+ "lugar": "Fica dentro de Transformer porque usa a mesma arquitetura de atenção e empilhamento, mudando só a entrada: pedaços de imagem no lugar de palavras. Não é um tipo novo de rede.",
+ "patente": 3,
+ "motivo": "Mostra como a mesma arquitetura de atenção serve para imagem quando a imagem vira sequência. Ajuda a não confundir com a CNN, que usa a vizinhança fixa.",
+ "frase": "Vision Transformer é um transformer aplicado a imagens: a imagem é cortada em pedaços que viram uma sequência, como as palavras de uma frase.",
+ "explicacao": [
+  "A imagem é dividida em pedaços de tamanho fixo, chamados patches. Cada patch é achatado e projetado num vetor. A esses vetores soma-se uma informação de posição, para o modelo saber onde cada pedaço estava. A sequência resultante entra num transformer comum.",
+  "O transformer não tem a suposição de vizinhança das convoluções, então aprende a relação entre pedaços distantes desde o início. Isso pede muitos dados de treino. Com pouca imagem, uma CNN costuma se sair melhor, porque já traz a suposição de que pixels vizinhos se relacionam.",
+  "Com um pré-treino em grande volume de imagens, o ViT pode ser ajustado para tarefas menores. O custo cresce mais que o número de pedaços, porque a atenção compara todos com todos."
+ ],
+ "exemplo": "Uma imagem de 224 por 224 pixels, cortada em blocos de 16 por 16, dá 14 por 14, ou 196 pedaços. Cada pedaço vira um token, e o transformer trata os 196 como uma sequência.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o patch é um pixel. Aqui cada patch tem 16 por 16 pixels e vira um vetor só.",
+  "Esquecer a posição. Sem o sinal de posição, o modelo não sabe que um pedaço fica acima do outro."
+ ]
+}

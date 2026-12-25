@@ -1,0 +1,28 @@
+{
+ "id": "d-raft",
+ "nome": "Raft",
+ "pai": "d-consenso",
+ "ordem": 1,
+ "lugar": "Fica dentro de Consenso distribuído porque é uma das duas formas de chegar a um valor comum entre várias máquinas, junto com Paxos.",
+ "patente": 4,
+ "motivo": "Foi desenhado para ser mais fácil de entender e implementar que Paxos, e por isso muitos sistemas de configuração e bancos o usam.",
+ "frase": "Raft é um algoritmo de consenso que escolhe um líder por mandato e faz todas as mudanças passarem por ele, copiadas para a maioria.",
+ "explicacao": [
+  "No Raft, cada nó é seguidor, candidato ou líder. Se o líder some, um seguidor espera um tempo aleatório sem notícias, vira candidato e pede votos. Quem recebe a maioria vira líder. Cada eleição abre um mandato com número maior.",
+  "O líder grava os pedidos como entradas de um registro, numa ordem fixa, e envia cada entrada aos seguidores. Quando a maioria confirma, a entrada fica comprometida e pode ser aplicada. Todos aplicam o registro na mesma ordem.",
+  "O custo é a espera. Sem líder ou sem maioria, o sistema não avança. Quando o líder cai, há uma pausa até a nova eleição. O tempo aleatório serve para evitar que dois candidatos disputem para sempre."
+ ],
+ "exemplo": "Três servidores, com A como líder. O cliente pede saldo menos 50, e A grava como entrada 7. B confirma e C está lento. Com A e B a maioria é de dois de três, então a entrada 7 fica comprometida. Quando C voltar, copia a entrada 7.",
+ "erros": [
+  "Achar que um líder pode reescrever entradas já confirmadas. Elas são fixas; mudar exige nova entrada.",
+  "Achar que a eleição escolhe o nó mais rápido. Ela escolhe quem recebe a maioria dos votos no mandato."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ }
+}

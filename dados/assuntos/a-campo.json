@@ -1,0 +1,28 @@
+{
+ "id": "a-campo",
+ "nome": "Campos de fluxo",
+ "pai": "m-cam",
+ "ordem": 3,
+ "lugar": "Fica dentro de Algoritmos em grafos porque a grade é um grafo de células, e o flood fill percorre os vizinhos de cada uma.",
+ "patente": 2,
+ "motivo": "Mostra como muitos robôs seguem um mesmo mapa de direções, sem planejar cada rota.",
+ "frase": "Campo de fluxo é um mapa em que cada ponto indica a direção a seguir, para levar muitos robôs ao mesmo destino.",
+ "explicacao": [
+  "Imagine uma grade com uma parede no meio e um destino. O flood fill parte do destino e espalha uma onda pelas células livres, marcando cada uma com o número de passos até lá. Esse conjunto de números é um campo de distâncias.",
+  "Basta que cada célula aponte para o vizinho de número menor. Assim, um robô que comece em qualquer célula segue as setas até o destino, sem planejar a rota de novo. Um mesmo mapa atende muitos robôs.",
+  "Outra forma é o campo potencial: cada ponto tem um custo, e o robô desce o gradiente como uma bola rolando. O risco é o mínimo local, um vale que não é o destino e prende o robô. Com um só destino, o campo de distâncias evita esse problema."
+ ],
+ "exemplo": "Uma grade de 5 por 5, com uma parede no meio e o destino no canto superior direito. Cada célula recebe a distância até o destino. O robô parte de uma célula com 9 passos e segue vizinhos de número menor até o destino. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   20
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o robô precisa calcular a rota a cada passo. O campo já traz a direção.",
+  "Usar campo potencial sem checar mínimos locais. Um vale falso prende o robô."
+ ]
+}

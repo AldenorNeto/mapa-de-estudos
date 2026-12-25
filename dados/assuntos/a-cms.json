@@ -1,0 +1,28 @@
+{
+ "id": "a-cms",
+ "nome": "Count-Min Sketch",
+ "pai": "a-prob",
+ "ordem": 3,
+ "lugar": "Fica dentro de Estruturas probabilísticas porque, como as irmãs, troca exatidão por memória fixa. Aqui a pergunta é de frequência.",
+ "patente": 2,
+ "motivo": "Responde quantas vezes um item apareceu, sem nunca subestimar.",
+ "frase": "Count-Min Sketch estima quantas vezes um item apareceu, usando uma tabela fixa de contadores, e nunca responde menos que o real.",
+ "explicacao": [
+  "A tabela tem algumas linhas, cada uma com um hash diferente. Para contar um item, soma-se 1 numa célula de cada linha, escolhida pelo hash daquela linha. Itens diferentes podem cair na mesma célula.",
+  "Para consultar, pega-se o menor valor entre as células do item. Como outros itens podem ter somado nas mesmas células, cada célula tem valor igual ou maior que o real. O menor deles tende a ser o mais próximo. Por isso o erro é só para mais.",
+  "O tamanho da tabela controla o erro: mais colunas dão menos colisões. A estrutura acha bem os itens mais frequentes, os chamados heavy hitters, mas não lista os itens. Para listar, usa-se uma estrutura auxiliar."
+ ],
+ "exemplo": "Um servidor quer saber quantas vezes cada endereço fez requisições na última hora, para barrar quem passa de 1000. A tabela tem 4 linhas e 1024 colunas. Um endereço que fez 1200 requisições aparece com 1200 ou mais. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o valor estimado nunca passa do real. Ele pode passar por colisão, mas nunca fica abaixo.",
+  "Usar o Count-Min Sketch para listar itens. Ele responde só sobre um item dado."
+ ]
+}

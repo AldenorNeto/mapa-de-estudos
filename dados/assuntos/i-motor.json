@@ -1,0 +1,28 @@
+{
+ "id": "i-motor",
+ "nome": "Motor de regras",
+ "pai": "w-decl",
+ "ordem": 4,
+ "lugar": "Configuração declarativa descreve o que se quer em dados. O motor é a parte genérica que aplica esses dados, por isso o assunto fica dentro dela.",
+ "patente": 3,
+ "motivo": "Diz quando uma regra de negócio merece virar dado e motor, e quando um if no código resolve melhor.",
+ "frase": "Motor de regras é um componente genérico que lê regras guardadas como dados, com condição e ação, e as aplica sobre os fatos de cada caso.",
+ "explicacao": [
+  "Em vez de escrever um if para cada regra de preço, o sistema guarda as regras numa tabela ou num arquivo. O motor compara os fatos do pedido com cada regra e dispara a ação quando a condição bate.",
+  "Motor de regras não é motor de políticas, que só decide permitir ou negar. Também não é motor de workflow, que guarda o estado de um processo em etapas. O motor de regras avalia os fatos de cada caso.",
+  "O risco é a config virar uma linguagem disfarçada, com laços, variáveis e condicionais aninhadas. Quando isso começa, o código comum costuma ser mais fácil de testar e de manter."
+ ],
+ "exemplo": "Uma loja dá 10% de desconto em pedidos acima de R$ 200 de clientes do plano anual. Na tabela, a condição é plano igual a anual e valor maior que 200, e a ação é desconto de 10%. Uma campanha nova vira uma linha nova. O desconto é inventado para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Chamar de motor de regras qualquer arquivo de configuração. Um arquivo de variáveis de ambiente é só parâmetro.",
+  "Deixar a config crescer até virar programa com laços e variáveis. Nesse ponto, o código comum costuma ser a escolha certa."
+ ]
+}

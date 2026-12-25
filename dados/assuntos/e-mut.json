@@ -1,0 +1,28 @@
+{
+ "id": "e-mut",
+ "nome": "Teste de mutação",
+ "pai": "g-teste",
+ "ordem": 5,
+ "patente": 4,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "Mutação mede a qualidade dos testes, e não do código, por isso fica dentro de testes automatizados, ao lado de outras formas de conferir se os testes servem.",
+ "motivo": "Mostra se os testes realmente pegam erro, algo que a cobertura sozinha não mostra.",
+ "frase": "Teste de mutação introduz pequenos defeitos de propósito no código e verifica se algum teste falha, para medir se os testes são bons.",
+ "explicacao": [
+  "A ferramenta cria cópias do código com uma troca pequena, chamadas de mutantes. Pode trocar um sinal de maior por maior ou igual, remover uma linha ou inverter uma condição. Para cada mutante, roda os testes.",
+  "Se algum teste falha, o mutante morreu, e isso é bom. Se todos passam, o mutante sobreviveu: o código foi estragado e nenhum teste percebeu. A proporção de mutantes mortos mostra a força dos testes.",
+  "Cobertura alta não basta, porque um teste pode passar por uma linha sem checar o resultado. Mutação custa caro, pois roda os testes muitas vezes, então costuma ser usada em partes críticas."
+ ],
+ "exemplo": "Uma função dá 10% de desconto para compras acima de 100 reais. O mutante troca o maior por maior ou igual. Se o teste usa só 150 e 50, passa e o mutante sobrevive. Com um teste no valor 100, o teste falha e o mutante morre.",
+ "erros": [
+  "Olhar só a cobertura de linhas e achar que os testes estão bons.",
+  "Contar todo mutante sobrevivente como falha do teste. Alguns não mudam o comportamento e não podem ser mortos."
+ ]
+}

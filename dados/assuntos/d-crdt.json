@@ -1,0 +1,28 @@
+{
+ "id": "d-crdt",
+ "nome": "CRDT",
+ "pai": "consist",
+ "ordem": 3,
+ "lugar": "Fica dentro de Consistência como uma das formas de réplicas convergirem sem coordenação. Diferente de Saga, que organiza passos com compensação.",
+ "patente": 3,
+ "motivo": "Mostra o que um dado pode aceitar sem bloquear ninguém, e o que ele não consegue garantir sozinho.",
+ "frase": "CRDT é um tipo de dado que pode ser alterado em várias réplicas ao mesmo tempo e, ao se juntar, converge para o mesmo resultado sem coordenação.",
+ "explicacao": [
+  "Réplicas podem receber mudanças em paralelo, mesmo sem falar umas com as outras. Quando se encontram, precisam chegar ao mesmo valor. Com CRDT, isso acontece porque a regra de junção dá o mesmo resultado em qualquer ordem de chegada.",
+  "Um exemplo simples é o contador que só soma. Cada réplica guarda quanto ela mesma incrementou, e o total é a soma dessas parcelas. Dois incrementos feitos em lugares diferentes nunca se sobrescrevem.",
+  "O limite está no tipo de operação. Um saldo que não pode ficar negativo, por exemplo, precisa de coordenação, porque duas réplicas podem gastar o mesmo dinheiro ao mesmo tempo. CRDT dá convergência, mas não garante sozinho todas as regras do negócio."
+ ],
+ "exemplo": "Um mesmo carrinho de compras é alterado em dois aparelhos sem internet. No celular entra uma caneca; no notebook entra um livro. Quando sincronizam, o carrinho tem a caneca e o livro, e um não apaga o outro. Dados inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que CRDT evita toda inconsistência. Ele garante convergência, não as regras do negócio.",
+  "Esperar que qualquer tipo de dado já venha pronto como CRDT. Cada tipo precisa de uma regra de junção própria."
+ ]
+}

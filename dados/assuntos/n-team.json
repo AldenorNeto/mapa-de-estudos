@@ -1,0 +1,27 @@
+{
+ "id": "n-team",
+ "nome": "Team spirit",
+ "pai": "n-multi",
+ "ordem": 5,
+ "lugar": "Fica dentro de RL multiagente porque é uma forma de dividir o incentivo entre agentes que aprendem ao mesmo tempo. Trata da recompensa, não da comunicação entre eles.",
+ "patente": 2,
+ "motivo": "Mostra o peso entre a recompensa própria e a da equipe, que decide se um agente coopera ou só cuida de si.",
+ "frase": "Número de 0 a 1 que decide quanto cada agente de um time se importa com a recompensa da equipe, e não só com a sua.",
+ "explicacao": [
+  "Em RL multiagente, cada agente recebe uma recompensa. Se ela vale só para ele, o agente pode ganhar sozinho e atrapalhar o time. O Team Spirit mistura as duas coisas: parte da recompensa de treino é a própria, e parte é a média do time, na proporção do valor escolhido.",
+  "Com 0, cada agente busca só o próprio ganho. Com 1, todos buscam a média do time. Durante o treino, o valor costuma começar baixo e subir aos poucos. Assim, primeiro o agente aprende habilidades básicas, e depois aprende a abrir mão de algo individual pelo grupo."
+ ],
+ "exemplo": "Um jogador ganha 10 pontos por um ataque isolado, e a média do time é 4. Com Team Spirit 0,5, o treino usa 0,5 vez 10 mais 0,5 vez 4, ou seja, 7. Números inventados para ilustrar a conta.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   33
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o valor 1 é sempre o melhor. Cooperação total também custa, e o valor ideal depende da tarefa.",
+  "Confundir com comunicação: o parâmetro muda a recompensa de treino, não envia mensagens entre agentes."
+ ]
+}

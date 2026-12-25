@@ -1,0 +1,28 @@
+{
+ "id": "m-redbay",
+ "nome": "Redes bayesianas",
+ "pai": "m-bayes",
+ "ordem": 1,
+ "lugar": "Fica dentro de teorema de Bayes porque usa a regra de atualizar probabilidades com evidência, agora para muitas variáveis ligadas entre si. Acrescenta uma estrutura de dependências ao teorema isolado.",
+ "patente": 2,
+ "motivo": "Mostra como um grafo de dependências permite calcular a chance de uma causa depois de observar o efeito.",
+ "frase": "Modelo que representa variáveis e suas dependências como um grafo e recalcula probabilidades quando chega uma nova evidência.",
+ "explicacao": [
+  "Cada nó do grafo é uma variável, como doença, sintoma ou falha de máquina. Uma seta de A para B diz que B depende diretamente de A. Cada nó tem uma tabela com as probabilidades dos seus valores, dados os nós que apontam para ele.",
+  "Com essas tabelas, a probabilidade conjunta de todas as variáveis é o produto das probabilidades de cada nó dados os seus pais. Quando há poucas dependências, o modelo guarda muito menos números do que uma tabela com todas as combinações.",
+  "Ao observar uma evidência, o modelo recalcula a probabilidade das outras variáveis. Isso é a inferência. Em grafos grandes, a conta fica cara e usa-se aproximação. A estrutura do grafo também precisa ser definida por quem modela ou aprendida dos dados, e pode sair errada."
+ ],
+ "exemplo": "Uma doença atinge 1 em cada 100 pessoas, ou seja, 0,01. Um teste dá positivo em 90% dos doentes e em 5% dos saudáveis. Ao receber um resultado positivo, a chance de estar doente é 0,9 vez 0,01 dividido por (0,9 vez 0,01 mais 0,05 vez 0,99), cerca de 15%. Números de exemplo, conta feita.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   36
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Confundir a seta com causa comprovada. O grafo representa uma dependência assumida, não prova causalidade.",
+  "Achar que um teste positivo quase garante a doença. Como a doença é rara, a maioria dos positivos vem de saudáveis."
+ ]
+}

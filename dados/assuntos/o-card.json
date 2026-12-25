@@ -1,0 +1,28 @@
+{
+ "id": "o-card",
+ "nome": "Cardinalidade de métricas",
+ "pai": "metr",
+ "ordem": 4,
+ "patente": 5,
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   65
+  ],
+  "exemploDaIA": true
+ },
+ "lugar": "Cardinalidade é um problema de métricas, e não de logs ou traces, porque a métrica guarda uma série para cada combinação de rótulos. Por isso a regra de rótulo fica aqui.",
+ "motivo": "Um rótulo mal escolhido pode travar o sistema de monitoramento e encarecer a conta sem avisar.",
+ "frase": "Cardinalidade é o número de combinações de rótulos de uma métrica, e cada combinação vira uma série nova que o sistema precisa guardar.",
+ "explicacao": [
+  "Cada métrica é guardada como um conjunto de séries temporais, uma para cada combinação de rótulos. Se um rótulo tem poucos valores, como o método HTTP, são poucas séries. Se ele tem um valor por usuário, são muitas.",
+  "Imagine a métrica http_requests_total com um rótulo de id do usuário. Com 10 milhões de usuários, esse único rótulo pode gerar 10 milhões de séries. Cada série pesa em memória, armazenamento, CPU, custo e tempo de consulta.",
+  "Por isso os rótulos devem ser escolhidos com cuidado. Ids de usuário, de pedido ou endereços de IP costumam ir para logs ou traces, onde cada registro pode ter seu próprio valor sem criar séries novas."
+ ],
+ "exemplo": "Uma métrica de requisições tem 20 rotas, 4 métodos e 5 códigos de status: 20 x 4 x 5 dá 400 séries. Com um rótulo de id de 10 milhões de usuários, as combinações chegam a 4 bilhões (400 x 10 milhões).",
+ "erros": [
+  "Pôr id de usuário, e-mail ou IP como rótulo de métrica.",
+  "Achar que um rótulo a mais não custa nada. Cada combinação nova é uma série nova."
+ ]
+}

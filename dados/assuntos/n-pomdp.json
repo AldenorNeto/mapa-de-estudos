@@ -1,0 +1,29 @@
+{
+ "id": "n-pomdp",
+ "nome": "Observação parcial",
+ "pai": "n-obs",
+ "ordem": 1,
+ "lugar": "Fica dentro de Observação porque é o problema que aparece quando a observação não traz o estado completo. Este assunto explica o que acontece quando essa parte é só um recorte.",
+ "patente": 3,
+ "motivo": "Muitos robôs e jogos têm informação escondida. Por isso uma rede sem histórico erra em cenas em que o obstáculo está fora da vista.",
+ "frase": "Observação parcial é a situação em que o agente vê só um recorte do ambiente, muitas vezes com ruído, e não o estado completo.",
+ "explicacao": [
+  "Muitos problemas de RL assumem que o agente conhece o estado inteiro. Na prática, ele recebe uma observação: o que os sensores captam naquele instante. Um obstáculo atrás de uma parede não aparece.",
+  "Quando a observação esconde parte do estado, o problema deixa de ser um MDP e vira um POMDP. Uma boa ação pode depender do que aconteceu antes, e não só do que se vê agora. Por isso o agente precisa de memória ou de uma crença, uma estimativa do mundo escondido.",
+  "Há três saídas comuns. Uma é uma rede com memória, como LSTM, GRU ou Transformer, que guarda o histórico. Outra é o filtro de partículas, que mantém várias hipóteses do estado. A terceira é um mapa construído ao longo do tempo, como em SLAM. Nenhuma entrega o estado verdadeiro; todas estimam."
+ ],
+ "exemplo": "Um robô aspirador tem sensor de distância só à frente. Ao entrar num corredor, não sabe se há um cômodo atrás da porta. Com memória das últimas 20 leituras, a rede estima que o cômodo existe e decide voltar para checar. Os números são inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   29,
+   20
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Tratar a observação como estado completo e esperar que a política resolva sozinha o que não foi visto.",
+  "Achar que memória resolve tudo. Histórico longo sem filtro também acumula ruído."
+ ]
+}

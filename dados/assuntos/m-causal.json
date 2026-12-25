@@ -1,0 +1,28 @@
+{
+ "id": "m-causal",
+ "nome": "Causalidade",
+ "pai": "m-estat",
+ "ordem": 4,
+ "lugar": "Fica dentro de estatística porque trata de tirar conclusões a partir de dados e amostras. É o cuidado que separa uma conclusão de uma relação apenas observada.",
+ "patente": 6,
+ "motivo": "Mostra por que uma relação observada não basta para decidir uma ação: é preciso saber o que acontece quando se intervém.",
+ "frase": "Relação em que mudar uma coisa faz a outra mudar. Correlação só mostra que duas coisas andam juntas, sem dizer quem puxa quem.",
+ "explicacao": [
+  "Correlação mede se duas variáveis tendem a subir e descer juntas. Ela não diz o sentido da relação, nem se uma é a razão da outra. Pode haver uma terceira variável que influencia as duas. Ela se chama variável de confusão.",
+  "Para afirmar causa, o caminho mais direto é o experimento: sortear quem recebe a intervenção e comparar com quem não recebe. Assim, a variável de confusão se espalha pelos dois grupos. Quando não dá para fazer experimento, métodos observacionais tentam imitar isso. O propensity score, por exemplo, compara pessoas parecidas com e sem o tratamento.",
+  "Em séries temporais, a causalidade de Granger verifica se o passado de uma série ajuda a prever outra. É uma noção de previsão, e não prova causa. Os métodos observacionais também dependem de a análise ter incluído todas as variáveis relevantes, o que nunca se garante totalmente."
+ ],
+ "exemplo": "Em uma loja, clientes com cupom gastam em média 80 reais a mais. Mas quem recebe cupom já costuma comprar muito. Sorteando 1.000 clientes para receber o cupom, a diferença entre os grupos mostra o efeito real. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Concluir causa só porque a correlação é alta.",
+  "Achar que a causalidade de Granger prova causa. Ela só mede se o passado de uma série ajuda a prever a outra."
+ ]
+}

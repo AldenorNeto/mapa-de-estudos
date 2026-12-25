@@ -1,0 +1,32 @@
+{
+ "id": "e-pcode",
+ "nome": "Pipeline como código",
+ "pai": "w-pipe",
+ "ordem": 3,
+ "lugar": "Pipeline é a sequência de estágios. Este assunto explica onde essa sequência deve morar: no repositório, e não só num painel do servidor de CI.",
+ "patente": 4,
+ "motivo": "Faz o processo de entrega ter histórico e revisão, como o código que ele publica.",
+ "frase": "Pipeline como código é guardar a definição do processo de build, teste e entrega como arquivo versionado dentro do próprio repositório.",
+ "explicacao": [
+  "O pipeline é a sequência de etapas que transforma o código em algo publicado. Quando essa sequência é escrita em um arquivo, como um Jenkinsfile ou um YAML do GitHub Actions, ela ganha histórico, revisão e reversão, como qualquer código.",
+  "A vantagem aparece quando alguém muda o pipeline. A mudança entra por pull request, outra pessoa revisa, e o git mostra quem alterou o quê e quando. Se a mudança quebra a entrega, o time reverte o commit.",
+  "Sem isso, o processo fica configurado num painel do servidor de CI, e ninguém sabe por que uma etapa existe."
+ ],
+ "exemplo": "Um repositório tem um arquivo de pipeline com quatro etapas: instalar, testar, gerar a imagem e publicar. Um dev acrescenta a etapa de lint num pull request de 12 linhas, e a mudança fica no histórico junto com o código.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   56
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Guardar o pipeline só na interface do servidor de CI, onde não há histórico de mudanças.",
+  "Achar que o pipeline no repositório já barra código ruim. Quem barra é a etapa escrita nele."
+ ],
+ "desafio": {
+  "pergunta": "Alguém mudou o tempo limite de um teste no painel do servidor de CI, sem commit. Qual prática deixaria isso rastreável?",
+  "resposta": "Manter a definição do pipeline no repositório, com mudanças por pull request. Assim o novo tempo limite teria autor, data e motivo no histórico."
+ }
+}

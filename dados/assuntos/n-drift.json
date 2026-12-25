@@ -1,0 +1,29 @@
+{
+ "id": "n-drift",
+ "nome": "Drift",
+ "pai": "neu",
+ "ordem": 8,
+ "lugar": "Fica dentro de Aprendizado de máquina porque acontece com qualquer modelo depois do treino, quando os dados que chegam mudam com o tempo.",
+ "patente": 6,
+ "motivo": "É o motivo de um modelo bom no lançamento piorar meses depois, sem ninguém mexer nele.",
+ "frase": "Quando o mundo muda e um modelo treinado no passado passa a errar, mesmo sem nenhuma linha de código ter mudado.",
+ "explicacao": [
+  "Drift é a mudança, com o tempo, de algo de que o modelo depende. Se mudam os dados de entrada, é drift de dados: a distribuição das variáveis se desloca. Se muda a relação entre entrada e resposta, é drift de conceito: a mesma entrada agora pede outra resposta.",
+  "O drift de dados costuma ser visto antes, porque basta comparar a distribuição atual com a do treino. O drift de conceito exige a resposta correta, que chega depois, por isso é mais lento para perceber.",
+  "Para perceber, acompanha-se a média e a faixa das entradas, mede-se o erro quando os rótulos chegam e compara-se com o treino. Não há um sinal único, e um alarme de drift nem sempre quer dizer que o modelo está errado."
+ ],
+ "exemplo": "Um classificador de chamados foi treinado com chamados de 2024, quando 5% falavam de login. Em 2026, com um app novo, 30% falam de login e o erro sobe de 8% para 19%. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47,
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que drift é só mudança de dados. O drift de conceito acontece mesmo com entradas parecidas.",
+  "Trocar o modelo a cada alarme sem conferir se o erro subiu de fato."
+ ]
+}

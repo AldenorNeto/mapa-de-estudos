@@ -1,0 +1,107 @@
+{
+ "id": "d-evt",
+ "nome": "Arquitetura orientada a eventos",
+ "pai": "comunic",
+ "ordem": 3,
+ "lugar": "Fica dentro de Comunicação entre serviços porque é uma das formas de um serviço avisar outro. Diferente de APIs, que expõem contratos de chamada, aqui o aviso é um fato publicado.",
+ "patente": 6,
+ "motivo": "Mostra como um serviço pode falhar sem derrubar os outros, porque cada um reage ao fato por conta própria.",
+ "frase": "Arquitetura orientada a eventos é um desenho em que os serviços reagem a fatos publicados, em vez de pedir ações diretas uns aos outros.",
+ "explicacao": [
+  "Num desenho de chamadas diretas, quem pede precisa saber quem deve atender. Num desenho orientado a eventos, o serviço de pedidos só publica o fato de que o pedido foi confirmado. Quem se interessa, como estoque, envio e e-mail, reage a esse fato por conta própria.",
+  "Isso reduz o acoplamento: o serviço de pedidos não precisa conhecer os outros. Um novo serviço entra ouvindo o mesmo fato. O custo é que o fluxo fica espalhado, e para entender o que aconteceu com um pedido é preciso juntar os registros de vários serviços.",
+  "Dentro desse desenho aparecem duas ideias que não são obrigatórias. Event sourcing guarda a sequência de fatos como fonte da verdade. CQRS separa o modelo que escreve do modelo que responde consultas. Um sistema pode usar uma, as duas, ou nenhuma."
+ ],
+ "exemplo": {
+  "cena": "Um pedido é confirmado às 10h. O serviço de pedidos publica o fato, e três serviços reagem: o estoque baixa um item, o envio agenda a retirada e o e-mail manda a confirmação. Se o e-mail falha, o pedido continua valendo. Horário e nomes são inventados.",
+  "passos": [
+   "O serviço de pedidos grava o pedido e publica o fato de que ele foi confirmado.",
+   "O estoque ouve o fato e baixa uma unidade da caneca azul.",
+   "O envio ouve o mesmo fato e agenda a retirada para a tarde.",
+   "O e-mail falha por um minuto. O pedido não é cancelado, porque só o aviso falhou.",
+   "Quando o e-mail volta, ele processa de novo o fato guardado e envia a confirmação, com atraso."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   53
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um serviço de pedidos chama, em sequência, o estoque, o pagamento, o envio e o e-mail. Se o e-mail está lento, o cliente espera por ele. Um erro no envio pode desfazer a venda inteira. Cada novo serviço obriga a mudar o de pedidos.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem reage ao pedido confirmado",
+   "nos": [
+    [
+     "pedidos",
+     "passo",
+     "Serviço de pedidos",
+     "Grava o pedido e publica o fato. Não conhece quem reage."
+    ],
+    [
+     "estoque",
+     "passo",
+     "Estoque",
+     "Baixa uma unidade ao ouvir o fato."
+    ],
+    [
+     "envio",
+     "passo",
+     "Envio",
+     "Agenda a retirada ao ouvir o mesmo fato."
+    ],
+    [
+     "email",
+     "passo",
+     "E-mail",
+     "Pode falhar sem cancelar o pedido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pedidos"
+    ],
+    [
+     "estoque",
+     "envio",
+     "email"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pedidos",
+     "estoque",
+     "Publica: pedido confirmado."
+    ],
+    [
+     "pedidos",
+     "envio",
+     "Publica o mesmo fato."
+    ],
+    [
+     "pedidos",
+     "email",
+     "Publica o mesmo fato."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "d-esrc": "a forma de guardar o estado como sequência de fatos, que pode ser recalculada quando preciso",
+  "d-cqrs": "a separação entre o modelo que recebe mudanças e o modelo que responde consultas"
+ },
+ "erros": [
+  "Achar que todo sistema com eventos precisa de event sourcing ou CQRS. São opções, e muitos casos usam só a publicação de fatos.",
+  "Tratar o evento como comando. Um fato já aconteceu, enquanto um comando ainda pode ser recusado.",
+  "Esperar que o fluxo seja fácil de seguir. Para ver o que houve com um pedido, é preciso juntar registros de vários serviços."
+ ],
+ "comecar": "Liste os fatos importantes do negócio, como pedido confirmado e pagamento recusado, e escreva quem reage a cada um. Se a lista for curta, uma chamada direta pode ser mais simples.",
+ "desafio": {
+  "pergunta": "O cliente precisa ver o status do pedido em menos de um segundo, mas o envio só confirma depois de três minutos. Qual das duas ideias opcionais ajuda mais aqui?",
+  "resposta": "CQRS, porque a tela pode ler de um modelo pronto para consulta, atualizado a partir dos fatos. A leitura pode estar um pouco atrasada, e a tela precisa mostrar isso. Event sourcing sozinho não garante a velocidade de leitura."
+ },
+ "padrao": true
+}

@@ -1,0 +1,28 @@
+{
+ "id": "m-mundop",
+ "nome": "Fenômeno do pequeno mundo",
+ "pai": "m-grafo",
+ "ordem": 1,
+ "lugar": "Fica em Grafos porque o assunto é como a forma das ligações muda a distância entre nós. Não é uma técnica separada, é uma propriedade de certas redes.",
+ "patente": 2,
+ "motivo": "Mostra que poucos atalhos encurtam caminhos numa rede que já é bem agrupada.",
+ "frase": "Fenômeno do pequeno mundo é o caso em que, numa rede com grupos bem ligados, dois nós quaisquer costumam estar a poucos passos um do outro.",
+ "explicacao": [
+  "Imagine uma rede em que cada nó liga-se a vizinhos próximos, formando grupos bem conectados. Mesmo assim, dois nós de pontas opostas ficam longe. Basta acrescentar poucos atalhos aleatórios entre grupos distantes para o caminho médio cair muito.",
+  "Esse padrão junta alta clusterização, em que vizinhos se ligam entre si, e baixo caminho médio, em que a informação chega rápido a todos. Em sistemas distribuídos, protocolos de fofoca seguem a mesma ideia: cada nó troca dados só com alguns vizinhos."
+ ],
+ "exemplo": "Uma rede de 1000 nós, cada um ligado a 4 vizinhos próximos, pode ter caminho médio de cem passos. Com 20 atalhos aleatórios, o caminho médio cai para perto de dez. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2,
+   15
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que qualquer rede tem esse padrão. Ele depende de vizinhança forte e de poucos atalhos.",
+  "Achar que o padrão garante entrega rápida em toda rede real. Ele mostra caminhos curtos, não garante ausência de falhas."
+ ]
+}

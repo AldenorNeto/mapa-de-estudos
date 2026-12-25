@@ -1,0 +1,28 @@
+{
+ "id": "s-nrep",
+ "nome": "Não repúdio",
+ "pai": "s-assin",
+ "ordem": 1,
+ "lugar": "Fica dentro de Assinatura digital porque vem direto da chave privada: quem assina tem dificuldade de alegar que não assinou.",
+ "patente": 2,
+ "motivo": "Uma assinatura só serve como prova se o sistema puder demonstrar quem a fez, e essa é a propriedade que torna a prova útil.",
+ "frase": "Não repúdio é a propriedade que dá base para contestar quem assinou uma mensagem e depois nega.",
+ "explicacao": [
+  "Se só o dono tem a chave privada, uma assinatura feita com ela aponta para ele. Qualquer um confere a assinatura com a chave pública e chega à mesma conclusão.",
+  "Essa força depende de a chave privada estar bem guardada. Se ela vazou, a assinatura continua válida e quem a usou pode ser confundido com o dono. Um HSM ou cofre reduz o risco, mas não o elimina.",
+  "Não repúdio liga a assinatura à chave. Não prova o motivo, nem que o autor agiu de boa-fé, nem que o conteúdo é verdadeiro."
+ ],
+ "exemplo": "Ana assina um contrato digital com sua chave privada. Meses depois, diz que nunca assinou. A assinatura confere com a chave pública dela e mostra que o texto não mudou desde a assinatura.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   2
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que assinatura prova que o dono usou a chave. A chave pode ter sido roubada; o sistema só sabe que a chave foi usada.",
+  "Confundir com confidencialidade. Não repúdio não esconde o conteúdo; ele prova a autoria."
+ ]
+}

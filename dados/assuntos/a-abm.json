@@ -1,0 +1,28 @@
+{
+ "id": "a-abm",
+ "nome": "Simulação baseada em agentes",
+ "pai": "alg",
+ "ordem": 7,
+ "lugar": "Fica dentro de Algoritmos porque roda muitos passos simples para ver o resultado de regras locais, e o custo desses passos conta. Não é um tipo de IA.",
+ "patente": 2,
+ "motivo": "Mostra como regras simples em cada indivíduo produzem um padrão coletivo que nenhuma regra escreveu.",
+ "frase": "Simulação baseada em agentes roda muitos indivíduos com regras simples, um por um, e observa que padrão coletivo aparece no fim.",
+ "explicacao": [
+  "Em vez de escrever a regra do grupo, o modelo escreve a regra de cada indivíduo. Cada um tem estado próprio, olha os vizinhos e muda a cada passo de tempo. O comportamento do grupo não é programado: ele surge da soma dessas escolhas.",
+  "Serve para testar ideias sobre trânsito, epidemias ou práticas sociais. O modelo roda muitas vezes com parâmetros diferentes. Um padrão que aparece em quase todas as rodadas é candidato a explicação, não prova.",
+  "O custo cresce com o número de agentes e de vizinhos. A ordem em que os agentes são atualizados também muda o resultado, por isso o modelo precisa dizer qual ordem usou."
+ ],
+ "exemplo": "Mil carros numa pista circular. Cada motorista freia se o carro da frente está a menos de 10 metros. Sem nenhuma regra de congestionamento, depois de 200 passos surge uma onda de parada que anda para trás.",
+ "erros": [
+  "Achar que agente de simulação é agente de IA que aprende sozinho. Aqui cada agente segue regras escritas.",
+  "Achar que, com a mesma regra, o grupo sempre se comporta igual. Sorteios e a ordem de atualização mudam o resultado."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   25
+  ],
+  "exemploDaIA": true
+ }
+}

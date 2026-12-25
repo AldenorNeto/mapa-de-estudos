@@ -1,0 +1,28 @@
+{
+ "id": "d-paxos",
+ "nome": "Paxos",
+ "pai": "d-consenso",
+ "ordem": 2,
+ "lugar": "Fica dentro de Consenso distribuído porque é um dos algoritmos que resolvem esse problema, ao lado de Raft.",
+ "patente": 2,
+ "motivo": "É a referência clássica de consenso por maioria. Sem entendê-la, fica difícil ver o que outros algoritmos de consenso simplificam ou trocam.",
+ "frase": "Paxos é um método para várias máquinas concordarem num mesmo valor, mesmo que algumas caiam ou demorem a responder.",
+ "explicacao": [
+  "Uma máquina propõe um valor com um número, sempre maior que os números usados antes. As outras, chamadas aceitadores, prometem ignorar propostas com número menor e dizem se já aceitaram algum valor antes. Se já aceitaram, quem propõe precisa repetir esse valor, e não o seu.",
+  "Quando a maioria dos aceitadores aceita a proposta, o valor fica decidido. Duas maiorias sempre têm pelo menos uma máquina em comum, e é isso que impede duas propostas de decidirem valores diferentes.",
+  "Com cinco máquinas, três bastam para decidir, e o sistema segue mesmo com duas fora do ar. Paxos é difícil de entender e de implementar, e por isso Raft foi desenhado com o mesmo objetivo, mas com regras mais simples."
+ ],
+ "exemplo": "Cinco servidores guardam o mesmo saldo de uma conta. O servidor 1 propõe o valor 100 com o número 7. Três servidores aceitam. O valor 100 fica decidido, mesmo que dois servidores estejam fora do ar. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Confundir Paxos com Raft. Os dois decidem por maioria, mas Raft tem um líder e mandatos explícitos, e Paxos não exige isso.",
+  "Esquecer os números das propostas. Sem eles, a regra de promessa não tem como impedir que valores diferentes sejam decididos."
+ ]
+}

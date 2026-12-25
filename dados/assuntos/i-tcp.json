@@ -1,0 +1,28 @@
+{
+ "id": "i-tcp",
+ "nome": "Conexão TCP",
+ "pai": "redes",
+ "ordem": 2,
+ "lugar": "Fica dentro de Redes porque é o transporte que o HTTP/1.1 e o HTTP/2 usam por baixo. O HTTP/3 usa outro transporte, o QUIC.",
+ "patente": 4,
+ "motivo": "Quem entende o handshake e os estados de fechamento consegue ler sinais de fila cheia e de socket vazado num servidor.",
+ "frase": "Canal que dois computadores abrem para trocar dados em ordem e com confirmação. Quase todo pedido HTTP antigo viaja sobre uma conexão assim.",
+ "explicacao": [
+  "Abrir uma conexão TCP começa com o handshake de três passos: o cliente envia SYN, o servidor responde SYN-ACK e o cliente confirma com ACK. Enquanto o handshake não termina, o kernel guarda a conexão incompleta numa fila. Concluída, ela vai para a fila de accept, cujo tamanho é limitado pelo backlog.",
+  "A aplicação retira a conexão dessa fila com accept() e passa a ler e escrever nela. Se a aplicação é lenta e a fila enche, novas conexões são recusadas ou esperam. Esse sintoma costuma indicar um worker sobrecarregado, e não um problema de rede.",
+  "No encerramento, cada lado envia FIN e recebe ACK. Quem fecha primeiro fica em TIME_WAIT, cerca de 60 segundos no Linux, para absorver pacotes atrasados. Muitos TIME_WAIT são normais em quem abre muitas conexões curtas. Muitos CLOSE_WAIT indicam outra coisa: a aplicação não fechou o socket depois que o outro lado fechou."
+ ],
+ "exemplo": "Um servidor recebe 300 conexões por segundo, e cada uma que ele fecha primeiro fica 60 segundos em TIME_WAIT. Em regime, cerca de 18 mil sockets ficam ocupados só nesse estado. Números inventados para ilustrar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   69
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que TIME_WAIT alto é sempre erro. Em quem abre muitas conexões curtas, ele é esperado.",
+  "Confundir CLOSE_WAIT com TIME_WAIT. O CLOSE_WAIT aponta para a aplicação que não fechou o socket."
+ ]
+}

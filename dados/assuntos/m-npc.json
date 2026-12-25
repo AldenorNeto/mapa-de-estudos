@@ -1,0 +1,27 @@
+{
+ "id": "m-npc",
+ "nome": "NP-completude",
+ "pai": "m-compl",
+ "ordem": 1,
+ "lugar": "Fica dentro de P versus NP porque NP-completo é um recorte de NP. A pergunta em aberto sobre P e NP é o pano de fundo dessa classe.",
+ "patente": 3,
+ "motivo": "Diz quais problemas são os mais difíceis de NP, e por que uma solução rápida para um vale para todos.",
+ "frase": "NP-completo é o grupo de problemas mais difíceis dentro de NP: se um deles tiver solução rápida, todos os outros de NP também terão.",
+ "explicacao": [
+  "NP é o conjunto de problemas em que uma resposta dada por alguém pode ser conferida rápido. Achar a resposta é outra história, porque o caminho conhecido costuma testar muitas possibilidades.",
+  "Para provar que um problema é NP-completo, transforma-se um problema conhecido, como SAT, nele em tempo polinomial. SAT foi o primeiro caso provado, em 1971. Na prática, quando um problema é NP-completo, busca-se uma solução aproximada ou um método para os casos reais pequenos."
+ ],
+ "exemplo": "Caixeiro viajante: visitar 20 cidades e voltar ao início pelo caminho mais curto. Testar todas as ordens dá cerca de 6 seguido de 16 zeros de caminhos possíveis.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   18
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que NP-completo significa impossível. Casos pequenos e casos especiais costumam ser resolvidos.",
+  "Achar que a redução resolve o problema. Ela só mostra que um problema é tão difícil quanto outro."
+ ]
+}

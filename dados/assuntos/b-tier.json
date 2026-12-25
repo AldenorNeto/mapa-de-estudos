@@ -1,0 +1,48 @@
+{
+ "id": "b-tier",
+ "nome": "Dados quentes e frios",
+ "pai": "guardar",
+ "ordem": 4,
+ "lugar": "Fica dentro de Armazenamento porque define onde cada dado é guardado conforme o uso, e não só o formato em que ele fica.",
+ "patente": 4,
+ "motivo": "Decide quanto se paga por dado que quase ninguém lê, e onde fica o histórico de anos que a empresa precisa guardar.",
+ "frase": "Separar os dados em camadas pela frequência de acesso, para pagar caro só pelo que precisa de resposta rápida.",
+ "explicacao": [
+  "Dados quentes são lidos o tempo todo e precisam de resposta rápida, por isso ficam em SSD ou em memória. Dados frios são lidos de vez em quando e podem ficar em HDD. Dados de arquivo quase nunca são lidos, como registros guardados por exigência de guarda.",
+  "Quanto mais frio o dado, menor o custo por GB e maior o tempo para recuperá-lo. Essa escolha é uma troca entre custo e velocidade, não uma regra fixa. Uma política de retenção define também quando o dado pode ser apagado com segurança.",
+  "A mudança de camada costuma ser automática, por idade ou por último acesso. O erro comum é mandar um dado para o arquivo e descobrir depois que um relatório semanal precisa dele."
+ ],
+ "exemplo": "Uma loja guarda as vendas dos últimos 90 dias em SSD, porque o painel consulta a cada minuto. As vendas de 90 dias até 5 anos ficam em HDD, para relatórios mensais. As mais antigas vão para o arquivo, por regra de guarda.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   19
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que a camada fria é só mais lenta: ela também custa menos por GB, mas pode levar horas para devolver o dado.",
+  "Mandar um dado para o arquivo sem olhar o acesso: se ele volta a ser consultado, a espera e o custo aparecem."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Três camadas das vendas da loja",
+   "camadas": [
+    [
+     "Quente",
+     "vendas dos últimos 90 dias, em SSD"
+    ],
+    [
+     "Fria",
+     "vendas de 90 dias a 5 anos, em HDD"
+    ],
+    [
+     "Arquivo",
+     "vendas mais antigas, para guarda"
+    ]
+   ]
+  }
+ ]
+}

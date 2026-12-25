@@ -1,0 +1,28 @@
+{
+ "id": "b-serie",
+ "nome": "Banco de séries temporais",
+ "pai": "modelos",
+ "ordem": 3,
+ "lugar": "Fica dentro de Modelos de banco porque organiza os dados em torno do tempo, em vez de tabelas comuns ou documentos.",
+ "patente": 3,
+ "motivo": "Mostra por que medição com hora precisa de banco ordenado por tempo, comprimido e com retenção.",
+ "frase": "Banco de séries temporais é um banco feito para guardar medições com data e hora, como a temperatura a cada segundo, e consultar intervalos de tempo com rapidez.",
+ "explicacao": [
+  "Uma série temporal é uma sequência de medições ligadas ao tempo. Os dados chegam em ordem de hora, quase nunca mudam depois e são consultados por intervalo, como a última hora. Um banco pensado para registros que mudam o tempo todo não é o ideal para isso.",
+  "Por isso esses bancos guardam os dados ordenados por tempo, comprimem os antigos e aplicam uma retenção. Por exemplo: 30 dias em detalhe e, depois, só médias por hora. Assim o custo fica sob controle.",
+  "Exemplos comuns são o InfluxDB e o TimescaleDB, este último uma extensão do PostgreSQL. Serviços de IoT, como o AWS IoT SiteWise, lidam com o mesmo tipo de dado."
+ ],
+ "exemplo": "Um sensor de temperatura de uma câmara fria envia uma medição por segundo, durante um ano: cerca de 31,5 milhões de pontos. A consulta da média entre 14h e 15h de ontem lê só as 3.600 medições desse intervalo, e não o ano inteiro.",
+ "erros": [
+  "Usar um banco de séries temporais como cadastro de clientes, com dados que mudam o tempo todo.",
+  "Guardar a medição bruta para sempre. A retenção existe para controlar o custo."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ }
+}

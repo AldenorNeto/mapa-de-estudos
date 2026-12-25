@@ -1,0 +1,28 @@
+{
+ "id": "m-kalman",
+ "nome": "Filtro de Kalman",
+ "pai": "m-estat",
+ "ordem": 5,
+ "lugar": "Fica dentro de estatística porque estima um estado a partir de dados com ruído. Difere de Monte Carlo, que estima por muitas amostras, e de Z-score, que só padroniza valores.",
+ "patente": 2,
+ "motivo": "Mostra como juntar uma previsão com uma medição barulhenta, dando a cada uma o peso da sua confiança.",
+ "frase": "Método que estima um valor que muda no tempo, combinando a previsão de um modelo com medições barulhentas e pesando cada uma pela confiança.",
+ "explicacao": [
+  "O filtro de Kalman repete dois passos. No passo de previsão, usa um modelo do sistema para dizer onde o valor deve estar agora. No passo de atualização, compara essa previsão com a medição nova e corrige a estimativa.",
+  "A correção é pesada pelo ganho de Kalman. Se o sensor é muito preciso, o filtro confia mais nele. Se a previsão é mais confiável, confia mais no modelo. O resultado fica mais estável do que a medição crua, sem guardar todo o histórico.",
+  "O filtro supõe que o sistema é linear e que o ruído segue uma distribuição normal. Quando isso falha, a estimativa pode ficar errada sem aviso. Variantes, como o filtro estendido e o unscented, lidam com sistemas não lineares, com mais custo de cálculo."
+ ],
+ "exemplo": "Um sensor de temperatura marca 22, 35, 23 e 21 graus, com picos causados por ruído. Um filtro de Kalman simples, que supõe que a temperatura muda pouco, estima 22,4; 22,9; 22,8 e 22,3 graus. Números inventados para ilustrar a suavização.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o filtro elimina o ruído. Ele só reduz o efeito do ruído quando o modelo e a estatística do ruído são razoáveis.",
+  "Usar o filtro simples em sistema muito não linear, sem a variante adequada."
+ ]
+}

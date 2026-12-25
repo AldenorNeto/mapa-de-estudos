@@ -1,0 +1,28 @@
+{
+ "id": "n-longo",
+ "nome": "Atenção eficiente",
+ "pai": "n-atenc",
+ "ordem": 1,
+ "lugar": "Fica dentro de Atenção porque busca a mesma relevância entre tokens com custo menor. Não é outro mecanismo: é a atenção vista pelo lado do custo com textos longos.",
+ "patente": 3,
+ "motivo": "Mostra por que a atenção comum fica cara com texto longo e o que cada variação troca por custo. Ajuda a lembrar que ganho de velocidade quase sempre tem alguma perda.",
+ "frase": "Atenção eficiente são variações da atenção comum que reduzem o custo em textos longos, comparando menos pares ou aproximando a conta.",
+ "explicacao": [
+  "A atenção comum compara cada token com todos os outros. Com n tokens, são n vezes n comparações. Dobrar o texto quadruplica a conta, e a memória das matrizes cresce do mesmo jeito. Por isso textos muito longos ficam caros.",
+  "Uma saída é a janela deslizante: cada token olha só para os vizinhos próximos, por exemplo uma janela de 512 tokens. A conta passa a crescer de forma linear com o tamanho do texto. Em troca, a ligação direta entre trechos distantes some e precisa passar por camadas intermediárias.",
+  "Outra saída é a atenção linearizada, que reescreve a conta para não montar a matriz completa. Ela aproxima a atenção com custo quase linear, mas aproxima, então pode perder precisão. Há ainda técnicas que resumem trechos antigos em memórias. Cada uma troca custo por algum tipo de perda."
+ ],
+ "exemplo": "Um texto de 100 mil tokens tem 10 bilhões de pares na atenção comum, ou seja, 100 mil ao quadrado. Com uma janela de 512 tokens, cada token compara com 512 vizinhos: são 51,2 milhões de pares. Contas simples.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que janela deslizante enxerga o texto inteiro de uma vez. Trechos distantes só se ligam por camadas.",
+  "Achar que a versão linear é igual à atenção comum. Ela aproxima a conta e pode perder precisão."
+ ]
+}
