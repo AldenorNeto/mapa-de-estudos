@@ -6,13 +6,90 @@
  "lugar": "É a segunda metade do controle de acesso: decidir o que a pessoa pode fazer.",
  "patente": 7,
  "motivo": "Falha de autorização é comum, grave e difícil de achar por ferramenta automática.",
- "frase": "Autorização decide, a cada ação, se o usuário pode fazer aquilo com aquele recurso.",
+ "padrao": true,
+ "frase": "Autorização é decidir, a cada ação, se esta pessoa pode fazer aquilo com aquele registro específico.",
+ "problema": "Bia, atendente da loja 2, troca o número do pedido no endereço e estorna uma compra da loja 5. O sistema conferia apenas se ela estava logada.",
  "explicacao": [
-  "Autorização é a decisão que vem depois de saber quem é o usuário. Ela verifica se ele tem permissão para a ação pedida sobre um recurso específico, e não apenas se está logado. A abordagem pede controle granular, com modelo híbrido de RBAC e ABAC para cenários complexos.",
-  "RBAC atribui papéis, como analista ou administrador, e é simples de entender. ABAC avalia atributos do usuário e do recurso, como departamento, região ou nível de sigilo. A combinação usa papéis como primeira barreira e políticas ABAC, em OPA por exemplo, para condições finas.",
-  "Uma dessas políticas pode liberar o acesso só quando a região do usuário bate com a do relatório. A checagem deve ocorrer no backend, nunca só na interface."
+  "A primeira regra usa o papel: atendente pode estornar, visitante não. Isso é RBAC, controle por papéis. É simples, mas sozinho não separa a loja 2 da loja 5.",
+  "Para isso entram atributos do usuário, do registro e do momento, como loja e valor. É o ABAC. O comum é combinar: o papel abre a porta e os atributos decidem o caso. As regras podem ficar no código ou num motor de políticas, como o OPA.",
+  "A decisão acontece no servidor, em toda rota e para cada registro, e nega quando nenhuma regra permite. Esconder o botão melhora a tela, mas quem chama a rota direto passa por cima."
  ],
- "exemplo": "Um analista de vendas do Sudeste pode exportar relatórios da região Sudeste, mas não os de outra região, mesmo tendo o papel de analista.",
+ "exemplo": {
+  "cena": "Numa rede de lojas, a equipe escreve quem pode estornar o quê: atendente estorna até R$ 200 da própria loja, e acima disso é com o gerente da mesma loja.",
+  "passos": [
+   "Bia pede o estorno de um pedido de R$ 90 da loja 2. O papel e a loja conferem, e o estorno sai.",
+   "Ela tenta um pedido da loja 5. O servidor compara a loja dela com a do pedido e nega.",
+   "Ela tenta R$ 350 da loja 2. O valor passa do limite, e o pedido vai para o gerente.",
+   "Cada negativa é registrada, para alguém notar tentativas repetidas."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Bia estorna R$ 90: o que cada checagem decide",
+   "linhas": [
+    "Só confere o login",
+    "Confere o papel",
+    "Confere papel e loja"
+   ],
+   "colunas": [
+    "Pedido da loja 2",
+    "Pedido da loja 5"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Estorna",
+      ""
+     ],
+     [
+      "erro",
+      "Estorna",
+      "não devia"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Estorna",
+      ""
+     ],
+     [
+      "erro",
+      "Estorna",
+      "o papel não vê a loja"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Estorna",
+      ""
+     ],
+     [
+      "certo",
+      "Nega",
+      ""
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-oauth": "como um aplicativo recebe permissão limitada para agir por alguém, sem a senha dessa pessoa",
+  "s-rls": "o filtro no banco que garante que consultas da loja 2 não tragam linhas da loja 5"
+ },
+ "erros": [
+  "Conferir o papel e esquecer de conferir de quem é o registro.",
+  "Checar permissão só na tela.",
+  "Criar um papel novo para cada exceção, até ninguém saber o que cada um faz."
+ ],
+ "comecar": "Escolha a ação mais perigosa e escreva numa frase quem pode fazê-la e sobre quais registros. Depois faça um teste em que o usuário errado tenta e precisa receber não.",
+ "desafio": {
+  "pergunta": "O gerente da loja 2 chama a rota de estorno direto para um pedido de R$ 900 da loja 5. A regra diz que gerente estorna acima de R$ 200, na própria loja. O que o servidor faz?",
+  "resposta": "Nega. O papel permite o valor, mas a loja do pedido não é a dele. Checar só o papel deixaria passar, e por isso a loja está escrita na regra."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

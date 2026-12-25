@@ -6,13 +6,107 @@
  "lugar": "É a parte da segurança que estuda como os sistemas são atacados.",
  "patente": 7,
  "motivo": "Conhecer os ataques é o que permite reconhecer código vulnerável ao revisar.",
- "frase": "Ataques exploram falhas de código, rede, pessoas e disponibilidade para obter acesso ou derrubar serviços.",
+ "padrao": true,
+ "frase": "Ataques são as formas de explorar falhas de código, rede, pessoas e disponibilidade para obter acesso, dados ou derrubar um serviço.",
+ "problema": "Uma escola protege o sistema de matrículas com HTTPS e se considera segura. Um dia as notas de uma turma mudam. O canal estava cifrado: a entrada foi pela pessoa que tinha a senha.",
  "explicacao": [
-  "Esse bloco reúne os principais caminhos que um atacante usa. O ataque pode começar no usuário, com phishing e engenharia social; pode atingir a aplicação por injeção; pode forçar o servidor a agir como cliente; ou pode atacar o canal de comunicação e a disponibilidade.",
-  "A tabela de referência agrupa vetores como CSRF, XSS, SQL Injection, injeção de comando, SSRF, MITM, quebra de autenticação, path traversal, clickjacking, phishing, exfiltração por API, desserialização insegura, escalonamento de privilégio, DoS e DDoS, ataques à cadeia de suprimentos e session fixation. Cada um tem impacto, indicadores e mitigação próprios.",
-  "As falhas se encadeiam: phishing pode levar a CSRF, injeções podem chegar a RCE, e SSRF explora o backend que um MITM tentaria interceptar. Por isso a defesa precisa ser em camadas."
+  "A história encadeia três passos: a pessoa é enganada, a conta é tomada e uma checagem ausente amplia o acesso. Um elo corrigido já teria mudado o resultado, por isso a defesa é em camadas.",
+  "Os ataques podem começar no usuário, na aplicação, no canal ou na disponibilidade. Outras cadeias existem: phishing pode preparar um CSRF, e uma injeção pode chegar à execução de código no servidor, a RCE.",
+  "Há também o SSRF, que faz o servidor buscar endereços internos, a fixação de sessão e a desserialização insegura. Somam-se a extração de dados por API, o DDoS e os ataques à cadeia de fornecimento de software. Cada um tem impacto, sinais e correção próprios."
  ],
- "exemplo": "Um e-mail falso leva a vítima a clicar em algo, e a partir daí uma requisição forjada altera dados enquanto ela está logada.",
+ "exemplo": {
+  "cena": "Na escola fictícia, a secretaria recebe um e-mail que imita o suporte e pede para confirmar a senha numa página falsa. Tudo começa aí.",
+  "passos": [
+   "A funcionária digita a senha na página falsa. É engenharia social, sem falha de código.",
+   "Como o sistema não pede segundo fator, a senha basta para entrar. A conta foi tomada.",
+   "A conta é da secretaria, mas o servidor não confere o papel na rota de notas. Ela altera notas, função de professor.",
+   "A escola passa a exigir segundo fator, confere a permissão no servidor e registra cada alteração de nota."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde cada ataque pega",
+   "colunas": [
+    [
+     "Pessoa e conta",
+     [
+      "engenharia social",
+      "clickjacking",
+      "tomada de conta"
+     ]
+    ],
+    [
+     "Aplicação",
+     [
+      "injeção",
+      "requisição forjada",
+      "path traversal",
+      "escalonamento de privilégio"
+     ]
+    ],
+    [
+     "Canal e serviço",
+     [
+      "man-in-the-middle",
+      "repetição",
+      "canal lateral",
+      "negação de serviço"
+     ]
+    ]
+   ],
+   "nota": "Agrupamento para estudo. Um mesmo incidente costuma passar por mais de uma coluna."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "A cadeia na escola",
+   "passos": [
+    [
+     "passo",
+     "E-mail falso",
+     "a senha é entregue"
+    ],
+    [
+     "passo",
+     "Conta tomada",
+     "sem segundo fator"
+    ],
+    [
+     "passo",
+     "Privilégio ampliado",
+     "a rota de notas não confere o papel"
+    ],
+    [
+     "fim",
+     "Notas alteradas",
+     "dano na turma"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-inj": "entra pelo texto que o programa passa a tratar como comando",
+  "s-pedido": "faz o navegador ou o servidor disparar um pedido que ninguém pretendia",
+  "s-conta": "é o resultado de senha ou sessão nas mãos erradas, como o da secretaria",
+  "s-mitm": "ataca o caminho da conversa entre cliente e servidor",
+  "s-ddos": "mira a disponibilidade, esgotando os recursos do serviço",
+  "s-social": "engana a pessoa e dispensa falha no código, como o e-mail falso",
+  "s-canal": "descobre segredos pelo que o sistema vaza ao rodar, como o tempo",
+  "s-replay": "reaproveita uma mensagem legítima copiada",
+  "s-escal": "amplia o que uma conta já dentro consegue fazer",
+  "s-click": "desvia o clique da pessoa para um botão escondido de outro site",
+  "s-path": "usa um nome de arquivo para sair da pasta permitida"
+ },
+ "erros": [
+  "Achar que HTTPS protege contra falhas da aplicação ou contra golpes.",
+  "Estudar cada ataque isolado e não ver que um abre caminho para o outro.",
+  "Esconder o botão na tela e deixar o servidor sem checagem."
+ ],
+ "comecar": "Escolha uma ação sensível do sistema, como alterar notas. Liste quem pode pedi-la, por onde o pedido passa e qual controle barra cada caminho de ataque.",
+ "desafio": {
+  "pergunta": "A escola só tem verba para uma correção agora. A senha da secretaria ainda pode ser roubada. Segundo fator ou checagem de papel na rota de notas?",
+  "resposta": "A checagem de papel: sem ela, qualquer conta logada altera notas, até a de quem não foi enganado. O segundo fator vem em seguida, para dificultar a tomada de contas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,47 @@
  "lugar": "É uma forma de analisar risco antes de escolher defesas. Serve para qualquer sistema, não só para golpes.",
  "patente": 7,
  "motivo": "Treina a pensar como atacante antes de construir, habilidade difícil de automatizar.",
- "frase": "Modelo de ameaça lista ativos, atacantes e caminhos possíveis antes de escolher as defesas.",
+ "padrao": true,
+ "frase": "Modelo de ameaça é pensar, antes de construir, o que alguém pode fazer de ruim com o sistema e o que fazer a respeito.",
  "explicacao": [
-  "Modelo de ameaça é a análise feita antes de construir ou revisar um sistema. Ele pergunta o que queremos proteger, quem pode atacar, por onde e com que objetivo. Usa-se STRIDE e modelos afins para classificar as ameaças.",
-  "No golpe de acesso remoto, o ataque não quebra criptografia nem autenticação: ele obtém uma ação legítima de quem já está autenticado. Por isso a causa raiz é a autorização concedida por engano, e não uma falha de software.",
-  "Defesas que não dependem de a vítima acertar sempre são as mais eficazes, como limites, separação de ambientes, atrito em operações sensíveis e detecção no lado do banco. Cada medida pode ser mapeada a um princípio de engenharia, como isolamento, limitação de dano e menor privilégio."
+  "A análise responde quatro perguntas: no que estamos trabalhando, o que pode dar errado, o que vamos fazer e se ficou bom. Começa pelos ativos (o que vale proteger) e segue quem pode atacar e por onde.",
+  "STRIDE é um roteiro para não esquecer tipos de ameaça: falsificar identidade, adulterar dados, negar o que fez, vazar informação, derrubar o serviço e ganhar permissão indevida.",
+  "Nem todo problema é falha de software: num golpe, a própria pessoa autenticada faz a ação. Por isso valem defesas que não dependem de ela acertar sempre, como limite, menor privilégio, separação, confirmação extra e detecção."
  ],
- "exemplo": "Antes de lançar um serviço de exportação, a equipe lista como ativo os dados de clientes, considera um funcionário com acesso comum como atacante possível e define um limite diário de exportação como defesa.",
+ "exemplo": "Antes de lançar a exportação de dados de clientes, a equipe supõe um funcionário com conta comum copiando a base. Decide que só alguns papéis exportam, até 500 registros por dia, com registro de quem exportou.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "As quatro perguntas na exportação",
+   "passos": [
+    [
+     "dado",
+     "No que trabalhamos?",
+     "exportar dados de clientes"
+    ],
+    [
+     "decisao",
+     "O que pode dar errado?",
+     "conta comum copia a base"
+    ],
+    [
+     "passo",
+     "O que vamos fazer?",
+     "papel restrito, limite e registro"
+    ],
+    [
+     "fim",
+     "Ficou bom?",
+     "rever e testar antes de lançar"
+    ]
+   ],
+   "volta": "Mudou o sistema, as perguntas voltam."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Um funcionário autorizado exporta 500 registros por dia durante 30 dias, sem passar do limite. O que falta?",
+  "resposta": "São 15 mil registros. Falta olhar o acumulado, com alerta e revisão, e perguntar se esse papel precisa mesmo exportar tanto."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

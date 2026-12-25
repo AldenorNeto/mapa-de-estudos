@@ -3,16 +3,79 @@
  "nome": "Man-in-the-middle",
  "pai": "s-ataq",
  "ordem": 4,
- "lugar": "Fica dentro de ataques porque é o ataque ao canal de comunicação, enquanto os outros atacam a aplicação ou as pessoas.",
+ "lugar": "Fica dentro de ataques porque é o de quem se põe no meio da conversa, entre cliente e servidor, para ler ou alterar o que passa.",
  "patente": 3,
  "motivo": "O HTTPS resolve a maior parte.",
- "frase": "Man-in-the-middle intercepta e altera a comunicação entre cliente e servidor quando falta TLS adequado.",
+ "padrao": true,
+ "frase": "Man-in-the-middle é quando alguém no caminho da rede, entre o cliente e o servidor, lê ou altera o que um manda ao outro.",
  "explicacao": [
-  "Um atacante posicionado no caminho da rede lê ou altera os dados trocados entre o cliente e o servidor. Os sinais são certificados inválidos e tráfego em HTTP, e os impactos são o roubo de credenciais e a alteração de payloads.",
-  "A defesa principal é TLS com certificados válidos, que impede a leitura e confirma a identidade do servidor. HSTS força o navegador a usar HTTPS, e DNSSEC protege a resolução de nomes. VPNs também reduzem a exposição em redes não confiáveis.",
-  "Como a chave pública também pode ser trocada no meio do caminho, a validação de certificados é o ponto crítico. É necessário PKI ou outro mecanismo de confiança para validar chaves públicas, pois aceitar uma chave sem verificação abre caminho para o ataque."
+  "Sem proteção, como em HTTP puro, quem está no caminho rouba senhas e altera conteúdos. Tráfego em HTTP e certificado inválido são sinais de alerta. O TLS, usado no HTTPS, cifra a conversa e confere a identidade do servidor por um certificado.",
+  "Essa conferência é o ponto crítico. Quem está no meio pode oferecer a própria chave pública, e só uma cadeia de confiança, a PKI, mostra que ela não é a do servidor. HSTS faz o navegador insistir em HTTPS após a primeira visita. DNSSEC autentica respostas de DNS, e uma VPN reduz a exposição em redes não confiáveis."
  ],
- "exemplo": "Em uma rede Wi-Fi pública, um aplicativo que aceita certificado inválido envia a senha a quem está no meio; com validação correta, a conexão é recusada.",
+ "exemplo": "Numa rede Wi-Fi pública, um aplicativo fictício aceita qualquer certificado e entrega a senha a um intruso que se passa pelo servidor. Com validação correta, o certificado do intruso é recusado e a senha não sai.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O aplicativo que confere o certificado",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "Aplicativo",
+     "Só envia a senha depois de validar o certificado."
+    ],
+    [
+     "intruso",
+     "pessoa",
+     "Intruso",
+     "Controla o caminho e finge ser o servidor."
+    ],
+    [
+     "servidor",
+     "passo",
+     "Servidor",
+     "Tem certificado emitido por uma autoridade confiável."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "intruso"
+    ],
+    [
+     "servidor"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "intruso",
+     "servidor",
+     "Abre a própria conexão com o servidor para repassar dados."
+    ],
+    [
+     "intruso",
+     "app",
+     "Apresenta ao aplicativo um certificado que não é confiável."
+    ],
+    [
+     "app",
+     "intruso",
+     "A senha não é enviada.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Desligar a validação do certificado para um teste e publicar assim.",
+  "Achar que o cadeado garante que o site é honesto: ele prova o nome, não a intenção."
+ ],
+ "desafio": {
+  "pergunta": "O aplicativo valida certificados, mas o suporte pede ao usuário que instale uma autoridade certificadora enviada por mensagem. Ele segue protegido?",
+  "resposta": "Talvez não. Se o aplicativo confiar em autoridades instaladas pelo usuário, quem controla essa emite certificados falsos que passam. O usuário deve recusar, e o aplicativo pode restringir as autoridades aceitas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

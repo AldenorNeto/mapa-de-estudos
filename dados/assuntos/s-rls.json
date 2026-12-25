@@ -24,5 +24,80 @@
  "erros": [
   "Pedir no prompt que o modelo mostre só os dados da unidade do usuário. O modelo pode não obedecer.",
   "Esquecer que a regra vale para toda consulta, inclusive as feitas por outras ferramentas."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde o filtro da unidade 3 entra",
+   "nos": [
+    [
+     "gerente",
+     "pessoa",
+     "Gerente",
+     "Trabalha na unidade 3 e pergunta quanto foi vendido."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Escreve o SQL sem saber quem está perguntando."
+    ],
+    [
+     "camada",
+     "passo",
+     "Camada de dados",
+     "Sabe a unidade do gerente e acrescenta o filtro."
+    ],
+    [
+     "outro",
+     "passo",
+     "Outro caminho",
+     "Uma ferramenta que vai direto ao banco, sem o filtro."
+    ],
+    [
+     "vendas",
+     "dado",
+     "Vendas",
+     "Tabela com as vendas de todas as unidades."
+    ]
+   ],
+   "fileiras": [
+    [
+     "gerente"
+    ],
+    [
+     "modelo"
+    ],
+    [
+     "camada",
+     "outro"
+    ],
+    [
+     "vendas"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "gerente",
+     "modelo",
+     "Quanto vendemos ontem?"
+    ],
+    [
+     "modelo",
+     "camada",
+     "SELECT sum(valor) FROM vendas"
+    ],
+    [
+     "camada",
+     "vendas",
+     "A mesma consulta, com WHERE unidade_id = 3."
+    ],
+    [
+     "outro",
+     "vendas",
+     "Vai direto e traz todas as unidades. É a brecha a fechar."
+    ]
+   ]
+  }
  ]
 }

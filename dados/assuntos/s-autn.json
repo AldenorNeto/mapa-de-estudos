@@ -6,13 +6,92 @@
  "lugar": "É a primeira metade do controle de acesso: confirmar quem é.",
  "patente": 7,
  "motivo": "Sem identidade confiável, nenhuma outra regra de acesso vale.",
- "frase": "Autenticação confirma a identidade de quem acessa, idealmente com mais de um fator.",
+ "padrao": true,
+ "frase": "Autenticação é conferir se quem tenta entrar é mesmo quem diz ser.",
+ "problema": "Lia usa a mesma senha em vários sites. Um deles vaza. Um programa testa essa senha numa loja, entra na conta dela e compra com o cartão salvo. A loja só perguntava a senha.",
  "explicacao": [
-  "Autenticação é o processo de verificar que quem tenta entrar é realmente a pessoa que diz ser. Ela pode usar algo que a pessoa sabe, como senha, algo que possui, como um código no celular, ou algo que é, como a biometria. O MFA exige pelo menos dois desses fatores.",
-  "Os métodos mais comuns são sessões no servidor, tokens JWT autocontidos, OAuth2 para delegação e OpenID Connect para login. Para acessos sensíveis, recomenda-se TOTP, WebAuthn e chaves de segurança, e as passkeys aparecem como tendência para reduzir o uso de senhas.",
-  "Falhas comuns incluem tokens previsíveis, ausência de expiração e falta de limite de tentativas, que permitem força bruta e tomada de conta. Por isso as defesas combinam MFA, rate limiting e expiração curta."
+  "A prova pode ser algo que a pessoa sabe (senha), tem (celular ou chave de segurança) ou é (digital). MFA é exigir dois tipos diferentes. Duas senhas continuam sendo um tipo só.",
+  "Os fatores não protegem igual. O código digitado impede quem só tem a senha vazada, mas uma página falsa pode pedi-lo e repassar na hora. Passkey e chave de segurança, que usam o padrão WebAuthn, ficam presas ao endereço do site verdadeiro.",
+  "Entrar é só o começo. O sistema precisa lembrar quem entrou, com sessão no servidor ou com token, e isso precisa ser imprevisível e vencer. Um provedor de identidade pode cuidar de tudo por várias aplicações. OpenID Connect é o padrão para usar o login dele."
  ],
- "exemplo": "Além da senha, o sistema pede um código de um aplicativo autenticador; mesmo com a senha vazada, o invasor não entra sem o segundo fator.",
+ "exemplo": {
+  "cena": "A loja decide reforçar o login de Lia sem tornar cada visita um transtorno.",
+  "passos": [
+   "Primeiro limita as tentativas erradas, para um programa não testar milhares de senhas.",
+   "Depois pede um segundo fator em aparelho novo: um código de um aplicativo autenticador, que muda a cada poucos segundos.",
+   "Oferece passkey, um login em que o aparelho prova quem é Lia sem enviar senha ao site.",
+   "Quando ela entra, cria um acesso que vence e pode ser encerrado se o celular sumir."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que segura a conta de Lia",
+   "linhas": [
+    "Só senha",
+    "Senha e código",
+    "Passkey"
+   ],
+   "colunas": [
+    "Senha vazada",
+    "Página falsa"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Invasor entra",
+      ""
+     ],
+     [
+      "erro",
+      "Senha capturada",
+      ""
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Barrado",
+      "falta o código"
+     ],
+     [
+      "erro",
+      "Pode entrar",
+      "repassa o código"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Barrado",
+      "não há senha a usar"
+     ],
+     [
+      "certo",
+      "Barrado",
+      "endereço não bate"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-sess": "como a loja lembra que Lia já entrou, guardando o registro no servidor e apagando quando precisa",
+  "s-jwt": "o token assinado que leva os dados de quem entrou e é conferido sem consultar um registro",
+  "s-idp": "o serviço que faz o login por várias aplicações, para a loja não guardar senhas sozinha",
+  "s-passk": "a forma de entrar sem senha que resiste à página falsa da história"
+ },
+ "erros": [
+  "Achar que o login correto já permite a ação. Isso é decidido pela autorização.",
+  "Deixar tentativas ilimitadas e tokens que nunca vencem.",
+  "Proteger o login e esquecer a recuperação de conta, que vira o caminho mais fácil."
+ ],
+ "comecar": "Liste cada porta de entrada, inclusive a recuperação de senha. Para cada uma, confira limite de tentativas, segundo fator nas contas sensíveis e validade do acesso criado.",
+ "desafio": {
+  "pergunta": "Lia ativou o código do aplicativo. Ela recebe um link para uma cópia da loja que pede senha e código. Ela está protegida? O que mudaria isso?",
+  "resposta": "Não: a cópia pode repassar o código à loja verdadeira antes de ele vencer. Uma passkey resiste, porque só funciona no endereço para o qual foi criada."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

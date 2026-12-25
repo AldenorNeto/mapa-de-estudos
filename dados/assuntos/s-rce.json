@@ -6,13 +6,46 @@
  "lugar": "Fica dentro de injeção porque é o caso em que a entrada vira comando do sistema operacional, o nível mais grave da família.",
  "patente": 4,
  "motivo": "É o pior resultado possível, e preocupa em agentes que rodam comandos.",
- "frase": "Execução remota de comando ocorre quando a entrada vira comando no sistema operacional do servidor.",
+ "padrao": true,
+ "frase": "Execução de comando é quando um texto vindo de fora vira comando no sistema operacional do servidor.",
  "explicacao": [
-  "Command injection acontece quando o servidor monta um comando do sistema operacional com texto vindo do usuário. Se a entrada não for tratada, pode incluir separadores e outros comandos, que rodam com os privilégios do processo.",
-  "Quando o atacante consegue executar código no servidor, dizemos que há execução remota de código, ou RCE. O impacto é o comprometimento total, com processos inesperados, shells remotos e arquivos alterados. A deserialização insegura também pode levar a RCE.",
-  "A defesa tem três partes: não montar comandos com texto do usuário, usar APIs que recebem os argumentos separados e dar ao processo o mínimo de privilégio. Aplicar patches rápido reduz a janela de ataque quando o problema está em bibliotecas."
+  "Na command injection, o servidor monta uma linha de comando com texto do usuário. Separadores nesse texto podem iniciar outros comandos, com os privilégios do processo. Isso é uma forma de execução remota de código, ou RCE, que também pode vir de desserialização insegura, ao recriar objetos de dados não confiáveis.",
+  "A defesa é evitar o comando quando uma biblioteca faz o serviço. Se precisar dele, passe os argumentos separados, sem shell, o interpretador de comandos. Dê ao processo o mínimo de privilégio e atualize as bibliotecas. Processos inesperados, shells remotos e arquivos alterados são sinais de invasão."
  ],
- "exemplo": "Um sistema que converte imagens chama um comando de linha com o nome do arquivo enviado; sem tratamento, um nome malicioso pode fazer o servidor executar outros comandos.",
+ "exemplo": "Um serviço converte fotos chamando um programa com o nome do arquivo enviado. Colado numa linha do shell, um nome malicioso roda outros comandos. Passado como argumento separado, e trocado por um nome gerado pelo servidor, é só um arquivo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Como o nome da foto chega ao conversor",
+   "colunas": [
+    [
+     "Uma linha para o shell",
+     [
+      "\"converter \" + nome",
+      "o shell interpreta separadores",
+      "o nome pode virar comando"
+     ]
+    ],
+    [
+     "Argumentos separados",
+     [
+      "[\"converter\", nome]",
+      "sem shell no meio",
+      "o nome é um único argumento"
+     ]
+    ]
+   ],
+   "nota": "Comando fictício. Um nome começado por hífen ainda pode ser lido como opção do programa."
+  }
+ ],
+ "erros": [
+  "Tentar filtrar caracteres perigosos e continuar usando o shell.",
+  "Rodar o conversor com conta de administrador."
+ ],
+ "desafio": {
+  "pergunta": "O conversor de fotos já recebe argumentos separados, mas roda como administrador e usa uma biblioteca com falha conhecida. O que falta?",
+  "resposta": "Atualizar a biblioteca e rodar o processo com uma conta que só leia a foto e grave o resultado. Separar argumentos não protege contra falha dentro do próprio conversor."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

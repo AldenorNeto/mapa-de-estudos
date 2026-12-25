@@ -14,6 +14,22 @@
  ],
  "exemplo": "Um site de banco tem o botão Confirmar transferência de 500 reais. Um site falso exibe o banco num iframe transparente, com o botão exatamente por cima de um prêmio falso. A vítima clica no prêmio e confirma a transferência sem perceber.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que está por cima do quê",
+   "camadas": [
+    [
+     "Banco em iframe transparente",
+     "recebe o clique em Confirmar transferência"
+    ],
+    [
+     "Página falsa visível",
+     "a vítima vê só o botão do prêmio"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

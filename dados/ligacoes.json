@@ -108,7 +108,7 @@
  {"de":"s-claims","para":"s-autz","motivo":"A autorização lê as claims para decidir."},
  {"de":"s-oauth","para":"s-autn","motivo":"Com o OpenID Connect por cima, o OAuth2 também serve para login."},
  {"de":"s-oauth","para":"s-jwt","motivo":"O token de acesso do OAuth2 costuma ser um JWT."},
- {"de":"s-ameaca","para":"s-remoto","motivo":"O golpe foi o caso usado nas suas anotações para montar um modelo de ameaça."},
+ {"de":"s-ameaca","para":"s-remoto","motivo":"No golpe, quem age é a própria pessoa autenticada, e o modelo de ameaça precisa prever isso."},
  {"de":"s-owasp","para":"s-ataq","motivo":"A lista agrupa por risco as falhas que estes ataques exploram."},
  {"de":"s-entrada","para":"s-agent","motivo":"É a principal ameaça que as defesas de agentes tentam conter."},
  {"de":"s-artif","para":"s-integ","motivo":"O artifact publicado é o que a verificação confere."},

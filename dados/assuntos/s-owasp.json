@@ -6,13 +6,46 @@
  "lugar": "É uma lista de riscos por ordem de importância. Não é um ataque, e por isso saiu de Ataques.",
  "patente": 4,
  "motivo": "É boa lista de partida para revisar, menos profunda que cada ataque.",
- "frase": "OWASP Top 10 lista as dez categorias de risco mais comuns em aplicações web.",
+ "padrao": true,
+ "frase": "OWASP Top 10 é uma lista das dez categorias de risco mais críticas em aplicações web, usada como roteiro de revisão.",
  "explicacao": [
-  "A OWASP publica uma lista periódica com as categorias de risco mais frequentes em aplicações web. A edição de 2021 é a usada como referência e serve de checklist para equipes de desenvolvimento e de segurança. Cada categoria agrupa várias falhas parecidas, e não uma vulnerabilidade específica.",
-  "A lista é aplicada a sistemas de relatórios. A quebra de controle de acesso gera acesso indevido a dados sensíveis, e a mitigação é ABAC com atributos como departamento. Falhas criptográficas expõem dados pessoais, e falhas de injeção permitem manipular consultas de relatórios.",
-  "Também aparecem falhas de autenticação, que levam a acessos com credenciais vazadas, falhas de log, que escondem acessos, e SSRF, que alcança metadados da nuvem. A mitigação típica combina MFA, log estruturado e bloqueio de endpoints internos."
+  "A OWASP, fundação aberta de segurança, atualiza a lista de tempos em tempos. A edição atual é a de 2025. Ela combina dados de vulnerabilidades com uma pesquisa com profissionais.",
+  "Cada categoria junta várias falhas parecidas. Serve para lembrar o que verificar, mas passar pelos dez itens não prova que o sistema é seguro.",
+  "Na de 2025, controle de acesso quebrado segue em primeiro e passou a incluir SSRF, quando o servidor é levado a buscar um endereço que o atacante escolheu. Entraram falhas na cadeia de suprimentos de software e tratamento errado de condições excepcionais."
  ],
- "exemplo": "Em um sistema de relatórios, a categoria A10, SSRF, permite alcançar os metadados de nuvem, como o endereço IMDS.",
+ "exemplo": "Um sistema de relatórios importa o logotipo por um link. Alguém informa o endereço interno de metadados da nuvem, e o servidor busca e devolve credenciais. A defesa é aceitar só destinos permitidos e bloquear endereços internos.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As dez categorias de 2025",
+   "colunas": [
+    [
+     "A01 a A05",
+     [
+      "A01 Controle de acesso quebrado",
+      "A02 Configuração insegura",
+      "A03 Cadeia de suprimentos de software",
+      "A04 Falhas criptográficas",
+      "A05 Injeção"
+     ]
+    ],
+    [
+     "A06 a A10",
+     [
+      "A06 Design inseguro",
+      "A07 Falhas de autenticação",
+      "A08 Integridade de software ou dados",
+      "A09 Falhas de log e alerta",
+      "A10 Condições excepcionais mal tratadas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O roteiro do time, feito em 2021, testa SSRF como item A10. O que mudar ao adotar a edição atual?",
+  "resposta": "Manter o teste de SSRF, agora dentro de A01, e criar o item A10 de 2025: o que o sistema faz quando algo falha. Também ampliar o item de componentes desatualizados para toda a cadeia de suprimentos (A03)."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,66 @@
  "lugar": "É a parte da segurança que decide quem entra e o que pode fazer.",
  "patente": 7,
  "motivo": "Decide quem pode fazer o quê, e agora inclui agentes agindo em nome de pessoas.",
- "frase": "Identidade e acesso definem quem é a pessoa e o que ela pode fazer.",
+ "padrao": true,
+ "frase": "Controle de acesso é o conjunto de regras que define quem entra no sistema e o que cada um pode fazer lá dentro.",
+ "problema": "Um portal pede senha e, depois disso, entrega qualquer relatório a quem souber o número dele. Quem entra para ver vendas acaba lendo a folha de pagamento.",
  "explicacao": [
-  "O controle de identidade e acesso responde a duas perguntas separadas: quem é você, que é a autenticação, e o que você pode fazer, que é a autorização. Confundir as duas é uma das causas mais comuns de falha, porque um login correto não garante que a ação seja permitida.",
-  "A autenticação usa senha, MFA, sessões, JWT e provedores de identidade, e a autorização usa RBAC, ABAC, claims e OAuth2. Cada peça cuida de uma parte do ciclo.",
-  "Na prática, o modelo recomendado é híbrido: o papel do usuário abre a porta e atributos como região e departamento decidem o resto. Sessões servem à interface, e tokens servem às APIs."
+  "São duas perguntas, nesta ordem. Autenticação: quem é você? Autorização: você pode fazer isto, com este item? Acertar a primeira não responde a segunda.",
+  "A autorização combina o papel (RBAC) com atributos como região e área (ABAC). Esses dados podem viajar no token como claims, informações sobre a pessoa que o servidor confere antes de usar.",
+  "A tela costuma usar sessão, e as APIs costumam usar token. Quem age por outra pessoa, como um aplicativo ou um agente, não deve receber a senha nem mais poder que o necessário."
  ],
- "exemplo": "Um usuário só vê relatórios da região br-southeast dos departamentos finance ou sales.",
+ "exemplo": {
+  "cena": "Clara, analista de finanças do Sudeste, usa o portal de relatórios. Ela pode ler apenas relatórios do Sudeste, das áreas de finanças ou vendas.",
+  "passos": [
+   "Clara entra com senha e segundo fator. Agora o portal sabe quem ela é.",
+   "Ela pede um relatório de vendas do Sudeste. O papel de analista permite ler, e região e área conferem.",
+   "Ela pede um relatório de outra região. O login continua válido, mas o portal nega.",
+   "Ela deixa um agente de IA montar o resumo. O agente recebe um token só de leitura, que vence logo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O pedido de relatório de Clara",
+   "passos": [
+    [
+     "passo",
+     "Autentica",
+     "quem está pedindo?"
+    ],
+    [
+     "decisao",
+     "O papel permite ler?",
+     "analista"
+    ],
+    [
+     "decisao",
+     "Região e área conferem?",
+     "Sudeste, finanças ou vendas"
+    ],
+    [
+     "fim",
+     "Entrega o relatório",
+     "e registra o acesso"
+    ]
+   ],
+   "volta": "Se uma resposta for não, o portal nega."
+  }
+ ],
+ "partes": {
+  "s-autn": "a primeira pergunta: confirma que é Clara antes de qualquer outra decisão",
+  "s-autz": "a segunda pergunta: decide, a cada relatório, se Clara ou o agente dela pode vê-lo"
+ },
+ "erros": [
+  "Tratar estar logado como estar autorizado.",
+  "Dar ao agente ou à integração a mesma conta e todo o poder da pessoa.",
+  "Esquecer de retirar permissões quando alguém muda de função ou sai."
+ ],
+ "comecar": "Monte uma tabela com os papéis nas linhas e as ações nas colunas. Marque o que é permitido, anote quais atributos limitam cada caso e negue o resto.",
+ "desafio": {
+  "pergunta": "Clara pede ao agente um resumo que inclui um relatório de recursos humanos do Sudeste. O papel e a região conferem. O que deve acontecer?",
+  "resposta": "O portal nega esse relatório, porque a área não é finanças nem vendas. O agente faz o resumo com o restante e avisa o que ficou de fora."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

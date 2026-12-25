@@ -6,13 +6,46 @@
  "lugar": "Fica dentro de injeção porque é a forma de injeção mais conhecida, aplicada ao banco de dados.",
  "patente": 4,
  "motivo": "É grave, mas a defesa é conhecida e já vem nas bibliotecas.",
- "frase": "SQL Injection altera consultas ao banco usando entradas não validadas.",
+ "padrao": true,
+ "frase": "SQL Injection é quando um texto digitado passa a fazer parte do comando enviado ao banco de dados e muda o que ele faz.",
  "explicacao": [
-  "Na SQL Injection, a entrada do usuário chega ao banco sem separação entre dado e comando, e o atacante insere trechos de SQL. O resultado pode ser listar, alterar ou apagar registros inteiros, e em casos complexos pode escalar até execução remota.",
-  "Os sinais típicos são erros de SQL nos logs e consultas suspeitas. A mitigação é usar prepared statements, ORM e validação de entrada. Em motores de relatório, como Athena e BigQuery, a validação de parâmetros e o escape também são necessários.",
-  "Como a defesa é conhecida e simples, a falha continua aparecendo quando consultas são montadas à mão. Por isso vale proibir a concatenação de texto em consultas durante a revisão de código."
+  "A falha nasce quando a consulta é montada juntando textos. O banco não distingue o que veio do usuário e executa tudo. Dá para ler, alterar ou apagar registros e, em casos complexos, executar comandos no servidor.",
+  "A correção é a consulta parametrizada: o comando vai pronto e o valor vai separado. Um ORM, biblioteca de consultas, faz isso se não receber texto colado. Vale também em Athena e BigQuery. Validar ajuda, mas não substitui a separação. Erros de SQL e consultas estranhas nos logs são sinais, e a revisão deve barrar texto colado."
  ],
- "exemplo": "Uma consulta que monta o filtro colando o texto digitado pode passar a retornar todos os registros; a consulta parametrizada evita isso.",
+ "exemplo": "Um relatório de vendas filtra pela cidade digitada e deveria mostrar 40 linhas. Alguém digita um texto que fecha as aspas e acrescenta uma condição sempre verdadeira, e saem as 5000 linhas da tabela. Com parâmetro, o mesmo texto é só um nome de cidade que não existe.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que o banco recebe no filtro de cidade",
+   "colunas": [
+    [
+     "Texto colado",
+     [
+      "\"... WHERE cidade = '\" + digitado + \"'\"",
+      "um só texto: comando e valor misturados",
+      "aspas digitadas mudam o comando"
+     ]
+    ],
+    [
+     "Parâmetro",
+     [
+      "\"... WHERE cidade = ?\" e o valor à parte",
+      "o comando já está definido",
+      "aspas digitadas são só letras do valor"
+     ]
+    ]
+   ],
+   "nota": "Exemplo fictício. O sinal que marca o parâmetro muda conforme a biblioteca."
+  }
+ ],
+ "erros": [
+  "Achar que usar ORM basta, mesmo colando texto em um trecho escrito à mão.",
+  "Bloquear palavras ou aspas em vez de separar comando e valor."
+ ],
+ "desafio": {
+  "pergunta": "O relatório de vendas agora deixa o usuário escolher a coluna de ordenação. O parâmetro resolve esse caso?",
+  "resposta": "Não, porque parâmetro leva valor e não nome de coluna. O servidor deve aceitar só opções de uma lista fixa, como data ou total, e recusar o resto."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

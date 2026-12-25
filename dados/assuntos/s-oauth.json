@@ -6,13 +6,90 @@
  "lugar": "O OAuth2 é um protocolo de autorização: dá a um aplicativo permissão para agir em seu nome. O login vem do OpenID Connect, uma camada em cima dele.",
  "patente": 4,
  "motivo": "Aparece em toda integração e no acesso de agentes. Tem muito detalhe consultável.",
- "frase": "OAuth2 delega acesso a aplicações por tokens, sem que elas recebam a senha do usuário.",
+ "padrao": true,
+ "frase": "OAuth2 deixa um aplicativo acessar algo em seu nome, com permissão limitada, sem nunca receber a sua senha.",
  "explicacao": [
-  "OAuth2 é um framework de autorização que permite a uma aplicação acessar recursos em nome do usuário, sem receber a senha dele. O usuário é enviado ao provedor de identidade, que devolve um código, e o backend troca esse código por um token de acesso.",
-  "O OAuth2 é indicado para delegar acesso entre aplicações e serviços. Para login social ou corporativo, ele precisa do OpenID Connect por cima. Na comunicação entre serviços, a forma indicada é o client credentials, em que o próprio serviço se identifica. Para navegadores e apps públicos, o fluxo com código e PKCE é o recomendado.",
-  "O OAuth2 sozinho é complexo, e erros em redirecionamentos e escopos abrem brechas. Por isso a combinação recomendada é com OpenID Connect e um provedor de identidade maduro, como Auth0, Cognito ou Okta."
+  "A pessoa é enviada ao servidor de autorização, muitas vezes um provedor de identidade. Ali faz login e aprova o que o app pede, chamado escopo. O app recebe um código e o troca por um token de acesso.",
+  "O PKCE protege essa troca: o app cria um segredo de uso único, envia antes um resumo dele e só o revela ao trocar o código. É obrigatório para apps no navegador ou no celular. Entre dois serviços, sem usuário, usa-se client credentials, em que o serviço se identifica.",
+  "OAuth2 trata de permissão, não de login. Para saber quem entrou, usa-se OpenID Connect por cima. Redirecionamentos frouxos e escopos largos abrem brechas."
  ],
- "exemplo": "Ao entrar no sistema de relatórios, o usuário é levado ao Cognito, confirma o MFA, e o backend troca o código recebido por um JWT com as claims.",
+ "exemplo": "Um app de despesas quer ler os recibos de Nina num serviço de arquivos. Ela entra no provedor, aprova só a leitura, e o app recebe um token que não permite apagar nada.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O app lê os recibos sem ver a senha",
+   "nos": [
+    [
+     "nina",
+     "pessoa",
+     "Nina",
+     "Dona dos recibos. Só digita a senha no provedor."
+    ],
+    [
+     "prov",
+     "passo",
+     "Provedor",
+     "Faz o login, pede a aprovação e emite o token."
+    ],
+    [
+     "app",
+     "passo",
+     "App",
+     "App de despesas."
+    ],
+    [
+     "arq",
+     "dado",
+     "Arquivos",
+     "Guarda os recibos e confere o token."
+    ]
+   ],
+   "fileiras": [
+    [
+     "nina"
+    ],
+    [
+     "prov",
+     "app"
+    ],
+    [
+     null,
+     "arq"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "nina",
+     "Manda ao provedor, com o escopo e o resumo do segredo."
+    ],
+    [
+     "nina",
+     "prov",
+     "Faz login e aprova só a leitura."
+    ],
+    [
+     "prov",
+     "app",
+     "Entrega um código, pelo navegador."
+    ],
+    [
+     "app",
+     "prov",
+     "Troca o código e o segredo PKCE por um token."
+    ],
+    [
+     "app",
+     "arq",
+     "Pede os recibos mostrando o token."
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O app de despesas agora quer usar esse login para abrir a conta de Nina nele. Basta o token de acesso?",
+  "resposta": "Não. O token de acesso é para o serviço de arquivos. Para saber quem entrou, o app deve usar OpenID Connect e validar o ID token, feito para isso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

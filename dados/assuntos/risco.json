@@ -6,12 +6,60 @@
  "lugar": "É a parte da segurança que vem antes das defesas: decidir com o que se preocupar.",
  "patente": 7,
  "motivo": "Escolher o que proteger primeiro é julgamento, e não dá para proteger tudo.",
- "frase": "Descobrir o que pode dar errado e o que tratar primeiro.",
+ "padrao": true,
+ "frase": "Análise de risco é descobrir o que pode dar errado, estimar o quanto isso importa e decidir o que tratar primeiro.",
+ "problema": "Um time de uma loja virtual gasta duas semanas protegendo a página de notícias. Enquanto isso, a tela de pagamento aceita um preço alterado pelo próprio comprador.",
  "explicacao": [
-  "Não dá para se defender de tudo. A análise de risco pergunta o que precisa ser protegido, de quem e com que prioridade, antes de escolher as defesas.",
-  "Listas prontas, como o OWASP Top 10, ajudam a não esquecer os riscos comuns. O modelo de ameaça olha para o sistema específico."
+  "Não dá para se defender de tudo. Cada risco junta duas perguntas: qual a chance de acontecer e qual o estrago se acontecer. Multiplicar as notas é um jeito simples de ordenar, não uma medida exata.",
+  "Para achar os riscos, combine duas fontes. Uma lista pronta, como o OWASP Top 10, lembra os problemas comuns. O modelo de ameaça olha o seu sistema, onde o preço vem do navegador.",
+  "Para cada risco há quatro saídas: reduzir com uma defesa, evitar tirando a função, transferir parte, por exemplo com seguro, ou aceitar. Aceitar é uma decisão com dono e data de revisão, não um esquecimento."
  ],
- "exemplo": "Um time decide proteger primeiro a tela de pagamento, e só depois a página de notícias.",
+ "exemplo": {
+  "cena": "A equipe tem duas semanas. Ela lista três riscos e dá notas de 1 a 5 para a chance e para o dano.",
+  "passos": [
+   "Preço alterado no pagamento: chance 4, dano 5, nota 20.",
+   "Vazamento do cadastro de clientes: chance 2, dano 5, nota 10.",
+   "Notícia adulterada: chance 3, dano 2, nota 6.",
+   "O time trata o pagamento já, planeja o cadastro em seguida e aceita por escrito esperar na página de notícias."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Nota de cada risco da loja",
+   "max": 25,
+   "unidade": "",
+   "itens": [
+    [
+     "Preço alterado",
+     20
+    ],
+    [
+     "Cadastro vaza",
+     10
+    ],
+    [
+     "Notícia adulterada",
+     6
+    ]
+   ],
+   "nota": "Notas inventadas. Chance vezes dano: 4x5=20, 2x5=10, 3x2=6."
+  }
+ ],
+ "partes": {
+  "s-ameaca": "acha os riscos próprios da loja, perguntando quem atacaria o pagamento e por onde",
+  "s-owasp": "a lista de partida que evita esquecer problemas comuns, como controle de acesso quebrado"
+ },
+ "erros": [
+  "Tratar a lista pronta como a análise inteira.",
+  "Ordenar pelo que é mais interessante de resolver, e não pela chance e pelo dano.",
+  "Fazer a análise uma vez e não rever quando o sistema muda."
+ ],
+ "comecar": "Junte quem conhece o sistema por uma hora. Listem o que não pode acontecer, deem nota de chance e dano e escolham um dono para os três primeiros.",
+ "desafio": {
+  "pergunta": "A página de notícias passa a usar a mesma conta de administrador do pagamento. O dano dela sobe de 2 para 5. A ordem muda?",
+  "resposta": "Sim. A nota vai a 3x5=15 e passa o cadastro, que tem 10. O pagamento segue primeiro, com 20. Separar as contas também reduz o dano."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

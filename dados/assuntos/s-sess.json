@@ -6,13 +6,85 @@
  "lugar": "Fica dentro de autenticação porque é uma das formas de manter o login depois da verificação de identidade.",
  "patente": 4,
  "motivo": "É a forma clássica de manter login, bem resolvida pelos frameworks.",
- "frase": "Sessão mantém o login do usuário guardando o estado no servidor, com revogação fácil.",
+ "padrao": true,
+ "frase": "Sessão mantém a pessoa logada: o servidor guarda quem ela é, e o navegador leva só um número que aponta para esse registro.",
  "explicacao": [
-  "Na abordagem tradicional, o servidor guarda os dados da sessão e entrega ao navegador um identificador, em geral dentro de um cookie. Cada requisição envia esse identificador, e o servidor o busca para saber quem está logado. A revogação é simples: basta apagar a sessão.",
-  "A desvantagem é que o estado no servidor não escala bem na horizontal, porque todas as instâncias precisam enxergar as mesmas sessões. Por isso o caminho sugerido é guardar as sessões em Redis, que é compartilhado entre os servidores.",
-  "Os cookies devem ter as flags Secure, HttpOnly e SameSite, e a sessão precisa de expiração controlada. Além disso, o identificador deve ser regenerado após o login, para evitar a fixação de sessão."
+  "Depois do login, o servidor cria um registro e entrega ao navegador um identificador aleatório, em geral num cookie. A cada pedido, o servidor procura esse identificador. Para derrubar o acesso, basta apagar o registro.",
+  "Com vários servidores, todos precisam enxergar os mesmos registros. Por isso eles costumam ficar num armazenamento compartilhado, como o Redis.",
+  "O cookie usa Secure (só viaja com HTTPS), HttpOnly (o script da página não lê) e SameSite (limita o envio a partir de outros sites). A sessão precisa vencer, e o identificador deve ser trocado após o login, contra fixação de sessão: o atacante que plantou um identificador antes."
  ],
- "exemplo": "Um usuário faz login e o servidor grava a sessão no Redis; ao sair, o servidor apaga essa entrada e o cookie deixa de valer.",
+ "exemplo": "Uma loja roda três servidores. Rui faz login no primeiro, que grava a sessão no Redis. O clique seguinte cai no terceiro, que acha o registro e o reconhece. Ao sair, o registro é apagado.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por que os servidores dividem o Redis",
+   "nos": [
+    [
+     "rui",
+     "pessoa",
+     "Rui",
+     "Leva apenas o identificador no cookie."
+    ],
+    [
+     "s1",
+     "passo",
+     "Servidor 1",
+     "Atende o login."
+    ],
+    [
+     "s3",
+     "passo",
+     "Servidor 3",
+     "Atende o clique seguinte."
+    ],
+    [
+     "redis",
+     "dado",
+     "Redis",
+     "Guarda as sessões para todos os servidores."
+    ]
+   ],
+   "fileiras": [
+    [
+     "rui"
+    ],
+    [
+     "s1",
+     "s3"
+    ],
+    [
+     "redis"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "rui",
+     "s1",
+     "Envia usuário e senha."
+    ],
+    [
+     "s1",
+     "redis",
+     "Grava a sessão de Rui."
+    ],
+    [
+     "rui",
+     "s3",
+     "Clica de novo, com o identificador no cookie."
+    ],
+    [
+     "redis",
+     "s3",
+     "Devolve a sessão: é o Rui.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "Um quarto servidor entra no ar guardando sessões só na própria memória. O que Rui percebe?",
+  "resposta": "Quando um pedido cai no quarto servidor, a sessão não é achada e ele parece deslogado. O servidor novo precisa usar o mesmo Redis."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

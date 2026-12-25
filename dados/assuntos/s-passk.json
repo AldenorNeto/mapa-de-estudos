@@ -25,5 +25,58 @@
   "Gerar o desafio com valor fixo. Ele precisa ser aleatório e vir do servidor a cada login.",
   "Achar que passkey dispensa plano de recuperação. Perder todos os aparelhos sem alternativa trava o acesso.",
   "Confundir passkey com senha guardada no navegador. A chave privada não é digitada nem enviada ao site."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que passa entre o celular de Maria e os sites",
+   "nos": [
+    [
+     "banco",
+     "passo",
+     "Site do banco",
+     "Guarda só a chave pública de Maria."
+    ],
+    [
+     "falso",
+     "passo",
+     "Site falso",
+     "Imita o banco, com outro endereço."
+    ],
+    [
+     "cel",
+     "dado",
+     "Celular de Maria",
+     "Guarda a chave privada e assina o desafio."
+    ]
+   ],
+   "fileiras": [
+    [
+     "banco",
+     "falso"
+    ],
+    [
+     "cel"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "banco",
+     "cel",
+     "Envia um desafio aleatório."
+    ],
+    [
+     "cel",
+     "banco",
+     "Devolve o desafio assinado. A chave privada não vai junto."
+    ],
+    [
+     "falso",
+     "cel",
+     "Pede a assinatura, mas não há passkey para esse endereço.",
+     "barrada"
+    ]
+   ]
+  }
  ]
 }

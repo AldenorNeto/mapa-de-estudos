@@ -6,13 +6,50 @@
  "lugar": "É o serviço que faz a autenticação por várias aplicações.",
  "patente": 4,
  "motivo": "Delegar o login é a escolha comum. O trabalho vira integração.",
- "frase": "Provedor de identidade centraliza login, MFA e tokens, e as aplicações confiam nele.",
+ "padrao": true,
+ "frase": "Provedor de identidade é um serviço que cuida do login para várias aplicações, que passam a confiar na resposta dele.",
  "explicacao": [
-  "Um provedor de identidade, ou IdP, é o serviço que cuida do cadastro, da senha, do MFA e da emissão dos tokens para várias aplicações. Assim, cada sistema não precisa implementar login por conta própria, e a política de acesso fica em um só lugar.",
-  "As opções comparadas são Auth0, SaaS com pouca customização e bom para times pequenos e médios; Ory Hydra, open source com customização total e que exige equipe especializada; e AWS Cognito, gerenciado, com ABAC por condições do IAM.",
-  "A escolha depende do custo por usuário, da necessidade de customização, da nuvem já usada e da capacidade da equipe de operar a infraestrutura. Em todos os casos o IdP vira um ponto central, então sua disponibilidade e proteção são críticas."
+  "O provedor de identidade, ou IdP, guarda o cadastro, confere a senha e o MFA (segundo fator) e emite tokens, comprovantes assinados de quem entrou. Cada sistema deixa de implementar o próprio login.",
+  "A escolha pesa custo por usuário, customização, nuvem já usada e capacidade de operar. Auth0 é um serviço pronto. AWS Cognito é gerenciado e permite decidir por atributos nas regras de permissão da AWS. Ory Hydra é código aberto, mas não guarda usuários: precisa de outro sistema para o login.",
+  "Como tudo passa por ele, o IdP precisa de alta disponibilidade e proteção forte."
  ],
- "exemplo": "Uma empresa usa o Cognito como IdP: os funcionários entram com a mesma conta em vários sistemas, e a política de MFA é configurada uma vez.",
+ "exemplo": "Uma empresa tem cinco sistemas. Ana entra em todos com a mesma conta, e o MFA é configurado uma vez. Quando ela sai da empresa, o bloqueio é feito em um só lugar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada opção deixa para a equipe",
+   "colunas": [
+    [
+     "Auth0",
+     [
+      "serviço pronto",
+      "o fornecedor opera",
+      "paga pelo uso do serviço"
+     ]
+    ],
+    [
+     "AWS Cognito",
+     [
+      "gerenciado pela AWS",
+      "combina com quem já usa AWS",
+      "atributos nas permissões"
+     ]
+    ],
+    [
+     "Ory Hydra",
+     [
+      "código aberto",
+      "a equipe opera",
+      "cadastro fica em outro sistema"
+     ]
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "A conta de Ana foi bloqueada no IdP às 9h, mas um dos cinco sistemas ainda a aceita às 9h10. Qual a causa provável e o que fazer?",
+  "resposta": "Esse sistema criou a própria sessão ou ainda aceita um token que não venceu. Encurte a validade e faça o bloqueio também encerrar as sessões nas aplicações."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -14,6 +14,33 @@
  ],
  "exemplo": "Um serviço compara a chave de acesso recebida com a guardada e para no primeiro caractere diferente. Uma chave com três caracteres certos demora um pouco mais que uma com zero. Com milhares de medições, o atacante descobre um caractere de cada vez.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Caracteres comparados antes de parar",
+   "unidade": "",
+   "max": 4,
+   "itens": [
+    [
+     "nenhum certo",
+     1
+    ],
+    [
+     "1 certo",
+     2
+    ],
+    [
+     "2 certos",
+     3
+    ],
+    [
+     "3 certos",
+     4
+    ]
+   ],
+   "nota": "Comparação que para no primeiro erro: com N certos no começo, ela olha N mais 1. Esse degrau aparece no tempo."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

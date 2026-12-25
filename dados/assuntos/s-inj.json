@@ -6,13 +6,139 @@
  "lugar": "Fica dentro de ataques porque é a família de falhas em que a entrada controla a execução, e SQL, XSS e comando são seus casos concretos.",
  "patente": 7,
  "motivo": "É uma das falhas mais exploradas, e prompt injection é a versão dela para IA.",
- "frase": "Injeção acontece quando uma entrada não confiável é interpretada como comando ou consulta.",
+ "padrao": true,
+ "frase": "Injeção é a família de falhas em que um texto de fora deixa de ser apenas dado e passa a ser lido como parte de um comando.",
+ "problema": "Um site de biblioteca pede o nome de um livro. A busca funciona em todos os testes. Um dia alguém digita sinais de programação no lugar do título, e o sistema mostra o que não devia.",
  "explicacao": [
-  "Injeção é a categoria em que dados controlados por quem ataca passam a ser lidos como parte de um comando. O servidor monta uma consulta ou um comando juntando texto fixo e entrada do usuário, e a entrada consegue mudar a estrutura do que é executado.",
-  "O tema reúne várias formas: SQL injection no banco, XSS no navegador, injeção de comando no sistema operacional e injeção de parser, como XXE. Em todas, a causa é a mesma: a fronteira entre dado e instrução não é mantida.",
-  "A defesa é separar dado de instrução, com consultas parametrizadas, ORM, escape de saída e validação de entrada, além de privilégios mínimos. Validar não basta sozinho, porque filtros costumam ser contornados; a separação é a proteção principal."
+  "A história repete uma só causa: o programa junta texto fixo e texto de fora, e quem interpreta o resultado não distingue os dois. Quem interpreta muda, e com ele o nome e o estrago: banco, navegador, sistema operacional.",
+  "Há outros interpretadores. Um leitor de XML mal configurado pode obedecer a um documento que manda abrir arquivos do servidor, falha chamada XXE. Um agente de IA pode obedecer a uma frase escondida no texto que leu.",
+  "Por isso a proteção principal é a separação feita pelo mecanismo próprio de cada destino. Validar a entrada ajuda, mas filtros costumam ser contornados. O privilégio mínimo limita o dano quando algo escapa."
  ],
- "exemplo": "Um campo de busca que monta a consulta colando o texto digitado pode devolver a tabela inteira se o texto digitado fechar a condição.",
+ "exemplo": {
+  "cena": "O site fictício da biblioteca usa o mesmo texto digitado em três lugares: na consulta ao banco, no título da página de resultados e no nome de um relatório em PDF.",
+  "passos": [
+   "A consulta é montada colando o texto. Um texto que fecha a condição devolve o catálogo inteiro, até os livros ocultos.",
+   "A página repete o texto sem escape. Um endereço de busca preparado por outra pessoa faz um script rodar no navegador de quem o abrir.",
+   "O relatório chama um programa numa linha de comando com o texto. Separadores ali podem rodar outros comandos no servidor.",
+   "A equipe separa dado de comando em cada destino: parâmetro no banco, escape na página e argumentos separados no programa."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um texto, três interpretadores",
+   "nos": [
+    [
+     "visitante",
+     "pessoa",
+     "Visitante",
+     "Digita o que quiser no campo de busca."
+    ],
+    [
+     "site",
+     "passo",
+     "Site da biblioteca",
+     "Recebe o texto e o repassa a três destinos."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Lê consultas. Risco: SQL Injection."
+    ],
+    [
+     "navegador",
+     "passo",
+     "Navegador",
+     "Lê a página. Risco: XSS."
+    ],
+    [
+     "programa",
+     "passo",
+     "Gerador de PDF",
+     "Roda por linha de comando. Risco: execução de comando."
+    ]
+   ],
+   "fileiras": [
+    [
+     "visitante"
+    ],
+    [
+     "site"
+    ],
+    [
+     "banco",
+     "navegador",
+     "programa"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "visitante",
+     "site",
+     "Envia o título procurado."
+    ],
+    [
+     "site",
+     "banco",
+     "Consulta com o texto como parâmetro."
+    ],
+    [
+     "site",
+     "navegador",
+     "Página com o texto escapado."
+    ],
+    [
+     "site",
+     "programa",
+     "Texto como argumento separado."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Como separar em cada destino",
+   "colunas": [
+    [
+     "Banco",
+     [
+      "consulta parametrizada",
+      "lista fixa para nomes de coluna"
+     ]
+    ],
+    [
+     "Navegador",
+     [
+      "escape conforme o contexto",
+      "política de scripts como reforço"
+     ]
+    ],
+    [
+     "Sistema",
+     [
+      "biblioteca em vez de comando",
+      "argumentos separados, sem shell"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-sqli": "o destino é o banco: o texto de fora altera a consulta e os registros",
+  "s-xss": "o destino é o navegador de outra pessoa, onde o texto roda como script",
+  "s-rce": "o destino é o sistema operacional do servidor, o caso de maior alcance",
+  "s-entrada": "o destino é um agente de IA, onde a separação ainda não é garantida por um mecanismo"
+ },
+ "erros": [
+  "Limpar o texto uma vez na entrada e achar que ele serve para qualquer destino.",
+  "Proteger só campos de formulário e esquecer arquivos, cabeçalhos e respostas de outros sistemas.",
+  "Tratar um filtro de palavras como a defesa principal."
+ ],
+ "comecar": "Procure no código onde texto de fora é somado a uma consulta, a uma página ou a um comando. Troque cada ponto pelo mecanismo que separa os dois.",
+ "desafio": {
+  "pergunta": "O site da biblioteca passa a mandar o texto buscado a um agente de IA que sugere livros e pode enviar mensagens aos leitores. O parâmetro do banco protege o agente?",
+  "resposta": "Não, ele só separa dado de comando dentro do banco. No agente, trate o texto como não confiável, tire dele o poder de enviar sozinho e peça confirmação de uma pessoa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
