@@ -3,15 +3,71 @@
  "nome": "Inteligência artificial",
  "pai": "comp",
  "ordem": 15,
- "lugar": "É uma área da computação, e a maior das suas anotações.",
+ "lugar": "É a área da computação em que o programa aprende ou raciocina, em vez de só seguir regras fixas.",
  "patente": 9,
  "motivo": "É a área que está mudando a profissão. Não é 10 porque o peso maior está em avaliar e operar, dentro dela.",
  "frase": "Programas que fazem tarefas que pedem percepção, decisão ou linguagem.",
+ "problema": "Um app de fotos precisa dizer quais imagens mostram um gato. Escrever regras para cada jeito de um gato aparecer, de lado, escuro ou escondido, não dá conta. Sem aprender com exemplos, o app confunde cachorros com gatos e o usuário perde a confiança.",
  "explicacao": [
   "Inteligência artificial é a área que constrói programas capazes de reconhecer, decidir, prever ou conversar. Existem várias formas de fazer isso.",
-  "Nas suas anotações aparecem três: aprender com dados ou recompensas, evoluir populações de soluções e montar sistemas em volta de modelos de linguagem prontos."
+  "No filtro de spam, o programa não recebe uma lista de regras prontas. Ele aprende com as marcações do usuário, e cada correção muda o que ele considera spam.",
+  "Três caminhos principais são aprender com dados ou recompensas, evoluir populações de soluções e montar sistemas em volta de modelos de linguagem prontos. Cada um resolve um tipo de problema diferente."
  ],
- "exemplo": "Um filtro de spam que melhora com os e-mails marcados pelo usuário.",
+ "exemplo": {
+  "cena": "Uma caixa de entrada recebe cem e-mails por dia, e o usuário marca os que são spam.",
+  "passos": [
+   "O usuário marca como spam os e-mails que não quer ver, e o programa guarda cada marcação.",
+   "Um modelo aprende com esses exemplos a reconhecer palavras e padrões que aparecem nos spams.",
+   "Chega um e-mail novo com promessa de prêmio, e o modelo estima que é spam.",
+   "O e-mail vai para o lixo, mas o usuário o tira de lá e corrige o erro.",
+   "A correção entra como novo exemplo, e o filtro erra menos com o tempo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o filtro aprende",
+   "passos": [
+    [
+     "dado",
+     "E-mail marcado",
+     "o usuário diz se é spam"
+    ],
+    [
+     "passo",
+     "Modelo ajusta seus pesos",
+     "usa os exemplos marcados"
+    ],
+    [
+     "decisao",
+     "Acertou?",
+     "compara com a marcação"
+    ],
+    [
+     "fim",
+     "Filtro melhor",
+     "o ajuste fica para o próximo e-mail"
+    ]
+   ],
+   "volta": "Se errou, o ajuste roda de novo com mais exemplos."
+  }
+ ],
+ "partes": {
+  "neu": "Dá o caminho de aprender com exemplos, que é o que move o filtro de spam.",
+  "evo": "Serve para problemas em que só se consegue dar uma nota a cada solução possível.",
+  "llm": "Mostra como montar um sistema em volta de um modelo de linguagem pronto, onde o desenho decide a qualidade."
+ },
+ "erros": [
+  "Achar que a IA segue regras escritas à mão, quando ela aprende com exemplos.",
+  "Tratar toda IA como um só tipo de programa, quando cada caminho serve a problemas diferentes.",
+  "Confiar em um modelo de linguagem sozinho, quando ele pode errar e inventar respostas."
+ ],
+ "comecar": "Escolha um problema pequeno, com exemplos já marcados, e treine um modelo simples antes de pensar em sistemas grandes.",
+ "desafio": {
+  "pergunta": "O filtro manda para o lixo os e-mails de cobrança, que são importantes. Qual dos três caminhos corrige isso sem reescrever o programa inteiro, e por quê?",
+  "resposta": "Aprendizado de máquina. Os e-mails de cobrança corrigidos entram como novos exemplos, e o modelo ajusta seu comportamento sem regra escrita à mão."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": [],

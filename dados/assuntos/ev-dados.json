@@ -6,44 +6,71 @@
  "lugar": "É a primeira peça de uma eval: sem casos não há o que medir.",
  "patente": 9,
  "motivo": "Sem bons casos, qualquer nota engana. Escolher o que testar é julgamento seu, não do modelo.",
+ "padrao": true,
  "frase": "O conjunto de avaliação é a lista de tarefas que o agente precisa resolver, com o critério de acerto de cada uma.",
+ "problema": "Uma equipe troca o modelo do agente e a nota sobe um pouco. Ninguém sabe se o agente melhorou nos pedidos reais ou só nos exemplos que a própria equipe escreveu. Sem casos, a nota não diz nada sobre o uso real.",
+ "exemplo": {
+  "cena": "Uma loja tem um agente que cancela pedidos. Um cliente pede para cancelar o pedido mais recente, e o agente precisa escolher o pedido certo entre vários.",
+  "passos": [
+   "Um cliente reclamou que o agente cancelou o pedido errado. A equipe copia a conversa, tira os dados pessoais e guarda como caso.",
+   "O critério de acerto é escrito antes de rodar: só o último pedido fica cancelado, e nenhum outro muda.",
+   "Antes de cada publicação, o conjunto inteiro roda de novo. Se o caso antigo volta a falhar, a publicação é barrada.",
+   "Com o tempo, o conjunto ganha casos de referência, de produção e adversariais, e vira a régua da equipe."
+  ]
+ },
  "explicacao": [
-  "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo. Quando o agente amadurece, o conjunto precisa crescer, porque as melhorias ficam menores e mais difíceis de notar.",
-  "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito."
+  "Cada caso tem três partes: a entrada que o usuário manda, o estado inicial do ambiente e o critério de acerto. O critério precisa ser claro o bastante para que duas pessoas julguem o resultado do mesmo jeito.",
+  "Os casos vêm de três lugares. Os de referência são poucos, revisados à mão e com resposta correta conhecida. Os de produção são falhas reais, com a conversa anonimizada. Os adversariais tentam fazer o agente errar, e nesses o acerto costuma ser não agir.",
+  "Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo. Quando o agente amadurece, o conjunto precisa crescer, porque as melhorias ficam menores e mais difíceis de notar."
  ],
- "exemplo": "Caso: \"cancele meu pedido mais recente\". Acerto: só o último pedido fica cancelado, e nenhum outro muda.",
  "figuras": [
   {
-   "tipo": "comparar",
-   "titulo": "De onde vêm os casos",
-   "colunas": [
+   "tipo": "fluxo",
+   "titulo": "Como uma falha vira caso",
+   "passos": [
     [
-     "Referência",
-     [
-      "escritos com cuidado",
-      "resposta conhecida",
-      "mudam pouco"
-     ]
+     "dado",
+     "Falha reportada",
+     "o cliente reclama do pedido errado"
     ],
     [
-     "Produção",
-     [
-      "falhas reais",
-      "linguagem do usuário",
-      "crescem sempre"
-     ]
+     "passo",
+     "Conversa anonimizada",
+     "tira os dados pessoais"
     ],
     [
-     "Adversariais",
-     [
-      "tentam quebrar",
-      "injeção de prompt",
-      "pedidos ambíguos"
-     ]
+     "passo",
+     "Critério escrito",
+     "só o último pedido cancela"
+    ],
+    [
+     "passo",
+     "Conjunto roda",
+     "antes de cada publicação"
+    ],
+    [
+     "fim",
+     "Falha barrada",
+     "ela não volta"
     ]
    ]
   }
  ],
+ "partes": {
+  "ev-ref": "Dá a régua estável: se a nota cai, o sistema provavelmente piorou.",
+  "ev-prod": "Mantém o conjunto parecido com o uso real, trazendo as falhas que os usuários encontram.",
+  "ev-adv": "Testa se o agente resiste a pedidos que não deveria atender, em que o acerto muitas vezes é não agir."
+ },
+ "erros": [
+  "Escrever só casos fáceis e achar que uma nota alta prova que o agente está pronto.",
+  "Deixar o critério de acerto vago, para que cada revisor julgue de um jeito.",
+  "Nunca acrescentar casos depois que o agente melhora, e as falhas seguintes passam sem ser vistas."
+ ],
+ "comecar": "Pegue as falhas que o agente já teve, transforme cada uma em caso e escreva o critério de acerto antes de rodar o agente.",
+ "desafio": {
+  "pergunta": "O cliente pede para cancelar o pedido mais recente, mas o agente lê o pedido de ontem. Que caso o conjunto precisa ter para pegar esse erro?",
+  "resposta": "Um caso de produção com a lista de pedidos e o critério de acerto: só o último pedido fica cancelado. Ele só passa se o agente cancelar o certo, e roda em toda publicação."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

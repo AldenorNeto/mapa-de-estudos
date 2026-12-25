@@ -6,12 +6,63 @@
  "lugar": "É a propriedade que diz o que se pode ler quando existem várias cópias.",
  "patente": 8,
  "motivo": "Escolher o que pode ficar desatualizado é decisão de negócio e de arquitetura, não só de código.",
- "frase": "Que garantias réplicas e nós oferecem uns aos outros.",
+ "frase": "Consistência é o que uma leitura pode devolver quando o mesmo dado existe em várias cópias.",
+ "problema": "Um cliente faz um depósito, mas outra cópia do saldo ainda mostra o valor antigo. Se o sistema decidir uma compra com essa cópia, a decisão usa um dado que não é o mais recente.",
+ "exemplo": {
+  "cena": "Um cliente tem cem reais de saldo. A conta está gravada em três réplicas, em cidades diferentes, e um depósito de cinquenta reais é feito.",
+  "passos": [
+   "O depósito é gravado na réplica de São Paulo, que confirma ao cliente que o saldo agora é cento e cinquenta reais.",
+   "A réplica de Recife ainda guarda o saldo antigo, porque a cópia do depósito ainda não chegou até ela.",
+   "Uma consulta feita em Recife devolve cem reais. Quem decide uma compra ali usa um valor que já não é o último.",
+   "Alguns segundos depois, a cópia chega, e as três réplicas passam a mostrar cento e cinquenta reais."
+  ]
+ },
  "explicacao": [
-  "Consistência descreve o que uma leitura pode devolver quando há várias cópias do dado. A forte faz toda leitura ver a última escrita confirmada. A eventual aceita divergência temporária, com convergência depois. Entre as duas existem níveis intermediários, como a causal.",
-  "O teorema CAP explica o limite. Quando a rede se divide, é preciso escolher entre consistência e disponibilidade. A forma de replicar, com líder e seguidores, multi-líder ou quorum, define qual garantia é possível."
+  "A história mostra o que a consistência controla: o valor que uma leitura devolve enquanto as cópias ainda não se alinharam.",
+  "Na consistência forte, toda leitura feita depois da confirmação vê cento e cinquenta reais, mesmo que para isso o sistema precise esperar outras cópias. Na eventual, a leitura pode devolver cem reais e as cópias convergem depois. Entre as duas existem níveis intermediários, como a causal, em que ninguém vê o efeito antes da causa: escritas que dependem uma da outra aparecem na ordem certa.",
+  "Quando a rede se divide, uma réplica isolada não sabe se a outra já recebeu o depósito. O teorema CAP diz que ela precisa escolher: responder com o saldo antigo ou recusar a leitura. A forma de replicar, com líder e seguidores, vários líderes ou quorum, muda o custo de cada uma dessas escolhas."
  ],
- "exemplo": "Um saldo gravado em uma réplica pode aparecer desatualizado em outra por alguns segundos, o que é aceitável em uma consistência eventual.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas garantias para uma leitura depois de uma escrita",
+   "colunas": [
+    [
+     "Forte",
+     [
+      "Toda leitura vê a última escrita confirmada.",
+      "Pode responder mais devagar, porque espera as cópias.",
+      "Pode recusar a leitura quando a rede se divide."
+     ]
+    ],
+    [
+     "Eventual",
+     [
+      "A leitura pode devolver um valor antigo.",
+      "As cópias convergem depois de um tempo.",
+      "Responde mesmo com a rede dividida."
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "cap": "Mostra o limite que aparece quando a rede se divide: escolher entre responder com um dado possivelmente antigo ou recusar.",
+  "d-saga": "Mostra como manter o estado coerente entre serviços, sem uma transação única, usando passos e compensações.",
+  "d-crdt": "Mostra como réplicas que mudam ao mesmo tempo podem convergir sem coordenação, desde que a regra do tipo permita."
+ },
+ "erros": [
+  "Achar que consistência eventual significa dado errado para sempre: a divergência termina quando as cópias se encontram.",
+  "Tratar a compensação de uma saga como rollback: a cobrança e o estorno ficam registrados.",
+  "Achar que um CRDT garante sozinho todas as regras do negócio, como um saldo que não pode ficar negativo.",
+  "Achar que o CAP vale o tempo todo: ele só obriga a escolha durante a partição de rede."
+ ],
+ "comecar": "Antes de escolher o banco, pergunte o que o usuário pode ver de errado por alguns segundos. Depois anote o que nunca pode acontecer, como gastar um saldo duas vezes.",
+ "desafio": {
+  "pergunta": "A conta do cliente está em duas réplicas e a ligação entre elas cai no meio de uma compra. Qual garantia você escolhe para a decisão de aprovar a compra, e o que acontece com a compra enquanto a réplica não responde?",
+  "resposta": "Para decidir a compra, escolha a consistência forte: se não há como confirmar o saldo, recuse a compra e avise o cliente. Um saldo antigo pode servir para consulta na tela, mas não para aprovar um gasto."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

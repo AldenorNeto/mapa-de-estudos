@@ -3,15 +3,97 @@
  "nome": "Bancos de dados",
  "pai": "comp",
  "ordem": 9,
- "lugar": "É a área da computação que cuida de guardar e consultar informação.",
+ "lugar": "Fica na computação porque guardar e consultar dados, sem perder nem misturar nada, é um problema técnico próprio.",
  "patente": 8,
  "motivo": "Quase todo sistema depende do banco, e os erros ali são difíceis de desfazer.",
- "frase": "Como guardar, organizar e consultar informação sem perder a correção.",
+ "padrao": true,
+ "frase": "O banco de dados guarda informação, permite consultá-la e mantém os dados corretos com muitos usuários ao mesmo tempo.",
+ "problema": "Uma loja grava uma venda, mas o estoque lê a quantidade antes de a gravação terminar e vende um item que já acabou. Sem regras de banco, o erro só aparece depois, no cliente que recebe a notícia de falta.",
  "explicacao": [
-  "Um banco de dados guarda informação e permite consultá-la, mesmo com muitas pessoas usando ao mesmo tempo. As perguntas principais são em que forma guardar, como manter os dados corretos quando operações se misturam e como consultar volumes grandes.",
-  "Escolher um banco exige pensar no modelo de dados, no motor de armazenamento e na carga de trabalho. Um banco para pedidos e pagamentos é bem diferente de um banco para relatórios."
+  "A história mostrou que uma operação precisa ser tudo ou nada, e que uma leitura feita no meio dela pode enganar. Por isso o banco agrupa operações em transações e aplica regras de isolamento para que elas não se atrapalhem.",
+  "O isolamento tem três partes: as anomalias, que são os erros que aparecem quando operações se misturam; os níveis, que dizem quais erros o banco aceita; e os mecanismos, que são as técnicas usadas para cumprir cada nível.",
+  "Escolher um banco começa pelo modelo de dados e pelo motor de armazenamento, que definem como as informações ficam guardadas. Depois vem a carga de trabalho, que decide se o banco cuida de pedidos ou de análises. Com volume grande, juntar dados entre nós e separar os relatórios passam a pesar."
  ],
- "exemplo": "Um pedido de compra grava dados em um banco, enfileira um evento para o setor de estoque e precisa aparecer em um painel de acompanhamento.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que acontece com o saldo de Ana",
+   "passos": [
+    [
+     "dado",
+     "Saldo de Ana",
+     "400 reais antes da compra"
+    ],
+    [
+     "passo",
+     "Debita e grava o pedido",
+     "provisório até o COMMIT"
+    ],
+    [
+     "decisao",
+     "Falhou antes do COMMIT?",
+     "se sim, o ROLLBACK desfaz"
+    ],
+    [
+     "fim",
+     "Pedido confirmado",
+     "o saldo fica definitivo"
+    ]
+   ],
+   "volta": "Se a falha acontecer, o saldo volta aos 400 reais."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Duas cargas de trabalho",
+   "colunas": [
+    [
+     "OLTP",
+     [
+      "muitas operações pequenas",
+      "baixa latência",
+      "pedidos e pagamentos"
+     ]
+    ],
+    [
+     "OLAP",
+     [
+      "poucas consultas grandes",
+      "percorrem milhões de linhas",
+      "relatórios e indicadores"
+     ]
+    ]
+   ]
+  }
+ ],
+ "exemplo": {
+  "cena": "Ana tem 400 reais de saldo e compra uma caneca de 400 reais numa loja online. O sistema precisa debitar o saldo e gravar o pedido sem perder nenhum dos dois.",
+  "passos": [
+   "A transação debita os 400 reais de Ana e grava o pedido. Enquanto não há COMMIT, esse débito é provisório.",
+   "Ao mesmo tempo, outra consulta lê o saldo. Se ela decidir com base no valor provisório, a decisão pode valer para um dado que desaparece.",
+   "Se algo falha antes do COMMIT, o ROLLBACK devolve os 400 reais a Ana. Se tudo der certo, o COMMIT confirma o pedido.",
+   "Na noite seguinte, o relatório de vendas soma a compra de Ana numa cópia em repositório analítico, sem disputar recursos com a loja."
+  ]
+ },
+ "partes": {
+  "guardar": "Decide em que forma os dados ficam e como os bytes são gravados no disco.",
+  "trans": "Garante que um grupo de operações seja confirmado inteiro ou não seja aplicado.",
+  "joins": "Mostra o custo de juntar dados que estão em nós diferentes e por que evitar esse caso.",
+  "olap": "Define o padrão de uso do banco, transacional ou analítico, e muda índices e formato.",
+  "analise": "Guarda os dados de relatórios fora do banco da aplicação, para que a análise não derrube o sistema.",
+  "s-gov": "Controla quem acessa cada dado, por quanto tempo ele fica guardado e de onde ele veio.",
+  "d-migra": "Muda a estrutura de um banco em uso em etapas, sem quebrar a versão antiga do sistema."
+ },
+ "erros": [
+  "Achar que a mudança já está gravada antes do COMMIT.",
+  "Juntar tabelas de shards diferentes como se o banco fizesse isso sozinho.",
+  "Usar o banco de pedidos para relatórios pesados, que disputam o mesmo recurso.",
+  "Mudar a estrutura de uma vez só, quando a versão antiga ainda lê as mesmas tabelas."
+ ],
+ "comecar": "Antes de escolher um banco, liste as operações mais frequentes e o volume que cada uma deve ter. Esse padrão decide o modelo e o motor.",
+ "desafio": {
+  "pergunta": "Uma loja grava cada venda e, no mesmo instante, um relatório soma o faturamento do dia. Qual dos dois deve ficar no banco de pedidos e qual deve ir para um repositório analítico, e por quê?",
+  "resposta": "A venda fica no banco de pedidos, porque é OLTP: muitas operações pequenas e rápidas. O relatório vai para o repositório analítico, porque é OLAP: lê grandes volumes para somar, e não deve derrubar o caixa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

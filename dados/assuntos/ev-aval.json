@@ -6,12 +6,24 @@
  "lugar": "É a peça que transforma uma saída em nota.",
  "patente": 9,
  "motivo": "Decide quem julga cada saída, e um avaliador ruim invalida tudo o que vem depois.",
- "frase": "O avaliador é quem decide se uma saída do agente está certa.",
+ "padrao": true,
+ "frase": "Avaliador é a parte do teste que decide se a saída de um agente está certa ou errada.",
+ "problema": "Um agente que lê pedidos de reembolso passa no teste, e o painel mostra tudo verde. Depois, um cliente recebe um valor errado. Ninguém sabe o que o verde mediu, porque não está claro quem julgou cada resposta nem com que regra.",
  "explicacao": [
-  "Há três tipos: código, outro modelo e pessoas. A regra prática é usar o mais simples que consegue julgar aquilo. O que dá para conferir por código não precisa de juiz.",
-  "Numa mesma eval os três convivem, cada um no que faz bem."
+  "O avaliador transforma uma saída em nota. Há três tipos: código, outro modelo e pessoas. A regra prática é usar o mais simples que consegue julgar aquilo, porque o que dá para conferir por código não precisa de juiz.",
+  "Na história, o registro do reembolso é conferido por código, porque o banco diz se ele existe e se o valor bate. O motivo dado pelo agente é julgado por um juiz LLM, porque só um modelo lê a política e a resposta juntas e decide se uma coisa segue da outra.",
+  "Numa mesma eval os três convivem, cada um no que faz bem. As pessoas leem uma amostra e medem o quanto o juiz concorda com elas. Se concordar pouco, a rubrica do juiz volta para revisão antes de ser usada."
  ],
- "exemplo": "Código confere se o arquivo foi criado; juiz LLM avalia se o resumo é fiel; uma pessoa revisa uma amostra.",
+ "exemplo": {
+  "cena": "Uma empresa cria um agente que lê pedidos de reembolso e decide se o valor é devolvido. A equipe monta um teste com cem pedidos e um avaliador para cada parte da decisão.",
+  "passos": [
+   "O agente lê um pedido em que o cliente diz que o produto chegou com defeito, e responde que o reembolso foi aprovado.",
+   "O avaliador de código confere no banco se o registro do reembolso existe e se o valor bate com o pedido.",
+   "O juiz LLM lê a resposta e a política de reembolso, e confere se o motivo dado está de fato na política.",
+   "Uma pessoa lê dez casos sorteados e marca se a decisão faria sentido para ela.",
+   "A equipe compara as notas. Quando o juiz e a pessoa discordam, a rubrica do juiz é revista antes do próximo teste."
+  ]
+ },
  "figuras": [
   {
    "tipo": "camadas",
@@ -32,6 +44,21 @@
    ]
   }
  ],
+ "partes": {
+  "ev-codigo": "Confere o efeito do que o agente fez, com uma regra exata, e dá sempre o mesmo resultado.",
+  "ev-juiz": "Cobre o que o código não mede, como tom e fidelidade, julgando um critério por vez.",
+  "ev-humano": "Serve de referência: calibra os outros dois e acha falhas que nenhuma métrica previa."
+ },
+ "erros": [
+  "Usar um juiz para algo que um teste de código resolve, pagando mais para ganhar menos certeza.",
+  "Confiar no juiz sem medir o quanto ele concorda com pessoas.",
+  "Pular a leitura humana quando as notas estão altas, porque ela também acha falhas que nenhuma métrica previa."
+ ],
+ "comecar": "Liste, para cada critério do agente, quem pode julgá-lo. Se um código confere, use código. Só o que sobrar vai para juiz, e uma amostra vai para pessoa.",
+ "desafio": {
+  "pergunta": "A regra de código exige que a resposta traga o texto reembolso aprovado. O agente aprovou o pedido, mas escreveu que o dinheiro será devolvido, e reprovou. O que você muda?",
+  "resposta": "Muda a regra para conferir o efeito: se o registro do reembolso existe no banco e se o valor bate. Isso continua sendo trabalho de código. O juiz LLM fica só com o motivo."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

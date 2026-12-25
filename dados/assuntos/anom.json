@@ -5,13 +5,72 @@
  "ordem": 1,
  "lugar": "Anomalias são o motivo de existirem níveis de isolamento, por isso ficam sob transações, como a lista de erros que o isolamento tenta evitar.",
  "patente": 8,
- "motivo": "Reconhecer a anomalia é o que permite achar um defeito que só aparece com muita gente usando.",
+ "motivo": "São os erros que cada nível de isolamento promete evitar. Sem reconhecer qual é, não se escolhe o nível.",
  "frase": "Erros observáveis quando transações se misturam no tempo.",
+ "problema": "Um banco recebe dois depósitos na mesma conta ao mesmo tempo. Cada sistema lê o saldo antes de gravar, e no fim do dia o saldo mostra menos dinheiro do que entrou, sem nenhuma mensagem de erro.",
  "explicacao": [
-  "Anomalias são os problemas concretos que aparecem quando duas transações rodam ao mesmo tempo sem isolamento suficiente. Elas se dividem em anomalias de leitura, em que uma transação enxerga dados alterados por outra, e anomalias de escrita, em que atualizações se atropelam ou se contradizem.",
+  "A história mostra o caso mais comum. Os dois caixas leram 100 antes de qualquer gravação. Cada um calculou o novo saldo com base nessa leitura, e a última gravação apagou a outra. Nenhuma transação viu um dado não confirmado, e mesmo assim o saldo final está errado. Esse tipo se chama lost update, uma atualização perdida.",
+  "As anomalias de leitura são o outro grupo. Nelas, a transação lê algo que muda ou que ainda não foi confirmado. São três os casos clássicos. No dirty read, a transação lê uma alteração ainda não confirmada. No non-repeatable read, a mesma linha muda entre duas leituras. No phantom read, a mesma consulta passa a trazer linhas novas.",
   "Eliminar as anomalias de leitura não basta. Uma transação pode ler apenas dados confirmados e mesmo assim decidir errado, como no caso de write skew, em que duas decisões corretas isoladamente quebram uma regra global. Por isso a classificação separa o que é lido do que é escrito."
  ],
- "exemplo": "Dois caixas leem o mesmo saldo de 100, cada um grava um novo valor, e um dos ajustes desaparece sem erro.",
+ "exemplo": {
+  "cena": "Dois caixas leem o mesmo saldo de 100, cada um grava um novo valor, e um dos ajustes desaparece sem erro.",
+  "passos": [
+   "Caixa A lê o saldo: 100, já confirmado.",
+   "Caixa B lê o saldo: 100, também confirmado.",
+   "O caixa A soma 50 ao que leu e grava 150.",
+   "O caixa B soma 20 ao 100 que leu e grava 120, sem ver o 150 de A.",
+   "O saldo final é 120. Deveria ser 170, e nenhum sistema acusou erro."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o ajuste do caixa A some",
+   "passos": [
+    [
+     "passo",
+     "Caixa A lê o saldo",
+     "Vê 100, já confirmado."
+    ],
+    [
+     "passo",
+     "Caixa B lê o saldo",
+     "Também vê 100."
+    ],
+    [
+     "passo",
+     "A grava 150",
+     "Soma 50 ao valor que leu."
+    ],
+    [
+     "passo",
+     "B grava 120",
+     "Soma 20 ao valor que leu."
+    ],
+    [
+     "fim",
+     "Saldo 120",
+     "100 mais 50 mais 20 dá 170."
+    ]
+   ],
+   "nota": "Os valores são do exemplo, não de um banco real."
+  }
+ ],
+ "partes": {
+  "leitura": "Reúne os erros em que a transação lê algo que mudou ou não foi confirmado. É o grupo que os níveis de isolamento tratam primeiro.",
+  "escrita": "Reúne os erros em que gravações se atropelam ou quebram uma regra. Fica separado porque um sistema sem leituras sujas ainda pode errar."
+ },
+ "erros": [
+  "Achar que, sem leitura suja, o sistema está correto. O write skew mostra que ainda pode haver erro.",
+  "Achar que anomalia é bug de um comando só. Ela nasce quando duas transações rodam juntas."
+ ],
+ "comecar": "Pegue uma operação do sistema que lê um valor e depois grava outro, como um saldo ou um estoque. Pergunte o que acontece se duas pessoas fizerem essa operação ao mesmo tempo.",
+ "desafio": {
+  "pergunta": "Se o banco só deixasse ler dados confirmados, o saldo de 120 deixaria de acontecer? Qual anomalia é esse erro?",
+  "resposta": "Não deixaria. Os 100 já estavam confirmados, então a leitura estava certa. O erro é lost update: a gravação de A sumiu, porque B gravou com base numa leitura antiga."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

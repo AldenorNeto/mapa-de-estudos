@@ -6,12 +6,95 @@
  "lugar": "Fica dentro de agentes porque é o conjunto de cuidados que separa um agente de teste de um sistema em uso.",
  "patente": 9,
  "motivo": "Fazer uma demonstração é fácil. Operar com segurança e controle é a parte valiosa.",
+ "padrao": true,
  "frase": "Levar um agente à produção exige execução durável, avaliação, permissões e supervisão humana.",
+ "problema": "Um agente processa reembolsos de madrugada. No meio da fila, o servidor cai. Ao voltar, ele não sabe o que já pagou: ou refaz tudo e paga em dobro, ou deixa pedidos pela metade.",
+ "exemplo": {
+  "cena": "Um agente de reembolsos processa uma fila de pedidos durante a noite, sem ninguém acompanhando.",
+  "passos": [
+   "Às duas da manhã, a fila entrega ao agente os pedidos de reembolso aprovados no dia.",
+   "Ele confere cada pedido, chama a ferramenta de pagamento e grava um checkpoint depois de cada etapa.",
+   "No meio da noite, o servidor reinicia e a execução para no ponto em que estava.",
+   "De manhã, o agente retoma do último checkpoint concluído e não paga de novo os pedidos já feitos.",
+   "Um pedido que o banco recusou vai para uma fila de revisão, e uma pessoa decide o que fazer com ele."
+  ]
+ },
  "explicacao": [
-  "Um agente em produção vai além do protótipo. O assunto se organiza em quatro frentes: execução durável, com checkpoints e retomada; avaliação, com evals e métricas de trajetória; permissões, com menor privilégio e aprovação; e supervisão humana, que intervém em pontos de risco. Cada frente aparece nos subtópicos a seguir.",
-  "Também entram os motores de infraestrutura: workers, filas, agendamento, execução distribuída, limitação de taxa, cache, roteamento de modelo e controle de orçamento. Como o agente é caro e seu comportamento varia de uma execução para outra, essas peças transformam uma demonstração num serviço confiável."
+  "A história mostra por que um agente que trabalha sozinho precisa de memória. Sem checkpoint, o reinício apaga o progresso, e o agente ou refaz tudo ou deixa pedidos pela metade. Com um checkpoint depois de cada etapa, a execução retoma do último ponto concluído. Esse é o papel da execução durável, a base de um agente que roda em segundo plano.",
+  "Retomar só é seguro se repetir uma etapa não causar dano. Um pagamento feito logo antes do checkpoint não fica registrado, e o agente o repetiria. Por isso o pagamento leva uma chave que faz o banco reconhecer o mesmo pedido, e cada passo é escrito para poder rodar duas vezes sem efeito extra. Essa propriedade se chama idempotência.",
+  "Nem todo pedido deve ser resolvido sozinho. Se um texto lido pelo agente traz uma ordem falsa, ele pode obedecer, e isso é mais perigoso quando ele tem poder demais. Por isso cada ferramenta recebe só o acesso necessário, e uma pessoa aprova as ações de risco, como um pagamento fora da regra. Permissões e supervisão humana cuidam do que a execução durável não impede.",
+  "Por fim, a avaliação diz se cada versão está melhor que a anterior. Uma nota só vale se o agente não decorou os casos, então parte deles fica guardada para a conferência final. Cada falha que aparece em produção vira caso novo. Filas, limitação de taxa e controle de orçamento completam o serviço, porque o agente é caro e seu comportamento muda de uma execução para outra."
  ],
- "exemplo": "Um agente que roda à noite grava checkpoints a cada etapa e, se a fila reiniciar, retoma da última etapa concluída.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Demonstração ou serviço",
+   "colunas": [
+    [
+     "Demonstração",
+     [
+      "roda uma vez e dá certo",
+      "não tem plano para falhas",
+      "não limita o que o agente pode fazer"
+     ]
+    ],
+    [
+     "Serviço em produção",
+     [
+      "retoma do último checkpoint",
+      "é medido com casos guardados",
+      "limita permissões e registra ações"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a execução retoma",
+   "passos": [
+    [
+     "passo",
+     "Roda uma etapa",
+     "o agente chama ferramentas"
+    ],
+    [
+     "passo",
+     "Grava checkpoint",
+     "guarda o estado da etapa"
+    ],
+    [
+     "passo",
+     "Servidor reinicia",
+     "a execução para"
+    ],
+    [
+     "fim",
+     "Retoma dali",
+     "não refaz etapas concluídas"
+    ]
+   ],
+   "volta": "Cada etapa concluída ganha um checkpoint antes da próxima."
+  }
+ ],
+ "partes": {
+  "l-dur": "Mantém o progresso de uma tarefa longa, para que uma falha não apague tudo o que já foi feito.",
+  "l-evals": "Mede se cada versão do agente é melhor que a anterior, antes e depois de publicar.",
+  "l-perm": "Limita o que o agente pode tocar, para que um erro ou uma ordem falsa faça menos estrago.",
+  "l-hitl": "Coloca uma pessoa nos pontos de risco, para aprovar, corrigir ou parar o agente quando for preciso.",
+  "l-modos": "Define quem acompanha o agente e quando, o que muda quanto cuidado ele precisa.",
+  "l-simula": "Testa o agente num mundo falso antes de ele atender pessoas reais."
+ },
+ "erros": [
+  "Achar que uma demonstração que funciona já está pronta para produção.",
+  "Testar só o modelo com perguntas soltas, sem o sistema inteiro: ferramentas, banco e prompt.",
+  "Dar ao agente todas as permissões, para não precisar mexer nelas depois.",
+  "Tratar texto de uma página ou mensagem como se fosse ordem de quem usa o agente."
+ ],
+ "comecar": "Antes de liberar o agente, monte um conjunto de avaliação com casos reais e guarde parte deles só para a conferência final.",
+ "desafio": {
+  "pergunta": "Se o agente pagasse o pedido e o servidor caísse antes de gravar o checkpoint, o que aconteceria ao retomar?",
+  "resposta": "O agente não sabe que pagou e tentaria pagar de novo. Sem chave de idempotência, o pagamento se repetiria. Com a chave, o banco reconhece o pedido e não cobra duas vezes."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

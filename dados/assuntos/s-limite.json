@@ -6,13 +6,61 @@
  "lugar": "É uma defesa de agentes: restringe o que eles conseguem fazer.",
  "patente": 9,
  "motivo": "É a proteção que funciona mesmo quando o modelo é enganado, porque fica fora dele.",
- "frase": "Limites do agente restringem as operações que ele pode realizar, aplicados fora do próprio modelo.",
+ "padrao": true,
+ "frase": "Limites do agente são regras aplicadas pelo sistema, fora do modelo, que definem o que um agente pode fazer.",
+ "problema": "Um agente recebe ferramentas para ler arquivos, editar código e executar comandos. Um texto escondido numa página lida por ele convence o modelo a apagar a pasta de testes. Se nada impede a chamada, os arquivos somem, e nenhuma instrução no prompt segura isso.",
  "explicacao": [
-  "Mesmo um agente manipulado não deveria conseguir qualquer operação no ambiente. Os limites definem um conjunto explícito de capacidades autorizadas, seguindo o princípio do menor privilégio: cada agente recebe somente o que a sua tarefa exige.",
-  "A autorização olha mais que o nome da ferramenta. Ela valida argumentos, recursos acessados e o contexto da solicitação. Um agente pode consultar arquivos de um projeto sem poder excluí-los, e outro pode criar arquivos sem executar comandos no terminal.",
-  "O controle precisa ficar fora do modelo. Pedir ao agente que não faça algo é orientação de comportamento; impedir tecnicamente é controle de segurança. Whitelist e sandbox são duas formas de fazer isso, detalhadas nos subtemas."
+  "Um limite é uma regra que o sistema aplica antes de cada ação do agente. Ele diz quais ferramentas, argumentos e recursos estão autorizados. Tudo que está fora dessa lista é recusado, mesmo que o modelo tenha pedido.",
+  "A lista segue o princípio do menor privilégio: cada agente recebe só o que a sua tarefa exige. Um agente pode consultar arquivos de um projeto sem poder excluí-los, e outro pode criar arquivos sem executar comandos no terminal. A autorização olha o nome da ferramenta, os argumentos, os recursos tocados e o contexto do pedido.",
+  "Por isso o controle fica fora do modelo. Pedir ao agente que não apague nada é orientação; impedir a chamada é controle. Whitelist e sandbox são duas formas de fazer isso, e cada uma tem a sua página dentro deste assunto."
  ],
- "exemplo": "Um agente de revisão de código pode ler os arquivos do repositório e escrever comentários, mas o ambiente bloqueia qualquer tentativa de apagar arquivos, independentemente do que o modelo decidir.",
+ "exemplo": {
+  "cena": "Um agente de revisão de código pode ler o repositório e escrever comentários nos pull requests. Num deles, um texto malicioso manda o agente apagar a pasta de testes.",
+  "passos": [
+   "O modelo lê o texto e decide chamar a ferramenta de apagar arquivos.",
+   "A chamada chega ao limite antes de executar. O limite confere a ferramenta, o argumento e a pasta pedida.",
+   "A ferramenta de apagar não está na lista deste agente, então a operação é recusada.",
+   "O agente recebe a recusa e segue só com a leitura e os comentários. Nenhum arquivo é apagado."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o limite barra uma chamada",
+   "passos": [
+    [
+     "passo",
+     "Agente pede uma ferramenta",
+     "o modelo decide a ação"
+    ],
+    [
+     "decisao",
+     "Está na lista?",
+     "confere ferramenta e argumentos"
+    ],
+    [
+     "fim",
+     "Fora da lista, é recusada",
+     "nada muda no ambiente"
+    ]
+   ],
+   "volta": "Se está na lista, a chamada é executada."
+  }
+ ],
+ "partes": {
+  "s-white": "Define a lista exata do que o agente pode chamar, e valida os argumentos de cada chamada.",
+  "s-sand": "Contém o estrago quando uma chamada escapa da lista, porque o processo roda isolado."
+ },
+ "erros": [
+  "Achar que um aviso no prompt já é limite. O aviso orienta, mas o modelo pode ignorá-lo.",
+  "Liberar a ferramenta inteira só pelo nome, sem olhar os argumentos nem o recurso tocado.",
+  "Dar ao agente acesso amplo por comodidade, em vez do mínimo que a tarefa exige."
+ ],
+ "comecar": "Liste, para cada agente, só as ferramentas que a tarefa exige, e tire todo o resto. Depois teste o sistema com uma chamada proibida e confirme que ela é recusada.",
+ "desafio": {
+  "pergunta": "O agente de revisão lê um comentário que manda apagar um arquivo. Você libera a ferramenta de apagar para ele, por precaução, ou fica sem ela?",
+  "resposta": "Fica sem ela. A tarefa só lê e comenta, e o menor privilégio pede só isso. Se um dia ele precisar apagar, a regra entra na lista de forma revisada."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -3,15 +3,83 @@
  "nome": "Computação",
  "pai": "raiz",
  "ordem": 2,
- "lugar": "É o outro grande campo das suas anotações. Usa a matemática como ferramenta, mas estuda outra coisa: máquinas, programas e sistemas.",
+ "lugar": "É o outro grande campo do mapa. Usa a matemática como ferramenta, mas estuda outra coisa: máquinas, programas e sistemas.",
  "patente": 9,
  "motivo": "Reúne quase tudo o que sustenta o trabalho com IA. Só não chega a 10 por ser ampla demais para virar um alvo de estudo.",
- "frase": "Estudo de como máquinas e programas guardam, processam e trocam informação.",
+ "frase": "Computação é o estudo de como máquinas e programas guardam, processam e trocam informação.",
+ "problema": "Uma pessoa abre uma página no celular e ela demora para aparecer. Ela não sabe se o atraso está na rede, no servidor, no banco de dados ou no próprio aparelho. Sem entender as partes, cada palpite vira uma tentativa às cegas.",
+ "exemplo": {
+  "cena": "Ana abre a loja de livros no celular e toca em um título. O texto e o preço aparecem logo, e a capa chega em seguida.",
+  "passos": [
+   "O aparelho envia o pedido pela rede até o servidor da loja, que responde com a página.",
+   "O servidor consulta o banco de dados para achar o título, o preço e o estoque.",
+   "A conexão é protegida por criptografia, para que ninguém no caminho leia o que foi pedido.",
+   "A GPU, o processador gráfico, desenha a capa e o texto na tela do celular.",
+   "O sistema operacional organiza essas tarefas, para que o navegador e os outros apps não se atrapalhem."
+  ]
+ },
  "explicacao": [
-  "A computação vai do hardware, que executa instruções, até os sistemas que as pessoas usam. No meio ficam as áreas que tratam de sistemas operacionais, programação, algoritmos, redes, dados e engenharia de software.",
-  "Algumas áreas tratam de como as coisas funcionam, como hardware e redes. Outras são aplicações que juntam várias delas, como desenvolvimento web, jogos e inteligência artificial. Segurança aparece em todas."
+  "A história mostra que abrir uma página junta vários pedaços da computação. A rede leva o pedido, o banco acha os dados, a criptografia protege o caminho e a GPU desenha a tela.",
+  "Por trás de cada passo há uma camada de software. O sistema operacional divide o processador e a memória entre os programas, e impede que um atrapalhe o outro. Sobre ele, a programação e os algoritmos decidem como cada tarefa é feita e quanto ela custa.",
+  "Essas camadas não ficam isoladas. Quando uma parte falha ou fica lenta, a demora pode se espalhar para o resto. Por isso a computação estuda as partes e também a forma como elas se ligam."
  ],
- "exemplo": "Abrir um site usa redes para buscar a página, um banco para achar os dados, criptografia para proteger o caminho e a GPU para desenhar a tela.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a página chega à tela",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "sai do celular, protegido por criptografia"
+    ],
+    [
+     "passo",
+     "Rede",
+     "leva o pedido ao servidor"
+    ],
+    [
+     "passo",
+     "Servidor",
+     "consulta o banco de dados"
+    ],
+    [
+     "fim",
+     "Capa na tela",
+     "a GPU desenha"
+    ]
+   ],
+   "volta": "Se a rede cair no meio, o pedido é refeito."
+  }
+ ],
+ "partes": {
+  "hw": "Dá o corpo físico, onde as instruções são executadas e os dados ficam guardados.",
+  "so": "Administra o hardware e divide os recursos entre os programas.",
+  "prog": "Define como escrever as tarefas que a máquina vai executar.",
+  "alg": "Decide a sequência de passos para resolver um problema e o custo de cada caminho.",
+  "graf": "Transforma a descrição de formas em imagem na tela.",
+  "m-jogos": "Cria mundos e move personagens em tempo real, com regras e física.",
+  "redes": "Leva os pedidos e as respostas entre os computadores.",
+  "dist": "Faz vários servidores funcionarem como um só, mesmo quando uma parte cai.",
+  "dados": "Guarda e consulta a informação sem perder a correção.",
+  "arq": "Decide como o sistema se divide em partes e quais qualidades ele precisa garantir.",
+  "eng": "Organiza o trabalho em equipe para construir e manter o software.",
+  "w-infra": "Mantém o software no ar, em servidores, containers e ambientes de produção.",
+  "web": "Liga o navegador ao servidor, da tela até os dados.",
+  "seg": "Protege o sistema contra abuso, falhas e vazamento de dados.",
+  "ia": "Cria programas que reconhecem, decidem, preveem ou conversam."
+ },
+ "erros": [
+  "Achar que a rede é a única causa da lentidão, sem medir as outras partes do caminho.",
+  "Confundir o sistema operacional com o programa que a pessoa vê na tela.",
+  "Tratar o banco de dados como se fosse o servidor que responde ao pedido.",
+  "Achar que a GPU serve para qualquer conta, quando ela brilha em contas repetidas em paralelo."
+ ],
+ "comecar": "Escolha uma ação do dia a dia, como abrir um site, e liste cada parte que ela toca, da tela até o banco. Depois, descubra em qual delas o tempo está sendo gasto.",
+ "desafio": {
+  "pergunta": "Se a capa demora para aparecer, mas o texto chega logo, qual parte você investigaria primeiro, e por quê?",
+  "resposta": "Começaria pela capa em si. Se o texto chega logo, o servidor e o banco já responderam. Meça quanto tempo a imagem leva para chegar pela rede antes de culpar a GPU."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -27,5 +95,6 @@
   "fontes": [
    "https://en.wikipedia.org/wiki/Computer_science"
   ]
- }
+ },
+ "padrao": true
 }

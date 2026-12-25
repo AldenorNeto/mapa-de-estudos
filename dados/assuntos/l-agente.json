@@ -5,13 +5,98 @@
  "ordem": 2,
  "lugar": "É um tipo de sistema com LLM, o que decide e executa ações.",
  "patente": 9,
- "motivo": "Projetar e supervisionar agentes é o centro do trabalho de quem constrói com IA.",
+ "motivo": "Quanto o modelo controla o próprio fluxo muda o custo, o risco e a supervisão de todo o sistema.",
+ "padrao": true,
  "frase": "Agente é um LLM que decide ações num laço, usando ferramentas e observando resultados.",
+ "problema": "Uma equipe põe um modelo para responder clientes sobre pedidos, mas ele só escreve texto. Sem consultar o pedido, ele inventa um status, e a cliente recebe uma informação falsa.",
+ "exemplo": {
+  "cena": "Uma cliente escreve dizendo que o pedido ainda não chegou. O agente de suporte começa a trabalhar sobre a mensagem.",
+  "passos": [
+   "Lê o chamado e decide que precisa do status do pedido.",
+   "Chama a ferramenta que consulta o pedido e recebe a data de envio.",
+   "Observa o resultado: o pacote está parado na transportadora há dois dias.",
+   "Chama a ferramenta que abre um rastreio e recebe o número do protocolo.",
+   "Responde à cliente com o status, o protocolo e o prazo de retorno."
+  ]
+ },
  "explicacao": [
-  "Um agente é um LLM dentro de um laço de execução. Em cada volta, o modelo recebe o contexto, escolhe uma ferramenta ou responde, observa o resultado e continua até uma condição de parada. Os componentes típicos são o LLM, o system prompt, o contexto, as ferramentas, a memória, o estado e o próprio laço.",
-  "A diferença para uma chamada única do modelo é que o controle do fluxo fica com o LLM, dentro de limites definidos pelo código. Isso permite tarefas longas, como investigar um problema ou gerar um relatório, mas traz custos, falhas em cadeia e a necessidade de avaliação e permissões. O agente é o conjunto de harness, modelo e ferramentas, e não só o modelo."
+  "Na história, o agente leu o chamado, escolheu a ferramenta que consulta o pedido, observou o status e decidiu o próximo passo. Cada volta usa o resultado da anterior, até a condição de parada: ter uma resposta suficiente para a cliente. Esse ciclo é o laço de controle, e o agente é o modelo rodando dentro dele.",
+  "Em cada volta, o modelo recebe o contexto, que inclui o system prompt, as mensagens e o estado. Ele responde com uma ação ou com o texto final. O harness, o programa em volta do modelo, executa a ferramenta, guarda a memória e devolve o resultado para a próxima volta.",
+  "A diferença para uma chamada única é que o controle do fluxo fica com o modelo, dentro de limites que o código define. Isso permite tarefas longas, como investigar um problema, mas traz custo, erros que se acumulam e a necessidade de avaliar e controlar permissões.",
+  "Por isso o agente é o conjunto de harness, modelo e ferramentas, e não só o modelo. Quem define o que o agente pode ver e mudar é o harness, e é nele que se projeta e se supervisiona."
  ],
- "exemplo": "Um agente de suporte lê o chamado, chama uma ferramenta que consulta o pedido, observa o status e então responde ao cliente.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A volta do laço",
+   "passos": [
+    [
+     "dado",
+     "Chamado",
+     "chega da cliente"
+    ],
+    [
+     "passo",
+     "Modelo escolhe",
+     "uma ferramenta ou responde"
+    ],
+    [
+     "passo",
+     "Ferramenta roda",
+     "devolve o resultado"
+    ],
+    [
+     "decisao",
+     "Chegou ao fim?",
+     "condição de parada"
+    ],
+    [
+     "fim",
+     "Resposta",
+     "enviada à cliente"
+    ]
+   ],
+   "volta": "Se não chegou, o resultado volta ao modelo, que escolhe o próximo passo."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Chamada única ou agente",
+   "colunas": [
+    [
+     "Chamada única",
+     [
+      "o modelo responde uma vez",
+      "quem escolhe o próximo passo é o código"
+     ]
+    ],
+    [
+     "Agente",
+     [
+      "o modelo escolhe a ação e observa o resultado",
+      "o controle do fluxo fica com o modelo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-anat": "Mostra as peças de um agente e o que cada uma faz dentro do laço.",
+  "l-mas": "Mostra como vários agentes dividem o trabalho quando um só não dá conta.",
+  "l-prod": "Mostra o que falta para o agente sair do protótipo e rodar como serviço confiável.",
+  "l-auton": "Mostra quanto o modelo decide sozinho, do chatbot que só responde ao agente que age.",
+  "l-fluxos": "Mostra os caminhos fixos no código, que devem vir antes de um agente livre.",
+  "l-ambiente": "Mostra onde o agente age, porque o ambiente define o que ele vê e o que pode mudar."
+ },
+ "erros": [
+  "Achar que agente é só o modelo, sem o harness e as ferramentas.",
+  "Dar um agente livre a um problema que um fluxo fixo já resolve.",
+  "Deixar o agente agir num ambiente sem como voltar atrás, como um site de compra."
+ ],
+ "comecar": "Escolha uma tarefa com condição de parada clara e dê ao modelo uma ferramenta só de leitura. Anote cada volta do laço antes de acrescentar mais ferramentas.",
+ "desafio": {
+  "pergunta": "Se o reembolso da cliente gastar dinheiro e não tiver volta fácil, o agente deve executar sozinho ou pedir aprovação?",
+  "resposta": "Deve pedir aprovação humana. O agente pode preparar o pedido de reembolso e parar no ponto de risco, esperando a decisão de uma pessoa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
