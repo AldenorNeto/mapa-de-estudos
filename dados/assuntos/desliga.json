@@ -6,13 +6,50 @@
  "lugar": "É o cuidado ao parar um worker sem perder o trabalho em andamento.",
  "patente": 5,
  "motivo": "Evita perder trabalho a cada deploy. É um cuidado pontual, fácil de padronizar.",
- "frase": "Parar de buscar e concluir o que já está em voo.",
+ "padrao": true,
+ "frase": "Graceful shutdown é desligar um worker com calma: ele para de buscar trabalho novo e tenta terminar o que já pegou.",
  "explicacao": [
-  "Graceful shutdown é o desligamento controlado de um worker, usado em deploy, autoscaling ou manutenção. A sequência é tirar o readiness, parar de buscar novas mensagens, aguardar o que está em voo até um deadline, confirmar as concluídas e deixar as demais voltarem para redelivery.",
-  "Cada broker tem seu detalhe. No RabbitMQ, mensagens não confirmadas voltam quando a conexão fecha. No Kafka, só se confirma o offset do trabalho finalizado. No Redis Streams, as pendências continuam no PEL e podem ser reclamadas por outro consumidor. O objetivo não é manter o processo vivo, e sim parar de aceitar trabalho e dar uma janela limitada para terminar. Como kill -9 ou falta de energia não avisam, a idempotência continua necessária."
+  "Acontece em deploy, autoscaling ou manutenção. O worker avisa que não está pronto, para de buscar, espera o que está em voo até um prazo, confirma o que terminou e deixa o resto voltar à fila.",
+  "No RabbitMQ, a mensagem sem ACK volta quando a conexão fecha. No Kafka, confirme o offset só do que terminou. No Redis Streams, a pendência fica no PEL até outro consumidor a reclamar.",
+  "kill -9 e falta de energia não avisam. Por isso a idempotência continua necessária."
  ],
- "exemplo": "Ao receber SIGTERM durante um deploy, o worker para de buscar jobs, espera 30 segundos pelos que estão em andamento e confirma os concluídos.",
- "valeConferir": "O texto afirma que o Redis 8.8 ou superior tem XNACK para liberar pendências de volta ao grupo; a versão e o comando não foram conferidos e merecem checagem antes de uso.",
+ "exemplo": "Num deploy, o worker de vídeos recebe SIGTERM com dois jobs: um falta 10 segundos, outro 2 minutos. O prazo é de 30 segundos. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que o worker faz ao receber SIGTERM",
+   "passos": [
+    [
+     "passo",
+     "Para de buscar jobs",
+     "fica como não pronto"
+    ],
+    [
+     "passo",
+     "Espera até 30 segundos",
+     "os jobs em voo seguem"
+    ],
+    [
+     "decisao",
+     "O job terminou no prazo?",
+     "10 s sim, 2 min não"
+    ],
+    [
+     "fim",
+     "Confirma o curto e sai",
+     "o longo volta à fila"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dar ao worker um prazo maior que o da plataforma, que o mata antes. No Kubernetes, o padrão é 30 segundos.",
+  "Confirmar tudo na saída, inclusive o que não terminou."
+ ],
+ "desafio": {
+  "pergunta": "Todo vídeo passa a levar 2 minutos, e o prazo continua em 30 segundos. O que mudar?",
+  "resposta": "Aumentar o prazo do worker e o da plataforma para mais de 2 minutos, ou dividir o job em etapas curtas confirmadas. Sem isso, cada deploy refaz trabalho."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

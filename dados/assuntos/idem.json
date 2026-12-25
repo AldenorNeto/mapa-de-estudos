@@ -6,13 +6,50 @@
  "lugar": "É um tipo de consumidor, o que aguenta receber a mesma mensagem duas vezes. Não é uma garantia de entrega: é o que torna a repetição segura.",
  "patente": 8,
  "motivo": "É a defesa prática contra ação repetida, e vale para filas, APIs e agentes que tentam de novo.",
- "frase": "Repetir a mesma mensagem não repete o efeito.",
+ "padrao": true,
+ "frase": "Consumidor idempotente é o que pode receber a mesma mensagem duas vezes sem repetir o efeito.",
  "explicacao": [
-  "Idempotência significa que executar uma operação várias vezes produz o mesmo estado que executá-la uma única vez. Em um sistema at-least-once, o consumidor precisa ser idempotente, porque a mesma mensagem pode chegar de novo depois de um crash.",
-  "O padrão mais usado é uma tabela de mensagens processadas, chamada inbox, gravada na mesma transação do efeito de negócio. Se o id já existe, a mensagem vira uma operação sem efeito. Outras opções são unique constraint, upsert de estado final, checagem de versão e chave de idempotência externa, cada uma com um risco próprio.",
-  "O SELECT seguido de INSERT não é seguro sem constraint, porque dois consumidores podem passar pelo SELECT ao mesmo tempo. A deduplicação precisa ser atômica no banco, e não uma checagem feita em memória."
+  "Com entrega pelo menos uma vez, uma queda faz a mensagem voltar. O padrão comum é a inbox, uma tabela de mensagens processadas, gravada na mesma transação do efeito.",
+  "O id tem restrição de unicidade. Ler com SELECT e depois inserir não basta, porque dois consumidores podem passar juntos pela leitura.",
+  "Também servem upsert do estado final, checagem de versão ou chave de idempotência num serviço externo, cada um com seus limites."
  ],
- "exemplo": "Um consumidor grava o id da mensagem e o novo saldo na mesma transação; se a mesma mensagem voltar, o INSERT com ON CONFLICT não faz nada.",
+ "exemplo": "A mensagem 55 manda baixar 2 camisetas. O consumidor insere o 55 com ON CONFLICT DO NOTHING e, só se inseriu, baixa o estoque, tudo na mesma transação.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a mensagem 55 é tratada",
+   "passos": [
+    [
+     "passo",
+     "Abre a transação e insere o 55",
+     "o id é único"
+    ],
+    [
+     "decisao",
+     "A linha foi inserida?",
+     "não: já foi processada"
+    ],
+    [
+     "passo",
+     "Se sim, baixa 2 camisetas",
+     "na mesma transação"
+    ],
+    [
+     "fim",
+     "Grava e manda o ACK",
+     "repetida, só manda o ACK"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar os ids só na memória do programa: a queda apaga a lista.",
+  "Gravar o id numa transação e o efeito em outra: uma queda entre as duas perde ou repete."
+ ],
+ "desafio": {
+  "pergunta": "Além de baixar o estoque, a mensagem 55 passa a cobrar o cartão num serviço externo. A inbox basta?",
+  "resposta": "Não. A cobrança fica fora da transação do banco. Envie ao serviço uma chave de idempotência, como o 55, se ele aceitar, para a repetição não cobrar de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

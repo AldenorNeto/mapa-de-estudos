@@ -6,12 +6,104 @@
  "lugar": "É um dos dois tipos de broker: a mensagem sai depois de processada.",
  "patente": 5,
  "motivo": "É a forma mais comum de adiar trabalho. As garantias por trás dela pesam mais.",
- "frase": "A mensagem sai da fila depois do ACK do consumidor.",
+ "padrao": true,
+ "frase": "Fila é o caminho em que cada trabalho vai para um consumidor e só é apagado depois que ele confirma que terminou.",
+ "problema": "Uma escola gera 600 boletins em PDF. O programa retira cada pedido da lista antes de começar. Ele cai no meio de um boletim, e aquele aluno fica sem o documento, sem aviso.",
  "explicacao": [
-  "Uma fila transporta trabalho de um produtor até um consumidor. Quando a mensagem é entregue, ela fica em voo até o consumidor confirmar com ACK, e só então sai da fila. Se o consumidor não confirmar, a mensagem volta para ser entregue de novo.",
-  "No RabbitMQ, o modelo tem exchanges que roteiam por tipo, como direct, fanout, topic e headers. As mensagens podem estar prontas na memória, persistidas, paginadas em disco ou em trânsito. A consequência prática é que a fila é boa para comandos de um único consumidor, e o consumo destrutivo significa que a mensagem não pode ser relida depois."
+  "A fila separa quem pede de quem faz. A escola publica os pedidos e segue, e os workers os consomem no ritmo que aguentam. Mais workers na mesma fila dividem os pedidos entre si.",
+  "O ACK é o que protege o trabalho. Confirmar ao receber faz a queda perder o boletim. Confirmar depois de gravar o PDF faz a queda repetir o boletim, e por isso gerar duas vezes precisa dar o mesmo resultado.",
+  "Devolver sem limite prende um defeito em repetição para sempre. O limite de tentativas e a DLQ tiram o pedido ruim do caminho. Essa regra precisa ser configurada.",
+  "No RabbitMQ, quem publica envia a um exchange, que escolhe a fila pelos tipos direct, fanout, topic ou headers. Nessa fila, o consumo é destrutivo: depois do ACK, não dá para reler a mensagem."
  ],
- "exemplo": "Um worker que gera relatórios recebe o job da fila, e o job só some depois que ele envia o ACK.",
+ "exemplo": {
+  "cena": "A escola põe 600 pedidos de boletim numa fila e liga 3 workers, os programas que consomem a fila. Cada boletim leva 2 segundos. Números inventados para o exemplo.",
+  "passos": [
+   "A fila entrega um boletim a um worker e o marca como em voo: entregue, mas ainda não confirmado.",
+   "O worker gera o PDF e manda o ACK, a confirmação. Só então o pedido sai da fila.",
+   "Um worker cai no meio de um boletim. Sem ACK, a fila devolve o pedido e outro worker o pega.",
+   "Um boletim tem uma nota corrompida e falha sempre. Depois de 3 entregas, a fila o manda para a DLQ.",
+   "Com os 3 workers ativos, 600 boletins de 2 segundos levam cerca de 400 segundos."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho de um boletim",
+   "nos": [
+    [
+     "escola",
+     "passo",
+     "Escola",
+     "Publica os pedidos de boletim e não espera o PDF."
+    ],
+    [
+     "fila",
+     "dado",
+     "Fila",
+     "Guarda cada pedido até chegar o ACK."
+    ],
+    [
+     "worker",
+     "passo",
+     "Worker",
+     "Gera o PDF e confirma."
+    ],
+    [
+     "dlq",
+     "dado",
+     "DLQ",
+     "Recebe o pedido que falhou vezes demais."
+    ]
+   ],
+   "fileiras": [
+    [
+     "escola"
+    ],
+    [
+     "fila"
+    ],
+    [
+     "worker",
+     "dlq"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "escola",
+     "fila",
+     "Publica os 600 pedidos."
+    ],
+    [
+     "fila",
+     "worker",
+     "Entrega um pedido e o mantém em voo."
+    ],
+    [
+     "worker",
+     "fila",
+     "Manda o ACK com o PDF pronto, e o pedido sai da fila."
+    ],
+    [
+     "fila",
+     "dlq",
+     "Separa o boletim corrompido depois de 3 entregas."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dlq": "o lugar para onde vai o boletim que sempre falha, até alguém corrigir a causa"
+ },
+ "erros": [
+  "Confirmar a mensagem assim que chega: uma queda no meio perde o trabalho.",
+  "Achar que dá para reler a mensagem já confirmada. Para reler, o caminho é um log.",
+  "Devolver sem limite um pedido que sempre falha."
+ ],
+ "comecar": "Escolha uma tarefa lenta que ninguém precisa ver na hora. Defina quando o ACK é enviado, quantas tentativas cada pedido tem e quem olha a DLQ.",
+ "desafio": {
+  "pergunta": "A escola quer que os pais recebam o boletim e que, na semana seguinte, um novo sistema de estatísticas leia os mesmos pedidos. A fila atende?",
+  "resposta": "Não. O pedido confirmado já foi apagado. Para um leitor novo ver o passado, os fatos precisam ficar num log, ou a escola tem de publicá-los de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

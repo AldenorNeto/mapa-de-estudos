@@ -6,13 +6,121 @@
  "lugar": "É a área que decide onde o software roda. Serve à web e a qualquer outro sistema.",
  "patente": 6,
  "motivo": "Saber onde o sistema roda ajuda a decidir custo e risco. A configuração em si já é bem automatizada.",
- "frase": "Infraestrutura responde onde e como o software roda e continua funcionando em produção.",
+ "padrao": true,
+ "frase": "Infraestrutura é o conjunto de máquinas, redes e ferramentas onde o software roda e que o mantém funcionando.",
+ "problema": "Uma loja roda num único servidor, configurado à mão. Numa sexta ele queima. Ninguém sabe o que estava instalado, e a loja fica horas fora do ar enquanto se monta outro.",
  "explicacao": [
-  "O backend responde o que a aplicação faz. A infraestrutura responde onde e como ela roda e como se mantém funcionando. Entram aí o sistema operacional, containers, orquestração, escala e a descrição do ambiente como código.",
-  "Uma arquitetura típica tem um load balancer na frente, pods de backend e de workers no Kubernetes e um PostgreSQL com storage. O CI/CD leva o código do git até a produção, passando por lint, testes, build e registry.",
-  "As peças principais são a orquestração de containers, o serverless para execução sob demanda e a configuração declarativa, com infraestrutura como código."
+  "O backend responde o que a aplicação faz. A infraestrutura responde onde ela roda, como recebe tráfego, onde guarda dados e o que acontece quando algo falha.",
+  "A história começa pela descrição: o que está em arquivo pode ser recriado. Com isso, cópias em máquinas separadas viram rotina, e um orquestrador as mantém vivas. Tarefas esporádicas podem usar serverless, que só cria o ambiente quando há chamada.",
+  "Cada peça tem custo e alguém para cuidar. O caminho do código até produção, com testes e construção da imagem, também faz parte. Um time de plataforma pode oferecer isso pronto aos demais."
  ],
- "exemplo": "Um pedido de compra chega ao load balancer, é atendido por um pod de backend e grava no PostgreSQL.",
+ "exemplo": {
+  "cena": "A equipe refaz a loja para que a perda de uma máquina do backend não derrube a loja. O código do backend é o mesmo.",
+  "passos": [
+   "O ambiente passa a ser descrito em arquivos versionados, e não em comandos lembrados de cabeça.",
+   "Duas cópias do backend, chamadas de pods no Kubernetes, rodam em máquinas diferentes.",
+   "Um balanceador de carga recebe os pedidos e só manda para a cópia que responde.",
+   "A senha do banco sai do código e vai para um cofre de segredos.",
+   "Quando uma máquina cai, a outra cópia atende, e o orquestrador cria uma nova em outro lugar."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um pedido de compra na loja nova",
+   "nos": [
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Faz o pedido de compra."
+    ],
+    [
+     "lb",
+     "passo",
+     "Balanceador",
+     "Manda o pedido para uma cópia que responde."
+    ],
+    [
+     "p1",
+     "passo",
+     "Backend 1",
+     "Uma cópia da aplicação."
+    ],
+    [
+     "p2",
+     "passo",
+     "Backend 2",
+     "Outra cópia, em outra máquina."
+    ],
+    [
+     "banco",
+     "dado",
+     "PostgreSQL",
+     "Guarda os pedidos. Aqui há um só."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cliente"
+    ],
+    [
+     "lb"
+    ],
+    [
+     "p1",
+     "p2"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cliente",
+     "lb",
+     "Envia o pedido."
+    ],
+    [
+     "lb",
+     "p1",
+     "Entrega se a cópia 1 responde."
+    ],
+    [
+     "lb",
+     "p2",
+     "Entrega se a cópia 2 responde."
+    ],
+    [
+     "p1",
+     "banco",
+     "Grava o pedido."
+    ],
+    [
+     "p2",
+     "banco",
+     "Grava o pedido."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "orq": "decide onde cada cópia roda e repõe a que cai",
+  "w-less": "roda tarefas sob demanda sem manter servidor ligado à espera",
+  "w-decl": "descreve o ambiente em dados, para recriar e revisar em vez de configurar à mão",
+  "i-segr": "entrega senhas e chaves ao serviço sem que fiquem no código",
+  "i-plat": "o time que oferece esse caminho pronto para os outros times"
+ },
+ "erros": [
+  "Achar que duas cópias do backend protegem o banco, que continua sendo um só.",
+  "Mudar o servidor à mão depois de descrito em código, e o arquivo deixar de ser verdade.",
+  "Montar um cluster para um sistema pequeno que uma máquina com cópia de segurança atenderia."
+ ],
+ "comecar": "Anote o que seria preciso para recriar o sistema do zero hoje. O que só existe na cabeça de alguém é o primeiro item a virar arquivo.",
+ "desafio": {
+  "pergunta": "Na loja nova, a máquina do PostgreSQL queima. Os dois backends continuam de pé. A loja continua vendendo?",
+  "resposta": "Não, porque os dois gravam no mesmo banco. É preciso ter cópia de segurança testada e, se a parada não for aceitável, uma réplica pronta para assumir."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

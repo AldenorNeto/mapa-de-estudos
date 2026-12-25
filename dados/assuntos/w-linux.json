@@ -6,13 +6,64 @@
  "lugar": "É um sistema operacional.",
  "patente": 6,
  "motivo": "É onde servidores e containers rodam, então ajuda a investigar problemas em produção.",
- "frase": "Linux é o sistema operacional que sustenta containers e Kubernetes com processos, memória e rede.",
+ "padrao": true,
+ "frase": "Linux é um sistema operacional muito usado em servidores, e é nele que os containers isolam e limitam processos.",
+ "problema": "Um serviço em container reinicia várias vezes por dia. O registro da aplicação não mostra erro, e o servidor tem memória sobrando. Sem entender o Linux por baixo, a equipe não sabe onde olhar.",
  "explicacao": [
-  "Linux é o sistema operacional que roda a maior parte dos servidores e é a base dos containers. O estudo começa por processos, threads, memória, sistema de arquivos, sinais, permissões e sockets.",
-  "Dois conceitos explicam boa parte de Docker e Kubernetes. Namespaces isolam a visão do processo, como PIDs, rede, mounts e hostname. Cgroups limitam e contabilizam recursos, como CPU, memória e I/O.",
-  "Um container é um processo comum com namespaces, cgroups e um sistema de arquivos de imagem. Ele compartilha o kernel do host e não é uma máquina virtual pequena. A ordem de estudo vai de processos até Kubernetes."
+  "Um container é um processo comum do Linux com um sistema de arquivos vindo de uma imagem. Ele compartilha o kernel do servidor e não é uma máquina virtual pequena.",
+  "Dois recursos do kernel fazem o isolamento. Namespaces mudam o que o processo enxerga, como outros processos, rede, montagens e nome da máquina. Cgroups limitam e contam o que ele consome, como processador, memória e leitura de disco.",
+  "Por isso o defeito do container se investiga com conceitos do Linux: processo, sinal, memória, permissão e socket. Aprenda esses antes de Docker e Kubernetes, que se apoiam neles."
  ],
- "exemplo": "Um container com limite de 512 MB é um processo do Linux cuja memória é contada por um cgroup.",
+ "exemplo": {
+  "cena": "O serviço roda em um container com limite de 512 MB, num servidor com 16 GB. Números inventados.",
+  "passos": [
+   "A equipe vê que o container terminou com código 137, sinal de que o processo foi morto à força.",
+   "O registro do kernel e o estado do container indicam falta de memória dentro do limite, o chamado OOM.",
+   "O servidor tinha memória livre, mas o que vale é o limite do cgroup do container, de 512 MB.",
+   "A equipe mede o consumo, acha um relatório que carrega tudo de uma vez e passa a ler em partes."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Onde o serviço de 512 MB se apoia",
+   "camadas": [
+    [
+     "Sua aplicação",
+     "o processo que foi morto"
+    ],
+    [
+     "Imagem",
+     "os arquivos que o processo enxerga"
+    ],
+    [
+     "Namespaces e cgroups",
+     "o que ele vê e o limite de 512 MB"
+    ],
+    [
+     "Kernel do Linux",
+     "um só, dividido com os outros containers"
+    ],
+    [
+     "Servidor",
+     "os 16 GB de memória"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-epoll": "o recurso do kernel que deixa um único processo atender muitas conexões abertas"
+ },
+ "erros": [
+  "Olhar a memória livre do servidor e concluir que o container tinha memória de sobra.",
+  "Tratar container como máquina virtual, esperando um kernel só dele.",
+  "Confundir o que o processo enxerga, o namespace, com o que ele pode consumir, o cgroup."
+ ],
+ "comecar": "Rode um container com limite de memória baixo, faça o programa estourar o limite e leia o código de saída e o estado do container.",
+ "desafio": {
+  "pergunta": "O mesmo serviço, agora sem limite de memória, divide o servidor de 16 GB com outros containers. O vazamento continua. O que muda?",
+  "resposta": "Ele pode consumir a memória do servidor, e o kernel matar o processo dele ou de um vizinho. Sem limite, o defeito se espalha. Mantenha um limite e corrija o vazamento."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

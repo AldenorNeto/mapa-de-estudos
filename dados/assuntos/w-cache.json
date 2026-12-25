@@ -6,13 +6,134 @@
  "lugar": "É uma técnica de programação geral: guardar um resultado para não refazer o trabalho. O backend é só um dos lugares onde ela aparece.",
  "patente": 6,
  "motivo": "Resolve muito problema de desempenho, mas cria dado velho que alguém precisa controlar.",
- "frase": "Cache guarda resultados perto da aplicação para evitar consultas repetidas ao banco.",
+ "padrao": true,
+ "frase": "Cache é uma cópia de dados guardada num lugar rápido, perto de quem usa, para não repetir um trabalho caro.",
+ "problema": "A página de um produto muito visto consulta o banco a cada acesso. A resposta é quase sempre a mesma, mas o banco refaz o trabalho, fica lento e atrasa o resto da loja.",
  "explicacao": [
-  "Cache é uma cópia de dados guardada em memória ou em um serviço rápido, para responder sem consultar o banco. No padrão cache-aside, a aplicação lê do cache e, se faltar, busca no banco e guarda; no write-through, grava no cache e no banco juntos.",
-  "O TTL define por quanto tempo o item vale. Os problemas clássicos são invalidação, quando o dado muda e o cache continua antigo, e cache stampede, quando muitos pedidos recalculam o mesmo item expirado ao mesmo tempo.",
-  "Políticas como stale-while-revalidate, que devolve o valor antigo enquanto atualiza, e cache tagging, que invalida grupos de chaves, ajudam nesses problemas."
+  "O cache vale a pena quando o mesmo resultado é lido muito mais do que muda. A cópia responde rápido e poupa o banco, mas passa a existir um segundo lugar com o dado.",
+  "Daí vêm os dois problemas. O primeiro é o dado velho: o original muda e a cópia não. O prazo de validade, chamado TTL, limita esse atraso, e apagar na escrita o encurta.",
+  "O segundo é o cache stampede: o item vence e vários pedidos o recalculam ao mesmo tempo. Deixar um só recarregar, ou entregar a cópia antiga enquanto se atualiza, evita a avalanche."
  ],
- "exemplo": "O perfil de um usuário lido muitas vezes por minuto vem do cache, e o banco recebe uma consulta por TTL.",
+ "exemplo": {
+  "cena": "A página recebe 200 acessos por segundo. A consulta leva 0,2 segundo. A loja passa a guardar o resultado por 60 segundos. Números inventados.",
+  "passos": [
+   "O pedido procura o produto no cache. Se não está, a aplicação busca no banco, guarda e responde. Isso é o cache-aside.",
+   "Os pedidos seguintes saem do cache. Sem ele, seriam 200 vezes 60, ou 12000 consultas por minuto.",
+   "Quando o prazo vence, muitos pedidos não acham o item. Em 0,2 segundo chegam 40, e todos vão ao banco.",
+   "A equipe deixa um só pedido recarregar o item. Os outros esperam ou recebem a cópia anterior.",
+   "Quando o preço muda, a aplicação grava no banco e apaga o item do cache."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho de um pedido com cache-aside",
+   "nos": [
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Abre a página do produto."
+    ],
+    [
+     "app",
+     "passo",
+     "Aplicação",
+     "Decide se usa a cópia ou consulta o banco."
+    ],
+    [
+     "cache",
+     "dado",
+     "Cache",
+     "Guarda a cópia por 60 segundos."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda o dado original do produto."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cliente"
+    ],
+    [
+     "app"
+    ],
+    [
+     "cache",
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cliente",
+     "app",
+     "Pede a página do produto."
+    ],
+    [
+     "cache",
+     "app",
+     "Não tem o produto.",
+     "dado"
+    ],
+    [
+     "banco",
+     "app",
+     "Entrega o produto.",
+     "dado"
+    ],
+    [
+     "app",
+     "cache",
+     "Guarda a cópia por 60 segundos."
+    ],
+    [
+     "app",
+     "cliente",
+     "Mostra a página."
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Consultas ao banco por minuto neste produto",
+   "unidade": "",
+   "max": 12000,
+   "itens": [
+    [
+     "Sem cache",
+     12000
+    ],
+    [
+     "Com cache, todos recarregam",
+     40
+    ],
+    [
+     "Com cache, um recarrega",
+     1
+    ]
+   ],
+   "nota": "Números inventados. 200 por segundo vezes 60 dá 12000. Em 0,2 segundo de recarga chegam 200 vezes 0,2, ou 40."
+  }
+ ],
+ "partes": {
+  "w-inval": "as regras de quanto a cópia vale e de como ela é atualizada ou apagada",
+  "m-cache": "o cache dentro do programa, para não repetir a conta de distância entre agentes",
+  "l-cachesem": "reaproveita a resposta de um modelo quando a pergunta nova tem sentido parecido",
+  "b-precomp": "calcula o resultado antes do primeiro pedido, em horários fixos"
+ },
+ "erros": [
+  "Pôr cache em dado que muda a cada leitura, que quase nunca é reaproveitado.",
+  "Achar que apagar na escrita basta: uma leitura simultânea pode guardar de novo o valor antigo.",
+  "Guardar dado de um usuário numa chave que outro usuário também lê."
+ ],
+ "comecar": "Meça qual leitura se repete mais e custa mais. Antes de guardar, decida por quanto tempo o dado pode aparecer velho.",
+ "desafio": {
+  "pergunta": "O preço do produto muda numa promoção relâmpago, e o item fica guardado por 10 minutos. O que você faz para não cobrar o valor errado?",
+  "resposta": "Apague o item ao gravar o novo preço e confira no banco o preço na hora de fechar a compra. A página pode usar a cópia, a cobrança não."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

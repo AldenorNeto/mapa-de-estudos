@@ -6,13 +6,21 @@
  "lugar": "Fica dentro de Cache porque define como os itens entram, vivem e saem do cache.",
  "patente": 3,
  "motivo": "É a parte difícil do cache, mas poucas regras cobrem a maioria dos casos.",
- "frase": "Políticas de cache definem quando um item guardado vale, expira ou é invalidado.",
+ "padrao": true,
+ "frase": "Políticas de cache são as regras que dizem por quanto tempo um item guardado vale e quando ele é atualizado ou apagado.",
  "explicacao": [
-  "Políticas de cache decidem o que pode ser guardado, por quanto tempo e como o item é removido. A invalidação é difícil porque o cache precisa refletir mudanças no dado original sem perder desempenho.",
-  "A stale-while-revalidate entrega a versão antiga enquanto busca a nova em segundo plano, o que mantém a resposta rápida. A cache tagging invalida por significado: marcar os itens com tags como user:123 permite apagar todos os caches de um usuário de uma vez.",
-  "Já o write-through grava no cache e no banco ao mesmo tempo, o que deixa o dado mais consistente, ao custo de uma escrita mais lenta. A escolha depende de quanto a consistência importa."
+  "O difícil é a cópia acompanhar o original. O prazo de validade, ou TTL, é a regra mais simples: vencido o prazo, busca-se de novo. Até lá, pode-se entregar dado velho.",
+  "Stale-while-revalidate entrega a cópia vencida, por uma janela definida, enquanto busca a nova em segundo plano. Cache tagging marca itens com um rótulo para apagar todos juntos. Write-through grava no cache e no banco na mesma operação, com escrita mais lenta."
  ],
- "exemplo": "Ao atualizar o perfil do usuário 123, a tag user:123 apaga de uma vez todos os caches ligados a ele.",
+ "exemplo": "O nome do usuário 123 aparece em três itens guardados, todos com o rótulo user:123. Quando ele muda o nome, apagar pelo rótulo remove os três de uma vez.",
+ "erros": [
+  "Usar só TTL para um dado que não pode aparecer velho.",
+  "Esquecer de rotular um dos itens, que continua com o valor antigo."
+ ],
+ "desafio": {
+  "pergunta": "Um dos três itens do usuário 123 passa a guardar a permissão de acesso, que acaba de ser retirada. Stale-while-revalidate serve para ele?",
+  "resposta": "Não, porque ainda entregaria a permissão antiga. Apague pelo rótulo user:123 na hora da retirada e faça a próxima leitura ir ao banco."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

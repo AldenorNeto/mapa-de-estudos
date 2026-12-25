@@ -6,13 +6,21 @@
  "lugar": "É um recurso do kernel do Linux. Os servidores web usam o epoll, mas quem oferece é o sistema.",
  "patente": 5,
  "motivo": "Explica como um servidor atende milhares de conexões. É conceito útil, raramente usado direto.",
- "frase": "Mecanismo do Linux que avisa só as conexões prontas, sem percorrer todas.",
+ "padrao": true,
+ "frase": "epoll é o recurso do Linux que entrega a um programa só as conexões prontas, sem ele ter de testar todas.",
  "explicacao": [
-  "epoll é a API do kernel Linux para multiplexação de I/O. Tem três chamadas: epoll_create1 cria a instância, epoll_ctl adiciona, altera ou remove descritores, e epoll_wait devolve apenas os descritores prontos.",
-  "Select e poll recebem a lista inteira a cada chamada, e o select tem limite de 1024 descritores. O epoll mantém o conjunto no kernel, então é eficiente com muitas conexões e poucas ativas.",
-  "O epoll é de prontidão, não de conclusão: avisa que o socket pode ser lido, e o programa ainda faz a leitura. No modo edge-triggered é preciso usar sockets não bloqueantes e ler até EAGAIN. O io_uring é o modelo de conclusão."
+  "O programa cria a instância com epoll_create1, registra cada conexão com epoll_ctl e espera em epoll_wait. O kernel guarda o conjunto. Já select e poll recebem a lista inteira a cada chamada, e select não aceita descritor de número 1024 ou maior.",
+  "Ele avisa que dá para ler, mas quem lê é o programa. No modo padrão, o aviso se repete enquanto sobrar dado. No modo edge-triggered, vem na mudança: use socket não bloqueante e leia até o erro EAGAIN."
  ],
- "exemplo": "Um servidor com 10 mil sockets ociosos gasta a chamada epoll_wait só com os poucos que receberam dados.",
+ "exemplo": "Um servidor de conversa tem 10 mil conexões, e só 3 receberam texto. A chamada epoll_wait devolve essas 3, e o servidor lê apenas elas.",
+ "erros": [
+  "Achar que epoll faz a leitura. Quem entrega a operação já concluída é o io_uring.",
+  "Usar epoll em arquivo comum do disco, que ele não aceita."
+ ],
+ "desafio": {
+  "pergunta": "No modo edge-triggered, uma das 3 conexões recebeu 3000 bytes. O servidor leu 1000 e voltou a esperar. Ele será avisado dos outros 2000?",
+  "resposta": "Não até chegar dado novo. Os 2000 ficam parados. Leia em laço até EAGAIN, ou use o modo padrão, que avisa de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

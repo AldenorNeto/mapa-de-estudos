@@ -6,12 +6,119 @@
  "lugar": "É o outro tipo de broker: a mensagem fica guardada e pode ser lida de novo.",
  "patente": 5,
  "motivo": "Permite reler eventos e ter vários consumidores. Importa ao escolher entre ele e a fila.",
- "frase": "Registros retidos que vários consumidores leem.",
+ "padrao": true,
+ "frase": "Log de eventos é uma lista de registros em ordem de chegada que continua guardada depois de lida, e que cada leitor percorre no seu ritmo.",
+ "problema": "Um app de música avisa cada faixa tocada a um serviço de contagem. O aviso some depois de lido. Um mês depois, o time cria recomendações e descobre que não há histórico para ler.",
  "explicacao": [
-  "Um log é uma sequência de registros em ordem de chegada, que não é apagada ao ser consumida. Cada consumidor guarda sua própria posição e avança no ritmo dele. O Kafka é o exemplo típico, com partições e grupos de consumidores independentes.",
-  "A consequência é que o log é a fonte de verdade para replay e para novos consumidores, que podem começar do início. Também é por isso que ele é a base de arquiteturas baseadas em eventos e de pipelines de dados. O preço é gerenciar a retenção e o crescimento do histórico."
+  "No log, ler não apaga. Cada grupo de leitores guarda sua posição e avança sozinho, então um grupo lento não atrasa o outro. No Kafka, o tópico é dividido em partições, e a ordem vale dentro de cada uma.",
+  "Como os registros ficam, dá para fazer replay, que é ler de novo desde um ponto antigo, para corrigir um erro ou alimentar um sistema novo. No Kafka, um grupo novo começa pelo fim por padrão. Para ler o passado, configure auto.offset.reset como earliest.",
+  "O preço é o disco. A retenção decide até onde se volta: são 2 GB por dia, e cada cópia do log multiplica esse valor. Guardar mais tempo compra mais replay e custa mais armazenamento."
  ],
- "exemplo": "Um serviço novo de análise pode começar a ler um tópico de pedidos desde o primeiro registro, sem afetar os outros consumidores.",
+ "exemplo": {
+  "cena": "O app passa a gravar cada faixa tocada num tópico, que é um log com nome. São 2 milhões de registros de 1 KB por dia, guardados por 7 dias. Números inventados para o exemplo.",
+  "passos": [
+   "O app acrescenta cada faixa tocada no fim do log.",
+   "O grupo de contagem lê os registros e guarda a posição onde parou.",
+   "O grupo de recomendações entra depois e pede para começar pelo registro mais antigo ainda guardado.",
+   "Ele lê 7 dias de histórico sem atrapalhar a contagem, que segue na própria posição.",
+   "Ele não recebe o que é mais antigo que a retenção, porque o log já apagou."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem lê o log de faixas tocadas",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "App",
+     "Acrescenta um registro a cada faixa tocada."
+    ],
+    [
+     "log",
+     "dado",
+     "Log",
+     "Guarda os registros pelos dias da retenção."
+    ],
+    [
+     "cont",
+     "passo",
+     "Contagem",
+     "Soma as execuções e lembra onde parou."
+    ],
+    [
+     "rec",
+     "passo",
+     "Recomendações",
+     "Entrou depois e lê desde o mais antigo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "log"
+    ],
+    [
+     "cont",
+     "rec"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "log",
+     "Grava a faixa tocada no fim."
+    ],
+    [
+     "log",
+     "cont",
+     "Entrega os registros novos."
+    ],
+    [
+     "log",
+     "rec",
+     "Entrega os 7 dias guardados, desde o começo."
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Disco de uma cópia conforme a retenção",
+   "unidade": " GB",
+   "max": 200,
+   "itens": [
+    [
+     "7 dias",
+     14
+    ],
+    [
+     "30 dias",
+     60
+    ],
+    [
+     "60 dias",
+     120
+    ]
+   ],
+   "nota": "Conta: 2 milhões de registros de 1 KB dão 2 GB por dia. Três cópias triplicam. Volume inventado."
+  }
+ ],
+ "partes": {
+  "d-grupo": "o jeito de vários leitores dividirem as partições e darem conta do volume de faixas"
+ },
+ "erros": [
+  "Achar que o log guarda tudo para sempre. A retenção apaga o que passou do prazo ou do tamanho definido.",
+  "Criar um grupo novo no Kafka e esperar o histórico sem pedir para começar do mais antigo.",
+  "Esperar ordem entre partições diferentes."
+ ],
+ "comecar": "Calcule quanto entra por dia e decida até quantos dias atrás alguém vai precisar reler. Isso define a retenção e o disco.",
+ "desafio": {
+  "pergunta": "O time quer que um sistema novo possa reler 30 dias de faixas, com 3 cópias do log. O que mudar e quanto disco reservar?",
+  "resposta": "Subir a retenção para 30 dias antes de precisar, pois o já apagado não volta. São 2 GB vezes 30 dias vezes 3 cópias, ou 180 GB, mais folga."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

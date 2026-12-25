@@ -6,14 +6,21 @@
  "lugar": "É um caso de cache, em que o resultado guardado é a distância entre dois objetos.",
  "patente": 2,
  "motivo": "É uma otimização pontual de jogos e simulações.",
- "frase": "Guardar distâncias já calculadas para não refazer a mesma conta a cada quadro.",
+ "padrao": true,
+ "frase": "É guardar a distância entre cada par de agentes para não refazer a mesma conta enquanto eles não se movem.",
  "explicacao": [
-  "Cache de distâncias guarda o resultado de cada distância já calculada, em uma tabela de memoização indexada pelo par de agentes. A distância é simétrica, então o par (a, b) e o par (b, a) usam a mesma chave, e a conta só é feita na primeira vez.",
-  "Sem cache, n agentes geram O(n^2) cálculos por quadro; com cache, cada distância é calculada uma única vez. O ganho é de redundância espacial e de tempo de processador, comum em simulações.",
-  "A técnica troca memória por tempo: a tabela ocupa espaço para acelerar as consultas repetidas."
+  "A tabela usa o par de agentes como chave. A distância de a até b é a mesma de b até a, então os dois pedidos usam a mesma entrada. A técnica troca memória por tempo de processador.",
+  "Se todos consultam todos, o número de pares continua crescendo com o quadrado dos agentes: a economia é a metade, não a ordem de grandeza. Quando alguém se move, suas distâncias guardadas vencem. Como a conta é barata, meça se consultar a tabela ganha de recalcular."
  ],
- "exemplo": "Para 100 agentes, o par (3, 7) é calculado quando o agente 3 procura o 7 e reaproveitado quando o 7 procura o 3, sem repetir a raiz quadrada. Se alguém se move, a distância é recalculada.",
- "valeConferir": "Com cache, o custo cai para O(n) por quadro só se apenas n pares forem consultados; se todos os pares são consultados, continuam cerca de n^2 consultas, e 100 agentes geram 4950 pares distintos, não 9900.",
+ "exemplo": "Com 100 agentes, cada um perguntando a distância aos outros 99, são 9900 pedidos. Os pares distintos são 100 vezes 99 dividido por 2, ou 4950 contas.",
+ "erros": [
+  "Esperar custo linear quando todos os pares são consultados.",
+  "Reaproveitar a distância de quem já se moveu."
+ ],
+ "desafio": {
+  "pergunta": "Os 100 agentes passam a se mover todos a cada quadro. A tabela de um quadro serve no seguinte?",
+  "resposta": "Não, todas as distâncias mudaram. Ela só evita repetir a conta dentro do mesmo quadro. Se cada par for pedido uma vez por quadro, o melhor é não ter tabela."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

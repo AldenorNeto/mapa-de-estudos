@@ -24,5 +24,65 @@
  "erros": [
   "Achar que CQRS exige event sourcing. Os dois combinam bem, mas cada um funciona sozinho.",
   "Esperar que a leitura esteja sempre atualizada. O modelo de leitura pode ficar atrás por alguns instantes, e a tela precisa lidar com isso."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde passam a escrita e a leitura",
+   "nos": [
+    [
+     "cmd",
+     "pessoa",
+     "Cliente",
+     "Envia o comando que confirma um pedido."
+    ],
+    [
+     "tela",
+     "pessoa",
+     "Tela",
+     "Consulta o andamento do pedido."
+    ],
+    [
+     "escrita",
+     "passo",
+     "Escrita",
+     "Valida estoque e pagamento."
+    ],
+    [
+     "leitura",
+     "dado",
+     "Leitura",
+     "Tabela pronta com nome do cliente e status."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cmd",
+     "tela"
+    ],
+    [
+     "escrita",
+     "leitura"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cmd",
+     "escrita",
+     "Confirma o pedido, 200 por minuto."
+    ],
+    [
+     "escrita",
+     "leitura",
+     "Publica o resultado, e a leitura atualiza cerca de um segundo depois."
+    ],
+    [
+     "leitura",
+     "tela",
+     "Responde 20 mil consultas por minuto.",
+     "dado"
+    ]
+   ]
+  }
  ]
 }

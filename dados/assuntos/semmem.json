@@ -6,12 +6,65 @@
  "lugar": "É a outra forma de lidar com a concorrência: não ter dado compartilhado para disputar.",
  "patente": 6,
  "motivo": "Evitar estado compartilhado elimina uma família inteira de erros, e é o modelo dos atores e das filas.",
- "frase": "Isolar o estado para evitar race condition.",
+ "padrao": true,
+ "frase": "É tratar a concorrência sem dado disputado: cada dado tem um único dono, e os demais pedem mudanças a ele.",
+ "problema": "Uma loja tem uma única camisa no estoque. Dois pedidos chegam juntos, as duas threads leem 1 e as duas vendem. A loja prometeu duas camisas e só tem uma.",
  "explicacao": [
-  "Algumas arquiteturas evitam o problema na raiz, eliminando o estado que várias threads compartilham. No modelo de atores, como Erlang e Akka, cada ator tem estado próprio e conversa apenas por mensagens. Assim não há race condition por definição.",
-  "O estilo CSP usa canais, como em Go, em que goroutines trocam dados em vez de compartilhar memória. Já o event loop do Node.js usa uma única thread e elimina a concorrência entre threads, mas exige não bloquear o loop. A consequência é que a escolha do modelo muda onde o cuidado precisa estar."
+  "A condição de corrida aparece quando duas tarefas mexem no mesmo dado ao mesmo tempo. Sincronizar resolve controlando o acesso. Aqui a saída é outra: ninguém mais tem acesso ao dado, só o dono.",
+  "No modelo de atores, como em Erlang e Akka, cada ator tem estado próprio e conversa por mensagens. No estilo CSP, como em Go, goroutines passam dados por canais. No event loop do Node.js, uma única thread executa o código JavaScript.",
+  "O cuidado não some, muda de lugar. Com mensagens, é preciso pensar em ordem e em resposta que demora. Com uma thread só, é preciso não travar o loop, e outra tarefa pode rodar em cada await."
  ],
- "exemplo": "Um ator que guarda o saldo de uma conta recebe mensagens de débito e crédito uma de cada vez, sem precisar de lock.",
+ "exemplo": {
+  "cena": "Em vez de cada pedido mexer no estoque, um único dono guarda o número. Os pedidos só enviam mensagens.",
+  "passos": [
+   "O pedido A e o pedido B enviam, cada um, a mensagem de reservar uma camisa.",
+   "As duas mensagens entram numa fila. O dono do estoque pega uma de cada vez.",
+   "Ele trata a de A: há 1 camisa, reserva e o estoque vira 0.",
+   "Depois trata a de B: há 0, então recusa. Nenhum cadeado foi usado."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde fica o cuidado em cada modelo",
+   "colunas": [
+    [
+     "Atores",
+     [
+      "o estado é privado do ator",
+      "cuidar de mensagem perdida e ordem"
+     ]
+    ],
+    [
+     "Canais",
+     [
+      "o dado passa de goroutine em goroutine",
+      "não usar o dado depois de enviar"
+     ]
+    ],
+    [
+     "Event loop",
+     [
+      "uma thread roda o código",
+      "não bloquear e rever cada await"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "d-atores": "a forma mais completa da ideia, em que cada dono do estado é uma unidade que só recebe mensagens"
+ },
+ "erros": [
+  "Achar que Go impede a disputa sozinho. Se duas goroutines mexem na mesma variável sem proteção, a corrida continua.",
+  "Achar que uma thread só elimina toda corrida. Entre ler e gravar pode haver um await, e outro pedido passa no meio.",
+  "Guardar o dono do estoque na memória de dois servidores, o que cria dois donos."
+ ],
+ "comecar": "Escolha um dado que vive sendo disputado e decida quem é o único dono dele. Troque as escritas diretas por pedidos enviados a esse dono.",
+ "desafio": {
+  "pergunta": "O dono do estoque roda em Node.js. Ele lê 1, espera com await a cobrança do cartão e só então grava 0. Os pedidos A e B chegam juntos. O que acontece?",
+  "resposta": "Os dois podem vender. Enquanto A espera a cobrança, B lê o estoque ainda em 1. Reserve a camisa antes do await e devolva se a cobrança falhar, ou trate um pedido por vez numa fila."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

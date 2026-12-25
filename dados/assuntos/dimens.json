@@ -6,12 +6,45 @@
  "lugar": "É a decisão de quantos workers rodar.",
  "patente": 5,
  "motivo": "É uma conta simples que evita chute de capacidade.",
- "frase": "Concorrência é throughput vezes tempo de processamento.",
+ "padrao": true,
+ "frase": "Dimensionar é decidir quantas operações rodam ao mesmo tempo para dar conta da vazão desejada sem derrubar quem vem depois.",
  "explicacao": [
-  "Dimensionar concorrência é decidir quantas operações rodam ao mesmo tempo. Uma aproximação útil é a Lei de Little: concorrência é igual a throughput desejado vezes tempo médio de processamento. Esse valor é ponto de partida, e não a configuração final, porque a cauda de latência, os retries e os limites externos pesam.",
-  "Os limites dependem do tipo de carga. Trabalho CPU-bound não ganha com concorrência muito acima do número de cores. Trabalho I/O-bound tolera mais, até bater em sockets e pools. Se cada job usa uma conexão, a concorrência efetiva é limitada pelo pool do banco. A calibração consiste em aumentar gradualmente e parar quando o throughput deixa de crescer."
+  "A Lei de Little dá o ponto de partida: concorrência é igual à vazão desejada vezes o tempo médio de cada operação.",
+  "O número não é final. Picos de demora, novas tentativas e limites externos pesam. Trabalho CPU-bound, preso ao processador, não ganha muito além do número de núcleos. Trabalho I/O-bound, que espera rede ou disco, tolera mais, até esgotar conexões.",
+  "Aumente aos poucos e pare quando a vazão deixar de crescer."
  ],
- "exemplo": "Uma meta de 200 mensagens por segundo com 50 ms por mensagem pede cerca de 10 operações em voo, valor que deve ser validado com métricas.",
+ "exemplo": "A meta é 200 notificações por segundo, com 50 ms cada: 200 vezes 0,05 dá 10 em voo. Cada uma segura uma conexão do banco, e o pool só tem 8. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Vazão máxima conforme o pool do banco",
+   "unidade": " msg/s",
+   "max": 200,
+   "itens": [
+    [
+     "5 conexões",
+     100
+    ],
+    [
+     "8 conexões",
+     160
+    ],
+    [
+     "10 conexões",
+     200
+    ]
+   ],
+   "nota": "Conexões divididas por 0,05 s, supondo a conexão presa o tempo todo."
+  }
+ ],
+ "erros": [
+  "Subir os workers quando o limite é o pool do banco: eles só esperam na fila por conexão.",
+  "Tratar a conta como configuração final, sem medir."
+ ],
+ "desafio": {
+  "pergunta": "O tempo de cada notificação dobra para 100 ms, com a mesma meta e o pool de 8. Quantas em voo seriam necessárias e qual é a vazão máxima?",
+  "resposta": "Seriam 20 em voo (200 vezes 0,1). O pool limita a 80 por segundo (8 dividido por 0,1). Reduza o tempo com a conexão presa ou amplie o pool, se o banco aguentar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -14,6 +14,46 @@
  ],
  "exemplo": "A busca 'Extrusora' encontra o cadastro 'Extrusor' com distância 1, porque falta uma letra. Essa conta acha o erro de digitação que uma busca exata deixaria passar.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Letras parecidas não garantem o mesmo sentido",
+   "linhas": [
+    "Letras parecidas",
+    "Letras diferentes"
+   ],
+   "colunas": [
+    "Mesmo sentido",
+    "Outro sentido"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Extrusor e Extrusora",
+      "a conta acha o erro de digitação"
+     ],
+     [
+      "erro",
+      "Caro e carro",
+      "a conta aproxima o que não é igual"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Carro e automóvel",
+      "a conta não enxerga a relação"
+     ],
+     [
+      "certo",
+      "Gato e automóvel",
+      "fica longe, como deve"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

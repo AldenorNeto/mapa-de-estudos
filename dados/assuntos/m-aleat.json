@@ -6,13 +6,35 @@
  "lugar": "É um tipo de algoritmo: gera uma sequência que parece aleatória a partir de uma semente. Jogos são só um dos usos.",
  "patente": 2,
  "motivo": "Basta saber não usar os comuns para segurança.",
- "frase": "Algoritmos que geram números que parecem aleatórios a partir de uma semente.",
+ "padrao": true,
+ "frase": "Um gerador pseudoaleatório é um algoritmo que produz números com cara de sorteio a partir de um valor inicial, a semente.",
  "explicacao": [
-  "Computadores são previsíveis, então a aleatoriedade precisa ser simulada. Um gerador pseudoaleatório produz uma sequência que parece aleatória, mas que é determinística a partir de uma semente: a mesma semente repete a mesma sequência.",
-  "Isso permite reproduzir uma simulação, uma partida ou um mapa, e manter a variedade sem perder o controle. O Mersenne Twister é um dos geradores mais usados."
+  "O programa não sorteia de verdade: ele faz contas sobre um estado. Com o mesmo algoritmo e a mesma semente, a sequência se repete inteira. Isso permite refazer um mapa, uma partida ou uma simulação guardando só um número.",
+  "O Mersenne Twister é um gerador comum, bom para simulação e jogo, mas não para segurança. Quem observa 624 saídas seguidas de 32 bits reconstrói o estado e prevê as próximas. Para senha ou token, use o gerador criptográfico do sistema ou da linguagem."
  ],
- "exemplo": "Com a semente 42, um mapa gerado hoje sai igual ao gerado amanhã.",
- "valeConferir": "A frase que chama o Mersenne Twister de previsível mas aleatório merece cuidado: ele é determinístico dada a semente e não é seguro para criptografia.",
+ "exemplo": "Um jogo guarda a semente 42 em vez do mapa inteiro. Amanhã, o mesmo código com a semente 42 monta o mesmo mapa. O mesmo jogo cria o token de login com outro gerador, o criptográfico.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual gerador pedir",
+   "colunas": [
+    [
+     "Comum, com semente",
+     [
+      "repete a sequência quando preciso",
+      "serve para mapa, partida e simulação"
+     ]
+    ],
+    [
+     "Criptográfico",
+     [
+      "feito para não ser previsto",
+      "serve para senha, chave e token"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,69 @@
  "lugar": "É uma área da computação, a que estuda como resolver problemas passo a passo.",
  "patente": 5,
  "motivo": "Reconhecer uma complexidade ruim importa. Resolver exercício de memória ficou para o prazer.",
- "frase": "Sequências de passos para resolver um problema, e o custo delas.",
+ "padrao": true,
+ "frase": "Um algoritmo é uma sequência finita de passos que leva de uma entrada a uma saída, com um custo em tempo e memória.",
+ "problema": "Uma busca de cliente pelo nome funciona bem no teste, com mil cadastros. Com um milhão, cada consulta demora e a fila de atendimento cresce. O código não mudou: o que mudou foi o tamanho da entrada.",
  "explicacao": [
-  "Um algoritmo é uma sequência finita de passos que leva de uma entrada a uma saída. O mesmo problema pode ter vários algoritmos, com custos muito diferentes.",
+  "O mesmo problema admite vários algoritmos, e o custo deles cresce em ritmos diferentes. Ler tudo cresce junto com a lista. Cortar ao meio cresce bem devagar: dobrar a lista acrescenta só uma comparação.",
+  "Por isso a pergunta não é se o código funciona, e sim como o custo cresce quando a entrada cresce. Um método mais rápido costuma pedir algo em troca, como dados ordenados, memória extra ou uma resposta aproximada.",
   "Aqui ficam os algoritmos gerais, que servem a várias áreas. Os que pertencem a um único assunto ficam junto dele, como o algoritmo genético em Computação evolutiva."
  ],
- "exemplo": "Procurar um nome em uma lista ordenada abrindo sempre no meio é muito mais rápido que ler desde o começo.",
+ "exemplo": {
+  "cena": "O cadastro tem um milhão de clientes, já ordenados por nome. A busca lê um por um desde o começo até achar.",
+  "passos": [
+   "No pior caso, o nome é o último ou não existe, e a busca faz um milhão de comparações.",
+   "A equipe troca o método: abre no meio, vê se o nome vem antes ou depois e descarta a outra metade.",
+   "Cada comparação corta o que falta pela metade. Como 2 elevado a 20 passa de um milhão, bastam no máximo 20 comparações.",
+   "O método novo só vale porque a lista está ordenada. A equipe registra essa condição junto do código."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Comparações no pior caso",
+   "unidade": "",
+   "max": 1000000,
+   "itens": [
+    [
+     "Ler tudo, mil nomes",
+     1000
+    ],
+    [
+     "Cortar ao meio, mil nomes",
+     10
+    ],
+    [
+     "Ler tudo, um milhão",
+     1000000
+    ],
+    [
+     "Cortar ao meio, um milhão",
+     20
+    ]
+   ],
+   "nota": "Contas: ler tudo compara cada nome. Cortar ao meio: 2 elevado a 10 é 1024 e 2 elevado a 20 é 1048576."
+  }
+ ],
+ "partes": {
+  "m-compl": "pergunta se todo problema cuja solução se confere rápido também se resolve rápido",
+  "m-cam": "resolve o que se desenha como pontos ligados, como achar o caminho de menor custo",
+  "m-espaco": "evita comparar tudo com tudo quando o problema é posição e forma no espaço",
+  "m-aleat": "fornece números com cara de sorteio que dá para repetir a partir da semente",
+  "a-prob": "troca resposta exata por pouca memória quando os dados não param de chegar",
+  "a-simil": "mede o quanto dois textos diferem nas letras, para achar erro de digitação",
+  "a-abm": "repete regras simples em muitos indivíduos para ver o padrão que o grupo forma"
+ },
+ "erros": [
+  "Testar só com poucos dados e concluir que o código é rápido.",
+  "Buscar cortando ao meio em uma lista que não está ordenada, o que pode deixar de achar o que existe.",
+  "Trocar um código simples por um complicado quando a entrada é sempre pequena."
+ ],
+ "comecar": "Pergunte quantos itens a entrada terá no pior dia. Depois conte, no seu código, quantas vezes o passo principal roda para esse tamanho.",
+ "desafio": {
+  "pergunta": "O cadastro de um milhão de clientes agora chega desordenado e será consultado uma única vez. Vale ordenar para depois cortar ao meio?",
+  "resposta": "Não. Uma leitura do começo faz no máximo um milhão de comparações. Ordenar custa cerca de 20 milhões antes da primeira busca. Ordenar passa a compensar quando há muitas consultas."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

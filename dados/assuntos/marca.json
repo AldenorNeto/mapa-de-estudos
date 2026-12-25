@@ -5,13 +5,47 @@
  "ordem": 3,
  "lugar": "Fica dentro de Processamento de streams porque é o sinal que diz quando uma janela de tempo pode fechar.",
  "patente": 4,
- "motivo": "Só importa em processamento de eventos atrasados.",
- "frase": "Marca de tempo que diz que eventos antigos já não chegam.",
+ "motivo": "Decide quando uma janela de tempo fecha e quais eventos atrasados ficam de fora do total.",
+ "padrao": true,
+ "frase": "Watermark é uma marca de tempo que estima até que hora os eventos já chegaram, para o sistema saber quando fechar uma conta.",
  "explicacao": [
-  "Um watermark é uma marca de tempo usada no processamento de streams, que indica até onde o sistema acredita já ter recebido todos os eventos. Ele serve para decidir quando fechar uma janela de agregação. Depois do watermark, eventos atrasados podem ser descartados ou tratados à parte.",
-  "Esse conceito depende de event time, que é o momento em que o evento aconteceu, e não o momento em que chegou ao sistema. A consequência prática é que o watermark é um palpite sobre atrasos, e não uma garantia. Por isso escolher o atraso tolerado é uma decisão de negócio."
+  "O watermark segue o event time, a hora em que o evento aconteceu, e não a hora em que chegou. Uma regra comum é a maior hora já vista menos uma tolerância.",
+  "Quando ele passa do fim de uma janela, o total sai. É um palpite, não uma garantia: o que chegar depois é atrasado, e pode ser descartado ou tratado à parte."
  ],
- "exemplo": "Uma janela de vendas por minuto fecha quando o watermark passa das 10h01, e uma venda das 10h00 que chega depois é tratada à parte.",
+ "exemplo": "Um pedágio conta carros por minuto. A janela vai de 08h00 a 08h01. Um carro das 08h00:50 chega quando já apareceu um evento das 08h01:40. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O carro das 08h00:50 entra na conta?",
+   "colunas": [
+    [
+     "Tolerância de 30 s",
+     [
+      "marca em 08h01:10",
+      "janela das 08h00 já fechou",
+      "carro fica como atrasado"
+     ]
+    ],
+    [
+     "Tolerância de 60 s",
+     [
+      "marca em 08h00:40",
+      "janela ainda aberta",
+      "carro entra, e o total sai depois"
+     ]
+    ]
+   ],
+   "nota": "Marca: 08h01:40 menos a tolerância."
+  }
+ ],
+ "erros": [
+  "Achar que o watermark garante que nada mais antigo vai chegar.",
+  "Escolher a tolerância sem perguntar ao negócio quanto ele aceita esperar pelo total."
+ ],
+ "desafio": {
+  "pergunta": "Com tolerância de 60 s, o carro das 08h00:50 chega depois de já ter aparecido um evento das 08h02:05. Ele entra no total?",
+  "resposta": "Não pela via normal. A marca está em 08h01:05, além do fim da janela. O carro é atrasado e segue a regra definida para atrasados."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

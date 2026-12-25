@@ -14,6 +14,46 @@
  ],
  "exemplo": "Está guardada a pergunta \"Qual o prazo para trocar o cartão?\", com a resposta \"5 dias úteis\". Chega \"Em quantos dias úteis troco meu cartão?\". O cache acha a pergunta parecida e devolve os mesmos 5 dias úteis, sem chamar o modelo. Número inventado para o exemplo.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que o limite de semelhança pode fazer",
+   "linhas": [
+    "Pede a mesma resposta",
+    "Pede outra resposta"
+   ],
+   "colunas": [
+    "Reusa a guardada",
+    "Chama o modelo"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Acerto",
+      "devolve os 5 dias úteis sem chamar"
+     ],
+     [
+      "erro",
+      "Gasto à toa",
+      "limite apertado demais"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Resposta errada",
+      "limite frouxo demais"
+     ],
+     [
+      "certo",
+      "Correto",
+      "o modelo responde de novo"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

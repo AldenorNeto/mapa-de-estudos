@@ -24,5 +24,71 @@
    18
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quando a entrada 7 fica comprometida",
+   "nos": [
+    [
+     "cli",
+     "pessoa",
+     "Cliente",
+     "Pede saldo menos 50."
+    ],
+    [
+     "a",
+     "passo",
+     "A, líder",
+     "Grava a entrada 7 e a cópia dele conta para a maioria."
+    ],
+    [
+     "b",
+     "passo",
+     "Seguidor B",
+     "Seguidor que confirma."
+    ],
+    [
+     "c",
+     "passo",
+     "Seguidor C",
+     "Seguidor lento, que copia depois."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cli"
+    ],
+    [
+     "a"
+    ],
+    [
+     "b",
+     "c"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cli",
+     "a",
+     "Pede saldo menos 50."
+    ],
+    [
+     "a",
+     "b",
+     "Envia a entrada 7."
+    ],
+    [
+     "a",
+     "c",
+     "Envia a entrada 7, que demora a chegar."
+    ],
+    [
+     "b",
+     "a",
+     "Confirma. Com A e B são dois de três, e a entrada 7 está comprometida."
+    ]
+   ]
+  }
+ ]
 }

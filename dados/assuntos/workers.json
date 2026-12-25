@@ -6,12 +6,65 @@
  "lugar": "São o lado que consome as mensagens.",
  "patente": 6,
  "motivo": "São quem executa o trabalho em segundo plano, inclusive de agentes, e concentram erros de repetição.",
- "frase": "Consumidores que escalam, drenam e respeitam o banco.",
+ "padrao": true,
+ "frase": "Workers são os programas que tiram trabalho do broker e o executam em segundo plano, várias tarefas ao mesmo tempo.",
+ "problema": "Um site de fotos gera miniaturas. Na promoção, o time liga mais workers, mas a fila continua crescendo e o armazenamento começa a recusar gravações. Num deploy, algumas fotos são feitas duas vezes.",
  "explicacao": [
-  "Workers são os consumidores que processam o trabalho vindo do broker. Eles concentram as decisões de capacidade: quantos rodam, quanto cada um busca e quanto paralelismo aplica. Mais workers só ajudam enquanto existir paralelismo real e o downstream suportar a concorrência extra.",
-  "Três cuidados aparecem aqui. O dimensionamento calcula a concorrência inicial com a Lei de Little, multiplicando throughput pelo tempo de processamento. O consumidor idempotente aguenta receber a mesma mensagem duas vezes. O graceful shutdown cuida do que acontece no deploy ou no autoscaling, parando de buscar mensagens e drenando o que está em voo. A consequência é que um worker mal desligado causa redelivery e duplicatas."
+  "Três decisões definem um conjunto de workers: quantos rodam, quanto cada um busca de uma vez e quantas tarefas faz em paralelo. A Lei de Little, vazão vezes tempo, dá o primeiro número.",
+  "Mais workers só ajudam enquanto há trabalho para dividir e o sistema de baixo aguenta. No site, o armazenamento é o teto: passar de 5 workers não gera mais miniaturas.",
+  "Como eles sobem, descem e caem, a mesma mensagem pode voltar. O desligamento em ordem reduz as repetições, e o consumidor idempotente torna inofensivas as que sobram."
  ],
- "exemplo": "Com 200 mensagens por segundo e 50 ms de processamento, a concorrência inicial fica em cerca de 10 operações em voo.",
+ "exemplo": {
+  "cena": "Chegam 40 fotos por segundo, e cada miniatura leva meio segundo. Cada worker faz 5 ao mesmo tempo. O armazenamento aceita 50 gravações por segundo. Números inventados para o exemplo.",
+  "passos": [
+   "A conta inicial é 40 vezes 0,5, ou 20 miniaturas em voo. São 4 workers de 5.",
+   "No deploy, cada worker para de buscar fotos, termina as 5 que pegou e só então sai.",
+   "Um worker cai sem aviso depois de gravar e antes do ACK. A foto volta à fila.",
+   "Outro worker grava a miniatura com o mesmo nome de antes. O resultado continua sendo um só.",
+   "Na promoção chegam 80 por segundo. Mesmo com 8 workers, a vazão para em 50, o limite do armazenamento."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Vazão máxima de miniaturas conforme os workers",
+   "unidade": " fotos/s",
+   "max": 50,
+   "itens": [
+    [
+     "2 workers",
+     20
+    ],
+    [
+     "4 workers",
+     40
+    ],
+    [
+     "5 workers",
+     50
+    ],
+    [
+     "8 workers",
+     50
+    ]
+   ],
+   "nota": "Cada worker faz 5 dividido por 0,5 s, ou 10 por segundo. O armazenamento limita a 50. Números inventados."
+  }
+ ],
+ "partes": {
+  "idem": "faz a miniatura repetida sobrescrever a mesma, sem criar outra",
+  "dimens": "calcula quantas miniaturas em voo bastam e onde está o teto",
+  "desliga": "deixa o worker terminar as fotos pegas antes de sair no deploy"
+ },
+ "erros": [
+  "Ligar mais workers sem olhar o limite do sistema que recebe o trabalho.",
+  "Achar que o desligamento em ordem dispensa a idempotência. Uma queda sem aviso ainda repete."
+ ],
+ "comecar": "Meça quanto chega por segundo e quanto dura cada tarefa, calcule a concorrência inicial e descubra o limite do banco ou serviço que recebe o resultado.",
+ "desafio": {
+  "pergunta": "No site de fotos, chegam 60 por segundo durante uma hora. Ligar 6 workers resolve?",
+  "resposta": "Não. Os 6 pediriam 60 por segundo, mas o armazenamento aceita 50. A fila cresce 10 por segundo. Aumente esse limite ou aceite o atraso e avise."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

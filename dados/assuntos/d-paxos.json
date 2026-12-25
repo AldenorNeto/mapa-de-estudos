@@ -24,5 +24,38 @@
  "erros": [
   "Confundir Paxos com Raft. Os dois decidem por maioria, mas Raft tem um líder e mandatos explícitos, e Paxos não exige isso.",
   "Esquecer os números das propostas. Sem eles, a regra de promessa não tem como impedir que valores diferentes sejam decididos."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "As duas rodadas para decidir o valor 100",
+   "passos": [
+    [
+     "passo",
+     "Servidor 1 envia o número 7",
+     "pede promessa antes de propor"
+    ],
+    [
+     "passo",
+     "Três servidores prometem",
+     "ignoram números menores que 7"
+    ],
+    [
+     "decisao",
+     "Algum já aceitou um valor?",
+     "se sim, usa o da proposta de maior número"
+    ],
+    [
+     "passo",
+     "Pede aceite do valor 100",
+     "aqui ninguém tinha aceitado"
+    ],
+    [
+     "fim",
+     "100 decidido",
+     "três de cinco aceitaram"
+    ]
+   ]
+  }
  ]
 }

@@ -6,12 +6,145 @@
  "lugar": "É a peça central da mensageria, a que recebe e entrega as mensagens.",
  "patente": 6,
  "motivo": "Entender o papel dele ajuda a escolher entre fila e log. A ferramenta específica pesa menos.",
- "frase": "Componente que recebe as mensagens e as entrega a quem consome.",
+ "padrao": true,
+ "frase": "Message broker é o programa que fica no meio: recebe mensagens de quem publica, guarda e entrega a quem consome.",
+ "problema": "Um hotel usa a mesma fila para mandar o e-mail de confirmação e para avisar a cobrança de cada reserva. Os dois dividem as mensagens, e metade das reservas fica sem cobrança.",
  "explicacao": [
-  "O broker é o componente que recebe e entrega mensagens. Uma fila, como RabbitMQ, entrega cada mensagem a um consumidor e a remove após o ACK, pensada para distribuir trabalho. Um log, como Kafka ou Redis Streams, mantém os registros por um período e deixa cada grupo ler no próprio ritmo.",
-  "A escolha depende do que a mensagem é. Se a mensagem é um comando para um worker, a fila combina. Se é um fato que muitos sistemas podem querer reler semanas depois, o log combina. A consequência é que replay e fan-out são características do log, enquanto roteamento sofisticado é característica da fila."
+  "O broker separa o tempo de quem publica do tempo de quem consome. O sistema de reservas entrega a mensagem e segue, mesmo com o e-mail lento. Em troca, o broker vira uma peça que precisa estar no ar.",
+  "A escolha nasce do que a mensagem é. Um comando, como enviar um e-mail, pede fila: um consumidor executa e a mensagem some depois do ACK. Um fato, como reserva confirmada, pede log: ele fica guardado e cada grupo o lê no próprio ritmo.",
+  "Por isso replay, que é reler o passado, e fan-out, que é levar o mesmo fato a vários grupos, são naturais no log. Roteamento sofisticado é o forte de brokers de fila, como o RabbitMQ. Kafka e Redis Streams trabalham como log."
  ],
- "exemplo": "Um comando de envio de e-mail vai para uma fila, enquanto o evento pedido criado vai para um log que vários sistemas consomem.",
+ "exemplo": {
+  "cena": "O sistema de reservas separa as duas coisas no broker: uma ordem para fazer algo e um fato que aconteceu.",
+  "passos": [
+   "A ordem \"envie o e-mail da reserva 58\" vai para uma fila, porque só um programa deve executá-la.",
+   "O fato \"reserva 58 confirmada\" vai para um log, porque vários sistemas querem saber dele.",
+   "O worker de e-mail pega a ordem, envia e confirma. A ordem sai da fila.",
+   "Cobrança e relatórios leem o mesmo fato, cada um na sua posição, e o fato continua guardado.",
+   "Um mês depois, um sistema antifraude novo lê os fatos antigos que a retenção ainda guarda."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que sai da reserva 58",
+   "nos": [
+    [
+     "res",
+     "passo",
+     "Reservas",
+     "Publica a ordem e o fato e não espera resposta."
+    ],
+    [
+     "fila",
+     "dado",
+     "Fila",
+     "Guarda a ordem até o ACK."
+    ],
+    [
+     "log",
+     "dado",
+     "Log",
+     "Guarda o fato pelo prazo da retenção."
+    ],
+    [
+     "mail",
+     "passo",
+     "E-mail",
+     "Executa a ordem uma vez."
+    ],
+    [
+     "cob",
+     "passo",
+     "Cobrança",
+     "Grupo que lê o fato e cobra."
+    ],
+    [
+     "rel",
+     "passo",
+     "Relatório",
+     "Outro grupo que lê o mesmo fato."
+    ]
+   ],
+   "fileiras": [
+    [
+     "res"
+    ],
+    [
+     "fila",
+     "log"
+    ],
+    [
+     "mail",
+     "cob",
+     "rel"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "res",
+     "fila",
+     "Ordem: envie o e-mail da reserva 58."
+    ],
+    [
+     "res",
+     "log",
+     "Fato: reserva 58 confirmada."
+    ],
+    [
+     "fila",
+     "mail",
+     "Entrega a ordem a um só worker."
+    ],
+    [
+     "log",
+     "cob",
+     "Entrega o fato ao grupo de cobrança."
+    ],
+    [
+     "log",
+     "rel",
+     "Entrega o mesmo fato ao grupo de relatórios."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Fila ou log",
+   "colunas": [
+    [
+     "Fila",
+     [
+      "para uma ordem",
+      "um consumidor executa",
+      "some depois do ACK"
+     ]
+    ],
+    [
+     "Log",
+     [
+      "para um fato",
+      "cada grupo lê tudo",
+      "fica até a retenção acabar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "fila": "leva a ordem de enviar o e-mail a um só worker e a apaga quando ele confirma",
+  "log": "guarda o fato da reserva para cobrança, relatórios e sistemas que ainda nem existem"
+ },
+ "erros": [
+  "Pôr dois sistemas diferentes para consumir a mesma fila esperando que os dois recebam tudo.",
+  "Achar que o broker garante que o trabalho foi feito. Ele entrega, e quem confirma é o consumidor.",
+  "Escolher a ferramenta antes de saber se a mensagem é uma ordem ou um fato."
+ ],
+ "comecar": "Liste as mensagens do sistema e marque cada uma como ordem ou fato. Para cada fato, anote quem lê e por quantos dias alguém pode precisar reler.",
+ "desafio": {
+  "pergunta": "O hotel quer que o programa que gera a chave do quarto receba cada reserva confirmada, sem tirar nada da cobrança. O que fazer?",
+  "resposta": "Criar um grupo novo que lê o fato no log. Ele tem posição própria, então a cobrança continua recebendo tudo. Numa fila compartilhada, os dois dividiriam as mensagens."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

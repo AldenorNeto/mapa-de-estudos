@@ -6,12 +6,50 @@
  "lugar": "É um tipo de fila, reservada para o que falhou.",
  "patente": 5,
  "motivo": "Evita perder mensagens com defeito. É simples de entender e de configurar.",
- "frase": "Fila separada para mensagens que falharam vezes demais.",
+ "padrao": true,
+ "frase": "DLQ, ou dead letter queue, é uma fila à parte para mensagens que falharam vezes demais e não devem mais girar na fila principal.",
  "explicacao": [
-  "Após o limite de tentativas, a mensagem que não pôde ser processada vai para a DLQ, a dead letter queue, com o contexto do erro. Assim ela para de girar na fila principal.",
-  "A DLQ isola a mensagem, mas não a resolve: é preciso diagnosticar, corrigir e fazer replay idempotente, com alerta sobre a taxa de entrada. Uma DLQ silenciosa é dívida operacional."
+  "Depois do limite de tentativas, a mensagem vai para a DLQ com o contexto do erro. A fila principal volta a andar.",
+  "A DLQ isola, mas não resolve. Alguém precisa ver o alerta, descobrir a causa, corrigir e fazer o replay, que é reenviar a mensagem à fila principal.",
+  "O replay só é seguro se o consumidor for idempotente, ou seja, se repetir a mensagem não repetir o efeito."
  ],
- "exemplo": "Um evento com CPF em formato inválido vai para a DLQ com o motivo, e um alerta avisa o time.",
+ "exemplo": "Um deploy quebra a leitura de datas e 40 cadastros caem na DLQ com o erro \"data inválida\". O alerta avisa, o time corrige o código e reenvia os 40. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da falha ao reenvio dos 40 cadastros",
+   "passos": [
+    [
+     "dado",
+     "DLQ recebe os cadastros",
+     "com o erro \"data inválida\""
+    ],
+    [
+     "passo",
+     "Alerta avisa o time",
+     "a entrada na DLQ subiu"
+    ],
+    [
+     "passo",
+     "Time corrige o leitor de datas",
+     "antes de reenviar"
+    ],
+    [
+     "fim",
+     "Reenvia os 40",
+     "consumidor idempotente"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Reenviar antes de corrigir a causa: as mensagens falham de novo e voltam para a DLQ.",
+  "Criar a DLQ sem alerta: os trabalhos param e ninguém fica sabendo."
+ ],
+ "desafio": {
+  "pergunta": "Dos 40 cadastros, 3 têm a data realmente errada, como 31 de fevereiro. Depois de corrigir o código, o que fazer com eles?",
+  "resposta": "Reenviar os 37 bons. Os 3 falhariam de novo, porque o erro está no dado: corrija na origem ou descarte com registro do motivo."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [
