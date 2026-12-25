@@ -6,13 +6,89 @@
  "lugar": "É um tipo de rede neural, construída em torno da atenção.",
  "patente": 7,
  "motivo": "É a arquitetura por trás dos LLMs e explica limites de contexto, custo e atenção.",
- "frase": "Arquitetura baseada em atenção que processa todos os elementos em paralelo.",
+ "padrao": true,
+ "frase": "Transformer é um tipo de rede neural em que cada pedaço da entrada pode consultar diretamente os outros, mesmo os distantes.",
+ "problema": "Um condomínio quer um assistente que responda sobre o regulamento. A regra da multa está na página 2, e a exceção, na página 9. Um modelo que lê palavra por palavra e guarda só um resumo tende a perder essa ligação.",
+ "exemplo": {
+  "cena": "A equipe usa um modelo do tipo Transformer para ler o regulamento. Para simplificar, cada palavra conta como um token, o pedaço que o modelo processa. Os números são inventados.",
+  "passos": [
+   "Um trecho de 1.000 palavras entra inteiro. Cada palavra vira um vetor, uma lista de números, com a informação da sua posição.",
+   "A atenção compara cada palavra com todas as outras: 1.000 vezes 1.000, ou 1 milhão de pares. A exceção encontra a multa.",
+   "A equipe envia o regulamento todo, com 4.000 palavras. Os pares vão a 16 milhões: o texto cresceu 4 vezes, e a conta, 16.",
+   "A resposta fica lenta e cara. A equipe passa a enviar só os capítulos ligados à pergunta, incluindo as exceções."
+  ]
+ },
  "explicacao": [
-  "O Transformer substitui a recorrência por blocos de atenção e processa a sequência inteira ao mesmo tempo, o que permite paralelismo no treino. Ele virou padrão em NLP e avança na visão, com os Vision Transformers, e em aplicações multimodais.",
-  "A atenção completa é quadrática no tamanho da sequência, ou seja, o custo cresce com o quadrado do número de elementos, o que pesa em entradas muito longas. Por isso existem versões com atenção local e pooling global, que reduzem esse custo em produção.",
-  "Na comparação com pooling, o Transformer é mais expressivo e captura relações longas, mas é menos eficiente e não é invariante à posição, por isso usa codificação posicional."
+  "A rede recorrente lê em ordem e passa um resumo adiante. O Transformer troca essa leitura por atenção: cada palavra pesa quanto as outras importam para ela, perto ou longe. Como as contas saem em paralelo, o treino aproveita bem as placas de vídeo.",
+  "A atenção sozinha não enxerga ordem. Por isso cada vetor leva um sinal de posição, chamado codificação posicional. Depois da atenção, uma pequena rede densa trata cada posição, e esse bloco se repete várias vezes.",
+  "O preço está nos pares. Na atenção completa, dobrar o texto quadruplica a comparação. Há variantes que comparam só vizinhos ou juntam tudo num resumo, gastando menos e podendo perder ligações distantes.",
+  "A mesma estrutura virou a base dos modelos de linguagem, chegou à visão e a modelos que juntam texto, imagem e som. Alguns usam só a parte que lê. Outros só a que gera texto, e neles cada palavra olha apenas as anteriores."
  ],
- "exemplo": "Para uma frase com 100 palavras, a matriz de atenção tem 10 mil pares, por isso o custo cresce depressa com o tamanho da entrada.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O caminho de um trecho do regulamento",
+   "passos": [
+    [
+     "dado",
+     "Palavras",
+     "viram vetores com posição"
+    ],
+    [
+     "passo",
+     "Atenção",
+     "cada palavra consulta as outras"
+    ],
+    [
+     "passo",
+     "Rede densa",
+     "trata cada posição"
+    ],
+    [
+     "fim",
+     "Representação",
+     "o modelo usa para responder"
+    ]
+   ],
+   "volta": "Atenção e rede densa se repetem em vários blocos."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Pares comparados por camada de atenção",
+   "unidade": " mi",
+   "max": 16,
+   "itens": [
+    [
+     "1.000 palavras",
+     1
+    ],
+    [
+     "2.000 palavras",
+     4
+    ],
+    [
+     "4.000 palavras",
+     16
+    ]
+   ],
+   "nota": "Milhões de pares na atenção completa: o número de palavras multiplicado por ele mesmo."
+  }
+ ],
+ "partes": {
+  "n-atenc": "faz cada palavra pesar as outras, o que liga a exceção da página 9 à multa da página 2",
+  "l-bert": "um Transformer que só lê, usado para achar e ordenar os trechos do regulamento",
+  "n-vit": "a mesma arquitetura aplicada a imagens, com pedaços da foto no lugar das palavras"
+ },
+ "erros": [
+  "Achar que a atenção já sabe a ordem das palavras. Sem o sinal de posição, ela não distingue a sequência.",
+  "Achar que dobrar o texto só dobra o custo. A comparação entre pares quadruplica.",
+  "Achar que caber no modelo garante que ele vai usar bem cada trecho."
+ ],
+ "comecar": "Conte os tokens das suas entradas reais, das curtas às maiores. Teste um modelo pronto com perguntas cuja resposta dependa de trechos distantes, medindo acerto, tempo e custo.",
+ "desafio": {
+  "pergunta": "O regulamento do condomínio dobrou para 8.000 palavras. Enviar tudo a cada pergunta: o que acontece com os pares, e o que você faz?",
+  "resposta": "Vão de 16 para 64 milhões, quatro vezes mais. Separe o regulamento em capítulos, envie os ligados à pergunta junto com as exceções, e confira com perguntas de teste se nada se perdeu."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

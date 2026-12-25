@@ -6,12 +6,46 @@
  "lugar": "É um modelo da família Transformer, só com a parte que lê. O RAG usa o BERT, mas ele existe sem RAG.",
  "patente": 3,
  "motivo": "Ainda serve em busca e classificação, normalmente pronto.",
- "frase": "BERT entra no pipeline como encoder, seja para gerar embeddings, seja para reranquear.",
+ "padrao": true,
+ "frase": "BERT é um modelo de linguagem que lê um texto inteiro de uma vez e devolve números que descrevem o sentido de cada pedaço.",
  "explicacao": [
-  "BERT é uma arquitetura de transformer encoder, e o termo designa uma classe de modelo, não um produto. Ele aparece em três camadas: representação, matching e ranking, ou extração de features. Na camada de representação, atua como bi-encoder, transformando texto em vetor para busca de alto recall e baixa latência. Na prática, usam-se variantes otimizadas, como E5 ou BGE.",
-  "Na camada de matching, o encoder recebe o par pergunta e documento e produz um score, como cross-encoder; a interação total captura negação, dependência longa e desambiguação. Também pode servir como extrator de features para classificadores ou ranking. O pipeline moderno combina os dois: embeddings na indexação e reranker depois da busca ANN."
+  "Ele é um Transformer só com o encoder, a parte que lê. Cada palavra é entendida olhando o que vem antes e depois. Foi pré-treinado adivinhando palavras escondidas. Costuma ser usado já pronto, com pouco ajuste.",
+  "Na busca, o mesmo tipo de encoder faz dois papéis. Como bi-encoder, gera um vetor para cada texto em separado, e comparar vetores é rápido. Como cross-encoder, lê pergunta e texto juntos e dá uma nota, mais precisa e mais cara.",
+  "Modelos de embedding como E5 e BGE são encoders dessa linha, ajustados para busca. O BERT também serve para classificar textos."
  ],
- "exemplo": "Uma busca de documentos usa um encoder para gerar os vetores do índice e outro para reranquear os 50 melhores candidatos.",
+ "exemplo": "Uma central de ajuda tem 10.000 artigos. Os vetores deles são calculados uma vez. Na pergunta sobre produto que chegou quebrado, o bi-encoder traz 50 artigos e o cross-encoder os reordena.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os dois papéis do encoder na central de ajuda",
+   "colunas": [
+    [
+     "Bi-encoder",
+     [
+      "lê pergunta e artigo separados",
+      "vetor do artigo pronto antes da pergunta",
+      "procura nos 10.000 artigos"
+     ]
+    ],
+    [
+     "Cross-encoder",
+     [
+      "lê pergunta e artigo juntos",
+      "só calcula depois que a pergunta chega",
+      "reordena os 50 encontrados"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar o BERT para escrever respostas longas. Ele foi feito para ler e representar texto, não para gerar.",
+  "Passar os 10.000 artigos pelo cross-encoder a cada pergunta, o que fica lento e caro."
+ ],
+ "desafio": {
+  "pergunta": "O artigo certo da central nunca aparece entre os 50. Trocar o cross-encoder por um maior resolve?",
+  "resposta": "Não. O cross-encoder só reordena o que recebeu. O problema está na primeira busca: melhore o modelo de vetores, divida melhor os artigos ou traga mais candidatos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

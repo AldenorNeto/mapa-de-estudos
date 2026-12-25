@@ -6,12 +6,45 @@
  "lugar": "É um modelo de aprendizado de máquina: aprende pesos com exemplos para classificar. A sigmoide é a função que ele usa, não o assunto maior.",
  "patente": 3,
  "motivo": "É modelo simples e didático, menos usado nos produtos com LLM.",
- "frase": "Modelo de classificação binária que estima probabilidade com a sigmoide de uma soma linear.",
+ "padrao": true,
+ "frase": "Regressão logística é um modelo que estima a chance de algo ser sim ou não, como um cliente atrasar o pagamento.",
  "explicacao": [
-  "A regressão logística é o modelo clássico de classificação binária. Ela calcula p = sigmoide(beta0 + beta1 * x1 + ...), uma soma ponderada das variáveis passada pela sigmoide. O resultado é uma probabilidade entre 0 e 1.",
-  "Os coeficientes são treinados para ajustar as chances. Cada beta muda as odds do resultado, o que torna o modelo fácil de treinar e de interpretar. Em redes neurais, é o equivalente a uma camada densa seguida de sigmoide."
+  "O modelo soma as entradas, cada uma multiplicada por um peso chamado beta, mais um valor fixo, beta0. A sigmoide, uma curva em forma de S, transforma essa soma num número entre 0 e 1.",
+  "O treino ajusta os betas para dar probabilidade alta aos casos que foram sim e baixa aos que foram não. O sinal de cada beta mostra se a entrada aumenta ou reduz a chance, o que ajuda a explicar a decisão.",
+  "Para virar resposta, você escolhe um corte, como 0,5. Numa rede neural, um neurônio com sigmoide faz a mesma conta."
  ],
- "exemplo": "Com beta0 = -1, beta1 = 2 e x1 = 1, a soma é 1 e a probabilidade é cerca de 0,73.",
+ "exemplo": "Com beta0 = -1, beta1 = 2 e x1 igual ao número de atrasos anteriores, um atraso dá soma 1 e chance de cerca de 73%.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chance de atraso conforme o histórico",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Nenhum atraso antes",
+     27
+    ],
+    [
+     "1 atraso",
+     73
+    ],
+    [
+     "2 atrasos",
+     95
+    ]
+   ],
+   "nota": "Pesos inventados: sigmoide de -1, 1 e 3. A soma sobe sempre 2, mas a chance não sobe em passos iguais."
+  }
+ ],
+ "erros": [
+  "Achar que ela prevê um número qualquer. Ela dá a chance de um sim; para prever um valor, use a regressão linear.",
+  "Tratar o corte 0,5 como obrigatório. O corte depende do custo de cada tipo de erro."
+ ],
+ "desafio": {
+  "pergunta": "A loja perde muito mais ao deixar passar um atraso do que ao pedir entrada de um bom pagador. Corte 0,5 ou menor para pedir entrada?",
+  "resposta": "Menor. Com um corte como 0,3, mais clientes arriscados pagam entrada, ao custo de incomodar alguns bons. O valor exato se escolhe medindo os dois erros em dados não usados no treino."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

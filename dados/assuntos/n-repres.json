@@ -13,6 +13,40 @@
   "Um jeito comum é o autoencoder. A rede comprime cada dado numa lista curta e tenta reconstruir o original a partir dela. O que sobrevive à compressão é o que importa. Embeddings são a mesma ideia aplicada a palavras, imagens e outros dados."
  ],
  "exemplo": "Uma loja tem fotos de roupas. Um modelo transforma cada foto em uma lista de 4 números. Camisetas azuis ficam perto umas das outras, e vestidos ficam longe delas. Para achar peças parecidas, basta comparar as listas.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como um autoencoder aprende a lista de uma foto",
+   "passos": [
+    [
+     "dado",
+     "Foto da roupa",
+     "muitos números, as cores de cada ponto"
+    ],
+    [
+     "passo",
+     "Comprime",
+     "a rede resume a foto"
+    ],
+    [
+     "dado",
+     "Lista de 4 números",
+     "é a representação"
+    ],
+    [
+     "passo",
+     "Reconstrói",
+     "tenta refazer a foto só com a lista"
+    ],
+    [
+     "fim",
+     "Compara",
+     "quanto a cópia difere da original"
+    ]
+   ],
+   "volta": "A diferença ajusta a rede, e o ciclo se repete com outras fotos."
+  }
+ ],
  "erros": [
   "Achar que a representação é sempre escolhida à mão. Ela pode ser aprendida junto com a tarefa.",
   "Achar que comprimir é só economizar espaço. Se a lista perde o que importa, a tarefa piora.",

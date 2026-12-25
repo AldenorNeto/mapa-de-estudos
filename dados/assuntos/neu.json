@@ -6,12 +6,157 @@
  "lugar": "É a parte da inteligência artificial em que o comportamento é aprendido, e não escrito.",
  "patente": 7,
  "motivo": "Dá base para entender onde o modelo falha. Treinar do zero pesa menos do que saber avaliar.",
- "frase": "Área que estuda sistemas que aprendem com dados e com recompensas do ambiente.",
+ "padrao": true,
+ "frase": "Aprendizado de máquina é fazer um programa aprender com exemplos ou recompensas, em vez de receber todas as regras escritas.",
+ "problema": "Uma imobiliária calcula o preço dos apartamentos com regras escritas à mão: tanto por metro, mais um valor por vaga. Surgem exceções a cada bairro, as regras se contradizem e ninguém sabe dizer quanto elas erram.",
+ "exemplo": {
+  "cena": "A equipe troca as regras por um modelo treinado com vendas passadas, com área, vagas, bairro e preço fechado. Os números são inventados.",
+  "passos": [
+   "Antes do treino, ela separa parte das vendas e não mostra essas ao modelo.",
+   "O treino ajusta os números internos do modelo até o preço previsto ficar perto do preço fechado. O erro médio fica em 10 mil reais.",
+   "Nas vendas separadas, o erro é de 12 mil. A diferença é pequena, e o modelo entra no ar como sugestão para o corretor.",
+   "Meses depois, a imobiliária passa a vender num bairro novo. Lá o erro médio chega a 40 mil.",
+   "A equipe junta vendas do bairro novo, treina outra vez e só publica depois de medir em vendas separadas."
+  ]
+ },
  "explicacao": [
-  "Aprendizado de máquina é o campo em que um programa ajusta seus parâmetros a partir de exemplos, em vez de receber regras prontas. Dentro dele, o foco está em redes neurais, que são modelos formados por neurônios artificiais ligados em camadas, e em aprendizado por reforço, em que um agente aprende por tentativa e erro ao receber recompensas.",
-  "O conteúdo cobre quatro frentes: como a rede é montada e treinada, as arquiteturas mais usadas para cada tipo de dado, o aprendizado por reforço com agentes e ambientes, e a cooperação ou competição entre vários agentes."
+  "Na história, ninguém escreveu a regra do preço. O programa ajustou parâmetros, números internos, para reduzir o erro nos exemplos. Esse é o aprendizado com resposta conhecida, ou supervisionado.",
+  "Há outros dois jeitos de aprender. Sem resposta conhecida, o algoritmo procura grupos e casos estranhos. No aprendizado por reforço, um agente age, recebe recompensas e descobre por tentativa o que compensa.",
+  "O modelo pode ser simples, como uma reta, ou uma rede neural com muitas camadas. Mais complexo não garante melhor. O que importa é a generalização: acertar em dados que ele não viu.",
+  "Por isso o trabalho não termina no treino. É preciso avaliar em dados separados, servir as respostas com tempo e custo aceitáveis e vigiar se o mundo mudou, como no bairro novo."
  ],
- "exemplo": "Um programa que prevê o preço de imóveis ajusta seus pesos com milhares de vendas passadas e melhora a previsão a cada rodada de treino.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O ciclo do modelo de preços",
+   "nos": [
+    [
+     "vendas",
+     "dado",
+     "Vendas",
+     "Apartamentos já vendidos, com o preço fechado."
+    ],
+    [
+     "treino",
+     "passo",
+     "Treino",
+     "Ajusta os parâmetros para errar menos."
+    ],
+    [
+     "teste",
+     "decisao",
+     "Avaliação",
+     "Mede o erro em vendas que o treino não viu."
+    ],
+    [
+     "modelo",
+     "dado",
+     "Modelo",
+     "Guarda o que foi aprendido."
+    ],
+    [
+     "uso",
+     "passo",
+     "Uso",
+     "Sugere o preço ao corretor."
+    ]
+   ],
+   "fileiras": [
+    [
+     "vendas",
+     "treino"
+    ],
+    [
+     "teste",
+     "modelo"
+    ],
+    [
+     "uso",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "vendas",
+     "treino",
+     "Parte das vendas vai para o treino."
+    ],
+    [
+     "treino",
+     "modelo",
+     "O treino gera o modelo."
+    ],
+    [
+     "vendas",
+     "teste",
+     "Outra parte fica separada para medir.",
+     "dado"
+    ],
+    [
+     "modelo",
+     "teste",
+     "O modelo prevê essas vendas: erro de 12 mil reais."
+    ],
+    [
+     "teste",
+     "uso",
+     "Com erro aceitável, o modelo vai ao ar."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Três jeitos de aprender",
+   "colunas": [
+    [
+     "Supervisionado",
+     [
+      "exemplos com resposta",
+      "prever o preço do apartamento"
+     ]
+    ],
+    [
+     "Não supervisionado",
+     [
+      "exemplos sem resposta",
+      "achar grupos de imóveis parecidos"
+     ]
+    ],
+    [
+     "Por reforço",
+     [
+      "ações e recompensas",
+      "aprender um jogo por tentativa"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-rlog": "o modelo simples para sim ou não, como a chance de um imóvel vender no mês",
+  "n-rede": "o modelo de camadas usado quando a relação é complexa, como em fotos e texto",
+  "n-rl": "o jeito de aprender agindo e recebendo recompensa, sem resposta certa para cada caso",
+  "reuso": "decide a ordem do que se aprende e o que se aproveita de um treino anterior",
+  "n-linear": "a reta que prevê um número, a referência antes de tentar modelos maiores",
+  "n-general": "o objetivo de tudo: acertar fora dos exemplos de treino",
+  "n-naosup": "o caminho quando não há resposta nos dados e se quer grupos ou anomalias",
+  "n-drift": "o que acontece quando o mundo muda depois do treino, como no bairro novo",
+  "n-temporal": "os cuidados quando os dados têm ordem no tempo, como preços mês a mês",
+  "n-compr": "encolhe o modelo para rodar mais barato, medindo a perda",
+  "n-repres": "o modelo aprende sozinho como descrever cada dado antes de decidir",
+  "n-aval": "mede o acerto em dados separados e apoia a decisão de publicar",
+  "n-serv": "coloca o modelo treinado para responder pedidos, com tempo e custo aceitáveis"
+ },
+ "erros": [
+  "Achar que erro baixo no treino garante erro baixo em casos novos.",
+  "Treinar um modelo grande antes de tentar um simples como referência.",
+  "Publicar o modelo e nunca mais medir o erro dele."
+ ],
+ "comecar": "Escreva o que o modelo vai decidir, qual erro é aceitável e de onde vêm os exemplos. Separe dados para teste e meça um método simples antes de qualquer outro.",
+ "desafio": {
+  "pergunta": "No bairro novo da imobiliária há só 15 vendas e o erro está em 40 mil reais. Você treina uma rede neural maior?",
+  "resposta": "Não como primeira saída: o problema é falta de exemplos daquele bairro. Avise o corretor de que a sugestão ali é fraca, junte mais vendas e meça de novo antes de confiar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
