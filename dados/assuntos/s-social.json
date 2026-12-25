@@ -6,13 +6,95 @@
  "lugar": "É um tipo de ataque em que o alvo é a pessoa, e não o sistema.",
  "patente": 4,
  "motivo": "Atinge pessoas e não código, por isso pede hábito mais do que estudo técnico.",
- "frase": "Engenharia social explora a confiança e a pressa das pessoas para obter ações ou dados.",
+ "padrao": true,
+ "frase": "Engenharia social é manipular uma pessoa, pela confiança ou pela pressa, para que ela mesma entregue um dado, um acesso ou dinheiro.",
+ "problema": "Quem vende um móvel usado recebe mensagem de um falso suporte do site. O texto diz que o anúncio cai em dez minutos se o código recebido por SMS não for informado. O código é a chave da conta.",
  "explicacao": [
-  "Engenharia social é a manipulação de pessoas para que elas entreguem informações, executem ações ou concedam acesso. O atacante cria confiança, se apresenta como alguém legítimo, como um banco, um advogado ou um suporte técnico, e induz a vítima a agir.",
-  "O tema aparece em dois níveis. Um é o phishing, por e-mail, SMS ou página falsa, incluindo variações por voz e mensagem. O outro é o golpe de acesso remoto, em que a própria vítima instala uma ferramenta legítima e concede o controle do aparelho.",
-  "A defesa tem uma base comum: nenhum terceiro recebe acesso remoto, código ou senha, independentemente de quem diga ser. Essa regra simples e sem exceção elimina boa parte dos ataques baseados em engenharia social."
+  "O golpe junta três peças: uma identidade que parece legítima, um motivo urgente e um pedido pequeno. Nenhuma falha no sistema é necessária, porque quem age é a própria pessoa.",
+  "Os canais variam. No phishing vem um e-mail, SMS, ligação ou página falsa atrás de senha, código ou clique. No acesso remoto, o pedido é instalar um programa ou mostrar a tela.",
+  "Como o disfarce muda, a defesa olha o pedido e não a aparência: nenhum terceiro recebe senha, código ou acesso remoto, seja quem for.",
+  "Para o resto, como pagamento ou mudança de dados, confirme por um canal que você já conhecia, nunca pelo link ou telefone que veio na mensagem."
  ],
- "exemplo": "Alguém se apresenta como suporte técnico, pede para instalar um programa de controle remoto e a vítima concede o acesso; a regra de nunca conceder acesso remoto encerra o contato.",
+ "exemplo": {
+  "cena": "Uma pessoa anuncia uma estante num site de classificados fictício e deixa o telefone visível.",
+  "passos": [
+   "Chega uma mensagem com o logotipo do site, dizendo ser do suporte e pedindo para confirmar o anúncio.",
+   "Em seguida chega um SMS com um código. Ele é do aplicativo de mensagens, que o golpista está tentando ativar em outro aparelho.",
+   "O falso suporte aperta o prazo: dez minutos, ou o anúncio sai do ar.",
+   "A vendedora aplica a sua regra, não repassa o código, bloqueia o contato e confere o anúncio abrindo o site por conta própria."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde o código sairia",
+   "nos": [
+    [
+     "golpista",
+     "pessoa",
+     "Falso suporte",
+     "Inventa o prazo e pede o código."
+    ],
+    [
+     "app",
+     "passo",
+     "App de mensagens",
+     "Envia o código a quem é dono do número."
+    ],
+    [
+     "vendedora",
+     "pessoa",
+     "Vendedora",
+     "É a única que recebe o código e pode repassá-lo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "golpista",
+     "app"
+    ],
+    [
+     "vendedora",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "golpista",
+     "app",
+     "Pede para ativar o número da vendedora em outro aparelho."
+    ],
+    [
+     "app",
+     "vendedora",
+     "Manda o código por SMS."
+    ],
+    [
+     "golpista",
+     "vendedora",
+     "Exige o código com urgência."
+    ],
+    [
+     "vendedora",
+     "golpista",
+     "O código não é repassado.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-remoto": "o caso em que o pedido é controlar ou ver o aparelho, o que abre caminho até as contas de banco"
+ },
+ "erros": [
+  "Achar que só cai quem não entende de tecnologia: pressa e distração atingem qualquer um.",
+  "Confiar na foto, no logotipo ou no número que aparece na tela."
+ ],
+ "comecar": "Combine consigo e com a família a regra: código, senha e acesso remoto não se entregam. Ative também a confirmação em duas etapas no aplicativo de mensagens.",
+ "desafio": {
+  "pergunta": "Agora quem pede o código à vendedora é uma amiga, pelo número verdadeiro dela, dizendo que errou o telefone. Ela repassa?",
+  "resposta": "Não. A conta da amiga pode ter sido tomada. O código chegou no número da vendedora e serve à conta dela. Vale ligar para a amiga por chamada comum e avisá-la."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

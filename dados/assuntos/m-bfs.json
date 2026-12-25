@@ -6,12 +6,125 @@
  "lugar": "É um tipo de percurso, o que visita o grafo em camadas.",
  "patente": 2,
  "motivo": "Acha o caminho com menos passos quando todos custam igual. É pergunta comum de entrevista.",
- "frase": "Busca em largura: visita o grafo por camadas, do mais perto ao mais longe.",
+ "padrao": true,
+ "frase": "Busca em largura (BFS) visita um grafo por camadas, do mais perto ao mais longe do ponto de partida.",
  "explicacao": [
-  "BFS, busca em largura, visita os nós em camadas, a partir do ponto inicial. Primeiro os vizinhos diretos, depois os vizinhos deles, e assim por diante.",
-  "Ela encontra o caminho com menor número de arestas quando todas têm o mesmo custo. Serve para labirintos e exploração de mapas, como verificar quais áreas são alcançáveis."
+  "Primeiro vêm os vizinhos diretos, depois os vizinhos deles, e assim por diante. Uma fila guarda a ordem: quem foi descoberto antes é aberto antes, e ninguém entra duas vezes.",
+  "Se toda ligação custa o mesmo, a primeira vez que o alvo aparece é pelo caminho com menos passos. O preço é a memória, porque a fila pode guardar uma camada inteira."
  ],
- "exemplo": "Num labirinto, a BFS acha a saída com o menor número de passos.",
+ "exemplo": "Ana quer chegar a Gil pedindo o mínimo de apresentações. A BFS acha Ana, Caio, Edu, Gil: três ligações, e não as quatro pelo lado de Bia.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem conhece quem, em camadas",
+   "nos": [
+    [
+     "ana",
+     "pessoa",
+     "Ana",
+     "Ponto de partida, camada 0."
+    ],
+    [
+     "bia",
+     "pessoa",
+     "Bia",
+     "Amizade direta de Ana: camada 1."
+    ],
+    [
+     "caio",
+     "pessoa",
+     "Caio",
+     "Amizade direta de Ana: camada 1."
+    ],
+    [
+     "duda",
+     "pessoa",
+     "Duda",
+     "Amiga ou amigo de amigo: camada 2."
+    ],
+    [
+     "edu",
+     "pessoa",
+     "Edu",
+     "Amiga ou amigo de amigo: camada 2."
+    ],
+    [
+     "fabi",
+     "pessoa",
+     "Fabi",
+     "Só aparece na camada 3."
+    ],
+    [
+     "gil",
+     "pessoa",
+     "Gil",
+     "O alvo, camada 3."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ana"
+    ],
+    [
+     "bia",
+     "caio"
+    ],
+    [
+     "duda",
+     "edu"
+    ],
+    [
+     "fabi",
+     "gil"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ana",
+     "bia",
+     "Camada 1: Bia é descoberta."
+    ],
+    [
+     "ana",
+     "caio",
+     "Camada 1: Caio é descoberto."
+    ],
+    [
+     "bia",
+     "duda",
+     "Camada 2: Duda, por Bia."
+    ],
+    [
+     "caio",
+     "edu",
+     "Camada 2: Edu, por Caio."
+    ],
+    [
+     "duda",
+     "fabi",
+     "Camada 3: Fabi, por Duda."
+    ],
+    [
+     "edu",
+     "gil",
+     "Camada 3: Gil aparece, por Edu."
+    ],
+    [
+     "fabi",
+     "gil",
+     "Fabi também conhece Gil, que já foi descoberto."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar BFS para o caminho mais barato quando as ligações têm custos diferentes.",
+  "Esquecer de marcar os visitados e colocar o mesmo ponto na fila várias vezes."
+ ],
+ "desafio": {
+  "pergunta": "Cada ligação agora ganha um custo: o tempo que a apresentação demora, em dias. Ana quer chegar a Gil no menor prazo. Continua com BFS?",
+  "resposta": "Não. A BFS conta ligações, não dias, e três ligações lentas podem perder para quatro rápidas. Com custos sem valor negativo, use Dijkstra."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

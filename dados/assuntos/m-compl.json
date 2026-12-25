@@ -6,13 +6,79 @@
  "lugar": "Classifica os problemas pelo custo de resolvê-los com um algoritmo.",
  "patente": 4,
  "motivo": "Ajuda a reconhecer problema sem solução rápida e aceitar uma aproximação.",
- "frase": "Classes que separam problemas resolvíveis em tempo polinomial dos que talvez não sejam.",
+ "padrao": true,
+ "frase": "P versus NP é a pergunta: todo problema cuja resposta se confere rápido também pode ser resolvido rápido?",
+ "problema": "Uma escola precisa marcar 30 provas em 3 horários sem que um aluno tenha duas juntas. Conferir uma escala pronta leva um instante, mas o programa que procura uma roda a noite toda e não termina.",
  "explicacao": [
-  "A classe P reúne problemas que um computador resolve em tempo polinomial, ou seja, cujo tempo cresce como uma potência do tamanho da entrada. A classe NP reúne problemas em que uma resposta pode ser verificada em tempo polinomial.",
-  "Um problema NP-completo é um dos mais difíceis de NP: todo problema de NP se reduz a ele em tempo polinomial. Exemplos clássicos são SAT, o caixeiro viajante (TSP) e o problema da clique.",
-  "Reduções polinomiais são a forma de provar que um problema é tão difícil quanto outro."
+  "A classe P reúne problemas que um computador resolve em tempo polinomial: o tempo cresce como uma potência do tamanho da entrada, por exemplo o quadrado dele.",
+  "A classe NP reúne perguntas de sim ou não em que um sim pode ser conferido em tempo polinomial, com uma prova em mãos. Tudo que está em P também está em NP. Não se sabe se o contrário vale.",
+  "Os mais difíceis de NP são os NP-completos: todo problema de NP se reduz a eles em tempo polinomial. Reduzir é traduzir um problema em outro, e é assim que se prova que um é tão difícil quanto outro.",
+  "SAT, o caixeiro viajante na versão de sim ou não e o problema da clique são exemplos. Um método polinomial para qualquer um deles provaria que P é igual a NP."
  ],
- "exemplo": "Para 20 cidades, testar todas as rotas do caixeiro viajante por força bruta exige 19! / 2, mais de 6 * 10^16 rotas.",
+ "exemplo": {
+  "cena": "Cada par de matérias com aluno em comum é um conflito. A escala serve se os dois lados de todo conflito ficam em horários diferentes.",
+  "passos": [
+   "Alguém entrega uma escala. O programa olha cada conflito uma vez e diz se ela serve.",
+   "Para achar uma, o programa ingênuo testa todas: 3 elevado a 30, cerca de 206 trilhões de escalas.",
+   "A um milhão de escalas por segundo, isso leva mais de 6 anos.",
+   "A equipe reconhece o problema: colorir um grafo com 3 cores, que é NP-completo.",
+   "Passa a usar uma busca que corta escolhas já em conflito e a aceitar poucas sobreposições quando não achar saída."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Conferir e achar a escala",
+   "linhas": [
+    "2 horários",
+    "3 horários"
+   ],
+   "colunas": [
+    "Conferir uma escala",
+    "Achar uma escala"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Rápido",
+      "olha cada conflito"
+     ],
+     [
+      "certo",
+      "Rápido: está em P",
+      "alterna os dois horários"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Rápido",
+      "olha cada conflito"
+     ],
+     [
+      "erro",
+      "Sem método rápido conhecido",
+      "problema NP-completo"
+     ]
+    ]
+   ],
+   "nota": "Conta: 3 elevado a 30 é 205 891 132 094 649. A um milhão por segundo, são uns 2 383 dias."
+  }
+ ],
+ "partes": {
+  "m-npc": "o grupo dos problemas mais difíceis de NP, o alarme que manda trocar a meta de exato e rápido"
+ },
+ "erros": [
+  "Ler NP como não polinomial. A sigla vem de polinomial não determinístico, e P faz parte de NP.",
+  "Concluir que não há método rápido só porque o seu programa é lento.",
+  "Achar que todo problema difícil é NP-completo. Há problemas fora de NP."
+ ],
+ "comecar": "Antes de otimizar o código, veja se o problema é uma versão de um problema NP-completo conhecido. Se for, decida o que pode ceder: tamanho da entrada, exatidão ou tempo.",
+ "desafio": {
+  "pergunta": "A escola agora tem só 2 horários para as mesmas provas. Vale usar a mesma busca demorada?",
+  "resposta": "Não. Com 2 horários o problema está em P: marque uma prova, ponha as vizinhas no outro horário e siga. Se algum conflito cair no mesmo horário, não existe escala."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

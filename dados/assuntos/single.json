@@ -6,12 +6,80 @@
  "lugar": "É o escopo de maior compartilhamento: uma instância para o programa inteiro.",
  "patente": 2,
  "motivo": "É padrão simples. O único cuidado é não guardar estado de usuário.",
- "frase": "Uma única instância global, com cuidado para não guardar estado.",
+ "padrao": true,
+ "frase": "Singleton é o padrão que garante uma única instância de uma classe, compartilhada por todo o programa.",
  "explicacao": [
-  "Singleton é o padrão que garante uma única instância de uma classe, acessível globalmente. Usos comuns são logger, leitor de configuração, pool de conexões e cache. Em frameworks como Spring, NestJS e ASP.NET Core, o container cuida desse ciclo de vida, e o código manual costuma não ser necessário.",
-  "Como a instância é compartilhada por todas as threads, ela vira um ponto frequente de race condition. Um contador dentro de um singleton, por exemplo, pode perder incrementos. Por isso singletons devem ser stateless ou thread-safe. A consequência é que o desenvolvedor precisa pensar em concorrência mesmo quando o código parece simples."
+  "Serve para o que faz sentido ter um só: registro de log, leitor de configuração, pool de conexões, cache. Spring, NestJS e ASP.NET Core criam e guardam essa instância para você.",
+  "Como todas as threads usam o mesmo objeto, o que ele guarda vira disputa. Por isso ele deve ser sem estado ou protegido. Nunca guarde nele o usuário do pedido."
  ],
- "exemplo": "Um contador de requisições guardado dentro de um singleton perde incrementos quando duas threads o alteram ao mesmo tempo.",
+ "exemplo": "Um singleton conta requisições e está em 100. Duas threads leem 100, ambas gravam 101, e uma contagem se perde.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Duas threads, um contador",
+   "nos": [
+    [
+     "a",
+     "passo",
+     "Thread A",
+     "Atende um pedido e soma um."
+    ],
+    [
+     "b",
+     "passo",
+     "Thread B",
+     "Atende outro pedido ao mesmo tempo."
+    ],
+    [
+     "c",
+     "dado",
+     "Contador",
+     "Número guardado no singleton, começa em 100."
+    ]
+   ],
+   "fileiras": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "c"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "c",
+     "a",
+     "A lê o valor 100.",
+     "dado"
+    ],
+    [
+     "c",
+     "b",
+     "B também lê 100.",
+     "dado"
+    ],
+    [
+     "a",
+     "c",
+     "A grava o valor 101."
+    ],
+    [
+     "b",
+     "c",
+     "B grava 101 por cima. O certo seria 102."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que singleton já é seguro com várias threads.",
+  "Esperar um só valor com várias cópias do serviço no ar: cada processo tem o seu singleton."
+ ],
+ "desafio": {
+  "pergunta": "O contador agora roda em três cópias do serviço e o total precisa ser único. Trocar a soma por uma operação atômica resolve?",
+  "resposta": "Não. A operação atômica evita a perda dentro de um processo, mas há três contadores. O total precisa ficar fora, num armazenamento comum com incremento atômico."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

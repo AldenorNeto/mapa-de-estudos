@@ -5,15 +5,93 @@
  "ordem": 2,
  "lugar": "Fica dentro de autenticação porque é um formato de token que costuma transportar o resultado do login e as claims de autorização.",
  "patente": 4,
- "motivo": "É muito usado e fácil de usar mal, mas o tema é delimitado.",
- "frase": "JWT é um token autocontido, assinado, que carrega claims e dispensa consulta à sessão.",
+ "motivo": "É muito usado e fácil de usar mal: decodificar não é validar, e o token segue valendo até vencer.",
+ "padrao": true,
+ "frase": "JWT é um token em formato padrão que leva dados sobre a pessoa e uma assinatura, para a API conferir sem consultar uma sessão guardada.",
+ "problema": "Uma plataforma de cursos fictícia tem uma API que lê o papel da pessoa dentro do token, mas só decodifica o texto. Quem trocar aluno por professor no próprio token passa a lançar notas.",
  "explicacao": [
-  "Um JWT tem três partes: cabeçalho, dados e assinatura. Os dados trazem claims como sub, validade e permissões. O servidor que recebe o token confere a assinatura e aceita as informações sem consultar uma sessão guardada, o que facilita APIs e microsserviços.",
-  "A mesma característica traz a dificuldade: revogar um token antes de expirar é mais complexo, porque ele continua válido até o prazo. O recomendado é expiração curta, de 15 a 30 minutos, refresh tokens com rotação, validação estrita da assinatura e dos escopos, e revogação quando necessário.",
-  "Em clientes públicos, como aplicativos instalados, deve-se usar PKCE. Os dados do token nunca devem ser aceitos sem verificar a assinatura, e um token alterado, com assinatura inválida, deve ser recusado."
+  "Um JWT assinado tem três partes: cabeçalho, dados e assinatura. Os dados são as claims, como sub, validade e papel. Eles vão apenas codificados, então quem tem o token consegue ler.",
+  "A assinatura é o que impede a alteração. A API fixa qual algoritmo e qual chave aceita, recusa token sem assinatura e confere emissor, destinatário e validade. Só então lê o papel.",
+  "Como a conferência dispensa a sessão guardada, várias APIs validam o mesmo token sozinhas. O preço é a revogação: antes do prazo, é preciso uma lista de bloqueio, que volta a exigir consulta.",
+  "Por isso se usa acesso curto, de 15 a 30 minutos, com um refresh token que troca a cada uso para renovar. Aplicativos instalados, que não guardam segredo, fazem o login OAuth com PKCE."
  ],
- "exemplo": "Um JWT pode trazer o departamento financeiro e as regiões sudeste e sul, e a API libera o relatório somente se a região pedida estiver na lista.",
- "valeConferir": "O diagrama intitulado JWT Bearer Flow mostra um login com redirecionamento, que é outro fluxo; o JWT Bearer padronizado é um fluxo em que o JWT funciona como asserção.",
+ "exemplo": {
+  "cena": "Depois do login, a plataforma entrega a uma aluna um token com sub aluna-42, papel aluno e validade de 15 minutos.",
+  "passos": [
+   "O aplicativo manda o token em cada pedido, e a API confere a assinatura antes de ler qualquer dado.",
+   "Alguém edita o papel para professor. A assinatura já não combina com o conteúdo, e a API recusa o pedido.",
+   "Um monitor perde o cargo, mas o token dele ainda diz monitor. Ele continua aceito até vencer.",
+   "A plataforma mantém o prazo curto e nega a renovação ao ex-monitor, para o acesso dele acabar logo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que a API confere antes de obedecer",
+   "passos": [
+    [
+     "dado",
+     "Token",
+     "chega junto do pedido"
+    ],
+    [
+     "decisao",
+     "Assinatura confere?",
+     "algoritmo e chave fixados na API"
+    ],
+    [
+     "decisao",
+     "É para esta API e está no prazo?",
+     "emissor, destinatário e validade"
+    ],
+    [
+     "decisao",
+     "O papel permite?",
+     "a claim entra na regra"
+    ],
+    [
+     "fim",
+     "Atende",
+     "se alguma resposta for não, recusa"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Sessão no servidor ou JWT",
+   "colunas": [
+    [
+     "Sessão guardada",
+     [
+      "consulta o servidor a cada pedido",
+      "apagar a sessão corta o acesso na hora",
+      "serve bem a um único sistema"
+     ]
+    ],
+    [
+     "JWT",
+     [
+      "confere só com a chave",
+      "vale até vencer, salvo lista de bloqueio",
+      "serve bem a várias APIs"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-claims": "as afirmações dentro do token, como o papel da aluna, que a regra de acesso lê depois da validação"
+ },
+ "erros": [
+  "Decodificar o token e tratar isso como validação.",
+  "Deixar o token escolher sozinho o algoritmo que a API vai aceitar.",
+  "Dar validade de semanas a um token de acesso e não ter como revogar."
+ ],
+ "comecar": "Use uma biblioteca mantida para validar, fixe o algoritmo, o emissor e o destinatário, e teste que um token alterado, um vencido e um sem assinatura são recusados.",
+ "desafio": {
+  "pergunta": "A plataforma de cursos quer que o bloqueio de um monitor valha na hora ao lançar notas, mas não nas páginas de leitura. O que você faz?",
+  "resposta": "Mantenha o JWT curto para leitura e, só no lançamento de notas, consulte o cargo atual ou a lista de bloqueio. A consulta extra fica onde o atraso causa dano."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

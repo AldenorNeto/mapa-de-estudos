@@ -6,12 +6,160 @@
  "lugar": "É a operação básica dos algoritmos em grafos.",
  "patente": 2,
  "motivo": "Reúne BFS e DFS, que visitam os mesmos nós em ordens diferentes. Escolher entre eles é uma regra curta.",
- "frase": "Visitar os nós de um grafo, um a um, seguindo as arestas.",
+ "padrao": true,
+ "frase": "Percorrer um grafo é visitar os seus pontos um a um, seguindo as ligações entre eles, sem repetir nenhum.",
+ "problema": "O editor de fases de um jogo deixa publicar um mapa com uma sala que ninguém alcança. O tesouro fica lá dentro, e o jogador procura para sempre.",
  "explicacao": [
-  "Percorrer um grafo é visitar seus nós seguindo as ligações, sem repetir. O que muda entre os algoritmos é a ordem da visita.",
-  "A escolha entre BFS e DFS depende da posição da solução no grafo e do uso de memória."
+  "O percurso responde o que dá para alcançar. Ele visita, marca e segue para os vizinhos sem marca, até não sobrar nenhum.",
+  "BFS e DFS chegam ao mesmo conjunto de salas, mas em ordens diferentes. A BFS avança por camadas. A DFS vai até o fim de um ramo e depois volta.",
+  "A ordem importa quando se quer mais que alcançar. Para o menor número de portas, BFS. Para explorar um ramo inteiro, ou quando a resposta deve estar fundo, DFS.",
+  "A memória também pesa. A BFS guarda a fronteira, que cresce em mapas largos. A DFS guarda o caminho atual, que cresce em mapas fundos."
  ],
- "exemplo": "Descobrir todas as salas que dá para alcançar a partir da entrada de um labirinto.",
+ "exemplo": {
+  "cena": "Antes de publicar, o editor precisa saber quais salas dá para alcançar a partir da entrada. O cofre tem a porta lacrada.",
+  "passos": [
+   "Cada sala vira um nó e cada porta aberta vira uma ligação.",
+   "O programa parte da entrada e marca cada sala que visita.",
+   "Há um ciclo entre entrada, cozinha, adega, biblioteca e salão. A marca impede de dar voltas sem fim.",
+   "Acabaram as salas a visitar e o cofre ficou sem marca.",
+   "O editor avisa que o cofre é inalcançável e não publica o mapa."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "As salas da fase",
+   "nos": [
+    [
+     "en",
+     "passo",
+     "Entrada",
+     "Ponto de partida do percurso."
+    ],
+    [
+     "coz",
+     "passo",
+     "Cozinha",
+     "Vizinha da entrada."
+    ],
+    [
+     "sal",
+     "passo",
+     "Salão",
+     "Vizinho da entrada."
+    ],
+    [
+     "ade",
+     "passo",
+     "Adega",
+     "Liga a cozinha à biblioteca."
+    ],
+    [
+     "bib",
+     "passo",
+     "Biblioteca",
+     "Fecha o ciclo com o salão."
+    ],
+    [
+     "cof",
+     "dado",
+     "Cofre",
+     "Porta lacrada: nenhum percurso chega."
+    ]
+   ],
+   "fileiras": [
+    [
+     "en"
+    ],
+    [
+     "coz",
+     "sal"
+    ],
+    [
+     "ade",
+     "bib"
+    ],
+    [
+     null,
+     "cof"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "en",
+     "coz",
+     "Porta aberta entre as duas."
+    ],
+    [
+     "en",
+     "sal",
+     "Porta aberta entre as duas."
+    ],
+    [
+     "coz",
+     "ade",
+     "Porta aberta entre as duas."
+    ],
+    [
+     "sal",
+     "bib",
+     "Porta aberta entre as duas."
+    ],
+    [
+     "ade",
+     "bib",
+     "Porta aberta, que fecha o ciclo."
+    ],
+    [
+     "bib",
+     "cof",
+     "A porta está lacrada.",
+     "barrada"
+    ]
+   ],
+   "nota": "As portas valem nos dois sentidos."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Em que ordem as salas são visitadas",
+   "colunas": [
+    [
+     "BFS",
+     [
+      "1 entrada",
+      "2 cozinha",
+      "3 salão",
+      "4 adega",
+      "5 biblioteca"
+     ]
+    ],
+    [
+     "DFS",
+     [
+      "1 entrada",
+      "2 cozinha",
+      "3 adega",
+      "4 biblioteca",
+      "5 salão"
+     ]
+    ]
+   ],
+   "nota": "Entre vizinhos, a cozinha vem antes do salão."
+  }
+ ],
+ "partes": {
+  "m-bfs": "a ordem por camadas, que acha a sala com o menor número de portas",
+  "dfs": "a ordem que desce um corredor até o fim antes de voltar"
+ },
+ "erros": [
+  "Não marcar as salas visitadas e ficar preso num ciclo.",
+  "Achar que BFS e DFS encontram salas diferentes. O que muda é a ordem e a memória."
+ ],
+ "comecar": "Diga o que é nó e o que é ligação no seu problema. Depois pergunte se basta alcançar ou se precisa do menor número de passos.",
+ "desafio": {
+  "pergunta": "O editor quer agora mostrar a menor quantidade de portas entre a entrada e cada sala. Qual percurso você usa?",
+  "resposta": "BFS. Ela avança por camadas, e a camada é o número de portas: cozinha e salão a 1, adega e biblioteca a 2. O cofre continua sem número."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

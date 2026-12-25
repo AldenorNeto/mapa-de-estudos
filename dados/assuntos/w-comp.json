@@ -6,13 +6,54 @@
  "lugar": "É uma das formas de programar a GPU: para fazer contas, e não para desenhar.",
  "patente": 2,
  "motivo": "É por onde a IA usa a placa, mas quem escreve isso é a biblioteca.",
+ "padrao": true,
  "frase": "Uso da GPU para fazer contas em grande volume, sem desenhar nada.",
  "explicacao": [
-  "Vulkan não serve só para gráficos. Ele também suporta compute, com filas e pipelines voltados a GPGPU, para executar cálculos na GPU sem desenhar nada.",
-  "O caminho é CPU, Vulkan, compute pipeline, compute shader e GPU. A aplicação prepara os dados, envia o trabalho e lê o resultado de volta. A ideia lembra a de processamento em lote.",
-  "Compute é útil para cálculos repetitivos sobre grandes volumes de dados, mas exige o mesmo cuidado de sincronização e de transferência de memória do resto do Vulkan."
+  "A GPU também calcula sem desenhar. O programa na CPU prepara os dados e pede o trabalho por uma API, como o Vulkan. A GPU executa um compute shader, um programa só de contas, e a CPU lê o resultado.",
+  "Os itens rodam em grupos, ao mesmo tempo. Se uma rodada usa o que a anterior gravou, é preciso uma barreira: uma ordem para esperar a escrita terminar antes de ler."
  ],
- "exemplo": "Um compute shader soma milhões de números em paralelo e devolve o resultado para a CPU ler.",
+ "exemplo": "Somar 262 144 números em grupos de 64: a primeira rodada gera 4 096 somas parciais, a segunda gera 64 e a terceira gera o total.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A soma em três rodadas",
+   "passos": [
+    [
+     "dado",
+     "262 144 números",
+     "copiados para a memória da GPU"
+    ],
+    [
+     "passo",
+     "Rodada 1: 4 096 grupos",
+     "barreira antes da próxima"
+    ],
+    [
+     "passo",
+     "Rodada 2: 64 grupos",
+     "barreira antes da próxima"
+    ],
+    [
+     "passo",
+     "Rodada 3: 1 grupo",
+     "soma as últimas 64 parciais"
+    ],
+    [
+     "fim",
+     "Total",
+     "a CPU espera a GPU e lê"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ler o resultado na CPU antes de a GPU avisar que terminou.",
+  "Mandar pouca conta para a GPU: copiar os dados pode custar mais que calcular na CPU."
+ ],
+ "desafio": {
+  "pergunta": "Em vez de somar, o programa precisa dobrar cada um dos 262 144 números. Quantas rodadas e quantas barreiras entre rodadas?",
+  "resposta": "Uma rodada de 4 096 grupos e nenhuma barreira entre rodadas, porque nenhum número depende de outro. A CPU ainda precisa esperar a GPU terminar antes de ler."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

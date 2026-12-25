@@ -6,13 +6,50 @@
  "lugar": "Fica dentro de engenharia social porque o golpe depende de convencer a pessoa, com o acesso remoto como técnica central.",
  "patente": 3,
  "motivo": "É alerta para a vida pessoal, pouco técnico.",
- "frase": "Golpe do acesso remoto convence a vítima a dar controle do aparelho ao criminoso.",
+ "padrao": true,
+ "frase": "Golpe do acesso remoto é convencer a vítima a mostrar ou entregar o controle do próprio aparelho para chegar ao dinheiro dela.",
  "explicacao": [
-  "Também chamado de golpe da mão fantasma, segue etapas: abordagem com identidade falsa, indução a instalar um aplicativo ou compartilhar a tela, controle do aparelho por ferramenta de acesso remoto, acesso às contas e dispersão do dinheiro.",
-  "A particularidade é que muitas vezes nenhuma vulnerabilidade técnica é explorada. A própria pessoa concede as permissões, e o programa usado é legítimo, por isso antivírus não é proteção suficiente. Entrar em uma videoconferência não entrega o controle do celular; o perigo está nas permissões extras e nas ações induzidas.",
-  "As defesas são regras de conduta, como recusar acesso remoto ligado a bancos, e proteções técnicas, como aparelho separado para banco e limites de Pix. Havendo suspeita, a prioridade é cortar o acesso e acionar o banco por outro aparelho."
+  "Também chamado de golpe da mão fantasma, começa com uma identidade falsa. A vítima é levada a instalar um aplicativo legítimo de acesso remoto ou a compartilhar a tela.",
+  "Muitas vezes nenhuma falha técnica é explorada, porque a própria pessoa dá as permissões. Antivírus não basta. Entrar numa videochamada não entrega o celular; o perigo está nas permissões extras e nas ações pedidas.",
+  "Defenda-se por regra: nada de acesso remoto para resolver assunto de banco. Limite de Pix reduz a perda, e um aparelho separado para o banco reduz o risco."
  ],
- "exemplo": "Alguém pede que a pessoa instale um aplicativo, compartilhe a tela ou faça um Pix de teste; a regra de interromper esse contato encerra o golpe antes de qualquer acesso.",
+ "exemplo": "Uma ligação de uma falsa central de segurança avisa de uma compra estranha e pede um aplicativo de suporte. A pessoa desliga e procura o banco pelo número do cartão.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Onde a cadeia do golpe pode ser cortada",
+   "passos": [
+    [
+     "passo",
+     "Ligação falsa",
+     "desligue e procure o banco"
+    ],
+    [
+     "passo",
+     "Pede o aplicativo",
+     "não instale"
+    ],
+    [
+     "passo",
+     "Controla o aparelho",
+     "corte a internet"
+    ],
+    [
+     "fim",
+     "Move o dinheiro",
+     "avise o banco já"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar porque quem liga sabe o seu nome e o seu banco.",
+  "Continuar usando o aparelho suspeito para falar com o banco."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa já instalou o aplicativo e compartilhou a tela antes de desconfiar. O que fazer primeiro?",
+  "resposta": "Cortar o acesso, desligando a internet ou o aparelho. Depois, por outro aparelho, avisar o banco, bloquear contas e contestar Pix. Só então remover o aplicativo e trocar senhas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

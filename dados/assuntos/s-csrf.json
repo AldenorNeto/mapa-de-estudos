@@ -3,16 +3,75 @@
  "nome": "CSRF",
  "pai": "s-pedido",
  "ordem": 1,
- "lugar": "Fica dentro de requisição forjada porque é o caso em que o alvo é o navegador do usuário e o pedido parte de outra página.",
+ "lugar": "Fica dentro de requisição forjada porque é o caso em que quem é induzido a pedir é o navegador do usuário, e o pedido parte de outra página.",
  "patente": 4,
- "motivo": "Os navegadores e frameworks já reduzem bastante o risco.",
- "frase": "CSRF faz o navegador da vítima enviar uma ação indesejada dentro de uma sessão válida.",
+ "motivo": "Navegadores e frameworks barram boa parte desses pedidos vindos de fora, e falta conferir se a proteção está mesmo ligada.",
+ "padrao": true,
+ "frase": "CSRF é quando outra página faz o navegador de quem está logado enviar, sem a pessoa querer, um pedido que altera dados.",
  "explicacao": [
-  "Cross-site request forgery força um usuário já autenticado a enviar uma requisição que altera dados, como trocar e-mail ou transferir valores. O navegador envia os cookies automaticamente, então o servidor recebe uma requisição aparentemente legítima.",
-  "As defesas principais são o token anti-CSRF, que só a página legítima conhece; o atributo SameSite nos cookies; e a checagem dos cabeçalhos Origin e Referer. Esses ataques deixam nos logs ações anômalas sem login direto, com sessão válida de origem externa.",
-  "Ações sensíveis devem exigir confirmação adicional, e requisições que mudam estado devem usar métodos apropriados e tokens. Um CSRF bem-sucedido costuma começar com um phishing ou com um XSS."
+  "A sigla vem de cross-site request forgery. A falha surge quando o servidor aceita uma mudança só porque o cookie da sessão veio junto, e o navegador anexa esse cookie sozinho.",
+  "Exija um token anti-CSRF, que só a sua página conhece, e marque o cookie com SameSite. Confira também o cabeçalho Origin. Ação que altera dados não usa GET.",
+  "Um XSS, que é um script injetado na própria página, contorna essas defesas. Em ação sensível, peça a senha de novo."
  ],
- "exemplo": "Um site externo tem um formulário oculto que envia a troca de e-mail de uma conta; quando a vítima abre o site logada, a troca acontece sem ela perceber.",
+ "exemplo": "Uma conta fictícia troca o e-mail só com o cookie. A dona, logada, abre outro site com um formulário oculto, e o e-mail muda. Com o token exigido, o servidor recusa o pedido.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "De onde sai o pedido que muda o e-mail",
+   "nos": [
+    [
+     "outro",
+     "passo",
+     "Outro site",
+     "Página de fora com um formulário oculto. Não consegue ler o token da sua página."
+    ],
+    [
+     "nav",
+     "pessoa",
+     "Navegador",
+     "Está logado na conta e anexa o cookie da sessão."
+    ],
+    [
+     "servidor",
+     "passo",
+     "Servidor",
+     "Só muda o e-mail se o token vier junto."
+    ]
+   ],
+   "fileiras": [
+    [
+     "outro"
+    ],
+    [
+     "nav"
+    ],
+    [
+     "servidor"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "outro",
+     "nav",
+     "A página manda o navegador pedir a troca de e-mail."
+    ],
+    [
+     "nav",
+     "servidor",
+     "O pedido chega com o cookie, mas sem o token, e é recusado.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o cookie prova que a pessoa quis fazer a ação.",
+  "Confiar só no SameSite: subdomínios do mesmo site continuam enviando o cookie."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma conta, o token anti-CSRF existe, mas o servidor só o confere quando ele vem preenchido. Está protegido?",
+  "resposta": "Não. O outro site envia o pedido sem o campo e passa. Token ausente deve ser recusado do mesmo jeito que token errado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

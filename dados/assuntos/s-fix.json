@@ -8,12 +8,66 @@
  "motivo": "Diz o que o servidor deve fazer no momento do login para a sessão conhecida pelo atacante deixar de valer.",
  "frase": "Fixação de sessão é quando a vítima entra numa sessão que o atacante já conhece e, depois do login, o atacante usa essa mesma sessão.",
  "explicacao": [
-  "A sessão é o identificador que o servidor usa para lembrar que um navegador está logado. Se esse identificador já existia antes do login e continua igual depois, quem o conhecia antes passa a ter acesso à conta autenticada.",
+  "A sessão é o identificador que o servidor usa para lembrar que um navegador está logado. Se esse identificador já existia antes do login e continua igual depois, quem o conhecia antes passa a ter acesso à conta autenticada. No caso clássico, o próprio atacante obtém um identificador e faz a vítima usá-lo, por exemplo por um link.",
   "A defesa é trocar o identificador logo após o login e invalidar o antigo. O servidor também não deve aceitar identificador vindo de endereço na URL, e os cookies devem ter as flags de segurança. Assim, o valor que o atacante conhecia antes deixa de servir.",
   "Isso cobre um caminho específico de tomada de conta. Não impede phishing nem senha fraca, que são outros caminhos para o mesmo resultado."
  ],
  "exemplo": "Um portal bancário entrega à pessoa o identificador ABC123 quando ela abre a página, antes do login. Depois de digitar a senha, o servidor continua usando ABC123. Se esse valor vazou antes, quem o conhece passa a ver a conta. Com a troca após o login, o ABC123 antigo deixa de valer.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem usa o identificador ABC123",
+   "nos": [
+    [
+     "vitima",
+     "pessoa",
+     "Cliente",
+     "Recebe o ABC123 antes do login e depois digita a senha."
+    ],
+    [
+     "atacante",
+     "pessoa",
+     "Atacante",
+     "Conhece o ABC123, que vazou antes do login. Não tem a senha."
+    ],
+    [
+     "portal",
+     "passo",
+     "Portal do banco",
+     "Troca o identificador no login e invalida o antigo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "vitima",
+     "atacante"
+    ],
+    [
+     "portal",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "portal",
+     "vitima",
+     "Entrega o ABC123 antes do login."
+    ],
+    [
+     "vitima",
+     "portal",
+     "Envia a senha, e o portal troca o ABC123 por outro."
+    ],
+    [
+     "atacante",
+     "portal",
+     "Apresenta o ABC123, que já não vale.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -3,7 +3,7 @@
  "nome": "Depuração de GPU",
  "pai": "gpgpu",
  "ordem": 5,
- "lugar": "Fica dentro de Programação de GPU porque depurar e medir fazem parte de escrever o programa. Os irmãos explicam as APIs; este assunto mostra como ver o que elas fazem.",
+ "lugar": "Fica dentro de Programação de GPU porque depurar e medir fazem parte de escrever o programa. Os irmãos tratam dos shaders, do cálculo e das APIs; este assunto mostra como ver o que elas fazem.",
  "patente": 1,
  "motivo": "Ajuda a achar o quadro que trava e a saber qual ferramenta usar para cada tipo de problema, em vez de chutar.",
  "frase": "Conjunto de ferramentas para achar erros em código de GPU e medir onde o tempo de cada quadro está sendo gasto.",
@@ -13,6 +13,29 @@
   "Ao medir desempenho, o melhor número é o tempo de quadro, e não a média de FPS. Uma média boa pode esconder quadros longos, que aparecem como travadas para quem joga."
  ],
  "exemplo": "Um jogo tem média de 60 FPS, mas a cada dois segundos um quadro leva 120 ms. A média esconde a travada. Olhando o tempo de quadro, o time vê o pico e abre o capturador para achar o comando que o causa. Números inventados para ilustrar.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O que a média esconde",
+   "unidade": " ms",
+   "max": 120,
+   "itens": [
+    [
+     "Quadro comum",
+     15.8
+    ],
+    [
+     "Média do período",
+     16.7
+    ],
+    [
+     "Quadro que trava",
+     120
+    ]
+   ],
+   "nota": "Em 2 segundos a 60 FPS são 120 quadros. Média: 2000 / 120 = 16,7. Os outros 119: 1880 / 119 = 15,8."
+  }
+ ],
  "padrao": true,
  "origem": {
   "tipo": "anotacao",

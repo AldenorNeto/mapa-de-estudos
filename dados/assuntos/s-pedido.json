@@ -5,14 +5,64 @@
  "ordem": 2,
  "lugar": "Fica dentro de ataques porque agrupa as falhas em que o pedido é o vetor, em vez de um comando injetado na entrada.",
  "patente": 4,
- "motivo": "Agrupa dois ataques que abusam da confiança entre sistemas.",
- "frase": "Requisição forjada leva um sistema a enviar pedidos que o usuário não pretendia.",
+ "motivo": "Reúne os dois casos em que um sistema obedece a um pedido sem perguntar quem o provocou nem para onde ele vai.",
+ "padrao": true,
+ "frase": "Requisição forjada é fazer um sistema legítimo enviar, em nome próprio ou do usuário, um pedido que interessa a outra pessoa.",
+ "problema": "O aplicativo de um condomínio fictício libera visitantes e importa fotos por link. Ele não confere quem provocou o pedido nem para onde vai, e os dois recursos podem ser usados contra os moradores.",
  "explicacao": [
-  "O grupo reúne ataques em que um pedido é disparado a partir de outro lugar. No CSRF, o alvo é o navegador do usuário autenticado; no SSRF, o alvo é o próprio servidor, que é induzido a acessar um endereço escolhido pelo atacante.",
-  "Essas falhas têm a mesma raiz: o sistema confia no pedido sem verificar a origem ou o destino real. A defesa depende do caso: tokens e o atributo SameSite contra CSRF, e listas de destinos permitidos contra SSRF.",
-  "Em sistemas com várias APIs, o impacto cresce, porque os pedidos podem atravessar serviços. Por isso a verificação deve acontecer em cada ponto de entrada, e não só na borda."
+  "Nos dois casos ninguém precisou roubar a senha nem injetar comando. O pedido tem formato válido e sai de quem tem permissão: o navegador da moradora ou o servidor do condomínio.",
+  "A pergunta que separa os dois é quem foi induzido a pedir. Se foi o navegador de um usuário, é CSRF, e o dano usa a permissão dele. Se foi o seu servidor, é SSRF, e o dano usa o acesso à rede que ele tem.",
+  "Por isso a defesa não se troca. O token anti-CSRF não impede o servidor de buscar um endereço interno, e a lista de destinos não impede um site de fora de acionar o navegador.",
+  "Com várias APIs, um endereço recebido numa delas pode ser buscado por outra. Cada serviço que altera dados ou faz buscas confere o que recebe, e não só a porta de entrada."
  ],
- "exemplo": "Uma página maliciosa faz o navegador da vítima enviar uma transferência ao banco, e o cookie da sessão ativa acompanha a requisição.",
+ "exemplo": {
+  "cena": "O porteiro confia na lista de visitantes do aplicativo. Os moradores ficam logados no navegador, e o cadastro aceita a foto por um link.",
+  "passos": [
+   "Uma moradora logada abre uma página de fora, que manda o navegador dela liberar um visitante. O cookie vai junto e a liberação é gravada.",
+   "Outra pessoa cadastra como foto o endereço de um painel interno, e o servidor do condomínio vai até lá buscar.",
+   "No primeiro caso, o aplicativo passa a exigir o token anti-CSRF e marca o cookie com SameSite.",
+   "No segundo, só aceita fotos de destinos permitidos e corta a saída do servidor para a rede interna."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem foi induzido a pedir",
+   "colunas": [
+    [
+     "CSRF",
+     [
+      "quem pede: o navegador da moradora",
+      "usa a sessão dela",
+      "dano: visitante liberado",
+      "defesa: token e SameSite"
+     ]
+    ],
+    [
+     "SSRF",
+     [
+      "quem pede: o servidor",
+      "usa a rede interna",
+      "dano: painel interno acessado",
+      "defesa: destinos permitidos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-csrf": "o caso da liberação de visitante: põe em risco as ações que o navegador de quem está logado consegue disparar",
+  "s-ssrf": "o caso da foto por link: põe em risco a rede que o seu servidor alcança quando busca um endereço"
+ },
+ "erros": [
+  "Achar que usar HTTPS resolve: o pedido forjado também viaja cifrado.",
+  "Conferir a origem só na porta de entrada e confiar em tudo que circula por dentro."
+ ],
+ "comecar": "Liste as ações que alteram dados usando cookie e as funções que buscam um endereço recebido de fora. A primeira lista precisa de proteção CSRF, a segunda de controle de destino.",
+ "desafio": {
+  "pergunta": "O condomínio passa a avisar um sistema do morador, chamando um endereço que ele cadastra. O aplicativo já usa token anti-CSRF e SameSite. Que risco novo aparece, e o que fazer?",
+  "resposta": "SSRF, porque o servidor chama um endereço escolhido de fora. Token e SameSite não ajudam. Recuse destinos internos, confira o IP e os redirecionamentos e restrinja a saída do servidor."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

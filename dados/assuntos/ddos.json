@@ -5,13 +5,50 @@
  "ordem": 1,
  "lugar": "É um tipo de negação de serviço, o que usa muitas máquinas.",
  "patente": 3,
- "motivo": "É a versão distribuída do ataque, tratada pelo provedor.",
- "frase": "Negação de serviço vinda de muitas origens ao mesmo tempo.",
+ "motivo": "Chega de muitas origens ao mesmo tempo, e o grosso do volume se contém no provedor, não no seu código.",
+ "padrao": true,
+ "frase": "DDoS é a negação de serviço distribuída: muitas máquinas enviam tráfego ao mesmo tempo para esgotar um serviço.",
  "explicacao": [
-  "No caso distribuído, o ataque vem de muitas origens ao mesmo tempo, o que torna o bloqueio por IP pouco eficaz.",
-  "As defesas incluem rate limiting, cache, WAF e CDN para absorver o tráfego, além de escalonamento elástico."
+  "A sigla vem de distributed denial of service. Como as origens são muitas, bloquear um IP quase não muda nada.",
+  "A defesa é em camadas. Uma CDN, rede de cópias perto do usuário, responde o que está em cache. Um WAF, filtro de pedidos web, e o limite de taxa seguram parte do resto.",
+  "Escalar ajuda, mas custa dinheiro e tem teto. Ataque que enche o próprio link só se contém antes dele, no provedor."
  ],
- "exemplo": "Um site que recebe milhões de requisições de muitas origens vê o CDN absorver a maior parte do tráfego, enquanto a origem continua respondendo.",
+ "exemplo": "Um site fictício de resultados recebe 100 mil pedidos por segundo. A CDN responde 95 mil do cache. Chegam 5 mil à origem, que aguenta 8 mil, e o site continua no ar.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quem responde os pedidos de cada segundo",
+   "unidade": " mil",
+   "max": 100,
+   "itens": [
+    [
+     "Chegam ao todo",
+     100
+    ],
+    [
+     "CDN responde",
+     95
+    ],
+    [
+     "Vão à origem",
+     5
+    ],
+    [
+     "Origem aguenta",
+     8
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. 100 menos 95 dá 5 mil, abaixo do teto de 8 mil."
+  }
+ ],
+ "erros": [
+  "Deixar o endereço da origem aberto, o que permite contornar a CDN.",
+  "Escalar sem teto de gasto e transformar o ataque em uma conta alta."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo site, os pedidos passam a buscar termos sempre diferentes, e a CDN responde só 50 dos 100 mil. A origem resiste?",
+  "resposta": "Não: 100 menos 50 deixa 50 mil para uma origem que aguenta 8 mil. Limite ou desafie as buscas no WAF antes da origem e, se preciso, desligue a busca para manter os resultados."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

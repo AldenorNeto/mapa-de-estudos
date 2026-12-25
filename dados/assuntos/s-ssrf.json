@@ -6,13 +6,22 @@
  "lugar": "Fica dentro de requisição forjada porque o pedido parte do servidor, e não do navegador, mas o princípio de pedido induzido é o mesmo.",
  "patente": 4,
  "motivo": "Preocupa em nuvem e em agentes que abrem links, mas é um caso específico.",
- "frase": "SSRF faz o servidor buscar endereços escolhidos pelo atacante, inclusive redes internas e metadados.",
+ "padrao": true,
+ "frase": "SSRF é quando alguém de fora escolhe o endereço que o seu servidor vai buscar, e ele alcança lugares da rede interna.",
  "explicacao": [
-  "Server-side request forgery acontece quando uma funcionalidade do servidor, como buscar uma imagem por URL, aceita um endereço controlado pelo atacante. O servidor faz a requisição com a própria rede, então alcança destinos que o atacante não alcançaria diretamente.",
-  "Os alvos típicos são IPs internos, painéis administrativos e o serviço de metadados da nuvem, como o endereço 169.254.169.254. Ao ler metadados, o atacante pode obter informações e credenciais do ambiente. Isso aparece como metadata leak e pivô interno.",
-  "As defesas são lista de domínios ou IPs permitidos, validação de URLs externas, bloqueio de faixas privadas RFC1918 e, na nuvem, regras de rede que bloqueiem o metadado. Validar só o texto não basta, porque redirecionamentos e resolução de DNS podem enganar a checagem."
+  "A sigla vem de server-side request forgery. A falha surge quando uma função, como baixar uma imagem por link, busca qualquer endereço que o usuário digitar.",
+  "Como o pedido sai de dentro, chega a painéis internos e ao serviço de metadados da nuvem, em 169.254.169.254, que pode entregar credenciais.",
+  "Prefira uma lista de destinos permitidos. Bloqueie também endereços privados, de loopback e de link local, onde fica o metadado. Confira o IP resolvido e cada redirecionamento, e restrinja a saída na rede."
  ],
- "exemplo": "Um recurso que baixa a miniatura de um link pode ser usado para buscar um endereço interno do servidor, o que uma lista de destinos permitidos impede.",
+ "exemplo": "Um mural fictício gera miniatura de links. Alguém informa um endereço interno no lugar de uma foto. Com a lista de destinos permitidos, o servidor nem faz o pedido.",
+ "erros": [
+  "Checar só o texto do link, que pode apontar por DNS ou redirecionamento para um IP interno.",
+  "Devolver ao usuário a resposta bruta ou o erro detalhado da busca."
+ ],
+ "desafio": {
+  "pergunta": "O mural precisa aceitar fotos de qualquer site, então a lista de destinos não serve. O que fazer?",
+  "resposta": "Baixe num serviço isolado, sem rota para a rede interna nem para o metadado. Recuse IPs não públicos, inclusive após redirecionamento, e conecte só no IP que foi conferido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

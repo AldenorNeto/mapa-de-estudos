@@ -6,12 +6,108 @@
  "lugar": "Decidir quantas instâncias existem é uma escolha de quem escreve o programa. Afeta a concorrência, mas não é um tipo dela.",
  "patente": 3,
  "motivo": "Erro aqui vaza dado entre usuários, porém é detalhe do framework.",
- "frase": "Quantas instâncias existem e quem as compartilha.",
+ "padrao": true,
+ "frase": "Escopo de um objeto é a regra que diz quantas instâncias dele existem, quanto tempo vivem e quem as compartilha.",
+ "problema": "Numa loja online, a Ana abre a página do pedido e vê o endereço do Bruno. O objeto que guarda o usuário atual foi criado uma vez só e serve todos os pedidos.",
  "explicacao": [
-  "Escopo define o ciclo de vida e a visibilidade de uma instância dentro do sistema. Em containers de injeção de dependência, os escopos mais comuns são transient, com uma instância nova a cada uso, scoped, com uma por requisição ou transação, e singleton, com uma única para a aplicação inteira.",
-  "O escopo afeta diretamente a concorrência. Quanto mais global, maior o risco, porque mais threads compartilham o mesmo estado. Por isso muitos sistemas preferem singletons sem estado, e deixam o estado mutável em objetos de escopo menor. Um pool de conexões costuma ser singleton, enquanto repositórios costumam ser scoped."
+  "Os escopos mais comuns são três. Transient cria uma instância nova a cada uso. Scoped cria uma por requisição ou transação. Singleton cria uma para a aplicação inteira.",
+  "Quanto mais amplo o escopo, mais pedidos mexem no mesmo estado. Por isso o singleton costuma não guardar nada que mude, e o que é de um usuário fica em escopo menor.",
+  "O escopo de um também afeta quem o usa. Em vários containers, um singleton que recebe um scoped segura aquela mesma instância para sempre. Alguns recusam essa montagem.",
+  "Na loja, o pool de conexões fica singleton, porque abrir conexão é caro. O repositório fica scoped, junto da requisição. Um DTO, o objeto que só carrega dados, é criado novo a cada uso, como um transient."
  ],
- "exemplo": "Um pool de conexões do banco é singleton, um repositório usado por uma requisição é scoped, e um DTO é transient.",
+ "exemplo": {
+  "cena": "A loja usa um container de injeção de dependência, a peça do framework que cria os objetos e os entrega a quem precisa. Cada objeto recebe um escopo.",
+  "passos": [
+   "O objeto UsuarioAtual foi registrado como singleton, uma instância para a loja inteira.",
+   "O pedido da Ana grava nele o nome e o endereço dela.",
+   "Antes de a página da Ana ser montada, o pedido do Bruno grava os dados dele no mesmo objeto.",
+   "A Ana recebe o endereço do Bruno. No teste, com um usuário só, tudo parecia certo.",
+   "A equipe muda o objeto para scoped. Cada pedido ganha o seu, e os dados param de se misturar."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Dois pedidos, quantas instâncias",
+   "colunas": [
+    [
+     "Transient",
+     [
+      "uma nova a cada uso",
+      "quem pede duas vezes recebe duas",
+      "exemplo: um DTO"
+     ]
+    ],
+    [
+     "Scoped",
+     [
+      "uma para a Ana, outra para o Bruno",
+      "vive até o fim do pedido",
+      "exemplo: o repositório"
+     ]
+    ],
+    [
+     "Singleton",
+     [
+      "a mesma para os dois",
+      "vive com a aplicação",
+      "exemplo: o pool de conexões"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "O que pode ser singleton",
+   "linhas": [
+    "Guarda dado de um usuário",
+    "Não guarda dado de usuário"
+   ],
+   "colunas": [
+    "Singleton",
+    "Scoped"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Vaza dado",
+      "Ana vê o Bruno"
+     ],
+     [
+      "certo",
+      "Isolado",
+      "um por pedido"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Bom se for caro criar",
+      "e seguro entre threads"
+     ],
+     [
+      "certo",
+      "Funciona",
+      "recria a cada pedido"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "single": "o escopo mais amplo: a instância única que todos compartilham, e onde o descuido custa mais"
+ },
+ "erros": [
+  "Guardar o usuário logado num objeto singleton.",
+  "Achar que scoped protege um singleton que ficou segurando o objeto.",
+  "Testar com um usuário só e concluir que não há vazamento."
+ ],
+ "comecar": "Liste os objetos registrados como singleton e, em cada um, procure campos que mudam depois de criado. Depois teste dois usuários diferentes ao mesmo tempo.",
+ "desafio": {
+  "pergunta": "A loja quer um cache da tabela de frete, igual para todos e caro de montar. Ele é atualizado de hora em hora. Que escopo você dá?",
+  "resposta": "Singleton: não é dado de um usuário e recriar a cada pedido desperdiça. Como muda de hora em hora, a troca da tabela precisa ser segura entre threads."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

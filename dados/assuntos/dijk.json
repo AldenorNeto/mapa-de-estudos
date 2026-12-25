@@ -6,12 +6,105 @@
  "lugar": "É um algoritmo de caminho mínimo, o que não usa estimativa.",
  "patente": 2,
  "motivo": "É a base do caminho mínimo com custos diferentes. Entendido ele, o A* é um passo a mais.",
- "frase": "Caminho mínimo que explora sempre o ponto mais barato de alcançar.",
+ "padrao": true,
+ "frase": "Dijkstra acha o caminho mais barato abrindo sempre o ponto de menor custo acumulado desde a origem.",
  "explicacao": [
-  "Dijkstra encontra o caminho de menor custo explorando sempre o nó com menor custo acumulado até ali. Funciona quando nenhum custo é negativo.",
-  "Ele faz o mesmo que o A*, mas sem heurística. É mais lento, mas é um bom ponto de partida para entender o conceito de custo de caminho."
+  "Ele anota o melhor custo conhecido de cada ponto. Abre o mais barato ainda não aberto e melhora a anotação dos vizinhos quando passar por ali sai mais em conta.",
+  "Sem custo negativo, um ponto aberto já tem o custo final. Ele não usa estimativa do que falta, por isso espalha a busca para todos os lados."
  ],
- "exemplo": "Em um mapa de cidades, ele calcula a menor distância da origem até cada cidade, das mais próximas às mais distantes.",
+ "exemplo": "Frete de O até D, em reais. D custa 13 por B. Depois C é aberto e o custo de D baixa para 10: de O a B, a A, a C, a D.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O custo de cada trecho",
+   "nos": [
+    [
+     "o",
+     "passo",
+     "Ponto O",
+     "Origem, custo 0. Aberto em 1º."
+    ],
+    [
+     "a",
+     "passo",
+     "Ponto A",
+     "Anotado com 4, baixa para 3 via B. Aberto em 3º."
+    ],
+    [
+     "b",
+     "passo",
+     "Ponto B",
+     "Custo 1. Aberto em 2º."
+    ],
+    [
+     "c",
+     "passo",
+     "Ponto C",
+     "Custo 8. Aberto em 4º."
+    ],
+    [
+     "d",
+     "fim",
+     "Ponto D",
+     "Anotado com 13, baixa para 10. Aberto em 5º."
+    ]
+   ],
+   "fileiras": [
+    [
+     "o"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "c",
+     "d"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "o",
+     "a",
+     "O trecho custa R$ 4."
+    ],
+    [
+     "o",
+     "b",
+     "O trecho custa R$ 1."
+    ],
+    [
+     "b",
+     "a",
+     "O trecho custa R$ 2."
+    ],
+    [
+     "a",
+     "c",
+     "O trecho custa R$ 5."
+    ],
+    [
+     "b",
+     "d",
+     "O trecho custa R$ 12."
+    ],
+    [
+     "c",
+     "d",
+     "O trecho custa R$ 2."
+    ]
+   ],
+   "nota": "Valores inventados. Os trechos valem nos dois sentidos."
+  }
+ ],
+ "erros": [
+  "Parar quando o destino é anotado pela primeira vez, e não quando ele é aberto.",
+  "Somar um valor fixo a todos os custos para tirar os negativos. Isso pune as rotas com mais trechos."
+ ],
+ "desafio": {
+  "pergunta": "Um trecho de mão única passa a pagar um bônus ao motorista, e o custo dele fica negativo. Dijkstra ainda serve?",
+  "resposta": "Não há garantia: um ponto já aberto pode ficar mais barato depois. Use Bellman-Ford, que aceita custo negativo, desde que não exista volta que sempre lucre."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

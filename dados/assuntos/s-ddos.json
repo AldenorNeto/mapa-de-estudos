@@ -5,13 +5,63 @@
  "ordem": 5,
  "lugar": "É um tipo de ataque, o que mira a disponibilidade.",
  "patente": 4,
- "motivo": "A defesa costuma ficar com o provedor.",
- "frase": "Ataque que derruba um serviço esgotando seus recursos.",
+ "motivo": "O excesso de volume costuma ficar com o provedor, mas o pedido caro que derruba o serviço é problema do seu código.",
+ "padrao": true,
+ "frase": "Negação de serviço é um ataque que esgota um recurso do sistema até que ele deixe de atender quem precisa.",
+ "problema": "Um sistema escolar fictício gera relatórios pesados. Qualquer pessoa logada pode pedir quantos quiser, e cada um ocupa um processo por minutos. Uma única máquina consegue parar as matrículas.",
  "explicacao": [
-  "Denial of service tenta tornar um serviço indisponível. O alvo é a disponibilidade, e não o sigilo ou a integridade dos dados. O ataque pode usar volume, como o excesso de tráfego, ou payloads pesados, que consomem processamento a cada requisição.",
-  "Os sinais típicos são picos de CPU e memória e queda de desempenho. Em sistemas críticos, a resiliência depende de isolar partes do sistema para que uma falha não derrube as outras."
+  "O alvo é a disponibilidade, não o sigilo nem a integridade dos dados. O recurso esgotado pode ser rede, CPU, memória, conexões ou processos de atendimento.",
+  "Há dois jeitos de esgotar: muito volume de pedidos baratos, ou poucos pedidos muito caros. No segundo, um gráfico de tráfego parece normal, e o sinal está no tempo de resposta e na CPU.",
+  "Contra o pedido caro, limite o tamanho, o tempo e a quantidade por usuário. Isole o trabalho pesado numa fila própria, para que a falha dele não leve o resto junto.",
+  "Quando o volume vem de muitas origens ao mesmo tempo, vira DDoS, e a contenção precisa começar antes do seu servidor, na CDN e no provedor."
  ],
- "exemplo": "Uma única máquina envia, sem parar, pedidos de relatório que levam minutos para calcular, e o servidor para de atender os outros.",
+ "exemplo": {
+  "cena": "O servidor tem 8 processos de atendimento, usados por matrículas e relatórios. Cada relatório anual leva 3 minutos.",
+  "passos": [
+   "Uma máquina pede 8 relatórios seguidos, e os 8 processos ficam ocupados por 3 minutos.",
+   "Antes de terminarem, ela pede de novo. A matrícula, que levava 1 segundo, fica na fila.",
+   "A CPU e a memória sobem, mas o número de pedidos por minuto continua pequeno.",
+   "A equipe passa os relatórios para uma fila com 2 processos próprios e aceita 1 por usuário. Sobram 6 para matrículas."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Dois jeitos de esgotar o sistema escolar",
+   "colunas": [
+    [
+     "Pelo volume",
+     [
+      "muitos pedidos baratos",
+      "enche rede e conexões",
+      "aparece no gráfico de tráfego",
+      "segura-se antes do servidor"
+     ]
+    ],
+    [
+     "Pelo custo",
+     [
+      "poucos relatórios pesados",
+      "prende processos e CPU",
+      "aparece no tempo de resposta",
+      "segura-se no código, com limites"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "ddos": "a versão com muitas origens, em que bloquear a máquina de onde vem já não resolve"
+ },
+ "erros": [
+  "Achar que só tráfego enorme derruba um serviço.",
+  "Deixar trabalho pesado disputar os mesmos processos das operações essenciais."
+ ],
+ "comecar": "Liste as operações mais caras e ponha em cada uma um limite de tamanho, de tempo e de pedidos simultâneos. Depois teste se o essencial continua respondendo com elas no máximo.",
+ "desafio": {
+  "pergunta": "Agora os relatórios vêm de 500 contas diferentes, uma cada, e a fila de 2 processos já está isolada. As matrículas param? O que ainda falta?",
+  "resposta": "Não param, porque têm 6 processos. Mas a fila de relatórios cresce: a 3 minutos e 2 por vez, 500 levam 750 minutos. Falta limitar o tamanho da fila e recusar o excesso."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

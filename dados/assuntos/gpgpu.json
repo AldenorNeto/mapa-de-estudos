@@ -6,12 +6,158 @@
  "lugar": "É um tipo de programação, em que o código roda em outro processador.",
  "patente": 3,
  "motivo": "É trabalho de especialista, abaixo das bibliotecas que você usaria.",
- "frase": "Escrever programas que rodam na GPU ou que a controlam.",
+ "padrao": true,
+ "frase": "Programar a GPU é escrever programas que rodam na placa de vídeo, ou que a controlam, para repetir a mesma operação em muitos dados.",
+ "problema": "Um editor de fotos clareia uma imagem de 4000 por 3000 pontos, um ponto por vez, na CPU. São 12 milhões de contas iguais, e o controle de brilho engasga a cada movimento.",
  "explicacao": [
-  "Usar a GPU envolve dois lados. Um é o programa que roda dentro dela, o shader. O outro é o código na CPU que prepara os dados e envia o trabalho por uma API, como o Vulkan.",
-  "Serve para desenhar e também para cálculo geral. Só compensa quando a mesma operação se repete sobre muitos dados."
+  "Usar a GPU envolve dois lados. Dentro dela roda o shader, o programa que trata um elemento. Na CPU fica o código que prepara os dados, envia o trabalho por uma API e recolhe o resultado.",
+  "A GPU ganha quando há muitos elementos e a mesma operação, porque roda muitos ao mesmo tempo. Quando um passo espera o anterior, ou há pouco dado, a vantagem some.",
+  "A conta inclui a viagem: no exemplo, 16 dos 19 ms são cópia. Se a foto fosse direto para a tela, a volta para a CPU poderia ser evitada.",
+  "A mesma ideia serve para desenhar e para cálculo geral, como somar matrizes enormes elemento a elemento."
  ],
- "exemplo": "Somar matrizes gigantes elemento a elemento fica rápido na GPU, porque todas as somas são independentes.",
+ "exemplo": {
+  "cena": "O time quer que o brilho responda na hora. A conta de cada ponto é a mesma e não depende dos vizinhos. Os tempos são inventados para o exemplo.",
+  "passos": [
+   "Na CPU, clarear a foto leva 120 milissegundos.",
+   "O time escreve um shader que clareia um ponto. A GPU roda muitas instâncias dele ao mesmo tempo.",
+   "A CPU copia a foto para a placa em 8 ms, a GPU calcula em 3 ms e a volta leva mais 8 ms. São 19 ms.",
+   "Num ícone de 64 por 64 pontos, a CPU resolve em menos de 1 ms. A ida à GPU gasta mais que isso, então fica na CPU."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho da foto",
+   "nos": [
+    [
+     "cpu",
+     "passo",
+     "Programa na CPU",
+     "Prepara a foto, pede o trabalho e recolhe o resultado."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Leva os pedidos da CPU para a GPU, como o Vulkan."
+    ],
+    [
+     "mem",
+     "dado",
+     "Memória",
+     "Memória da placa, onde a foto fica durante a conta."
+    ],
+    [
+     "gpu",
+     "passo",
+     "Shader na GPU",
+     "Clareia um ponto por instância, muitas ao mesmo tempo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cpu"
+    ],
+    [
+     "api",
+     "mem"
+    ],
+    [
+     "gpu"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cpu",
+     "mem",
+     "Copia os 12 milhões de pontos da foto."
+    ],
+    [
+     "cpu",
+     "api",
+     "Pede para rodar o shader de brilho."
+    ],
+    [
+     "api",
+     "gpu",
+     "Entrega o trabalho pela fila de comandos."
+    ],
+    [
+     "mem",
+     "gpu",
+     "Cada instância lê o seu ponto.",
+     "dado"
+    ],
+    [
+     "gpu",
+     "mem",
+     "Grava o ponto já claro."
+    ],
+    [
+     "mem",
+     "cpu",
+     "Devolve a foto pronta.",
+     "dado"
+    ]
+   ],
+   "nota": "Desenho simplificado: as cópias também são pedidas pela API."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Quando a GPU compensa",
+   "linhas": [
+    "Contas independentes",
+    "Cada conta espera a anterior"
+   ],
+   "colunas": [
+    "Muitos dados",
+    "Poucos dados"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "GPU",
+      "brilho na foto grande"
+     ],
+     [
+      "erro",
+      "CPU",
+      "o ícone: a viagem custa mais"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "CPU, em geral",
+      "a fila não se paraleliza"
+     ],
+     [
+      "erro",
+      "CPU",
+      "nada a ganhar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-shader": "o programa que de fato roda na placa e clareia cada ponto da foto",
+  "w-comp": "o uso da placa só para contas, como o brilho quando a foto não é desenhada",
+  "vulkan": "a API de controle detalhado, para quem precisa decidir memória, filas e sincronização",
+  "g-apis": "as outras portas de entrada, escolhidas conforme a plataforma e a tarefa",
+  "g-perf": "como achar o erro dentro da placa e ver onde o tempo do quadro foi gasto"
+ },
+ "erros": [
+  "Achar que a GPU acelera qualquer código. Sem trabalho paralelo, ela não ajuda.",
+  "Medir só a conta na GPU e esquecer o tempo de copiar os dados.",
+  "Escrever shader para algo que uma biblioteca pronta já faz."
+ ],
+ "comecar": "Meça o tempo na CPU e conte quantos itens recebem a mesma conta sem depender uns dos outros. Se forem muitos, teste uma biblioteca pronta antes de escrever shader, medindo também a cópia.",
+ "desafio": {
+  "pergunta": "O editor ganha um filtro em que cada ponto usa o resultado já filtrado do ponto à esquerda. Vai para a GPU como o brilho?",
+  "resposta": "Não do mesmo jeito. Cada ponto da linha espera o anterior. Dá para estudar tratar as linhas em paralelo ou mudar o algoritmo, e comparar com a CPU antes."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

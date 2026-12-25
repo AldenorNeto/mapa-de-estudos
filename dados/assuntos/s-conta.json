@@ -6,13 +6,76 @@
  "lugar": "Fica dentro de ataques porque é o resultado de várias falhas de autenticação, e costuma ser o objetivo final de golpes.",
  "patente": 3,
  "motivo": "É consequência de outras falhas. A defesa principal é MFA.",
- "frase": "Tomada de conta é o controle indevido de uma conta por credencial ou sessão roubada.",
+ "padrao": true,
+ "frase": "Tomada de conta é quando outra pessoa passa a controlar uma conta, usando uma senha ou uma sessão que não é dela.",
+ "problema": "Uma pessoa usa a mesma senha numa loja pequena e no e-mail. A loja sofre um vazamento. Quem tiver a lista testa o par no e-mail e, se entrar, pede a redefinição das outras senhas.",
  "explicacao": [
-  "Em inglês, account takeover. O atacante passa a agir como se fosse o titular, seja por senha fraca, token previsível, sessão sem expiração ou força bruta. Com a conta em mãos, ele pode alterar dados, mudar a senha e escalar privilégios.",
-  "O tema é tratado como falha de autenticação e de sessão, com indicadores como logins suspeitos, tokens reutilizados e falhas repetidas. A defesa combina MFA, rate limiting, expiração curta e refresh seguro, além de regenerar a sessão após o login.",
-  "Uma consequência importante é que a conta vale mais que a senha isolada: o acesso ao e-mail costuma permitir recuperar outras contas. Por isso o e-mail principal deve ter as proteções mais fortes, com senhas exclusivas e passkeys."
+  "A conta pode ser tomada por dois bens diferentes: a credencial, que serve para entrar, ou a sessão, que prova que alguém já entrou. Senha repetida ou fraca entrega o primeiro. Token previsível ou sessão sem prazo entrega o segundo.",
+  "Contra a credencial, ajudam senha exclusiva, MFA, que é exigir um segundo fator, e passkey, que resiste a páginas falsas. O serviço limita tentativas e avisa sobre login incomum.",
+  "A sessão pede outra defesa, porque o segundo fator já foi cumprido quando ela nasceu. O servidor troca o identificador no login, faz a sessão vencer e permite encerrar todas.",
+  "O e-mail vem primeiro porque recupera as demais contas. Quem o controla não precisa descobrir a senha de cada serviço."
  ],
- "exemplo": "Alguém obtém a senha de um serviço em um vazamento público e tenta a mesma combinação em outros sites; sem MFA, a conta é tomada.",
+ "exemplo": {
+  "cena": "Um vazamento expõe o e-mail e a senha de um cliente de uma loja fictícia. A mesma senha abre a caixa de e-mail dele, que recupera banco e redes sociais.",
+  "passos": [
+   "Programas testam automaticamente os pares vazados em outros serviços, técnica chamada de credential stuffing.",
+   "O e-mail aceita a senha repetida e não pede segundo fator. A conta é tomada.",
+   "Quem entrou troca a senha e o telefone de recuperação e pede redefinição nos outros serviços.",
+   "O dono recupera o e-mail, encerra todas as sessões, cria senhas exclusivas, liga passkey e revisa os dados de recuperação."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "A senha da loja vazou: o que acontece",
+   "linhas": [
+    "Senha repetida no e-mail",
+    "Senha só da loja"
+   ],
+   "colunas": [
+    "Sem MFA",
+    "Com MFA"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "E-mail e loja caem",
+      "e dele, as outras contas"
+     ],
+     [
+      "certo",
+      "Senha não basta",
+      "troque as duas mesmo assim"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Só a loja cai",
+      "o e-mail fica de fora"
+     ],
+     [
+      "certo",
+      "Senha não basta",
+      "troque a da loja"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-fix": "o caminho pela sessão: o identificador conhecido antes do login continua valendo depois dele"
+ },
+ "erros": [
+  "Achar que senha longa protege mesmo repetida em vários sites.",
+  "Trocar só a senha depois do incidente e deixar sessões e dados de recuperação como estavam."
+ ],
+ "comecar": "Proteja primeiro o e-mail principal com senha exclusiva e passkey ou outro segundo fator. No sistema que você mantém, limite tentativas de login e permita encerrar todas as sessões.",
+ "desafio": {
+  "pergunta": "O dono do e-mail já tinha MFA, mas alguém obteve o cookie de uma sessão aberta. Trocar a senha basta?",
+  "resposta": "Não necessariamente, porque a sessão aberta já passou pelo segundo fator. Encerre todas as sessões, depois revise recuperação e encaminhamentos, e descubra como o cookie saiu."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

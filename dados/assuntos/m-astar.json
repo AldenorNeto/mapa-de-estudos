@@ -6,12 +6,39 @@
  "lugar": "É um algoritmo de caminho mínimo. Usa uma estimativa da distância que falta para procurar na direção certa.",
  "patente": 2,
  "motivo": "Acrescenta ao Dijkstra um palpite da distância que falta. Quem mais usa são jogos e robôs.",
- "frase": "Caminho mínimo guiado por uma estimativa da distância que falta.",
+ "padrao": true,
+ "frase": "A* acha o caminho mais barato entre dois pontos usando um palpite da distância que ainda falta.",
  "explicacao": [
-  "A* encontra o caminho mais curto entre dois pontos em um grafo. Ele soma o custo já percorrido com uma estimativa, a heurística, da distância restante até o destino, e sempre expande primeiro o nó de menor soma.",
-  "Dijkstra faz o mesmo sem heurística, explorando por custo acumulado. É mais lento, mas é um bom ponto de partida para entender o conceito de custo de caminho. Quase todo jogo com IA usa alguma variante do A*."
+  "Para cada ponto, soma o custo já percorrido com a heurística, a estimativa até o destino. Abre sempre o de menor soma. Sem a heurística, ele vira o Dijkstra.",
+  "O caminho continua o mais curto se a estimativa nunca passa do custo real e não cai mais que o custo de cada passo. Quanto mais justa, menos pontos ele abre."
  ],
- "exemplo": "Um personagem que se move em uma grade de passos ortogonais usa a distância de Manhattan como heurística para chegar mais rápido à saída.",
+ "exemplo": "Grade 10 por 10, passos retos, parede de 3 casas. O personagem está a 5 colunas da saída e o caminho tem 9 passos. A estimativa é a distância de Manhattan: colunas mais linhas que faltam.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Casas abertas até chegar à saída",
+   "unidade": " casas",
+   "itens": [
+    [
+     "A* com Manhattan",
+     16
+    ],
+    [
+     "Dijkstra",
+     80
+    ]
+   ],
+   "nota": "Grade inventada, contada por script. Empates mudam um pouco a contagem. No empate, o A* abriu a casa de menor estimativa."
+  }
+ ],
+ "erros": [
+  "Usar uma estimativa que exagera e ainda esperar o caminho mais curto.",
+  "Achar que o A* sempre ganha. Com palpite zero ou muito fraco, abre quase o mesmo que o Dijkstra."
+ ],
+ "desafio": {
+  "pergunta": "O jogo passa a permitir passo na diagonal, com o mesmo custo 1 do passo reto. A distância de Manhattan ainda serve?",
+  "resposta": "Não para garantir o mais curto: ela conta 2 onde uma diagonal custa 1, então exagera. Use o maior entre a diferença de colunas e a de linhas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

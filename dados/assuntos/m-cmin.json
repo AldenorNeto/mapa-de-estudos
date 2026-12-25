@@ -6,12 +6,154 @@
  "lugar": "É um problema clássico em grafos, com algoritmos próprios.",
  "patente": 2,
  "motivo": "Achar a rota mais barata é problema de mapas e redes, com serviço pronto para isso.",
- "frase": "Encontrar a rota de menor custo entre dois pontos.",
+ "padrao": true,
+ "frase": "Caminho mínimo é sair de um ponto de um grafo e chegar a outro somando o menor custo possível nas ligações.",
+ "problema": "Um aplicativo de mapas manda o motorista pela avenida porque ela tem menos trechos. A viagem leva 30 minutos, e havia uma rota de 18.",
  "explicacao": [
-  "O problema é sair de um nó e chegar a outro gastando o mínimo, somando o custo das arestas do caminho.",
-  "Dijkstra explora por custo acumulado. O A* acrescenta uma estimativa da distância que falta, a heurística, para procurar na direção certa."
+  "O que se minimiza é a soma dos custos, e não o número de ligações. Custo pode ser tempo, distância ou dinheiro, e a escolha muda a rota.",
+  "Dijkstra resolve isso abrindo sempre o ponto de menor custo acumulado, desde que não haja custo negativo.",
+  "O A* faz o mesmo com uma estimativa do que falta. Ela puxa a busca na direção do destino e, se nunca exagerar e for coerente entre vizinhos, mantém a resposta certa.",
+  "Se todas as ligações custam igual, uma busca em largura basta."
  ],
- "exemplo": "Um aplicativo de mapas escolhe a rota com menor tempo total, e não a com menos ruas.",
+ "exemplo": {
+  "cena": "As esquinas são nós, as ruas são ligações e o custo de cada uma é o tempo em minutos. O motorista vai de casa ao trabalho.",
+  "passos": [
+   "Pela avenida são 2 trechos: 15 mais 15, total de 30 minutos.",
+   "Pela praça e pela ponte são 3 trechos: 5 mais 6 mais 7, total de 18.",
+   "Dijkstra abre os pontos do mais barato ao mais caro e até visita o parque, que fica no sentido contrário.",
+   "O A* soma um palpite do tempo que falta, pela linha reta, e deixa o parque e a avenida sem abrir.",
+   "Os dois respondem com a mesma rota de 18 minutos."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "De casa ao trabalho",
+   "nos": [
+    [
+     "parque",
+     "passo",
+     "Parque",
+     "Fica a 4 minutos, no sentido contrário ao trabalho."
+    ],
+    [
+     "casa",
+     "pessoa",
+     "Casa",
+     "Onde a viagem começa."
+    ],
+    [
+     "av",
+     "passo",
+     "Avenida",
+     "Menos trechos, mas lenta."
+    ],
+    [
+     "praca",
+     "passo",
+     "Praça",
+     "Primeiro ponto da rota rápida."
+    ],
+    [
+     "trab",
+     "fim",
+     "Trabalho",
+     "Onde a viagem termina."
+    ],
+    [
+     "ponte",
+     "passo",
+     "Ponte",
+     "Segundo ponto da rota rápida."
+    ]
+   ],
+   "fileiras": [
+    [
+     "parque",
+     "casa"
+    ],
+    [
+     "av",
+     "praca"
+    ],
+    [
+     "trab",
+     "ponte"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "casa",
+     "praca",
+     "O trecho leva 5 minutos."
+    ],
+    [
+     "praca",
+     "ponte",
+     "O trecho leva 6 minutos."
+    ],
+    [
+     "ponte",
+     "trab",
+     "O trecho leva 7 minutos."
+    ],
+    [
+     "casa",
+     "av",
+     "O trecho leva 15 minutos.",
+     "dado"
+    ],
+    [
+     "av",
+     "trab",
+     "O trecho leva 15 minutos.",
+     "dado"
+    ],
+    [
+     "casa",
+     "parque",
+     "O trecho leva 4 minutos.",
+     "dado"
+    ]
+   ],
+   "nota": "Tempos inventados."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada um abre até o trabalho",
+   "colunas": [
+    [
+     "Dijkstra: 6 pontos",
+     [
+      "casa, parque, praça",
+      "ponte, avenida, trabalho"
+     ]
+    ],
+    [
+     "A*: 4 pontos",
+     [
+      "casa, praça",
+      "ponte, trabalho"
+     ]
+    ]
+   ],
+   "nota": "Palpites usados, em minutos: casa 14, praça 11, ponte 6, avenida 12, parque 18."
+  }
+ ],
+ "partes": {
+  "dijk": "a solução de base, que abre os pontos por custo e serve quando não há palpite do destino",
+  "m-astar": "a solução com palpite, que poupa trabalho quando se sabe para que lado fica o destino"
+ },
+ "erros": [
+  "Contar trechos quando o que importa é tempo.",
+  "Usar Dijkstra ou A* com custo negativo sem conferir as condições.",
+  "Exagerar no palpite do A* e continuar prometendo a rota mais rápida."
+ ],
+ "comecar": "Escreva o que é um nó, o que é uma ligação e qual número será somado. Depois use a função de rota de uma biblioteca e confira um trajeto pequeno à mão.",
+ "desafio": {
+  "pergunta": "Um motorista pede a rota com menos ruas, sem se importar com o tempo. O que muda no programa e qual rota sai?",
+  "resposta": "Cada ligação passa a custar 1, e uma busca em largura basta. Sai casa, avenida, trabalho: 2 trechos, mesmo levando 30 minutos."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

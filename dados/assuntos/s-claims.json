@@ -6,13 +6,22 @@
  "lugar": "Claims são os dados que vão dentro do JWT. A autorização apenas lê esses dados.",
  "patente": 3,
  "motivo": "São os dados que o token carrega, como o papel da pessoa. O cuidado é validar antes de confiar.",
- "frase": "Claims são dados de contexto dentro do token, como departamento e região, usados para decidir.",
+ "padrao": true,
+ "frase": "Claims são as afirmações que um token carrega sobre quem pede, como departamento e região, e que a API usa para decidir.",
  "explicacao": [
-  "Claim é uma afirmação sobre o usuário ou a sessão, dentro de um token. A claim sub identifica o usuário, e outras carregam permissões, regiões, departamentos ou limites, como o número máximo de linhas exportadas. Elas transportam o contexto que a autorização precisa sem uma consulta extra.",
-  "Como os dados são assinados pelo emissor, as claims valem enquanto o token for válido. Se a informação mudar depois da emissão, o token antigo continua com o valor antigo até expirar, por isso o prazo curto importa.",
-  "Na prática, claims devem ser usadas como entrada da política, e não como única verdade. O backend deve validar a assinatura e os escopos antes de aceitar qualquer claim."
+  "Cada claim é um par de nome e valor. A claim sub identifica a pessoa, exp marca quando o token vence, e outras levam departamento, região ou o máximo de linhas exportadas.",
+  "Elas poupam uma consulta, mas são uma foto do momento da emissão. Se o dado mudar depois, o token antigo continua com o valor antigo até vencer.",
+  "A API só lê uma claim depois de validar o token, e trata o valor como entrada da regra de acesso. Num token apenas assinado, quem o tem consegue ler tudo, então claim não guarda segredo."
  ],
- "exemplo": "Uma claim com data_access igual a finance e sales, junto com region igual a br-southeast, limita o usuário àquele conjunto de relatórios.",
+ "exemplo": "Um token traz data_access com finance e sales, e region com br-southeast. Um pedido de relatório financeiro do sudeste passa. O mesmo pedido para br-south é negado.",
+ "erros": [
+  "Guardar senha ou outro segredo em claim, achando que a assinatura esconde o conteúdo.",
+  "Aceitar a claim sem validar a assinatura, o emissor, o destinatário e a validade."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa do relatório financeiro mudou de departamento agora, e o token dela ainda vale 20 minutos. O que fazer se o acesso precisa cair já?",
+  "resposta": "Não basta confiar na claim. Revogue o token ou consulte o departamento atual nesse pedido sensível. Se 20 minutos de atraso forem aceitáveis, deixe vencer."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

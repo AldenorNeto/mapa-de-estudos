@@ -6,12 +6,127 @@
  "lugar": "É um tipo de percurso, o que vai fundo antes de olhar para os lados.",
  "patente": 2,
  "motivo": "Vai até o fim de um ramo antes de voltar, bom para explorar tudo. A recursão já dá a ideia.",
- "frase": "Busca em profundidade: segue um ramo até o fim antes de voltar.",
+ "padrao": true,
+ "frase": "Busca em profundidade (DFS) segue um ramo do grafo até o fim antes de voltar e tentar o próximo.",
  "explicacao": [
-  "DFS, busca em profundidade, segue um ramo até o fim antes de voltar e tentar o próximo.",
-  "É simples e serve para labirintos e exploração de mapas, mas o primeiro caminho encontrado pode não ser o mais curto."
+  "A cada ponto, ela entra no primeiro vizinho ainda não visitado. Sem vizinho novo, volta um passo. Recursão ou uma pilha guardam o caminho de volta.",
+  "É simples e boa para explorar tudo, como num labirinto. Mas o primeiro caminho que ela acha pode não ser o mais curto."
  ],
- "exemplo": "Num labirinto, a DFS acha uma saída, não necessariamente a mais curta.",
+ "exemplo": "No labirinto, a DFS tenta a sala A primeiro, bate num beco, volta e sai por D. O caminho tem 4 passagens, embora por B bastassem 2.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O ramo de A vem primeiro",
+   "nos": [
+    [
+     "e",
+     "passo",
+     "Entrada",
+     "Onde a busca começa. Tenta A antes de B."
+    ],
+    [
+     "a",
+     "passo",
+     "Sala A",
+     "Primeiro ramo escolhido."
+    ],
+    [
+     "b",
+     "passo",
+     "Sala B",
+     "Atalho que a busca deixa para depois."
+    ],
+    [
+     "c",
+     "decisao",
+     "Sala C",
+     "Tem duas saídas: o beco e a sala D."
+    ],
+    [
+     "s",
+     "fim",
+     "Saída",
+     "O objetivo da busca."
+    ],
+    [
+     "x",
+     "passo",
+     "Beco",
+     "Sem passagem adiante: a busca volta."
+    ],
+    [
+     "d",
+     "passo",
+     "Sala D",
+     "Liga C à saída."
+    ]
+   ],
+   "fileiras": [
+    [
+     "e"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "c",
+     "s"
+    ],
+    [
+     "x",
+     "d"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "e",
+     "a",
+     "Passo 1: entra em A."
+    ],
+    [
+     "a",
+     "c",
+     "Passo 2: segue para C."
+    ],
+    [
+     "c",
+     "x",
+     "Passo 3: beco, volta para C."
+    ],
+    [
+     "c",
+     "d",
+     "Passo 4: tenta D."
+    ],
+    [
+     "d",
+     "s",
+     "Passo 5: achou a saída."
+    ],
+    [
+     "e",
+     "b",
+     "Passagem que a busca não chegou a usar.",
+     "dado"
+    ],
+    [
+     "b",
+     "s",
+     "Por aqui seriam só 2 passagens.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esquecer de marcar os visitados e rodar em círculo.",
+  "Usar recursão num grafo muito fundo e estourar a pilha."
+ ],
+ "desafio": {
+  "pergunta": "O jogo passa a mostrar ao jogador a rota com menos passagens até a saída. Basta mudar a ordem para tentar B antes de A?",
+  "resposta": "Não. Funciona neste desenho, mas outro labirinto quebra a ordem escolhida. Com passagens de mesmo custo, use BFS, que garante o caminho com menos passos."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [
