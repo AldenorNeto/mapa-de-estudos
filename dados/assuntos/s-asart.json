@@ -6,13 +6,13 @@
  "lugar": "É a parte da verificação que prova quem publicou.",
  "patente": 3,
  "motivo": "Prova que o pacote saiu do seu build. O pipeline assina, e o cuidado fica na chave.",
- "frase": "Assinatura de artifact prova a origem do build, verificada com a chave pública.",
+ "frase": "Assinatura de artifact é uma marca feita com uma chave que prova quem publicou um pacote e que ele não mudou desde então.",
  "explicacao": [
-  "O processo segue a lógica de qualquer assinatura digital: calcula-se o hash do artifact, assina-se esse hash com a chave privada e gera-se um arquivo de assinatura. Na verificação, o receptor confere o artifact e a assinatura com a chave pública, e o resultado é autêntico ou inválido.",
-  "A chave privada fica no ambiente de build e a pública é distribuída. Ferramentas como o Cosign fazem essa assinatura para contêineres, e o Sigstore oferece a infraestrutura pública de apoio.",
-  "A assinatura só vale se a chave privada for protegida e se a chave pública for confiável, por isso o tema se liga a HSM, TPM e PKI. Sem essa confiança, um atacante pode assinar algo com uma chave própria e parecer legítimo."
+  "O pipeline calcula o hash do artifact, um resumo do conteúdo, e assina esse resumo com a chave privada. No deploy, a chave pública confere a assinatura.",
+  "Ferramentas como o Cosign assinam imagens de container. O Sigstore também permite assinar sem guardar chave fixa: o certificado dura pouco, identifica o pipeline e o uso fica num registro público.",
+  "A regra de conferência precisa dizer de quem a assinatura tem que ser. Qualquer pessoa consegue assinar com a própria chave. E a chave privada precisa de proteção, por exemplo num HSM, um cofre em hardware."
  ],
- "exemplo": "Um artifact de release é assinado no pipeline; ao implantar, o ambiente verifica a assinatura e recusa qualquer imagem sem ela.",
+ "exemplo": "O pipeline da API de pedidos gera a imagem, assina o digest (o hash da imagem) e publica. O ambiente de produção só aceita a imagem se a assinatura conferir com a chave pública do pipeline.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Achar que assinado significa sem falhas. A assinatura diz a origem, não a qualidade do código.",
+  "Assinar pela tag, que pode passar a apontar para outra imagem, em vez do digest."
+ ],
+ "desafio": {
+  "pergunta": "A regra de produção está como \"aceitar qualquer imagem assinada\". Um atacante envia ao registry uma imagem alterada e assina com a chave dele. O que mudar?",
+  "resposta": "A regra deve exigir a chave, ou a identidade, do seu pipeline. A do atacante, assinada por outra pessoa, passa a ser recusada."
+ },
+ "padrao": true
 }

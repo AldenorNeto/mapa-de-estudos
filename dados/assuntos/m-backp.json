@@ -6,18 +6,60 @@
  "lugar": "É a etapa do treinamento que descobre a culpa de cada peso no erro. A regra da cadeia é a matemática por trás.",
  "patente": 5,
  "motivo": "Explica como a rede aprende. As bibliotecas fazem a conta.",
- "frase": "Método que propaga o erro de uma rede neural de volta até cada peso.",
+ "frase": "Backpropagation é o cálculo que leva o erro da saída de volta até cada peso e diz quanto cada um contribuiu para ele.",
  "explicacao": [
-  "Backpropagation calcula quanto o erro E muda quando cada peso theta muda. Para um caminho theta, y, E, a regra da cadeia dá dE/dtheta = (dE/dy) * (dy/dtheta). Se vários nós dependem do peso, somam-se as contribuições de cada caminho.",
-  "O método percorre a rede de trás para frente, reaproveitando derivadas já calculadas. Cada camada multiplica o sinal que recebe pela derivada local, e assim o gradiente chega a todos os pesos em uma única passada.",
-  "Com esse gradiente, o otimizador ajusta os pesos na direção que reduz o erro."
+  "A rede primeiro calcula a saída, da entrada para o fim. Depois percorre o caminho ao contrário, perguntando quanto o erro muda se cada valor mudar um pouco.",
+  "A conta usa a regra da cadeia: multiplica as taxas de mudança de cada trecho. Se um peso afeta o erro por vários caminhos, somam-se as contribuições.",
+  "Como as taxas já calculadas são reaproveitadas, uma única volta entrega o gradiente de todos os pesos. Quem muda os pesos é o otimizador."
  ],
- "exemplo": "Com y = 3 * theta e E = y^2, em theta = 1 temos y = 3 e dE/dtheta = 2y * 3 = 18.",
+ "exemplo": "Peso theta vale 1, saída y é 3 vezes theta e erro E é y ao quadrado. Na ida, y é 3 e E é 9. Na volta, dE/dy é 6 e dy/dtheta é 3, então dE/dtheta é 18.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    18
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Ida calcula, volta distribui o erro",
+   "passos": [
+    [
+     "dado",
+     "Peso theta = 1",
+     ""
+    ],
+    [
+     "passo",
+     "Ida: y = 3 × 1 = 3",
+     ""
+    ],
+    [
+     "passo",
+     "Ida: E = 3² = 9",
+     ""
+    ],
+    [
+     "passo",
+     "Volta: dE/dy = 2 × 3 = 6",
+     ""
+    ],
+    [
+     "fim",
+     "dE/dtheta = 6 × 3 = 18",
+     "multiplica pela taxa do trecho anterior"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que backpropagation atualiza os pesos. Ele só calcula o gradiente.",
+  "Contar só um caminho quando o peso afeta o erro por vários. As contribuições se somam."
+ ],
+ "desafio": {
+  "pergunta": "Com o gradiente 18, o otimizador faz theta menos 0,01 vezes o gradiente. O erro cai? Quanto?",
+  "resposta": "Cai. Theta vai para 0,82, y vira 2,46 e E passa de 9 para cerca de 6,05."
+ },
+ "padrao": true
 }

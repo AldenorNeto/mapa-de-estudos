@@ -6,12 +6,12 @@
  "lugar": "É a primeira etapa do encoder: cada entidade vira um vetor.",
  "patente": 6,
  "motivo": "Representar bem cada entidade muda o que o modelo consegue aprender. É mais específico que a atenção.",
- "frase": "Vetor denso que representa os atributos de uma entidade, com MLP compartilhado e codificação posicional.",
+ "frase": "Embedding de entidade é a lista de números, de tamanho fixo, que resume os atributos de uma coisa da cena para a rede.",
  "explicacao": [
-  "O embedding transforma os atributos brutos de uma entidade, como posição, velocidade e tipo, em um vetor de dimensão D. Atributos categóricos passam por uma tabela de lookup, e os numéricos são normalizados e passam por um MLP de duas camadas.",
-  "A posição pode entrar como codificação relativa, a diferença entre as posições de duas entidades, o que costuma ser mais útil para relações geométricas. O vetor final costuma ter entre 64 e 256 dimensões, conforme o domínio, e é concatenado com os demais atributos."
+  "Os atributos chegam em formatos diferentes. Um tipo, como soldado ou tanque, busca sua linha numa tabela de vetores aprendida. Números, como posição e velocidade, são postos na mesma escala e passam por um MLP, uma pequena rede densa, de duas camadas.",
+  "As partes são concatenadas, ou seja, postas lado a lado. Todas as entidades usam a mesma rede e a mesma tabela. A posição costuma entrar relativa ao agente, a diferença entre as duas, porque é isso que importa numa decisão geométrica."
  ],
- "exemplo": "Um inimigo do tipo soldado a 3 metros do agente vira um vetor de 128 números, em que a posição relativa ocupa uma parte fixa.",
+ "exemplo": "O agente está em (10, 5) e um soldado inimigo em (13, 5). A posição relativa é (3, 0). O tipo vira 16 números e o MLP transforma posição e velocidade em 112: juntos, 128 números. Tamanhos inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +19,42 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da ficha do soldado ao vetor",
+   "passos": [
+    [
+     "dado",
+     "Ficha do soldado",
+     "tipo, posição relativa e velocidade"
+    ],
+    [
+     "passo",
+     "Tipo vai à tabela",
+     "sai com 16 números"
+    ],
+    [
+     "passo",
+     "Números passam pelo MLP",
+     "saem com 112 números"
+    ],
+    [
+     "fim",
+     "Vetor da entidade",
+     "16 + 112 = 128 números"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar o código do tipo como quantidade. O tipo 3 não vale três vezes o tipo 1.",
+  "Deixar uma posição em centenas ao lado de valores entre 0 e 1 sem normalizar."
+ ],
+ "desafio": {
+  "pergunta": "O agente e o soldado andam juntos 20 unidades para a direita. O que muda no vetor, com posição relativa e com posição absoluta?",
+  "resposta": "Com a relativa, a diferença segue (3, 0) e o vetor não muda. Com a absoluta, os números mudam, e a rede precisaria aprender que a situação é a mesma."
+ },
+ "padrao": true
 }

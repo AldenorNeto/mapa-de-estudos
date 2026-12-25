@@ -6,18 +6,87 @@
  "lugar": "É a parte da segurança que protege o conteúdo por meio de matemática, e não de regras de acesso.",
  "patente": 6,
  "motivo": "Precisa ser bem usada, não inventada. Basta saber escolher e reconhecer mau uso.",
- "frase": "Criptografia transforma dados em formato ilegível sem a chave correta, protegendo sigilo e integridade.",
+ "frase": "Criptografia é o uso de matemática e chaves para esconder dados, detectar alterações e provar quem enviou.",
  "explicacao": [
-  "Criptografia é a parte da criptologia que cifra mensagens para que só quem tem a chave consiga ler o conteúdo. Ela cuida de três propriedades: confidencialidade, que impede a leitura por terceiros; integridade, que detecta alteração; e autenticidade, que confirma quem enviou.",
-  "A área se divide em criptografia simétrica, que usa a mesma chave para cifrar e decifrar, e assimétrica, que usa um par de chaves pública e privada. Também existem funções de hash, que não são reversíveis, e esquemas híbridos, que combinam as outras técnicas.",
-  "A consequência prática é que a segurança depende da chave e do uso correto, não do segredo do algoritmo. Algoritmo conhecido e bem testado é preferível a algoritmo caseiro."
+  "São três garantias diferentes. Confidencialidade impede a leitura por terceiros, integridade detecta alteração e autenticidade confirma quem enviou. Cifrar não dá as três sozinho, por isso cada necessidade da clínica pediu uma técnica.",
+  "A simétrica usa a mesma chave para cifrar e decifrar. A assimétrica usa um par, pública e privada. O hash gera um resumo que não volta ao original, e o esquema híbrido combina as famílias.",
+  "A segurança depende do uso correto e, quando há chave, de protegê-la, não de esconder o algoritmo. Algoritmo público e bem testado é melhor que um caseiro. Chave guardada ao lado do dado cifrado não protege quase nada."
  ],
- "exemplo": "Bob cifra a mensagem com a chave pública de Alice, e somente a chave privada dela consegue abrir o conteúdo.",
+ "exemplo": {
+  "cena": "Uma clínica revê seu sistema. Ele guarda exames, envia resultados a um laboratório parceiro, confere senhas e emite laudos. Cada necessidade pede uma técnica. Caso inventado.",
+  "passos": [
+   "Exames no disco: o próprio sistema grava e lê. Vai cifra simétrica, como AES-GCM.",
+   "Envio ao laboratório: não há segredo em comum. O TLS combina chaves pública e privada com cifra simétrica.",
+   "Senhas: ninguém precisa lê-las de volta. Guarda-se um hash lento com salt, um valor aleatório por usuário.",
+   "Laudos: o médico assina com a chave privada, e o laboratório confere com a pública."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2
   ],
   "completado": true
- }
+ },
+ "problema": "Um sistema guarda senhas e exames como texto comum. Quem copiar o banco lê tudo. E um laudo alterado no caminho chega com a mesma cara do original.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Qual técnica a clínica usa",
+   "linhas": [
+    "Precisa ler de volta",
+    "Só precisa conferir"
+   ],
+   "colunas": [
+    "Fica no sistema",
+    "Vai a outra parte"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Simétrica",
+      "exames no disco"
+     ],
+     [
+      "certo",
+      "Híbrido",
+      "envio por TLS"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Hash lento",
+      "senhas"
+     ],
+     [
+      "certo",
+      "Assinatura",
+      "laudos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-sim": "protege os exames guardados e o grosso dos dados em trânsito",
+  "s-assim": "permite ao laboratório receber e conferir sem ter segredo com a clínica",
+  "s-hash": "confere integridade e serve de base para assinaturas e guarda de senhas",
+  "s-hib": "é o arranjo do envio ao laboratório: chave pública no começo, simétrica nos dados",
+  "s-class": "mostra por que esconder o método não protege, só a chave",
+  "s-privcomp": "entra quando se quer calcular ou provar algo sem abrir o dado",
+  "s-posq": "troca os algoritmos de chave pública que um computador quântico quebraria"
+ },
+ "erros": [
+  "Confundir codificar, como em Base64, com cifrar. Codificação se desfaz sem chave.",
+  "Guardar a chave no código ou no mesmo banco do dado cifrado.",
+  "Criar o próprio algoritmo em vez de usar um conhecido e testado."
+ ],
+ "comecar": "Liste cada dado sensível e responda: quem precisa ler, onde fica a chave e o que acontece se alguém alterar. Depois escolha a técnica numa biblioteca conhecida.",
+ "desafio": {
+  "pergunta": "O atendimento da clínica quer informar a senha a quem a esqueceu e propõe guardá-la cifrada com AES, no lugar do hash. Você aceita?",
+  "resposta": "Não. Quem obtiver a chave lê todas as senhas. Mantenha o hash lento com salt e ofereça redefinição por link temporário: ninguém precisa saber a senha antiga."
+ },
+ "padrao": true
 }

@@ -6,18 +6,118 @@
  "lugar": "É uma família de modelos do aprendizado de máquina.",
  "patente": 5,
  "motivo": "É a base para entender os modelos atuais, sem precisar montar uma à mão.",
- "frase": "Modelo formado por neurônios artificiais organizados em camadas que transformam entradas em saídas.",
+ "frase": "Uma rede neural é um modelo feito de muitas contas simples em camadas, que aprende com exemplos a transformar uma entrada numa resposta.",
  "explicacao": [
-  "Uma rede neural é um modelo matemático inspirado de forma livre no cérebro. Ela recebe valores de entrada, como pixels ou sensores, e produz uma saída, como uma classe ou um número. Entre as duas pontas existem camadas de neurônios que combinam os valores e os passam adiante.",
-  "O funcionamento tem duas fases. No forward pass, ou propagação direta, os dados atravessam a rede e geram uma previsão. No backward pass, ou backpropagation, o erro dessa previsão volta pela rede e cada peso recebe uma correção calculada pelo gradiente, que indica em que direção mexer o valor para o erro diminuir.",
-  "O que a rede aprende fica guardado nos pesos e nos biases. Treinar é ajustar esses números até que as previsões fiquem próximas do esperado."
+  "Cada neurônio multiplica as entradas por pesos, soma, acrescenta um bias (um ajuste próprio) e aplica uma função de ativação, que dobra a reta. Os neurônios se organizam em camadas.",
+  "Na ida, os dados atravessam as camadas e viram uma previsão. No treino, o erro volta pela rede e cada peso recebe uma correção.",
+  "O que a rede aprendeu fica nos pesos e nos biases. Usar a rede pronta é só a ida, com esses números parados.",
+  "O formato muda com o tipo de dado: imagem, texto, tabela e grafo pedem arquiteturas diferentes. E o fato de uma rede poder representar uma função não garante que o treino a encontre."
  ],
- "exemplo": "Uma rede que separa fotos de gatos e cachorros recebe os pixels na entrada e devolve duas probabilidades na saída.",
+ "exemplo": {
+  "cena": "A rede recebe os pontos da foto na entrada e devolve duas probabilidades: gato e cachorro. Números inventados para o exemplo.",
+  "passos": [
+   "Antes do treino, para uma foto de gato, ela responde 0,3 gato e 0,7 cachorro.",
+   "A resposta é comparada com o certo, que é gato, e o erro volta pela rede corrigindo os pesos.",
+   "Depois de muitas fotos, a mesma imagem recebe 0,9 gato e 0,1 cachorro.",
+   "A equipe mede o acerto em fotos que ficaram fora do treino antes de usar o modelo."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    21
   ],
   "completado": true
- }
+ },
+ "problema": "Você quer um programa que separe fotos de gatos e de cachorros. Escrever regras para orelha, focinho e pelo falha a cada ângulo ou luz diferente. É melhor que ele aprenda pelos exemplos.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Ida para prever, volta para corrigir",
+   "nos": [
+    [
+     "foto",
+     "dado",
+     "Foto de gato",
+     "Os pontos da imagem, que entram na rede."
+    ],
+    [
+     "ocultas",
+     "passo",
+     "Camadas ocultas",
+     "Transformam os pontos em padrões."
+    ],
+    [
+     "saida",
+     "passo",
+     "Saída",
+     "Dá a chance de gato e de cachorro."
+    ],
+    [
+     "erro",
+     "decisao",
+     "Erro",
+     "Compara a resposta com o certo. Só existe no treino."
+    ]
+   ],
+   "fileiras": [
+    [
+     "foto"
+    ],
+    [
+     "ocultas"
+    ],
+    [
+     "saida"
+    ],
+    [
+     "erro"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "foto",
+     "ocultas",
+     "Entram os pontos da foto."
+    ],
+    [
+     "ocultas",
+     "saida",
+     "Passam os padrões encontrados."
+    ],
+    [
+     "saida",
+     "erro",
+     "Responde 0,3 gato, mas é gato."
+    ],
+    [
+     "erro",
+     "saida",
+     "Volta a correção dos pesos da saída."
+    ],
+    [
+     "saida",
+     "ocultas",
+     "A correção segue para as camadas anteriores."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-neur": "a conta mínima que se repete por toda a rede",
+  "n-cam": "a organização em etapas, da entrada até a resposta",
+  "n-treino": "o ciclo que acerta os pesos a partir dos exemplos",
+  "n-arq": "os formatos prontos para cada tipo de dado, como as redes para imagem",
+  "n-uat": "o limite teórico: poder representar não é o mesmo que conseguir aprender"
+ },
+ "erros": [
+  "Imaginar que a rede funciona como um cérebro. A inspiração é distante.",
+  "Ler 0,9 como garantia de 90 por cento de acerto. Essa confiança precisa ser conferida."
+ ],
+ "comecar": "Junte exemplos já rotulados, separe uma parte para o teste e meça primeiro um modelo simples. A rede precisa valer mais que ele.",
+ "desafio": {
+  "pergunta": "Para o separador de gatos e cachorros, você só tem 200 fotos. Treina uma rede do zero?",
+  "resposta": "Em geral, não. Parta de uma rede já treinada em muitas imagens e ajuste as últimas camadas com as 200 fotos. Do zero, a chance de decorar é grande."
+ },
+ "padrao": true
 }

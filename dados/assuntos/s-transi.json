@@ -6,13 +6,13 @@
  "lugar": "É um tipo de dependência, a que chega por meio de outra.",
  "patente": 3,
  "motivo": "Explica por que uma falha entra sem você ter instalado nada.",
- "frase": "Dependência transitiva é uma biblioteca trazida indiretamente, que pode propagar falhas em cascata.",
+ "frase": "Dependência transitiva é um pacote que entra no projeto porque outro pacote precisa dele, sem que você o tenha escolhido.",
  "explicacao": [
-  "Uma dependência transitiva é um pacote que entra no projeto porque outro pacote precisa dele. O desenvolvedor pode nunca tê-la escolhido nem lido seu código, mas ela executa com os mesmos privilégios que o restante da aplicação.",
-  "O efeito em cascata aparece quando uma falha em uma biblioteca base afeta todos os pacotes que dependem dela, e a atualização da direta pode não corrigir a transitiva. Por isso o inventário precisa mostrar o grafo completo, e não só a lista de primeiro nível.",
-  "Na prática, o controle inclui lockfiles para fixar versões, verificação de integridade pelo hash e análise de SCA sobre a árvore inteira. Um SBOM que traz as relações entre componentes mostra qual dependência direta puxa a vulnerável."
+  "Você declara um pacote, e ele traz os que usa. O código trazido roda com os mesmos privilégios da aplicação, mesmo que ninguém do time o tenha lido. Uma falha nele é uma falha sua.",
+  "Por isso o inventário precisa mostrar o caminho até cada pacote. Ele diz qual dependência direta puxa o vulnerável. O lockfile, arquivo que anota a versão exata de tudo, mostra o que está instalado hoje.",
+  "O conserto depende da faixa de versões que o pacote intermediário aceita. Se a versão corrigida cabe na faixa, basta atualizar o lockfile."
  ],
- "exemplo": "Um pacote de datas, usado pelo projeto por meio de outro pacote, tem uma falha; a correção só chega quando o pacote intermediário atualizar sua dependência.",
+ "exemplo": "A loja declara o pacote relatorio-pdf, que pede leitor-datas na faixa 2.3.0 ou mais nova da série 2. A 2.3.0 tem falha e sai a 2.3.1. Ela cabe na faixa: atualizar o lockfile resolve.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Olhar só a lista de pacotes declarados e concluir que o projeto não usa o pacote com falha.",
+  "Achar que atualizar o pacote direto sempre leva junto a correção do que ele traz."
+ ],
+ "desafio": {
+  "pergunta": "Agora o relatorio-pdf pede exatamente a versão 2.3.0 do leitor-datas, e o autor dele não publicou nada. A falha precisa sair hoje. O que fazer?",
+  "resposta": "Forçar a 2.3.1 com o recurso de sobrescrita do gerenciador, como overrides no npm, e rodar os testes. Depois retirar a regra quando o relatorio-pdf aceitar a versão corrigida."
+ },
+ "padrao": true
 }

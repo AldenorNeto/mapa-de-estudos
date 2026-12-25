@@ -6,13 +6,12 @@
  "lugar": "É a arquitetura feita para dados em forma de grafo.",
  "patente": 3,
  "motivo": "É útil em dados de rede, um nicho.",
- "frase": "Rede que opera sobre grafos, trocando mensagens entre nós conectados pela estrutura.",
+ "frase": "GNN é uma rede neural para grafos, isto é, itens ligados entre si, em que cada item troca informação com os vizinhos.",
  "explicacao": [
-  "As redes neurais de grafos, ou GNN, recebem dados em forma de nós e arestas e respeitam essa topologia. Em cada rodada, cada nó recebe mensagens dos vizinhos e atualiza seu próprio vetor, em um processo chamado passagem de mensagens.",
-  "Elas são úteis quando a relação entre os itens é natural, como em redes sociais, moléculas em química e sistemas de recomendação. Uma GNN local consegue lidar com grafos grandes, enquanto a atenção completa sobre todos os nós fica cara."
+  "A rede recebe nós (os itens) e arestas (as ligações). Em cada rodada, cada nó junta as mensagens dos vizinhos e atualiza o próprio vetor, a lista de números que o descreve. Isso se chama passagem de mensagens.",
+  "Uma rodada leva a informação por uma ligação. Para saber de um nó a duas ligações, são precisas duas rodadas. Como cada nó olha só os vizinhos, o custo cresce com o número de ligações, e não com todos os pares possíveis. Serve também a redes sociais e sistemas de recomendação."
  ],
- "exemplo": "Em uma molécula, cada átomo é um nó e cada ligação química é uma aresta, e a rede prevê uma propriedade somando as mensagens entre átomos vizinhos.",
- "valeConferir": "A tendência de Transformers e GNNs convergirem como backbones universais é uma afirmação aberta, sem prova ou exemplo no texto, então deve ser lida como opinião.",
+ "exemplo": "Na molécula de etanol, sem contar os hidrogênios, há três átomos em fila: carbono, carbono e oxigênio. A rede troca mensagens entre eles e junta os três vetores para prever se a substância se dissolve em água.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +19,63 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como o carbono da ponta fica sabendo do oxigênio",
+   "nos": [
+    [
+     "o",
+     "dado",
+     "Oxigênio",
+     "Átomo de uma ponta. A informação dele precisa viajar até a outra."
+    ],
+    [
+     "c2",
+     "passo",
+     "Carbono do meio",
+     "Vizinho dos dois. Recebe na primeira rodada e repassa na segunda."
+    ],
+    [
+     "c1",
+     "passo",
+     "Carbono da ponta",
+     "Não tem ligação direta com o oxigênio."
+    ]
+   ],
+   "fileiras": [
+    [
+     "o"
+    ],
+    [
+     "c2"
+    ],
+    [
+     "c1"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "o",
+     "c2",
+     "Rodada 1: o carbono do meio recebe a mensagem do oxigênio."
+    ],
+    [
+     "c2",
+     "c1",
+     "Rodada 2: a ponta recebe o vetor do meio, que já carrega o oxigênio."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que mais rodadas são sempre melhores. Com muitas, os vetores dos nós tendem a ficar parecidos.",
+  "Numerar os átomos e tratar o número como informação. A ordem dos nós não deve mudar a resposta."
+ ],
+ "desafio": {
+  "pergunta": "A rede do etanol passa a usar uma só rodada. O vetor do carbono da ponta ainda recebe algo do oxigênio?",
+  "resposta": "Não. Eles estão a duas ligações, e uma rodada anda só uma. A junção final dos três átomos ainda inclui o oxigênio, mas o carbono da ponta não o enxergou."
+ },
+ "padrao": true
 }

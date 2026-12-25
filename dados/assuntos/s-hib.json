@@ -3,21 +3,30 @@
  "nome": "Esquema híbrido",
  "pai": "s-cripto",
  "ordem": 4,
- "lugar": "Fica dentro de criptografia porque combina as técnicas dos outros temas, simétrica, assimétrica e hash, em um uso real.",
+ "lugar": "Fica dentro de criptografia porque combina as técnicas dos outros temas, simétrica e assimétrica, em um uso real.",
  "patente": 4,
  "motivo": "Explica como o HTTPS combina os dois tipos, conhecimento de contexto.",
- "frase": "Esquemas híbridos usam criptografia assimétrica para trocar uma chave e simétrica para os dados.",
+ "frase": "Esquema híbrido usa a criptografia de chave pública só para combinar ou proteger uma chave, e a simétrica para cifrar os dados.",
  "explicacao": [
-  "Um esquema híbrido junta as duas famílias. A parte assimétrica protege ou troca a chave, e a parte simétrica cifra o conteúdo, que pode ser grande. Assim se obtém a praticidade da chave pública sem o custo de cifrar tudo com RSA ou ECC.",
-  "O exemplo mais conhecido é o TLS. O servidor se autentica por certificado RSA ou ECC, cliente e servidor fazem a troca de chaves com ECDH ou X25519, e a sessão é cifrada com AES-GCM ou ChaCha20-Poly1305. Por fim, hashes e MACs garantem a integridade.",
-  "Recomenda-se o híbrido para mensagens grandes e reforça-se que a chave privada precisa estar protegida. Quem implementa deve usar protocolos testados, em vez de montar o próprio."
+  "A criptografia simétrica, com uma chave só, é rápida, mas os dois lados precisam ter a mesma chave. A assimétrica, com par pública e privada, resolve a entrega, mas é lenta e cifra pouco de cada vez.",
+  "O híbrido soma as duas. Sorteia-se uma chave simétrica, cifram-se os dados com ela e protege-se só essa chave com a chave pública do destinatário.",
+  "No HTTPS a ideia é a mesma, com outro arranjo. No TLS 1.3 o certificado autentica o servidor, a troca ECDHE cria a chave da sessão e AES-GCM ou ChaCha20-Poly1305 cifram e detectam alteração. Use protocolos testados."
  ],
- "exemplo": "No HTTPS, o certificado do servidor autentica a conexão, a troca ECDH cria uma chave temporária e o AES-GCM cifra as páginas trocadas.",
+ "exemplo": "Ana envia a Bruno um backup de 20 MB. RSA-2048 com OAEP e SHA-256 cifra só 190 bytes por vez. Ela sorteia uma chave AES de 32 bytes, cifra o arquivo com AES-GCM e cifra a chave com a pública de Bruno.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2
   ],
   "completado": true
- }
+ },
+ "erros": [
+  "Cifrar o arquivo inteiro aos pedaços com RSA.",
+  "Montar o próprio esquema em vez de usar um protocolo ou biblioteca testados."
+ ],
+ "desafio": {
+  "pergunta": "Ana agora precisa mandar o mesmo backup de 20 MB a três pessoas, cada uma com seu par de chaves. Ela cifra o arquivo três vezes?",
+  "resposta": "Não. Cifra o arquivo uma vez com a chave AES e cifra essa chave três vezes, uma com cada chave pública. Vão um arquivo e três chaves protegidas."
+ },
+ "padrao": true
 }

@@ -6,12 +6,12 @@
  "lugar": "Age dentro da atenção entre entidades, zerando o peso do que o agente não vê.",
  "patente": 3,
  "motivo": "Impede o agente de prestar atenção no que não poderia ver. É um ajuste dentro da conta da atenção.",
- "frase": "Máscara que impede a atenção de usar entidades invisíveis ao agente.",
+ "frase": "Máscara de visibilidade é a marca que impede a atenção de usar entidades que o agente não consegue ver.",
  "explicacao": [
-  "A máscara de visibilidade indica, para cada par de entidades, se uma enxerga a outra, com valor 1 ou 0. Ela serve para evitar vazamento de informação, como oclusões e alcance de sensores, que o agente não teria na prática.",
-  "Na implementação, soma-se ao logit da atenção um valor muito negativo onde a máscara é zero, para que o softmax dê peso quase nulo a essas entidades. Um teste simples é verificar que a soma dos pesos sobre entidades invisíveis fica perto de zero."
+  "O agente é quem decide, e entidade é cada coisa da cena. A máscara marca com 1 quem ele enxerga e com 0 quem está oculto, por parede ou fora do alcance do sensor.",
+  "A atenção dá uma nota bruta, o logit, a cada entidade. Onde a máscara é 0, soma-se um valor muito negativo. O softmax, que transforma notas em pesos somando 1, dá a ela peso quase zero."
  ],
- "exemplo": "Uma caixa atrás de uma parede não aparece para o agente, então sua posição não entra no cálculo de atenção naquele passo.",
+ "exemplo": "O agente vê um colega e uma porta, com nota 1 cada. Uma caixa atrás da parede tem nota 3. Sem máscara, ela leva cerca de 79% do peso. Com máscara, leva 0% e os outros ficam com 50% cada. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +19,39 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os pesos com e sem a máscara",
+   "colunas": [
+    [
+     "Sem máscara",
+     [
+      "colega: cerca de 11%",
+      "porta: cerca de 11%",
+      "caixa oculta: cerca de 79%"
+     ]
+    ],
+    [
+     "Com máscara",
+     [
+      "colega: 50%",
+      "porta: 50%",
+      "caixa oculta: 0%"
+     ]
+    ]
+   ],
+   "nota": "Softmax das notas 1, 1 e 3. Notas inventadas para o exemplo."
+  }
+ ],
+ "erros": [
+  "Zerar o peso depois do softmax e não redistribuir. Os pesos deixam de somar 1.",
+  "Não testar. A soma dos pesos sobre entidades invisíveis deve ficar em zero ou muito perto."
+ ],
+ "desafio": {
+  "pergunta": "Um erro no código marca como ocultas todas as entidades, inclusive o próprio agente. O que o softmax recebe, e como evitar?",
+  "resposta": "Só notas muito negativas. Com menos infinito o resultado é inválido; com um número finito, os pesos se repartem entre as ocultas. Mantenha o agente sempre visível para si."
+ },
+ "padrao": true
 }

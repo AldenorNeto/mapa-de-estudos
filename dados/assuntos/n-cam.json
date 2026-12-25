@@ -6,12 +6,13 @@
  "lugar": "Camadas ficam dentro de Redes neurais porque são a forma como os neurônios se organizam no conjunto da rede.",
  "patente": 3,
  "motivo": "Mostra a organização da rede, sem decisão prática para quem usa modelo pronto.",
- "frase": "Grupos de neurônios que se organizam em entrada, ocultas e saída, em sequência.",
+ "frase": "Camadas são os grupos em que os neurônios se organizam, um depois do outro, da entrada até a resposta.",
  "explicacao": [
-  "Os neurônios de uma rede são agrupados em camadas. A camada de entrada recebe os dados crus, as camadas ocultas fazem a transformação e a abstração dos padrões, e a camada de saída produz o resultado final.",
-  "Cada camada funciona como uma fase de processamento. As primeiras captam padrões simples, como bordas em uma imagem ou sons brutos, e as últimas combinam esses padrões em conceitos mais abstratos. Por isso, mais camadas ocultas permitem representar relações mais complexas, ao custo de mais cálculo e mais parâmetros."
+  "A entrada recebe os dados crus. As camadas ocultas, no meio, transformam esses dados. A de saída entrega o resultado. A saída de uma vira entrada da seguinte.",
+  "Em imagens, as primeiras camadas costumam captar bordas e as últimas, formas mais completas. Mais camadas permitem relações mais complexas, mas custam mais cálculo e podem ser mais difíceis de treinar.",
+  "Numa camada densa, todo neurônio recebe todas as saídas anteriores. Ela tem um peso por ligação e um bias, um ajuste próprio, por neurônio."
  ],
- "exemplo": "Em uma rede de reconhecimento de imagem, a primeira camada detecta linhas e a última decide se a figura é um gato.",
+ "exemplo": "Uma imagem de 28 por 28 pontos dá 784 entradas. Com 100 neurônios ocultos e 10 saídas, uma por dígito, são 78.500 parâmetros mais 1.010, total de 79.510.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Achar que mais camadas sempre melhoram. Sem dados suficientes, podem só decorar.",
+  "Empilhar camadas sem função de ativação. Várias contas lineares em série equivalem a uma só."
+ ],
+ "desafio": {
+  "pergunta": "A rede dos dígitos precisa caber num aparelho pequeno. Cortar a oculta de 100 para 50 neurônios economiza quanto?",
+  "resposta": "A oculta passa a ter 39.250 parâmetros e a saída 510, total de 39.760. São 39.750 a menos, cerca de metade. Meça o acerto depois, para ver se a perda é aceitável."
+ },
+ "padrao": true
 }

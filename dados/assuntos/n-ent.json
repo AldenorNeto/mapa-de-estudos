@@ -3,17 +3,26 @@
  "nome": "Encoder por entidade",
  "pai": "n-arq",
  "ordem": 7,
- "lugar": "É uma arquitetura de rede: a entrada é uma lista de entidades. O RL multiagente é onde ela mais aparece nas suas anotações.",
+ "lugar": "É uma arquitetura de rede para entradas que são uma lista de entidades. Aparece muito em aprendizado por reforço com vários agentes.",
  "patente": 5,
  "motivo": "Mostra como a escolha da representação muda o resultado, num uso bem específico.",
- "frase": "Módulo que transforma entidades heterogêneas em uma matriz N por D contextualizada por atenção.",
+ "frase": "Encoder por entidade é uma rede que recebe uma lista de coisas, cada uma com seus atributos, e devolve um vetor para cada, já ciente das outras.",
  "explicacao": [
-  "Um encoder centrado em entidades recebe aliados, inimigos, obstáculos e outros elementos, cada um com seus atributos, e gera uma matriz com uma linha por entidade. Cada linha é um embedding independente, mas já contextualizado pelas relações com as demais.",
-  "O processo tem etapas: um MLP compartilhado gera o embedding inicial de cada entidade, uma self-attention modela as relações espaciais e estratégicas, e um pooling opcional resume o estado para o crítico. Como o MLP tem pesos compartilhados, a ordem das entidades não importa.",
-  "A comparação com Transformers mostra o paralelo: a unidade deixa de ser o token e passa a ser a entidade, com atributos estruturados e aprendizado por RL."
+  "O ponto de partida é tratar a entrada como um conjunto, e não como uma fila com vagas marcadas. Por isso a primeira rede tem os mesmos pesos para todas as entidades: ela aprende a ler uma ficha, qualquer que seja o lugar dela.",
+  "Fichas lidas em separado não sabem umas das outras. A autoatenção resolve isso, e a saída continua com uma linha por entidade. Trocar a ordem das entradas só troca a ordem das linhas. Depois de uma média ou máximo, a ordem some de vez.",
+  "Quando a decisão precisa de um só vetor, o pooling resume as linhas. Quando precisa agir sobre um alvo, as linhas podem ser mantidas.",
+  "É parente do Transformer: no lugar de cada token, um pedaço de texto, há uma entidade com atributos. Como a ordem da lista não tem sentido, não se marca a posição na fila. A posição no mapa é um atributo comum. O treino costuma ser por aprendizado por reforço, pela recompensa das ações."
  ],
- "exemplo": "Em um jogo com cinco aliados e três inimigos, o encoder gera oito linhas, uma por entidade, e cada linha já reflete quem está perto de quem.",
- "valeConferir": "O texto cita MADDPG++ e Q-Mix++ e menciona um StarCraft III prototype, nomes que não correspondem a algoritmos ou jogos conhecidos, então essas referências precisam ser confirmadas.",
+ "exemplo": {
+  "cena": "A equipe troca a fila única por um encoder por entidade no mesmo jogo, com 5 aliados e 3 inimigos. O tamanho 128 é inventado.",
+  "passos": [
+   "Cada um dos 8 personagens entra com seus 6 atributos, como posição, velocidade, vida e tipo.",
+   "A mesma pequena rede transforma cada ficha num vetor de 128 números. O resultado é uma tabela de 8 linhas por 128 colunas.",
+   "A atenção faz cada linha consultar as outras. A linha de um aliado passa a refletir o inimigo perto dele.",
+   "Para avaliar a partida inteira, a média das 8 linhas vira um vetor de 128 números.",
+   "Um aliado é eliminado. A tabela passa a ter 7 linhas, e nenhum peso da rede precisa mudar."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -21,5 +30,50 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um jogo descreve 5 aliados e 3 inimigos numa fila de 48 números, 6 por personagem, lida por um MLP. Se dois aliados trocam de lugar na fila, a resposta muda. Se entra um nono personagem, não há onde colocá-lo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O formato dos dados em cada etapa",
+   "passos": [
+    [
+     "dado",
+     "8 fichas com 6 atributos",
+     "tabela de 8 por 6"
+    ],
+    [
+     "passo",
+     "Mesma rede em cada ficha",
+     "tabela de 8 por 128"
+    ],
+    [
+     "passo",
+     "Atenção entre as linhas",
+     "segue 8 por 128, agora com contexto"
+    ],
+    [
+     "fim",
+     "Pooling",
+     "um vetor de 128 números"
+    ]
+   ],
+   "nota": "O tamanho 128 é inventado para o exemplo."
+  }
+ ],
+ "partes": {
+  "n-emb": "lê a ficha de cada entidade e a transforma num vetor do mesmo tamanho para todas",
+  "n-relac": "faz cada vetor levar em conta os outros, respeitando o que o agente pode ver",
+  "n-pool": "reduz as várias linhas a um vetor fixo quando quem decide precisa de um só"
+ },
+ "erros": [
+  "Numerar os personagens e entregar o número à rede. Ela pode passar a depender de uma ordem que não significa nada.",
+  "Achar que aceitar qualquer quantidade garante bom resultado. Com muito mais entidades que no treino, o desempenho precisa ser medido."
+ ],
+ "comecar": "Escreva a ficha de uma entidade, com cada atributo e sua escala. Depois embaralhe a lista e confira se a saída agregada continua a mesma.",
+ "desafio": {
+  "pergunta": "No treino, um lote junta uma partida com 8 personagens e outra com 6, mas a tabela precisa ter um só tamanho. O que você faz?",
+  "resposta": "Completo a menor com 2 linhas vazias até 8 e marco essas linhas numa máscara. A atenção não pode olhar para elas, e a média deve dividir por 6, não por 8."
+ },
+ "padrao": true
 }

@@ -6,12 +6,22 @@
  "lugar": "São técnicas de treinamento contra o hábito de decorar os exemplos.",
  "patente": 5,
  "motivo": "Ensina a separar decorar de generalizar, ideia útil em qualquer avaliação.",
- "frase": "Conjunto de técnicas que reduzem o overfitting para a rede generalizar para dados novos.",
+ "frase": "Regularização são as técnicas que dificultam a rede decorar o treino, para que ela acerte também em dados que nunca viu.",
  "explicacao": [
-  "Regularização são técnicas que impedem a rede de memorizar os dados de treino. O risco é o overfitting, quando o erro no treino cai bem mas o erro em dados novos sobe. Regularizar é tornar o modelo mais simples ou mais robusto, para que ele generalize.",
-  "As principais técnicas do tema são dropout, label smoothing e MixUp, cada uma atacando o excesso de confiança ou a dependência de detalhes específicos de cada exemplo. Elas costumam ser combinadas com normalização e com um bom otimizador."
+  "Decorar e não valer para dados novos tem nome: overfitting. O sinal é a distância entre o erro no treino, muito baixo, e o erro em dados separados, bem mais alto.",
+  "Regularizar é criar uma dificuldade de propósito durante o treino. Cada técnica dificulta um ponto: os neurônios usados, o rótulo cobrado ou a própria imagem.",
+  "Há outras além das três daqui, como parar o treino cedo, encolher os pesos (weight decay) e criar variações das fotos, girando ou cortando.",
+  "Nenhuma substitui dados melhores, e o efeito muda de um problema para outro. Por isso se liga uma de cada vez e se compara o erro nas fotos separadas."
  ],
- "exemplo": "Uma rede treinada com 100 exemplos decora todos e erra 40 por cento de casos novos; com regularização, o erro em casos novos cai.",
+ "exemplo": {
+  "cena": "As 100 fotos de folhas são o treino. Outras fotos ficam separadas só para medir o erro em casos novos. Números inventados para o exemplo.",
+  "passos": [
+   "Sem nenhuma técnica, a rede erra 0 por cento no treino e 40 por cento nas fotos separadas.",
+   "Com dropout, parte dos neurônios some a cada passo. O erro nas fotos separadas cai para 30 por cento.",
+   "Somando MixUp, a rede passa a ver misturas de folha sadia e doente. O erro cai para 25 por cento.",
+   "Ainda é muito. A equipe conclui que faltam fotos com outros fundos e vai coletá-las."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +29,70 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Uma rede aprende a separar folha sadia de folha doente com 100 fotos. Acerta todas as 100, mas erra 40 em cada 100 fotos novas. Ela decorou fundos e sombras, não a doença.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Erro nas fotos separadas",
+   "unidade": "%",
+   "itens": [
+    [
+     "Sem regularização",
+     40
+    ],
+    [
+     "Com dropout",
+     30
+    ],
+    [
+     "Dropout e MixUp",
+     25
+    ]
+   ],
+   "nota": "Números inventados. O ganho real precisa ser medido em cada caso."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Em que cada técnica mexe",
+   "colunas": [
+    [
+     "Dropout",
+     [
+      "desliga neurônios ao acaso",
+      "a foto e o rótulo não mudam"
+     ]
+    ],
+    [
+     "Label smoothing",
+     [
+      "suaviza o rótulo",
+      "sadia deixa de valer 1 exato"
+     ]
+    ],
+    [
+     "MixUp",
+     [
+      "mistura duas fotos",
+      "mistura os dois rótulos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-drop": "a dificuldade nos neurônios: obriga a espalhar o aprendizado por vários caminhos",
+  "n-smooth": "a dificuldade no rótulo: deixa de cobrar certeza total na resposta",
+  "n-mixup": "a dificuldade na entrada: faz a rede treinar entre duas classes"
+ },
+ "erros": [
+  "Regularizar uma rede que ainda erra muito no treino. O problema dela é outro.",
+  "Ligar tudo de uma vez. Não dá para saber o que ajudou e o que atrapalhou."
+ ],
+ "comecar": "Separe dados que o treino não vê e compare o erro neles com o erro no treino. Se a distância for grande, ligue uma técnica por vez.",
+ "desafio": {
+  "pergunta": "Agora a rede das folhas erra 38 por cento no treino e 40 nas fotos separadas, já com dropout alto e MixUp. Você adiciona mais uma técnica?",
+  "resposta": "Não. Os dois erros estão altos e próximos, então ela não está decorando: está sem conseguir aprender. Reduza o dropout ou o MixUp e confira de novo o erro no treino."
+ },
+ "padrao": true
 }

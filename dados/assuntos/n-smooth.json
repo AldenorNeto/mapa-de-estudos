@@ -6,12 +6,13 @@
  "lugar": "Label smoothing fica dentro de Regularização porque também combate a confiança excessiva do modelo, por outro caminho.",
  "patente": 2,
  "motivo": "Tira um pouco da certeza dos rótulos. Nas bibliotecas, é um parâmetro da função de perda.",
- "frase": "Suaviza os rótulos verdadeiros para que a rede não fique confiante demais nas respostas.",
+ "frase": "Label smoothing é tirar um pouco da certeza do rótulo, para a rede não ser cobrada a responder com 100 por cento de confiança.",
  "explicacao": [
-  "Em classificação, o rótulo verdadeiro costuma ser 1 para a classe certa e 0 para as outras. O label smoothing troca esses valores por alvos levemente suavizados. Com três classes, por exemplo, 0, 1, 0 vira épsilon, 1 menos 2 épsilon, épsilon, onde épsilon é um valor pequeno.",
-  "Com isso a rede não precisa empurrar a probabilidade para exatamente 1, o que reduz a confiança excessiva. O resultado costuma ser melhor generalização e probabilidades mais bem calibradas, ou seja, que refletem melhor a chance real de acerto."
+  "O rótulo comum vale 1 na classe certa e 0 nas outras. Para chegar perto disso, a rede precisa dar notas internas cada vez mais extremas.",
+  "Com a suavização, um valor pequeno, chamado épsilon, é repartido entre todas as classes. A certa fica com 1 menos épsilon mais a sua parte.",
+  "Isso costuma melhorar a generalização e a calibração, que é a confiança bater com a taxa real de acerto. Já um modelo treinado assim costuma ser pior professor em destilação, quando outro modelo aprende copiando as respostas dele."
  ],
- "exemplo": "Com épsilon igual a 0,1 e três classes, o alvo vira 0,1, 0,8 e 0,1 em vez de 0, 1 e 0.",
+ "exemplo": "Com 5 classes e épsilon 0,1, cada classe recebe 0,02. A certa fica com 0,9 mais 0,02, ou seja, 0,92, e as outras quatro com 0,02. No PyTorch, é label_smoothing=0.1 na CrossEntropyLoss.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Usar um épsilon grande. O alvo fica quase igual para todas as classes e ensina pouco.",
+  "Suavizar também os rótulos usados para contar os acertos no teste."
+ ],
+ "desafio": {
+  "pergunta": "Com as 5 classes, você sobe o épsilon de 0,1 para 0,5. Qual passa a ser o alvo da classe certa?",
+  "resposta": "Cada classe recebe 0,5 dividido por 5, que é 0,1. A certa fica com 0,6 e as outras com 0,1. É um rótulo muito menos informativo que o de 0,92."
+ },
+ "padrao": true
 }

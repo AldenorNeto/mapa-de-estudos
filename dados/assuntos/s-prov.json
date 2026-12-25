@@ -6,13 +6,13 @@
  "lugar": "É a parte da verificação que mostra como o pacote foi construído.",
  "patente": 3,
  "motivo": "Importa em empresas com exigência formal de origem.",
- "frase": "Proveniência descreve de onde um artifact veio e como foi construído, do commit ao pipeline.",
+ "frase": "Provenance, ou proveniência, é o registro de onde um artifact veio e como foi construído, do commit ao pipeline.",
  "explicacao": [
-  "Proveniência é o conjunto de metadados sobre a origem e o processo de build de um artifact. Ela responde perguntas como qual commit originou o build, qual pipeline o executou, quais ferramentas foram usadas e quando ocorreu.",
-  "Um formato comum é o SLSA Provenance, em JSON estruturado. A proveniência responde à pergunta de origem, de onde o artifact veio e como foi construído, algo que a SBOM não responde, porque ela só descreve o conteúdo.",
-  "Quando a proveniência é assinada, ela vira um atestado, que pode declarar outras coisas, como ter passado em testes de segurança ou ter sido revisado por alguém. Assim o pipeline deixa uma prova verificável de cada etapa."
+  "O artifact pronto não mostra como nasceu. A proveniência anota o commit de origem, quem executou o build, os parâmetros, as dependências usadas e quando ocorreu. Um formato comum é o SLSA Provenance, em JSON.",
+  "Ela responde a outra pergunta que a SBOM: a SBOM lista o que há dentro, e a proveniência conta como foi feito. Para valer, precisa ser gerada pela plataforma de build e assinada. Sem isso, qualquer um escreve o que quiser.",
+  "O registro só protege se alguém o conferir contra uma regra, como: veio do pipeline principal, a partir do ramo main."
  ],
- "exemplo": "Uma imagem de produção traz um registro dizendo que foi construída a partir de um commit específico, no pipeline principal, com determinada versão da ferramenta de build.",
+ "exemplo": "O serviço de relatórios vai para produção. A proveniência assinada diz: commit 9c1e, ramo main, pipeline principal, versão da ferramenta de build. O deploy compara esses campos com a regra e libera.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Guardar a proveniência e nunca conferir os campos antes do deploy.",
+  "Aceitar proveniência sem assinatura, ou escrita por um passo que o próprio código do projeto controla."
+ ],
+ "desafio": {
+  "pergunta": "No serviço de relatórios, chega uma imagem com assinatura válida do pipeline principal, mas a proveniência diz que o commit veio de um ramo pessoal. Publicar?",
+  "resposta": "Não. A assinatura só mostra que a imagem saiu do pipeline principal, e a proveniência informa que o código não veio do main. A regra deve recusar e o código seguir pela revisão normal."
+ },
+ "padrao": true
 }

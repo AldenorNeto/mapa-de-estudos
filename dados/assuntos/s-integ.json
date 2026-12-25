@@ -6,18 +6,76 @@
  "lugar": "É a conferência de que o pacote recebido é o que foi publicado.",
  "patente": 5,
  "motivo": "Garante que o que roda é o que foi construído. Boa parte é automática.",
- "frase": "Conferir que um pacote não foi alterado e de onde ele veio.",
+ "frase": "Verificação de artifacts é conferir, antes de usar um pacote, se ele não foi alterado, quem o publicou e como foi construído.",
  "explicacao": [
-  "Integridade significa que o componente é o mesmo que foi publicado. Ela é verificada com hash, que muda por completo a cada alteração, ou com checksum, usado pelos gerenciadores de pacote. O hash sozinho confirma a integridade, mas não diz quem gerou o dado.",
-  "A assinatura digital resolve essa lacuna: o produtor assina o hash com a chave privada, e quem baixa confere com a chave pública, garantindo integridade e autenticidade. Sigstore, com Cosign, e o framework SLSA aparecem como ferramentas modernas para isso.",
-  "A origem é tratada pela proveniência: metadados que dizem qual commit gerou o build, qual pipeline rodou e quais ferramentas foram usadas. Atestados são declarações assinadas sobre o artifact, como ter passado nos testes de segurança."
+  "Integridade é o pacote ser o mesmo que foi publicado. O hash, um resumo que muda por completo a cada alteração, detecta isso. O checksum dos gerenciadores de pacote cumpre esse papel.",
+  "O hash não diz quem gerou o arquivo. Se ele chega pelo mesmo lugar que o invasor controla, não protege. A assinatura resolve: o produtor assina o hash com a chave privada, e quem baixa confere com a pública.",
+  "Saber quem assinou ainda não diz de qual código o pacote saiu. Isso fica na proveniência. Atestados são declarações assinadas sobre o pacote, como a de que passou nos testes. Sigstore, com o Cosign, e o framework SLSA ajudam a automatizar tudo.",
+  "As conferências só valem se o deploy recusar quando falham. Uma verificação que só avisa deixa a imagem trocada ir para o ar."
  ],
- "exemplo": "Ao baixar um pacote, o gerenciador compara o hash com o valor publicado; se a assinatura do produtor também confere, há prova de que o pacote veio da origem esperada.",
+ "exemplo": {
+  "cena": "A conta que publica no registry de uma loja vaza. O invasor troca a imagem pedidos:2.4 por uma com código dele e atualiza o hash publicado ao lado. Caso inventado.",
+  "passos": [
+   "O deploy compara o hash da imagem com o publicado. Bate, porque o invasor trocou os dois.",
+   "O deploy confere a assinatura com a chave pública do pipeline. Falha: o invasor não tem a chave privada.",
+   "A imagem é recusada e a equipe troca a credencial vazada do registry.",
+   "Na imagem legítima, a assinatura confere e a proveniência, o registro do build, aponta o commit da versão 2.4."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2
   ],
   "completado": true
- }
+ },
+ "problema": "A produção baixa a imagem marcada como 2.4 e a executa. Se alguém com acesso ao registry trocou o conteúdo, ou recolocou uma versão velha, nada no nome denuncia a troca.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada conferência responde",
+   "colunas": [
+    [
+     "Hash",
+     [
+      "O conteúdo mudou?",
+      "Não diz quem publicou",
+      "Cai se o hash publicado for trocado"
+     ]
+    ],
+    [
+     "Assinatura",
+     [
+      "Quem publicou?",
+      "Pede a chave certa na regra",
+      "Não diz de qual commit saiu"
+     ]
+    ],
+    [
+     "Proveniência",
+     [
+      "Como foi construído?",
+      "Commit, pipeline e ferramentas",
+      "Precisa vir assinada"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-asart": "barrou a imagem trocada, porque só o pipeline tem a chave que assina",
+  "s-prov": "liga a imagem ao commit e ao pipeline, para a regra conferir de onde ela saiu",
+  "s-attest": "é o formato assinado que leva afirmações junto do pacote, inclusive a proveniência"
+ },
+ "erros": [
+  "Comparar o hash com um valor guardado no mesmo lugar que o invasor pode alterar.",
+  "Assinar no pipeline e não exigir a assinatura no deploy.",
+  "Implantar pela tag, que pode mudar de imagem, em vez do digest, o hash da imagem."
+ ],
+ "comecar": "Faça o pipeline assinar o digest de cada imagem e o deploy recusar o que não tiver assinatura dele. Depois acrescente a proveniência e a regra sobre commit e ramo.",
+ "desafio": {
+  "pergunta": "O invasor põe na tag 2.4 a imagem antiga 2.3, assinada de verdade pelo pipeline e com uma falha conhecida. O deploy só exige assinatura válida. Como barrar?",
+  "resposta": "A assinatura passa, pois a imagem é autêntica. O deploy deve usar o digest anotado no build da 2.4, ou conferir na proveniência se o commit é o da versão pedida."
+ },
+ "padrao": true
 }

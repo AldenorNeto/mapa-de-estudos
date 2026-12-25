@@ -6,13 +6,23 @@
  "lugar": "É a parte da segurança que cuida do que vem de fora: bibliotecas, builds e pacotes.",
  "patente": 5,
  "motivo": "Ataque por dependência atinge muita gente de uma vez, mas a defesa é em boa parte ferramenta.",
- "frase": "Cadeia de suprimentos é tudo que leva do código-fonte ao software em execução.",
+ "frase": "Segurança da cadeia de suprimentos é proteger tudo que leva do código-fonte ao software em execução, inclusive o que vem de fora.",
  "explicacao": [
-  "Quase nenhum sistema é escrito do zero. Ele depende de bibliotecas open source, frameworks, pacotes, imagens de contêiner, ferramentas de build e pipelines de CI/CD. Qualquer um desses itens pode ser um ponto de entrada, e por isso a segurança precisa cobrir todo o caminho.",
-  "O tema se organiza em inventário, análise e gestão. Primeiro descobre-se o que existe, com SBOM. Depois verifica-se o que tem risco conhecido, com SCA. Por fim monitora-se o inventário ao longo do tempo, com um gerenciador de SBOM.",
-  "Em aplicações com IA a cadeia cresce: modelos, versões de modelos, SDKs, datasets, plugins e ferramentas de agentes também entram. Os riscos incluem dependency confusion, typosquatting e modelos comprometidos, por isso é preciso rastrear todos esses artefatos."
+  "Quase nenhum sistema é escrito do zero. Entram bibliotecas, frameworks, imagens de container, ferramentas de build e pipelines. Cada um pode ser a porta de um ataque, e um pacote popular atinge muita gente de uma vez.",
+  "A defesa começa pelo inventário, a SBOM. Depois vem a SCA, análise que compara os componentes com falhas conhecidas. Por fim um gerenciador de SBOM acompanha o inventário, porque o aviso pode sair meses depois do build.",
+  "Há ainda os golpes de nome. Typosquatting é um pacote com nome parecido com o verdadeiro. Dependency confusion é um pacote público com o mesmo nome de um interno, que o gerenciador baixa por engano.",
+  "Em aplicações com IA a cadeia cresce: modelos e suas versões, datasets, SDKs, plugins e ferramentas de agentes também entram no inventário."
  ],
- "exemplo": "Um projeto Node depende de uma biblioteca que, por sua vez, depende de outra; a cadeia tem três níveis: o código próprio, a dependência direta e a transitiva que ninguém escolheu.",
+ "exemplo": {
+  "cena": "Uma empresa com 12 serviços recebe o aviso: a versão 3.2.0 da biblioteca compressor-x rouba credenciais. Ela quase nunca é declarada; vem por dentro de outras. Caso inventado.",
+  "passos": [
+   "A equipe busca compressor-x nas SBOMs, as listas de componentes geradas a cada build. Três serviços têm a 3.2.0.",
+   "Nos três, fixa a versão 3.1.9, que não tem o código malicioso, e reconstrói.",
+   "Como o código rodou, troca as credenciais que esses serviços e o build conseguiam ler.",
+   "O pipeline assina as imagens novas, e o deploy confere a assinatura.",
+   "As SBOMs seguem monitoradas, para o próximo aviso chegar já com a lista de afetados."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -21,5 +31,52 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Sai o aviso de que uma versão de uma biblioteca popular foi publicada com código malicioso. Ninguém sabe quais sistemas a usam, e a equipe abre repositório por repositório.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três perguntas sobre o que entra",
+   "colunas": [
+    [
+     "Dependências",
+     [
+      "O que estou trazendo?",
+      "Escolha, versão fixada e árvore inteira"
+     ]
+    ],
+    [
+     "Verificação",
+     [
+      "É o que foi publicado?",
+      "Hash, assinatura e proveniência"
+     ]
+    ],
+    [
+     "SBOM",
+     [
+      "Onde uso isto?",
+      "Lista guardada de cada build"
+     ]
+    ]
+   ],
+   "nota": "Pacote malicioso publicado pelo próprio autor pode passar na verificação: a assinatura é dele."
+  }
+ ],
+ "partes": {
+  "s-comp": "controla o que entra, direto ou de carona, e fixa a versão antes do build",
+  "s-integ": "confere se o que vai rodar é o que foi publicado e construído",
+  "s-sbom": "guarda a lista de cada build e responde em minutos quem usa a versão atacada"
+ },
+ "erros": [
+  "Gerar uma SBOM uma vez e tratá-la como retrato do sistema de hoje.",
+  "Achar que pacote assinado é pacote sem código malicioso.",
+  "Atualizar a biblioteca e esquecer as credenciais que o código malicioso pode ter levado."
+ ],
+ "comecar": "Gere uma SBOM em cada build e guarde-a ligada à versão implantada. Teste a busca: escolha uma biblioteca e veja se consegue dizer em quais sistemas ela está.",
+ "desafio": {
+  "pergunta": "O pacote interno da empresa se chama util-fiscal. Aparece no registry público um util-fiscal com versão 99.0.0. O build passa a baixar o público. O que mudar?",
+  "resposta": "É dependency confusion. Faça o gerenciador buscar esse nome só no registry interno, por exemplo reservando um escopo para os pacotes da empresa, e troque o que o pacote falso pode ter lido."
+ },
+ "padrao": true
 }

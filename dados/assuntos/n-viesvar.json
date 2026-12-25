@@ -24,5 +24,58 @@
  "erros": [
   "Achar que todo erro alto é variância. Pode ser viés.",
   "Confundir variância com overfitting. A variância é uma das causas do overfitting, não o nome do problema inteiro."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Como cada modelo de sorvete erra",
+   "linhas": [
+    "Reta",
+    "Curva de grau 3",
+    "Curva com 30 termos"
+   ],
+   "colunas": [
+    "Viés",
+    "Variância"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Alto",
+      "erra para mais no inverno"
+     ],
+     [
+      "certo",
+      "Baixa",
+      "muda pouco"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Baixo",
+      ""
+     ],
+     [
+      "certo",
+      "Baixa",
+      ""
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Baixo",
+      "segue cada ponto"
+     ],
+     [
+      "erro",
+      "Alta",
+      "muda muito a cada mês"
+     ]
+    ]
+   ]
+  }
  ]
 }

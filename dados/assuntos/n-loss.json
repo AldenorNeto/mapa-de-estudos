@@ -6,12 +6,13 @@
  "lugar": "É a etapa do treinamento que mede o erro.",
  "patente": 5,
  "motivo": "Mostra que o modelo aprende exatamente o que foi medido, ideia que vale também para evals.",
- "frase": "Medida numérica do erro entre a saída prevista e a desejada, que orienta o aprendizado.",
+ "frase": "Função de custo é a conta que compara a resposta da rede com a esperada e devolve um número: quanto menor, melhor.",
  "explicacao": [
-  "A função de custo, ou loss, compara o que a rede previu com o valor esperado e devolve um número que resume o erro. Esse número é o sinal que diz ao treino em que direção os pesos devem mudar para errar menos.",
-  "Para regressão, um exemplo comum é o erro quadrático, que eleva a diferença ao quadrado e penaliza mais os erros grandes. Para classificação, usa-se a entropia cruzada, que mede quão distante a probabilidade prevista está da classe correta. A escolha da função depende do tipo de problema."
+  "O treino só tenta baixar esse número. O que ele não mede, a rede não tem motivo para aprender.",
+  "Para prever um valor, como um preço, é comum o erro quadrático: a diferença ao quadrado. Errar por 10 custa 100, e errar por 1 custa 1.",
+  "Para escolher uma classe, é comum a entropia cruzada: menos o logaritmo natural da probabilidade dada à classe certa. Ela cobra caro de quem quase descarta a resposta certa."
  ],
- "exemplo": "Se o modelo prevê 0,8 para a classe certa, a entropia cruzada é menor do que se previsse 0,2 para ela.",
+ "exemplo": "A foto é de um gato. Se a rede dá 0,8 para gato, a entropia cruzada é cerca de 0,22. Se dá 0,2, é cerca de 1,61.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,36 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Custo pela chance dada à classe certa",
+   "unidade": "",
+   "itens": [
+    [
+     "Deu 0,9",
+     0.11
+    ],
+    [
+     "Deu 0,5",
+     0.69
+    ],
+    [
+     "Deu 0,1",
+     2.3
+    ]
+   ],
+   "nota": "Menos o logaritmo natural da probabilidade, arredondado."
+  }
+ ],
+ "erros": [
+  "Comparar o número de duas funções de custo diferentes. As escalas não são as mesmas.",
+  "Tratar custo baixo como prova de que o modelo serve. Confira também o acerto que importa no uso."
+ ],
+ "desafio": {
+  "pergunta": "De 1.000 fotos, só 10 são de gato. A rede responde sempre cachorro e o custo médio parece baixo. O que mudar?",
+  "resposta": "Dê peso maior ao erro nas fotos de gato, ou equilibre os exemplos. E acompanhe o acerto só nos gatos, que a média esconde."
+ },
+ "padrao": true
 }

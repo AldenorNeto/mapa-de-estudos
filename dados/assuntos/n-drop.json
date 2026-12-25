@@ -6,12 +6,13 @@
  "lugar": "Dropout fica dentro de Regularização porque é uma das técnicas para reduzir overfitting, com um mecanismo próprio.",
  "patente": 3,
  "motivo": "Desliga neurônios ao acaso para a rede não depender de poucos. É uma linha na biblioteca.",
- "frase": "Técnica que desliga neurônios aleatoriamente no treino para forçar independência entre eles.",
+ "frase": "Dropout é desligar, ao acaso, parte dos neurônios a cada passo do treino, para a rede não depender sempre dos mesmos.",
  "explicacao": [
-  "No dropout, a cada passo de treino cada neurônio tem uma chance de ser desligado, ou seja, de ter a saída zerada. Assim nenhum neurônio pode depender sempre dos mesmos vizinhos, e a rede precisa de caminhos redundantes.",
-  "No teste, todos os neurônios ficam ativos e as saídas são ajustadas, funcionando como a média de muitas redes parciais. Existem variações como o dropout espacial, o DropPath e o stochastic depth, que aplicam a mesma ideia a canais, caminhos ou blocos inteiros."
+  "Cada neurônio desligado tem a saída zerada naquele passo. Como os vizinhos mudam a cada vez, a rede precisa espalhar o que aprende por vários caminhos.",
+  "No teste, todos ficam ligados. Bibliotecas como o PyTorch compensam no treino: multiplicam as saídas que sobram por 1 dividido por 1 menos a taxa de desligamento.",
+  "A mesma ideia pode zerar canais inteiros de uma imagem (dropout espacial) ou pular blocos da rede (stochastic depth, também chamado DropPath)."
  ],
- "exemplo": "Com dropout de 0,5, metade dos neurônios de uma camada fica desligada em cada passo de treino, escolhida ao acaso.",
+ "exemplo": "Quatro neurônios saem com 2 cada, soma 8. Com taxa 0,5, num passo dois são zerados e os outros viram 4, e a soma continua 8. Aqui saiu exatamente metade, mas o sorteio varia.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Deixar o dropout ligado na hora de usar o modelo. No PyTorch, chame model.eval() antes de prever.",
+  "Aumentar a taxa quando a rede erra muito já no treino. Isso dificulta ainda mais o aprendizado."
+ ],
+ "desafio": {
+  "pergunta": "Depois do treino, a soma desses quatro neurônios, com taxa 0,5, muda a cada chamada com a mesma entrada. O que conferir?",
+  "resposta": "Se o modelo ficou em modo de treino. O sorteio continua zerando neurônios. No modo de avaliação, os quatro ficam ligados, a soma é 8 e a resposta se repete."
+ },
+ "padrao": true
 }

@@ -6,12 +6,14 @@
  "lugar": "É uma técnica que deixa o treinamento mais estável.",
  "patente": 4,
  "motivo": "Estabiliza o treino, relevante só para quem treina modelo.",
- "frase": "Técnica que reescala as ativações para o treino ficar estável e aceitar taxas maiores.",
+ "frase": "Normalização é reescalar os valores dentro da rede, para terem média e espalhamento controlados e o treino ficar estável.",
  "explicacao": [
-  "A normalização ajusta as ativações de uma camada para ter média e variância controladas. O BatchNorm faz isso com base no grupo de exemplos do lote atual, por isso depende do tamanho do batch. O LayerNorm faz a conta com base nos próprios valores de cada exemplo, sem depender do lote.",
-  "Os efeitos principais são suavizar o terreno de otimização, permitir learning rates maiores e reduzir a sensibilidade à inicialização dos pesos. Na prática, a rede treina de forma mais previsível, e a escolha entre as duas variantes depende do tipo de dado e do tamanho do lote."
+  "De cada valor se tira a média e se divide pelo desvio padrão. Depois a rede aplica uma escala e um deslocamento que ela mesma aprende.",
+  "O BatchNorm calcula a média de cada característica sobre os exemplos do lote. Por isso sofre com lotes pequenos e, no uso, troca para médias guardadas no treino.",
+  "O LayerNorm calcula sobre os valores de um único exemplo, sem depender do lote. É o comum em Transformers.",
+  "Na prática, permite learning rates maiores e torna a escolha dos pesos iniciais menos delicada."
  ],
- "exemplo": "Uma camada com saídas 10, 20 e 30 passa, após normalização, para valores centrados em zero, com dispersão próxima de 1.",
+ "exemplo": "Saídas 10, 20 e 30 têm média 20 e desvio de cerca de 8,16. Normalizadas, viram cerca de -1,22, 0 e 1,22.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +21,38 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "De onde sai a média",
+   "colunas": [
+    [
+     "BatchNorm",
+     [
+      "mesma característica",
+      "vários exemplos do lote",
+      "no uso: média guardada"
+     ]
+    ],
+    [
+     "LayerNorm",
+     [
+      "um exemplo só",
+      "várias características dele",
+      "no uso: a mesma conta"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar BatchNorm em modo de treino na hora de prever. A resposta passa a depender de quem está no lote.",
+  "Confundir com ajustar a escala dos dados de entrada, que é feito antes da rede."
+ ],
+ "desafio": {
+  "pergunta": "Falta memória e o lote caiu para 2 exemplos. O treino com BatchNorm ficou instável. O que você troca?",
+  "resposta": "Use uma normalização que não dependa do lote, como LayerNorm ou GroupNorm. Média e desvio de 2 exemplos variam demais de um passo para outro."
+ },
+ "padrao": true
 }

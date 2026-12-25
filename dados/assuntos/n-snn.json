@@ -3,7 +3,7 @@
  "nome": "Redes de pulso",
  "pai": "n-arq",
  "ordem": 12,
- "lugar": "Fica dentro de Arquiteturas de rede porque muda o modo como a rede representa a informação: pelo tempo dos eventos, e não por camadas de números. É uma família própria, não um detalhe de treino.",
+ "lugar": "Fica dentro de Arquiteturas de rede porque muda o modo como a rede representa a informação: pelo tempo dos eventos, e não por números contínuos. É uma família própria, não um detalhe de treino.",
  "patente": 1,
  "motivo": "Mostra uma rede que trabalha por eventos no tempo, com vantagem possível em hardware especializado. Ajuda a separar essa ideia da rede recorrente, que tem memória mas usa números contínuos.",
  "frase": "Redes de pulso são redes em que os neurônios se comunicam por pulsos no tempo, e não por números contínuos a cada passo.",
@@ -24,5 +24,32 @@
  "erros": [
   "Achar que o pulso é um número contínuo. Cada pulso é um evento no tempo, que acontece ou não acontece.",
   "Esperar economia automática de energia. A vantagem depende de hardware que aproveita os eventos."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O potencial sobe até passar do limite de 1,0",
+   "unidade": "",
+   "max": 1.2,
+   "itens": [
+    [
+     "Passo 1",
+     0.3
+    ],
+    [
+     "Passo 2",
+     0.57
+    ],
+    [
+     "Passo 3",
+     0.81
+    ],
+    [
+     "Passo 4: dispara",
+     1.03
+    ]
+   ],
+   "nota": "A cada passo, 0,9 do potencial anterior mais 0,3. Números inventados para o exemplo."
+  }
  ]
 }

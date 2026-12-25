@@ -25,5 +25,98 @@
  "erros": [
   "Achar que mistura de especialistas é atenção. O roteador só dá pesos; a atenção é outro mecanismo, que relaciona elementos da entrada entre si.",
   "Esquecer a memória. Todos os especialistas ficam na memória, mesmo que só alguns rodem por vez."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho de um token entre 8 especialistas",
+   "nos": [
+    [
+     "token",
+     "dado",
+     "Token",
+     "O pedaço de entrada que está sendo processado."
+    ],
+    [
+     "rot",
+     "decisao",
+     "Roteador",
+     "Dá os pesos e escolhe 2 dos 8 especialistas para este token."
+    ],
+    [
+     "a",
+     "passo",
+     "Escolha 1",
+     "Um dos 2 escolhidos. Faz a conta."
+    ],
+    [
+     "b",
+     "passo",
+     "Escolha 2",
+     "O outro escolhido. Faz a conta."
+    ],
+    [
+     "resto",
+     "dado",
+     "Outros 6",
+     "Ocupam memória, mas não fazem conta para este token."
+    ],
+    [
+     "soma",
+     "fim",
+     "Soma",
+     "Junta as respostas conforme os pesos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "token"
+    ],
+    [
+     "rot"
+    ],
+    [
+     "a",
+     "b",
+     "resto"
+    ],
+    [
+     "soma"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "token",
+     "rot",
+     "O token chega ao roteador."
+    ],
+    [
+     "rot",
+     "a",
+     "Recebe o token, com o seu peso."
+    ],
+    [
+     "rot",
+     "b",
+     "Recebe o token, com o seu peso."
+    ],
+    [
+     "a",
+     "soma",
+     "Entrega a resposta."
+    ],
+    [
+     "b",
+     "soma",
+     "Entrega a resposta."
+    ],
+    [
+     "rot",
+     "resto",
+     "Não são ativados para este token.",
+     "barrada"
+    ]
+   ]
+  }
  ]
 }

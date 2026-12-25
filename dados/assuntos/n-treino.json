@@ -6,12 +6,23 @@
  "lugar": "É o processo que ajusta os pesos de uma rede neural.",
  "patente": 5,
  "motivo": "Ajuda a interpretar por que um modelo não aprende. Poucos treinam do zero.",
- "frase": "Processo que ajusta os pesos da rede repetindo previsão, cálculo do erro e correção.",
+ "frase": "Treinamento é o ciclo de prever, medir o erro e corrigir os pesos, repetido até a rede responder bem.",
  "explicacao": [
-  "Treinar uma rede é repetir um ciclo várias vezes. Primeiro a rede faz uma previsão com os dados de entrada, depois a função de custo mede o erro dessa previsão, e por fim o otimizador corrige os pesos e os biases na direção que reduz esse erro.",
-  "Cada passo desse ciclo costuma usar um lote de exemplos, e a passagem completa por todos os dados se chama época. Em cada ciclo o erro cai um pouco, mas um treino longo demais pode decorar os dados e perder a capacidade de generalizar. Regularização e diagnóstico existem para isso."
+  "Cada volta usa um lote, um punhado de exemplos. A rede prevê, a função de custo mede o erro e o backpropagation calcula a parte de cada peso nele.",
+  "O otimizador usa esse cálculo para mudar os pesos, num passo cujo tamanho é o learning rate. Passar uma vez por todos os dados é uma época.",
+  "Erro de treino baixo não basta: a rede pode estar decorando. Por isso se mede também em dados separados, chamados de validação, e se regulariza.",
+  "Quando algo não anda, olham-se os gradientes e as ativações. E o estado é salvo de tempos em tempos, para não perder horas de trabalho."
  ],
- "exemplo": "Um modelo que prevê temperatura erra em média 5 graus no começo e, após 50 épocas, erra cerca de 1 grau nos dados de treino.",
+ "exemplo": {
+  "cena": "A rede de temperatura tem 3.200 dias de treino e lotes de 32, ou seja, 100 correções por época. Números inventados para o exemplo.",
+  "passos": [
+   "No começo, o erro médio é de 5 graus, no treino e na validação.",
+   "Na época 10, o erro é de 2,5 no treino e 2,7 na validação. Os dois caem juntos.",
+   "Na época 30, são 1,4 no treino e 1,8 na validação. A equipe salva um checkpoint.",
+   "Na época 50, o treino chega a 1,0, mas a validação sobe para 2,4. A rede está decorando.",
+   "A equipe fica com o checkpoint da época 30 e testa dropout numa nova rodada."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +30,80 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Uma rede recém-criada tem pesos sorteados. Ao prever a temperatura de amanhã, erra em média 5 graus. Alguém precisa dizer a ela, peso por peso, o que mudar e quando parar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma correção dos pesos",
+   "passos": [
+    [
+     "dado",
+     "Lote de 32 dias",
+     ""
+    ],
+    [
+     "passo",
+     "Prevê as temperaturas",
+     ""
+    ],
+    [
+     "passo",
+     "Mede o erro",
+     "função de custo"
+    ],
+    [
+     "passo",
+     "Calcula o gradiente",
+     "backpropagation"
+    ],
+    [
+     "fim",
+     "Muda os pesos",
+     "otimizador e learning rate"
+    ]
+   ],
+   "volta": "Repete 100 vezes por época, sempre com outro lote."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Erro na validação: quando parar?",
+   "unidade": " graus",
+   "itens": [
+    [
+     "Época 10",
+     2.7
+    ],
+    [
+     "Época 30",
+     1.8
+    ],
+    [
+     "Época 50",
+     2.4
+    ]
+   ],
+   "nota": "No treino o erro foi 2,5, 1,4 e 1,0: só caiu. Números inventados."
+  }
+ ],
+ "partes": {
+  "n-loss": "transforma a previsão errada num número que o ciclo tenta baixar",
+  "m-backp": "reparte esse erro entre os pesos, voltando pela rede",
+  "n-otim": "decide como usar o gradiente para mudar cada peso",
+  "n-lr": "controla o tamanho de cada mudança, grande demais oscila e pequeno demais arrasta",
+  "n-regul": "segura a rede quando o erro de treino cai e o de validação não",
+  "n-norm": "mantém os valores internos numa escala que deixa o ciclo estável",
+  "n-debug": "mostra por que o erro não cai, olhando gradientes e ativações",
+  "n-ckpt": "guarda o estado para retomar ou voltar à melhor época"
+ },
+ "erros": [
+  "Parar pelo erro de treino. Ele pode continuar caindo enquanto o modelo piora.",
+  "Mudar várias coisas entre duas rodadas. Depois não se sabe o que fez diferença."
+ ],
+ "comecar": "Separe a validação antes de treinar. Depois anote, a cada época, o erro nos dois conjuntos e salve o melhor checkpoint.",
+ "desafio": {
+  "pergunta": "Em outra rodada, o erro da rede de temperatura fica em 5 graus, no treino e na validação, por 20 épocas. Você liga o dropout?",
+  "resposta": "Não. A rede nem aprendeu o treino, e dropout dificulta mais. Olhe os gradientes, o learning rate e se os pesos estão mesmo sendo atualizados."
+ },
+ "padrao": true
 }

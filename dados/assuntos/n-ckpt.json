@@ -6,12 +6,13 @@
  "lugar": "É o que o treinamento salva para poder continuar depois. Vale para qualquer rede, grande ou pequena.",
  "patente": 3,
  "motivo": "Evita perder treino. É cuidado prático, não assunto de fundo.",
- "frase": "Arquivo de pesos e otimizador, que só carrega em código com a mesma arquitetura.",
+ "frase": "Checkpoint é o arquivo que salva o estado do treino, para continuar depois ou usar o modelo em outro lugar.",
  "explicacao": [
-  "Um checkpoint em formato .pt guarda os pesos da rede e, se salvo, o estado do otimizador. Ele não guarda o código do ambiente, a lógica do agente nem os dados de treino, por isso pode ser transferido entre máquinas.",
-  "Para carregar, o código precisa ser compatível: mesma arquitetura, mesmo obs_shape, mesmo hidden_size e mesmo número de ações. Qualquer diferença gera erro de size mismatch. Salvar com state_dict é a prática recomendada, pois salvar o objeto inteiro com torch.save fica frágil e depende do código."
+  "O mínimo são os pesos. Para retomar o treino do mesmo ponto, salve também o estado do otimizador, o número da época e o agendamento do learning rate.",
+  "No PyTorch, o recomendado é salvar o state_dict, um dicionário com os valores. Salvar o objeto inteiro prende o arquivo às classes e pastas do código.",
+  "O arquivo não traz o código nem os dados. Para carregar, monte antes um modelo com a mesma estrutura: mesmas camadas e mesmos tamanhos."
  ],
- "exemplo": "Um checkpoint treinado com hidden_size 128 não carrega em um modelo com hidden_size 256, e o PyTorch acusa size mismatch.",
+ "exemplo": "Um treino de 50 épocas salva um checkpoint a cada 10. A máquina cai na época 37. Ele volta da época 30 e repete 7 épocas, em vez de 37.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Guardar só os pesos e estranhar que o treino retomado se comporta diferente. O otimizador recomeçou do zero.",
+  "Sobrescrever sempre o mesmo arquivo. Se o treino piorar, a versão boa se perde."
+ ],
+ "desafio": {
+  "pergunta": "O checkpoint da época 30 foi treinado com camada oculta de 128. Para continuar, alguém monta o modelo com 256. O que acontece e o que fazer?",
+  "resposta": "O PyTorch acusa size mismatch, porque os formatos dos pesos não batem. Recrie o modelo com 128. Se precisar mesmo de 256, essas camadas terão de ser treinadas de novo."
+ },
+ "padrao": true
 }

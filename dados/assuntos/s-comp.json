@@ -6,13 +6,22 @@
  "lugar": "São as peças de terceiros que a cadeia traz para o software.",
  "patente": 6,
  "motivo": "A IA sugere pacotes com facilidade, então conferir o que entra continua necessário.",
- "frase": "Peças de terceiros que o projeto usa, declaradas por você ou trazidas por outras.",
+ "frase": "Dependências são os pacotes de terceiros que o projeto usa, tanto os que você declara quanto os que vêm junto com eles.",
  "explicacao": [
-  "Componentes incluem o código próprio e as dependências de terceiros. Uma dependência direta é a que o projeto declara; uma dependência transitiva é a que vem dentro dela. A transitiva só aparece no inventário se a ferramenta resolver a árvore completa.",
-  "O vocabulário é a base: package é a unidade distribuída; package manager instala, como npm, pnpm, Maven e pip; e package registry hospeda os pacotes, como npm registry, Maven Central e PyPI. Artifact é a saída versionada do build, como um jar, um tgz, um wheel ou uma imagem OCI.",
-  "Entender esses papéis mostra por onde um ataque pode entrar: um pacote malicioso no registry, um package manager mal configurado ou um pipeline comprometido. Os modelos de componente servem para inventariar e para decidir em que se pode confiar."
+  "Um package é a unidade distribuída. O registry o hospeda, como o npm registry, o Maven Central ou o PyPI. O package manager baixa e instala, como npm, pnpm, Maven ou pip.",
+  "A dependência direta é a que você declara. A transitiva vem dentro dela. No exemplo, uma escolha virou 15 pacotes, e 14 ninguém pediu. A transitiva só entra no inventário se a ferramenta resolver a árvore inteira.",
+  "Cada passo é uma porta de ataque: um pacote malicioso no registry, um gerenciador apontado para o servidor errado ou um pipeline comprometido. Por isso a conferência vem antes de instalar, quando ainda é barato recusar.",
+  "O que entra precisa ficar fixado. O lockfile guarda a versão e o hash, um resumo que muda se o arquivo mudar. Assim o build não pega outra versão sozinho."
  ],
- "exemplo": "Um projeto que declara uma biblioteca de web importa, por dentro dela, outras bibliotecas que também passam a aparecer como componentes do inventário.",
+ "exemplo": {
+  "cena": "Numa loja virtual, o assistente sugere o pacote pdf-facil para gerar notas. Antes de aceitar, a desenvolvedora resolve conferir o que vai entrar. Nomes e números inventados.",
+  "passos": [
+   "Ela procura o nome no registry, o servidor que hospeda os pacotes, e confere quem publica, desde quando e onde está o código.",
+   "O gerenciador, como npm ou pnpm, instala o pacote. O lockfile, arquivo com as versões exatas, ganha 15 entradas: o pdf-facil e 14 que vieram com ele.",
+   "Ela lê as 15 entradas na revisão do código. Um pacote pode trazer um script que roda já na instalação, por isso vale instalar primeiro com os scripts desligados.",
+   "O pipeline instala a partir do lockfile e gera o artifact, a saída versionada do build, como uma imagem de container."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +29,95 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um assistente de código sugere instalar um pacote para gerar PDF. A pessoa aceita sem olhar. O nome pode não existir, ser parecido com o de um pacote famoso ou ter sido registrado por um atacante.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde um pacote chega à loja",
+   "nos": [
+    [
+     "dev",
+     "pessoa",
+     "Pessoa",
+     "Escolhe o pacote e revisa o que mudou."
+    ],
+    [
+     "reg",
+     "dado",
+     "Registry",
+     "Servidor onde os pacotes são publicados."
+    ],
+    [
+     "ger",
+     "passo",
+     "Gerenciador",
+     "Resolve a árvore e baixa os pacotes."
+    ],
+    [
+     "lock",
+     "dado",
+     "Lockfile",
+     "Anota a versão e o hash de cada pacote."
+    ],
+    [
+     "art",
+     "fim",
+     "Artifact",
+     "O que o build gera e vai para o ar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "dev",
+     "reg"
+    ],
+    [
+     "ger"
+    ],
+    [
+     "lock"
+    ],
+    [
+     "art"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "dev",
+     "ger",
+     "Pede o pdf-facil."
+    ],
+    [
+     "reg",
+     "ger",
+     "Entrega o pdf-facil e os 14 que ele usa."
+    ],
+    [
+     "ger",
+     "lock",
+     "Anota as 15 entradas."
+    ],
+    [
+     "lock",
+     "art",
+     "O pipeline instala o que está anotado."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-transi": "é o que entra sem ser escolhido: os 14 pacotes do exemplo, onde uma falha pode se esconder"
+ },
+ "erros": [
+  "Instalar o nome sugerido sem conferir se é o pacote certo e quem o publica.",
+  "Contar como dependência só o que aparece na lista declarada.",
+  "Deixar o lockfile fora do repositório, e cada build pegar versões diferentes."
+ ],
+ "comecar": "Coloque o lockfile no repositório e faça o pipeline instalar a partir dele. Na revisão, trate cada entrada nova do lockfile como código que entra no projeto.",
+ "desafio": {
+  "pergunta": "O registry mostra que o pdf-facil foi criado ontem, por uma conta sem outros pacotes e sem repositório. O código de exemplo funciona. Você instala?",
+  "resposta": "Não. Funcionar não prova que é seguro, e o pacote não tem histórico. Procure uma biblioteca conhecida para o mesmo fim e confira o nome na documentação dela."
+ },
+ "padrao": true
 }

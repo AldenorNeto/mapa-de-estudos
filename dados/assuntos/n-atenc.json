@@ -6,12 +6,23 @@
  "lugar": "É a peça central do Transformer, e não um tipo de rede ao lado dele.",
  "patente": 6,
  "motivo": "É o mecanismo que faz o Transformer funcionar. Pede entendimento, não implementação.",
- "frase": "Mecanismo que pesa cada elemento de entrada pela relevância para a consulta atual.",
+ "frase": "Atenção é o mecanismo em que cada pedaço da entrada escolhe quanto aproveitar de cada um dos outros para entender o próprio papel.",
  "explicacao": [
-  "A atenção calcula, para cada elemento, quanto ele deve olhar para os demais. Cada item gera uma query, a pergunta sobre o que procura; uma key, a descrição do que oferece; e um value, a informação em si. O peso de cada value vem da comparação entre query e key.",
-  "Na autoatenção, cada elemento acessa qualquer outro, o que dá dependências globais de uma vez. Na atenção multi-cabeça, há várias cabeças, e cada uma aprende um tipo de relação, como semântica ou sintática. A atenção é a base do Transformer."
+  "A conta tem poucos passos. Multiplica-se a query pela key, número a número, e soma-se. O resultado é dividido pela raiz do tamanho da key, para não crescer demais, e o softmax transforma as notas em pesos.",
+  "As matrizes que criam query, key e value são aprendidas no treino. Ninguém escreve a regra de que \"ele\" deve procurar um substantivo. Na autoatenção, todos os tokens fazem isso ao mesmo tempo, e qualquer um alcança qualquer outro de uma vez.",
+  "Uma só conta mistura tudo num critério. A atenção multi-cabeça faz várias em paralelo, cada uma com suas matrizes, e junta os resultados. Uma cabeça pode acompanhar a concordância e outra a referência, mas os papéis surgem do treino e nem sempre são claros.",
+  "Nos modelos que só geram texto, uma máscara impede olhar para as palavras seguintes. Como todo par é comparado, o custo cresce com o quadrado do tamanho, e daí vêm as versões eficientes."
  ],
- "exemplo": "Em uma frase, a palavra ele pode dar mais peso à palavra João do que às demais, por ser o seu referente.",
+ "exemplo": {
+  "cena": "Um modelo que lê a frase dos dois lados processa a frase do troféu. Cada palavra conta como um token, o pedaço que ele lê, e os pesos abaixo são inventados.",
+  "passos": [
+   "Cada token começa como um vetor, uma lista de números.",
+   "Desse vetor saem três outros: a query, o que o token procura; a key, o que ele oferece; e o value, o conteúdo que entrega.",
+   "A query de \"ele\" é comparada com a key de cada token. Quanto mais combinam, maior a nota.",
+   "As notas viram pesos que somam 100%: troféu fica com 70%, armário com 20% e o resto com 10%.",
+   "O novo vetor de \"ele\" é a soma dos values, cada um na proporção do seu peso. Ele passa a carregar muito de \"troféu\"."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +30,67 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Na frase \"O troféu não entrou no armário porque ele era grande demais\", quem é grande? A palavra \"ele\", sozinha, não diz. O modelo precisa buscar a resposta em outras palavras, e não apenas nas vizinhas.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Para onde \"ele\" olha",
+   "unidade": "%",
+   "itens": [
+    [
+     "troféu",
+     70
+    ],
+    [
+     "armário",
+     20
+    ],
+    [
+     "demais palavras somadas",
+     10
+    ]
+   ],
+   "nota": "Pesos inventados de uma única cabeça. Somam 100%."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o vetor novo de \"ele\" é calculado",
+   "passos": [
+    [
+     "passo",
+     "Comparar",
+     "query de \"ele\" com cada key"
+    ],
+    [
+     "passo",
+     "Ajustar a escala",
+     "dividir pela raiz do tamanho da key"
+    ],
+    [
+     "passo",
+     "Softmax",
+     "notas viram pesos que somam 1"
+    ],
+    [
+     "fim",
+     "Somar os values",
+     "cada um na proporção do peso"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-longo": "reduz a conta quando o texto é longo, comparando menos pares ou aproximando o resultado"
+ },
+ "erros": [
+  "Ler o peso como explicação da resposta. Há várias cabeças e camadas, e um peso alto não prova a causa.",
+  "Achar que a atenção sabe a ordem das palavras. A posição precisa ser informada à parte."
+ ],
+ "comecar": "Faça à mão a conta para três tokens com vetores de dois números: notas, escala, softmax e soma. Depois compare com a função pronta de uma biblioteca.",
+ "desafio": {
+  "pergunta": "Troque \"grande\" por \"pequeno\" na frase. Num modelo que só olha para trás, o vetor na posição de \"ele\" já consegue saber se é o troféu ou o armário?",
+  "resposta": "Não. A palavra que decide vem depois, e a máscara a esconde. A escolha só pode aparecer a partir da posição de \"pequeno\". Num modelo que lê os dois lados, o próprio \"ele\" pode usá-la."
+ },
+ "padrao": true
 }

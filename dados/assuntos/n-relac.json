@@ -6,12 +6,23 @@
  "lugar": "Atenção entre entidades fica dentro de Encoder por entidade porque é a etapa que transforma embeddings isolados em representações relacionais.",
  "patente": 5,
  "motivo": "É uma aplicação da atenção, boa para aprofundar depois do Transformer.",
- "frase": "Self-attention que pondera a influência mútua entre entidades, como ameaça, cooperação e bloqueio.",
+ "frase": "Atenção entre entidades é a etapa em que cada coisa da cena olha para as outras e decide quanto cada uma importa para ela.",
  "explicacao": [
-  "A atenção entre entidades calcula como cada entidade influencia e é influenciada pelas outras. Ela captura relações espaciais, como distância e alcance, relações estratégicas, como ameaça e bloqueio, e dependências temporais quando há memória.",
-  "Como o número de entidades varia, a atenção funciona bem, porque não depende de uma posição fixa. Quando a visibilidade limita o que o agente percebe, uma máscara impede que as entidades ocultas entrem no cálculo, e o resultado é uma matriz do mesmo tamanho com cada linha contextualizada."
+  "É uma autoatenção: as mesmas entidades perguntam e respondem. O resultado tem o mesmo tamanho da entrada, uma linha por entidade, só que cada linha agora depende das outras. Assim entram relações como distância, ameaça, cooperação e bloqueio.",
+  "A rede não recebe essas relações prontas. Ela aprende, pelo treino, quais combinações de atributos merecem peso. A posição relativa entre duas entidades ajuda muito nisso.",
+  "O número de entidades pode variar, porque os pesos são calculados entre os pares presentes, sem uma vaga fixa para cada uma. Para o tempo, como saber de onde o inimigo veio, é preciso ainda alguma memória.",
+  "Quando o agente não vê tudo, a máscara de visibilidade tira da conta o que está oculto. Com mais de uma camada, é preciso cuidado: algo escondido do agente pode chegar até ele por meio de quem o vê."
  ],
- "exemplo": "Um agente que está perto de um inimigo dá mais peso a esse inimigo na atenção do que a um aliado distante.",
+ "exemplo": {
+  "cena": "No jogo há o agente, um inimigo perto, um aliado longe e um segundo inimigo atrás de um muro, que só o aliado vê. Os pesos são inventados.",
+  "passos": [
+   "Cada personagem já chega como um vetor, uma lista de números com posição, tipo e vida.",
+   "O vetor do agente é comparado com os vetores dos outros. Cada comparação vira um peso, e os pesos somam 100%.",
+   "O inimigo perto fica com 60%, o próprio agente com 25% e o aliado distante com 15%.",
+   "O inimigo atrás do muro recebe 0%, porque a máscara o tira da conta do agente.",
+   "O novo vetor do agente mistura os outros conforme esses pesos, e agora carrega a ameaça próxima."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +30,96 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um agente de um jogo de bandeira recebe a ficha de cada personagem em separado. Ele sabe que há um inimigo e um aliado, mas nada nas fichas diz que o inimigo está entre ele e a bandeira.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "A quem o agente dá atenção",
+   "unidade": "%",
+   "itens": [
+    [
+     "Inimigo perto",
+     60
+    ],
+    [
+     "O próprio agente",
+     25
+    ],
+    [
+     "Aliado distante",
+     15
+    ],
+    [
+     "Inimigo atrás do muro",
+     0
+    ]
+   ],
+   "nota": "Pesos inventados. Somam 100%."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "Como o escondido vaza em duas camadas",
+   "nos": [
+    [
+     "oculto",
+     "dado",
+     "Inimigo oculto",
+     "Está atrás do muro. O agente não o vê."
+    ],
+    [
+     "aliado",
+     "passo",
+     "Aliado",
+     "Vê o inimigo oculto e também é visto pelo agente."
+    ],
+    [
+     "agente",
+     "pessoa",
+     "Agente",
+     "Quem decide. Só deveria saber do que ele próprio vê."
+    ]
+   ],
+   "fileiras": [
+    [
+     "oculto",
+     "aliado"
+    ],
+    [
+     "agente"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "oculto",
+     "aliado",
+     "Camada 1: o vetor do aliado absorve o inimigo oculto."
+    ],
+    [
+     "aliado",
+     "agente",
+     "Camada 2: o agente lê o aliado e recebe junto o que ele absorveu."
+    ],
+    [
+     "oculto",
+     "agente",
+     "A máscara bloqueia só o caminho direto.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-masc": "tira da conta o que o agente não pode ver, para ele não aprender com informação que não terá"
+ },
+ "erros": [
+  "Achar que peso alto significa ameaça. O peso diz o que entrou na mistura, e a rede pode usá-lo de várias formas.",
+  "Esperar que a atenção saiba a distância sozinha. Posição e tipo precisam estar nos vetores de entrada."
+ ],
+ "comecar": "Monte uma cena de quatro entidades, imprima a matriz de pesos e confira duas coisas: cada linha soma 1, e nada oculto ao agente tem peso.",
+ "desafio": {
+  "pergunta": "O time usa duas camadas, cada entidade mascarada pelo que ela mesma vê. O agente não vê o inimigo atrás do muro, mas o aliado vê. O que você muda?",
+  "resposta": "Ao calcular o ponto de vista do agente, retire o inimigo oculto de todas as linhas, em todas as camadas. A não ser que o jogo permita ao aliado avisar, e então isso deve ser uma escolha declarada."
+ },
+ "padrao": true
 }

@@ -6,12 +6,12 @@
  "lugar": "É a arquitetura mais simples, só com camadas densas.",
  "patente": 3,
  "motivo": "É a rede mais simples e aparece dentro das outras.",
- "frase": "Rede com camadas densas em fluxo unidirecional, usada para dados tabulares e classificação.",
+ "frase": "MLP é a rede neural mais simples: camadas em que cada neurônio se liga a todos os da camada seguinte, sempre para a frente.",
  "explicacao": [
-  "O perceptron multicamadas, ou MLP, é a rede feedforward mais básica. Todas as entradas de uma camada se ligam a todos os neurônios da seguinte, e a informação segue sempre em uma direção, sem ciclos.",
-  "Ele serve para classificação, regressão e dados tabulares, em que cada coluna é uma variável. Como não aproveita a estrutura espacial ou temporal, costuma perder para as arquiteturas especializadas em imagem e sequência, mas é a base para entender as demais."
+  "O perceptron multicamadas, ou MLP, recebe um número fixo de valores. Cada camada os combina com pesos, aplica uma função não linear, que permite desenhar curvas, e passa o resultado adiante, sem ciclos.",
+  "Ele serve para tabelas, em que cada coluna é uma variável, tanto para escolher uma classe como para prever um número. Como não aproveita vizinhança nem ordem, costuma perder para redes especializadas em imagem e sequência. Também aparece como peça dentro delas."
  ],
- "exemplo": "Um MLP com 10 entradas, uma camada oculta de 32 neurônios e 3 saídas pode prever a classe de um cliente a partir de seus dados.",
+ "exemplo": "Uma loja classifica clientes em 3 perfis a partir de 10 colunas, com uma camada oculta de 32 neurônios. Há 10 x 32 + 32 = 352 parâmetros na primeira ligação e 32 x 3 + 3 = 99 na segunda, 451 no total.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +19,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Entregar colunas em escalas muito diferentes, como idade e renda, sem normalizar. O treino fica difícil.",
+  "Começar por rede em dados de tabela sem comparar com um modelo mais simples, como árvores."
+ ],
+ "desafio": {
+  "pergunta": "Depois do treino, o sistema da loja passa a enviar duas das 10 colunas em ordem trocada. O que acontece?",
+  "resposta": "As respostas ficam erradas sem nenhum aviso. Cada posição de entrada tem pesos próprios, então a ordem das colunas precisa ser a mesma do treino."
+ },
+ "padrao": true
 }

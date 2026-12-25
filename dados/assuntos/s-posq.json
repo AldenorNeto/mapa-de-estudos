@@ -9,10 +9,10 @@
  "frase": "Criptografia pós-quântica são algoritmos pensados para resistir a computadores quânticos, que quebrariam RSA e curvas elípticas com o algoritmo de Shor.",
  "explicacao": [
   "O algoritmo de Shor, rodado em um computador quântico grande o bastante, resolve fatoração e logaritmo discreto em tempo viável. Isso atinge RSA, ECC e Diffie-Hellman. Não existe hoje um computador desses, mas dados gravados agora podem ser decifrados mais tarde.",
-  "Os novos algoritmos se apoiam em outras bases, como problemas de reticulados e a segurança de funções hash. A ideia não é usar um mecanismo quântico, e sim problemas que computadores quânticos não resolvem rápido. O NIST publicou padrões nesse caminho, com troca de chaves e assinaturas.",
-  "A criptografia simétrica sofre bem menos. Para ela, a recomendação prática é usar chaves maiores, como AES-256. A migração é gradual, e muitos sistemas combinam o clássico com o pós-quântico."
+  "Os novos algoritmos se apoiam em outras bases, como problemas de reticulados e a segurança de funções hash. A ideia não é usar um mecanismo quântico, e sim problemas para os quais não se conhece ataque quântico rápido. O NIST publicou padrões nesse caminho, com troca de chaves e assinaturas.",
+  "A criptografia simétrica sofre bem menos. O NIST avalia que o AES-128 deve seguir seguro por décadas, e quem quer mais folga usa AES-256. A migração é gradual, e muitos sistemas combinam o clássico com o pós-quântico."
  ],
- "exemplo": "Um arquivo sigiloso é cifrado hoje com RSA-2048 e gravado por um atacante. Se um computador quântico capaz existir daqui a 15 anos, o atacante decifra o arquivo nessa época.",
+ "exemplo": "Um arquivo sigiloso é cifrado hoje com AES, e a chave vai protegida com RSA-2048. Um atacante grava os dois. Se um computador quântico capaz existir daqui a 15 anos, ele abre a chave e lê o arquivo.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,35 @@
  "erros": [
   "Achar que a migração já terminou. Ela ainda está em curso em muitos sistemas.",
   "Confundir com computação quântica. São algoritmos clássicos, rodando em computadores comuns."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que trocar e o que manter",
+   "colunas": [
+    [
+     "Shor quebra",
+     [
+      "RSA",
+      "Curvas elípticas",
+      "Diffie-Hellman"
+     ]
+    ],
+    [
+     "Sofre bem menos",
+     [
+      "Cifra simétrica",
+      "AES-256 dá mais folga"
+     ]
+    ],
+    [
+     "Novos padrões",
+     [
+      "Troca de chaves e assinaturas",
+      "Base em reticulados ou hash"
+     ]
+    ]
+   ]
+  }
  ]
 }

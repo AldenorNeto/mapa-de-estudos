@@ -6,12 +6,22 @@
  "lugar": "São os tipos de rede neural, separados pela forma como os neurônios se ligam.",
  "patente": 5,
  "motivo": "Dá critério para escolher a família certa. O Transformer concentra o maior peso.",
- "frase": "Famílias de redes com estrutura escolhida conforme o tipo de dado de entrada.",
+ "frase": "Arquiteturas de rede são os modos de ligar os neurônios, cada um feito para aproveitar a organização de um tipo de dado.",
  "explicacao": [
-  "As redes neurais modernas são especializadas por tipo de dado e de estrutura. Um modelo de tabela, uma imagem, uma série temporal e um grafo pedem arquiteturas diferentes, porque cada uma precisa aproveitar a organização própria do dado.",
-  "As famílias principais são a recorrente, com LSTM e GRU; a convolucional, com CNN e ResNet, além da CapsNet, que tenta preservar as relações entre as partes e o todo; a relacional, com GNN; a de atenção, com Transformer; a generativa, com VAE e GAN; e as clássicas, como MLP, RBM e SOM. Há uma tendência de aproximação entre Transformers e GNNs, que começam a ser vistos como estruturas gerais."
+  "A escolha parte de uma pergunta: que organização o dado tem? Uma grade, como a foto, pede filtros que valem em qualquer lugar. Uma sequência pede memória ou atenção. Ligações entre itens pedem troca de mensagens. Uma lista de coisas sem ordem pede pesos compartilhados.",
+  "Quando a rede já traz essa organização pronta, precisa aprender menos a partir dos exemplos. Por outro lado, uma suposição errada atrapalha: filtros de vizinhança não ajudam numa tabela em que a ordem das colunas é arbitrária.",
+  "As famílias se combinam. Um autoencoder pode usar camadas convolucionais, e um Transformer pode usar mistura de especialistas. A autoatenção pode ainda ser vista como troca de mensagens num grafo em que todos se ligam.",
+  "Há também formas voltadas a outra tarefa: gerar exemplos novos, comprimir, lembrar um padrão ou organizar dados sem rótulos."
  ],
- "exemplo": "Uma CNN aplica o mesmo filtro em toda a imagem, enquanto uma RNN passa o estado de um passo para o seguinte ao ler uma frase.",
+ "exemplo": {
+  "cena": "A cooperativa separa o que tem: fotos de frutas, a temperatura do galpão hora a hora e uma tabela com o cadastro dos lotes.",
+  "passos": [
+   "Na foto, pontos vizinhos se relacionam. A equipe usa uma CNN, que passa o mesmo filtro pela imagem toda.",
+   "Um conjunto de 16 filtros de 3 por 3 em 3 cores tem 448 parâmetros, muito menos que os 12 milhões da camada densa.",
+   "Na temperatura, a ordem importa. Uma rede recorrente lê hora a hora e guarda um resumo.",
+   "Na tabela de lotes, não há vizinhança nem ordem entre as colunas. Um MLP basta como primeira tentativa."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +29,61 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Uma cooperativa de frutas quer usar um só MLP para tudo. Numa foto de 200 por 200 pixels coloridos são 120.000 entradas. Só 100 neurônios na primeira camada já dão 12.000.100 parâmetros, e a rede nem sabe quais pixels são vizinhos.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Que forma tem o seu dado?",
+   "colunas": [
+    [
+     "Tabela ou grade",
+     [
+      "cadastro em tabela: MLP",
+      "foto de fruta: CNN"
+     ]
+    ],
+    [
+     "Sequência",
+     [
+      "temperatura por hora: RNN",
+      "texto: Transformer"
+     ]
+    ],
+    [
+     "Ligações ou conjunto",
+     [
+      "átomos de uma molécula: GNN",
+      "lista de personagens: encoder por entidade"
+     ]
+    ]
+   ],
+   "nota": "São pontos de partida. Compare sempre com um modelo mais simples."
+  }
+ ],
+ "partes": {
+  "n-mlp": "o ponto de partida, para tabelas, e a peça densa que aparece dentro das outras",
+  "n-cnn": "aproveita a vizinhança em imagens e outras grades",
+  "n-sequ": "lê sequências passo a passo, guardando um resumo do que passou",
+  "n-transf": "usa atenção para que cada pedaço da entrada consulte os outros, mesmo os distantes",
+  "n-gnn": "trata dados em que as ligações entre os itens são a informação",
+  "n-gerat": "serve quando o objetivo é criar exemplos novos, e não classificar",
+  "n-ent": "atende cenas descritas como uma lista de coisas, de tamanho variável",
+  "n-autoenc": "comprime e reconstrói, útil para reduzir dados e achar o que destoa",
+  "n-moe": "divide a rede em especialistas e ativa poucos, para ter mais capacidade por conta feita",
+  "n-ebm": "descem até um estado de baixa energia, como ao completar um padrão com ruído",
+  "n-som": "arruma dados sem rótulos numa grade em que parecidos ficam perto",
+  "n-snn": "representam a informação no momento em que cada pulso acontece"
+ },
+ "erros": [
+  "Escolher a arquitetura pela moda. Para tabela pequena, um modelo simples pode ganhar de um Transformer.",
+  "Achar que cada família só serve a um dado. Transformers, por exemplo, também são usados em imagem.",
+  "Ignorar o custo de treinar e de rodar ao comparar duas opções que acertam parecido."
+ ],
+ "comecar": "Para cada dado, anote a forma de uma amostra e o que não pode mudar a resposta, como a ordem das linhas. Depois treine a opção mais simples como referência.",
+ "desafio": {
+  "pergunta": "A cooperativa agora quer prever atrasos usando quais produtores entregam em quais galpões, e quais galpões abastecem quais mercados. Que família você testa?",
+  "resposta": "Uma GNN, porque a informação está nas ligações: cada produtor, galpão ou mercado é um nó. Antes, meço um modelo simples sobre uma tabela com contagens dessas ligações, para saber se o grafo compensa."
+ },
+ "padrao": true
 }
