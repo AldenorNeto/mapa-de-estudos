@@ -23,5 +23,33 @@
  "erros": [
   "Esquecer a capacidade graphics, e o Vulkan não achar o driver no container.",
   "Pôr a API e o renderizador no mesmo nó de GPU."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que precisa existir para o pod usar a GPU",
+   "camadas": [
+    [
+     "Pod",
+     "pede nvidia.com/gpu: 1"
+    ],
+    [
+     "Scheduler",
+     "só escolhe nó com GPU livre"
+    ],
+    [
+     "Device plugin",
+     "anuncia a GPU do nó como recurso"
+    ],
+    [
+     "NVIDIA Container Toolkit",
+     "entrega o dispositivo ao container"
+    ],
+    [
+     "Host",
+     "driver e placa de vídeo"
+    ]
+   ]
+  }
  ]
 }

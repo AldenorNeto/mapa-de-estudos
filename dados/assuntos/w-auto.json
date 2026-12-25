@@ -8,16 +8,56 @@
  "motivo": "Ajuda no custo e nos picos, em geral por configuração.",
  "frase": "Autoscaling ajusta a quantidade ou o tamanho dos pods conforme a demanda muda.",
  "explicacao": [
-  "Autoscaling adapta os pods à demanda, para que a aplicação não fique sobrecarregada nem ociosa. Há três tipos: HPA, que aumenta ou diminui o número de pods por CPU, memória ou métricas customizadas; VPA, que ajusta requests e limits; e KEDA, que escala por eventos externos.",
-  "O VPA reinicia pods para aplicar as mudanças, então exige cuidado. O KEDA é indicado para filas e Kafka, porque sobe mais pods quando a fila cresce e ajuda a controlar o backpressure.",
-  "No horário de pico, o HPA atende mais requisições simultâneas. Um serviço constante e pesado pode usar VPA para ficar mais eficiente. Também é possível escalar por RPS, e não só por CPU."
+  "O HPA muda o número de pods por CPU, memória ou métricas próprias, como requisições por segundo. O VPA ajusta requests e limits, o que cada pod reserva e pode usar. O KEDA escala por eventos externos, como fila ou Kafka, e pode chegar a zero.",
+  "No modo Recreate, o VPA derruba o pod para recriá-lo. O modo InPlaceOrRecreate tenta ajustar sem isso, se o cluster permitir."
  ],
- "exemplo": "Uma fila de mensagens que cresce faz o KEDA subir mais pods consumidores até a fila esvaziar.",
+ "exemplo": "Miniaturas esperam numa fila. Com meta de 100 mensagens por pod, 1.000 mensagens pedem 10 pods, e o KEDA os sobe até a fila baixar.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11,
    17
   ]
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três jeitos de escalar",
+   "colunas": [
+    [
+     "HPA",
+     [
+      "mais ou menos pods",
+      "olha CPU, memória ou outra métrica",
+      "pico de acessos"
+     ]
+    ],
+    [
+     "VPA",
+     [
+      "pods maiores ou menores",
+      "olha o consumo de cada pod",
+      "carga constante e pesada"
+     ]
+    ],
+    [
+     "KEDA",
+     [
+      "mais ou menos pods",
+      "olha fila ou outro evento",
+      "consumidores de mensagens"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar HPA e VPA sobre a mesma métrica de CPU ou memória, um atrapalhando o outro.",
+  "Escalar por CPU um consumidor que passa o tempo esperando resposta."
+ ],
+ "desafio": {
+  "pergunta": "A fila de miniaturas cresce, mas a CPU dos pods fica em 15% porque eles esperam o armazenamento. HPA por CPU ou KEDA?",
+  "resposta": "KEDA pelo tamanho da fila, pois a CPU não mostra o atraso. Antes, confira se o armazenamento aguenta mais pods pedindo ao mesmo tempo."
+ },
+ "padrao": true
 }

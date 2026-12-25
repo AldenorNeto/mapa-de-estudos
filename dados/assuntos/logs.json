@@ -6,16 +6,64 @@
  "lugar": "Log é um dos sinais de telemetria, por isso fica sob sinais, ao lado de métricas e traces.",
  "patente": 6,
  "motivo": "São o primeiro lugar onde se procura um erro, e registram também os passos do agente.",
- "frase": "Registro estruturado de eventos que pode ser consultado por campo.",
+ "frase": "Logs são registros de eventos com data, gravidade e contexto, de preferência em campos que dá para consultar.",
  "explicacao": [
-  "Um log registra a ocorrência de um evento, com timestamp, severidade e contexto. Logs em texto livre são difíceis de consultar, enquanto logs estruturados, em JSON, permitem filtrar por campo, como service, level e reason. O modelo do OpenTelemetry acrescenta TraceId e SpanId para correlacionar com traces.",
-  "A consequência prática é que o log deixa de ser texto para ler e vira dado para consultar. Ele também é o sinal mais arriscado para segurança, porque um logger que registra headers pode gravar tokens. Por isso logs precisam de redaction e de retenção definida, e nunca devem ser tratados como trilha de auditoria."
+  "Um log registra que um evento aconteceu, com timestamp (data e hora), severidade e contexto. Em texto livre, a consulta depende de adivinhar as palavras. Estruturado, ele vira dado que se filtra por campo.",
+  "O modelo do OpenTelemetry, um padrão aberto de telemetria, acrescenta TraceId e SpanId. Com eles, a linha de log se liga ao trace, que é o caminho da mesma operação pelos serviços.",
+  "O log também é um sinal arriscado para a segurança, porque um logger que registra cabeçalhos pode gravar tokens. Por isso ele precisa de redaction, que é ocultar o dado sensível, e de um prazo de retenção definido."
  ],
- "exemplo": "Uma busca por service igual a payment-service, level igual a error e reason igual a gateway_timeout encontra só as falhas de timeout do gateway.",
+ "exemplo": {
+  "cena": "O serviço de avisos envia o código de troca de senha por SMS. A equipe passa a gravar cada envio como um objeto JSON, um formato de campos com nome e valor.",
+  "passos": [
+   "Cada envio grava data, level, service, reason e os identificadores do trace.",
+   "A busca pede service igual a avisos, level igual a error e reason igual a provider_timeout.",
+   "Sobram só os envios em que o provedor de SMS não respondeu a tempo.",
+   "Na revisão, a equipe vê que o cabeçalho com o token de acesso também era gravado, e passa a apagá-lo antes de gravar."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    65
   ]
- }
+ },
+ "problema": "Usuários reclamam que o código para trocar a senha não chega. O servidor grava milhares de frases soltas por hora, e cada uma foi escrita de um jeito. Achar só as falhas de um provedor de mensagens vira leitura linha a linha.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma falha de envio em dois formatos",
+   "colunas": [
+    [
+     "Texto livre",
+     [
+      "não deu pra mandar o sms, demorou",
+      "busca por palavra, que muda a cada autor",
+      "difícil contar por motivo"
+     ]
+    ],
+    [
+     "Estruturado",
+     [
+      "level: error, service: avisos",
+      "reason: provider_timeout",
+      "filtra e conta por campo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-audit": "o tipo de registro que prova quem fez o quê, guardado à parte dos logs usados para depurar"
+ },
+ "erros": [
+  "Gravar senha, token ou cabeçalho inteiro porque pode ajudar a depurar.",
+  "Usar o log comum como trilha de auditoria.",
+  "Dar a cada serviço um nome diferente para o mesmo campo."
+ ],
+ "comecar": "Escolha os campos obrigatórios de toda linha, como service, level, reason e TraceId. Depois liste o que nunca pode ser gravado.",
+ "desafio": {
+  "pergunta": "O suporte quer gravar no log o código de troca de senha enviado por SMS, para conferir reclamações. Você aceita?",
+  "resposta": "Não. Quem lê o log poderia usar o código. Grave apenas que o envio ocorreu, o resultado, o reason e um identificador para buscar o caso."
+ },
+ "padrao": true
 }

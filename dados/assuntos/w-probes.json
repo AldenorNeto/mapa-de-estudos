@@ -6,17 +6,53 @@
  "lugar": "Fica dentro de Kubernetes porque é o mecanismo com que o cluster decide o que fazer com cada pod.",
  "patente": 4,
  "motivo": "Configuração errada derruba serviço saudável. Ainda assim, é detalhe do Kubernetes.",
- "frase": "Probes verificam se um pod está pronto para tráfego, vivo ou ainda iniciando.",
+ "frase": "Probes verificam se um container do pod está pronto para tráfego, vivo ou ainda iniciando.",
  "explicacao": [
-  "Probes são verificações que o Kubernetes faz para decidir o estado de um pod. Readiness diz se ele pode receber tráfego e o tira do balanceamento quando não está pronto. Liveness diz se o pod está vivo e o reinicia quando trava ou entra em deadlock.",
-  "Startup dá tempo a um pod que demora para subir, evitando que o liveness o reinicie antes da hora. Os três são complementares, e cada um responde a uma pergunta diferente.",
-  "Um pod que espera um banco externo fica fora do tráfego até a conexão estar pronta. Probes cuidam da saúde do pod, enquanto o autoscaling cuida da demanda."
+  "Readiness decide se o pod recebe tráfego: se falha, ele sai do balanceamento, sem reiniciar. Liveness decide se o container travou: se falha, é reiniciado. Startup dá tempo a quem demora a subir e segura as outras duas até passar."
  ],
- "exemplo": "Um pod que depende de um banco externo fica fora do balanceamento até conectar, sem ser reiniciado.",
+ "exemplo": "Uma API leva 90 s para carregar. A startup tenta 30 vezes, a cada 10 s, e tolera até 300 s. Depois, a readiness só libera tráfego com o banco conectado.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    17
   ]
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada probe pergunta",
+   "colunas": [
+    [
+     "Startup",
+     [
+      "já terminou de subir?",
+      "falhou demais: reinicia"
+     ]
+    ],
+    [
+     "Readiness",
+     [
+      "pode receber pedidos?",
+      "falhou: sai do tráfego"
+     ]
+    ],
+    [
+     "Liveness",
+     [
+      "travou?",
+      "falhou demais: reinicia"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Fazer a liveness consultar o banco: ele cai, e pods saudáveis reiniciam sem parar.",
+  "Sem startup, deixar a liveness reiniciar a aplicação que ainda está carregando."
+ ],
+ "desafio": {
+  "pergunta": "A mesma API só tem liveness, com 3 falhas a cada 10 s, e leva 90 s para carregar. O que acontece e o que você muda?",
+  "resposta": "Ela é reiniciada por volta de 30 s e nunca termina de subir. Acrescente uma startup com folga acima de 90 s."
+ },
+ "padrao": true
 }

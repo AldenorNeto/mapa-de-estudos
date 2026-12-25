@@ -8,16 +8,24 @@
  "motivo": "Prova quem fez o quê, exigência que cresce com agentes, mas é um tipo de log.",
  "frase": "Log de auditoria registra quem fez o quê e quando, para investigar e comprovar.",
  "explicacao": [
-  "Um log de auditoria é um registro estruturado das ações relevantes, com usuário, ação, recurso, parâmetros, data, nível de risco e método de autenticação. A exportação de um relatório, por exemplo, pode ser registrada com o uso de MFA e um nível de risco médio.",
-  "Esses registros permitem reconstruir o que aconteceu, detectar comportamento anômalo e cumprir exigências de compliance. Entre as ferramentas usadas estão o CloudWatch com Config Rules, que detecta buckets públicos, e a combinação de Datadog com ELK, que correlaciona acessos.",
-  "O ponto de atenção é que o log precisa ser confiável e protegido, senão perde valor como prova. Por isso a auditoria deve ser estruturada, enviada a um destino separado e monitorada."
+  "Cada ação relevante vira um registro estruturado, com usuário, ação, recurso, parâmetros, data, nível de risco e método de autenticação. Assim dá para reconstruir o que houve, notar comportamento estranho e atender auditorias.",
+  "Ele só vale como prova se ninguém puder mexer nele. Por isso vai para um destino separado, com acesso restrito, e esse destino é monitorado."
  ],
- "exemplo": "Um evento em que o usuário usr-5512 exporta o arquivo sales_q4.pdf com MFA fica registrado com data, região e nível de risco.",
+ "exemplo": "O usuário usr-5512 exporta sales_q4.pdf. O registro guarda usuário, ação, arquivo, data, região, uso de MFA (segundo fator de login) e risco médio.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    2
   ],
   "completado": true
- }
+ },
+ "erros": [
+  "Deixar o registro onde o próprio usuário auditado consegue apagá-lo.",
+  "Tratar o log comum da aplicação, usado para depurar, como trilha de auditoria."
+ ],
+ "desafio": {
+  "pergunta": "usr-5512 é administrador do servidor da aplicação, e o registro da exportação fica só no disco dele. O que você muda?",
+  "resposta": "Enviar o registro, na hora, para um destino separado onde esse administrador não possa alterar nem apagar, e alertar se o envio parar."
+ },
+ "padrao": true
 }

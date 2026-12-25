@@ -6,12 +6,21 @@
  "lugar": "É uma parte da infraestrutura: administra os containers que o sistema operacional isola.",
  "patente": 5,
  "motivo": "Resolve a operação de muitos containers. Importa mais para quem cuida da plataforma.",
- "frase": "Administrar muitos containers: onde rodam, quantos são e o que fazer se caem.",
+ "frase": "Orquestração de containers é decidir onde cada container roda, quantas cópias existem e o que fazer quando algo falha.",
  "explicacao": [
-  "Com poucos containers, dá para cuidar de cada um à mão. Com muitos, o problema passa a ser decidir em que máquina cada um roda, quantas cópias existem e o que fazer quando uma falha.",
-  "O orquestrador recebe a descrição do que se quer e mantém o sistema assim. O Kubernetes é o mais usado."
+  "Você não dá ordens máquina por máquina. Descreve o que quer, como seis cópias de um programa, e o orquestrador compara isso com o que existe e age sobre a diferença.",
+  "Para repor uma cópia, ele precisa achar lugar. Três máquinas com quatro vagas somam doze. Sem uma delas sobram oito, o bastante para seis. Sem folga, o orquestrador não inventa máquina e a cópia fica esperando.",
+  "O Kubernetes é o orquestrador mais usado. Ele ajuda quando há muitos containers ou várias máquinas; para poucos, o trabalho de operar o orquestrador pode pesar mais que o ganho."
  ],
- "exemplo": "Uma máquina cai, e o orquestrador sobe os containers dela em outra sem ninguém pedir.",
+ "exemplo": {
+  "cena": "A equipe pede a um orquestrador seis conversores. Cada uma das três máquinas comporta quatro. Os números são inventados.",
+  "passos": [
+   "O orquestrador põe dois conversores em cada máquina.",
+   "A máquina C queima e leva dois conversores com ela.",
+   "Restam quatro, e as máquinas A e B têm duas vagas cada.",
+   "O orquestrador sobe os dois que faltam, um em A e outro em B, sem ninguém pedir."
+  ]
+ },
  "origem": {
   "tipo": "separado",
   "issues": [
@@ -19,5 +28,93 @@
    69
   ],
   "exemploDaIA": true
- }
+ },
+ "problema": "Um curso online converte os vídeos das aulas em containers, cada um um pacote com o programa e o que ele precisa. Com dois, dá para cuidar à mão. Com seis em três máquinas, ninguém sabe quem repõe o que caiu às três da manhã.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Seis conversores depois que a máquina C queima",
+   "nos": [
+    [
+     "eq",
+     "pessoa",
+     "Equipe",
+     "Declara que quer seis conversores."
+    ],
+    [
+     "orq",
+     "passo",
+     "Orquestrador",
+     "Compara o pedido com o que está rodando."
+    ],
+    [
+     "a",
+     "passo",
+     "Máquina A",
+     "Comporta quatro e passa de dois para três."
+    ],
+    [
+     "b",
+     "passo",
+     "Máquina B",
+     "Comporta quatro e passa de dois para três."
+    ],
+    [
+     "c",
+     "passo",
+     "Máquina C",
+     "Queimou e não recebe mais nada."
+    ]
+   ],
+   "fileiras": [
+    [
+     "eq"
+    ],
+    [
+     "orq"
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "eq",
+     "orq",
+     "Pede seis conversores."
+    ],
+    [
+     "orq",
+     "a",
+     "Sobe mais um, ficam três."
+    ],
+    [
+     "orq",
+     "b",
+     "Sobe mais um, ficam três."
+    ],
+    [
+     "orq",
+     "c",
+     "Não há como usar a máquina queimada.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-k8s": "o orquestrador mais usado, onde o pedido vira pods, controllers e agendamento em máquinas"
+ },
+ "erros": [
+  "Encher todas as máquinas e não deixar vaga para repor o que cair.",
+  "Achar que repor o container recupera o dado que estava só na máquina perdida."
+ ],
+ "comecar": "Anote quantas cópias cada serviço precisa e confira se elas cabem com uma máquina a menos.",
+ "desafio": {
+  "pergunta": "O curso agora precisa de oito conversores, e cada uma das três máquinas comporta só três. Uma queima. O que acontece?",
+  "resposta": "Restam seis vagas para oito pedidos: dois ficam esperando. Antes da falha é preciso mais folga, com outra máquina ou máquinas maiores."
+ },
+ "padrao": true
 }

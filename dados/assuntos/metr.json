@@ -6,16 +6,65 @@
  "lugar": "Métricas são um dos sinais de telemetria e ficam sob sinais, porque servem principalmente para tendência e alerta.",
  "patente": 6,
  "motivo": "Mostram a tendência e disparam o alerta, mas sozinhas não explicam a causa.",
- "frase": "Medições numéricas ao longo do tempo, boas para alertas.",
+ "frase": "Métricas são medições numéricas tiradas ao longo do tempo, boas para mostrar tendência e disparar alertas.",
  "explicacao": [
-  "Uma métrica é uma medição numérica capturada durante o funcionamento do sistema. Ela responde bem a perguntas como quantas requisições chegaram, qual é a latência P95 e se a taxa de erro subiu. Por unidade de tempo, métricas são bem mais baratas de armazenar do que logs e traces.",
-  "Os tipos são counter, que só cresce, gauge, que mostra o valor atual, e histogram, que agrupa distribuições e permite calcular P50, P95 e P99. A consequência é que a média de latência esconde a cauda, e o histograma é o instrumento certo para latência. Cuidado com a cardinalidade: labels como user_id explodem o número de séries."
+  "Uma métrica responde perguntas de quantidade: quantos pedidos chegaram, qual a latência e se a taxa de erro subiu. Como guarda só números por intervalo, custa bem menos que guardar logs e traces de cada pedido.",
+  "O tipo depende da pergunta. O counter só cresce e conta pedidos ou erros. O gauge mostra o valor do momento, como itens numa fila. O histogram guarda a distribuição e permite calcular percentis como P50, P95 e P99.",
+  "A métrica avisa que algo mudou, mas sozinha não explica a causa. Ela também tem um limite de detalhe: um rótulo com um valor por usuário multiplica as séries guardadas."
  ],
- "exemplo": "Um histograma de latência mostra P50 de 120 ms e P99 de 1,8 s, quadro que uma média de 180 ms esconderia.",
+ "exemplo": {
+  "cena": "A equipe troca a média por um histograma, que conta quantos pedidos caem em cada faixa de tempo. Os números são inventados.",
+  "passos": [
+   "O histograma mostra P50 de 120 ms: metade dos pedidos responde em até esse tempo.",
+   "O P99 é de 1,8 s: um em cada cem pedidos demora mais que isso.",
+   "A média de 180 ms continua igual e não mostra essa cauda lenta.",
+   "A equipe cria um alerta para o P99 e usa logs e traces para descobrir a causa."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    65
   ]
- }
+ },
+ "problema": "A busca do catálogo de uma biblioteca tem média de 180 ms, e o painel está verde. Mesmo assim, algumas pessoas esperam quase dois segundos pelo resultado. A média juntou muitas respostas rápidas com poucas lentas e escondeu as lentas.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tempo de resposta da busca do catálogo",
+   "unidade": " ms",
+   "max": 1800,
+   "itens": [
+    [
+     "P50",
+     120
+    ],
+    [
+     "Média",
+     180
+    ],
+    [
+     "P99",
+     1800
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. P50 e P99 são percentis."
+  }
+ ],
+ "partes": {
+  "o-slo": "transforma um número medido em meta combinada e diz quanto o serviço ainda pode falhar",
+  "o-golden": "as listas que dizem quais números olhar primeiro em serviços e recursos",
+  "o-card": "o que limita o detalhe: cada combinação de rótulos vira uma série a mais para guardar"
+ },
+ "erros": [
+  "Acompanhar só a média de latência.",
+  "Pôr o id do usuário como rótulo para investigar um caso.",
+  "Alertar sobre um número que não muda nenhuma decisão."
+ ],
+ "comecar": "Para o caminho que mais importa ao usuário, meça pedidos, erros e um histograma de latência. Depois defina qual valor dispara um alerta.",
+ "desafio": {
+  "pergunta": "Depois de uma mudança na busca, a média cai de 180 para 150 ms, mas o P99 sobe de 1,8 para 4 s. Você mantém a mudança?",
+  "resposta": "Não sem investigar. A média caiu, mas não diz quantos pedidos ficaram mais rápidos, e o pior 1% agora espera mais de 4 s. Compare o P50 e veja os pedidos lentos antes de decidir."
+ },
+ "padrao": true
 }

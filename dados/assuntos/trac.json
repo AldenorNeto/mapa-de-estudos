@@ -6,16 +6,68 @@
  "lugar": "Tracing é um dos sinais de telemetria, por isso fica sob sinais, com o correlation ID como um dos seus conceitos.",
  "patente": 6,
  "motivo": "Mostra em que etapa o tempo ou o erro surgiu, em serviços e em passos de agente.",
- "frase": "Seguir uma operação por todos os serviços que ela toca.",
+ "frase": "Tracing segue uma requisição por todos os serviços que ela toca e mostra quanto tempo cada etapa levou.",
  "explicacao": [
-  "Tracing acompanha o caminho de uma requisição pelo sistema, do gateway até o banco e os serviços externos. Cada etapa é um span, com início, duração, status e atributos, e o conjunto de spans relacionados forma um trace. Assim é possível ver onde a latência se concentra.",
-  "Trace e span descrevem a estrutura hierárquica, e o correlation ID é o identificador simples que existia antes do tracing moderno. A consequência é que, sem propagar o contexto entre serviços, cada um cria um trace isolado e o benefício principal desaparece. Isso vale também para mensageria, em que a execução ocorre depois e em outro processo."
+  "Cada etapa é um span, com início, duração, status e atributos. Os spans relacionados formam um trace, organizado como árvore: um span pai contém as chamadas que fez. Assim se vê onde a latência se concentra.",
+  "Para a árvore se montar, cada chamada precisa levar o contexto ao próximo serviço, em geral num cabeçalho HTTP. Sem isso, cada serviço cria um trace isolado e o principal benefício desaparece.",
+  "Com mensagens é igual, mesmo que a execução ocorra depois e em outro processo. Antes do tracing havia o correlation ID, um identificador simples que junta logs, mas não mostra a árvore nem os tempos."
  ],
- "exemplo": "Um trace de POST /orders mostra 600 ms no total, com 480 ms na chamada ao provedor de pagamento, o que mostra que a demora está fora do sistema.",
+ "exemplo": {
+  "cena": "A equipe liga o tracing e abre o trace de um POST /agendamentos, o pedido que marca a consulta. Os tempos são inventados.",
+  "passos": [
+   "A entrada da API cria o trace e gasta 20 ms próprios.",
+   "A agenda gasta 40 ms, e a gravação no banco, 60 ms.",
+   "O envio do SMS leva 480 dos 600 ms, e a espera está no provedor de fora.",
+   "A equipe move o envio para uma fila e põe o contexto do trace dentro da mensagem.",
+   "O trabalho feito depois, por outro processo, continua ligado ao mesmo trace."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    65
   ]
- }
+ },
+ "problema": "Marcar uma consulta numa clínica leva 600 ms. O pedido passa pela entrada da API, pela agenda, pelo banco e por um provedor de SMS. Cada equipe olha só o próprio painel, e ninguém sabe onde o tempo vai.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde vão os 600 ms de marcar a consulta",
+   "unidade": " ms",
+   "max": 600,
+   "itens": [
+    [
+     "Entrada da API",
+     20
+    ],
+    [
+     "Agenda",
+     40
+    ],
+    [
+     "Banco",
+     60
+    ],
+    [
+     "Provedor de SMS",
+     480
+    ]
+   ],
+   "nota": "Tempo próprio de cada etapa. Números inventados: 20 + 40 + 60 + 480 = 600."
+  }
+ ],
+ "partes": {
+  "corr": "o identificador comum que já liga os logs entre serviços, antes de haver spans",
+  "o-amos": "a escolha de quais traces guardar, para o custo não crescer junto com o tráfego"
+ },
+ "erros": [
+  "Instrumentar um serviço e não repassar o contexto para o seguinte.",
+  "Esquecer filas e tarefas que rodam depois do pedido."
+ ],
+ "comecar": "Instrumente a entrada e a chamada mais demorada de um único caminho. Confira se as duas aparecem no mesmo trace antes de ampliar.",
+ "desafio": {
+  "pergunta": "Depois de mover o SMS para a fila, o envio aparece num trace separado, sem ligação com o pedido de marcação. O que falta?",
+  "resposta": "Levar o contexto do trace dentro da mensagem e fazer o consumidor da fila lê-lo ao criar o span do envio."
+ },
+ "padrao": true
 }

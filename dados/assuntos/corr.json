@@ -6,16 +6,25 @@
  "lugar": "Correlation ID é o antecessor do tracing e fica sob tracing, como o conceito que o tracing moderno generaliza.",
  "patente": 5,
  "motivo": "Detalhe pequeno que torna a investigação entre serviços possível.",
- "frase": "Identificador que acompanha a requisição entre serviços.",
+ "frase": "Correlation ID é um identificador que acompanha a requisição por todos os serviços que ela toca.",
  "explicacao": [
-  "Correlation ID é um identificador, como o requestId, que viaja junto com a requisição por todos os serviços que ela toca. Com ele é possível buscar nos logs de cada serviço e reconstruir parcialmente o fluxo, mesmo sem tracing.",
-  "O tracing moderno generaliza essa ideia com trace_id, span_id e parent_span_id. A consequência prática é que um correlation ID bem propagado já dá boa parte da visão de um trace, e serve como ponte entre logs antigos e um sistema de tracing novo."
+  "O primeiro serviço cria o identificador, como o requestId. Cada serviço o grava nos próprios logs e o repassa na chamada seguinte. Buscando por ele, você reconstrói parte do caminho, mesmo sem tracing.",
+  "O tracing generaliza a ideia com trace_id, span_id e parent_span_id, que também mostram a ordem e o tempo de cada etapa. Um identificador bem repassado ainda serve de ponte entre logs antigos e o tracing novo."
  ],
- "exemplo": "Buscar requestId igual a 48374f94 nos logs da API, do serviço de pedidos e do serviço de pagamento mostra o caminho da mesma requisição.",
+ "exemplo": "Uma compra falha. Buscar requestId igual a 48374f94 nos logs da API, do serviço de pedidos e do serviço de pagamento mostra o caminho dela.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    65
   ]
- }
+ },
+ "erros": [
+  "Criar um identificador novo em cada serviço, o que quebra a corrente.",
+  "Esquecer de repassar o identificador nas mensagens de fila."
+ ],
+ "desafio": {
+  "pergunta": "A busca por 48374f94 acha linhas na API e no serviço de pedidos, mas nenhuma no de pagamento, que foi chamado. O que verificar?",
+  "resposta": "Se o serviço de pedidos repassa o identificador na chamada, e se o de pagamento o lê e o grava em cada linha de log."
+ },
+ "padrao": true
 }

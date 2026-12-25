@@ -6,16 +6,74 @@
  "lugar": "Sinais são o tipo de dado que a observabilidade consome, por isso ficam sob observabilidade, e cada um tem seu próprio ramo.",
  "patente": 6,
  "motivo": "Logs, métricas e traces são a matéria-prima de qualquer investigação.",
- "frase": "Logs, métricas e traces que o sistema emite.",
+ "frase": "Sinais são os tipos de dado que o sistema emite sobre si mesmo, como logs, métricas e traces.",
  "explicacao": [
-  "Os sinais são os tipos de dado que o sistema produz sobre si mesmo. Historicamente se fala em três pilares, logs, métricas e traces, mas o OpenTelemetry trata também de baggage, profiling e eventos. Cada sinal responde a uma pergunta diferente.",
-  "Logs registram o que aconteceu em um evento. Métricas medem valores numéricos ao longo do tempo, boas para tendências e alertas. Traces mostram o caminho de uma operação por vários serviços. A consequência prática é que cada sinal tem custo e cardinalidade próprios, e por isso a escolha de quais dados emitir importa."
+  "Cada sinal responde uma pergunta. A métrica diz quanto e desde quando. O trace diz por onde a operação passou. O log diz o que aconteceu num evento.",
+  "Eles têm custo e nível de detalhe diferentes. Número agregado é barato, mas não guarda o caso de cada pessoa. Log e trace guardam o caso, e o volume cresce com o tráfego. Por isso se escolhe o que emitir.",
+  "Fala-se muito em três pilares, mas o OpenTelemetry, um padrão aberto de telemetria, trata também de baggage, dados de contexto que viajam entre serviços. Perfis de uso de código e eventos também aparecem na discussão."
  ],
- "exemplo": "Um log de pagamento recusado, um contador de erros por minuto e um trace de checkout descrevem o mesmo incidente por três ângulos.",
+ "exemplo": {
+  "cena": "O álbum recebe a foto, cria a miniatura e guarda o arquivo. Cada um dos três sinais mostra o mesmo problema por um ângulo.",
+  "passos": [
+   "A métrica de erros de envio por minuto sobe de 2 para 40 e dispara um alerta.",
+   "O trace de um envio que falhou para no serviço que cria a miniatura.",
+   "O log desse serviço, na mesma hora, diz formato de imagem não suportado.",
+   "A equipe corrige a leitura do formato e vê a métrica voltar a 2."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    65
   ]
- }
+ },
+ "problema": "O envio de fotos de um álbum começa a falhar. A equipe só tem arquivos de texto: não sabe quantos envios falham, desde quando, nem em qual serviço. Cada pergunta exige vasculhar tudo de novo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual sinal responde cada pergunta do álbum",
+   "colunas": [
+    [
+     "Métrica",
+     [
+      "quantos envios falham?",
+      "barata, boa para alerta",
+      "não guarda cada caso"
+     ]
+    ],
+    [
+     "Trace",
+     [
+      "em qual serviço parou?",
+      "um caminho por operação",
+      "exige repassar o contexto"
+     ]
+    ],
+    [
+     "Log",
+     [
+      "por que este falhou?",
+      "detalhe de um evento",
+      "cresce com o tráfego"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "logs": "o registro de cada evento, onde se lê o motivo de uma falha",
+  "metr": "os números no tempo, que mostram a tendência e disparam o alerta",
+  "trac": "o caminho de uma operação, que aponta a etapa com erro ou demora",
+  "o-otel": "o padrão que gera e transporta os sinais sem prender a aplicação a um fornecedor"
+ },
+ "erros": [
+  "Tentar responder tudo com um sinal só.",
+  "Emitir de tudo sem saber qual pergunta cada dado responde."
+ ],
+ "comecar": "Escreva três perguntas que você faria numa falha e marque qual sinal responde cada uma. Emita primeiro o que faltar.",
+ "desafio": {
+  "pergunta": "Uma pessoa reclama que a foto dela, enviada às 10h, sumiu. A métrica de erros do álbum está normal. Por onde você procura?",
+  "resposta": "Pelo log e pelo trace daquele envio, achados por um identificador e pelo horário. A métrica agrega todos, e uma falha isolada quase não muda o número."
+ },
+ "padrao": true
 }

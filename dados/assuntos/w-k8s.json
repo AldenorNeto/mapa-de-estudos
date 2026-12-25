@@ -6,18 +6,72 @@
  "lugar": "É o orquestrador mais usado, um caso concreto de orquestração.",
  "patente": 5,
  "motivo": "É muito usado, mas tem muito detalhe de ferramenta. Vale entender os conceitos.",
- "frase": "Kubernetes automatiza deploy, escala e gerenciamento de muitos containers em um cluster.",
+ "frase": "Kubernetes é um orquestrador: mantém muitos containers rodando num grupo de máquinas do jeito que você declarou.",
  "explicacao": [
-  "Kubernetes é o orquestrador que organiza containers em um cluster de nodes, e cada node roda pods. Ele trata de deploy, escala e recuperação de aplicações containerizadas, mantendo o estado que foi declarado.",
-  "Os principais recursos são Pod, Deployment, Service, Ingress, ConfigMap, Secret, Volume, StatefulSet, DaemonSet, Job, CronJob e HPA. Cada um cuida de um tipo de carga, como serviços com estado, agentes em todos os nodes ou tarefas que terminam.",
-  "Ingress é o equivalente declarativo do server e do location do NGINX, interpretado por um Ingress Controller. Probes e autoscaling são os subtemas que cuidam da saúde dos pods e de quantos pods existem."
+  "Você declara o estado desejado, e controllers comparam o tempo todo esse pedido com o que existe. Quando há diferença, eles criam ou removem até igualar. Isso vale para deploy, escala e recuperação.",
+  "Há um recurso para cada tipo de carga: Deployment para serviços sem estado, StatefulSet para os que guardam estado, DaemonSet para um agente em cada node. Job e CronJob rodam tarefas que terminam. ConfigMap, Secret e Volume entregam configuração, segredos e disco.",
+  "O Ingress faz o papel dos blocos server e location do NGINX, de forma declarativa, e um Ingress Controller o interpreta. Probes dizem se cada pod está saudável, e o autoscaling muda quantos existem."
  ],
- "exemplo": "Um Deployment declara quantas réplicas e qual imagem usar, e o controller cria ou remove pods até igualar o declarado.",
+ "exemplo": {
+  "cena": "A equipe descreve a API num Deployment, um arquivo que diz qual imagem usar e que devem existir três réplicas.",
+  "passos": [
+   "O Kubernetes cria três pods, a menor unidade que ele executa, e os espalha pelos nodes, que são as máquinas.",
+   "Um Service dá um endereço estável para os pods, e um Ingress leva os pedidos de fora até ele.",
+   "Um node para de responder. Passados alguns minutos, seus pods são dados como perdidos.",
+   "Um controller vê dois pods onde deveriam existir três e cria o terceiro em outro node."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11,
    69
   ]
- }
+ },
+ "problema": "Uma API de reservas roda em três containers, iniciados à mão em três máquinas. De madrugada uma máquina para, e sobram dois. Ninguém percebe até o movimento da manhã deixar o serviço lento.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O ciclo que mantém três réplicas",
+   "passos": [
+    [
+     "dado",
+     "Declarado",
+     "3 réplicas da API"
+    ],
+    [
+     "passo",
+     "Observa o cluster",
+     "conta os pods vivos"
+    ],
+    [
+     "decisao",
+     "Há 3?",
+     "compara com o pedido"
+    ],
+    [
+     "passo",
+     "Cria ou remove pods",
+     "até igualar"
+    ]
+   ],
+   "volta": "O controller observa de novo, sem parar."
+  }
+ ],
+ "partes": {
+  "w-probes": "como o cluster sabe se manda tráfego para um pod, espera ou o reinicia",
+  "w-auto": "quem muda o número ou o tamanho dos pods quando a demanda muda",
+  "i-gpuk": "como a placa de vídeo de um node entra na conta do agendador"
+ },
+ "erros": [
+  "Consertar à mão um pod que um controller vai substituir.",
+  "Guardar no disco do próprio pod um dado que precisa sobreviver.",
+  "Achar que Secret é cifrado por padrão: o valor fica só codificado, se ninguém ligar a cifragem."
+ ],
+ "comecar": "Rode um Deployment com duas réplicas e um Service. Apague um pod e observe o substituto aparecer.",
+ "desafio": {
+  "pergunta": "Na API de reservas, alguém apaga um dos três pods à noite para economizar. De manhã há três de novo. Como ficar com dois?",
+  "resposta": "Mudando o Deployment para duas réplicas. Apagar o pod só cria diferença com o declarado, e o controller a desfaz. Se houver autoscaling, ajuste o mínimo dele."
+ },
+ "padrao": true
 }
