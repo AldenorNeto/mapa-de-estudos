@@ -12,7 +12,7 @@
   "As funções principais são mTLS, que cifra ponto a ponto; retries com budget, backoff exponencial e jitter; circuit breakers, que evitam chamar serviços caídos; e bulkheads, que isolam recursos por domínio.",
   "Um exemplo com Resilience4j, em Java, abre o circuito quando a taxa de falha passa de 50 por cento e o mantém aberto por 30 segundos. O ganho é tirar essa lógica de dentro de cada serviço."
  ],
- "exemplo": "Um serviço de pagamento que falha metade das chamadas tem o circuito aberto, e o pedido falha rápido em vez de travar.",
+ "exemplo": "Um serviço de pagamento que falha em 60% das chamadas tem o circuito aberto, e o pedido falha rápido em vez de travar.",
  "origem": {
   "tipo": "anotacao",
   "issues": [

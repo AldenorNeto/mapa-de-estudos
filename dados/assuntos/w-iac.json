@@ -8,7 +8,7 @@
  "motivo": "Deixa a infraestrutura revisável, e a IA escreve bem esse tipo de arquivo.",
  "frase": "Infraestrutura como código descreve recursos de nuvem em arquivos versionados e revisados.",
  "explicacao": [
-  "Infraestrutura como código, ou IaC, descreve recursos de nuvem e servidores em arquivos, em vez de clicar em painéis. Terraform, OpenTofu, Pulumi, CloudFormation, Ansible e Helm são exemplos citados.",
+  "Infraestrutura como código, ou IaC, descreve recursos de nuvem e servidores em arquivos, em vez de clicar em painéis. Terraform, OpenTofu, Pulumi, CloudFormation, Ansible e Helm são exemplos de ferramentas.",
   "Os ganhos são versionamento, review, reprodutibilidade, automação e auditoria. O Terraform converge quando é executado: o plan mostra o diff e o apply aplica. Um controller do Kubernetes, por outro lado, converge continuamente.",
   "Na prática, cada camada, como rede, cluster e aplicação, fica em um módulo, com o mesmo código para todos os ambientes. Segredos ficam fora do Git, e o pipeline roda lint, plan revisado em PR e policy as code, com estado remoto e lock."
  ],

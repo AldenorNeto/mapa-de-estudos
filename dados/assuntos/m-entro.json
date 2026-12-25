@@ -9,8 +9,7 @@
  "frase": "Medida da incerteza média de uma fonte, dada pela soma de p log2 p.",
  "explicacao": [
   "Na teoria da informação, a entropia de Shannon é H(X) = - soma de p(xi) * log2 p(xi). Ela mede a quantidade média de informação de uma mensagem, ou o grau de incerteza sobre o conteúdo de uma fonte.",
-  "Entropia alta significa mensagens imprevisíveis, como dados comprimidos ou senhas fortes. Entropia baixa significa mensagens previsíveis, com redundância e padrões repetidos.",
-  "Em sistemas de software, falhas, latência e dados desatualizados aumentam a incerteza sobre o estado de cada nó, e eventos assíncronos quebram a ordem temporal."
+  "Entropia alta significa mensagens imprevisíveis, como dados comprimidos ou senhas fortes. Entropia baixa significa mensagens previsíveis, com redundância e padrões repetidos."
  ],
  "exemplo": "Uma moeda justa tem entropia de 1 bit. Uma moeda que cai cara em 90% das vezes tem cerca de 0,47 bit.",
  "origem": {

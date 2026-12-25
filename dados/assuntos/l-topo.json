@@ -9,7 +9,7 @@
  "frase": "Topologia define como os agentes se conectam, e isso muda segurança, velocidade e resiliência.",
  "explicacao": [
   "Topologia é a forma como os agentes se conectam, e ela influencia desempenho, segurança e escalabilidade. Estruturas centralizadas, como estrela ou mestre e escravo, são eficientes, mas frágeis: uma falha ou ataque no centro leva ao colapso. Descentralizadas, como hierárquica, federada ou líder e seguidor, equilibram controle e robustez.",
-  "Distribuídas, como ponto a ponto, anel ou mercado, são as mais resilientes, mas trazem troca entre segurança e latência. Nas topologias de cadeia e anel, um ataque se propaga menos, enquanto a estrela sofreu queda de até 29,7% de desempenho sob ataque nos testes citados. Redes do tipo scale-free são eficientes, mas vulneráveis em seus hubs."
+  "Distribuídas, como ponto a ponto, anel ou mercado, são as mais resilientes, mas trazem troca entre segurança e latência. Nas topologias de cadeia e anel, um ataque se propaga menos, enquanto a estrela sofreu queda de até 29,7% de desempenho sob ataque nos testes do estudo NetSafe. Redes do tipo scale-free são eficientes, mas vulneráveis em seus hubs."
  ],
  "exemplo": "Em uma estrela, todas as mensagens passam por um coordenador; se ele cai, o sistema inteiro para.",
  "valeConferir": "A hierarquia aparece como descentralizada, mas em muitos textos ela é tratada como centralizada em cada nível, então essa classificação é discutível.",

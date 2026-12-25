@@ -9,7 +9,7 @@
  "frase": "Recompensa interna que empurra o agente a explorar o desconhecido e aprender o que surpreende.",
  "explicacao": [
   "A motivação intrínseca dá ao agente um incentivo próprio, que não vem do ambiente. Ela aparece em formas como a curiosidade, que premia explorar o desconhecido, o empowerment, que premia ganhar controle sobre o ambiente, e o erro de predição, que premia o que é surpreendente.",
-  "Esse incentivo ajuda quando a recompensa externa é rara, porque o agente ainda tem um sinal para aprender. A transferência, por sua vez, leva o que foi aprendido em um ambiente para outro, como treinar em um mapa pequeno e usar em um grande, ou treinar com poucas pedras e usar com muitas."
+  "Esse incentivo ajuda quando a recompensa externa é rara, porque o agente ainda tem um sinal para aprender."
  ],
  "exemplo": "Um agente que recebe recompensa só ao chegar ao fim de um labirinto ainda ganha bônus por visitar salas novas, e assim aprende a percorrer o mapa.",
  "origem": {

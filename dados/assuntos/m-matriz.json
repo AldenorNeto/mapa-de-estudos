@@ -8,8 +8,8 @@
  "motivo": "É como as redes guardam pesos, mas ninguém multiplica à mão.",
  "frase": "Tabela de números que representa transformações lineares, como rotação e escala.",
  "explicacao": [
-  "Uma matriz é uma tabela de números com linhas e colunas. Quando multiplicada por um vetor, ela transforma esse vetor: pode girar, esticar, espelhar ou deslocar as direções. Por isso matrizes são a forma prática de guardar transformações.",
-  "Compor duas transformações equivale a multiplicar suas matrizes, na ordem certa, pois a multiplicação de matrizes não é comutativa. Esse detalhe aparece em animação: girar e depois mover pode dar resultado diferente de mover e depois girar.",
+  "Uma matriz é uma tabela de números com linhas e colunas. Quando multiplicada por um vetor, ela transforma esse vetor: pode girar, esticar, espelhar ou inclinar. Por isso matrizes são a forma prática de guardar transformações.",
+  "Compor duas transformações equivale a multiplicar suas matrizes, na ordem certa, pois a multiplicação de matrizes não é comutativa. Esse detalhe aparece em animação: girar e depois esticar num eixo pode dar resultado diferente de esticar e depois girar.",
   "Rotação, autovalores e SVD são três formas de usar ou entender uma matriz."
  ],
  "exemplo": "A matriz com linhas (2, 0) e (0, 3) multiplicada pelo vetor (1, 1) dá (2, 3).",

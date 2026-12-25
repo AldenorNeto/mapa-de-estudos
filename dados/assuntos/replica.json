@@ -9,7 +9,7 @@
  "frase": "Manter cópias do dado em mais de um nó.",
  "explicacao": [
   "Replicação é manter cópias do mesmo dado em nós diferentes para ganhar disponibilidade e durabilidade. A cópia pode ser síncrona, quando a escrita só é confirmada após as réplicas gravarem, ou assíncrona, quando a réplica é atualizada depois.",
-  "Os modelos citados são leader-follower, em que um líder aceita escritas e seguidores copiam, multi-leader, em que mais de um nó aceita escrita, e quorum, em que uma leitura ou escrita precisa de uma maioria de réplicas. A consequência prática é que cada modelo muda o que acontece quando um nó cai e quanto tempo as cópias levam para convergir."
+  "Os modelos mais comuns são leader-follower, em que um líder aceita escritas e seguidores copiam, multi-leader, em que mais de um nó aceita escrita, e quorum, em que uma leitura ou escrita precisa de uma maioria de réplicas. A consequência prática é que cada modelo muda o que acontece quando um nó cai e quanto tempo as cópias levam para convergir."
  ],
  "exemplo": "Um banco com um líder e duas réplicas confirma a escrita quando o líder e uma réplica a gravam, e a outra réplica recebe depois.",
  "origem": {

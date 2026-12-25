@@ -9,7 +9,7 @@
  "frase": "Modelos sem esquema rígido, feitos para escala horizontal.",
  "explicacao": [
   "NoSQL é um conjunto de bancos que abre mão de esquema rígido e de junções complexas para ganhar escala horizontal, isto é, adicionar nós ao cluster em vez de um servidor maior. O esquema flexível, chamado schema-on-read, permite evoluir a estrutura dos dados sem alterar tabelas.",
-  "Os tipos citados são quatro. Chave-valor, como Redis e DynamoDB, serve a sessões e caches. Documentos, como MongoDB, guardam JSON com dados relacionados juntos. Colunas largas, como Cassandra, lidam com alta taxa de escrita. Grafos, como Neo4j, tratam relações entre entidades. Cada tipo responde a um padrão de acesso, e não a uma regra geral de melhor banco.",
+  "Os tipos principais são quatro. Chave-valor, como Redis e DynamoDB, serve a sessões e caches. Documentos, como MongoDB, guardam JSON com dados relacionados juntos. Colunas largas, como Cassandra, lidam com alta taxa de escrita. Grafos, como Neo4j, tratam relações entre entidades. Cada tipo responde a um padrão de acesso, e não a uma regra geral de melhor banco.",
   "Com NoSQL, o modelo de consulta é definido antes, junto com o padrão de uso. Sem junções, o dado costuma ser duplicado de propósito."
  ],
  "exemplo": "Um carrinho de compras guardado por usuário em Redis usa chave-valor, enquanto uma rede de amizades fica melhor em um grafo.",

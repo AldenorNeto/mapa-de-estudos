@@ -8,7 +8,7 @@
  "motivo": "É um recurso simples da plataforma.",
  "frase": "Gatilho agendado faz a função rodar em horários fixos, como um cron.",
  "explicacao": [
-  "Gatilho agendado é o trigger que decide quando a função deve ser chamada, por uma expressão cron ou rate. A palavra acordar mistura três momentos: o gatilho que decide, a invocação que a plataforma faz e o cold start que prepara o ambiente.",
+  "Gatilho agendado é o trigger que decide quando a função deve ser chamada, por uma expressão cron ou rate. Três momentos costumam ser confundidos: o gatilho que decide, a invocação que a plataforma faz e o cold start que prepara o ambiente.",
   "Cada plataforma tem seu agendador: EventBridge Scheduler na AWS, Cloud Scheduler no Google Cloud, timer trigger no Azure, Cron Triggers no Cloudflare e CronJob no Kubernetes, que cria um Job por horário.",
   "Como o agendador pode disparar duas vezes, o código precisa ser idempotente. Também é preciso evitar sobreposição com lock, tratar timeout e retry, usar UTC e monitorar a ausência de execução."
  ],

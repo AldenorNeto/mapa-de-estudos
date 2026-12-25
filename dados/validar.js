@@ -66,6 +66,8 @@ function conferirBase(p,no,arv,e){
  if(p.origem&&(soCampos(p.origem,['tipo','issues'],['exemploDaIA','completado'],'origem',e),!['anotacao','separado','criado'].includes(p.origem.tipo)||!Array.isArray(p.origem.issues)||p.origem.issues.some(n=>!Number.isInteger(n))))e('origem: tipo deve ser anotacao, separado ou criado, e issues uma lista de números');
  if(p.conferido)soCampos(p.conferido,['em','por','marca'],['fontes'],'conferido',e);
  for(const k of ['nome','frase','lugar','motivo','problema','comecar','valeConferir'])if(p[k]!=null&&(typeof p[k]!=='string'||/undefined|\[object|NaN/.test(p[k])))e(k+': texto quebrado');
+ // Página que aponta para o que não está nela: erro comum quando o texto vem de uma anotação maior.
+ const solta=texto(p).match(/exemplo mostrado|mostrad[oa]s? (como|no) exemplo|(indicad|mostrad|citad|descrit|vist)[oa]s? (abaixo|acima)|(testes|ferramentas|exemplos|modelos|estilos|tipos) citad[oa]s|exemplos? citad[oa]s?/i);if(solta)e(`texto: "${solta[0]}" aponta para algo que não está na página`);
  if(p.padrao)return;const n=palavras(texto(p));if(n<8)e('texto: só '+n+' palavras');if(/—|undefined|\[object/.test(texto(p)))e('texto: tem travessão ou pedaço quebrado')}
 function conferirPadrao(p,no,e){const tipo=no.filhos.length?'visao':'peca',F=FORMA[tipo];
  for(const k of F.obrig)if(p[k]==null)e(`página ${tipo}: falta o campo ${k}`);

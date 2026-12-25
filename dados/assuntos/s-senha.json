@@ -10,7 +10,7 @@
  "explicacao": [
   "Senha não precisa ser recuperada, só verificada. Por isso ela é guardada como hash, que não tem volta, e não cifrada, que poderia ser revertida se a chave vazasse. Cada senha recebe um salt único, um valor aleatório somado antes do hash, para que senhas iguais não produzam o mesmo resultado.",
   "Recomenda-se usar algoritmos feitos para senha, como bcrypt e Argon2, que são lentos de propósito para dificultar a força bruta. A senha deve trafegar por HTTPS, e as tentativas repetidas devem ser limitadas por rate limiting.",
-  "Também aparece um exemplo de hash no cliente com SHA-256, que exige cautela, como indicado abaixo. Em qualquer caso, o servidor precisa aplicar o próprio hash e comparar o resultado com o que está guardado."
+  "Fazer um hash no cliente antes de enviar não substitui isso, porque o valor enviado passa a valer como a própria senha. Em qualquer caso, o servidor precisa aplicar o próprio hash e comparar o resultado com o que está guardado."
  ],
  "exemplo": "Código que cifra a senha com uma chave secreta é inseguro, porque quem obtiver a chave revela todas as senhas. O correto é guardar somente o hash com salt, por exemplo com bcrypt.",
  "valeConferir": "Hash no cliente é sugerido como camada extra, mas o valor enviado passa a valer como a própria senha, então vazá-lo basta para entrar; o SHA-256 também não é o indicado para senhas.",

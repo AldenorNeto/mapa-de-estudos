@@ -9,7 +9,7 @@
  "frase": "Autenticação confirma a identidade de quem acessa, idealmente com mais de um fator.",
  "explicacao": [
   "Autenticação é o processo de verificar que quem tenta entrar é realmente a pessoa que diz ser. Ela pode usar algo que a pessoa sabe, como senha, algo que possui, como um código no celular, ou algo que é, como a biometria. O MFA exige pelo menos dois desses fatores.",
-  "Os métodos citados são sessões no servidor, tokens JWT autocontidos, OAuth2 para delegação e OpenID Connect para login. Para acessos sensíveis, recomenda-se TOTP, WebAuthn e chaves de segurança, e as passkeys aparecem como tendência para reduzir o uso de senhas.",
+  "Os métodos mais comuns são sessões no servidor, tokens JWT autocontidos, OAuth2 para delegação e OpenID Connect para login. Para acessos sensíveis, recomenda-se TOTP, WebAuthn e chaves de segurança, e as passkeys aparecem como tendência para reduzir o uso de senhas.",
   "Falhas comuns incluem tokens previsíveis, ausência de expiração e falta de limite de tentativas, que permitem força bruta e tomada de conta. Por isso as defesas combinam MFA, rate limiting e expiração curta."
  ],
  "exemplo": "Além da senha, o sistema pede um código de um aplicativo autenticador; mesmo com a senha vazada, o invasor não entra sem o segundo fator.",

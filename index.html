@@ -404,7 +404,7 @@ $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/
 /* ===== ENTENDI ===== */
 const CHAVE='mapa-conhecimento';
 try{const s=localStorage.getItem(CHAVE)||localStorage.getItem('arvore-computacao');feitos=new Set((s?JSON.parse(s):[]).map(i=>i==='n-esp'?'n-cnn':i).filter(i=>POS.has(i)&&POS.get(i)!==RAIZ))}catch{}
-function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.11`}
+function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v2026-12-24.12`}
 function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify([...feitos]))}catch{mostrarErro('não consegui salvar o que você marcou como entendido.')}progresso();sujo=true}
 
 /* ===== MODAL ===== */
@@ -519,7 +519,7 @@ return {assuntos:ASSUNTOS,abrir:id=>abrir(POS.get(id)),figura,irPara:c=>{voo=alv
 </script>
 <script>
 /* ===== APP INSTALÁVEL E ATUALIZAÇÃO ===== */
-const VERSAO='2026-12-24.11',FORMATO=1;let mapa=null;
+const VERSAO='2026-12-24.12',FORMATO=1;let mapa=null;
 async function buscarJson(nome){const r=await fetch(nome,{cache:'no-cache'});if(!r.ok)throw new Error('não consegui baixar '+nome+'.');return r.json()}
 (async()=>{
   const [dados,posicoes]=await Promise.all([buscarJson('dados.json'),buscarJson('posicoes.json').catch(()=>null)]);

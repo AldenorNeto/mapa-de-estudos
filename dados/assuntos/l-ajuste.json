@@ -9,7 +9,7 @@
  "frase": "Fine-tuning do reranker treina o cross-encoder com pares de relevância do seu domínio.",
  "explicacao": [
   "Um reranker genérico ajuda, mas o ganho maior vem de treinar o cross-encoder com exemplos do próprio domínio. Os dados são triplas, como pergunta, passagem relevante e passagem irrelevante, ou pares com score, por exemplo de 0 a 3. As fontes comuns são benchmarks como MS MARCO, dados sintéticos gerados por um LLM a partir dos documentos e logs reais de uso, que são o melhor dado.",
-  "O treino parte de um modelo base já ajustado no MS MARCO, usa uma função de perda adequada ao formato dos dados e um avaliador para acompanhar o progresso. Para dados binários, a escolha prática é a entropia cruzada binária com hard negatives. O ganho típico citado é de 15% a 30% em NDCG@10 quando há dados do domínio."
+  "O treino parte de um modelo base já ajustado no MS MARCO, usa uma função de perda adequada ao formato dos dados e um avaliador para acompanhar o progresso. Para dados binários, a escolha prática é a entropia cruzada binária com hard negatives. O ganho típico é de 15% a 30% em NDCG@10 quando há dados do domínio."
  ],
  "exemplo": "Pares formados pela pergunta sobre prazo de entrega e pelo trecho da política de entrega recebem rótulo 1, e pares com trechos de outra área recebem rótulo 0.",
  "origem": {

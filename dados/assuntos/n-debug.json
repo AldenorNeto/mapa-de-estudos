@@ -8,7 +8,7 @@
  "motivo": "Diagnosticar é mais valioso que montar, mas só para quem treina redes.",
  "frase": "Leitura de gradientes e ativações para descobrir se a rede está presa, explodindo ou saturando.",
  "explicacao": [
-  "Quando a rede não aprende, a primeira pergunta é o que está acontecendo com os gradientes. Gradientes muito pequenos indicam vanishing gradient, e gradientes muito grandes indicam exploding gradient. Ambos impedem o aprendizado, e a tabela de sinais serve para reconhecer cada caso.",
+  "Quando a rede não aprende, a primeira pergunta é o que está acontecendo com os gradientes. Gradientes muito pequenos indicam vanishing gradient, e gradientes muito grandes indicam exploding gradient. Ambos impedem o aprendizado, e acompanhar a norma dos gradientes mostra qual dos dois está acontecendo.",
   "Nas ativações, a saturação leva os valores para os extremos, em que o gradiente quase some. A morte de neurônios ocorre quando as ReLUs ficam sempre inativas. O covariate shift é a diferença de distribuição entre dados de treino e de teste, que faz o modelo errar em dados reais.",
   "Além dos números, ferramentas de visualização como o Grad-CAM mostram quais regiões da entrada influenciam a saída, e a visualização de atenção mostra padrões aprendidos em Transformers."
  ],

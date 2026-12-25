@@ -10,7 +10,7 @@
  "explicacao": [
   "Proxy é um intermediário que fica no meio da comunicação e encaminha requisições em nome de outro. Os dois sentidos principais são o proxy de saída, que representa o cliente, e o reverse proxy, que representa o servidor.",
   "Como intermediário, ele pode fazer roteamento, terminação TLS, cache e balanceamento, além de esconder a topologia interna. Nas arquiteturas modernas, a mesma ideia aparece como sidecar, junto de cada serviço.",
-  "Os exemplos citados são NGINX, HAProxy e Envoy. A escolha entre eles depende de quanta lógica deve ficar no intermediário e de quanto precisa ficar visível ao cliente."
+  "Os mais conhecidos são NGINX, HAProxy e Envoy. A escolha entre eles depende de quanta lógica deve ficar no intermediário e de quanto precisa ficar visível ao cliente."
  ],
  "exemplo": "Um Nginx recebe /api e encaminha a chamada para api.internal:3000.",
  "origem": {

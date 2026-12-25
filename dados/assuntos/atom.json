@@ -9,7 +9,7 @@
  "frase": "Instruções indivisíveis que evitam bloqueio.",
  "explicacao": [
   "Operações atômicas são instruções da CPU que executam sem poder ser interrompidas no meio, como o compare-and-swap. Elas permitem atualizar um valor sem usar lock. Por isso são a base das estruturas lock-free, que evitam bloqueios e rendem bem em alta concorrência.",
-  "Esse ramo também cobre estruturas imutáveis, que eliminam o conflito na raiz porque ninguém altera o dado. Linguagens como Erlang e Elixir seguem essa filosofia. Já o STM agrupa operações em transações com rollback automático. Na prática, a escolha entre atômico, lock ou imutável depende da complexidade da operação."
+  "Há outros caminhos sem trava. Estruturas imutáveis eliminam o conflito na raiz, porque ninguém altera o dado. Linguagens como Erlang e Elixir seguem essa filosofia. O STM, memória transacional por software, agrupa operações em transações com rollback automático. Na prática, a escolha entre atômico, lock ou imutável depende da complexidade da operação."
  ],
  "exemplo": "Um contador global pode ser incrementado com compare-and-swap, repetindo a operação apenas se o valor lido ainda for o mesmo.",
  "origem": {

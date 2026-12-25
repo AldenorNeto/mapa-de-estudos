@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Fica sob chunking como a forma mais simples de corte, usada quando não há estrutura para aproveitar.",
  "patente": 3,
- "motivo": "É o corte mais simples e serve como ponto de partida.",
+ "motivo": "É o corte mais simples. Serve para protótipo e para comparar com os outros.",
  "frase": "Tamanho fixo corta o texto em blocos iguais com sobreposição, sem olhar o sentido.",
  "explicacao": [
   "O método mais simples divide o documento em blocos de número fixo de tokens, por exemplo 500, e repete uma parte do bloco anterior no início do seguinte, o chamado overlap. A sobreposição existe para que uma ideia cortada no meio apareça inteira em algum bloco.",

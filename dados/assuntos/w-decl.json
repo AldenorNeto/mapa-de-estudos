@@ -10,7 +10,7 @@
  "explicacao": [
   "Configuração declarativa separa a definição do comportamento do mecanismo que o executa. A configuração diz o que se deseja, como um nginx.conf, um manifest do Kubernetes, um biome.json ou um arquivo Terraform, e um motor genérico lê, valida e aplica.",
   "Quem escreve a descrição precisa conhecer o contrato, não o motor. O poder do sistema, porém, é o poder do motor, e capacidades novas exigem estender o motor. Esse ganho aparece quando há muitas configurações parecidas.",
-  "Os subtemas tratam de como isso se organiza: IaC aplica a ideia à infraestrutura de nuvem, e a reconciliação é o laço que compara o estado desejado com o atual repetidamente."
+  "Duas ideias completam o quadro: IaC aplica a ideia à infraestrutura de nuvem, e a reconciliação é o laço que compara o estado desejado com o atual repetidamente."
  ],
  "exemplo": "Um Deployment que pede cinco réplicas faz o controller criar as que faltam até o estado real igualar o declarado.",
  "origem": {

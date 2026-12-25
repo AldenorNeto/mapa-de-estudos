@@ -67,3 +67,11 @@ O script garante formato, tamanho e contas do placar. Ele não sabe se o conteú
 Se o conteúdo foi checado em fonte externa, registre: `node dados/validar.js conferido <id> "<quem conferiu>" <link da fonte>`. O registro deixa de valer se o texto mudar.
 
 Para publicar: `node app/montar.js` e `node app/testar.js`. **Print só quando `app/modelo.html` mudar.**
+
+## Revisão de contradições
+
+Fazer em duas leituras separadas, com agentes Haiku, e plantar alguns erros numa cópia para medir quanto eles acham:
+1. **Assunto inteiro:** o agente compara frase, explicação, exemplo, lugar e motivo.
+2. **Só frase e motivo:** lista curta, com um veredito para cada assunto. Junto com o resto, metade dos motivos trocados passa sem ser vista.
+
+O que eles acusarem é pista, não prova: conferir cada ponto antes de corrigir. Motivo genérico, que serviria para qualquer assunto, esconde a troca; escreva um motivo que só sirva para aquele assunto.

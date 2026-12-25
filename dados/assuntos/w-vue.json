@@ -8,7 +8,7 @@
  "motivo": "É ferramenta de trabalho, e framework muda mais rápido que fundamento.",
  "frase": "Vue organiza a comunicação entre componentes com props descendo e eventos subindo.",
  "explicacao": [
-  "Vue é um framework JavaScript para interfaces, que organiza a tela em componentes reutilizáveis, cada um com seu template, script e estilo. Ele traz reatividade, ciclo de vida e roteamento integrados, por isso usa convenções fortes.",
+  "Vue é um framework JavaScript para interfaces, que organiza a tela em componentes reutilizáveis, cada um com seu template, script e estilo. Ele já vem com reatividade e ciclo de vida, usa convenções fortes, e o roteamento fica num pacote oficial à parte, o Vue Router.",
   "Na comunicação entre componentes a regra é clara: dados descem do pai para o filho por props, e eventos sobem do filho para o pai por emit. O filho avisa o que aconteceu, e o pai decide o que fazer.",
   "Além da comunicação, o que mais define o Vue é a reatividade, que atualiza a tela quando um dado muda, e a Composition API, que organiza a lógica por funcionalidade."
  ],

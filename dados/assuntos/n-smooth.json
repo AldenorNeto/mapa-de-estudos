@@ -8,7 +8,7 @@
  "motivo": "É ajuste fino de treino.",
  "frase": "Suaviza os rótulos verdadeiros para que a rede não fique confiante demais nas respostas.",
  "explicacao": [
-  "Em classificação, o rótulo verdadeiro costuma ser 1 para a classe certa e 0 para as outras. O label smoothing troca esses valores por alvos levemente suavizados, como épsilon, 1 menos 2 épsilon, épsilon, em vez de 0, 1, 0, onde épsilon é um valor pequeno.",
+  "Em classificação, o rótulo verdadeiro costuma ser 1 para a classe certa e 0 para as outras. O label smoothing troca esses valores por alvos levemente suavizados. Com três classes, por exemplo, 0, 1, 0 vira épsilon, 1 menos 2 épsilon, épsilon, onde épsilon é um valor pequeno.",
   "Com isso a rede não precisa empurrar a probabilidade para exatamente 1, o que reduz a confiança excessiva. O resultado costuma ser melhor generalização e probabilidades mais bem calibradas, ou seja, que refletem melhor a chance real de acerto."
  ],
  "exemplo": "Com épsilon igual a 0,1 e três classes, o alvo vira 0,1, 0,8 e 0,1 em vez de 0, 1 e 0.",

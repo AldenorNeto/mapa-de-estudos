@@ -11,7 +11,7 @@
   "Tracing acompanha o caminho de uma requisição pelo sistema, do gateway até o banco e os serviços externos. Cada etapa é um span, com início, duração, status e atributos, e o conjunto de spans relacionados forma um trace. Assim é possível ver onde a latência se concentra.",
   "Trace e span descrevem a estrutura hierárquica, e o correlation ID é o identificador simples que existia antes do tracing moderno. A consequência é que, sem propagar o contexto entre serviços, cada um cria um trace isolado e o benefício principal desaparece. Isso vale também para mensageria, em que a execução ocorre depois e em outro processo."
  ],
- "exemplo": "Um trace de POST /orders mostra 600 ms no total, com 480 ms no serviço de pagamento, o que localiza o gargalo no gateway externo.",
+ "exemplo": "Um trace de POST /orders mostra 600 ms no total, com 480 ms na chamada ao provedor de pagamento, o que mostra que a demora está fora do sistema.",
  "origem": {
   "tipo": "anotacao",
   "issues": [

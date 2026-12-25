@@ -9,7 +9,7 @@
  "frase": "Exponenciação modular calcula potências enormes e devolve só o resto, base do Diffie-Hellman.",
  "explicacao": [
   "A operação x elevado a y, módulo z, devolve apenas o resto da divisão. Calcular a potência inteira seria inviável para números de 2048 bits, então se usa a exponenciação rápida, que faz quadrados e multiplicações sucessivas, reduzindo o resto a cada passo.",
-  "O número de passos cresce com o logaritmo do expoente, por isso valores com centenas de dígitos são calculados rapidamente. A função em JavaScript com BigInt mostrada como exemplo faz exatamente isso, lendo o expoente bit a bit.",
+  "O número de passos cresce com o logaritmo do expoente, por isso valores com centenas de dígitos são calculados rapidamente. O algoritmo lê o expoente bit a bit e decide, a cada bit, se só eleva ao quadrado ou se também multiplica.",
   "Essa assimetria é a base da segurança: calcular a potência é fácil, mas voltar do resultado ao expoente é o que o logaritmo discreto torna difícil. A exponenciação é a metade fácil do problema."
  ],
  "exemplo": "Com p igual a 23, g igual a 5 e expoente 6, a conta 5 elevado a 6 módulo 23 dá 8.",

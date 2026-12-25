@@ -9,7 +9,7 @@
  "frase": "Gerar SBOM é extrair automaticamente o inventário de manifestos, artifacts ou imagens de contêiner.",
  "explicacao": [
   "A geração pode começar pelos manifestos, como package.json, package-lock.json, pom.xml e requirements.txt, que declaram as dependências. Também pode começar pelos artifacts, como jar e wheel, ou pelas imagens de contêiner, que trazem o sistema operacional e as bibliotecas.",
-  "O Syft é a ferramenta geradora citada. Ele é um CLI rápido que lê diretórios, arquivos, contêineres e imagens OCI, e exporta em CycloneDX ou SPDX. Um exemplo é gerar a SBOM de uma imagem Docker em CycloneDX JSON e entregar o arquivo aos scanners.",
+  "O Syft é uma ferramenta geradora conhecida. Ele é um CLI rápido que lê diretórios, arquivos, contêineres e imagens OCI, e exporta em CycloneDX ou SPDX. Um exemplo é gerar a SBOM de uma imagem Docker em CycloneDX JSON e entregar o arquivo aos scanners.",
   "A geração deve acontecer dentro do pipeline de CI, a cada build, porque a SBOM envelhece rápido. Uma SBOM gerada uma única vez e nunca atualizada descreve um sistema que já não existe."
  ],
  "exemplo": "Um pipeline de CI gera a SBOM de cada imagem construída com o Syft e a grava junto ao artifact para auditoria futura.",
