@@ -1,0 +1,72 @@
+{
+ "id": "l-ann",
+ "nome": "Busca aproximada (ANN)",
+ "pai": "l-vetorial",
+ "ordem": 3,
+ "lugar": "Fica em Busca vetorial porque é o método que troca exatidão por velocidade. Sem ele, a busca vetorial fica pesada demais em bancos grandes.",
+ "patente": 5,
+ "motivo": "Explica por que a busca fica rápida e também por que pode perder um resultado. Sem isso não se ajusta a qualidade.",
+ "frase": "Busca aproximada, ou ANN, acha quase os vizinhos mais próximos sem comparar a pergunta com todos os vetores.",
+ "explicacao": [
+  "A busca exata compara a pergunta com cada vetor do banco. Com poucos milhares de trechos isso basta. Com milhões, cada pergunta fica lenta, e a espera vira problema. A busca aproximada troca um pouco de exatidão por velocidade.",
+  "Os métodos mais comuns organizam os vetores antes. O HNSW cria um grafo de vizinhança em camadas e navega por ele. O IVF divide o espaço em grupos e procura só nos mais próximos da pergunta. A quantização de produto comprime os vetores para caber na memória. Cada um troca tempo de montagem, memória ou precisão.",
+  "Para saber quanto se perdeu, mede-se o recall, a fração dos relevantes encontrados. Em geral, buscar mais candidatos sobe o recall e também a latência. Sem comparar com a busca exata numa amostra, não dá para saber o custo real do ajuste."
+ ],
+ "exemplo": {
+  "cena": "Uma base de ajuda tem 10 milhões de trechos. O sistema tem de responder em poucos segundos, sem olhar todos os vetores a cada pergunta.",
+  "passos": [
+   "A busca exata compara a pergunta com os 10 milhões de vetores. Acerta tudo, mas demora.",
+   "A busca aproximada usa um índice pronto e segue um caminho até a vizinhança da pergunta.",
+   "Ela olha só os candidatos dessa região e ordena os melhores.",
+   "Pode deixar de fora um trecho que a busca exata acharia. Esse é o preço da velocidade.",
+   "O recall mostra quantos dos relevantes foram encontrados, e é ele que se mede para ajustar."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47,
+   51
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um banco tem 10 milhões de trechos. Comparar a pergunta com cada vetor leva tempo demais para um chat que deve responder logo. A pessoa espera, desiste e a experiência piora.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Busca exata e aproximada",
+   "colunas": [
+    [
+     "Exata",
+     [
+      "compara a pergunta com todos os vetores",
+      "acerta tudo, mas demora com muitos dados"
+     ]
+    ],
+    [
+     "Aproximada (ANN)",
+     [
+      "olha só uma parte do banco",
+      "é rápida, mas pode deixar um trecho de fora"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-hnsw": "Índice em camadas de vizinhos, que navega até os mais próximos da pergunta.",
+  "l-ivf": "Separa os vetores em grupos e procura só nos grupos mais próximos.",
+  "l-pq": "Comprime os vetores para que o índice caiba na memória."
+ },
+ "erros": [
+  "Achar que a busca aproximada sempre acerta o mais próximo. Ela devolve quase os melhores, e isso precisa ser medido.",
+  "Ajustar a velocidade sem medir o recall. Fica rápido, mas sem saber o que se perdeu.",
+  "Confundir ANN com um tipo de vetor. É uma forma de buscar, que usa índices como o HNSW e o IVF."
+ ],
+ "comecar": "Rode a busca exata numa amostra de perguntas e guarde os resultados como referência. Depois compare a busca aproximada com essa referência e calcule o recall.",
+ "desafio": {
+  "pergunta": "A busca aproximada devolveu 9 de 10 trechos que a busca exata acharia. Qual é o recall, e o que você ajusta se ele estiver baixo numa base de suporte?",
+  "resposta": "O recall é 90%, porque 9 de 10 foram achados. Para subir, aumenta-se o parâmetro de busca do índice, como o ef_search no HNSW, e aceita-se mais latência. Antes de mudar, meça de novo."
+ },
+ "padrao": true
+}

@@ -1,6 +1,6 @@
 // Service worker: guarda o app para instalar no celular e abrir sem internet.
 // Gerado por app/montar.js a partir de app/sw.js.
-const CACHE = "mapa-2026-12-24.13";
+const CACHE = "mapa-2026-12-25.1";
 const CASCA = ["./", "index.html", "dados.json", "posicoes.json", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

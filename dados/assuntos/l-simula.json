@@ -1,0 +1,28 @@
+{
+ "id": "l-simula",
+ "nome": "Simulação com usuários sintéticos",
+ "pai": "l-prod",
+ "ordem": 6,
+ "lugar": "Fica dentro de Agente em produção porque é uma das etapas antes de pôr o agente em uso real, ao lado de avaliações e permissões.",
+ "patente": 5,
+ "motivo": "Mostra como testar um agente em casos raros e perigosos antes de qualquer pessoa real encontrá-los.",
+ "frase": "Simulação com usuários sintéticos é testar um agente num mundo de mentira, com clientes e cenários falsos, antes de liberá-lo para pessoas reais.",
+ "explicacao": [
+  "Antes de soltar um agente com pessoas reais, cria-se um ambiente de teste. Nele, outros modelos fazem o papel de clientes, com pedidos, reclamações e mudanças de assunto. O agente conversa com eles e a equipe vê o que acontece.",
+  "A vantagem é cobrir muitos casos em pouco tempo, incluindo os raros e os perigosos, como um cliente que tenta enganar o agente para ganhar um reembolso. Dá para repetir o cenário após mudar o prompt.",
+  "O limite é que o usuário sintético só é tão bom quanto o roteiro que recebe. Se ele age de um jeito que um cliente real nunca age, o teste passa sem mostrar o problema. A simulação reduz o risco de surpresa, mas não prova como o agente vai se sair com pessoas de verdade."
+ ],
+ "exemplo": "Uma equipe cria cem clientes falsos para um agente de trocas. Vinte pedem troca fora do prazo, cinco pedem a troca de um produto que não existe, e um pede o reembolso duas vezes. O agente erra em três dos cinco casos de produto inexistente. A equipe ajusta o prompt e roda o mesmo lote de novo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o teste com usuários falsos dispensa o teste com pessoas reais.",
+  "Usar sempre o mesmo roteiro, o que ensina o agente só a passar nesse roteiro."
+ ]
+}

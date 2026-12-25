@@ -1,0 +1,28 @@
+{
+ "id": "s-rls",
+ "nome": "Acesso por linha",
+ "pai": "s-autz",
+ "ordem": 2,
+ "lugar": "Fica dentro de Autorização porque é a forma de decidir, linha por linha, o que cada usuário pode ver. Não é o mesmo que OAuth2.",
+ "patente": 6,
+ "motivo": "Um filtro esquecido numa consulta, sua ou da IA, já mostra dados de outro cliente. No banco, o filtro não depende de lembrar.",
+ "frase": "Regra que limita quais linhas de uma tabela cada usuário enxerga, seja qual for a consulta feita.",
+ "explicacao": [
+  "Uma consulta pode estar certa e mesmo assim mostrar dados de quem não devia. Isso vale para um erro de programação e para um SQL escrito por um modelo, que não sabe quem está perguntando. Por isso a regra de quem vê o quê não pode ficar só no código da tela nem no prompt.",
+  "Com acesso por linha, o próprio banco filtra as linhas pela identidade de quem consulta. Quando o banco não oferece isso, uma camada do sistema acrescenta a condição antes de executar. Assim o filtro vale mesmo que a consulta tenha esquecido dele.",
+  "Essa proteção depende de o usuário estar identificado corretamente e de toda consulta passar pelo filtro. Se uma consulta puder ir ao banco por outro caminho, a regra não se aplica."
+ ],
+ "exemplo": "Um gerente da unidade 3 pergunta: quanto vendemos ontem? O modelo gera SELECT sum(valor) FROM vendas. A camada de dados acrescenta WHERE unidade_id = 3, com a unidade do gerente, e a consulta não traz dados de outras unidades.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Pedir no prompt que o modelo mostre só os dados da unidade do usuário. O modelo pode não obedecer.",
+  "Esquecer que a regra vale para toda consulta, inclusive as feitas por outras ferramentas."
+ ]
+}

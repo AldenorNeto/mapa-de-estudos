@@ -1,0 +1,32 @@
+{
+ "id": "l-paral",
+ "nome": "Paralelização",
+ "pai": "l-fluxos",
+ "ordem": 2,
+ "lugar": "Fica dentro de Padrões de workflow porque é o código que decide o que roda junto e como as respostas se juntam.",
+ "patente": 5,
+ "motivo": "Mostra que rodar tarefas ao mesmo tempo ganha velocidade, e que repetir e votar troca custo por consenso, sem ser a mesma coisa.",
+ "frase": "Paralelização é rodar várias chamadas ao modelo ao mesmo tempo, seja para partes independentes do problema, seja para repetir a mesma tarefa e votar.",
+ "explicacao": [
+  "A primeira forma divide o trabalho em partes que não dependem uma da outra. Um documento longo pode ser resumido em seções separadas, e depois os resumos são juntados.",
+  "A segunda forma repete a mesma tarefa e junta as respostas por voto. Ajuda quando a resposta pode variar. É preciso definir antes o que fazer em caso de empate. Voto não garante acerto: se o modelo errar do mesmo jeito em todas as chamadas, a maioria erra junta.",
+  "Paralelo custa mais, porque cada chamada gasta tokens. Vale quando o ganho de velocidade ou de consenso compensa."
+ ],
+ "exemplo": "Uma loja precisa classificar 3 mil avaliações de produtos. Em vez de rodar uma após a outra, o sistema manda 50 de cada vez em paralelo. Para uma avaliação ambígua, três chamadas votam, e a categoria mais citada vence. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Paralelizar partes que dependem uma da outra. O resultado sai sem o que a etapa anterior daria.",
+  "Achar que votar elimina o erro. Se o modelo erra igual em todas as chamadas, o voto só repete a falha."
+ ],
+ "desafio": {
+  "pergunta": "Uma avaliação pode ser positiva, negativa ou neutra. Em um caso, cada uma das três chamadas dá uma resposta diferente. O que o sistema faz?",
+  "resposta": "Define uma regra de desempate antes de rodar, como mandar para revisão humana."
+ }
+}

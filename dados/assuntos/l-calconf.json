@@ -1,0 +1,31 @@
+{
+ "id": "l-calconf",
+ "nome": "Calibração de confiança",
+ "pai": "l-conf",
+ "ordem": 1,
+ "lugar": "Fica dentro de Excesso de confiança porque calibrar aproxima a confiança declarada do acerto real, que é o que falta nesse problema.",
+ "patente": 6,
+ "motivo": "Mostra como medir se a confiança declarada pode ser levada a sério, o que decide se a resposta é conferida ou aceita.",
+ "frase": "Calibração é o grau em que a confiança declarada pelo modelo bate com a taxa real de acerto dele.",
+ "explicacao": [
+  "Um modelo bem calibrado que declara 90% de confiança acerta cerca de nove em cada dez vezes. Quando a confiança declarada é alta e o acerto é baixo, o modelo está confiante demais, e o usuário passa a confiar em respostas que não merecem essa confiança.",
+  "Medir isso usa métricas como o Brier score, que mede o erro entre a probabilidade declarada e o resultado, e o ECE, que compara confiança e acerto por faixas. Não se trata da calibração de um modelo juiz, que avalia outras respostas. Pedir uma nota de incerteza, cruzar a resposta com outra chamada e acompanhar o ECE são caminhos comuns. Nenhum deles zera o erro."
+ ],
+ "exemplo": "Um assistente responde 100 perguntas e declara confiança alta em 40 delas. Se só 22 dessas 40 estiverem certas, a confiança declarada passa longe do acerto, e o time revisa essas respostas antes de publicar. Números inventados para o exemplo.",
+ "erros": [
+  "Confundir calibração com acerto: um modelo pode ser bem calibrado e ainda errar muito.",
+  "Achar que pedir uma nota de confiança basta: ela precisa ser medida contra acertos reais."
+ ],
+ "desafio": {
+  "pergunta": "Um modelo declara 95% de confiança, mas acerta só 60% dessas respostas. O que fazer?",
+  "resposta": "Não usar esse 95% para decidir nada. Medir o acerto real por faixa de confiança e conferir essas respostas por fora até a calibração melhorar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

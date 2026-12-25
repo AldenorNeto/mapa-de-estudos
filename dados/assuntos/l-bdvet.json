@@ -1,0 +1,32 @@
+{
+ "id": "l-bdvet",
+ "nome": "Banco vetorial",
+ "pai": "l-index",
+ "ordem": 1,
+ "lugar": "Fica em Indexação porque o banco guarda o resultado da indexação. O que ele faz com esses vetores é a busca.",
+ "patente": 4,
+ "motivo": "Ajuda a decidir onde o índice vive e quais filtros dá para usar, o que muda custo e manutenção.",
+ "frase": "Banco vetorial é o armazenamento que guarda os vetores dos trechos, junto com os metadados, e responde à busca por similaridade.",
+ "explicacao": [
+  "O banco recebe os vetores já prontos, guardados junto com dados como fonte, data e permissão do trecho. Ele também mantém um índice, para que a consulta não compare com tudo.",
+  "A pergunta chega já convertida em vetor pelo mesmo modelo que gerou os vetores guardados. O banco não cria os vetores, só armazena e compara. Por isso depende de a indexação ter sido feita com o modelo certo."
+ ],
+ "exemplo": "Uma equipe de suporte guarda 200 mil trechos. Cada um traz título, data de revisão e área. Quando a pergunta chega, o banco devolve os 5 trechos mais próximos da área de faturamento. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o banco vetorial cria o sentido dos textos. Quem gera o vetor é o modelo de embedding.",
+  "Guardar só os vetores e esquecer os metadados. Sem eles não dá para filtrar por data ou permissão.",
+  "Trocar o modelo sem reindexar. Os vetores antigos deixam de servir para comparar com perguntas novas."
+ ],
+ "desafio": {
+  "pergunta": "A equipe trocou o modelo de embedding e manteve o banco com os vetores antigos. A busca ainda devolve resultados. Isso está certo?",
+  "resposta": "Não. Os vetores antigos foram gerados por outro modelo, e as distâncias não se comparam com as perguntas novas. Os resultados parecem normais, mas estão errados. É preciso reindexar tudo."
+ }
+}

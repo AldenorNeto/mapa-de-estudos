@@ -1,0 +1,28 @@
+{
+ "id": "s-gacao",
+ "nome": "Ação ao reprovar",
+ "pai": "s-guard",
+ "ordem": 3,
+ "lugar": "Fica dentro de Guardrails porque define o que acontece depois que a checagem da entrada ou da saída reprova.",
+ "patente": 6,
+ "motivo": "Decide o que o usuário recebe quando a checagem reprova, não só se ela reprova.",
+ "frase": "O que o sistema faz quando uma checagem reprova: bloquear, corrigir, pedir outra resposta ou passar para uma pessoa.",
+ "explicacao": [
+  "Reprovar uma checagem não basta. Alguém precisa decidir o que acontece depois. Cada validador tem uma ação configurada, chamada OnFail, que diz qual caminho seguir quando a regra falha.",
+  "As ações mais comuns são quatro. Bloquear recusa a mensagem e avisa quem enviou. Corrigir tenta ajustar o texto, por exemplo tirando um CPF. Pedir de novo chama o modelo outra vez, com a instrução de corrigir. Passar para humano coloca o caso numa fila de revisão.",
+  "A escolha depende do risco. Um palavrão pode ser cortado, mas um comando de exclusão no banco deve ser bloqueado. Pedir de novo custa outra chamada e pode repetir o erro, por isso convém limitar as tentativas."
+ ],
+ "exemplo": "Um assistente de loja gera uma resposta que cita o nome de um concorrente. O validador reprova, e a ação é pedir de novo, com a instrução de não citar outras marcas. Na segunda tentativa a resposta passa. Se falhar de novo, o caso passa para um atendente.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   12
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Usar a mesma ação para todo validador, quando o risco de cada um é diferente.",
+  "Deixar pedir de novo sem limite, o que pode gastar chamadas em loop."
+ ]
+}

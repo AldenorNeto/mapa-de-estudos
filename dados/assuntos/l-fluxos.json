@@ -1,0 +1,77 @@
+{
+ "id": "l-fluxos",
+ "nome": "Padrões de workflow",
+ "pai": "l-agente",
+ "ordem": 5,
+ "lugar": "Fica dentro de Agentes porque é a forma de organizar o trabalho de um agente quando parte do caminho pode ser definida no código.",
+ "patente": 7,
+ "motivo": "Mostra quando um caminho fixo basta e quando vale deixar o modelo decidir, o que evita montar um agente onde um fluxo resolveria.",
+ "frase": "Padrões de workflow são formas de organizar as chamadas ao modelo em caminhos definidos no código, com o modelo decidindo só nos pontos certos.",
+ "explicacao": [
+  "Um fluxo de trabalho desenha o caminho no código: primeiro isto, depois aquilo. O modelo entra em pontos específicos, como classificar um pedido ou escrever um texto. Assim o caminho é previsível e fácil de testar.",
+  "Na loja, o pedido de troca passa por três padrões. O roteamento escolhe o caminho de troca. A paralelização consulta a política e o estoque ao mesmo tempo, porque uma não depende da outra. O avaliador-otimizador confere a resposta e pede reescrita se ela não citar o pedido.",
+  "Esses padrões vêm antes de um agente livre. São mais baratos e mais fáceis de depurar. Um agente que decide o caminho inteiro costuma se justificar só quando o problema não tem caminho fixo."
+ ],
+ "exemplo": {
+  "cena": "Uma loja de eletrônicos recebe mensagens de suporte. Uma delas diz que o fone chegou com defeito e pede troca. O sistema segue um caminho fixo, e o modelo entra só nos pontos de escrita e de conferência.",
+  "passos": [
+   "O roteamento lê a mensagem e a classifica como troca, e não como dúvida de prazo.",
+   "O caminho de troca consulta a política e o estoque ao mesmo tempo, em passos definidos no código.",
+   "O modelo escreve a resposta, e o avaliador confere se ela cita o número do pedido e a regra de troca.",
+   "Se o avaliador reprovar, o texto volta para reescrita, com no máximo três tentativas."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um time monta um agente que decide tudo sozinho para responder mensagens de suporte. Ele às vezes consulta o banco duas vezes, às vezes pula a checagem de política, e ninguém consegue prever o caminho. Cada erro vira uma investigação longa.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como uma mensagem de troca é respondida",
+   "passos": [
+    [
+     "dado",
+     "Mensagem",
+     "fone com defeito, pede troca"
+    ],
+    [
+     "passo",
+     "Roteamento",
+     "classifica como troca"
+    ],
+    [
+     "decisao",
+     "Cita o pedido?",
+     "o avaliador confere"
+    ],
+    [
+     "fim",
+     "Resposta enviada",
+     "depois de no máximo 3 tentativas"
+    ]
+   ],
+   "volta": "Se a resposta não cita o pedido, volta para reescrita."
+  }
+ ],
+ "partes": {
+  "l-rota": "escolhe o caminho certo para cada pedido, antes de qualquer outro passo",
+  "l-paral": "roda passos independentes ao mesmo tempo, ou repete uma tarefa e vota",
+  "l-avotim": "faz um ciclo de geração e crítica, que para quando a resposta passa ou bate o limite"
+ },
+ "erros": [
+  "Escolher um padrão pela moda, e não pelo tipo de tarefa.",
+  "Deixar o modelo decidir o caminho inteiro quando o problema tem passos fixos.",
+  "Medir só a resposta final, e não cada passo, o que esconde onde o fluxo errou."
+ ],
+ "comecar": "Desenhe o caminho em papel, com os passos fixos, e marque onde o modelo entra. Depois escreva um teste para cada ponto de decisão, com mensagens reais, antes de escolher um padrão.",
+ "desafio": {
+  "pergunta": "O caso de troca depende de três passos: classificar, consultar a política e responder. Quais podem rodar em paralelo, e quais precisam esperar o anterior?",
+  "resposta": "Classificar vem primeiro, porque define o caminho. A consulta da política e a checagem do estoque podem rodar ao mesmo tempo, pois não dependem uma da outra. A resposta só é escrita depois delas."
+ },
+ "padrao": true
+}

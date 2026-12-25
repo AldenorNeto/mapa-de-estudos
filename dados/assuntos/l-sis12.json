@@ -1,0 +1,51 @@
+{
+ "id": "l-sis12",
+ "nome": "Sistema 1 e Sistema 2",
+ "pai": "l-custo",
+ "ordem": 2,
+ "lugar": "Fica dentro de Custo de raciocinar porque a escolha entre responder logo e pensar mais é o que decide quanto cada pedido custa em tempo e tokens.",
+ "patente": 3,
+ "motivo": "Dá a régua para decidir quando vale pagar o custo do raciocínio lento, que muda o preço e a espera de cada pedido.",
+ "frase": "Sistema 1 é a parte rápida, que responde quase sem pensar, e Sistema 2 é a parte lenta, que planeja e raciocina em etapas antes de responder.",
+ "explicacao": [
+  "Sistema 1 responde de forma direta e gasta pouco tempo e poucos tokens. Serve para tarefas simples, como classificar uma mensagem curta ou completar uma frase conhecida. Sistema 2 escreve etapas intermediárias antes da resposta, o que custa mais tokens e mais espera, mas ajuda em contas e planejamento.",
+  "A divisão importa porque cada raciocínio extra rende menos que o anterior. Passar de uma etapa para dez pode melhorar pouco a resposta e multiplicar a latência. A boa prática é acionar o raciocínio lento só quando a tarefa pede, como em pergunta ambígua ou decisão com várias condições."
+ ],
+ "exemplo": "Um agente de suporte recebe a pergunta “Qual o prazo para Curitiba?”. O Sistema 1 responde na hora com o prazo padrão de 5 dias. Se a pergunta traz um pedido atrasado e um feriado, o Sistema 2 conta os dias úteis antes de responder. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Resposta rápida ou raciocínio lento",
+   "colunas": [
+    [
+     "Sistema 1",
+     [
+      "responde o prazo padrão na hora",
+      "gasta poucos tokens",
+      "serve para perguntas diretas"
+     ]
+    ],
+    [
+     "Sistema 2",
+     [
+      "conta os dias úteis antes",
+      "gasta mais tokens e tempo",
+      "serve para pedido atrasado com feriado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que raciocinar sempre dá melhor resposta: ele custa mais e pode errar do mesmo jeito.",
+  "Usar o raciocínio lento para tudo, inclusive em perguntas simples que o modelo responde direto."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

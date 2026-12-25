@@ -1,0 +1,78 @@
+{
+ "id": "l-vetorial",
+ "nome": "Busca vetorial",
+ "pai": "l-recup",
+ "ordem": 2,
+ "lugar": "Fica em Recuperação porque é o jeito de achar trechos pelo sentido. A busca lexical faz o mesmo pelas palavras.",
+ "patente": 6,
+ "motivo": "Muitos sistemas de RAG usam busca vetorial, e saber o que ela compara ajuda a entender respostas ruins.",
+ "frase": "Busca vetorial acha os trechos pelo sentido: a pergunta e os textos viram vetores, e os mais próximos sobem.",
+ "explicacao": [
+  "Primeiro, cada texto passa por um modelo de embedding. Ele devolve uma lista de números, o vetor, e textos com sentido parecido tendem a cair em posições próximas. A pergunta passa pelo mesmo modelo. Assim, a comparação é entre vetores, e não entre palavras.",
+  "Depois vem a busca. Comparar a pergunta com cada vetor é exato, mas fica lento quando há milhões de trechos. Por isso se usa a busca aproximada, que aceita devolver quase os mais próximos em troca de velocidade. O banco vetorial guarda os vetores e o índice.",
+  "O ponto mais frágil é o modelo de embedding. Se ele não conhece bem o assunto dos textos, os vetores podem aproximar coisas que não têm relação. A busca vetorial só é tão boa quanto o embedding que a alimenta."
+ ],
+ "exemplo": {
+  "cena": "Uma base de ajuda tem o artigo \"Como redefinir a senha\". Um cliente escreve \"esqueci meu acesso\". Nenhuma palavra bate, então o sistema compara os sentidos.",
+  "passos": [
+   "A pergunta passa por um modelo de embedding e vira um vetor, uma lista de números.",
+   "Cada artigo já tem o seu vetor, gerado quando foi guardado.",
+   "O sistema compara o vetor da pergunta com os dos artigos e mede a proximidade.",
+   "O artigo \"Como redefinir a senha\" fica entre os mais próximos, mesmo sem a palavra \"acesso\".",
+   "Os primeiros trechos da lista seguem para a etapa que monta a resposta."
+  ]
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47,
+   51
+  ],
+  "exemploDaIA": true
+ },
+ "problema": "Um cliente escreve \"meu acesso travou\" e a base tem o artigo \"Como redefinir a senha\". A busca por palavras não acha nada, porque nenhuma palavra bate. O cliente desiste e abre um chamado, que custa tempo de atendimento.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a pergunta acha o artigo",
+   "passos": [
+    [
+     "passo",
+     "Pergunta vira vetor",
+     "uma lista de números"
+    ],
+    [
+     "passo",
+     "Compara com os artigos",
+     "mede a proximidade"
+    ],
+    [
+     "passo",
+     "Ordena do mais próximo",
+     "pega os primeiros"
+    ],
+    [
+     "fim",
+     "Artigo de senha",
+     "sobe para o topo"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-bi": "Gera um vetor para a pergunta e outro para cada texto, separados, para comparar depois.",
+  "l-emb": "Transforma texto em vetor. Sem ele não há o que comparar.",
+  "l-ann": "Acha os vizinhos mais próximos sem comparar com todos, para a busca ficar rápida."
+ },
+ "erros": [
+  "Achar que a busca vetorial entende a pergunta como uma pessoa. Ela só compara posições num espaço de números.",
+  "Trocar o modelo de embedding e manter o índice antigo. Os vetores deixam de ser comparáveis.",
+  "Achar que ela sempre vence a busca por palavras. Em códigos e siglas exatas, a palavra costuma ser melhor."
+ ],
+ "comecar": "Pegue 20 perguntas reais da sua base e veja os artigos que a busca vetorial devolve no topo. Compare com a busca por palavras e anote onde cada uma erra.",
+ "desafio": {
+  "pergunta": "A base tem o artigo \"Como cancelar a assinatura\". A pergunta é \"quero parar de pagar\". A busca vetorial deve achar o artigo, e o que pode dar errado?",
+  "resposta": "Deve achar, porque o sentido é parecido, mesmo sem palavra em comum. Pode errar se o modelo não aproxima \"parar de pagar\" de cancelamento, ou se um artigo sobre cobrança ficar mais perto."
+ },
+ "padrao": true
+}

@@ -1,0 +1,29 @@
+{
+ "id": "l-consenso",
+ "nome": "Consenso entre agentes",
+ "pai": "l-mas",
+ "ordem": 5,
+ "lugar": "Fica dentro de Sistemas multiagente porque é uma forma de juntar o trabalho de vários agentes. Não resolve quem divide os papéis, e isso fica com o assunto de cima.",
+ "patente": 5,
+ "motivo": "Ensina quando votar entre respostas ajuda e quando só repete o mesmo erro com mais custo.",
+ "frase": "Consenso entre agentes é juntar as respostas de vários agentes numa só, por voto ou por regra.",
+ "explicacao": [
+  "Quando um agente pode errar, pedir a mesma coisa a três agentes e ficar com a resposta da maioria reduz o risco de um erro isolado passar. Essa é a forma mais simples: a votação. Pode ser também uma regra, como exigir que dois agentes concordem.",
+  "Isso não é o consenso de sistemas distribuídos, em que servidores precisam concordar num mesmo valor mesmo com falhas de rede. Aqui não há um estado comum a manter. Há só uma escolha entre respostas que já chegaram prontas.",
+  "A topologia importa. Se os agentes que respondem estão ligados uns aos outros, um erro pode se espalhar e contaminar os votos. Votar entre agentes que repetem o mesmo viés não corrige nada. Por isso o consenso ajuda mais quando as respostas vêm de caminhos independentes."
+ ],
+ "exemplo": "Três agentes classificam uma reclamação como urgente ou não urgente. Dois dizem urgente e um diz não urgente. A regra da maioria fica com urgente. Se os três usam o mesmo prompt e o mesmo modelo, a concordância pode ser só a repetição do mesmo erro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   5,
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Chamar de consenso uma resposta só, revisada por um agente que pensa igual ao primeiro.",
+  "Achar que votar entre muitos agentes sempre melhora a resposta."
+ ]
+}

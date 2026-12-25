@@ -1,0 +1,77 @@
+{
+ "id": "l-decod",
+ "nome": "Decodificação",
+ "pai": "llm",
+ "ordem": 5,
+ "lugar": "Fica dentro de Sistemas com LLM porque é a etapa que transforma a saída do modelo em texto, parte de qualquer sistema que responde.",
+ "patente": 4,
+ "motivo": "Explica por que a mesma pergunta pode ter respostas diferentes, e onde mexer antes de culpar o modelo ou os dados.",
+ "frase": "Decodificação é a etapa em que o modelo transforma as probabilidades de cada próximo token em uma escolha concreta, e assim forma o texto da resposta.",
+ "problema": "Um time pede um resumo de reclamações e recebe um texto diferente a cada tentativa. Um dia o resumo sai com um dado trocado, e ninguém sabe se foi sorte, pergunta mal feita ou o jeito de escolher as palavras. Sem entender a decodificação, é difícil saber o que ajustar.",
+ "exemplo": {
+  "cena": "Um assistente lê dez reclamações sobre entrega e precisa escrever um resumo em duas frases para a gerência.",
+  "passos": [
+   "O modelo calcula a probabilidade de cada próxima palavra, como atraso ou demora.",
+   "Com temperatura alta, às vezes sorteia uma palavra menos provável, e o tom muda.",
+   "Com beam search, ele mantém três frases parciais e escolhe a de maior pontuação total.",
+   "O resumo final sai pronto, e o mesmo pedido pode sair diferente se o ajuste mudar."
+  ]
+ },
+ "explicacao": [
+  "A cada passo, o modelo não escolhe uma palavra com certeza. Ele produz uma probabilidade para cada token possível, e a decodificação decide qual sai. Essa decisão separa uma resposta repetível de uma resposta variada, mesmo com o mesmo modelo e a mesma pergunta.",
+  "Há duas famílias de escolha. Uma sorteia, com a temperatura ajustando o quanto o sorteio foge do mais provável. Outra compara caminhos, como o beam search, que mantém vários textos parciais em paralelo. Sorteio dá variedade. Comparação dá estabilidade, mas tende a repetir o previsível.",
+  "O que importa para quem usa é que a decodificação só escolhe entre o que o modelo já considerou. Ajustar essa etapa muda estilo e estabilidade, mas não cria conhecimento que o modelo não tem."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como cada token é escolhido",
+   "passos": [
+    [
+     "passo",
+     "Modelo calcula as probabilidades",
+     "uma para cada token"
+    ],
+    [
+     "decisao",
+     "Sorteia ou compara?",
+     "depende do ajuste"
+    ],
+    [
+     "passo",
+     "Escolhe o próximo token",
+     "temperatura ou beam"
+    ],
+    [
+     "fim",
+     "Texto da resposta",
+     "repetível ou variado"
+    ]
+   ],
+   "volta": "Repete a cada token até a frase terminar."
+  }
+ ],
+ "partes": {
+  "l-temper": "Ajusta o quanto a escolha foge do token mais provável a cada passo.",
+  "l-beam": "Compara caminhos inteiros e fica com o de maior pontuação total no fim."
+ },
+ "erros": [
+  "Achar que a decodificação corrige fatos: ela só escolhe entre palavras que o modelo já considerou.",
+  "Ajustar temperatura ou beam search para resolver um problema de conteúdo que vem da pergunta ou dos dados.",
+  "Usar a mesma configuração para tudo, de SQL a texto criativo."
+ ],
+ "comecar": "Abra a configuração do modelo, fixe a temperatura em valor baixo numa tarefa factual e rode a mesma pergunta cinco vezes para ver se a resposta muda.",
+ "desafio": {
+  "pergunta": "O resumo precisa ser igual toda vez para virar relatório de auditoria. Qual ajuste da decodificação você escolhe primeiro?",
+  "resposta": "Temperatura baixa, porque reduz o sorteio e deixa a saída mais estável. Se o texto não pode mudar nunca, guarde o resumo pronto em vez de gerar de novo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   43
+  ],
+  "exemploDaIA": true
+ }
+}

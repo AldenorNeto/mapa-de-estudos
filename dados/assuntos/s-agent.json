@@ -60,7 +60,8 @@
  "partes": {
   "s-ctx": "Define quem pode dar ordens ao agente: só instruções legítimas, nunca dados externos lidos no caminho.",
   "s-limite": "Restringe, fora do modelo, o que o agente consegue fazer, com menor privilégio e whitelist.",
-  "s-obsag": "Registra o que o agente fez e detecta desvios, para interromper e investigar a tempo."
+  "s-obsag": "Registra o que o agente fez e detecta desvios, para interromper e investigar a tempo.",
+  "s-guard": "Confere o que entra e o que sai do modelo, antes de virar resposta ou ação."
  },
  "erros": [
   "Achar que um bom prompt basta para impedir a injeção de comandos.",
@@ -80,9 +81,9 @@
   ]
  },
  "conferido": {
-  "em": "2026-12-24",
+  "em": "2026-12-25",
   "por": "Claude (Opus 5.6)",
-  "marca": "9dd8735fbb",
+  "marca": "409f8e664b",
   "fontes": [
    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"

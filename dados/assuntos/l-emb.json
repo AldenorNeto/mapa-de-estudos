@@ -1,0 +1,31 @@
+{
+ "id": "l-emb",
+ "nome": "Embedding",
+ "pai": "l-vetorial",
+ "ordem": 1,
+ "lugar": "Fica em Busca vetorial porque é a matéria-prima da busca pelo sentido. Sem o vetor, não há comparação para fazer.",
+ "patente": 6,
+ "motivo": "É por ele que dois textos sem nenhuma palavra em comum são achados como parecidos. Se o vetor é ruim, a busca toda é ruim.",
+ "frase": "Embedding é um vetor de números que representa o sentido de um texto, uma imagem ou outro dado.",
+ "explicacao": [
+  "Um modelo lê o texto e devolve uma lista de números. Textos com sentido parecido recebem listas parecidas. A posição vem do que o modelo aprendeu, e não de uma regra escrita à mão.",
+  "Para comparar dois vetores, mede-se a distância ou a similaridade, por exemplo pelo cosseno. Quanto mais próximos, mais parecidos os sentidos. A medida herda os limites do modelo."
+ ],
+ "exemplo": "Um modelo gera vetores curtos só para a conta ficar simples: \"gato\" vira [0,23; -0,91; 0,14] e \"cachorro\" vira [0,20; -0,88; 0,19]. Os dois ficam perto. Os números são inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o embedding guarda fatos. Ele guarda uma posição de sentido, não uma lista de verdades.",
+  "Misturar vetores de modelos diferentes. Cada modelo tem o seu espaço, e as distâncias não se comparam."
+ ],
+ "desafio": {
+  "pergunta": "Os textos de ontem foram vetorizados com o modelo antigo. Hoje a pergunta foi vetorizada com o modelo novo. O que pode dar errado?",
+  "resposta": "As distâncias deixam de ter sentido, porque cada modelo tem o seu espaço. Os resultados saem aleatórios ou pouco úteis. É preciso gerar de novo os vetores dos textos com o modelo novo."
+ }
+}

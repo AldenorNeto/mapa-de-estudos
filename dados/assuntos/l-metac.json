@@ -1,0 +1,52 @@
+{
+ "id": "l-metac",
+ "nome": "Metacognição",
+ "pai": "l-rac",
+ "ordem": 6,
+ "lugar": "Fica dentro de Raciocínio porque trata o raciocínio como uma sequência de decisões e avalia essas etapas antes de fechar a resposta.",
+ "patente": 3,
+ "motivo": "Separa avaliar o próprio raciocínio por dentro de conferir com uma fonte de fora, que é o que pega o erro repetido.",
+ "frase": "Metacognição é o modelo avaliar o próprio processo de pensar: checar se o raciocínio é consistente, estimar o quanto confia e apontar alternativas.",
+ "explicacao": [
+  "Um modelo pode dizer que tem certeza sem ter base para isso. Metacognição é a tentativa de dar a ele um olhar sobre o próprio raciocínio: procurar contradições internas, estimar a incerteza e admitir que outra hipótese também serve.",
+  "Há dois jeitos. A introspecção olha só para dentro: o modelo revisa a própria resposta sem buscar nada fora. É um circuito fechado, e por isso tende a repetir os mesmos vieses. A extrospecção usa algo de fora, como uma ferramenta de cálculo, outro modelo, uma busca ou um simulador. Essa fonte independente pode pegar um erro que o próprio modelo não vê.",
+  "Metacognição não é consciência. É um mecanismo que classifica o risco da resposta. Ela custa tokens e tempo, e cada rodada de autoavaliação rende menos que a anterior."
+ ],
+ "exemplo": "Um modelo soma três pedidos, de 120, 85 e 40 reais, e responde 235. Na autoavaliação, ele repete a conta do mesmo jeito e confirma o resultado. Uma calculadora mostra 245. Só a fonte de fora pegou o erro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Revisar por dentro ou por fora",
+   "colunas": [
+    [
+     "Introspecção",
+     [
+      "o modelo revisa a própria resposta",
+      "não consulta nada de fora",
+      "pode repetir o mesmo erro da conta"
+     ]
+    ],
+    [
+     "Extrospecção",
+     [
+      "usa calculadora, outro modelo ou busca",
+      "traz uma fonte independente",
+      "custa mais tempo e tokens"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que a autoavaliação basta para pegar erro de conta.",
+  "Dizer que o modelo sabe que não sabe. Isso é só um sinal de risco, não uma certeza."
+ ]
+}

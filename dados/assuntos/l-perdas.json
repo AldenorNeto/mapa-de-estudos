@@ -1,0 +1,33 @@
+{
+ "id": "l-perdas",
+ "nome": "Funções de perda do reranker",
+ "pai": "l-ajuste",
+ "ordem": 2,
+ "lugar": "Fica dentro de Fine-tuning do reranker porque a perda é o que esse treino minimiza. Escolher a perda errada treina um modelo que mede outra coisa.",
+ "patente": 2,
+ "motivo": "Define o que o modelo aprende com cada par, então uma escolha ruim pode deixar o reranker ordenando mal no uso real, mesmo com o treino indo bem.",
+ "frase": "Função que mede o erro durante o treino de um reranker. A forma como ela compara os exemplos muda o que o modelo aprende.",
+ "explicacao": [
+  "A função de perda diz ao treino o quanto errou em cada exemplo. Ela depende de como os dados estão organizados. Com pares marcados como relevante ou não, o modelo aprende a dar nota certa a cada par.",
+  "A pontual avalia cada par de pergunta e documento sozinho, sem olhar os outros. A comparativa compara dois documentos da mesma pergunta e cobra que o relevante fique acima. A por lista avalia a ordem inteira dos candidatos.",
+  "Com rótulo binário, a entropia cruzada binária é um ponto de partida comum. Com notas contínuas, o erro quadrático médio cabe melhor. Nenhuma garante bom resultado sem testar no seu domínio."
+ ],
+ "exemplo": "Uma pergunta tem três documentos: um relevante e dois irrelevantes. Com a perda comparativa, o treino pune o caso em que um irrelevante fica acima do relevante.",
+ "erros": [
+  "Usar a perda comparativa sem ter, para a mesma pergunta, um documento relevante e um irrelevante.",
+  "Escolher a perda por costume, sem olhar o formato dos dados.",
+  "Achar que a perda de lista é sempre melhor porque olha mais informação."
+ ],
+ "desafio": {
+  "pergunta": "Você tem notas de 0 a 3 para cada par. Qual perda faz mais sentido, e por quê?",
+  "resposta": "Uma para notas contínuas, como o erro quadrático médio, porque guarda a diferença entre 2 e 3."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

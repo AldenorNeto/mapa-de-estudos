@@ -1,0 +1,61 @@
+{
+ "id": "l-funil",
+ "nome": "Ranking em etapas",
+ "pai": "l-rer",
+ "ordem": 4,
+ "lugar": "Fica dentro de Reranking porque é uma forma de organizar o reordenamento. O assunto de cima explica o que o reranking faz. Esta página mostra como encaixar modelos de custos diferentes.",
+ "patente": 4,
+ "motivo": "Decide quanto custa responder e quais candidatos o modelo caro chega a ver, então define o limite de qualidade do sistema.",
+ "frase": "Ordem de etapas em que um modelo barato corta a lista de candidatos e um modelo caro lê só os poucos que sobraram.",
+ "explicacao": [
+  "O reranking tem custo por candidato. Um cross-encoder lê a pergunta e cada documento juntos, o que é preciso, mas lento. Não cabe rodá-lo em milhões de trechos. Por isso ele entra depois de uma seleção.",
+  "Em etapas, a lista afunila. A busca vetorial traz mil candidatos. Um reranker leve corta para cem. Só esses cem passam pelo cross-encoder, que devolve os dez finais.",
+  "Se o corte inicial deixa de fora o trecho certo, nenhuma etapa seguinte o recupera. Por isso o corte inicial deve ser generoso e medido."
+ ],
+ "exemplo": "Pergunta: como cancelo um pedido já pago? A busca traz mil trechos. O reranker leve fica com cem, e o cross-encoder deixa dez. O trecho sobre estorno chega em terceiro. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do mil ao dez",
+   "passos": [
+    [
+     "passo",
+     "Busca vetorial",
+     "mil candidatos"
+    ],
+    [
+     "passo",
+     "Reranker leve",
+     "corta para cem"
+    ],
+    [
+     "passo",
+     "Cross-encoder",
+     "ordena os cem"
+    ],
+    [
+     "fim",
+     "Top 10",
+     "vai para a resposta"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar o cross-encoder na busca inicial, com milhões de trechos.",
+  "Cortar demais e perder o trecho certo sem perceber.",
+  "Achar que mais etapas sempre melhoram, porque cada uma soma tempo."
+ ],
+ "desafio": {
+  "pergunta": "O trecho certo ficou na posição 150, e o corte inicial é de 100. O que acontece?",
+  "resposta": "Ele some antes do cross-encoder. Vale medir quantos trechos certos cada etapa deixa cair e, se forem muitos, aumentar o corte."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   54
+  ],
+  "exemploDaIA": true
+ }
+}

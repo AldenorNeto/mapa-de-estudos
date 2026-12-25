@@ -1,9 +1,9 @@
 {
  "id": "l-bi",
  "nome": "Bi-encoder",
- "pai": "l-recup",
- "ordem": 1,
- "lugar": "Fica sob recuperação porque é o modo de busca usado na primeira passagem, rápido e com vetores pré-calculados.",
+ "pai": "l-vetorial",
+ "ordem": 2,
+ "lugar": "Fica dentro de Busca vetorial porque é o tipo de modelo que gera os vetores comparados: um para a pergunta e um para cada documento, separados.",
  "patente": 4,
  "motivo": "É o modelo comum da busca semântica, usado pronto.",
  "frase": "Bi-encoder codifica a pergunta e cada documento separadamente e compara só os vetores.",
@@ -12,7 +12,6 @@
   "O preço dessa velocidade é a interação fraca: a comparação acontece depois da compressão, então nuances como negação e contexto se perdem. Exemplos conhecidos são text-embedding-ada-002 e all-MiniLM-L6-v2. Na prática ele é usado para trazer candidatos, e a precisão fina fica para outra etapa."
  ],
  "exemplo": "A pergunta sobre um produto e a ficha do produto viram dois vetores, e a distância entre eles define o ranking inicial.",
- "valeConferir": "Afirma-se que a busca após a indexação é O(1), mas a busca aproximada cresce com o tamanho do índice, ainda que de forma sublinear, então o termo O(1) parece errado.",
  "origem": {
   "tipo": "anotacao",
   "issues": [

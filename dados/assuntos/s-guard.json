@@ -1,0 +1,73 @@
+{
+ "id": "s-guard",
+ "nome": "Guardrails",
+ "pai": "s-agent",
+ "ordem": 4,
+ "lugar": "Fica dentro de Segurança de agentes de IA porque é o conjunto de checagens em volta do modelo, na entrada e na saída.",
+ "patente": 8,
+ "motivo": "Mostra por que um agente que age precisa de checagens fora do modelo, antes que uma ação cause dano real.",
+ "frase": "Guardrails são as checagens em volta do modelo, na entrada e na saída, que impedem uma resposta ou ação de passar do limite definido pelo sistema.",
+ "problema": "Um agente de atendimento pode trocar o endereço de pedidos. Uma mensagem chega pedindo a troca do endereço de um pedido que é de outra pessoa. Sem checagem, o modelo pode obedecer e causar um dano real.",
+ "exemplo": {
+  "cena": "Um agente de atendimento pode trocar endereços de pedidos. Uma mensagem chega pedindo para mudar o endereço do pedido 4471, que é de outra pessoa.",
+  "passos": [
+   "A entrada é checada: a mensagem vem de um canal comum e não traz instrução escondida.",
+   "O modelo propõe trocar o endereço do pedido 4471.",
+   "A saída é checada: o pedido não pertence a quem pediu, então a ação é barrada.",
+   "O agente responde só com um aviso de que não pode alterar esse pedido."
+  ]
+ },
+ "explicacao": [
+  "O modelo é um componente não determinístico: sua saída depende de probabilidade e de contexto. Por isso as proteções ficam fora dele, em checagens na entrada, na saída e em limites sobre o que o agente pode executar. O objetivo não é eliminar toda falha, e sim reduzir os comportamentos perigosos a um espaço controlável.",
+  "As checagens cobrem três níveis. O sintático confere formato, tamanho e tipos, com regras simples. O semântico confere intenção, tema e tentativas de desviar as regras, com classificadores. O epistêmico confere se uma afirmação tem fonte. Nenhum nível basta sozinho, e cada um tem falsos positivos e falsos negativos.",
+  "Quando uma checagem reprova, a ação precisa estar definida: bloquear, pedir aprovação humana ou tentar de novo com outra instrução. Esses controles não substituem os limites de permissão do agente, que restringem o que ele pode executar mesmo quando o modelo erra."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Onde cada checagem fica",
+   "camadas": [
+    [
+     "Entrada",
+     "confere formato e tentativas de desvio"
+    ],
+    [
+     "Modelo",
+     "propõe a ação, sem permissão própria"
+    ],
+    [
+     "Saída",
+     "confere a ação contra o pedido e a fonte"
+    ],
+    [
+     "Ação",
+     "roda só se passar nas checagens"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-gentra": "Confere o que entra no modelo antes de ele responder: formato, tamanho, tema e tentativas de desviar as regras.",
+  "s-gsai": "Confere o que o modelo propôs antes de chegar ao usuário ou a uma ferramenta: formato, política e se a ação é permitida.",
+  "s-gacao": "Define o que acontece quando uma checagem reprova: bloquear, pedir aprovação humana ou tentar de novo com outra instrução."
+ },
+ "erros": [
+  "Achar que guardrail é um filtro de palavras: ele também confere formato, a fonte e a ação proposta.",
+  "Confiar só na checagem da saída: o dano pode acontecer na ação, antes de o texto final ser lido.",
+  "Pensar que a checagem elimina falhas: ela reduz o risco, e cada camada tem falsos positivos e falsos negativos."
+ ],
+ "comecar": "Liste as ações que o agente pode executar e, para cada uma, escreva qual checagem de entrada e de saída deve valer antes de ela rodar.",
+ "desafio": {
+  "pergunta": "O agente pode avisar o cliente sobre o prazo de entrega, mas só se o prazo estiver confirmado. Em qual etapa essa regra entra?",
+  "resposta": "Na checagem de saída, porque o problema está no texto gerado. Uma checagem epistêmica confere o prazo contra a fonte antes do envio."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   12,
+   43
+  ],
+  "exemploDaIA": true
+ }
+}

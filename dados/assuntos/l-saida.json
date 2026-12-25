@@ -1,0 +1,33 @@
+{
+ "id": "l-saida",
+ "nome": "Saída estruturada",
+ "pai": "l-anat",
+ "ordem": 5,
+ "lugar": "Fica dentro de Anatomia do agente porque o formato da saída é a ponte entre o modelo e o código que vem depois dele.",
+ "patente": 7,
+ "motivo": "Mostra que o código confere a forma da resposta, mas não o conteúdo, e que as duas checagens são coisas diferentes.",
+ "frase": "Saída estruturada é pedir ao modelo uma resposta em formato fixo, como campos de um JSON, que o código consegue ler e validar.",
+ "explicacao": [
+  "Com texto livre, o próximo passo do sistema precisa adivinhar o que foi dito. Com saída estruturada, o modelo preenche campos com nome e tipo definidos, e o código lê cada campo direto.",
+  "Um schema confere se o campo existe e se o tipo está certo. Se falta um campo, o erro aparece antes de chegar ao banco.",
+  "Mas formato certo não garante conteúdo certo. Um valor plausível e errado passa no schema, e por isso ele precisa de regra de negócio."
+ ],
+ "exemplo": "Um agente de vendas deve responder com produto, quantidade e desconto. O modelo devolve quantidade como texto \"duas\". O schema recusa e o sistema pede de novo. Se o modelo devolver quantidade 20 para um pedido de 2, o schema aceita: a forma está certa e o número está errado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51,
+   12
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que schema garante resposta correta. Ele confere a forma, não o conteúdo.",
+  "Tratar texto livre como se fosse estruturado. O JSON pode vir quebrado, e o código precisa lidar com isso."
+ ],
+ "desafio": {
+  "pergunta": "O agente devolve quantidade 20 para um pedido de 2 unidades, e o schema aceita. Que checagem a mais o sistema deve fazer antes de gravar o pedido?",
+  "resposta": "Conferir o valor com o pedido original ou com uma regra de negócio. Se não bater, o sistema pede confirmação antes de gravar."
+ }
+}

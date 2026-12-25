@@ -1,0 +1,31 @@
+{
+ "id": "l-hnsw",
+ "nome": "HNSW",
+ "pai": "l-ann",
+ "ordem": 1,
+ "lugar": "Fica em Busca aproximada (ANN) porque é um dos métodos que trocam exatidão por velocidade. O outro método do mesmo grupo é o IVF.",
+ "patente": 3,
+ "motivo": "O ef_search é o botão que se mexe para equilibrar velocidade e acerto. Sem entender esse ajuste, a configuração vira chute.",
+ "frase": "HNSW é um índice de busca aproximada que organiza os vetores num grafo de vizinhos, em camadas.",
+ "explicacao": [
+  "Cada vetor vira um nó, ligado a alguns vizinhos próximos. Por cima, há camadas mais esparsas, com menos nós e ligações mais longas. A busca começa na camada de cima, anda até o vizinho mais perto da pergunta e desce uma camada. Na de baixo, refina a resposta.",
+  "O parâmetro ef_search define quantos candidatos a busca guarda enquanto navega. Um valor baixo é rápido, mas pode perder o vizinho certo. Um valor alto acha mais, com mais tempo de resposta. O índice fica na memória, e isso precisa caber no servidor."
+ ],
+ "exemplo": "Base com 2 milhões de trechos de suporte. Com ef_search em 40, a busca responde rápido e acerta 95 de cada 100 vizinhos relevantes. Com ef_search em 200, acerta 99 de 100, mas demora mais. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o HNSW é uma árvore comum. A estrutura é um grafo de vizinhos, com camadas.",
+  "Subir o ef_search sem medir. Mais recall custa latência, e o ganho pode ser pequeno."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o ef_search foi de 40 para 200. Qual o ganho e qual o custo? O que você olha antes de escolher?",
+  "resposta": "O ganho é mais recall, de 95 para 99 de cada 100. O custo é mais latência. Escolha pelo valor que atende a meta de tempo e de acerto, medido com perguntas reais."
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "l-multihop",
+ "nome": "Busca em várias etapas",
+ "pai": "l-recup",
+ "ordem": 5,
+ "lugar": "Fica dentro de Recuperação porque continua sendo busca de trechos. A diferença é que a busca acontece mais de uma vez para juntar o que a pergunta precisa.",
+ "patente": 6,
+ "motivo": "Perguntas que juntam fatos de vários documentos falham com uma busca só, e este tema mostra quando vale gastar mais buscas.",
+ "frase": "Forma de recuperação em que o sistema faz mais de uma busca, porque a resposta junta fatos de documentos diferentes.",
+ "explicacao": [
+  "Uma busca comum traz os trechos mais parecidos com a pergunta de uma vez. Isso basta quando um documento responde. Quando a resposta junta fatos de lugares diferentes, uma busca só traz parte deles.",
+  "Na busca em várias etapas, cada passo usa o resultado do anterior. Na decomposição, a pergunta vira sub-perguntas, cada uma com sua busca. Em um agente, como no padrão ReAct, o modelo decide a próxima busca depois de ler a anterior.",
+  "Cada etapa custa uma busca e uma chamada de modelo. Por isso a espera cresce com os passos, e é preciso um limite."
+ ],
+ "exemplo": "A pergunta é: qual a política de férias do país onde fica o cliente mais novo? A primeira busca acha o cliente mais novo. A segunda acha o país dele, Chile. A terceira acha as regras de férias do Chile.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Cada busca usa a resposta da anterior",
+   "passos": [
+    [
+     "dado",
+     "Pergunta",
+     "férias no país do cliente mais novo"
+    ],
+    [
+     "passo",
+     "Busca 1",
+     "quem é o cliente mais novo"
+    ],
+    [
+     "passo",
+     "Busca 2",
+     "em que país ele fica: Chile"
+    ],
+    [
+     "passo",
+     "Busca 3",
+     "regras de férias do Chile"
+    ],
+    [
+     "fim",
+     "Resposta",
+     "junta o que as três acharam"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que toda pergunta complexa precisa de várias buscas.",
+  "Deixar o sistema buscar sem limite de passos.",
+  "Confundir com reranking, que reordena candidatos e não faz nova busca."
+ ],
+ "desafio": {
+  "pergunta": "A segunda busca não acha o país do cliente. O que o sistema deve fazer?",
+  "resposta": "Tentar outra formulação ou outra fonte e, no limite de passos, dizer o que faltou. Chutar um país estragaria a terceira busca."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

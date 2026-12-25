@@ -1,0 +1,33 @@
+{
+ "id": "l-reescr",
+ "nome": "Reescrita da consulta",
+ "pai": "l-consulta",
+ "ordem": 1,
+ "lugar": "Fica dentro de Tratamento da consulta, que reúne os jeitos de mexer na pergunta antes de buscar. Aqui está a forma mais direta: escrever a pergunta de novo.",
+ "patente": 5,
+ "motivo": "Pergunta que depende da conversa, como e esse?, não acha nada sem ser reescrita para se entender sozinha.",
+ "frase": "Troca a pergunta do usuário por outra escrita de modo que a busca a entenda sem precisar do resto da conversa.",
+ "explicacao": [
+  "A pergunta do usuário depende do contexto. Quando ele diz e a versão dois?, a busca não sabe de que assunto se trata. A reescrita usa o histórico para montar uma pergunta completa, e só ela vai para a busca.",
+  "Termos do dia a dia nem sempre batem com o texto dos documentos. Uma reescrita pode trocar trava por concorrência, que aparece nos manuais. Um modelo de linguagem pode fazer isso com uma instrução curta.",
+  "A reescrita não deve apagar a pergunta original. Usar as duas, ou comparar os resultados, evita perder um trecho que só a versão antiga acharia."
+ ],
+ "exemplo": "Pergunta: por que o banco trava quando muita gente consulta? Reescrita: database locking concurrency issues. A reescrita usa termos que costumam aparecer nos documentos.",
+ "erros": [
+  "Reescrever sem olhar o histórico, e perder o assunto da conversa.",
+  "Trocar a pergunta por um termo técnico que nenhum documento usa.",
+  "Substituir a pergunta original em vez de buscar com as duas."
+ ],
+ "desafio": {
+  "pergunta": "O usuário falou do relatório de fechamento e depois escreveu: e esse, quanto demora? Como fica a reescrita?",
+  "resposta": "Quanto demora o relatório de fechamento? O esse vira o nome do relatório, tirado do histórico."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

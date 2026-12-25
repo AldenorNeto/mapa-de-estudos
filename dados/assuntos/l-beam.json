@@ -1,0 +1,27 @@
+{
+ "id": "l-beam",
+ "nome": "Beam search",
+ "pai": "l-decod",
+ "ordem": 2,
+ "lugar": "Fica dentro de Decodificação porque também decide o próximo token, mas sem sorteio: compara caminhos inteiros antes de escolher, ao contrário da temperatura.",
+ "patente": 2,
+ "motivo": "Mostra quando comparar frases inteiras ajuda, em tarefas com alvo claro, e quando deixa o texto repetitivo.",
+ "frase": "Beam search é uma forma de gerar texto que mantém vários caminhos possíveis ao mesmo tempo e escolhe, no fim, o de maior pontuação total.",
+ "explicacao": [
+  "A geração gulosa escolhe o token mais provável em cada passo e segue em frente, sem voltar. Ela pode perder uma frase melhor que só aparece depois de uma escolha menos provável. O beam search guarda, por exemplo, três caminhos parciais, expande cada um e mantém sempre os três melhores.",
+  "No fim, o caminho de maior pontuação total vira a resposta. Isso costuma funcionar bem quando há um alvo claro, como tradução ou resumo curto. Em conversa aberta, o método tende a produzir frases genéricas e repetidas, porque prefere o que é previsível."
+ ],
+ "exemplo": "Para traduzir “banco de dados”, o modelo guarda três caminhos: “database”, “bank data” e “data bank”. Ao final, “database” tem a maior pontuação total e vira a saída. Exemplo inventado para ilustrar.",
+ "erros": [
+  "Achar que beam search dá a resposta mais verdadeira: ele só acha o caminho de maior pontuação, que pode estar errado.",
+  "Usar um feixe muito largo em conversa: custa mais e tende a deixar o texto mais repetitivo."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ }
+}

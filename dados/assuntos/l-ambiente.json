@@ -1,0 +1,28 @@
+{
+ "id": "l-ambiente",
+ "nome": "Agentes por ambiente",
+ "pai": "l-agente",
+ "ordem": 6,
+ "lugar": "Fica dentro de Agentes porque o ambiente é uma das coisas que definem o agente. Sem ambiente, o laço de decisão não tem o que observar nem o que alterar.",
+ "patente": 4,
+ "motivo": "Explica por que um agente de código e um agente de navegador precisam de regras de risco diferentes.",
+ "frase": "Ambiente é o lugar onde o agente age: o código, o navegador, o computador ou um corpo físico. Ele define o que o agente percebe, o que pode fazer e quais riscos corre.",
+ "explicacao": [
+  "Um agente só age dentro de um ambiente. Num repositório ele lê arquivos e roda testes. Num navegador ele lê páginas e clica em botões. Num computador ele vê a tela e controla o mouse. Num robô ele usa sensores e atuadores.",
+  "Cada ambiente muda duas coisas: o que chega ao agente, como texto, imagem ou sinal, e o que sai dele. Por isso o mesmo modelo se comporta de forma diferente em cada lugar. Um erro no código do repositório costuma se desfazer voltando à versão anterior. Um clique errado num site de compra pode gastar dinheiro.",
+  "Ao escolher o ambiente, pergunte o que o agente vê, o que ele pode mudar e como voltar atrás. Essas três respostas dizem onde colocar permissões e supervisão humana."
+ ],
+ "exemplo": "Um agente recebe o pedido de trocar o endereço de um cliente. Se ele usa a API do sistema, chama uma função com o identificador do cliente. Se usa o navegador, precisa ler a tela do painel, achar o campo certo e clicar em salvar. O mesmo pedido tem riscos diferentes.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   64
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que um modelo bom basta, sem olhar o que o ambiente deixa o agente fazer.",
+  "Dar acesso ao computador inteiro quando só o repositório era necessário."
+ ]
+}

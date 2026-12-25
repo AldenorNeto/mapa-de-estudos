@@ -1,0 +1,57 @@
+{
+ "id": "l-avotim",
+ "nome": "Avaliador-otimizador",
+ "pai": "l-fluxos",
+ "ordem": 3,
+ "lugar": "Fica dentro de Padrões de workflow porque o caminho é definido no código. O laço, o limite de rodadas e o critério de parada são escritos pelo programador, e não decididos pelo modelo.",
+ "patente": 6,
+ "motivo": "Mostra como trocar uma saída fraca por outra checada, com a parada decidida pelo código e não pelo modelo.",
+ "frase": "Padrão em que um modelo escreve uma versão, outro a critica, e o ciclo se repete até a crítica aprovar ou o limite de rodadas acabar.",
+ "explicacao": [
+  "O gerador produz um rascunho, como uma consulta SQL ou um trecho de tradução. O avaliador lê esse rascunho contra critérios claros, por exemplo se a sintaxe está certa e se a lógica responde ao pedido. Se a crítica for negativa, ela volta ao gerador junto com a lista de falhas.",
+  "O laço para quando o avaliador aprova ou quando o número máximo de rodadas é atingido. O limite é obrigatório. Sem ele, os dois podem discordar para sempre e a conta de tokens cresce sem controle.",
+  "Como são duas chamadas separadas, a crítica pode pegar erros que a autocrítica do mesmo modelo deixaria passar. O custo é latência e tokens a cada volta, e o ganho diminui a cada rodada."
+ ],
+ "exemplo": "Um agente escreve a consulta SQL de vendas do mês. O avaliador confere a sintaxe e vê que a soma usa todos os pedidos, inclusive os cancelados. Ele devolve a crítica. Na segunda versão, a consulta filtra os cancelados, e a aprovação sai na segunda rodada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o laço para",
+   "passos": [
+    [
+     "passo",
+     "Gerador escreve a consulta",
+     "primeira versão"
+    ],
+    [
+     "passo",
+     "Avaliador critica",
+     "aponta o que falta"
+    ],
+    [
+     "decisao",
+     "Aprovou ou bateu o limite?",
+     "se não, volta ao gerador"
+    ],
+    [
+     "fim",
+     "Consulta final",
+     "sai do laço"
+    ]
+   ],
+   "volta": "Se bater o limite sem aprovação, para mesmo assim."
+  }
+ ],
+ "erros": [
+  "Achar que o limite é opcional, porque o avaliador quase sempre aprova.",
+  "Usar o mesmo modelo com outro prompt e chamar isso de revisão independente."
+ ]
+}

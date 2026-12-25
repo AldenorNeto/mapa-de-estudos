@@ -1,0 +1,32 @@
+{
+ "id": "l-cachesem",
+ "nome": "Cache semântico",
+ "pai": "w-cache",
+ "ordem": 3,
+ "lugar": "Fica dentro de Cache porque também guarda resultados para não refazer uma consulta. A diferença é a chave de busca: o significado, e não o texto exato.",
+ "patente": 4,
+ "motivo": "Mostra que o cache pode reaproveitar muito e, ao mesmo tempo, servir a resposta de outra pergunta sem avisar. Por isso o limite de semelhança é o ponto de controle.",
+ "frase": "Cache semântico guarda respostas pelo significado da pergunta, e não pelo texto exato, para reaproveitar resposta de perguntas parecidas.",
+ "explicacao": [
+  "Um cache comum só acerta quando a pergunta chega igual, letra por letra. O cache semântico transforma a pergunta em um vetor e procura, entre as guardadas, a mais próxima.",
+  "Se a distância for menor que um limite, o sistema devolve a resposta guardada e nem chama o modelo. Isso economiza custo e tempo, porque perguntas parecidas são comuns.",
+  "O risco é servir a resposta errada, porque perguntas quase iguais podem pedir coisas diferentes. O limite de semelhança precisa de teste antes de ir para produção."
+ ],
+ "exemplo": "Está guardada a pergunta \"Qual o prazo para trocar o cartão?\", com a resposta \"5 dias úteis\". Chega \"Em quantos dias úteis troco meu cartão?\". O cache acha a pergunta parecida e devolve os mesmos 5 dias úteis, sem chamar o modelo. Número inventado para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que semelhança alta sempre significa mesma resposta. Uma palavra trocada pode mudar o pedido.",
+  "Trocar o modelo e manter o cache antigo. As respostas guardadas podem continuar sendo servidas."
+ ],
+ "desafio": {
+  "pergunta": "O cache de suporte reaproveita uma resposta guardada em 90 por cento das perguntas (número inventado). O time quer afrouxar o limite para reaproveitar mais. O que pode dar errado?",
+  "resposta": "Perguntas diferentes passam a ser tratadas como iguais, e o cache devolve respostas erradas com aparência de certas. Por isso é preciso medir a qualidade."
+ }
+}

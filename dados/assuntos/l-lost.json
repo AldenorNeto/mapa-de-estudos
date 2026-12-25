@@ -1,0 +1,32 @@
+{
+ "id": "l-lost",
+ "nome": "Lost in the middle",
+ "pai": "l-context",
+ "ordem": 1,
+ "lugar": "Fica dentro de Context engineering porque é um efeito do que entra na janela do modelo: quanto mais texto, mais difícil é aproveitar cada parte dele.",
+ "patente": 5,
+ "motivo": "Mostra que um contexto maior não garante que o modelo use tudo o que tem nele, e que o trecho do meio é o mais fácil de deixar passar.",
+ "frase": "Lost in the middle é a tendência de o modelo aproveitar menos o que está no meio de um contexto longo.",
+ "explicacao": [
+  "O modelo lê a janela inteira, mas nem tudo pesa igual. Pesquisas com documentos longos observaram esse padrão: o trecho certo no meio rendia pior do que no começo ou no fim.",
+  "Por isso enviar mais texto não é de graça. Cada trecho custa tokens e pode diluir a atenção sobre o que importa. Um reranker reduz o conjunto antes do modelo, e deixa na janela só o que é relevante."
+ ],
+ "exemplo": "Um assistente recebe 40 trechos de manual para responder sobre uma falha. O trecho com o código do erro está na posição 22, e a resposta sai genérica. Com os 5 trechos mais relevantes, o código aparece e a resposta acerta. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51,
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que contexto maior sempre melhora a resposta. Mais trechos podem esconder o que importa.",
+  "Confiar que o modelo usa tudo o que está na janela. Ele pode deixar um trecho de lado sem avisar."
+ ],
+ "desafio": {
+  "pergunta": "Você tem 40 trechos e o modelo errou quando o trecho certo estava na posição 22. Qual mudança testar primeiro?",
+  "resposta": "Reduzir o conjunto com um reranker e pôr os trechos mais relevantes no começo ou no fim. Depois, comparar com a versão atual para ver se a resposta acerta mais."
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "id": "l-pcache",
+ "nome": "Cache de prompt",
+ "pai": "l-context",
+ "ordem": 2,
+ "lugar": "Fica dentro de Context engineering porque a ordem das partes do prompt decide o que pode ser reaproveitado entre uma chamada e a seguinte.",
+ "patente": 6,
+ "motivo": "Mostra que a ordem das partes do prompt pode baratear chamadas repetidas, porque só o começo idêntico é reaproveitado.",
+ "frase": "Cache de prompt é o mecanismo em que a API reaproveita o começo de um prompt que se repete entre chamadas, em vez de processá-lo de novo.",
+ "explicacao": [
+  "Sem cache, a API processa o prompt inteiro a cada chamada. Quando o início é idêntico ao de uma chamada recente, o provedor reaproveita o trabalho já feito nesse começo.",
+  "Só vale o prefixo igual, do primeiro caractere até o ponto em que ele muda. Por isso o fixo vem antes e o variável vem depois. Um dado que muda no começo, como a data, quebra o prefixo."
+ ],
+ "exemplo": "Um assistente de suporte envia a cada pedido 6 mil tokens de instruções fixas, seguidos da pergunta do cliente, com uns 50 tokens. Com as instruções idênticas no começo, as chamadas seguintes reaproveitam essas 6 mil. Se a data de hoje entra no começo, cada dia muda o prefixo. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Colocar um dado que muda, como a data ou o nome do cliente, no começo do prompt.",
+  "Achar que o cache muda a resposta. Ele reaproveita o começo processado, e a resposta continua sendo gerada a cada chamada."
+ ],
+ "desafio": {
+  "pergunta": "O prompt de um agente tem instruções fixas, a lista de ferramentas e, no fim, a mensagem do usuário. Onde pôr a data de hoje para aproveitar o cache?",
+  "resposta": "No fim, junto da mensagem do usuário. Assim o começo continua idêntico entre chamadas, e o prefixo fixo continua sendo reaproveitado."
+ }
+}

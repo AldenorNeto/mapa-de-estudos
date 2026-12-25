@@ -1,0 +1,27 @@
+{
+ "id": "l-onto",
+ "nome": "Ontologia no schema linking",
+ "pai": "l-schema",
+ "ordem": 1,
+ "lugar": "Fica dentro de Schema linking porque é a camada que associa o termo da pergunta à tabela certa, e aqui o termo ganha ligação com o negócio.",
+ "patente": 3,
+ "motivo": "Mostra por que o nome da coluna não basta quando o usuário fala de outro jeito, e quando uma ligação de significado evita juntar tabelas sem relação.",
+ "frase": "Ontologia no schema linking é usar um mapa dos conceitos do negócio e suas relações para ligar cada termo da pergunta às colunas certas do banco.",
+ "explicacao": [
+  "Uma busca só pelo nome da coluna falha quando o usuário fala de outro jeito. Ele pergunta pela “Linha 4”, mas a coluna se chama id_setor. Esse mapa costuma virar um grafo de conhecimento. O grafo registra que a Linha 4 agrupa certas máquinas, e assim a busca traz só as colunas desses equipamentos.",
+  "O mapa também evita juntar tabelas que não têm relação lógica. O custo é manter o grafo atualizado: se uma máquina troca de linha, a ligação fica errada até alguém corrigir. Por isso vale guardar metadados ricos, como unidade e localização, e não só o nome da coluna."
+ ],
+ "exemplo": "Pergunta: “Qual a pressão média da Linha 4 no turno da noite?” O grafo indica que a Linha 4 tem as máquinas M01 e M02. A busca então filtra a coluna de pressão só desses equipamentos. Nomes e valores inventados para o exemplo.",
+ "erros": [
+  "Achar que o grafo substitui o nome da coluna: ele acrescenta o significado para encontrá-la.",
+  "Esquecer de atualizar o mapa quando a organização das máquinas muda."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ }
+}

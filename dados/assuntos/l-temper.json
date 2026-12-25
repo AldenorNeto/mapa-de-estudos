@@ -1,0 +1,27 @@
+{
+ "id": "l-temper",
+ "nome": "Temperatura",
+ "pai": "l-decod",
+ "ordem": 1,
+ "lugar": "Fica dentro de Decodificação porque a temperatura é o ajuste que decide o quanto a escolha do próximo token segue a probabilidade mais alta.",
+ "patente": 5,
+ "motivo": "Mostra por que a mesma pergunta pode voltar com respostas diferentes e o que baixar a temperatura muda de fato.",
+ "frase": "Temperatura é um número que controla o quanto o modelo sorteia entre as próximas palavras possíveis, em vez de sempre pegar a mais provável.",
+ "explicacao": [
+  "A cada passo, o modelo calcula uma probabilidade para cada token possível. A temperatura reescala essas probabilidades antes do sorteio. Temperatura baixa concentra a escolha nas opções mais prováveis, e temperatura alta espalha a escolha para opções menos prováveis.",
+  "Baixar a temperatura deixa a saída mais previsível e repetível, o que ajuda em extração de dados e geração de SQL. Mas temperatura zero não garante verdade: o modelo pode repetir com firmeza um erro. Alguns serviços ainda variam um pouco mesmo com temperatura zero."
+ ],
+ "exemplo": "Uma ferramenta gera 10 vezes a frase de status de um pedido. Com temperatura 0,1, quase todas as respostas saem iguais. Com temperatura 1,2, aparecem variações como “A encomenda entrou no centro de distribuição”. Exemplo ilustrativo.",
+ "erros": [
+  "Achar que temperatura zero dá a resposta certa: ela só deixa a escolha mais estável.",
+  "Subir a temperatura para ganhar qualidade em tarefa factual: costuma só tornar a saída menos previsível."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ }
+}

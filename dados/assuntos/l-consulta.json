@@ -1,0 +1,75 @@
+{
+ "id": "l-consulta",
+ "nome": "Tratamento da consulta",
+ "pai": "l-recup",
+ "ordem": 4,
+ "lugar": "Fica dentro de Recuperação porque prepara a pergunta que a recuperação vai usar. Não acha trecho nenhum sozinho. Só deixa a busca melhor.",
+ "patente": 5,
+ "motivo": "Sem esse tratamento, uma pergunta curta ou que depende da conversa pode não achar nada, mesmo que o documento exista.",
+ "frase": "Etapa que mexe na pergunta do usuário antes da busca, para que ela encontre os trechos certos com mais facilidade.",
+ "problema": "Um usuário escreve por que o banco trava quando muita gente consulta. O documento que responde fala de locking e concorrência, e nenhuma dessas palavras aparece na pergunta. A busca traz trechos vagos, ou nenhum, e a resposta sai errada.",
+ "exemplo": {
+  "cena": "Um atendente de suporte pergunta no chat por que o sistema fica lento no fim do mês. Antes, ele tinha falado do relatório de fechamento, mas a frase isolada não diz isso.",
+  "passos": [
+   "O sistema junta a pergunta com o histórico e a reescreve: relatório de fechamento lento, concorrência no banco.",
+   "Com a pergunta reescrita, a busca acha os trechos sobre locking e consultas simultâneas.",
+   "A resposta cita o trecho certo e explica por que a lentidão acontece no fim do mês."
+  ]
+ },
+ "explicacao": [
+  "A pergunta do usuário quase nunca é a melhor busca. Ela é curta, usa palavras do dia a dia e depende da conversa anterior. Tratamento da consulta é o conjunto de passos que transforma a pergunta em uma ou mais buscas melhores antes de chamar o índice.",
+  "O primeiro passo costuma ser reescrever a pergunta para que ela se entenda sozinha. Sem o histórico, expressões como esse relatório não dizem nada. Depois da reescrita, a busca tem um pedido claro. Esse ponto é o assunto de Reescrita da consulta.",
+  "Outro caminho é gerar várias versões da mesma pergunta, com outras palavras, para cobrir sinônimos. Cada versão vai a uma busca e os resultados se juntam. Isso aumenta a chance de achar o trecho certo, mas custa mais buscas e traz trechos repetidos.",
+  "Mexer na pergunta também tem risco. Uma reescrita errada troca o assunto, e a busca passa a achar trechos bem escritos sobre outra coisa. Por isso vale guardar a pergunta original e comparar os resultados com ela."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da pergunta à busca",
+   "passos": [
+    [
+     "dado",
+     "Pergunta",
+     "por que o sistema fica lento no fim do mês?"
+    ],
+    [
+     "passo",
+     "Reescreve",
+     "junta o histórico: relatório de fechamento"
+    ],
+    [
+     "passo",
+     "Gera versões",
+     "sinônimos para outras palavras"
+    ],
+    [
+     "fim",
+     "Busca",
+     "trechos sobre concorrência no banco"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-qexp": "Gera versões da pergunta com outras palavras, para alcançar textos que usam outro vocabulário.",
+  "l-reescr": "Reescreve a pergunta para que ela se entenda sozinha, antes de buscar."
+ },
+ "erros": [
+  "Achar que a pergunta do usuário é sempre a melhor busca possível.",
+  "Reescrever sem guardar a pergunta original, e não conseguir voltar atrás quando a reescrita erra.",
+  "Gerar versões demais e encher a busca de trechos repetidos."
+ ],
+ "comecar": "Anote dez perguntas reais do usuário e a versão reescrita de cada uma. Veja quais reescritas mudaram o assunto antes de mexer no sistema.",
+ "desafio": {
+  "pergunta": "A reescrita troca sistema lento por latência do servidor. Que risco isso traz para a busca?",
+  "resposta": "Se o documento usa a palavra lentidão e não latência, a busca pode perder o trecho certo. Por isso a pergunta original deve entrar na busca junto com a reescrita."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}

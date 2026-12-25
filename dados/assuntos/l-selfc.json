@@ -1,0 +1,28 @@
+{
+ "id": "l-selfc",
+ "nome": "Autoconsistência",
+ "pai": "l-cot",
+ "ordem": 4,
+ "lugar": "Fica dentro de Chain-of-thought porque usa os passos de raciocínio como caminhos diferentes e vota no fim. Não muda o jeito de pensar do modelo, só junta os resultados.",
+ "patente": 5,
+ "motivo": "Mostra como usar o voto entre vários raciocínios para escolher uma resposta que tem valor comparável.",
+ "frase": "Autoconsistência é gerar várias respostas, cada uma com um raciocínio diferente, para a mesma pergunta, e ficar com a resposta final que mais aparece.",
+ "explicacao": [
+  "Um modelo que raciocina passo a passo pode seguir um caminho errado e chegar a uma resposta errada com confiança. Na autoconsistência, o mesmo modelo é chamado várias vezes, com amostragem, para gerar caminhos de raciocínio diferentes.",
+  "Cada caminho termina numa resposta final. O sistema conta as respostas e fica com a mais frequente. Os passos intermediários não entram na resposta final. A ideia é que um caminho errado tende a sair diferente dos outros, e a maioria tende a acertar.",
+  "O custo se multiplica: cinco caminhos custam cerca de cinco vezes mais tokens. O método funciona melhor quando a resposta tem um valor que se pode comparar, como um número ou uma opção. Em texto livre, contar votos fica difícil."
+ ],
+ "exemplo": "Um problema de logística pergunta quantas caixas cabem numa carga. O modelo gera cinco raciocínios: quatro chegam a 120 caixas e um chega a 130. A resposta final é 120, a mais frequente. O custo foi de cinco gerações em vez de uma.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Usar autoconsistência em texto livre, onde não há um valor para contar votos.",
+  "Confundir com few-shot, que mostra exemplos no prompt. A autoconsistência não precisa deles."
+ ]
+}

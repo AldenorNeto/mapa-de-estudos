@@ -1,0 +1,28 @@
+{
+ "id": "l-pq",
+ "nome": "Quantização de produto",
+ "pai": "l-ann",
+ "ordem": 3,
+ "lugar": "Fica em Busca aproximada (ANN) porque também abre mão de precisão, desta vez para caber na memória. Serve junto com outros índices.",
+ "patente": 2,
+ "motivo": "Explica por que um banco grande cabe num servidor comum, e por que a conta de memória muda a escolha do índice.",
+ "frase": "Quantização de produto comprime cada vetor em códigos curtos, para caber mais vetores na memória, ao custo de alguma precisão.",
+ "explicacao": [
+  "O vetor original tem muitos números. A quantização de produto divide o vetor em partes. Para cada parte, guarda-se só o código do centro mais próximo num dicionário pequeno. O vetor passa a ser uma sequência de poucos códigos.",
+  "A distância é estimada com esses códigos, então o resultado perde um pouco de precisão. Em troca, o uso de memória cai bastante. Por isso o método costuma aparecer junto com outros índices, como o IVF.",
+  "Quantas partes usar e o tamanho do dicionário são escolhas. Sem medir o resultado contra o original, não se sabe o custo."
+ ],
+ "exemplo": "Um vetor de 768 números em 4 bytes cada ocupa 3.072 bytes. Dividido em 96 partes, cada uma vira 1 byte de código. O vetor passa a ocupar 96 bytes, 32 vezes menos, sem contar o dicionário.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Quanta memória ocupam 1 milhão de vetores de 3.072 bytes e, depois, com 96 bytes cada?",
+  "resposta": "Sem compressão, 1 milhão vezes 3.072 bytes dá cerca de 3,07 GB. Com PQ, 1 milhão vezes 96 bytes dá cerca de 96 MB. A conta mostra a economia, sem contar o dicionário."
+ }
+}

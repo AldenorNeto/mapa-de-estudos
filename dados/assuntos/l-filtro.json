@@ -1,0 +1,33 @@
+{
+ "id": "l-filtro",
+ "nome": "Filtro por metadados",
+ "pai": "l-recup",
+ "ordem": 6,
+ "lugar": "Fica dentro de Recuperação porque decide quais trechos chegam à comparação. O filtro não compara sentido. Ele só reduz o conjunto que a busca vetorial vai olhar.",
+ "patente": 5,
+ "motivo": "Restringir por data, área ou permissão muda o que pode aparecer na resposta, por isso precisa estar certo antes da busca por sentido.",
+ "frase": "Filtro que restringe os trechos por campos estruturados, como data, área ou permissão, antes ou junto da busca por sentido.",
+ "explicacao": [
+  "Metadados são campos guardados ao lado do texto, como data, área ou quem pode ler. O filtro deixa de fora os trechos que não servem, e a busca vetorial compara só o que sobrou.",
+  "No pré-filtro, a restrição vem antes e a busca roda só no subconjunto. No pós-filtro, a busca acha os mais parecidos e depois descarta. Assim pode sobrar menos resultado do que o pedido.",
+  "O filtro de permissão deve valer antes de qualquer trecho ser devolvido. Assim reduz o risco de mostrar texto que o usuário não pode ler."
+ ],
+ "exemplo": "Uma base tem 50 mil trechos de quatro áreas. A pergunta é do time financeiro, então o filtro deixa 12 mil trechos e a busca roda neles. Números inventados para o exemplo.",
+ "erros": [
+  "Usar o filtro como busca por palavra. Ele compara campos exatos.",
+  "Filtrar depois da busca sem conferir quantos resultados sobraram.",
+  "Deixar a permissão de fora e confiar só no que a tela mostra."
+ ],
+ "desafio": {
+  "pergunta": "A pergunta é sobre o manual financeiro de 2026, mas o filtro traz trechos de 2024. Qual campo restringir?",
+  "resposta": "A data de publicação ou de versão, na faixa de 2026."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ }
+}

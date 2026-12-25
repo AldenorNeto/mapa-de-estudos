@@ -1,0 +1,56 @@
+{
+ "id": "l-ground",
+ "nome": "Ancoragem em fontes",
+ "pai": "l-verif",
+ "ordem": 3,
+ "lugar": "Fica dentro de Verificação externa porque a checagem só sai do próprio modelo quando cada afirmação aponta para algo fora dele.",
+ "patente": 7,
+ "motivo": "Diz quando uma resposta pode ser conferida contra documento, dado ou ferramenta, e não só pela confiança do modelo.",
+ "frase": "Ancoragem em fontes, ou grounding, é prender cada afirmação da resposta a um documento, dado ou ferramenta que possa ser conferido.",
+ "explicacao": [
+  "Sem ancoragem, o modelo responde a partir do que aprendeu no treino, e a resposta pode soar certa mesmo sem base. Com ancoragem, o sistema busca um trecho de documento ou consulta um dado, e a resposta sai com a fonte ligada a cada afirmação.",
+  "Citar não basta. A fonte precisa conter a afirmação, e o sistema deve checar isso, por exemplo pedindo o trecho exato. Grounding reduz o risco de invenção. Não prova que a fonte está certa nem que a resposta cobre tudo o que a fonte diz."
+ ],
+ "exemplo": "Um assistente de RH responde: “Peça as férias com 15 dias de antecedência.” A política interna diz 30 dias. Sem buscar o trecho, a frase soaria plausível e sairia errada.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a resposta sobre férias é conferida",
+   "passos": [
+    [
+     "dado",
+     "Pergunta sobre férias",
+     "do funcionário"
+    ],
+    [
+     "passo",
+     "Busca o trecho da política",
+     "diz 30 dias de antecedência"
+    ],
+    [
+     "decisao",
+     "A frase bate com o trecho?",
+     "15 dias não bate"
+    ],
+    [
+     "fim",
+     "Resposta com fonte",
+     "ou corrigida antes de sair"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que citar uma fonte prova a resposta: a fonte pode não dizer aquilo.",
+  "Confundir com debate entre modelos: aqui a conferência é com uma fonte externa, não com outro modelo."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   12,
+   64
+  ],
+  "exemploDaIA": true
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "l-ivf",
+ "nome": "IVF",
+ "pai": "l-ann",
+ "ordem": 2,
+ "lugar": "Fica em Busca aproximada (ANN) porque também troca exatidão por velocidade, dividindo o espaço em grupos. O HNSW faz isso com um grafo.",
+ "patente": 3,
+ "motivo": "Ajuda a entender o nprobe, que é o botão de equilíbrio entre velocidade e acerto nesse índice.",
+ "frase": "IVF é um índice de busca aproximada que divide os vetores em grupos e procura só nos grupos mais próximos da pergunta.",
+ "explicacao": [
+  "Antes de buscar, o método agrupa os vetores, por exemplo com o algoritmo k-means. Cada grupo tem um centro, e os vetores ficam listados no grupo do centro mais próximo. O nome vem de arquivo invertido, que lista os vetores de cada grupo.",
+  "Na busca, a pergunta é comparada só com os centros. Os grupos mais próximos são abertos, e só os vetores deles são comparados. O parâmetro nprobe define quantos grupos abrir. Mais grupos dão mais acerto e mais trabalho.",
+  "O risco está na fronteira. Um vizinho verdadeiro pode cair num grupo não aberto e ficar de fora."
+ ],
+ "exemplo": "Um banco com 1 milhão de vetores é dividido em mil grupos, de mil vetores cada. A pergunta compara com os mil centros e abre 8 grupos. Ela olha 8 mil vetores em vez de 1 milhão. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Um banco tem 1 milhão de vetores em mil grupos. Se a busca abre 8 grupos, quantos vetores são comparados? E se o acerto estiver baixo, o que você aumenta?",
+  "resposta": "São 8 mil vetores, 8 grupos vezes mil cada. Para subir o acerto, aumenta-se o nprobe, e a busca fica mais lenta."
+ }
+}

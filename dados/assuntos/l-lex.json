@@ -1,0 +1,31 @@
+{
+ "id": "l-lex",
+ "nome": "Busca lexical",
+ "pai": "l-recup",
+ "ordem": 1,
+ "lugar": "Fica em Recuperação porque é um dos jeitos de achar os trechos. O outro jeito, pelo sentido, é a busca vetorial.",
+ "patente": 4,
+ "motivo": "Siglas, códigos e nomes exatos são achados por palavra, e essa busca acerta esse tipo de pergunta.",
+ "frase": "Busca lexical procura os documentos que têm as mesmas palavras da pergunta, sem entender o sentido.",
+ "explicacao": [
+  "Ela trabalha com palavras. Um índice invertido guarda, para cada palavra, a lista dos documentos que a contêm. Na consulta, o sistema olha só as palavras da pergunta. O ranking mais usado é o BM25, que dá mais peso a termos frequentes no documento e raros no conjunto.",
+  "Funciona bem e é rápida quando a pergunta usa as mesmas palavras do texto. Falha com sinônimos e paráfrases. Por isso muitos sistemas juntam essa busca com a busca vetorial."
+ ],
+ "exemplo": "Base de ajuda com o artigo \"Como redefinir a senha\". A pergunta \"redefinir senha\" acha o artigo. A pergunta \"esqueci meu acesso\" não acha, porque nenhuma palavra bate.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que palavra rara sempre ajuda. Um erro de digitação faz o termo sumir.",
+  "Achar que ela entende o que a pessoa quis dizer. Ela só compara palavras."
+ ],
+ "desafio": {
+  "pergunta": "A pergunta é \"trocar a senha\". Por qual palavra a busca lexical acha o artigo \"Como redefinir a senha\"?",
+  "resposta": "Acha pela palavra \"senha\". \"Trocar\" não bate com \"redefinir\", então o sistema não sabe que são a mesma coisa."
+ }
+}

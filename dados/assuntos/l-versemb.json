@@ -1,0 +1,33 @@
+{
+ "id": "l-versemb",
+ "nome": "Versão do embedding",
+ "pai": "l-index",
+ "ordem": 2,
+ "lugar": "Fica dentro de Indexação porque a versão do modelo é decidida na hora de gravar os vetores. O banco vetorial guarda o que foi gravado, mas não escolhe a versão.",
+ "patente": 5,
+ "motivo": "Trocar o modelo de embedding exige refazer o índice inteiro, e esquecer isso faz a busca piorar sem aviso.",
+ "frase": "A versão do modelo que gera os embeddings define o espaço vetorial onde cada trecho fica guardado.",
+ "explicacao": [
+  "Um modelo de embedding transforma texto em números. Cada versão desse modelo cria um espaço vetorial próprio. Vetores de versões diferentes não podem ser comparados, mesmo com o mesmo tamanho.",
+  "Por isso o índice guarda a versão junto de cada vetor. Trocar o modelo obriga a gerar de novo os vetores de todos os trechos, o que se chama reindexar. Não se mistura parte antiga com parte nova.",
+  "O cache também precisa da versão na chave. Sem ela, uma resposta do modelo antigo pode ser servida depois da troca."
+ ],
+ "exemplo": "Uma base de 200 mil trechos foi indexada com o modelo v2. Ao passar para o v3, a equipe refaz os 200 mil vetores antes de liberar a busca nova.",
+ "erros": [
+  "Misturar vetores de dois modelos no mesmo índice só porque têm o mesmo tamanho.",
+  "Trocar o modelo da pergunta e deixar os trechos antigos no índice.",
+  "Esquecer a versão na chave do cache."
+ ],
+ "desafio": {
+  "pergunta": "Depois de trocar o modelo, a busca piora e nenhum erro aparece. Onde você olha primeiro?",
+  "resposta": "Se todos os vetores vêm da mesma versão e se o cache usa a versão na chave."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   47
+  ],
+  "exemploDaIA": true
+ }
+}

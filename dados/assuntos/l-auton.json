@@ -1,0 +1,32 @@
+{
+ "id": "l-auton",
+ "nome": "Níveis de autonomia",
+ "pai": "l-agente",
+ "ordem": 4,
+ "lugar": "Fica dentro de Agentes porque mede quanto da decisão sobre a próxima ação fica com o sistema e quanto fica com o modelo.",
+ "patente": 8,
+ "motivo": "Serve para decidir quanto deixar o modelo decidir sozinho, porque cada degrau a mais pede mais controle e custa mais.",
+ "frase": "Níveis de autonomia são degraus que mostram quanto o modelo decide sozinho, de só responder uma pergunta até agir por conta própria em vários passos.",
+ "explicacao": [
+  "Um chatbot só responde, e quem decide o próximo passo é o usuário. Um workflow segue caminhos fixos no código, e o modelo só classifica ou preenche partes. Um agente escolhe a próxima ação e observa o resultado antes de seguir.",
+  "Subir de degrau traz mais alcance, mas também custo, espera e risco. Comece pelo nível mais baixo que resolve o problema, e suba só quando os testes mostrarem que falta algo."
+ ],
+ "exemplo": "Uma loja tem um assistente de pedidos. No nível 1, ele só explica a política de troca. No nível 2, classifica o pedido e manda para o fluxo de reembolso já definido. No nível 3, sugere o reembolso e uma pessoa aprova. No nível 4, decidiria sozinho consultar o estoque, abrir o reembolso e avisar o cliente.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43,
+   64
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Pular para agente porque parece mais avançado. Muitas tarefas pedem só um fluxo simples.",
+  "Achar que autonomia é liga e desliga. É um espectro, e cada ação pode ter um nível diferente."
+ ],
+ "desafio": {
+  "pergunta": "O assistente da loja erra o reembolso em 1 de cada 50 casos (número inventado). Qual nível manter, e que controle acrescentar antes de subir?",
+  "resposta": "Manter o nível 3, com aprovação humana, e medir os erros por tipo de caso. Subir só quando o erro cair e houver limite de passos."
+ }
+}

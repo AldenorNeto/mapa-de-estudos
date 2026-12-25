@@ -1,0 +1,29 @@
+{
+ "id": "s-gsai",
+ "nome": "Validação da saída",
+ "pai": "s-guard",
+ "ordem": 2,
+ "lugar": "Fica dentro de Guardrails porque é a checagem que vem depois do modelo, a rede de segurança antes da entrega.",
+ "patente": 8,
+ "motivo": "Impede que uma resposta errada ou um comando perigoso chegue ao usuário ou ao banco.",
+ "frase": "Checagem feita sobre a resposta do modelo antes de ela ser entregue ao usuário ou executada por um sistema.",
+ "explicacao": [
+  "A validação da saída roda depois que o modelo responde e antes de o resultado sair do sistema. Ela vale para texto que vai ao usuário e também para código, como um SQL que pode ser executado no banco.",
+  "Os validadores procuram problemas diferentes: palavrões, menção a concorrentes, afirmações que não batem com uma fonte e comandos que não deveriam existir. No caso do SQL, a regra costuma ser simples: aceitar só SELECT, em tabelas permitidas.",
+  "Algumas checagens são difíceis. Saber se uma afirmação é inventada exige uma fonte para comparar, e nem sempre há uma. Por isso o resultado é uma redução de risco, não uma garantia."
+ ],
+ "exemplo": "Um pedido diz: limpe os pedidos antigos. O modelo responde com DELETE FROM pedidos WHERE ano < 2020. O validador de saída vê que o comando não é SELECT e bloqueia a execução. O sistema pede confirmação de uma pessoa.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   12,
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Checar só a intenção do pedido e não o comando gerado, que é o que de fato roda.",
+  "Achar que a checagem da saída substitui a da entrada. São camadas diferentes, com alvos diferentes."
+ ]
+}

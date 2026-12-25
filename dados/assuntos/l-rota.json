@@ -1,0 +1,32 @@
+{
+ "id": "l-rota",
+ "nome": "Roteamento",
+ "pai": "l-fluxos",
+ "ordem": 1,
+ "lugar": "Fica dentro de Padrões de workflow porque é o primeiro ponto de decisão de um fluxo: escolhe qual caminho o pedido vai seguir.",
+ "patente": 5,
+ "motivo": "Mostra que classificar o pedido antes de agir evita tratar toda mensagem do mesmo jeito, o que é a base de qualquer fluxo com caminhos.",
+ "frase": "Roteamento é um passo que classifica o pedido e o manda para o caminho certo, cada um com um fluxo já definido.",
+ "explicacao": [
+  "O roteamento usa um classificador, que pode ser um modelo pequeno ou uma regra, para dizer a qual categoria o pedido pertence. Cada categoria tem seu caminho, com passos e ferramentas próprios.",
+  "Como cada caminho é mais simples que o caso geral, fica mais barato e mais fácil de testar.",
+  "O erro mais comum é classificar mal. Um pedido de troca cai como dúvida e o cliente recebe um prazo que não se aplica. Por isso é preciso um caminho para casos incertos, que pede confirmação em vez de chutare, para o que cabe em dois, uma prioridade."
+ ],
+ "exemplo": "Uma loja recebe a mensagem \"O fone chegou quebrado, quero trocar\". O classificador marca troca e envia para o fluxo de troca. \"Em quantos dias chega o frete?\" vai para o fluxo de prazo. \"Não sei o que quero\" cai no caminho de dúvida incerta, e recebe uma pergunta de esclarecimento.",
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   43
+  ],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Criar um caminho para cada detalhe. Poucas costumam bastar.",
+  "Não prever caminho para casos incertos. A mensagem ambígua acaba na categoria mais próxima e erra sem avisar."
+ ],
+ "desafio": {
+  "pergunta": "Uma mensagem fala de troca e de prazo ao mesmo tempo. Qual caminho deve recebê-la, e como evitar decidir caso a caso?",
+  "resposta": "Mandar para o caminho de troca, que pede ação, e tratar o prazo depois. Essa prioridade fica escrita na regra."
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "l-cpai",
+ "nome": "Chunk pai e filho",
+ "pai": "l-chunk",
+ "ordem": 6,
+ "lugar": "Fica dentro de Chunking porque define o tamanho e o corte dos trechos. É uma forma de cortar que separa o que a busca usa do que o modelo lê.",
+ "patente": 4,
+ "motivo": "Muda a precisão da busca e o contexto da resposta ao mesmo tempo, e é a técnica certa quando um trecho sozinho não basta.",
+ "frase": "Técnica que busca em trechos pequenos, para achar com precisão, e devolve o trecho maior que os contém.",
+ "explicacao": [
+  "Trecho pequeno acha melhor o assunto certo, porque tem poucas ideias. Mas na resposta, um trecho curto demais deixa o modelo sem o que vem antes e depois.",
+  "Na técnica pai e filho, o documento é cortado em dois níveis. Os pedaços pequenos são indexados, e cada um aponta para um trecho maior, como a seção. A busca acha o pedaço e o sistema entrega a seção.",
+  "O custo é guardar dois níveis. Vários pedaços podem apontar para a mesma seção, então ela volta repetida se não houver remoção de repetidos."
+ ],
+ "exemplo": "Uma seção de 3 mil letras tem 10 pedaços de 300. A pergunta bate no pedaço 7, sobre limite de conexões. O sistema entrega a seção inteira, e o modelo vê também a exceção que estava no pedaço 8. Números inventados para o exemplo.",
+ "erros": [
+  "Usar o mesmo tamanho para buscar e para entregar.",
+  "Entregar o pedaço sem a seção que o contém.",
+  "Entregar seções repetidas sem tirar duplicatas."
+ ],
+ "desafio": {
+  "pergunta": "Uma seção tem 40 pedaços e a busca acerta 5. Quantas vezes a seção aparece sem tratamento?",
+  "resposta": "Até 5 vezes. Com a remoção de repetidos, aparece uma só."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
+ }
+}
