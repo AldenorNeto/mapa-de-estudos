@@ -43,15 +43,11 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #achados button{display:block;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;text-align:left;line-height:1.35}
 #achados button:hover,#achados button.ativo{background:var(--fundo)}
 #achados small{display:block;color:var(--suave);font-size:13px}#achados p{margin:8px 10px;color:var(--suave)}
-#onde{display:flex;flex-wrap:wrap;margin-top:8px;padding:2px 6px;width:fit-content;max-width:100%;font-size:14px}
-#onde button{border:0;background:none;padding:6px;min-height:32px;line-height:1.3;text-align:left}
-#onde button:last-child{font-weight:650}#onde button+button::before{content:"›";margin-right:10px;color:var(--suave);font-weight:400}
 #zoom{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
 #zoom button{width:46px;height:46px;border:0;background:none;display:grid;place-items:center}
 #zoom button[hidden]{display:none}#zoom button+button{border-top:1px solid var(--linha)}#zoom button:hover{background:var(--fundo)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#pe{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;line-height:1.6;padding:8px 12px;color:var(--suave);pointer-events:none;max-width:calc(100vw - 90px)}
-#pe span{display:block}#pe i{display:inline-block;width:26px;margin-right:7px;vertical-align:middle;border-top:2px dashed currentColor}#pe i.cheia{border-top:4px solid}
+#carregando{position:fixed;inset:0;margin:auto;height:max-content;text-align:center;color:var(--suave);pointer-events:none}
 dialog{padding:0;margin:auto;width:min(720px,calc(100vw - 48px));max-width:none;max-height:min(86vh,900px);color:var(--tinta);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:rgb(8 14 20/.45)}
@@ -78,14 +74,15 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
 @media(max-width:640px){
  dialog{margin:auto 0 0;width:100%;max-height:calc(94dvh - env(safe-area-inset-top));border-radius:18px 18px 0 0;border-width:1px 0 0}
  #cab{padding:10px 10px 8px 18px}#corpo{padding:16px 18px 22px}#corpo h1{font-size:26px}#acoes{padding-left:18px;padding-right:18px}#acoes button{flex:1;padding:0 10px}
- #busca{font-size:16px}#pe span:not(#progresso){display:none}
+ #busca{font-size:16px}
 }
 #corpo h1 img{width:36px;height:36px;margin-left:12px;vertical-align:-6px}
 .cabp{display:flex;align-items:center;gap:8px;padding:14px 14px 10px 26px;border-bottom:1px solid var(--linha)}
 .cabp h1{flex:1;margin:0;font:600 24px/1.2 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
 .cabp button{flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;display:grid;place-items:center}.cabp button:hover{background:var(--fundo)}
-#listaPat{overflow:auto;overscroll-behavior:contain;padding:14px 26px calc(24px + env(safe-area-inset-bottom));flex:1}
-#listaPat>p{margin:0 0 10px;max-width:66ch;color:var(--suave)}
+.abas{flex:1;display:flex;gap:4px}.cabp .abas button{width:auto;padding:0 14px;font:600 18px/1.2 "Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:var(--suave)}.cabp .abas [aria-selected=true]{color:var(--tinta);background:var(--fundo)}
+#listaPat,#listaRev{overflow:auto;overscroll-behavior:contain;padding:14px 26px calc(24px + env(safe-area-inset-bottom));flex:1}
+#listaPat>p,#listaRev>p{margin:0 0 10px;max-width:66ch;color:var(--suave)}
 .nivel{border-top:1px solid var(--linha)}
 .abre{display:grid;grid-template-columns:44px 1fr auto 20px;align-items:center;gap:12px;width:100%;padding:12px 0;border:0;background:var(--papel);text-align:left;line-height:1.4}
 .abre[aria-expanded=true]{position:sticky;top:-14px;z-index:1}
@@ -96,7 +93,9 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
 .nivel li button{display:block;width:100%;padding:9px 12px;border:0;border-left:3px solid;border-radius:0 8px 8px 0;background:none;text-align:left;line-height:1.4}
 .nivel li button:hover{background:var(--fundo)}.nivel li+li{margin-top:4px}
 .nivel li b{font-weight:650}.nivel li small{display:block;color:var(--suave);font-size:13px}.nivel li span{display:block;font-size:15px}
-@media(max-width:640px){.cabp{padding:10px 10px 8px 18px}#listaPend,#listaPat{padding-left:18px;padding-right:18px}.nivel ul{padding-left:0}.abre{gap:10px}}
+.total{font-size:18px}#listaRev>p.total{color:var(--tinta)}.total b{font-size:28px}#listaRev progress{display:block;width:100%;height:10px;margin-bottom:16px;accent-color:var(--latao)}.nivel.revisao ul{padding:10px 0}
+.legenda{margin-top:18px;font-size:13px;color:var(--suave)}.legenda span{display:block}.legenda i{display:inline-block;width:26px;margin-right:7px;vertical-align:middle;border-top:2px dashed currentColor}.legenda i.cheia{border-top:4px solid}
+@media(max-width:640px){.cabp{padding:10px 10px 8px 18px}#listaPend,#listaPat,#listaRev{padding-left:18px;padding-right:18px}.nivel ul{padding-left:0}.abre{gap:10px}}
 figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--linha);border-radius:12px}figcaption{font-weight:700;margin-bottom:12px;line-height:1.35}figure b{display:block;line-height:1.3}figure span{display:block;font-size:14px;color:var(--suave);line-height:1.4}figure ol,figure ul{list-style:none;margin:0;padding:0}figure .nota{margin:10px 0 0}
 .fluxo li{border:2px solid var(--linha);border-radius:10px;padding:9px 12px;text-align:center;position:relative}.fluxo li+li{margin-top:26px}.fluxo li+li::before{content:'↓';position:absolute;top:-27px;left:50%;transform:translateX(-50%);color:var(--suave);font-weight:700}
 .fluxo li.dado{border-style:dashed}.fluxo li.decisao{border-color:var(--latao);border-radius:24px}.fluxo li.decisao b::before{content:'◇ '}.fluxo li.fim{background:var(--fundo);border-color:var(--tinta)}figure .volta{margin:10px 0 0;font-size:14px;text-align:center;color:var(--suave)}
@@ -124,11 +123,10 @@ figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--
 <div id="topo">
  <input id="busca" class="caixa" type="search" placeholder="Buscar assunto" aria-label="Buscar assunto" autocomplete="off" enterkeyhint="search">
  <ul id="achados" class="caixa" hidden></ul>
- <nav id="onde" class="caixa" aria-label="Onde estou no mapa" hidden></nav>
 </div>
 <button id="pend" class="caixa" aria-label="Lista de pendências"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M4 18h2"/></svg><span id="qtdPend" hidden></span></button>
-<button id="info" class="caixa" aria-label="O que cada patente significa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
-<div id="pe" class="caixa"><span><i class="cheia"></i>está dentro de</span><span><i></i>se relaciona com</span><span id="progresso">Carregando o mapa…</span></div>
+<button id="info" class="caixa" aria-label="Patentes e revisão"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
+<p id="carregando">Carregando o mapa…</p>
 <div id="zoom" class="caixa">
  <button id="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <button id="menos" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
@@ -140,9 +138,10 @@ figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--
  <div id="corpo" tabindex="-1"></div>
  <div id="acoes"><button id="entendi"></button><button id="verMapa">Ver no mapa</button></div>
 </dialog>
-<dialog id="patentes" class="caixa" aria-labelledby="tituloPat">
- <div class="cabp"><h1 id="tituloPat">Patentes</h1><button id="fecharPat" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div id="listaPat" tabindex="-1"></div>
+<dialog id="patentes" class="caixa" aria-label="Patentes e revisão">
+ <div class="cabp"><div class="abas" role="tablist"><button id="abaPat" role="tab" aria-selected="true" aria-controls="listaPat">Patentes</button><button id="abaRev" role="tab" aria-selected="false" aria-controls="listaRev">Revisão</button></div><button id="fecharPat" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div id="listaPat" role="tabpanel" tabindex="-1"></div>
+ <div id="listaRev" role="tabpanel" tabindex="-1" hidden></div>
 </dialog>
 <dialog id="pendencias" class="caixa" aria-labelledby="tituloPend">
  <div class="cabp"><h1 id="tituloPend">Pendências</h1><button id="fecharPend" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -365,21 +364,13 @@ function zoomSuave(x,y,fator){voo=inercia=null;const b=alvoZ?alvoZ.z:cam.z;alvoZ
 function voar(d){alvoZ=inercia=null;if(semMov.matches){Object.assign(cam,d);prender();sujo=true;return}voo={de:{...cam},para:d,t:performance.now()};sujo=true}
 /* Zoom em que o nome do assunto e o dos filhos dele aparecem. */
 function irAte(i){let z=Math.max(cam.z,.35);while(z<ZMAX&&!nomes(z)[i]||z<1.5&&FILHOS[i].some(f=>!nomes(z)[f]))z*=1.12;z=Math.min(ZMAX,z*1.08);voar({x:X[i],y:Y[i],z})}
-function verGalho(i){if(i===RAIZ)return voar(enquadre());let a=1/0,b=-1/0,d=1/0,e=-1/0;(function r(j){a=Math.min(a,X[j]);b=Math.max(b,X[j]);d=Math.min(d,Y[j]);e=Math.max(e,Y[j]);FILHOS[j].forEach(r)})(i);
- voar({x:(a+b)/2,y:(d+e)/2-20/cam.z,z:Math.min(2.2,(W-80)/(b-a+90),(H-190)/(e-d+90))})}
-let ultimo=0,parado=0;
+let ultimo=0;
 function quadro(t){const dt=Math.min(50,t-ultimo||16);ultimo=t;
  if(voo){let k=Math.min(1,(t-voo.t)/520);k=k<0?0:k;const s=1-Math.pow(1-k,3);cam.z=Math.exp(Math.log(voo.de.z)*(1-s)+Math.log(voo.para.z)*s);cam.x=voo.de.x+(voo.para.x-voo.de.x)*s;cam.y=voo.de.y+(voo.para.y-voo.de.y)*s;sujo=true;if(k===1){voo=null;prender()}}
  if(alvoZ){const k=1-Math.pow(.75,dt/16),z=cam.z*Math.pow(alvoZ.z/cam.z,k);if(Math.abs(z/alvoZ.z-1)<.002){zoomEm(alvoZ.x,alvoZ.y,alvoZ.z);alvoZ=null}else zoomEm(alvoZ.x,alvoZ.y,z)}
  if(inercia){cam.x-=inercia.x*dt/cam.z;cam.y-=inercia.y*dt/cam.z;const f=Math.pow(.94,dt/16);inercia.x*=f;inercia.y*=f;if(Math.hypot(inercia.x,inercia.y)<.02)inercia=null;prender();sujo=true}
- if(sujo){sujo=false;if(desenhar())sujo=true;parado=0}else if(parado<8&&++parado===8)onde();
+ if(sujo){sujo=false;if(desenhar())sujo=true}
  requestAnimationFrame(quadro)}
-/* Diz em que galho a pessoa está, já que os assuntos de cima podem ter saído da tela. */
-let ondeAtual=-2;
-function onde(){const n0=new Int32Array(T);let r=RAIZ;for(let i=0;i<T;i++){const x=tx(i),y=ty(i);if(x>W*.22&&x<W*.78&&y>H*.22&&y<H*.78)for(let j=i;j>=0;j=PAI[j])n0[j]++}
- /* Desce enquanto um galho só ocupa a maior parte do centro da tela. */
- for(let f;(f=FILHOS[r].find(j=>FILHOS[j].length&&n0[j]>=n0[RAIZ]*.6&&n0[RAIZ]))!=null;)r=f;
- if(r===ondeAtual)return;ondeAtual=r;const n=$('onde');n.replaceChildren();n.hidden=r<0||r===RAIZ||!$('achados').hidden;if(r>=0)caminho(r).slice(1).forEach(i=>n.append(botao(ASSUNTOS[i].nome,()=>verGalho(i))))}
 function botao(t,f){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b}
 function ajustar(){const v=W;W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);tela.width=W*d;tela.height=H*d;const e=enquadre();zMin=e.z*.7;if(!v){Object.assign(cam,e);if(cam.z<.2)Object.assign(cam,{z:.24,x:X[CENTRO],y:Y[CENTRO]})}prender();sujo=true}
 
@@ -426,8 +417,7 @@ $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/
 /* ===== ENTENDI ===== */
 const CHAVE='mapa-conhecimento';
 try{const s=localStorage.getItem(CHAVE)||localStorage.getItem('arvore-computacao');feitos=new Set((s?JSON.parse(s):[]).map(i=>i==='n-esp'?'n-cnn':i).filter(i=>POS.has(i)&&POS.get(i)!==RAIZ))}catch{}
-function progresso(){$('progresso').textContent=`${feitos.size} de ${T-1} entendidos · v__VERSAO__`}
-function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify([...feitos]))}catch{mostrarErro('não consegui salvar o que você marcou como entendido.')}progresso();sujo=true}
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify([...feitos]))}catch{mostrarErro('não consegui salvar o que você marcou como entendido.')}sujo=true}
 
 /* ===== MODAL ===== */
 const modal=$('modal');let aberto=-1,naHistoria=false;
@@ -497,7 +487,7 @@ function abrir(i){aberto=marcado=i;foco=-1;tela.classList.remove('sobre');const 
 function marcarBotao(){const s=feitos.has(ASSUNTOS[aberto].id),b=$('entendi');b.setAttribute('aria-pressed',s);b.textContent=s?'✓ Entendi':'Entendi'}
 function fechar(){if(modal.open)modal.close()}
 /* A câmera não é tocada aqui: o mapa volta no mesmo ponto e com o mesmo zoom. */
-modal.addEventListener('close',()=>{if(naHistoria){naHistoria=false;voltar(1)}if(painel.open){if(painel===$('pendencias'))montarPendencias();sujo=true;return}tela.focus({preventScroll:true});sujo=true});
+modal.addEventListener('close',()=>{if(naHistoria){naHistoria=false;voltar(1)}if(painel.open){if(painel===$('pendencias'))montarPendencias();else if(!$('listaRev').hidden)montarRevisao();sujo=true;return}tela.focus({preventScroll:true});sujo=true});
 /* O painel de patentes e o modal podem estar abertos um sobre o outro: "voltar" fecha só o de cima. */
 let ignorar=0;function voltar(n){ignorar++;history.go(-n)}
 addEventListener('popstate',()=>{if(ignorar){ignorar--;return}if(modal.open){naHistoria=false;modal.close()}else if(painel.open){painelNaHistoria=false;painel.close()}});
@@ -517,7 +507,15 @@ function montarPainel(){const q=$('listaPat');q.replaceChildren(el('p','','A pat
    if(abrirLista&&!u.childElementCount)quais.forEach(i=>{const l=el('li'),k=botao('',()=>abrir(i));k.style.borderLeftColor=cor(i);k.append(el('b','',ASSUNTOS[i].nome),el('small','',caminho(i).slice(1,-1).map(p=>ASSUNTOS[p].nome).join(' › ')),el('span','',ASSUNTOS[i].motivo));l.append(k);u.append(l)});
    u.hidden=!abrirLista;b.setAttribute('aria-expanded',abrirLista);if(!abrirLista)s.scrollIntoView({block:'nearest'})};
   s.append(b,u);q.append(s)}}
-$('info').onclick=()=>{if(!$('listaPat').childElementCount)montarPainel();abrirPainel($('patentes'),'listaPat')};
+/* Aba de revisão: o que já foi marcado como entendido, do mais recente para o mais antigo. */
+function montarRevisao(){const q=$('listaRev'),ids=[...feitos].reverse().map(k=>POS.get(k)),total=el('p','total'),barra=el('progress');
+ total.append(el('b','',ids.length),` de ${T-1} entendidos`);barra.max=T-1;barra.value=ids.length;barra.setAttribute('aria-label','Assuntos entendidos');q.replaceChildren(total,barra);
+ if(!ids.length)q.append(el('p','','Nada marcado ainda. Abra um assunto e toque em "Entendi".'));
+ else{const s=el('div','nivel revisao'),u=el('ul');ids.forEach(i=>{const l=el('li'),k=botao('',()=>abrir(i));k.style.borderLeftColor=cor(i);k.append(el('b','',ASSUNTOS[i].nome),el('small','',caminho(i).slice(1,-1).map(p=>ASSUNTOS[p].nome).join(' › ')));l.append(k);u.append(l)});s.append(u);q.append(s)}
+ const leg=el('div','legenda');leg.innerHTML='<span><i class="cheia"></i>está dentro de</span><span><i></i>se relaciona com</span>';leg.append(el('span','','Versão __VERSAO__'));q.append(leg)}
+function mostrarAba(rev){$('listaPat').hidden=rev;$('listaRev').hidden=!rev;$('abaPat').setAttribute('aria-selected',!rev);$('abaRev').setAttribute('aria-selected',rev);if(rev)montarRevisao()}
+$('abaPat').onclick=()=>mostrarAba(false);$('abaRev').onclick=()=>mostrarAba(true);
+$('info').onclick=()=>{if(!$('listaPat').childElementCount)montarPainel();mostrarAba(false);abrirPainel($('patentes'),'listaPat')};
 $('fecharPat').onclick=$('fecharPend').onclick=()=>painel.close();
 for(const d of [$('patentes'),$('pendencias')]){d.addEventListener('click',e=>{if(e.target===d)d.close()});
  d.addEventListener('close',()=>{if(painelNaHistoria){painelNaHistoria=false;voltar(1)}tela.focus({preventScroll:true});sujo=true})}
@@ -565,12 +563,12 @@ $('pend').onclick=()=>{montarPendencias();abrirPainel($('pendencias'),'listaPend
 
 /* ===== BUSCA ===== */
 const simples=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),INDICE=ASSUNTOS.map(a=>[simples(a.nome),simples(a.frase)]);let achou=[],ativo=0;
-function fecharBusca(){$('achados').hidden=true;ondeAtual=-2;parado=0}
+function fecharBusca(){$('achados').hidden=true}
 function buscar(){const t=simples($('busca').value.trim()),u=$('achados');if(!t){fecharBusca();return}
  achou=[];for(let i=0;i<T;i++){const [n,f]=INDICE[i];const p=n===t?0:n.startsWith(t)?1:n.split(/[\s-]/).some(w=>w.startsWith(t))?2:n.includes(t)?3:f.includes(t)?4:9;if(p<9)achou.push([p,NIVEL[i],i])}
  achou.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);achou=achou.slice(0,30).map(a=>a[2]);ativo=0;u.replaceChildren();
  achou.forEach((i,k)=>{const l=el('li'),b=botao(ASSUNTOS[i].nome,()=>escolher(i));if(!k)b.className='ativo';b.append(el('small','',caminho(i).slice(1,-1).map(p=>ASSUNTOS[p].nome).join(' › ')));l.append(b);u.append(l)});
- if(!achou.length)u.append(el('p','','Nenhum assunto com esse nome.'));u.hidden=false;$('onde').hidden=true}
+ if(!achou.length)u.append(el('p','','Nenhum assunto com esse nome.'));u.hidden=false}
 function escolher(i){$('busca').value='';$('busca').blur();fecharBusca();irAte(i);abrir(i)}
 $('busca').addEventListener('input',buscar);
 $('busca').addEventListener('keydown',e=>{const bs=[...$('achados').querySelectorAll('button')];
@@ -579,7 +577,7 @@ $('busca').addEventListener('keydown',e=>{const bs=[...$('achados').querySelecto
  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&bs.length){e.preventDefault();bs[ativo].className='';ativo=(ativo+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[ativo].className='ativo';bs[ativo].scrollIntoView({block:'nearest'})}});
 
 /* ===== INÍCIO ===== */
-lerCores();escuro.addEventListener('change',lerCores);medir();ajustar();addEventListener('resize',ajustar);progresso();requestAnimationFrame(quadro);
+lerCores();escuro.addEventListener('change',lerCores);medir();ajustar();addEventListener('resize',ajustar);$('carregando').remove();requestAnimationFrame(quadro);
 return {assuntos:ASSUNTOS,abrir:id=>abrir(POS.get(id)),figura,irPara:c=>{voo=alvoZ=null;Object.assign(cam,c);prender();sujo=true},camera:()=>({...cam}),posicao:id=>({x:X[POS.get(id)],y:Y[POS.get(id)]})}}
 </script>
 <script>
