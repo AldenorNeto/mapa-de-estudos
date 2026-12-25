@@ -6,12 +6,44 @@
  "lugar": "É uma função, construída com a exponencial. Trabalha com uma lista inteira de números, e por isso não é uma curva em S.",
  "patente": 3,
  "motivo": "Aparece na saída dos LLMs e explica a temperatura, um ponto bem delimitado.",
- "frase": "Função que transforma uma lista de valores em probabilidades que somam 1.",
+ "padrao": true,
+ "frase": "O softmax transforma uma lista de números, um por opção, em probabilidades positivas que somam 1, dando mais peso aos maiores.",
  "explicacao": [
-  "O softmax generaliza a sigmoide para várias classes: p(i) = e^(z(i)) / soma de e^(z(j)). Cada valor z é transformado por exponencial e depois dividido pela soma de todos, de modo que as probabilidades somam 1.",
-  "A exponencial amplifica as diferenças entre os logits: o maior valor fica com a maior parte da probabilidade. Por isso o softmax é tratado como uma regressão logística multiclasse, e é a saída usual de redes que classificam em várias categorias."
+  "Cada valor z vira e^z e é dividido pela soma de todos: p(i) = e^(z(i)) / soma de e^(z(j)). Com duas opções, é a sigmoide da diferença entre elas. É a saída usual de modelos que escolhem uma entre várias categorias.",
+  "A temperatura T divide os valores antes da conta. T baixa concentra a chance no favorito, T alta a espalha. É o ajuste de variedade dos modelos de linguagem.",
+  "Só as diferenças importam. Por isso o código subtrai o maior valor antes da exponencial, o que evita estouro de número."
  ],
- "exemplo": "Os valores z = (1, 2, 3) viram cerca de 0,09; 0,24 e 0,67, que somam 1.",
+ "exemplo": "Um atendimento pontua três filas: troca 1, entrega 2 e cobrança 3. As exponenciais são 2,72, 7,39 e 20,09, com soma perto de 30,2. As chances ficam em 0,09, 0,24 e 0,67.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chance da fila de cobrança conforme a temperatura",
+   "unidade": "%",
+   "itens": [
+    [
+     "T = 0,5",
+     87
+    ],
+    [
+     "T = 1",
+     67
+    ],
+    [
+     "T = 2",
+     51
+    ]
+   ],
+   "nota": "Mesmos valores 1, 2 e 3, divididos por T antes do softmax. Arredondado."
+  }
+ ],
+ "erros": [
+  "Achar que 0,67 é certeza medida: é só a saída do modelo, que pode estar mal calibrada.",
+  "Usar softmax quando várias opções podem ser verdadeiras juntas."
+ ],
+ "desafio": {
+  "pergunta": "Uma atualização soma 10 a todas as notas das filas, que viram 11, 12 e 13. A chance de cobrança sobe?",
+  "resposta": "Não, segue 0,67. As três exponenciais são multiplicadas por e^10, e o fator se cancela na divisão. Para concentrar a chance, aumente as diferenças ou baixe a temperatura."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

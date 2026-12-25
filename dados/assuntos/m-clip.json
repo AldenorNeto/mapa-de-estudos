@@ -6,12 +6,21 @@
  "lugar": "É uma função simples: devolve o próprio valor ou o limite mais próximo. Ajustar métricas é só um dos usos.",
  "patente": 2,
  "motivo": "É só um mínimo e um máximo aplicados a um valor. Uma linha de código resolve.",
- "frase": "Função que mantém um valor dentro de um intervalo, cortando o que passa dos limites.",
+ "padrao": true,
+ "frase": "A função de corte mantém um valor dentro de um intervalo: o que passa do mínimo ou do máximo é trocado pelo próprio limite.",
  "explicacao": [
-  "Clipping, ou saturação, força um valor P a ficar entre um mínimo e um máximo: P' = max(Pmin, min(P, Pmax)). É uma função de projeção sobre um intervalo fechado. Valores dentro do intervalo não mudam; os de fora são cortados na borda.",
-  "Isso evita números explosivos que causariam overflow ou fitness desbalanceado, em que um único fator domina tudo. Também ajuda o algoritmo a convergir, porque a penalidade não cresce sem limite."
+  "A conta é P' = max(Pmin, min(P, Pmax)), também chamada de clipping ou saturação. Dentro do intervalo nada muda; fora dele, sobra a borda.",
+  "Ela impede que um número enorme cause estouro ou domine uma soma, como a nota de aptidão em um algoritmo evolutivo. O preço é que valores muito diferentes além do limite ficam iguais."
  ],
- "exemplo": "Com Pmin = -10 e Pmax = 10, uma penalidade de -1000000 vira -10.",
+ "exemplo": "Robôs ganham pontos por tarefa e penalidade por batidas. Pmin é -10 e Pmax é 10. A fez 9 pontos com penalidade -1000000; B fez 2 pontos com -4. Cortada, a penalidade de A vira -10. A fica com -1 e B com -2.",
+ "erros": [
+  "Cortar sem registrar quantos valores bateram no limite: o excesso some sem aviso.",
+  "Esperar gradiente fora do intervalo: ali a saída não muda, e a inclinação é zero."
+ ],
+ "desafio": {
+  "pergunta": "Você quer que o robô B, mais cuidadoso, fique à frente de A. O limite Pmin = -10 serve?",
+  "resposta": "Não: A fica com -1 e B com -2. O total de A é 9 + Pmin, então Pmin precisa ser menor que -11. Com -20, A fica com -11 e B segue com -2."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

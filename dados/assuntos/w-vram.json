@@ -6,12 +6,21 @@
  "lugar": "É um tipo de memória: a que fica junto da GPU.",
  "patente": 3,
  "motivo": "Diz se um modelo cabe na placa, conta que só importa ao rodar localmente.",
- "frase": "Memória da GPU, onde ficam texturas, buffers e framebuffers.",
+ "padrao": true,
+ "frase": "VRAM é a memória que a GPU usa, onde ficam texturas, buffers, shaders e framebuffers, que guardam a imagem sendo montada.",
  "explicacao": [
-  "VRAM é a memória que a GPU usa. Texturas, buffers, shaders e framebuffers vão para ela. Em GPU integrada não existe VRAM dedicada, e a GPU usa parte da RAM do sistema.",
-  "JavaScript, por si só, não precisa de VRAM. Ela entra quando algo usa a GPU, como WebGL, Three.js, WebGPU, canvas acelerado ou inferência de IA. O próprio Chrome usa GPU para compor a interface, mas isso é do navegador. Em um backend Node.js comum, só CPU e RAM são necessárias."
+  "A GPU trabalha com o que está perto dela. Placas dedicadas têm VRAM própria; a GPU integrada em geral não tem e usa parte da RAM do sistema.",
+  "JavaScript sozinho não precisa de VRAM. Ela entra com WebGL, Three.js, WebGPU, canvas acelerado ou inferência de IA; criar um WebGLRenderer já pode usá-la. O navegador também usa a GPU para compor a tela. Um backend Node.js comum fica em CPU e RAM."
  ],
- "exemplo": "Criar um new THREE.WebGLRenderer() pode começar a usar VRAM, porque texturas e shaders são enviados à GPU.",
+ "exemplo": "Um modelo de 7 bilhões de parâmetros com 2 bytes cada ocupa 14 GB só de pesos. Ele não cabe inteiro em uma placa de 8 GB.",
+ "erros": [
+  "Somar apenas os pesos do modelo: o contexto e os cálculos intermediários também ocupam VRAM.",
+  "Achar que a RAM livre do computador aumenta a VRAM de uma placa dedicada."
+ ],
+ "desafio": {
+  "pergunta": "Para a placa de 8 GB, há uma versão do mesmo modelo com 4 bits, ou meio byte, por parâmetro. Ela serve?",
+  "resposta": "Os pesos caem para 3,5 GB e cabem, com folga para o contexto. A troca é uma possível perda de qualidade, que precisa ser testada nas tarefas reais."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

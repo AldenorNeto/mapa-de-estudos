@@ -6,12 +6,43 @@
  "lugar": "É o conjunto de respostas de um problema com vários objetivos.",
  "patente": 3,
  "motivo": "Ajuda a comparar opções sem vencedor claro, ideia rápida de aprender.",
- "frase": "Conjunto de soluções em que nenhum objetivo melhora sem piorar outro.",
+ "padrao": true,
+ "frase": "O fronte de Pareto é o conjunto das soluções em que não há como melhorar um objetivo, trocando de solução, sem piorar algum outro.",
  "explicacao": [
-  "Um agente a domina outro b quando é pelo menos tão bom em todos os objetivos e melhor em pelo menos um. Os agentes não dominados formam o fronte de Pareto, que representa as soluções eficientes do problema.",
-  "Na prática, o fronte mostra os compromissos possíveis: não dá para maximizar velocidade, precisão e economia ao mesmo tempo. Manter um fronte diverso evita que a população convirja cedo para uma única especialidade."
+  "Uma solução domina outra quando é pelo menos igual em todos os objetivos e melhor em pelo menos um. As que ninguém domina formam o fronte.",
+  "O fronte descarta o que é pior sem discussão, mas não escolhe o vencedor. Em algoritmos evolutivos, manter um fronte diverso evita que a população convirja cedo para uma única especialidade."
  ],
- "exemplo": "Um agente com 90% de velocidade e 70% de precisão, e outro com 70% e 90%, são ambos não dominados. Um agente com 50% e 50% é dominado.",
+ "exemplo": "Agentes são medidos em velocidade e precisão, nesta ordem: A tem 90% e 70%; B, 70% e 90%; C, 50% e 50%; D, 80% e 65%. A e B não são dominados. C perde dos dois, e D perde de A.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem fica no fronte",
+   "colunas": [
+    [
+     "No fronte",
+     [
+      "A: 90% e 70%",
+      "B: 70% e 90%"
+     ]
+    ],
+    [
+     "Dominados",
+     [
+      "C: perde de A e de B",
+      "D: 80% e 65%, perde de A"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que tudo no fronte é igualmente bom: a preferência ainda decide.",
+  "Dar por dominado quem só é pior na média dos objetivos."
+ ],
+ "desafio": {
+  "pergunta": "Chega o agente E, com 90% de velocidade e 75% de precisão. Quais agentes formam o fronte agora?",
+  "resposta": "B e E. E domina A, porque empata na velocidade e é mais preciso, e com isso também vence C e D. B segue, pois é mais preciso que E."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

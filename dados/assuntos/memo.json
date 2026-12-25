@@ -6,12 +6,131 @@
  "lugar": "É uma das partes do hardware, ao lado dos processadores.",
  "patente": 4,
  "motivo": "Memória costuma ser o limite dos modelos grandes. Basta a noção geral.",
- "frase": "Onde ficam os dados que os processadores estão usando agora.",
+ "padrao": true,
+ "frase": "A memória principal e a de vídeo guardam os dados que os processadores estão usando agora: a RAM serve a CPU e a VRAM serve a GPU.",
+ "problema": "Um editor de fotos engasga ao girar a prévia de uma imagem. A GPU é rápida, mas o programa copia a foto inteira da RAM para a VRAM a cada quadro desenhado.",
+ "exemplo": {
+  "cena": "A foto tem 4000 por 3000 pixels, com 4 bytes por pixel. Aberta, ela ocupa 48 milhões de bytes, cerca de 48 MB. A prévia redesenha 60 vezes por segundo. Números inventados.",
+  "passos": [
+   "O programa lê o arquivo do disco e abre a foto na RAM, onde a CPU consegue trabalhar com ela.",
+   "Para desenhar, a foto é copiada da RAM para a VRAM, onde a GPU a alcança.",
+   "Na primeira versão, a cópia se repete a cada quadro: 60 vezes 48 MB, ou 2880 MB por segundo.",
+   "Na correção, a foto é copiada uma vez e fica na VRAM. A cada quadro, só o ângulo do giro é enviado."
+  ]
+ },
  "explicacao": [
-  "A memória guarda os dados em uso enquanto o programa roda. É muito mais rápida que o disco, mas perde o conteúdo quando o computador desliga.",
-  "A CPU trabalha com a RAM, e a GPU trabalha com a VRAM. Passar dados de uma para a outra leva tempo, e por isso programas que usam a GPU tentam fazer poucas cópias."
+  "A memória guarda os dados em uso enquanto o programa roda. É muito mais rápida que o disco, mas perde o conteúdo quando o computador desliga. Por isso a foto sai do disco antes de ser usada.",
+  "São dois lugares porque são dois processadores. A CPU trabalha com a RAM, e a GPU com a VRAM. Uma GPU integrada em geral divide a própria RAM do sistema, sem VRAM separada.",
+  "Passar dados de um lugar para o outro leva tempo. A regra prática é copiar pouco: deixar na VRAM o que a GPU vai reutilizar e enviar apenas o que mudou.",
+  "Capacidade é outro limite. Se o conjunto não cabe, o programa falha ou passa a usar um lugar mais lento. Em modelos de IA grandes, a memória costuma ser a primeira barreira."
  ],
- "exemplo": "Uma imagem lida do disco vai para a RAM e, para ser desenhada, é copiada para a VRAM.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho da foto até a GPU",
+   "nos": [
+    [
+     "disco",
+     "dado",
+     "Disco",
+     "Guarda o arquivo mesmo com o computador desligado."
+    ],
+    [
+     "cpu",
+     "passo",
+     "CPU",
+     "Abre o arquivo e prepara o que a GPU vai usar."
+    ],
+    [
+     "ram",
+     "dado",
+     "RAM",
+     "Guarda a foto aberta enquanto o programa roda."
+    ],
+    [
+     "vram",
+     "dado",
+     "VRAM",
+     "Guarda a cópia que a GPU usa para desenhar."
+    ],
+    [
+     "gpu",
+     "passo",
+     "GPU",
+     "Desenha a prévia a cada quadro."
+    ]
+   ],
+   "fileiras": [
+    [
+     "disco",
+     "cpu"
+    ],
+    [
+     "ram",
+     null
+    ],
+    [
+     "vram",
+     "gpu"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "disco",
+     "ram",
+     "O arquivo é lido e a foto aberta fica na RAM."
+    ],
+    [
+     "cpu",
+     "ram",
+     "A CPU trabalha com a foto.",
+     "dado"
+    ],
+    [
+     "ram",
+     "vram",
+     "A foto de 48 MB é copiada uma vez."
+    ],
+    [
+     "vram",
+     "gpu",
+     "A GPU lê a foto a cada quadro e a desenha girada.",
+     "dado"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Dados copiados para a VRAM no primeiro segundo",
+   "unidade": " MB",
+   "max": 2880,
+   "itens": [
+    [
+     "Copia a cada quadro",
+     2880
+    ],
+    [
+     "Copia uma vez",
+     48
+    ]
+   ],
+   "nota": "Números inventados: 48 MB vezes 60 quadros são 2880 MB."
+  }
+ ],
+ "partes": {
+  "ram": "guarda o que a CPU está usando, como a foto recém aberta do disco",
+  "w-vram": "guarda o que a GPU está usando, como a cópia da foto que será desenhada"
+ },
+ "erros": [
+  "Achar que a RAM guarda os arquivos depois que o computador desliga.",
+  "Copiar para a VRAM, a cada quadro, algo que não mudou.",
+  "Supor que toda GPU tem memória própria: a integrada costuma usar a RAM."
+ ],
+ "comecar": "Anote o tamanho dos maiores dados, em qual memória cada um precisa estar e quantas vezes é copiado. Meça o uso de RAM e VRAM antes de trocar peças.",
+ "desafio": {
+  "pergunta": "O editor ganha um filtro que muda os pixels da foto na CPU a cada ajuste de um controle. A foto ainda pode ficar parada na VRAM?",
+  "resposta": "Não: depois de cada mudança, a versão da VRAM fica velha e precisa ser copiada de novo, só quando houver ajuste. Outra saída é aplicar o filtro na própria GPU e evitar a cópia."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

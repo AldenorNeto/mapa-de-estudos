@@ -6,12 +6,141 @@
  "lugar": "É uma API para programar a GPU. Está em um nível de abstração diferente da GPU, que é o hardware controlado por ela.",
  "patente": 1,
  "motivo": "Controla a placa de vídeo em detalhe e exige muito código. Quem faz motor gráfico precisa, você não.",
- "frase": "API que dá controle detalhado sobre a GPU.",
+ "padrao": true,
+ "frase": "Vulkan é uma API de baixo nível, mantida pelo Khronos, com a qual um programa controla em detalhe o trabalho da GPU.",
+ "problema": "Um jogo dá um tranco na primeira vez que uma explosão aparece. O driver preparou o efeito no meio do quadro, e a equipe não tinha controle sobre quando isso aconteceria.",
+ "exemplo": {
+  "cena": "Uma equipe leva o motor do jogo para Vulkan e quer que a primeira explosão apareça sem tranco em placas de fabricantes diferentes.",
+  "passos": [
+   "Ao abrir, o motor cria a instância, escolhe uma GPU e cria o dispositivo lógico, a conexão com ela.",
+   "Na tela de carregamento, reserva memória, envia as texturas e cria o pipeline da explosão: shaders e ajustes do desenho.",
+   "A cada quadro, grava os desenhos em um command buffer e o envia a uma fila da GPU.",
+   "Uma barreira ordena os passos que dependem um do outro dentro da fila.",
+   "Uma fence avisa a CPU quando a GPU terminou, e só então o motor regrava aquele buffer."
+  ]
+ },
  "explicacao": [
-  "Vulkan é uma API de baixo nível mantida pelo Khronos. Ela dá controle explícito de memória, command buffers, filas, sincronização e ciclo de vida dos recursos. Ganha controle e previsibilidade, mas cobra complexidade.",
-  "Não é hardware: é o conjunto de comandos com que um programa pede trabalho à GPU. O driver traduz esses pedidos para cada placa. Serve para gráficos e também para cálculo geral."
+  "Vulkan não é hardware: é um conjunto de comandos com que o programa pede trabalho à GPU. O driver traduz esses pedidos para cada placa. Serve para desenho e para cálculo geral.",
+  "O que o diferencia de APIs mais antigas é deixar explícitas decisões que o driver tomava sozinho: quando preparar o pipeline, como usar a memória, quanto tempo cada recurso vive e em que ordem as operações acontecem.",
+  "Isso dá previsibilidade, como mover a preparação da explosão para o carregamento. A conta é a complexidade: há muito mais código, e um erro de sincronização ou de memória passa a ser da aplicação.",
+  "Vale a pena quando se precisa desse controle, como em um motor gráfico. Para desenhar uma cena simples, um motor pronto ou uma biblioteca de nível mais alto resolve com menos trabalho."
  ],
- "exemplo": "Um motor de jogo usa Vulkan para enviar os mesmos comandos a placas de fabricantes diferentes.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A volta de um quadro no motor",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "Motor",
+     "Decide o que desenhar e controla os recursos."
+    ],
+    [
+     "cmd",
+     "dado",
+     "Command buffer",
+     "Guarda os comandos gravados do quadro."
+    ],
+    [
+     "fence",
+     "dado",
+     "Fence",
+     "Avisa a CPU de que a GPU terminou."
+    ],
+    [
+     "fila",
+     "passo",
+     "Fila",
+     "Recebe o buffer enviado."
+    ],
+    [
+     "gpu",
+     "passo",
+     "GPU",
+     "Executa os comandos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "cmd",
+     "fence"
+    ],
+    [
+     "fila",
+     "gpu"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "cmd",
+     "O motor grava os desenhos do quadro."
+    ],
+    [
+     "cmd",
+     "fila",
+     "O buffer pronto é enviado à fila."
+    ],
+    [
+     "fila",
+     "gpu",
+     "A fila leva o trabalho à GPU."
+    ],
+    [
+     "gpu",
+     "fence",
+     "Ao terminar, a GPU sinaliza a fence."
+    ],
+    [
+     "fence",
+     "app",
+     "O motor sabe que pode regravar o buffer."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Quem decide o quê",
+   "colunas": [
+    [
+     "APIs mais antigas",
+     [
+      "driver esconde parte da preparação",
+      "driver cuida de boa parte da memória",
+      "driver infere muitas dependências"
+     ]
+    ],
+    [
+     "Vulkan",
+     [
+      "aplicação cria o pipeline antes",
+      "aplicação reserva e divide a memória",
+      "aplicação declara as dependências"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-cmd": "a lista onde o motor grava o trabalho de cada quadro antes de enviar",
+  "filagpu": "a porta por onde as listas gravadas entram na GPU",
+  "w-gsync": "declara o que precisa esperar o quê, entre passos da GPU e entre GPU e CPU",
+  "g-objs": "a preparação inicial: instância, GPU escolhida, dispositivo lógico e memória"
+ },
+ "erros": [
+  "Confundir Vulkan com a placa de vídeo: ele é a API que dá trabalho a ela.",
+  "Esperar mais velocidade só por trocar de API, sem usar o controle que ela dá.",
+  "Ignorar as camadas de validação durante o desenvolvimento."
+ ],
+ "comecar": "Ligue as camadas de validação e desenhe um único triângulo. Ele já passa por dispositivo, shaders, pipeline, command buffer, fila e sincronização.",
+ "desafio": {
+  "pergunta": "Depois de cada envio, o motor espera a fence, e a CPU fica parada. Dá para adiantar o próximo quadro sem regravar um buffer em uso?",
+  "resposta": "Sim, com dois command buffers, cada um com sua fence. Enquanto a GPU executa um, a CPU grava o outro, e só espera se o que vai regravar ainda estiver em uso. Dados que mudam a cada quadro também precisam de duas cópias."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

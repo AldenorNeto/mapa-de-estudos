@@ -6,12 +6,22 @@
  "lugar": "É a peça do Vulkan que recebe os command buffers e os entrega à GPU.",
  "patente": 2,
  "motivo": "Mostra por onde os comandos entram na GPU e que gráficos e cálculo podem ter filas separadas.",
- "frase": "Canal por onde os comandos gravados chegam à GPU.",
+ "padrao": true,
+ "frase": "Fila de comandos, ou queue, é o canal pelo qual os command buffers gravados chegam à GPU no Vulkan.",
  "explicacao": [
-  "Depois de gravado, o command buffer é enviado a uma queue, que leva o trabalho para a GPU.",
-  "A GPU pode ter filas separadas para gráficos, compute e transferência, e essa separação depende do hardware e do driver."
+  "Gravar comandos não faz a GPU trabalhar. O command buffer precisa ser enviado a uma fila, obtida do dispositivo lógico.",
+  "As filas são agrupadas em famílias, segundo o que aceitam: gráficos, compute, que são contas gerais, ou transferência, que são cópias. Algumas placas têm filas separadas para essas tarefas, outras não. A aplicação consulta o que existe antes de escolher.",
+  "Trabalhos em filas diferentes podem rodar ao mesmo tempo, mas sem ordem garantida entre eles. Quando um depende do outro, a aplicação sincroniza com um semaphore."
  ],
- "exemplo": "A aplicação grava bind, draw e copy em um command buffer e o envia a uma graphics queue em um único lote.",
+ "exemplo": "Um jogo de mundo aberto copia texturas da próxima região por uma fila de transferência, enquanto a fila de gráficos continua desenhando a região atual.",
+ "erros": [
+  "Supor que toda placa tem uma fila só para transferência.",
+  "Achar que o que foi enviado antes em uma fila termina antes do que foi enviado a outra."
+ ],
+ "desafio": {
+  "pergunta": "O jogo vai rodar em uma placa que tem uma única fila, para tudo. As cópias de textura ainda são possíveis?",
+  "resposta": "Sim. Filas de gráficos também copiam. O jogo envia as cópias a ela, em pedaços pequenos para não atrasar os quadros, em vez de depender de uma fila separada."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

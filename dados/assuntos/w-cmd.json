@@ -6,12 +6,21 @@
  "lugar": "É uma peça do Vulkan: a lista em que os comandos são gravados.",
  "patente": 2,
  "motivo": "É a lista que o programa grava antes de mandar trabalho à GPU. Só quem programa em Vulkan lida com ela.",
- "frase": "Lista em que a aplicação grava comandos antes de enviá-los à GPU.",
+ "padrao": true,
+ "frase": "Command buffer é a lista em que uma aplicação Vulkan grava comandos para enviar à GPU depois, todos em um lote.",
  "explicacao": [
-  "No Vulkan, a aplicação não manda cada comando na hora. Ela grava os comandos em um command buffer, com bind de pipeline, bind de vertex buffer, bind de descriptors, draw, transição de imagem e cópia de recurso.",
-  "Esse modelo reduz as decisões implícitas que o driver tomaria em APIs antigas. Isso dá mais controle e previsibilidade, mas exige que o programador organize o envio."
+  "A aplicação não manda cada comando na hora. Ela abre o command buffer, grava os comandos e o fecha. Entram ali a escolha do pipeline e a ligação de vertex buffers e descriptors, que apontam os dados. Entram também desenhos, transições de imagem e cópias.",
+  "Gravar não executa nada; a GPU só recebe o trabalho quando o buffer é enviado a uma fila. Isso deixa menos decisões escondidas no driver e permite preparar listas em várias threads. Em troca, o programador organiza o envio e não pode regravar um buffer ainda em uso."
  ],
- "exemplo": "A aplicação grava bind, draw e copy em um command buffer e o envia a uma graphics queue em um único lote.",
+ "exemplo": "Um jogo desenha 1000 árvores. Quatro threads da CPU gravam 250 cada, em command buffers separados, e os quatro são enviados juntos à fila de gráficos.",
+ "erros": [
+  "Achar que o desenho acontece no momento em que o comando é gravado.",
+  "Gravar em várias threads usando o mesmo command pool, de onde os buffers saem, sem proteção."
+ ],
+ "desafio": {
+  "pergunta": "O jogo vai regravar a lista das árvores no próximo quadro. Pode reusar o buffer logo depois de enviá-lo?",
+  "resposta": "Não logo depois: a GPU pode ainda estar lendo. Espere o sinal de que aquele envio terminou, com uma fence, ou use outro buffer para o próximo quadro."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

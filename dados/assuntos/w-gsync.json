@@ -6,13 +6,22 @@
  "lugar": "No Vulkan, é o programador quem ordena as operações, com fences, semáforos e barreiras.",
  "patente": 2,
  "motivo": "A ideia lembra a concorrência comum, aplicada a um caso de nicho.",
- "frase": "Sincronização impede que uma operação da GPU leia dados ainda sendo escritos.",
+ "padrao": true,
+ "frase": "Sincronização na GPU é dizer a ordem entre operações, para que nenhuma leia um dado que ainda está sendo escrito.",
  "explicacao": [
-  "Se a operação A escreve um buffer e a operação B lê o mesmo buffer, B não pode começar antes de A terminar. Esse é o mesmo problema de dois agentes acessando um recurso compartilhado, agora dentro da GPU.",
-  "O Vulkan oferece fence, para a CPU esperar a GPU; semaphore, para sincronizar filas; pipeline barrier, para ordenar operações dentro de uma fila; e events. O princípio é que a escrita precisa estar visível antes da leitura.",
-  "Sincronização errada pode dar resultado certo às vezes e errado em outras, o que é difícil de depurar. Por isso vale entender command buffers e filas antes."
+  "A GPU sobrepõe trabalhos: enviar o comando A antes do B não garante que A termine antes de B começar. Se A escreve e B lê o mesmo recurso, a aplicação precisa declarar essa dependência, e a escrita precisa estar visível para a leitura.",
+  "No Vulkan, a fence faz a CPU esperar a GPU; o semaphore ordena envios, inclusive entre filas; a pipeline barrier e o event ordenam operações dentro de uma fila.",
+  "Um erro aqui pode dar resultado certo em uma placa e falhar em outra, ou só às vezes. As camadas de validação ajudam a achar."
  ],
- "exemplo": "Uma operação de compute grava uma textura, e um pipeline barrier garante que o draw só a leia depois.",
+ "exemplo": "Um compute shader grava a textura das ondas de um lago, e o desenho a lê em seguida. Uma pipeline barrier entre os dois segura a leitura até a escrita ficar visível.",
+ "erros": [
+  "Achar que a ordem de gravação dos comandos já garante a ordem de término.",
+  "Usar uma fence entre os dois passos na GPU, o que faz a CPU parar sem necessidade."
+ ],
+ "desafio": {
+  "pergunta": "O lago aparece certo na sua placa, mas pisca em outra. O compute e o desenho estão no mesmo command buffer, sem barreira. O que você faz?",
+  "resposta": "Coloco uma pipeline barrier da escrita no compute para a leitura no desenho. Funcionar em uma placa não prova que a ordem estava garantida."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

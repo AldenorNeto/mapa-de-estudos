@@ -13,6 +13,105 @@
  ],
  "exemplo": "Um jogo escolhe a GPU dedicada entre duas disponíveis, cria um dispositivo lógico com uma fila de gráficos e reserva um bloco de 256 MB para texturas. Número inventado para ilustrar.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "De onde sai cada objeto no jogo",
+   "nos": [
+    [
+     "inst",
+     "passo",
+     "Instância",
+     "Ponto de entrada da API, por onde a aplicação lista as GPUs."
+    ],
+    [
+     "integ",
+     "dado",
+     "GPU integrada",
+     "Dispositivo físico listado, mas não escolhido pelo jogo."
+    ],
+    [
+     "ded",
+     "passo",
+     "GPU dedicada",
+     "Dispositivo físico escolhido."
+    ],
+    [
+     "log",
+     "passo",
+     "Dispositivo lógico",
+     "Conexão do jogo com a GPU escolhida."
+    ],
+    [
+     "fila",
+     "passo",
+     "Fila",
+     "Fila de gráficos que sai do dispositivo lógico."
+    ],
+    [
+     "bloco",
+     "dado",
+     "Bloco",
+     "Memória de 256 MB reservada pelo dispositivo."
+    ],
+    [
+     "tex",
+     "dado",
+     "Textura",
+     "Imagem criada e depois associada a um pedaço do bloco."
+    ]
+   ],
+   "fileiras": [
+    [
+     "inst"
+    ],
+    [
+     "integ",
+     "ded"
+    ],
+    [
+     "log"
+    ],
+    [
+     "fila",
+     "bloco",
+     "tex"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "inst",
+     "integ",
+     "A instância lista a GPU integrada."
+    ],
+    [
+     "inst",
+     "ded",
+     "A instância lista a GPU dedicada."
+    ],
+    [
+     "ded",
+     "log",
+     "O jogo escolhe a dedicada e cria o dispositivo lógico."
+    ],
+    [
+     "log",
+     "fila",
+     "Dele sai a fila de gráficos."
+    ],
+    [
+     "log",
+     "bloco",
+     "Ele reserva um bloco de 256 MB."
+    ],
+    [
+     "tex",
+     "bloco",
+     "A textura é associada a um pedaço do bloco."
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

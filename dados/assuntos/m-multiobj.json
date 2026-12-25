@@ -6,12 +6,66 @@
  "lugar": "É um tipo de otimização, em que há mais de uma função a melhorar.",
  "patente": 3,
  "motivo": "Descreve escolhas entre custo e qualidade, mais como vocabulário.",
- "frase": "Otimização com vários objetivos que competem entre si.",
+ "padrao": true,
+ "frase": "Otimização multiobjetivo é procurar boas soluções quando há várias medidas a melhorar ao mesmo tempo e elas competem entre si.",
+ "problema": "Uma família quer um carro barato, econômico e com porta-malas grande. O mais barato tem porta-malas pequeno, e o de porta-malas grande custa mais. Perguntar qual é o melhor não tem resposta.",
  "explicacao": [
-  "Muitos problemas têm mais de um objetivo, como ser rápido, preciso e barato. Quase nunca existe uma resposta que seja a melhor em tudo.",
-  "Em vez de uma resposta única, procura-se o conjunto de boas respostas e escolhe-se entre elas conforme o que importa mais."
+  "Primeiro se elimina o que perde sem compensar nada. O que sobra é o fronte de Pareto, e dentro dele toda melhora em um critério cobra em outro, que é o trade-off.",
+  "A conta não diz qual do fronte escolher. Isso vem de fora: uma exigência mínima, como os 400 litros, um teto de preço ou a ordem de importância dos critérios.",
+  "Também se pode somar os critérios com pesos e ficar com a maior nota. É prático, mas os pesos já são a escolha: mude um deles e o vencedor pode mudar sem que nenhum carro tenha mudado."
  ],
- "exemplo": "Escolher um carro pesando preço, consumo e espaço é um problema com vários objetivos.",
+ "exemplo": {
+  "cena": "A família compara quatro carros por preço, quilômetros por litro e litros de porta-malas. Números inventados para o exemplo.",
+  "passos": [
+   "A custa R$ 60 mil, faz 14 km/l e leva 300 litros. B custa R$ 80 mil, faz 12 km/l e leva 500.",
+   "C custa R$ 85 mil, faz 11 km/l e leva 450. D custa R$ 70 mil, faz 16 km/l e leva 280.",
+   "C sai da lista: B é mais barato, gasta menos e leva mais bagagem.",
+   "Sobram A, B e D. Nenhum deles vence outro nos três critérios.",
+   "A família então decide que precisa de pelo menos 400 litros. Só B atende."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a família chega a um carro",
+   "passos": [
+    [
+     "dado",
+     "Quatro carros",
+     "preço, consumo e porta-malas"
+    ],
+    [
+     "passo",
+     "Tira o dominado",
+     "C perde de B nos três"
+    ],
+    [
+     "decisao",
+     "Leva 400 litros?",
+     "exigência da família"
+    ],
+    [
+     "fim",
+     "Carro B",
+     "R$ 80 mil, 500 litros"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-pareto": "separa os carros que ainda merecem discussão, A, B e D, do que perde sem compensar",
+  "m-trade": "nomeia o que se paga ao passar de um carro do fronte a outro, como mais porta-malas por mais dinheiro"
+ },
+ "erros": [
+  "Procurar um carro que ganhe em tudo antes de decidir o que importa.",
+  "Somar preço, consumo e litros sem pôr as medidas em uma mesma escala.",
+  "Esquecer que o fronte muda quando um preço ou uma opção muda."
+ ],
+ "comecar": "Liste os critérios, diga se cada um é melhor maior ou menor, elimine as opções dominadas e só então discuta exigências e prioridades.",
+ "desafio": {
+  "pergunta": "O preço de C cai para R$ 75 mil. A família tem no máximo R$ 78 mil e exige 400 litros. Qual carro ela leva?",
+  "resposta": "C. Ficando mais barato que B, ele deixa de ser dominado. B, a R$ 80 mil, estoura o teto, e A e D não têm 400 litros. C é o único que atende."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

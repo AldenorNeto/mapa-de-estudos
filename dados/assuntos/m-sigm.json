@@ -6,12 +6,66 @@
  "lugar": "É a curva em S mais usada, construída com a exponencial.",
  "patente": 2,
  "motivo": "É função simples, mais comum em redes antigas e classificação.",
- "frase": "Função que transforma um número real em probabilidade entre 0 e 1.",
+ "padrao": true,
+ "frase": "A sigmoide é a curva em S que transforma qualquer número, negativo ou positivo, em um valor entre 0 e 1, lido como probabilidade.",
+ "problema": "Um modelo de assinaturas dá a cada cliente uma nota de risco de cancelar. Saem notas como -2, 0 e 2. A equipe quer ligar só para quem tem pelo menos 75% de chance, mas a nota não é uma porcentagem.",
  "explicacao": [
-  "A sigmoide é sigma(z) = 1 / (1 + e^(-z)). Para z = 0 ela vale 0,5. Valores grandes e positivos se aproximam de 1, e valores grandes e negativos se aproximam de 0. A curva é suave e monotônica, ou seja, sempre sobe.",
-  "Ela é usada como ativação em redes e como saída de classificação binária. Como é a inversa do logit, que usa logaritmo natural, a sigmoide transforma um valor linear em probabilidade."
+  "A conta é sigma(z) = 1 / (1 + e^(-z)). A exponencial e^(-z) é enorme quando z é muito negativo, e o resultado fica perto de 0. Quando z é muito positivo, ela some, e o resultado fica perto de 1.",
+  "A curva é suave e sempre sobe. Por isso a ordem dos clientes não muda, e um corte na chance vira um corte na nota. O corte na nota se acha com o logit, a conta inversa: para 75%, ln(0,75 / 0,25) = 1,10.",
+  "A sigmoide inclina mais no meio, onde a derivada vale 0,25, e quase nada nas pontas. Em camadas internas de redes, isso deixa o gradiente minúsculo e o treino lento. Ela segue comum na saída de classificadores de sim ou não."
  ],
- "exemplo": "Com z = 2, a sigmoide dá 1 / (1 + e^(-2)), cerca de 0,88.",
+ "exemplo": {
+  "cena": "A equipe passa a nota z de cada cliente pela sigmoide antes de montar a lista de ligações. Números inventados para o exemplo.",
+  "passos": [
+   "Ana tem z = -2. A sigmoide dá 0,12: 12% de chance de cancelar.",
+   "Bruno tem z = 0 e sai com 0,50, o meio da curva.",
+   "Carla tem z = 2 e sai com 0,88. Ela entra na lista, porque passou de 75%.",
+   "Davi tem z = 8 e sai com 0,9997. A curva quase encostou no teto: subir ainda mais a nota quase não muda a chance."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Da nota do cliente à chance de cancelar",
+   "unidade": "%",
+   "itens": [
+    [
+     "z = -4",
+     2
+    ],
+    [
+     "z = -2",
+     12
+    ],
+    [
+     "z = 0",
+     50
+    ],
+    [
+     "z = 2",
+     88
+    ],
+    [
+     "z = 4",
+     98
+    ]
+   ],
+   "nota": "Calculado por 1 / (1 + e^(-z)) e arredondado. Passos iguais na nota rendem muito no meio e pouco nas pontas."
+  }
+ ],
+ "partes": {
+  "m-logit": "o caminho de volta: leva a chance de cancelar de novo para a nota, e assim traduz o corte de 75% em um valor de z"
+ },
+ "erros": [
+  "Achar que dobrar a nota dobra a chance: a curva não é uma reta.",
+  "Tratar a saída como chance confiável sem comparar com o que de fato aconteceu.",
+  "Achar que o corte precisa ser 50%: ele depende do custo de cada tipo de erro."
+ ],
+ "comecar": "Passe a nota do modelo pela sigmoide e compare, em clientes antigos, a chance prevista com a fração que realmente cancelou. Só depois escolha o corte.",
+ "desafio": {
+  "pergunta": "Elisa tem z = 1, e a equipe liga a partir de 75%. Um colega diz que 1 já é positivo e basta. Ela entra na lista?",
+  "resposta": "Não. A sigmoide de 1 é cerca de 0,73, abaixo de 0,75. O corte na nota é z = 1,10. Nota positiva só garante chance acima de 50%."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

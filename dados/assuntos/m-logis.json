@@ -6,12 +6,64 @@
  "lugar": "É um grupo de funções com a mesma forma: um S que vai de um piso a um teto.",
  "patente": 2,
  "motivo": "Agrupa funções de apoio, úteis só ao abrir o modelo por dentro.",
- "frase": "Curvas em forma de S que transformam qualquer número em valor entre 0 e 1.",
+ "padrao": true,
+ "frase": "Curvas em S transformam qualquer número em um valor entre 0 e 1: sobem devagar no começo, depressa no meio e se acomodam no fim.",
+ "problema": "Um app de entregas estima a chance de atraso com uma reta: 10% mais 8 pontos por quilômetro. Para 5 km dá 50%, mas para 15 km dá 130%, um número que não existe como chance.",
  "explicacao": [
-  "As curvas em S são funções em que o valor sobe devagar, cresce rápido no meio e estabiliza nas extremidades. A sigmoide é o caso mais usado, e o probit é uma alternativa parecida.",
-  "Essas curvas aparecem em classificação binária: a saída de um modelo é tratada como probabilidade de uma classe. A regressão logística combina uma função linear dos dados com a sigmoide."
+  "A reta não tem piso nem teto, e probabilidade tem. A curva em S resolve isso sem jogar a reta fora: a soma dos fatores continua linear, e só o resultado final é apertado entre 0 e 1.",
+  "Essa combinação de soma linear com sigmoide é a regressão logística, usada em classificação de sim ou não, como atrasa ou não atrasa. Os pesos, como o 0,4 por quilômetro, são aprendidos de entregas já feitas.",
+  "O mesmo quilômetro não vale o mesmo em toda a curva. Perto de 50% ele muda muito a chance. Perto de 0% ou de 100% ele muda pouco.",
+  "Há duas curvas usuais. A sigmoide usa a exponencial e permite ler cada peso como fator na razão de chances. O probit usa a distribuição normal, chega a previsões parecidas e não dá essa leitura."
  ],
- "exemplo": "Um modelo que calcula z = 2 e aplica a sigmoide devolve cerca de 0,88.",
+ "exemplo": {
+  "cena": "A equipe troca a reta direta por duas etapas: primeiro soma uma nota z, depois passa a nota por uma curva em S. Números inventados para o exemplo.",
+  "passos": [
+   "A nota é z = -3 + 0,4 por quilômetro, mais 1 se estiver chovendo. Ela pode dar qualquer valor.",
+   "Para 5 km sem chuva, z = -1, e a sigmoide devolve 27%.",
+   "Para 10 km sem chuva, z = 1, e a chance é 73%.",
+   "Para 15 km sem chuva, z = 3, e a chance é 95%, perto do teto, sem passar de 100%.",
+   "Com chuva nos 10 km, z = 2, e a chance sobe de 73% para 88%."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Chance de atraso sem chuva",
+   "colunas": [
+    [
+     "Reta direta",
+     [
+      "5 km: 50%",
+      "10 km: 90%",
+      "15 km: 130%, impossível"
+     ]
+    ],
+    [
+     "Soma e curva em S",
+     [
+      "5 km: 27%",
+      "10 km: 73%",
+      "15 km: 95%"
+     ]
+    ]
+   ],
+   "nota": "Reta: 10% + 8 por km. Curva: sigmoide de z = -3 + 0,4 por km. Pesos inventados."
+  }
+ ],
+ "partes": {
+  "m-sigm": "a curva que o app usa para virar a nota de atraso em chance",
+  "m-probit": "a outra escolha para a mesma etapa, baseada na distribuição normal"
+ },
+ "erros": [
+  "Cortar a reta em 100% em vez de usar a curva: todas as entregas longas ficam iguais.",
+  "Ler o peso 0,4 como 40 pontos de chance por quilômetro: ele soma na nota.",
+  "Esperar resultados muito diferentes ao trocar sigmoide por probit."
+ ],
+ "comecar": "Monte a soma linear com os fatores que você tem, aplique a sigmoide e compare a chance prevista de cada faixa com a fração de atrasos que ocorreu nela.",
+ "desafio": {
+  "pergunta": "O gerente do app quer ouvir quanto cada quilômetro a mais multiplica a razão entre atrasar e não atrasar. Sigmoide ou probit?",
+  "resposta": "Sigmoide. Com o peso 0,4, cada quilômetro multiplica essa razão por e^0,4, cerca de 1,49. No probit o peso não tem essa leitura, porque ele soma em um valor da normal."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

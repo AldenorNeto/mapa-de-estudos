@@ -6,12 +6,21 @@
  "lugar": "É a forma compilada de um shader.",
  "patente": 1,
  "motivo": "É o arquivo que o compilador de shader gera. Ninguém o escreve à mão.",
- "frase": "Formato intermediário em que o shader é entregue ao Vulkan.",
+ "padrao": true,
+ "frase": "SPIR-V é o formato binário intermediário, definido pelo Khronos, em que um shader é entregue ao Vulkan.",
  "explicacao": [
-  "No Vulkan, os shaders chegam em SPIR-V, uma representação intermediária em bytecode, e não em texto. O caminho típico é GLSL, compilador, SPIR-V, Vulkan, driver e GPU.",
-  "Como o driver recebe bytecode, o mesmo SPIR-V pode ser compilado para GPUs diferentes, o que dá portabilidade ao shader."
+  "O Vulkan não recebe o texto do shader. O código, escrito em uma linguagem como GLSL ou HLSL, passa antes por um compilador que gera SPIR-V, um bytecode: instruções que nenhuma GPU executa diretamente.",
+  "O caminho é GLSL, compilador, SPIR-V, Vulkan, driver e GPU. O driver traduz o SPIR-V para o código da placa instalada. Assim o mesmo arquivo serve a placas diferentes, desde que ofereçam os recursos que ele usa, e erros de sintaxe aparecem antes da entrega."
  ],
- "exemplo": "Um shader escrito em GLSL é compilado uma vez para SPIR-V e roda em placas de fabricantes diferentes.",
+ "exemplo": "Um jogo tem o arquivo agua.frag em GLSL. Na montagem do jogo, ele vira agua.spv. Os jogadores recebem só o .spv, e o driver de cada um o traduz para a própria placa.",
+ "erros": [
+  "Entregar o texto GLSL direto ao Vulkan, como se ele compilasse sozinho.",
+  "Achar que o arquivo .spv já é o código de máquina de uma placa específica."
+ ],
+ "desafio": {
+  "pergunta": "Um jogador tem uma placa de outro fabricante, lançada depois do jogo. É preciso gerar um novo agua.spv para ela?",
+  "resposta": "Em geral não. O driver da placa nova traduz o mesmo SPIR-V. Só há problema se o shader exigir um recurso que essa placa não oferece."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

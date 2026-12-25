@@ -6,13 +6,21 @@
  "lugar": "É a função inversa da sigmoide: desfaz a conta e volta da probabilidade para o número.",
  "patente": 2,
  "motivo": "É vocabulário para ler sobre saída de modelos.",
- "frase": "Logaritmo natural da razão entre chance de sucesso e de fracasso, ou log-odds.",
+ "padrao": true,
+ "frase": "O logit transforma uma probabilidade em um número sem limite, o logaritmo natural da chance de acontecer dividida pela de não acontecer.",
  "explicacao": [
-  "O logit de uma probabilidade p é ln(p / (1 - p)). Ele pega uma probabilidade entre 0 e 1 e a transforma em número real, que pode ser negativo ou positivo sem limite. O termo odds é a razão p / (1 - p).",
-  "O logit cria uma relação linear entre os preditores e a probabilidade em escala logarítmica. Por isso ele é o fundamento da regressão logística e da sigmoide, que é sua inversa."
+  "A odds é a chance dividida pelo que falta: p / (1 - p). O logit é ln(odds). Ele vale 0 quando p = 0,5, é negativo abaixo disso e positivo acima. É o inverso da sigmoide.",
+  "A regressão logística soma pesos no logit, não na probabilidade. Somar um coeficiente b ao logit multiplica a odds por e elevado a b."
  ],
- "exemplo": "Para p = 0,8, o odds é 4 e o logit é ln(4), cerca de 1,39.",
- "valeConferir": "A afirmação de que cada coeficiente multiplica as odds por e está incompleta: o fator correto é e elevado ao valor do coeficiente.",
+ "exemplo": "Um filtro dá 80% de chance de spam: odds 0,8 / 0,2 = 4 e logit ln(4) = 1,39. Um link soma 0,7: a odds vira 4 × 2,014 = 8,06, e a chance, 8,06 / 9,06 = 89%.",
+ "erros": [
+  "Somar o coeficiente direto na probabilidade: ele soma no logit.",
+  "Ler o coeficiente como fator da odds: o fator é e elevado a ele."
+ ],
+ "desafio": {
+  "pergunta": "Outra mensagem tem 20% de chance de spam e ganha o mesmo link, que soma 0,7. Ela vai para 40%?",
+  "resposta": "Não. A odds é 0,2 / 0,8 = 0,25. Vezes 2,01 dá cerca de 0,50, e 0,50 / 1,50 é 33%. O que dobra é a odds, não a probabilidade."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

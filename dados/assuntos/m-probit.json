@@ -6,12 +6,36 @@
  "lugar": "Também tem forma de S. A diferença para a sigmoide é usar a distribuição normal no lugar da exponencial.",
  "patente": 1,
  "motivo": "É variação rara, quase sempre trocada pela sigmoide.",
- "frase": "Alternativa à sigmoide que usa a distribuição normal para modelar a decisão.",
+ "padrao": true,
+ "frase": "O probit é uma curva em S que transforma um número em probabilidade usando a distribuição normal, no lugar da exponencial da sigmoide.",
  "explicacao": [
-  "O probit usa a função de distribuição acumulada da normal, Phi(z), no lugar da exponencial. Assume-se que existe um ruído latente gaussiano por trás de cada decisão, e a probabilidade é a chance de esse ruído ficar abaixo do limiar.",
-  "Na prática, as curvas são parecidas com a logística, mas as caudas são mais curtas. A interpretação é menos intuitiva do que a razão de chances, por isso o modelo é mais comum em econometria e psicometria."
+  "A conta é Phi(z), a chance de um valor sorteado de uma normal padrão ficar abaixo de z. A ideia por trás é um ruído escondido, em forma de sino, em cada decisão: o evento acontece quando ele fica abaixo do limiar.",
+  "A curva parece a da sigmoide, com caudas mais curtas: os extremos ficam raros mais depressa. Os coeficientes não dão razão de chances e não se comparam direto: os da sigmoide costumam ser 1,6 a 1,8 vezes maiores. O probit aparece bastante em econometria e psicometria."
  ],
- "exemplo": "Phi(0) vale 0,5, e Phi(1,96) vale cerca de 0,975.",
+ "exemplo": "Em um teste de sementes, o modelo dá z = 0 para uma dose de adubo e z = 1,96 para outra. A chance de germinar é Phi(0) = 50% na primeira e Phi(1,96) = 97,5% na segunda. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chance na cauda, com as curvas na mesma escala",
+   "unidade": "%",
+   "max": 1,
+   "itens": [
+    [
+     "Probit, z = -3",
+     0.13
+    ],
+    [
+     "Sigmoide, z = -5,1",
+     0.61
+    ]
+   ],
+   "nota": "A sigmoide usa z vezes 1,7 para ficar na mesma escala: Phi(-3) = 0,0013 e sigma(-5,1) = 0,0061."
+  }
+ ],
+ "erros": [
+  "Ler um coeficiente do probit como razão de chances.",
+  "Achar que o probit mudou o resultado só porque os coeficientes saíram menores que os da sigmoide."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

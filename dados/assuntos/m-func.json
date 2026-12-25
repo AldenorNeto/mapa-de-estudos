@@ -6,12 +6,71 @@
  "lugar": "Função é um objeto matemático próprio. O cálculo e a IA usam funções, mas não são donos delas.",
  "patente": 3,
  "motivo": "São blocos de apoio para ler fórmulas de modelos.",
- "frase": "Regras que associam cada entrada a uma saída, como a exponencial e a sigmoide.",
+ "padrao": true,
+ "frase": "Uma função é uma regra que dá a cada entrada uma única saída. Em IA, algumas viram números soltos em chances ou os prendem em um intervalo.",
+ "problema": "Um app de fotos recebe números crus do modelo: uma nota para saber se há gato, três notas de bicho e um brilho que passou de 255. Nenhum deles pode ir para a tela do jeito que está.",
  "explicacao": [
-  "Uma função associa a cada entrada uma saída. As que aparecem nas suas anotações são as mais usadas em IA: convertem valores em probabilidades, comprimem valores em intervalos ou deixam as diferenças mais marcantes. Muitas delas usam a função exponencial, por isso o número e aparece com frequência.",
-  "As principais são a exponencial natural, as curvas em S, o softmax e a função de corte. Cada uma tem uma curva, um intervalo de saída e uma interpretação próprios."
+  "A escolha começa pela pergunta sobre a saída. Uma chance de sim ou não pede uma curva em S. Uma divisão de chance entre opções que se excluem pede softmax. Um limite que só não pode ser ultrapassado pede corte.",
+  "A sigmoide e o softmax usam a exponencial natural, e^x. Ela é sempre positiva e cresce depressa, por isso serve para criar pesos que nunca ficam negativos. O corte não usa nada disso: é uma comparação com o mínimo e o máximo.",
+  "A diferença entre elas aparece no que se perde. Sigmoide e softmax mantêm a ordem das notas. O corte iguala tudo o que passa do limite: 280 e 500 viram o mesmo 255."
  ],
- "exemplo": "Uma rede que produz o número 0 na sigmoide devolve probabilidade 0,5, e um número grande como 10 devolve algo perto de 1.",
+ "exemplo": {
+  "cena": "Para cada número cru o app escolhe uma função conforme o que precisa sair. Números inventados para o exemplo.",
+  "passos": [
+   "Há gato na foto? A nota 2 passa pela sigmoide e vira 88%.",
+   "Qual é o bicho principal? As notas de gato 2, cão 0 e ave 0 passam pelo softmax e viram cerca de 79%, 11% e 11%.",
+   "O usuário clareia a foto: um ponto com brilho 200 recebe mais 80 e daria 280.",
+   "A função de corte devolve 255, o maior brilho que a imagem guarda."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três necessidades do app de fotos",
+   "colunas": [
+    [
+     "Curva em S",
+     [
+      "entra uma nota: 2",
+      "sai uma chance: 88%",
+      "há gato?"
+     ]
+    ],
+    [
+     "Softmax",
+     [
+      "entram várias: 2, 0, 0",
+      "saem partes que somam 1",
+      "qual bicho?"
+     ]
+    ],
+    [
+     "Corte",
+     [
+      "entra um valor: 280",
+      "sai dentro do limite: 255",
+      "brilho do ponto"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-euler": "o ingrediente que transforma qualquer nota em um número positivo, usado dentro da sigmoide e do softmax",
+  "m-logis": "responde às perguntas de sim ou não do app, uma nota de cada vez",
+  "m-softm": "reparte a chance entre os bichos quando só um pode ser o principal",
+  "m-clip": "segura o brilho dentro da faixa que a imagem aceita"
+ },
+ "erros": [
+  "Usar softmax para etiquetas que podem valer juntas: uma rouba chance da outra.",
+  "Ler a saída de uma sigmoide ou de um softmax como certeza medida.",
+  "Cortar um valor em vez de investigar por que ele saiu tão fora do esperado."
+ ],
+ "comecar": "Para cada saída crua, escreva o que a tela precisa mostrar e qual faixa é válida. A função sai dessa resposta, não do costume.",
+ "desafio": {
+  "pergunta": "O app passa a marcar todos os bichos da foto, e uma imagem pode ter gato e cão juntos. O softmax continua servindo?",
+  "resposta": "Não. Ele obriga os bichos a dividir 100%. Use uma sigmoide por bicho: com notas 2 para gato e 2 para cão, cada um sai com 88%."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

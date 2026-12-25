@@ -6,12 +6,39 @@
  "lugar": "É a situação que define esse tipo de problema: melhorar um objetivo custa outro. Não é uma parte do fronte de Pareto, por isso os dois são irmãos.",
  "patente": 3,
  "motivo": "A ideia é central em arquitetura, mas se aprende decidindo, não estudando a conta.",
- "frase": "Relação em que ganhar uma qualidade custa outra, como realismo versus velocidade.",
+ "padrao": true,
+ "frase": "Trade-off é a situação em que ganhar em uma qualidade custa perder em outra, como deixar um jogo mais rápido e menos realista.",
  "explicacao": [
-  "Trade-off é uma relação inversa entre duas funções: quando uma sobe, a outra tende a cair. Em otimização, ele mostra que não existe solução sem custo, e que a escolha depende do que importa mais no problema.",
-  "Um exemplo em jogos: a física vetorial completa é realista, mas custa O(n * m) para n entidades e m obstáculos. Usar direções discretas reduz o custo para O(n), com menos realismo. O ganho é de eficiência, e a perda é de precisão física."
+  "Quando uma medida sobe, a outra tende a cair, e não há escolha sem custo. A decisão depende do que mais importa e do tamanho do problema.",
+  "Antes de aceitar a perda, meça o ganho. Uma economia enorme em uma fase lotada pode ser irrelevante em uma fase pequena."
  ],
- "exemplo": "Trocar a física vetorial completa por direções discretas, como esquerda, direita, cima e baixo, deixa o jogo mais rápido com menos realismo.",
+ "exemplo": "Um jogo tem 100 personagens e 200 obstáculos. A física completa testa cada par: 20000 testes por quadro. Com quatro direções em uma grade, cada personagem só olha a casa seguinte: 100 testes, mas o movimento fica quadrado.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Testes de colisão por quadro",
+   "max": 20000,
+   "itens": [
+    [
+     "Física completa",
+     20000
+    ],
+    [
+     "Direções na grade",
+     100
+    ]
+   ],
+   "nota": "100 × 200 = 20000, custo O(n × m). Na grade, um teste por personagem, custo O(n)."
+  }
+ ],
+ "erros": [
+  "Chamar de trade-off uma solução que perde em tudo: ela é só pior.",
+  "Trocar qualidade por velocidade sem medir se havia lentidão."
+ ],
+ "desafio": {
+  "pergunta": "Uma fase tem só 5 personagens e 4 obstáculos, e o realismo do movimento é o que diverte. Vale trocar para a grade?",
+  "resposta": "Não. A física completa faz 5 × 4 = 20 testes por quadro contra 5 na grade. A economia é desprezível, e o jogo perderia justamente o que o torna divertido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

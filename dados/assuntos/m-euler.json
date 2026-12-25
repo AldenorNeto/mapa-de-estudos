@@ -6,13 +6,43 @@
  "lugar": "É uma função específica, a exponencial de base e.",
  "patente": 2,
  "motivo": "É peça de outras funções, como sigmoide e softmax.",
- "frase": "Função e^x, a única exponencial cuja derivada é ela mesma.",
+ "padrao": true,
+ "frase": "A exponencial natural é a função e^x, em que e vale cerca de 2,71828: em cada ponto, ela cresce a uma taxa igual ao próprio valor.",
  "explicacao": [
-  "O número de Euler, e, vale cerca de 2,71828. A função e^x é a única exponencial cuja derivada é ela mesma: d/dx e^x = e^x. Isso deixa os gradientes simples de calcular em redes neurais.",
-  "Outra propriedade é que e^(a+b) = e^a * e^b: somas no expoente viram produtos. Essa identidade ajuda em probabilidades e em razões de chances, que se multiplicam.",
-  "A exponencial natural é a base dos logaritmos naturais, que aparecem nas medidas de chance (odds) e de entropia."
+  "O número e aparece quando o crescimento é contínuo. Crescer 100% de uma vez dobra o valor. Dividir esses 100% em parcelas cada vez menores, cada uma rendendo sobre a anterior, rende mais, até o limite e.",
+  "A derivada de e^x é o próprio e^x, o que simplifica gradientes. E somas no expoente viram produtos: e^(a+b) = e^a × e^b. O logaritmo natural desfaz a conta."
  ],
- "exemplo": "e^2 * e^3 = e^5, que vale cerca de 148,4.",
+ "exemplo": "Um modelo soma duas evidências, 2 e 3, antes da exponencial. O resultado e^5 = 148,4 é o mesmo que multiplicar e^2 = 7,39 por e^3 = 20,09.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto vira 1 crescendo 100% em parcelas",
+   "max": 3,
+   "itens": [
+    [
+     "1 parcela",
+     2
+    ],
+    [
+     "12 parcelas",
+     2.613
+    ],
+    [
+     "365 parcelas",
+     2.715
+    ],
+    [
+     "Limite: e",
+     2.718
+    ]
+   ],
+   "nota": "Conta: (1 + 1/n) elevado a n, com n parcelas."
+  }
+ ],
+ "erros": [
+  "Escrever e^(a+b) como e^a + e^b: o certo é multiplicar.",
+  "Achar que e^x pode dar negativo: ela é sempre maior que zero."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

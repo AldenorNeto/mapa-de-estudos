@@ -6,12 +6,21 @@
  "lugar": "É um tipo de memória, a principal do computador.",
  "patente": 4,
  "motivo": "Falta de memória derruba processos, mas o assunto é simples.",
- "frase": "Memória principal do sistema, usada pela CPU.",
+ "padrao": true,
+ "frase": "RAM é a memória principal do computador, onde a CPU encontra os dados que os programas estão usando agora.",
  "explicacao": [
-  "A RAM guarda o que os programas estão usando. No JavaScript, é onde ficam o heap, os objetos, os arrays, as strings e os buffers.",
-  "Criar dez milhões de objetos consome muita RAM, mas quase nenhuma VRAM. Em um backend Node.js comum, só CPU e RAM são necessárias."
+  "Tudo o que um programa mantém vivo ocupa RAM. No JavaScript, isso inclui o heap, área onde ficam objetos, arrays e strings. No Node.js, os buffers, que são blocos de bytes, ficam fora dele.",
+  "Criar muitos objetos gasta muita RAM e quase nenhuma VRAM, a memória da GPU. Um backend Node.js comum só precisa de CPU e RAM. Quando a memória acaba, o processo pode cair."
  ],
- "exemplo": "Uma aba do navegador com muitos dados abertos ocupa mais RAM.",
+ "exemplo": "Um script Node.js carrega 10 milhões de registros de uma vez. Com 100 bytes cada, são cerca de 1 GB. Em uma máquina com 512 MB, ele não cabe. Números inventados.",
+ "erros": [
+  "Achar que criar muitos objetos gasta memória da placa de vídeo.",
+  "Somar só o tamanho do arquivo no disco: os objetos criados a partir dele podem ocupar mais."
+ ],
+ "desafio": {
+  "pergunta": "O script precisa somar um campo dos 10 milhões de registros na máquina de 512 MB. Carrega tudo ou lê em lotes de 100 mil?",
+  "resposta": "Em lotes. Cada lote tem cerca de 10 MB, e a soma parcial é guardada antes de descartá-lo. Carregar tudo exigiria cerca de 1 GB, mais do que a máquina tem."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

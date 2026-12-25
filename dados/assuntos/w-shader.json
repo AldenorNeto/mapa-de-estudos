@@ -6,12 +6,92 @@
  "lugar": "É o programa que roda na GPU. O pipeline gráfico usa shaders, mas também existem shaders que não desenham nada.",
  "patente": 2,
  "motivo": "Escrever programas que rodam na GPU é ofício de quem faz gráficos ou bibliotecas de cálculo.",
- "frase": "Programa executado na GPU, em paralelo, para muitos elementos ao mesmo tempo.",
+ "padrao": true,
+ "frase": "Shader é um programa que roda na GPU em muitas cópias ao mesmo tempo, uma para cada vértice, pixel ou item de dados.",
+ "problema": "Um jogo quer escurecer a cena ao anoitecer. Calculando na CPU uma tela de 1920 por 1080, são mais de 2 milhões de pixels por quadro, e o jogo não acompanha.",
+ "exemplo": {
+  "cena": "O jogo desenha uma parede em forma de triângulo que cobre 100 mil pixels. Ao anoitecer, a cor de cada pixel precisa escurecer. Números inventados.",
+  "passos": [
+   "O vertex shader roda 3 vezes, uma para cada canto, e calcula onde o canto aparece na tela.",
+   "A GPU descobre quais pixels ficam dentro do triângulo. Essa etapa é fixa, sem shader do programador.",
+   "O fragment shader roda para cada um dos 100 mil pixels, com muitas cópias ao mesmo tempo.",
+   "Cada cópia lê a cor da parede, multiplica pelo brilho da noite e devolve a cor final do seu pixel."
+  ]
+ },
  "explicacao": [
-  "Shader é um programa que roda na GPU. Os tipos são vertex, fragment, compute, geometry e ray tracing shaders. Uma característica central é executar muitas instâncias desses programas ao mesmo tempo.",
-  "Vertex e fragment shaders são etapas do pipeline gráfico. Compute shaders fazem contas gerais, sem desenhar nada."
+  "A ideia central é escrever a conta de um único elemento. A GPU executa esse mesmo programa sobre milhares deles em paralelo. Por isso cada cópia cuida do seu item e, em regra, não espera o resultado do vizinho.",
+  "O tipo do shader diz quando ele roda e o que recebe. Vertex e fragment são etapas do pipeline gráfico, a sequência que transforma triângulos em imagem. Geometry e ray tracing são outros tipos ligados ao desenho.",
+  "O compute shader fica fora desse caminho: faz contas gerais sem desenhar nada, como atualizar posições ou filtrar uma lista.",
+  "Antes de rodar, o código é compilado. No Vulkan, ele é entregue no formato SPIR-V, e o driver o traduz para a placa. Como o custo cresce com o número de cópias, pesa muito onde cada conta é feita."
  ],
- "exemplo": "Um fragment shader calcula a cor de cada pixel de um triângulo, com muitas instâncias rodando em paralelo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o triângulo da parede vira pixels escurecidos",
+   "passos": [
+    [
+     "passo",
+     "Vertex shader",
+     "roda 3 vezes, uma por canto"
+    ],
+    [
+     "passo",
+     "Rasterização",
+     "acha os pixels dentro do triângulo"
+    ],
+    [
+     "passo",
+     "Fragment shader",
+     "roda para os 100 mil pixels"
+    ],
+    [
+     "fim",
+     "Parede escurecida",
+     "cores gravadas na imagem"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Uma cópia de cada shader cuida de quê",
+   "colunas": [
+    [
+     "Vertex",
+     [
+      "um vértice",
+      "posição do canto na tela"
+     ]
+    ],
+    [
+     "Fragment",
+     [
+      "um fragmento, o candidato a pixel",
+      "cor daquele ponto"
+     ]
+    ],
+    [
+     "Compute",
+     [
+      "um item de trabalho",
+      "qualquer conta, sem desenhar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "spirv": "o formato compilado em que o shader chega ao Vulkan, para o driver traduzir à placa"
+ },
+ "erros": [
+  "Achar que todo shader desenha algo: o compute shader só faz contas.",
+  "Contar com uma ordem entre as cópias, como se fossem as voltas de um laço.",
+  "Fazer por pixel uma conta que dá o mesmo resultado para a tela inteira."
+ ],
+ "comecar": "Escreva um fragment shader que pinta um triângulo de uma cor só. Depois multiplique a cor por um valor de brilho enviado pela aplicação.",
+ "desafio": {
+  "pergunta": "A noite ganha uma conta pesada de brilho que varia em linha reta entre os cantos da parede. Ela fica no fragment ou no vertex shader?",
+  "resposta": "No vertex shader: roda 3 vezes em vez de 100 mil, e a GPU interpola o valor entre os cantos. Se o brilho variasse em curva, como um foco de luz no meio, precisaria do fragment."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

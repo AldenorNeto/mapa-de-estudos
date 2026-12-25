@@ -6,12 +6,61 @@
  "lugar": "É a camada física da computação, sobre a qual todo o resto funciona.",
  "patente": 4,
  "motivo": "Dá noção de limite e custo. O detalhe físico fica com especialistas.",
- "frase": "As partes físicas do computador.",
+ "padrao": true,
+ "frase": "Hardware são as partes físicas do computador: o que executa instruções, o que guarda dados e o que liga tudo isso.",
+ "problema": "Um programa leva 40 segundos para abrir um projeto. Alguém compra um processador duas vezes mais rápido, e a espera quase não muda, porque o tempo era gasto lendo o disco.",
+ "exemplo": {
+  "cena": "Antes de comprar qualquer peça, a equipe mede os 40 segundos: 35 são leitura do disco e 5 são contas no processador. Números inventados.",
+  "passos": [
+   "Um processador duas vezes mais rápido faria as contas em 2,5 segundos. O total iria de 40 para 37,5.",
+   "Um SSD, armazenamento sem peças móveis, faria a mesma leitura em 5 segundos. O total iria para 10.",
+   "A equipe troca o disco pelo SSD, sem mudar nenhuma linha do programa.",
+   "Depois da troca, mede de novo. Com 5 segundos de leitura e 5 de contas, o próximo limite já é outro."
+  ]
+ },
  "explicacao": [
-  "Hardware é a parte física: o que executa instruções, o que guarda dados e o que liga tudo. O software roda em cima dele.",
-  "Conhecer o hardware explica por que um programa é rápido ou lento. As mesmas contas podem levar muito mais tempo se usarem o processador ou a memória errados."
+  "O software roda em cima do hardware. Um programa passa o tempo lendo o que está guardado, movendo dados entre as partes ou fazendo contas. Cada uma dessas tarefas depende de uma peça diferente.",
+  "Por isso a peça a trocar é a que está segurando o trabalho. Acelerar uma parte que ocupa pouco tempo traz pouco ganho, mesmo que a peça nova seja muito melhor.",
+  "Na computação, as peças principais são os processadores e a memória. A CPU cuida das decisões e de tarefas variadas. A GPU repete a mesma operação sobre muitos dados. A RAM e a VRAM guardam o que cada uma está usando.",
+  "As mesmas contas podem demorar muito mais se forem para o processador errado, ou se os dados não couberem na memória. Medir onde o tempo vai vem antes da compra."
  ],
- "exemplo": "Trocar um disco por um SSD deixa o computador mais rápido sem mudar nenhum programa.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Segundos para abrir o projeto",
+   "unidade": " s",
+   "max": 40,
+   "itens": [
+    [
+     "Como está",
+     40
+    ],
+    [
+     "Processador 2x mais rápido",
+     37.5
+    ],
+    [
+     "Com SSD",
+     10
+    ]
+   ],
+   "nota": "Números inventados: 35 + 5 = 40; 35 + 2,5 = 37,5; 5 + 5 = 10."
+  }
+ ],
+ "partes": {
+  "w-cpu": "executam as instruções, e a escolha entre CPU e GPU muda o tempo das contas",
+  "memo": "mantém perto dos processadores os dados em uso, e o que não cabe nela atrasa tudo"
+ },
+ "erros": [
+  "Trocar o processador sem medir se o tempo é gasto em contas.",
+  "Achar que só mudando o código se deixa um programa rápido.",
+  "Esperar que uma GPU acelere qualquer tarefa, inclusive as cheias de decisões em sequência."
+ ],
+ "comecar": "Escolha a tarefa lenta e meça quanto do tempo é leitura de disco, rede ou contas. Observe também se a memória enche enquanto ela roda.",
+ "desafio": {
+  "pergunta": "Em outro projeto, os 40 segundos são 4 de leitura e 36 de contas em sequência. Você compra o SSD ou o processador duas vezes mais rápido?",
+  "resposta": "O processador: 4 mais 18 dá 22 segundos. Mesmo que o SSD zerasse a leitura, ainda sobrariam 36 segundos de contas."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
