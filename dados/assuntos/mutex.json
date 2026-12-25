@@ -6,16 +6,26 @@
  "lugar": "É um mecanismo de sincronização, o que deixa entrar só um por vez.",
  "patente": 6,
  "motivo": "É a trava mais básica, necessária para entender deadlock e as outras opções.",
- "frase": "Trava que deixa só uma thread entrar por vez.",
+ "frase": "Mutex é uma trava que deixa só uma thread por vez usar o trecho de código protegido.",
  "explicacao": [
-  "Mutex garante exclusão mútua: só uma thread entra na seção protegida por vez. O RWLock é uma variação que permite várias leituras ao mesmo tempo e uma escrita exclusiva.",
-  "Um caso delicado é remover um recurso, pois é preciso garantir que nenhuma operação o esteja usando. O padrão indicado é adquirir o mutex, marcar o recurso como removido e liberar o mutex. A consequência é que o mutex protege também o ciclo de vida do objeto, e não só o valor dele."
+  "A thread pega o mutex, mexe no dado e solta. Quem chega enquanto ele está preso espera. Isso se chama exclusão mútua.",
+  "A trava também cuida da vida do objeto. Para remover um recurso, pegue o mutex, marque como removido e solte. Toda operação, depois de pegar o mesmo mutex, confere a marca antes de agir.",
+  "Se quase todos só leem, o RWLock ajuda: aceita várias leituras ao mesmo tempo, mas a escrita entra sozinha."
  ],
- "exemplo": "Ao remover uma conta, o sistema adquire o mutex da conta, marca como removida e libera, para que nenhuma operação a use no meio do processo.",
+ "exemplo": "Uma thread vai encerrar a conta 7 enquanto outra quer depositar nela. O encerramento pega o mutex, marca a conta como removida e solta. O depósito entra depois, vê a marca e recusa.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    46
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Proteger só a escrita e deixar outra parte do código ler ou alterar o dado sem a trava.",
+  "Sair da função por um erro sem soltar o mutex, e deixar os outros esperando para sempre."
+ ],
+ "desafio": {
+  "pergunta": "O depósito confere se a conta 7 foi removida antes de pegar o mutex, para não esperar à toa. Está seguro?",
+  "resposta": "Não. A conta pode ser removida entre a conferência e a trava. A conferência precisa ficar dentro do mutex, ou ser repetida depois de pegá-lo."
  }
 }

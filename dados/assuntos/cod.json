@@ -6,16 +6,82 @@
  "lugar": "É uma forma de escrever programas, com várias tarefas em andamento ao mesmo tempo. Vale para qualquer programa, não só para quem usa banco de dados.",
  "patente": 7,
  "motivo": "Erros de concorrência passam nos testes e aparecem em produção, e a IA também os comete.",
- "frase": "Threads e processos que compartilham estado.",
+ "frase": "Concorrência é quando várias tarefas estão em andamento ao mesmo tempo e podem mexer no mesmo dado.",
  "explicacao": [
-  "Concorrência no código trata do caso em que várias threads ou operações acessam o mesmo recurso ao mesmo tempo. Surgem race conditions, deadlocks e dados inconsistentes. Resolver isso é antes de tudo uma decisão de arquitetura, pois a pergunta central é quem coordena o acesso e com que granularidade.",
-  "Há dois caminhos. Sincronização usa locks e operações atômicas dentro de um mesmo processo. Sem memória compartilhada elimina o estado comum, como em atores e canais."
+  "A falha não está em uma linha errada. Cada thread faz o certo sozinha, e o problema nasce da mistura das duas. Por isso passa no teste com uma pessoa e aparece na estreia.",
+  "A primeira pergunta é quem coordena o acesso e com que granularidade, ou seja, quanto do dado cada trava cobre. É uma decisão de arquitetura antes de ser uma linha de código.",
+  "Há dois caminhos. Sincronização mantém o dado compartilhado e controla quem entra, com travas e operações atômicas. Sem memória compartilhada dá o dado a um dono só, e os outros pedem por mensagem, como em atores e canais.",
+  "Os dois têm custo. Travas mal ordenadas causam deadlock, em que as threads esperam umas pelas outras. Com mensagens, a espera passa para a fila do dono."
  ],
- "exemplo": "Duas threads incrementam um contador ao mesmo tempo, e uma das somas se perde, que é o caso típico de race condition.",
+ "exemplo": {
+  "cena": "O site de um cinema roda em um único processo, com uma thread para cada compra. A sala tem 200 poltronas guardadas na memória desse processo.",
+  "passos": [
+   "Duas threads leem a poltrona F7 como livre antes de qualquer uma gravar. Isso é uma race condition: o resultado depende de quem chega primeiro.",
+   "A equipe decide quem coordena o acesso: o próprio processo, com uma trava.",
+   "Depois decide o tamanho da trava. Uma para a sala inteira faz todos esperarem; uma por poltrona só faz esperar quem quer o mesmo lugar.",
+   "Com a trava por poltrona, a segunda thread entra depois, vê F7 ocupada e oferece outro lugar."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    46
   ]
+ },
+ "padrao": true,
+ "problema": "Um site de cinema mostra a poltrona F7 livre para duas pessoas. As duas clicam em comprar no mesmo instante, o programa confirma as duas, e na sessão sobra uma pessoa sem lugar.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O tamanho da trava decide quem espera",
+   "linhas": [
+    "Querem a mesma poltrona",
+    "Querem poltronas diferentes"
+   ],
+   "colunas": [
+    "Trava por sala",
+    "Trava por poltrona"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Um espera",
+      "depois vê F7 ocupada"
+     ],
+     [
+      "certo",
+      "Um espera",
+      "depois vê F7 ocupada"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Um espera à toa",
+      "F7 segura quem quer F8"
+     ],
+     [
+      "certo",
+      "Seguem juntos",
+      "F7 não segura F8"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "sinc": "o caminho em que as threads dividem o dado e o programa controla quem mexe e quando",
+  "semmem": "o caminho em que cada dado tem um só dono, e os demais mandam mensagens em vez de alterar"
+ },
+ "erros": [
+  "Achar que o programa está certo porque funcionou com um usuário de cada vez.",
+  "Pôr uma trava só na gravação, deixando a conferência de poltrona livre do lado de fora.",
+  "Aceitar código gerado por IA sem perguntar o que acontece se duas execuções correrem juntas."
+ ],
+ "comecar": "Procure no código cada trecho que confere um dado e depois altera. Pergunte o que acontece se outra tarefa mudar o dado entre os dois passos.",
+ "desafio": {
+  "pergunta": "O cinema passa a rodar o site em dois servidores, cada um com sua trava por poltrona. A F7 volta a ser vendida duas vezes. Por quê, e onde coordenar agora?",
+  "resposta": "A trava vive na memória de um processo, e o outro servidor não a vê. A coordenação precisa ficar no que os dois compartilham, como o banco, gravando a venda só se F7 ainda estiver livre."
  }
 }

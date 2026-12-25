@@ -24,5 +24,31 @@
  "erros": [
   "Achar que TIME_WAIT alto é sempre erro. Em quem abre muitas conexões curtas, ele é esperado.",
   "Confundir CLOSE_WAIT com TIME_WAIT. O CLOSE_WAIT aponta para a aplicação que não fechou o socket."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os dois lados do encerramento",
+   "colunas": [
+    [
+     "Quem fecha primeiro",
+     [
+      "envia o FIN",
+      "recebe o ACK e depois o FIN do outro",
+      "fica em TIME_WAIT, cerca de 60 s no Linux",
+      "muitos são normais em conexões curtas"
+     ]
+    ],
+    [
+     "Quem recebe o FIN",
+     [
+      "responde com ACK",
+      "fica em CLOSE_WAIT até a aplicação fechar",
+      "ao fechar, envia o próprio FIN",
+      "muitos indicam socket não fechado"
+     ]
+    ]
+   ]
+  }
  ]
 }

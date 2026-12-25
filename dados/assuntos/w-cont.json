@@ -6,18 +6,51 @@
  "lugar": "O container é um processo isolado por recursos do sistema operacional. Quem administra muitos deles é a orquestração, que fica em Infraestrutura.",
  "patente": 6,
  "motivo": "É o formato comum de entrega e a base de muito isolamento de agentes.",
- "frase": "Container é um processo isolado do sistema, que não é uma máquina virtual pequena.",
+ "frase": "Container é um processo isolado, com suas próprias dependências, que usa o kernel do host em vez de ser uma máquina virtual.",
  "explicacao": [
-  "Container empacota uma aplicação com suas dependências e roda isolado no kernel do host Linux. Ele usa recursos do próprio sistema operacional para separar processos e não emula hardware como uma máquina virtual.",
-  "Docker é o conjunto de ferramentas para construir e executar esses containers. Por isso depende de namespaces e cgroups, que vêm do Linux.",
-  "Com muitos containers, o problema passa a ser orquestração, e é aí que entra o Kubernetes. Containers sozinhos não resolvem deploy, escala e recuperação."
+  "A imagem empacota a aplicação com o que ela precisa. No Linux, namespaces limitam o que o processo enxerga, e cgroups limitam quanto de CPU e memória ele usa. Não há hardware emulado.",
+  "Docker é o conjunto de ferramentas para construir e executar containers. No Windows e no macOS, o Docker Desktop roda os containers Linux dentro de uma máquina virtual.",
+  "Com muitos containers, distribuir, escalar e recuperar vira orquestração, papel do Kubernetes."
  ],
- "exemplo": "Um container Node.js roda a API e outro com Redis roda o cache, ambos no mesmo host Linux.",
+ "exemplo": "Uma API em Node.js funciona no notebook e falha no servidor, que tem outra versão do Node. Numa imagem, a versão vai junto. O cache Redis roda em outro container, no mesmo host.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11,
    69
   ]
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Container ou máquina virtual",
+   "colunas": [
+    [
+     "Container",
+     [
+      "usa o kernel do host",
+      "leva a aplicação e as dependências",
+      "não emula hardware"
+     ]
+    ],
+    [
+     "Máquina virtual",
+     [
+      "tem o próprio kernel",
+      "leva um sistema operacional inteiro",
+      "roda sobre hardware virtual"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar o container como máquina virtual pequena e esperar o mesmo nível de separação.",
+  "Guardar dados só dentro do container e perdê-los quando ele é removido e recriado."
+ ],
+ "desafio": {
+  "pergunta": "Agora a API precisa executar código enviado por estranhos. Um container comum no mesmo host basta?",
+  "resposta": "Eu não confiaria só nele: o kernel é compartilhado, e uma falha no kernel atinge o host. Coloque uma camada mais forte, como uma máquina virtual separada."
  }
 }

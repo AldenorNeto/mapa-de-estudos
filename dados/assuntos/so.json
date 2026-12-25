@@ -6,15 +6,82 @@
  "lugar": "É uma área da computação, a camada entre o hardware e os programas.",
  "patente": 7,
  "motivo": "Explica processos, memória e isolamento, que aparecem em desempenho e em sandbox de agentes.",
- "frase": "Software que administra o hardware e serve os outros programas.",
+ "frase": "Sistema operacional é o software que administra o processador, a memória e os arquivos e os divide entre os outros programas.",
  "explicacao": [
-  "O sistema operacional fica entre os programas e o hardware. Ele divide o processador, a memória e os arquivos entre os programas, e impede que um atrapalhe o outro.",
-  "Também oferece recursos prontos, como processos, sockets e permissões. O isolamento de containers é feito com recursos do próprio sistema."
+  "Os programas não falam direto com o hardware. Pedem ao sistema operacional, que reparte o processador, a memória e os arquivos e impede que um invada o outro.",
+  "Separar os processos não basta quando o recurso é um só. No Linux, os cgroups limitam quanto cada grupo de processos pode consumir, e os namespaces limitam o que cada um enxerga.",
+  "Um container junta os dois com um sistema de arquivos próprio. Ele continua sendo um processo, servido pelo mesmo kernel dos demais.",
+  "Por isso muito problema de desempenho se explica aqui: quem está esperando processador, quem está sem memória e quem bateu no limite."
  ],
- "exemplo": "Dois programas abertos ao mesmo tempo dividem o processador sem saber um do outro.",
+ "exemplo": {
+  "cena": "O servidor Linux tem 8 GB de memória. A API usa 1 GB. O relatório de fim de mês tenta usar 9 GB. Números inventados para o exemplo.",
+  "passos": [
+   "Os dois são processos separados: um não lê a memória do outro, mas os dois disputam a mesma memória física.",
+   "Quando ela acaba, a máquina fica lenta e o kernel, o núcleo do sistema, pode encerrar processos para liberar espaço.",
+   "A equipe põe o relatório em um container com limite de 4 GB.",
+   "Ao passar do limite, o kernel encerra o relatório dentro do próprio grupo. A API continua atendendo, e a equipe sabe quem estourou a memória."
+  ]
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "Um servidor roda a API de vendas e um gerador de relatórios. No fim do mês, o relatório toma quase toda a memória, e a API para de responder, mesmo sem ter nenhum defeito.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Quem se apoia em quem no servidor",
+   "camadas": [
+    [
+     "Programas",
+     "a API e o container do relatório"
+    ],
+    [
+     "Kernel",
+     "divide recursos e aplica os limites"
+    ],
+    [
+     "Hardware",
+     "processador, 8 GB de memória e disco"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Memória pedida no fim do mês",
+   "unidade": " GB",
+   "max": 9,
+   "itens": [
+    [
+     "Servidor tem",
+     8
+    ],
+    [
+     "API usa",
+     1
+    ],
+    [
+     "Relatório tenta usar",
+     9
+    ]
+   ],
+   "nota": "Números inventados. 1 mais 9 dá 10 GB, acima dos 8 GB. Com limite de 4 GB no relatório, o total fica em até 5 GB."
+  }
+ ],
+ "partes": {
+  "w-linux": "o sistema do exemplo, de onde vêm os processos, os namespaces e os cgroups",
+  "w-cont": "o jeito de empacotar o relatório e rodá-lo cercado, com o seu próprio limite"
+ },
+ "erros": [
+  "Achar que um processo não pode atrapalhar outro porque a memória deles é separada.",
+  "Rodar tudo sem limite e descobrir o mais guloso só quando o servidor para.",
+  "Achar que container traz um kernel próprio."
+ ],
+ "comecar": "Num servidor Linux, veja quais processos mais usam memória e processador, e anote qual deles pode parar sem derrubar o negócio.",
+ "desafio": {
+  "pergunta": "Com o limite, a API segue no ar, mas o relatório precisa de 6 GB e é encerrado todo mês. O servidor continua com 8 GB. O que você faz?",
+  "resposta": "Há folga: a API usa 1 GB, então um limite de 6 GB deixa 1 GB para o sistema, mas apertado. Prefiro gerar o relatório em partes ou rodá-lo em outra máquina, sem tirar o limite."
  }
 }

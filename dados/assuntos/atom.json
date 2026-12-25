@@ -6,16 +6,50 @@
  "lugar": "São uma forma de sincronização sem bloqueio, alternativa ao mutex e ao semáforo.",
  "patente": 5,
  "motivo": "Resolvem contadores e estados simples sem trava. Uso pontual.",
- "frase": "Instruções indivisíveis que evitam bloqueio.",
+ "frase": "Operação atômica é uma instrução que o processador executa inteira, sem que outra thread se meta no meio.",
  "explicacao": [
-  "Operações atômicas são instruções da CPU que executam sem poder ser interrompidas no meio, como o compare-and-swap. Elas permitem atualizar um valor sem usar lock. Por isso são a base das estruturas lock-free, que evitam bloqueios e rendem bem em alta concorrência.",
-  "Há outros caminhos sem trava. Estruturas imutáveis eliminam o conflito na raiz, porque ninguém altera o dado. Linguagens como Erlang e Elixir seguem essa filosofia. O STM, memória transacional por software, agrupa operações em transações com rollback automático. Na prática, a escolha entre atômico, lock ou imutável depende da complexidade da operação."
+  "Somar um num contador parece um passo só, mas são três: ler, somar e gravar. Duas threads podem ler o mesmo valor, e uma das somas se perde.",
+  "O compare-and-swap junta a conferência e a gravação numa instrução: grava o novo valor só se o antigo ainda estiver lá. Se não estiver, a thread lê de novo e tenta outra vez. Ninguém fica bloqueado, e por isso ele é a base das estruturas lock-free, que dispensam trava.",
+  "Serve para contadores e estados simples. Quando vários dados precisam mudar juntos, um mutex é mais claro. Há ainda dados imutáveis, comuns em Erlang e Elixir, e a memória transacional por software (STM), que refaz a transação em conflito."
  ],
- "exemplo": "Um contador global pode ser incrementado com compare-and-swap, repetindo a operação apenas se o valor lido ainda for o mesmo.",
+ "exemplo": "O contador de visitas marca 41. Duas threads leem 41. A primeira troca 41 por 42. A segunda tenta o mesmo, falha, lê 42 e grava 43.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    46
   ]
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Somar uma visita com compare-and-swap",
+   "passos": [
+    [
+     "dado",
+     "Lê o contador",
+     "vale 41"
+    ],
+    [
+     "decisao",
+     "Ainda vale 41?",
+     "conferido pela própria instrução"
+    ],
+    [
+     "fim",
+     "Grava 42",
+     ""
+    ]
+   ],
+   "volta": "Se outra thread mudou o valor, lê de novo e tenta outra vez."
+  }
+ ],
+ "erros": [
+  "Ler o contador, somar e gravar em passos separados, mesmo usando um tipo atômico em cada um.",
+  "Achar que duas operações atômicas seguidas formam uma operação atômica."
+ ],
+ "desafio": {
+  "pergunta": "Agora cada visita precisa somar no contador e também anotar a hora da última visita, e os dois dados têm que combinar. Basta um contador atômico?",
+  "resposta": "Não. Ele protege só o contador, e outra thread pode entrar entre as duas gravações. Use um mutex em volta das duas."
  }
 }

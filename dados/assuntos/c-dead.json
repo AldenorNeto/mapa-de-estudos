@@ -24,5 +24,71 @@
  "erros": [
   "Achar que deadlock sempre dá erro: muitas vezes o programa só fica parado.",
   "Resolver com um lock global: isso troca o impasse pela perda de paralelismo."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A espera em círculo das duas transferências",
+   "nos": [
+    [
+     "ab",
+     "passo",
+     "De A para B",
+     "Segura a conta A e precisa da conta B."
+    ],
+    [
+     "a",
+     "dado",
+     "Conta A",
+     "Travada pela transferência de A para B."
+    ],
+    [
+     "b",
+     "dado",
+     "Conta B",
+     "Travada pela transferência de B para A."
+    ],
+    [
+     "ba",
+     "passo",
+     "De B para A",
+     "Segura a conta B e precisa da conta A."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ab"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "ba"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ab",
+     "a",
+     "Trava a conta A."
+    ],
+    [
+     "ba",
+     "b",
+     "Trava a conta B."
+    ],
+    [
+     "ab",
+     "b",
+     "Pede a conta B e fica esperando."
+    ],
+    [
+     "ba",
+     "a",
+     "Pede a conta A e fica esperando."
+    ]
+   ]
+  }
  ]
 }

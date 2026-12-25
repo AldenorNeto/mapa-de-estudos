@@ -6,17 +6,45 @@
  "lugar": "É um mecanismo de sincronização, o que controla quantos entram.",
  "patente": 5,
  "motivo": "Serve para limitar acesso simultâneo, como chamadas a uma API. É um caso específico de sincronização.",
- "frase": "Contador que deixa até N threads entrarem ao mesmo tempo.",
+ "frase": "Semáforo é um contador de vagas que deixa até N threads usarem um recurso ao mesmo tempo.",
  "explicacao": [
-  "O semáforo é uma generalização do mutex: em vez de um acesso por vez, permite até N acessos simultâneos. Quem chega depois espera uma vaga.",
-  "Serve para limitar o uso de um recurso que aguenta algumas operações ao mesmo tempo, mas não todas."
+  "Cada thread pede uma permissão antes de usar o recurso e a devolve ao terminar. Sem permissão livre, ela espera uma vaga.",
+  "Ele amplia a ideia do mutex: no lugar de um acesso por vez, são até N. O número vem do que o recurso aguenta, não da pressa de quem pede."
  ],
- "exemplo": "Um semáforo com 10 permissões limita um pool a 10 conexões em uso.",
+ "exemplo": "Um banco de dados aguenta 10 conexões deste serviço. Chegam 30 consultas de 100 milissegundos. Com 10 permissões, elas passam em três levas, cerca de 300 milissegundos.",
  "origem": {
   "tipo": "separado",
   "issues": [
    46
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tempo para atender as 30 consultas",
+   "unidade": " ms",
+   "max": 3000,
+   "itens": [
+    [
+     "1 permissão",
+     3000
+    ],
+    [
+     "10 permissões",
+     300
+    ]
+   ],
+   "nota": "Números inventados. 30 levas de 100 ms dão 3000 ms; 3 levas de 10 consultas dão 300 ms."
+  }
+ ],
+ "erros": [
+  "Não devolver a permissão quando a operação falha, até não sobrar vaga nenhuma.",
+  "Usar semáforo com várias vagas para proteger um dado que só uma thread pode alterar por vez."
+ ],
+ "desafio": {
+  "pergunta": "As consultas estão lentas na fila, e alguém propõe subir o semáforo para 30, mas o banco continua aguentando 10 conexões. Você aceita?",
+  "resposta": "Não. O limite é do banco, e 30 permissões só levariam a disputa para dentro dele. Mantenha 10 e encurte as consultas ou aumente antes a capacidade do banco."
  }
 }

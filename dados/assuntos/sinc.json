@@ -6,16 +6,76 @@
  "lugar": "É uma das formas de lidar com a concorrência: controlar quem mexe em um dado por vez.",
  "patente": 7,
  "motivo": "Escolher mal a trava gera dado errado ou sistema travado. É base para revisar código concorrente.",
- "frase": "Controlar o acesso de threads a um mesmo recurso.",
+ "frase": "Sincronização é o conjunto de técnicas que controla quantas threads mexem em um mesmo recurso ao mesmo tempo.",
  "explicacao": [
-  "Sincronização é o conjunto de técnicas que garante que só uma thread, ou um número limitado delas, acesse um recurso por vez. As ferramentas principais são mutex, semáforo e RWLock. Cada uma troca paralelismo por segurança de um jeito diferente.",
-  "Além delas, operações atômicas, como compare-and-swap, executam de forma indivisível e servem de base para estruturas lock-free. Mutex e semáforo usam bloqueio explícito, e as operações atômicas evitam o bloqueio. A consequência prática é que um lock mal dimensionado vira gargalo, e a escolha depende de quantas operações competem pelo recurso."
+  "O erro da caneca acontece porque conferir e dar baixa são passos separados. Sincronizar é fazer esses passos acontecerem sem outra thread no meio.",
+  "A ferramenta depende de quantas threads podem entrar e do tamanho do que se protege. O mutex deixa uma, o semáforo deixa até N, e a operação atômica resolve um valor só sem travar ninguém.",
+  "Toda trava troca paralelismo por segurança. Uma trava grande demais vira fila. Várias travas pequenas andam mais, mas, pegas em ordem trocada, criam deadlock: cada thread espera a outra para sempre.",
+  "Quando as leituras são muito mais frequentes que as escritas, o RWLock deixa muitos lerem juntos e só a escrita entra sozinha."
  ],
- "exemplo": "Um semáforo com N permissões limita um pool de conexões a N acessos simultâneos, enquanto um mutex deixa apenas um acesso por vez.",
+ "exemplo": {
+  "cena": "O servidor da loja atende muitos pedidos ao mesmo tempo, um em cada thread. Todos usam o mesmo estoque, o mesmo contador de vendas e um serviço de frete que aceita 5 chamadas por vez.",
+  "passos": [
+   "A equipe põe um mutex em cada produto. Conferir o estoque e dar baixa viram um bloco só, e a última caneca é vendida uma vez.",
+   "O serviço de frete ganha um semáforo com 5 permissões. A sexta chamada espera uma vaga em vez de ser recusada pelo serviço.",
+   "O contador de vendas do dia passa a ser atômico, porque é um número só e não precisa de trava.",
+   "Um pedido com caneca e prato trava os dois produtos. A equipe fixa a ordem pelo código do produto, para dois pedidos não ficarem esperando um pelo outro."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    46
   ]
+ },
+ "padrao": true,
+ "problema": "Uma loja tem a última unidade de uma caneca. Duas threads conferem o estoque, as duas veem 1 e as duas vendem. Um cliente paga por algo que não existe.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual proteção para cada ponto da loja",
+   "colunas": [
+    [
+     "Mutex",
+     [
+      "uma thread por vez",
+      "conferir e baixar o estoque",
+      "quem chega espera"
+     ]
+    ],
+    [
+     "Semáforo",
+     [
+      "até N threads",
+      "5 chamadas ao frete",
+      "a sexta espera vaga"
+     ]
+    ],
+    [
+     "Atômico",
+     [
+      "um valor só",
+      "contador de vendas",
+      "sem bloqueio"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "mutex": "protege o estoque de cada produto, deixando um pedido por vez conferir e dar baixa",
+  "semaf": "segura o excesso de chamadas ao frete, deixando passar só o número que o serviço aceita",
+  "atom": "soma as vendas do dia sem fazer nenhum pedido esperar por trava",
+  "c-dead": "o risco que aparece quando um pedido precisa de duas travas e outro as pega na ordem contrária"
+ },
+ "erros": [
+  "Travar só a baixa do estoque e deixar a conferência fora da trava.",
+  "Manter a trava de um produto presa enquanto espera a resposta lenta de um serviço externo.",
+  "Achar que passar nos testes prova que não há disputa: ela depende da ordem em que as threads rodam."
+ ],
+ "comecar": "Liste os dados que mais de uma thread altera. Para cada um, escreva o que precisa acontecer junto, sem ninguém no meio, e só então escolha a ferramenta.",
+ "desafio": {
+  "pergunta": "Para simplificar, alguém troca os mutex por produto por um mutex único para todo o estoque. No dia de promoção, os pedidos se acumulam. O que aconteceu e o que você faria?",
+  "resposta": "Pedidos de produtos diferentes passaram a esperar uns pelos outros. Volte à trava por produto e, nos pedidos com dois itens, pegue as travas sempre na ordem do código."
  }
 }

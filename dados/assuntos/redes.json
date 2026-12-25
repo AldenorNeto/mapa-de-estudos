@@ -6,15 +6,134 @@
  "lugar": "É uma área da computação, a que trata da comunicação entre máquinas.",
  "patente": 7,
  "motivo": "Latência e queda de conexão explicam muitos problemas de sistemas distribuídos.",
- "frase": "Como computadores trocam dados entre si.",
+ "frase": "Rede é o que liga computadores, com regras chamadas protocolos para abrir conexão, dividir mensagens e confirmar a entrega.",
  "explicacao": [
-  "Uma rede liga computadores e define regras para eles trocarem dados. Os protocolos dizem como abrir uma conexão, dividir a mensagem e confirmar a entrega.",
-  "Nas suas anotações, a parte presente é a dos componentes que ficam no caminho, como proxies, balanceadores e gateways."
+  "A distância cobra por ida e volta. Quantas delas o pedido precisa pesa tanto quanto o tamanho dos dados, e por isso reaproveitar a conexão ajuda muito.",
+  "O TCP garante que os dados chegam em ordem. O HTTP, que leva o pedido do cardápio, anda sobre ele nas versões 1.1 e 2. No HTTP/3, o QUIC junta transporte e criptografia numa ida e volta só.",
+  "Entre o celular e o servidor há intermediários, como o balanceador, que distribui pedidos. Eles protegem e repartem a carga, mas cada um é mais um lugar onde algo pode falhar ou atrasar.",
+  "Para decidir onde mexer, separe o tempo de rede do tempo do servidor."
  ],
- "exemplo": "Um pedido a um site atravessa vários equipamentos antes de chegar ao servidor.",
+ "exemplo": {
+  "cena": "Um celular pede o cardápio. Cada ida e volta até o restaurante leva 100 milissegundos, e o servidor gasta 50 para montar a resposta. O endereço já é conhecido. Números inventados para o exemplo.",
+  "passos": [
+   "O celular abre a conexão TCP, o que custa uma ida e volta.",
+   "Combina a criptografia com TLS 1.3, mais uma ida e volta.",
+   "Faz o pedido. No meio do caminho, um balanceador escolhe um dos dois servidores. A resposta chega após outra ida e volta mais os 50 do servidor.",
+   "No total são 350 milissegundos. Um segundo pedido na mesma conexão leva 150, porque não repete a abertura."
+  ]
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "O cardápio de um restaurante abre na hora no computador da cozinha e demora no celular do cliente. O servidor é o mesmo, então vale medir quanto do tempo está no caminho até o celular.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho do pedido do cardápio",
+   "nos": [
+    [
+     "cel",
+     "pessoa",
+     "Celular",
+     "Pede o cardápio e espera a resposta."
+    ],
+    [
+     "lb",
+     "passo",
+     "Balanceador",
+     "Recebe a conexão do celular e escolhe um servidor."
+    ],
+    [
+     "a",
+     "passo",
+     "Servidor A",
+     "Monta o cardápio."
+    ],
+    [
+     "b",
+     "passo",
+     "Servidor B",
+     "Cópia que divide a carga."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cel"
+    ],
+    [
+     "lb"
+    ],
+    [
+     "a",
+     "b"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cel",
+     "lb",
+     "Abre a conexão e pede o cardápio."
+    ],
+    [
+     "lb",
+     "a",
+     "Encaminha o pedido ao servidor A."
+    ],
+    [
+     "a",
+     "lb",
+     "Devolve o cardápio."
+    ],
+    [
+     "lb",
+     "cel",
+     "Entrega a resposta ao celular."
+    ],
+    [
+     "lb",
+     "b",
+     "Manda o próximo pedido ao servidor B."
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Tempo do cardápio em cada situação",
+   "unidade": " ms",
+   "max": 350,
+   "itens": [
+    [
+     "Nova, TCP e TLS 1.3",
+     350
+    ],
+    [
+     "Nova, QUIC",
+     250
+    ],
+    [
+     "Reaproveitada",
+     150
+    ]
+   ],
+   "nota": "Números inventados. 100 mais 100 mais 100 mais 50 dá 350; no QUIC, 100 mais 100 mais 50; reaproveitada, 100 mais 50."
+  }
+ ],
+ "partes": {
+  "w-entrada": "o que fica no caminho e decide para onde vai cada pedido, como o balanceador do cardápio",
+  "i-tcp": "a conexão que o celular abre primeiro, e que leva os dados em ordem",
+  "i-http": "a forma do pedido e da resposta, e o que permite várias ao mesmo tempo na conexão"
+ },
+ "erros": [
+  "Culpar o programa pela demora sem medir quanto é rede.",
+  "Abrir uma conexão nova para cada pedido pequeno.",
+  "Achar que mais banda resolve uma espera feita de muitas idas e voltas."
+ ],
+ "comecar": "Nas ferramentas de desenvolvedor do navegador, abra a aba de rede e veja num pedido lento quanto é conexão, quanto é espera e quanto é download.",
+ "desafio": {
+  "pergunta": "O servidor agora leva 2000 milissegundos para montar o cardápio, na mesma rede. A equipe quer migrar para HTTP/3 para acelerar. Vale começar por aí?",
+  "resposta": "Não. Numa conexão nova, o total cairia só de 2300 para 2200 milissegundos. O tempo está no servidor: descubra por que ele demora antes de mexer no protocolo."
  }
 }

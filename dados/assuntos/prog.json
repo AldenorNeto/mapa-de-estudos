@@ -6,15 +6,67 @@
  "lugar": "É a atividade central da computação: transformar uma ideia em instruções.",
  "patente": 7,
  "motivo": "Escrever código perde peso para a IA, mas entender o que o programa faz continua necessário para revisar.",
- "frase": "Como escrever programas e usar bem os recursos da máquina.",
+ "frase": "Programação é descrever para a máquina o que fazer, usando bem o processador, a memória e o tempo que ela tem.",
  "explicacao": [
-  "Programar é descrever para a máquina o que fazer. Além da linguagem, existem técnicas que valem para qualquer uma: lidar com tarefas simultâneas, reaproveitar resultados e decidir quanto tempo um objeto vive.",
-  "Aqui ficam as técnicas de código. As decisões sobre equipe, entrega e qualidade ficam em Engenharia de software."
+  "A linguagem diz como escrever, mas não decide o que é repetido, o que roda junto e o que é compartilhado. Essas escolhas valem em Java, Python ou JavaScript.",
+  "Começar pela medição evita trabalho perdido. No álbum, guardar o resultado pronto, que é o cache, resolveu o que trocar de linguagem talvez não resolvesse.",
+  "Depois vêm os cuidados de quem atende várias pessoas: coordenar o que é alterado ao mesmo tempo e decidir quantas cópias de cada objeto existem. Quanto mais gente divide um objeto, maior o risco.",
+  "A GPU entra só quando a mesma operação se repete sobre muitos dados. As decisões sobre equipe, entrega e qualidade ficam em Engenharia de software."
  ],
- "exemplo": "Guardar um resultado já calculado é uma técnica que funciona em Java, Python ou JavaScript.",
+ "exemplo": {
+  "cena": "Ao abrir um álbum, o app busca a lista de fotos no banco, gera as miniaturas e desenha a tela. A medição mostra 400, 1800 e 200 milissegundos. Números inventados para o exemplo.",
+  "passos": [
+   "O time mede antes de mexer e vê que gerar miniaturas é a maior parte do tempo.",
+   "Cada miniatura passa a ser gerada uma vez e guardada. Ler as prontas leva 100 milissegundos, e o álbum abre em 700.",
+   "Duas pessoas enviam fotos juntas, e o programa precisa garantir que uma não sobrescreva a lista da outra.",
+   "O gerador guardava a foto atual num objeto único do app inteiro. Passa a haver um objeto por pedido.",
+   "Um filtro novo faz a mesma conta em milhões de pontos da imagem, e o time avalia levá-lo para a GPU."
+  ]
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "Um app de álbum de fotos faz tudo certo, mas leva 2,4 segundos para abrir um álbum. O time pensa em trocar de linguagem sem saber onde o tempo é gasto.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde vai o tempo ao abrir um álbum",
+   "unidade": " ms",
+   "max": 2400,
+   "itens": [
+    [
+     "Buscar a lista",
+     400
+    ],
+    [
+     "Gerar miniaturas",
+     1800
+    ],
+    [
+     "Desenhar a tela",
+     200
+    ]
+   ],
+   "nota": "Números inventados. 400 mais 1800 mais 200 dá 2400 ms. Com as miniaturas prontas, 400 mais 100 mais 200 dá 700 ms."
+  }
+ ],
+ "partes": {
+  "cod": "cuida do que dá errado quando vários pedidos mexem no mesmo dado, como a lista do álbum",
+  "gpgpu": "leva para a placa de vídeo as contas repetidas em grande volume, como o filtro de imagem",
+  "w-cache": "evita refazer o que já foi calculado, como as miniaturas guardadas",
+  "escopo": "decide se um objeto é um por app, um por pedido ou um por uso, e com isso quem o divide"
+ },
+ "erros": [
+  "Otimizar antes de medir e gastar dias na parte que quase não pesa.",
+  "Guardar um resultado sem decidir quando ele deixa de valer.",
+  "Guardar dados de um pedido em um objeto compartilhado por todos."
+ ],
+ "comecar": "Escolha uma operação lenta do seu programa, meça o tempo de cada etapa e ataque primeiro a maior.",
+ "desafio": {
+  "pergunta": "Com as miniaturas guardadas, uma pessoa gira uma foto e o álbum continua mostrando a miniatura antiga. O time propõe desligar o cache. O que você faria?",
+  "resposta": "Manter o cache e invalidar a miniatura quando a foto muda, apagando ou gerando de novo ao salvar. Desligar traria de volta os 2,4 segundos."
  }
 }
