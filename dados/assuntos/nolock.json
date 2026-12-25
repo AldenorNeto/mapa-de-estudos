@@ -5,13 +5,50 @@
  "ordem": 1,
  "lugar": "NOLOCK é a forma do SQL Server de pedir READ UNCOMMITTED, por isso fica sob isolamento como o nível mais fraco.",
  "patente": 3,
- "motivo": "Basta saber que pode ler dado errado e evitar.",
- "frase": "Aceita leituras sujas, como o NOLOCK do SQL Server.",
+ "motivo": "A decisão é simples, mas o erro é silencioso: a consulta devolve um número que pode ser desfeito, e ninguém avisa.",
+ "frase": "Nível que lê também dados ainda não confirmados por outra transação, como o NOLOCK do SQL Server.",
  "explicacao": [
-  "READ UNCOMMITTED é o nível mais fraco. A transação lê inclusive dados que outras ainda não confirmaram, então dirty reads, non-repeatable reads e phantom reads podem acontecer. Ele existe para casos em que a consistência da leitura pode ser sacrificada em troca de menos bloqueio.",
-  "No SQL Server, WITH (NOLOCK) é a forma de pedir esse comportamento para uma leitura específica. Ele não é um SELECT mais rápido em geral, e sim uma decisão de consistência. A consequência prática é que o resultado pode mostrar um estado que depois será desfeito. O PostgreSQL aceita a sintaxe, mas trata READ UNCOMMITTED como READ COMMITTED."
+  "READ UNCOMMITTED é o nível mais fraco. A transação lê até dados que outras ainda não confirmaram, o que permite dirty reads (ler algo que depois é desfeito), non-repeatable reads e phantom reads. Ele existe para casos em que a consistência da leitura pode ser sacrificada em troca de menos bloqueio.",
+  "No SQL Server, WITH (NOLOCK) pede esse comportamento para uma leitura específica. Não é um atalho de desempenho, e sim uma decisão de consistência. O resultado pode mostrar um estado que depois será desfeito. No PostgreSQL, READ UNCOMMITTED é aceito, mas funciona como READ COMMITTED, e não existe WITH (NOLOCK)."
  ],
- "exemplo": "Uma consulta SELECT status FROM Orders WITH (NOLOCK) pode mostrar um pedido como Paid mesmo que a transação que o marcou faça ROLLBACK.",
+ "exemplo": "No SQL Server, a consulta SELECT status FROM Orders WITH (NOLOCK) pode mostrar um pedido como Paid mesmo que a transação que o marcou faça ROLLBACK.",
+ "erros": [
+  "Usar NOLOCK como atalho de desempenho. Ele troca consistência por menos bloqueio, e a lentidão pode ter outra causa.",
+  "Achar que o mesmo hint funciona no PostgreSQL. Lá não existe WITH (NOLOCK), e READ UNCOMMITTED se comporta como READ COMMITTED."
+ ],
+ "desafio": {
+  "pergunta": "Um painel de pedidos do dia precisa só de uma estimativa e não pode travar o caixa. Vale usar WITH (NOLOCK) na consulta de Orders?",
+  "resposta": "Pode valer, se o número é só estimativa, mas o painel pode mostrar um pedido que depois sofre ROLLBACK. Para cobrança ou fechamento, não use."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O pagamento que nunca existiu",
+   "passos": [
+    [
+     "passo",
+     "T1 marca o pedido como Paid",
+     "ainda não confirmou"
+    ],
+    [
+     "dado",
+     "T2 lê com NOLOCK",
+     "vê Paid"
+    ],
+    [
+     "passo",
+     "T1 faz ROLLBACK",
+     "o Paid some do banco"
+    ],
+    [
+     "fim",
+     "T2 já usou o Paid",
+     "decidiu com um dado desfeito"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,149 @@
  "lugar": "É a área da computação que cuida de guardar e consultar informação.",
  "patente": 8,
  "motivo": "Quase todo sistema depende do banco, e os erros ali são difíceis de desfazer.",
- "frase": "Como guardar, organizar e consultar informação sem perder a correção.",
+ "padrao": true,
+ "frase": "Banco de dados é o programa que guarda informação, permite consultá-la e mantém os dados corretos mesmo com muita gente usando ao mesmo tempo.",
+ "problema": "Um site vende um par de tênis e grava o pedido, mas o estoque não baixa e o painel continua mostrando a peça como disponível. Cada parte fez o seu trabalho, mas ninguém garantiu que a mudança chegasse inteira a todas elas.",
  "explicacao": [
-  "Um banco de dados guarda informação e permite consultá-la, mesmo com muitas pessoas usando ao mesmo tempo. As perguntas principais são em que forma guardar, como manter os dados corretos quando operações se misturam e como consultar volumes grandes.",
-  "Escolher um banco exige pensar no modelo de dados, no motor de armazenamento e na carga de trabalho. Um banco para pedidos e pagamentos é bem diferente de um banco para relatórios."
+  "A história mostra três decisões. O pedido precisa entrar inteiro ou não entrar, e isso é o papel da transação. O painel precisa de números sem travar a compra, então lê de um repositório analítico separado. E o banco que guarda o pedido precisa ser escolhido pela carga que recebe.",
+  "Cada uma dessas decisões vira um assunto dentro desta página. O armazenamento decide como os dados são gravados e lidos. Quando os dados ficam em máquinas diferentes, juntá-los custa rede e tempo. A governança diz quem pode ler cada dado, e a migração diz como mudar a estrutura sem parar o sistema.",
+  "Por isso a ordem importa. Primeiro se decide o que é guardado e como. Depois se decide como as operações se misturam. Só então vale pensar em consultar volumes grandes e em mudar a estrutura com o sistema no ar."
  ],
- "exemplo": "Um pedido de compra grava dados em um banco, enfileira um evento para o setor de estoque e precisa aparecer em um painel de acompanhamento.",
+ "exemplo": {
+  "cena": "Um pedido de compra grava dados em um banco, enfileira um evento para o setor de estoque e aparece em um painel de acompanhamento. Caso inventado para ilustrar.",
+  "passos": [
+   "A gravação do pedido acontece em uma transação: ou entra inteiro, ou não entra nada.",
+   "O evento vai para o estoque, que baixa as peças depois que o pedido foi confirmado.",
+   "Uma cópia dos dados vai para o repositório analítico, longe da operação de venda.",
+   "O painel lê dessa cópia e mostra o acompanhamento sem pesar no banco de pedidos."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem fala com quem num pedido",
+   "nos": [
+    [
+     "loja",
+     "passo",
+     "Sistema de pedidos",
+     "Recebe o pedido e confirma a compra."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco de pedidos",
+     "Grava o pedido inteiro ou não grava nada."
+    ],
+    [
+     "fila",
+     "passo",
+     "Fila de eventos",
+     "Avisa o estoque sem travar a compra."
+    ],
+    [
+     "repo",
+     "dado",
+     "Repositório analítico",
+     "Recebe uma cópia para a análise."
+    ],
+    [
+     "estoque",
+     "passo",
+     "Estoque",
+     "Baixa as peças vendidas."
+    ],
+    [
+     "painel",
+     "fim",
+     "Painel",
+     "Mostra o acompanhamento."
+    ]
+   ],
+   "fileiras": [
+    [
+     "loja"
+    ],
+    [
+     "banco",
+     "fila"
+    ],
+    [
+     "repo",
+     "estoque"
+    ],
+    [
+     "painel"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "loja",
+     "banco",
+     "Grava o pedido em uma transação."
+    ],
+    [
+     "banco",
+     "fila",
+     "Registra o evento do pedido."
+    ],
+    [
+     "fila",
+     "estoque",
+     "Entrega o evento ao estoque."
+    ],
+    [
+     "banco",
+     "repo",
+     "Envia uma cópia para a análise."
+    ],
+    [
+     "repo",
+     "painel",
+     "Alimenta o acompanhamento."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Por que um banco não serve para tudo",
+   "colunas": [
+    [
+     "Pedidos e pagamentos",
+     [
+      "muitas operações pequenas",
+      "cada mudança confirmada na hora"
+     ]
+    ],
+    [
+     "Relatórios",
+     [
+      "poucas consultas grandes",
+      "lê milhões de linhas para somar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "guardar": "como os dados são gravados em disco e em que forma ficam organizados",
+  "trans": "o que garante que o pedido entra inteiro ou não entra, mesmo com falha no meio",
+  "joins": "o custo de juntar dados que estão em máquinas diferentes",
+  "olap": "o padrão de uso que decide se o banco serve à operação ou à análise",
+  "analise": "o lugar separado onde a análise lê sem pesar na operação",
+  "s-gov": "quem pode ver cada dado e por quanto tempo ele fica guardado",
+  "d-migra": "como mudar a estrutura de um banco em uso sem parar o sistema"
+ },
+ "erros": [
+  "Usar o mesmo banco para a operação e para relatórios pesados, e travar as vendas na hora de pico.",
+  "Escolher o banco pela moda, sem olhar o padrão de uso.",
+  "Mudar a estrutura de uma vez, com a versão antiga do sistema ainda lendo as tabelas."
+ ],
+ "comecar": "Antes de escolher um banco, escreva a carga: quantas operações pequenas por segundo, quantas consultas grandes por dia e que tipo de dado entra. Sem isso, a escolha vira preferência.",
+ "desafio": {
+  "pergunta": "Na promoção, a loja recebe dez vezes mais pedidos, e o gerente quer o painel com números do último segundo. Ele pede para ler direto do banco de pedidos. Você aceita?",
+  "resposta": "Não de imediato. A consulta do painel lê muitas linhas e disputaria o banco com as vendas no pior momento. Mantenha a cópia e pergunte que atraso ele aceita. Se um minuto serve, basta atualizar a cópia a cada minuto."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

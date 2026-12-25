@@ -6,17 +6,69 @@
  "lugar": "Anomalias são o motivo de existirem níveis de isolamento, por isso ficam sob transações, como a lista de erros que o isolamento tenta evitar.",
  "patente": 8,
  "motivo": "Reconhecer a anomalia é o que permite achar um defeito que só aparece com muita gente usando.",
- "frase": "Erros observáveis quando transações se misturam no tempo.",
+ "frase": "Erros que aparecem quando duas transações rodam ao mesmo tempo e se atrapalham.",
  "explicacao": [
-  "Anomalias são os problemas concretos que aparecem quando duas transações rodam ao mesmo tempo sem isolamento suficiente. Elas se dividem em anomalias de leitura, em que uma transação enxerga dados alterados por outra, e anomalias de escrita, em que atualizações se atropelam ou se contradizem.",
-  "Eliminar as anomalias de leitura não basta. Uma transação pode ler apenas dados confirmados e mesmo assim decidir errado, como no caso de write skew, em que duas decisões corretas isoladamente quebram uma regra global. Por isso a classificação separa o que é lido do que é escrito."
+  "Anomalias são os problemas que aparecem quando duas transações rodam ao mesmo tempo sem isolamento suficiente. Elas se dividem em anomalias de leitura, em que uma transação enxerga dados alterados por outra, e anomalias de escrita, em que atualizações se atropelam. O caso do preço é de escrita: B gravou com base em uma leitura antiga e apagou a alteração de A.",
+  "Na leitura estão três casos. O dirty read é ler dado não confirmado. O non-repeatable read é a mesma linha mudar entre duas leituras. O phantom read é a mesma consulta devolver linhas novas. Na escrita estão o lost update (uma gravação sobrescreve outra sem ser vista) e o write skew (escritas em linhas diferentes quebram uma regra global).",
+  "Eliminar as anomalias de leitura não basta. Uma transação pode ler apenas dados confirmados e mesmo assim decidir errado, como no write skew, em que duas decisões corretas isoladamente quebram uma regra global. Por isso a classificação separa o que é lido do que é escrito."
  ],
- "exemplo": "Dois caixas leem o mesmo saldo de 100, cada um grava um novo valor, e um dos ajustes desaparece sem erro.",
+ "exemplo": {
+  "cena": "Dois funcionários de uma loja alteram o preço de uma sandália ao mesmo tempo. O preço atual é 80. Números inventados para o exemplo.",
+  "passos": [
+   "Funcionário A lê o preço: 80.",
+   "Funcionário B também lê o preço: 80.",
+   "A grava 90 e confirma.",
+   "B grava 75, calculado sobre o 80 que leu, e confirma. O 90 de A some sem erro."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ],
   "exemploDaIA": true
- }
+ },
+ "problema": "Um cadastro de preços passa em todos os testes, mas uma alteração feita no mesmo minuto por outra pessoa some. Nenhuma tela mostra erro, então ninguém percebe.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como uma alteração some",
+   "passos": [
+    [
+     "passo",
+     "A lê 80",
+     "preço atual"
+    ],
+    [
+     "passo",
+     "B lê 80",
+     "a mesma leitura"
+    ],
+    [
+     "passo",
+     "A grava 90",
+     "confirmado"
+    ],
+    [
+     "fim",
+     "Preço fica 75",
+     "o 90 some sem erro"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "leitura": "o grupo de erros em que a transação enxerga dado que muda ou que ainda não foi confirmado",
+  "escrita": "o grupo de erros em que gravações se atropelam ou quebram uma regra, mesmo com leituras limpas"
+ },
+ "erros": [
+  "Achar que só existe anomalia de leitura. O lost update e o write skew são de escrita e passam sem erro visível.",
+  "Achar que ler só dado confirmado garante decisão certa. O write skew mostra que não garante."
+ ],
+ "comecar": "Para cada transação do sistema, pergunte se ela lê antes de gravar e se outra transação pode mudar o que ela leu.",
+ "desafio": {
+  "pergunta": "E se o código não lesse o preço e gravasse direto preço = preço + 10 numa só instrução? A perda ainda acontece?",
+  "resposta": "Em geral não, porque o banco soma sobre o valor atual, sem usar um valor lido antes. Se o código lê 80, calcula e só depois grava, a perda volta."
+ },
+ "padrao": true
 }

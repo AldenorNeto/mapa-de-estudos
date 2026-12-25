@@ -13,6 +13,25 @@
   "Por isso a divisão afeta a latência. Cada salto entre duas partes separadas custa uma viagem pela rede. Partes demais para uma única ação deixam a resposta lenta, mesmo que cada parte seja rápida sozinha."
  ],
  "exemplo": "Um botão de comprar faz quatro chamadas em sequência: estoque, preço, imposto e pagamento. Cada chamada leva 80 milissegundos, então juntas levam 320 milissegundos. Se as duas primeiras forem em paralelo, e as outras duas também, o tempo cai para cerca de 160. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tempo de resposta do botão de comprar",
+   "unidade": " ms",
+   "max": 400,
+   "itens": [
+    [
+     "Quatro chamadas em sequência",
+     320
+    ],
+    [
+     "Duas rodadas de duas",
+     160
+    ]
+   ],
+   "nota": "Números inventados. Cada chamada leva 80 ms: quatro seguidas dão 320; em duas rodadas de duas, 160."
+  }
+ ],
  "erros": [
   "Medir só a média e ignorar a pior espera, que é a que o cliente sente.",
   "Achar que o sistema é rápido porque cada parte é rápida sozinha."

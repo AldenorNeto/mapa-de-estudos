@@ -21,6 +21,33 @@
   "pergunta": "O agente da loja aprova trocas de até trinta reais sozinho. Um cliente pede uma troca de mil reais com um motivo que parece verdadeiro. Em qual faixa essa troca deve cair, e por quê?",
   "resposta": "Ela deve cair na faixa que pede aprovação de uma pessoa, porque o valor passa do limite. Parecer verdadeiro não muda a faixa: quem decide é a regra escrita."
  },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As três faixas do agente da loja",
+   "colunas": [
+    [
+     "Faz sozinho",
+     [
+      "troca de até trinta reais"
+     ]
+    ],
+    [
+     "Pede ao gerente",
+     [
+      "troca acima de trinta reais"
+     ]
+    ],
+    [
+     "Nunca faz",
+     [
+      "troca com garantia vencida",
+      "mesmo que o cliente insista"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": []

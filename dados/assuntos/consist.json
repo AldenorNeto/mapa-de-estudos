@@ -6,12 +6,95 @@
  "lugar": "É a propriedade que diz o que se pode ler quando existem várias cópias.",
  "patente": 8,
  "motivo": "Escolher o que pode ficar desatualizado é decisão de negócio e de arquitetura, não só de código.",
- "frase": "Que garantias réplicas e nós oferecem uns aos outros.",
+ "padrao": true,
+ "frase": "Consistência é a garantia que um sistema dá sobre o que uma leitura devolve quando o mesmo dado existe em várias cópias.",
+ "problema": "Um cliente faz um pedido pelo celular. O caixa marca o pedido como pronto. O cliente abre o app e vê 'na fila', porque a leitura veio de uma cópia que ainda não recebeu a mudança. Ninguém sabe se é erro ou atraso, e o cliente liga para a loja.",
  "explicacao": [
-  "Consistência descreve o que uma leitura pode devolver quando há várias cópias do dado. A forte faz toda leitura ver a última escrita confirmada. A eventual aceita divergência temporária, com convergência depois. Entre as duas existem níveis intermediários, como a causal.",
-  "O teorema CAP explica o limite. Quando a rede se divide, é preciso escolher entre consistência e disponibilidade. A forma de replicar, com líder e seguidores, multi-líder ou quorum, define qual garantia é possível."
+  "Consistência descreve o que uma leitura pode devolver quando há várias cópias do dado. Na consistência forte, toda leitura vê a última escrita confirmada. Na eventual, leituras podem ver valores antigos por um tempo, e todas as cópias convergem depois. Entre as duas há níveis intermediários, como a causal, que garante que o efeito não aparece antes da causa.",
+  "No pedido da padaria, a leitura aceitou a cópia atrasada. Isso é consistência eventual, e serve para uma tela de acompanhamento. Se a loja liberasse a retirada com base nesse status, o atraso já seria um erro de entrega.",
+  "O teorema CAP explica o limite: quando a rede se divide, é preciso escolher entre consistência e disponibilidade. A forma de replicar, com líder e seguidores, multi-líder ou quorum, define qual garantia é possível.",
+  "Quando a consistência forte custa caro, o desenho muda. A saga organiza operações longas entre serviços, com compensação em vez de rollback. O CRDT deixa réplicas convergirem sem coordenar, mas não garante sozinho regras como saldo não negativo."
  ],
- "exemplo": "Um saldo gravado em uma réplica pode aparecer desatualizado em outra por alguns segundos, o que é aceitável em uma consistência eventual.",
+ "exemplo": {
+  "cena": "Uma padaria tem um app de pedidos com duas cópias do status: a principal, onde o caixa marca o pedido como pronto, e uma réplica, que leva 3 segundos para atualizar. Números inventados para o exemplo.",
+  "passos": [
+   "Às 10h00 o caixa marca o pedido 42 como pronto na cópia principal.",
+   "A réplica recebe essa mudança 3 segundos depois.",
+   "Às 10h00 e 1 segundo o cliente abre o app. A leitura cai na réplica, que ainda mostra 'na fila'.",
+   "Às 10h00 e 3 segundos a réplica atualiza. Quem abrir o app depois vê 'pronto'."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O mesmo pedido, lido em dois momentos",
+   "passos": [
+    [
+     "passo",
+     "10h00m00: caixa marca pronto",
+     "grava na cópia principal"
+    ],
+    [
+     "dado",
+     "10h00m01: cliente lê a réplica",
+     "vê \"na fila\""
+    ],
+    [
+     "passo",
+     "10h00m03: réplica atualiza",
+     "a mudança chega"
+    ],
+    [
+     "fim",
+     "10h00m04: cliente lê de novo",
+     "vê \"pronto\""
+    ]
+   ],
+   "nota": "Tempos inventados. Entre 0 e 3 segundos, as duas cópias dizem coisas diferentes."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada leitura pode prometer",
+   "colunas": [
+    [
+     "Forte",
+     [
+      "toda leitura vê a última escrita confirmada",
+      "pode esperar outras cópias confirmarem"
+     ]
+    ],
+    [
+     "Causal",
+     [
+      "a causa aparece antes do efeito",
+      "não exige ordem global de todas as escritas"
+     ]
+    ],
+    [
+     "Eventual",
+     [
+      "cópias podem divergir por um tempo",
+      "convergem depois, sem prazo garantido"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "cap": "o limite que a rede dividida impõe: escolher consistência ou disponibilidade durante a falha",
+  "d-saga": "como manter coerência entre serviços quando não há um banco único para desfazer tudo",
+  "d-crdt": "como réplicas que aceitam mudanças em paralelo chegam ao mesmo valor sem esperar umas pelas outras"
+ },
+ "erros": [
+  "Achar que consistência é tudo ou nada. Há níveis, e cada um tem custo diferente.",
+  "Tratar atraso de réplica como bug quando, para aquele dado, é o comportamento combinado.",
+  "Escolher o nível pela ferramenta, sem perguntar o que o negócio aceita."
+ ],
+ "comecar": "Liste os dados do sistema e, para cada um, escreva o que acontece se a leitura vier de uma cópia atrasada por alguns segundos, e quem aceita esse risco.",
+ "desafio": {
+  "pergunta": "Na padaria, o app também libera a retirada quando o status é 'pronto'. Qual nível de consistência esse status precisa?",
+  "resposta": "Forte, ou ao menos uma leitura na cópia principal, porque liberar retirada com status antigo causa erro de entrega. Para a tela de acompanhamento, a eventual basta."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -13,6 +13,46 @@
   "Olhar só para um dos números engana. Uma chance baixa de um estrago enorme continua perigosa. Já uma chance alta de um estrago pequeno pode ser aceita e corrigida depois."
  ],
  "exemplo": "Um time vai mudar o envio de e-mails. A chance de falhar é baixa, mas, se falhar, os e-mails de cobrança somem para todos os clientes. O time faz a mudança primeiro para um grupo pequeno e só então amplia.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Chance e estrago juntos",
+   "linhas": [
+    "Chance baixa",
+    "Chance alta"
+   ],
+   "colunas": [
+    "Estrago pequeno",
+    "Estrago grande"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Mudar direto",
+      ""
+     ],
+     [
+      "certo",
+      "Mudar em partes",
+      "o caso dos e-mails de cobrança"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Mudar e corrigir depois",
+      "o erro sai barato"
+     ],
+     [
+      "erro",
+      "Não mudar assim",
+      "reduza a chance ou o estrago antes"
+     ]
+    ]
+   ]
+  }
+ ],
  "erros": [
   "Decidir só pela chance, sem olhar o tamanho do estrago.",
   "Confundir um erro frequente com um erro grave."

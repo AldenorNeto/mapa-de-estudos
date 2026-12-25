@@ -14,15 +14,82 @@
  ],
  "exemplo": "Um serviço recebe uma nota fiscal em PDF de 15 MB. Ele grava o PDF no armazenamento e envia à fila uma mensagem com o identificador NF-4471. O consumidor busca o PDF por esse identificador e processa. Nome e número são inventados.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde fica o arquivo e onde fica a mensagem",
+   "nos": [
+    [
+     "produtor",
+     "passo",
+     "Produtor",
+     "Grava o PDF e envia o identificador."
+    ],
+    [
+     "armazenamento",
+     "dado",
+     "Armazenamento",
+     "Guarda o PDF até o fim do processamento."
+    ],
+    [
+     "fila",
+     "dado",
+     "Fila",
+     "Carrega só a referência, que é leve."
+    ],
+    [
+     "consumidor",
+     "passo",
+     "Consumidor",
+     "Busca o PDF e processa."
+    ]
+   ],
+   "fileiras": [
+    [
+     "produtor"
+    ],
+    [
+     "armazenamento",
+     "fila"
+    ],
+    [
+     "consumidor"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "produtor",
+     "armazenamento",
+     "Grava o PDF de 15 MB."
+    ],
+    [
+     "produtor",
+     "fila",
+     "Envia só o identificador NF-4471."
+    ],
+    [
+     "fila",
+     "consumidor",
+     "Entrega a mensagem leve."
+    ],
+    [
+     "armazenamento",
+     "consumidor",
+     "Entrega o PDF pedido pelo identificador NF-4471.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Mandar o arquivo inteiro na fila por comodidade. A fila passa a carregar o peso de cada cópia da mensagem.",
+  "Apagar o arquivo antes de o consumidor ler. A mensagem fica com um identificador que não aponta para nada."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    53
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Mandar o arquivo inteiro na fila por comodidade. A fila passa a carregar o peso de cada cópia da mensagem.",
-  "Apagar o arquivo antes de o consumidor ler. A mensagem fica com um identificador que não aponta para nada."
- ]
+ }
 }

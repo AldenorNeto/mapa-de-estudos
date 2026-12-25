@@ -6,10 +6,6 @@
  "lugar": "Fica em Bancos de dados porque é o modo de mudar a estrutura de um banco que já tem dados.",
  "patente": 6,
  "motivo": "Mudar a estrutura de um banco em uso numa única etapa pode parar o sistema ou perder dados, e é difícil de desfazer.",
- "origem": {
-  "tipo": "criado",
-  "issues": []
- },
  "frase": "Migração de banco compatível é mudar a estrutura de um banco em uso em etapas, para que a versão antiga e a nova do sistema funcionem juntas.",
  "explicacao": [
   "Mudar um banco em uso de uma vez só é arriscado. Enquanto a mudança acontece, a versão antiga do sistema continua rodando e lendo as mesmas tabelas. Se a troca quebrar essa leitura, o sistema para.",
@@ -22,5 +18,42 @@
   "Preencher dados antigos sem testar e descobrir o erro só depois da remoção.",
   "Tratar a migração como um script simples, sem plano para voltar atrás."
  ],
- "padrao": true
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Separar o nome sem parar o sistema",
+   "passos": [
+    [
+     "passo",
+     "Cria as colunas novas",
+     "a versão antiga nem percebe"
+    ],
+    [
+     "passo",
+     "Grava nos dois formatos",
+     "as duas versões funcionam"
+    ],
+    [
+     "passo",
+     "Copia os dados antigos",
+     "nome vira nome e sobrenome"
+    ],
+    [
+     "decisao",
+     "Alguém ainda lê a antiga?",
+     "se sim, espera"
+    ],
+    [
+     "fim",
+     "Apaga a coluna antiga",
+     "só este passo não volta fácil"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
 }

@@ -13,6 +13,28 @@
   "A arquitetura decide quanto dos dois custos é fixo. Um sistema que mantém tudo ligado paga pelo pico o ano inteiro. Um que cresce e encolhe paga pelo que usa, mas exige mais cuidado para escalar."
  ],
  "exemplo": "Uma equipe mantém oito servidores o ano inteiro para suportar dois dias de pico. Nos outros 363 dias, seis ficam quase parados. Desligar os ociosos nos dias calmos reduz a conta, se o sistema puder voltar a crescer a tempo. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Manter ligado ou escalar conforme a demanda",
+   "colunas": [
+    [
+     "Manter tudo ligado",
+     [
+      "paga o pico o ano inteiro",
+      "pronto para o pico, sem atraso"
+     ]
+    ],
+    [
+     "Subir e descer",
+     [
+      "paga pelo que usa",
+      "leva cinco minutos para ligar mais"
+     ]
+    ]
+   ]
+  }
+ ],
  "erros": [
   "Olhar só o custo da máquina e esquecer o tráfego e o armazenamento, que crescem junto.",
   "Cortar cópias para economizar, o que sobe o risco de parar e pode custar mais no fim."

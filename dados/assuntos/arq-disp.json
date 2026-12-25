@@ -13,6 +13,25 @@
   "Para atingir uma meta alta, o sistema precisa cair sem derrubar tudo. Isso pede cópias em lugares diferentes e uma forma de passar o trabalho para a cópia que sobrou. A meta só vale se o time souber como ela é medida."
  ],
  "exemplo": "Um sistema de pagamentos promete 99,9 por cento no mês, o que permite 43 minutos de parada em 30 dias. Uma falha de 50 minutos numa madrugada de sábado já estoura a meta, mesmo sem ninguém ter reclamado. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Parada permitida em 30 dias",
+   "unidade": " min",
+   "max": 500,
+   "itens": [
+    [
+     "99,9 por cento",
+     43.2
+    ],
+    [
+     "99 por cento",
+     432
+    ]
+   ],
+   "nota": "Conta: 30 dias têm 43 200 minutos. Com 0,1 por cento são 43,2 minutos. Com 1 por cento são 432."
+  }
+ ],
  "erros": [
   "Prometer uma porcentagem sem contar o tempo de parada que ela permite.",
   "Achar que ter cópias garante disponibilidade, sem testar a troca quando uma delas cai."

@@ -6,12 +6,45 @@
  "lugar": "É o teorema que mostra o limite da consistência quando a rede falha.",
  "patente": 6,
  "motivo": "Ensina a escolha feita quando a rede falha. É conceito para decidir, não algo de uso diário.",
- "frase": "Em uma partição de rede, escolher consistência ou disponibilidade.",
+ "padrao": true,
+ "frase": "CAP diz do que um sistema distribuído precisa abrir mão quando a rede se divide: consistência ou disponibilidade.",
  "explicacao": [
-  "O teorema CAP afirma que um sistema distribuído, diante de uma partição de rede, precisa escolher entre consistência e disponibilidade. Consistência aqui significa que todos os nós veem o mesmo dado. Disponibilidade significa que todo nó responde. Tolerância a partição é a propriedade de continuar operando mesmo com a rede dividida.",
-  "Na prática a partição acontece, então a escolha real é entre responder com um dado possivelmente antigo ou recusar a resposta. Esse é um trade-off de política, que pode variar de operação para operação."
+  "Um sistema distribuído guarda cópias do dado em vários nós. Quando a rede se divide, um nó não sabe o que o outro recebeu, e precisa escolher uma resposta.",
+  "Escolher consistência é recusar a resposta quando não dá para garantir que ela está certa. Escolher disponibilidade é responder com o que se tem, mesmo desatualizado. Com a rede dividida, não dá para garantir as duas.",
+  "O P de tolerância a partição não entra na escolha, porque a rede pode falhar em qualquer sistema. Sem falha, dá para ter as duas. A escolha vale durante a partição."
  ],
- "exemplo": "Durante uma partição entre duas regiões, um banco pode recusar escritas para manter a consistência, ou aceitar escritas nas duas e reconciliar depois.",
+ "exemplo": "Um banco tem duas regiões, Norte e Sul, com cópias do saldo de 500 reais. A ligação cai. Um saque de 400 passa no Norte. Outro de 400 é pedido no Sul. Recusar mantém a conta certa. Aceitar deixa 800 reais de saques sobre 500 e exige acerto depois. Valores inventados.",
+ "erros": [
+  "Ler o CAP como regra de todo dia. Ele fala só do que acontece quando a rede falha.",
+  "Achar que disponibilidade é responder rápido. Aqui quer dizer que todo nó responde."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo banco, a rede caiu e o Sul recebe o segundo saque de 400 reais. Ele deve aceitar ou recusar?",
+  "resposta": "Recusar, para manter a consistência. Aceitar dá disponibilidade, mas deixa a conta negativa até o acerto."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O segundo saque de 400, com a rede dividida",
+   "colunas": [
+    [
+     "Recusar: consistência",
+     [
+      "a conta fica certa",
+      "o cliente do Sul sai sem dinheiro"
+     ]
+    ],
+    [
+     "Aceitar: disponibilidade",
+     [
+      "o cliente do Sul é atendido",
+      "faltam 300 reais para acertar depois"
+     ]
+    ]
+   ],
+   "nota": "Valores inventados. São 800 reais de saques sobre um saldo de 500: 800 − 500 = 300."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

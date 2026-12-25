@@ -13,6 +13,28 @@
   "Por isso a escalabilidade depende da divisão. Um pedido que guarda estado na memória de uma máquina só não se reparte sem cuidado. Antes de somar máquinas, é preciso saber se a carga pode ser dividida."
  ],
  "exemplo": "Uma loja tem um servidor que aguenta mil pedidos por hora. Na promoção chegam três mil. Somar servidores só ajuda se cada pedido puder cair em qualquer um deles, sem depender do que o outro guardou. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Um servidor grande ou três menores",
+   "colunas": [
+    [
+     "Um servidor maior",
+     [
+      "custa o dobro",
+      "tem teto: não passa do que a máquina aguenta"
+     ]
+    ],
+    [
+     "Três menores",
+     [
+      "dividem os pedidos",
+      "exigem que a carga possa ser repartida"
+     ]
+    ]
+   ]
+  }
+ ],
  "erros": [
   "Achar que basta ligar mais máquinas para escalar qualquer sistema.",
   "Esquecer o banco de dados, que costuma ser o limite que a soma de servidores não resolve."

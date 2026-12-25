@@ -24,5 +24,46 @@
  "erros": [
   "Achar que repeatable read impede qualquer mudança: ele protege o que foi lido, não o que a consulta ainda vai encontrar.",
   "Esperar o mesmo comportamento em todos os bancos. O nome é igual, mas a garantia muda."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que o repeatable read deixa passar",
+   "linhas": [
+    "Non-repeatable read",
+    "Phantom read"
+   ],
+   "colunas": [
+    "Padrão clássico",
+    "PostgreSQL"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Impedida",
+      "o que foi lido volta igual"
+     ],
+     [
+      "certo",
+      "Impedida",
+      "snapshot da transação"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Pode aparecer",
+      "só o serializable impede"
+     ],
+     [
+      "certo",
+      "Não aparece",
+      "nas leituras comuns"
+     ]
+    ]
+   ],
+   "nota": "Cobre só leituras comuns, não gravações."
+  }
  ]
 }

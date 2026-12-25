@@ -6,12 +6,115 @@
  "lugar": "É a forma indireta de comunicação: quem envia não espera quem recebe.",
  "patente": 8,
  "motivo": "Sustenta trabalho em segundo plano e agentes longos, e concentra decisões que mudam a confiabilidade.",
- "frase": "Enviar trabalho ou eventos entre serviços por filas e logs.",
+ "padrao": true,
+ "frase": "Mensageria é trocar mensagens entre serviços por um broker, sem que quem envia espere quem recebe.",
+ "problema": "Uma loja online confirma o pedido e chama o serviço de estoque direto, esperando a resposta. Naquele minuto o estoque está lento, então a confirmação trava. Se o serviço de e-mail cair, a venda também não deveria falhar por causa disso.",
  "explicacao": [
-  "Mensageria é a troca de mensagens assíncronas entre produtores e consumidores, por meio de um broker. Ela desacopla no tempo: o produtor publica e segue, sem esperar o consumidor responder. Isso reduz a dependência temporal entre serviços, mas não elimina a dependência de contrato.",
-  "Três decisões aparecem aqui. O broker escolhe entre fila, que entrega e remove, e log, que retém e permite replay. Entrega trata das garantias at-most-once, at-least-once e exactly-once. Workers tratam de como os consumidores escalam, drenam e protegem o banco. Entender essas três camadas evita escolher ferramenta só pela velocidade anunciada."
+  "Mensageria é a troca assíncrona de mensagens entre produtores e consumidores, por um broker. O produtor publica e segue. Ele não espera o consumidor responder, então a lentidão de um serviço não atrasa o outro. Isso reduz a dependência de tempo, mas não a de contrato: o formato da mensagem ainda precisa ser combinado.",
+  "No pedido 318, a loja não precisa saber quem vai ler o evento, nem quando. Por isso o estoque lento não trava a confirmação, e a falha do e-mail não desfaz a venda. A figura mostra o caminho: um produtor, um broker e três consumidores.",
+  "Três decisões aparecem aqui. O broker escolhe entre fila, que entrega e remove, e log, que retém e permite releitura. A entrega define se uma mensagem pode se perder ou se repetir. Os workers definem quantos consumidores rodam e quanto cada um processa. Escolher a ferramenta só pela velocidade anunciada deixa essas três decisões de fora.",
+  "Na prática, a escolha costuma ser entrega pelo menos uma vez, com consumidor idempotente. Perder um pedido costuma ser pior do que processá-lo duas vezes, desde que o efeito não se repita."
  ],
- "exemplo": "Um pedido confirmado publica um evento que o estoque, o faturamento e o envio de e-mail consomem, cada um no seu ritmo.",
+ "exemplo": {
+  "cena": "Uma loja online confirma o pedido 318. Em vez de chamar cada serviço e esperar, ela publica um evento no broker, e três serviços o consomem cada um no seu ritmo. Números inventados para o exemplo.",
+  "passos": [
+   "A loja confirma o pedido 318 e publica o evento no broker.",
+   "O broker guarda o evento até os três serviços lerem.",
+   "O estoque baixa as peças em 2 segundos.",
+   "O e-mail sai em 1 segundo, enquanto a cobrança leva 30 segundos.",
+   "Se o e-mail cair, o evento fica guardado e é lido de novo depois."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem recebe o pedido confirmado",
+   "nos": [
+    [
+     "loja",
+     "passo",
+     "Loja",
+     "Confirma o pedido 318 e publica o evento."
+    ],
+    [
+     "broker",
+     "dado",
+     "Broker",
+     "Guarda o evento até ser lido."
+    ],
+    [
+     "estoque",
+     "passo",
+     "Estoque",
+     "Baixa as peças vendidas."
+    ],
+    [
+     "cobranca",
+     "passo",
+     "Cobrança",
+     "Cobra o cartão usado no pedido."
+    ],
+    [
+     "email",
+     "passo",
+     "E-mail",
+     "Avisa o cliente."
+    ]
+   ],
+   "fileiras": [
+    [
+     "loja"
+    ],
+    [
+     "broker"
+    ],
+    [
+     "estoque",
+     "cobranca",
+     "email"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "loja",
+     "broker",
+     "Publica o evento do pedido 318."
+    ],
+    [
+     "broker",
+     "estoque",
+     "Entrega o evento."
+    ],
+    [
+     "broker",
+     "cobranca",
+     "Entrega o evento."
+    ],
+    [
+     "broker",
+     "email",
+     "Entrega o evento."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "broker": "o componente que recebe o evento e o guarda até o consumidor ler, como fila ou log",
+  "entrega": "a regra que decide se uma mensagem pode se perder ou se repetir",
+  "workers": "os consumidores que processam o trabalho e decidem a capacidade do sistema",
+  "d-claim": "como mandar só uma referência ao dado pesado, e deixar o conteúdo fora da fila",
+  "d-stream": "como calcular resultados sobre um fluxo de eventos que não para de chegar"
+ },
+ "erros": [
+  "Achar que a mensagem entregue já é trabalho feito. Entregar não é processar.",
+  "Chamar o serviço de estoque direto para evitar fila. Isso volta a prender a confirmação na lentidão dele.",
+  "Escolher a ferramenta só pela velocidade anunciada, sem pensar em releitura e duplicatas."
+ ],
+ "comecar": "Liste cada evento que o sistema publica e quem o consome. Para cada par, decida se o consumidor é idempotente e o que acontece se a mensagem chegar duas vezes.",
+ "desafio": {
+  "pergunta": "No pedido 318, o e-mail sai duas vezes porque o consumidor recebe o evento de novo depois de uma queda. O que muda para evitar isso?",
+  "resposta": "O consumidor precisa ser idempotente: guardar o número do pedido já processado e ignorar a repetição. Trocar a ferramenta não resolve, porque a entrega continua pelo menos uma vez."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

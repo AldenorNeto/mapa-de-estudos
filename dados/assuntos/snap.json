@@ -6,12 +6,47 @@
  "lugar": "Snapshot é um nível de isolamento baseado em versões, por isso fica sob isolamento, ao lado de RCSI, que tem escopo diferente.",
  "patente": 6,
  "motivo": "É muito usado e parece seguro, mas ainda permite write skew.",
- "frase": "A transação inteira lê uma visão fixa e consistente.",
+ "frase": "Nível em que cada transação lê uma foto fixa do banco, tirada no início dela.",
  "explicacao": [
   "Snapshot isolation dá a cada transação uma visão congelada do banco no momento em que ela começa. Todas as leituras da transação veem o mesmo estado confirmado, mesmo que outras transações confirmem alterações depois. Isso é feito com versionamento de linhas, e não com locks de leitura.",
-  "No SQL Server, SNAPSHOT é diferente de RCSI, porque a visão dura a transação e não a instrução. A consequência é uma leitura consistente e sem dirty reads, com o custo de manter versões antigas e de a transação poder falhar em conflito de escrita. Snapshot também não equivale a serializable: ele permite o write skew."
+  "No SQL Server, SNAPSHOT é diferente de RCSI: a visão dura a transação inteira, e não só a instrução. O custo é manter versões antigas e aceitar que a transação pode falhar num conflito de escrita. No PostgreSQL, o mesmo comportamento aparece como repeatable read.",
+  "Snapshot também não equivale a serializable. Ele permite write skew, em que duas transações gravam linhas diferentes e quebram uma regra global."
  ],
- "exemplo": "Uma transação começa com saldo 100; mesmo depois de outra confirmar 500, seus dois SELECTs continuam retornando 100.",
+ "exemplo": "No SQL Server, com SNAPSHOT, um estoque de 40 pares lido no início continua 40 nas duas consultas, mesmo depois de outra transação vender 10 e confirmar.",
+ "erros": [
+  "Achar que snapshot é igual a serializable. Ele ainda permite write skew.",
+  "Achar que snapshot evita todo conflito de escrita. Em conflito, uma transação falha e precisa ser repetida."
+ ],
+ "desafio": {
+  "pergunta": "Um relatório precisa ler o estoque duas vezes e ver o mesmo número nas duas. Basta usar snapshot?",
+  "resposta": "Para essas leituras, sim. Mas, se dois modelos não podem somar mais de 50 pares, duas transações podem gravar modelos diferentes e quebrar a regra por write skew. Isso pede serializable ou outra proteção."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A segunda leitura do estoque de 40 pares",
+   "colunas": [
+    [
+     "READ COMMITTED",
+     [
+      "primeira leitura: 40",
+      "outra transação vende 10",
+      "segunda leitura: 30"
+     ]
+    ],
+    [
+     "SNAPSHOT",
+     [
+      "primeira leitura: 40",
+      "outra transação vende 10",
+      "segunda leitura: ainda 40"
+     ]
+    ]
+   ],
+   "nota": "Números inventados. As duas respostas são confirmadas. A diferença é de que momento cada uma fala."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

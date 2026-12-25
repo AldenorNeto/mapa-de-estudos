@@ -6,16 +6,74 @@
  "lugar": "Níveis de isolamento são a política de transações, e por isso ficam sob transações, separados dos mecanismos que os implementam.",
  "patente": 8,
  "motivo": "A escolha do nível decide quais erros são possíveis, e o padrão do banco costuma surpreender.",
- "frase": "Quais anomalias o banco se compromete a evitar.",
+ "frase": "Política que define quais anomalias o banco se compromete a evitar em cada transação.",
  "explicacao": [
   "Nível de isolamento é uma política: define quanto uma transação deve ser protegida das outras. Os quatro níveis clássicos são READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ e SERIALIZABLE, do menos para o mais isolado. Cada um elimina um conjunto de anomalias e aceita o restante.",
-  "Na prática, cada nível tem sua implementação. Read uncommitted aceita dirty reads e, no SQL Server, aparece como NOLOCK. Read committed evita dirty reads e tem variações como RCSI. Snapshot dá uma visão consistente da transação inteira, e serializable é o mais forte. Esses nomes podem mudar de sentido entre bancos, então vale checar a documentação de cada um."
+  "Na prática, cada nível tem sua implementação. Read uncommitted aceita dirty reads e, no SQL Server, aparece como NOLOCK. Read committed evita dirty reads e tem variações como RCSI. Snapshot dá uma visão consistente da transação inteira, e serializable é o mais forte. Esses nomes podem mudar de sentido entre bancos, então vale checar a documentação de cada um.",
+  "Mais isolamento costuma custar mais bloqueio, mais versões antigas ou transações abortadas que precisam ser repetidas. Por isso a escolha depende do caso: um relatório que aceita um número aproximado não precisa do mesmo nível que uma regra de estoque."
  ],
- "exemplo": "Com READ COMMITTED, uma transação que lê o saldo duas vezes pode ver 100 e depois 500, porque o nível só proíbe valores não confirmados.",
+ "exemplo": {
+  "cena": "Um relatório de reservas conta os quartos livres de um hotel, e a contagem roda dentro de uma única transação. Números inventados para o exemplo.",
+  "passos": [
+   "O relatório conta 12 quartos livres.",
+   "Outra transação reserva um quarto e confirma.",
+   "O relatório conta de novo e pode achar 11.",
+   "Nada no código avisa que a contagem mudou no meio da operação."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
- }
+ },
+ "problema": "Um sistema de reservas de hotel conta quartos livres duas vezes na mesma operação e recebe números diferentes. O time nunca escolheu um nível de isolamento, então o banco usou o padrão, sem saber o que ele garantia.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada nível promete",
+   "colunas": [
+    [
+     "READ COMMITTED",
+     [
+      "evita dirty reads",
+      "não evita non-repeatable reads",
+      "não evita phantom reads"
+     ]
+    ],
+    [
+     "REPEATABLE READ",
+     [
+      "evita dirty e non-repeatable reads",
+      "phantom depende do banco"
+     ]
+    ],
+    [
+     "SERIALIZABLE",
+     [
+      "evita os três tipos de leitura",
+      "pode abortar a transação"
+     ]
+    ]
+   ],
+   "nota": "READ UNCOMMITTED não entra: aceita os três."
+  }
+ ],
+ "partes": {
+  "nolock": "o nível mais fraco, que aceita ler dado ainda não confirmado e corresponde ao NOLOCK do SQL Server",
+  "rcommit": "o padrão de SQL Server e PostgreSQL, que impede ler dado não confirmado mas deixa cada leitura pegar o estado mais recente",
+  "snap": "a visão fixa da transação inteira, feita com versões de linha, que ainda deixa passar write skew",
+  "serial": "o nível mais forte, que faz o resultado equivaler a uma execução em série e pode abortar transações",
+  "b-rr": "o nível que congela o que a transação já leu, mas ainda deixa linhas novas aparecerem no padrão clássico"
+ },
+ "erros": [
+  "Achar que todo banco usa o mesmo nível com o mesmo nome. REPEATABLE READ, por exemplo, tem garantias diferentes no PostgreSQL e no padrão clássico.",
+  "Deixar o padrão do banco decidir sem checar. O padrão costuma ser READ COMMITTED, que não protege uma leitura repetida."
+ ],
+ "comecar": "Liste as transações que leem o mesmo dado mais de uma vez. Para cada uma, anote o nível que o banco usa de fato e o que ele garante nesse banco.",
+ "desafio": {
+  "pergunta": "Um relatório de reservas só precisa de um número aproximado, mas a regra de overbooking não pode falhar. Qual nível você usaria em cada caso?",
+  "resposta": "Para o relatório, READ COMMITTED pode bastar. Para a regra de overbooking, use um nível mais forte, como SERIALIZABLE, ou um bloqueio explícito, e aceite repetir a transação se ela falhar."
+ },
+ "padrao": true
 }

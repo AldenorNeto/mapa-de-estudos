@@ -14,15 +14,39 @@
  ],
  "exemplo": "Um pedido de viagem reserva um voo, depois um hotel e por último cobra o cartão. O hotel recusa. A saga cancela o voo, que é a compensação do primeiro passo. A cobrança nem chegou a acontecer. Se o cartão já tivesse sido cobrado, a compensação seria um estorno.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Desfazer apaga ou registra?",
+   "colunas": [
+    [
+     "Rollback",
+     [
+      "desfaz antes de os outros verem",
+      "funciona dentro de uma transação do banco",
+      "a mudança não chega a valer"
+     ]
+    ],
+    [
+     "Compensação",
+     [
+      "registra uma ação nova que desfaz o efeito",
+      "o cartão cobrado é estornado",
+      "cobrança e estorno ficam no histórico"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Chamar compensação de rollback. O rollback apaga o que foi feito; a compensação registra uma ação nova que desfaz o efeito.",
+  "Esquecer que a compensação também pode falhar. Ela precisa poder ser repetida com segurança."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    27
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Chamar compensação de rollback. O rollback apaga o que foi feito; a compensação registra uma ação nova que desfaz o efeito.",
-  "Esquecer que a compensação também pode falhar. Ela precisa poder ser repetida com segurança."
- ]
+ }
 }
