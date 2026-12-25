@@ -6,17 +6,133 @@
  "lugar": "É a base de um banco: em que forma e de que jeito os dados ficam gravados.",
  "patente": 6,
  "motivo": "Decide custo e velocidade do sistema, mas essa escolha é feita poucas vezes.",
- "frase": "Onde e em que formato os dados ficam guardados.",
+ "frase": "Armazenamento é a decisão sobre onde os dados de um sistema ficam, em que formato e quanto se paga para alcançá-los.",
  "explicacao": [
-  "Armazenamento é a parte do sistema que decide onde os dados vivem e em que formato. Os dados podem ser estruturados, semi-estruturados ou não estruturados, e essa classificação orienta a escolha do modelo de banco. Também importa a hierarquia física, que vai da memória cache até a fita, porque cada nível troca latência por custo e capacidade.",
-  "São duas decisões diferentes. Modelos de banco definem a forma lógica dos dados, e motores de armazenamento definem como os bytes são gravados em disco. Uma não substitui a outra: todo banco tem um modelo e um motor."
+  "Guardar envolve decisões diferentes. O modelo de banco define a forma lógica dos dados. O motor define como os bytes vão para o disco. Uma não substitui a outra.",
+  "Nem tudo cabe bem no banco. Dados estruturados, como o cadastro, são consultados campo a campo. Um PDF é não estruturado: o sistema costuma entregá-lo inteiro, então pode morar fora.",
+  "Por fim vem a camada física. Quanto mais rápido o acesso, maior costuma ser o custo por GB. Pôr cada dado na camada certa depende de quantas vezes ele é lido e de quanto se pode esperar."
  ],
- "exemplo": "Uma tabela de documentos guarda nome, tamanho e uma URL no banco, enquanto o arquivo PDF fica em object storage como o S3.",
+ "exemplo": {
+  "cena": "A clínica reorganiza o guardar: cadastro dos pacientes, laudos em PDF e laudos antigos que quase ninguém abre.",
+  "passos": [
+   "O cadastro e a lista de exames mudam juntos e são consultados de várias formas. Ficam em um banco relacional.",
+   "O banco continua no motor padrão dele, porque o volume de gravação é baixo.",
+   "Cada PDF vai para um armazenamento de objetos, um serviço próprio para arquivos. No banco ficam nome, tamanho e endereço.",
+   "Os laudos pouco abertos passam para uma camada mais barata, que pode demorar mais para devolver o arquivo.",
+   "A clínica confere por quanto tempo precisa guardar cada laudo antes de definir quando apagar."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19,
    53
   ]
- }
+ },
+ "problema": "Uma clínica grava os laudos em PDF dentro do banco, junto com o cadastro. São 10 mil laudos de 2 MB por mês, ou 20 GB novos a cada mês. O backup fica cada vez mais demorado, e laudos de anos atrás ocupam o mesmo disco caro dos de hoje.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde fica cada parte de um laudo",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "Sistema",
+     "Recebe o pedido do laudo."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda nome, tamanho e endereço do PDF."
+    ],
+    [
+     "obj",
+     "dado",
+     "Objetos",
+     "Guarda os PDFs recentes."
+    ],
+    [
+     "frio",
+     "dado",
+     "Camada fria",
+     "Guarda os PDFs pouco abertos, mais barato."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "banco",
+     "obj"
+    ],
+    [
+     null,
+     "frio"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "banco",
+     "Pergunta o endereço do laudo."
+    ],
+    [
+     "app",
+     "obj",
+     "Busca o PDF no endereço."
+    ],
+    [
+     "obj",
+     "frio",
+     "O laudo antigo muda de camada."
+    ]
+   ]
+  },
+  {
+   "tipo": "camadas",
+   "titulo": "Do mais rápido ao mais barato",
+   "camadas": [
+    [
+     "Cache",
+     "dentro do processador"
+    ],
+    [
+     "Memória",
+     "o que está em uso"
+    ],
+    [
+     "SSD",
+     "dados quentes"
+    ],
+    [
+     "HDD",
+     "dados frios"
+    ],
+    [
+     "Fita",
+     "arquivo"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "modelos": "escolhe a forma lógica do cadastro e dos exames, pela maneira como são consultados",
+  "motores": "define como esses registros são gravados, o que pesa quando há muita escrita ou análise",
+  "b-blob": "tira os PDFs de dentro do banco e deixa lá só o endereço de cada um",
+  "b-tier": "move os laudos pouco abertos para discos mais baratos, aceitando mais espera"
+ },
+ "erros": [
+  "Guardar arquivos grandes no banco sem contar o peso deles no backup e nas leituras.",
+  "Mandar dado para a camada fria sem conferir quais relatórios ainda o leem.",
+  "Separar o arquivo do registro e não tratar o que sobra quando uma das duas gravações falha."
+ ],
+ "comecar": "Faça uma lista dos tipos de dado com tamanho por mês, frequência de leitura e prazo de guarda. Os maiores e menos lidos são os primeiros a mudar de lugar.",
+ "desafio": {
+  "pergunta": "Na clínica, um relatório semanal passa a ler todos os laudos do último ano. Os laudos com mais de um mês devem ir para a camada de arquivo?",
+  "resposta": "Não. Eles ainda são lidos toda semana, e a recuperação lenta e cobrada do arquivo atrapalharia. Só iria o que tem mais de um ano e quase não se lê."
+ },
+ "padrao": true
 }

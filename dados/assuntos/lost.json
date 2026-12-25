@@ -6,16 +6,26 @@
  "lugar": "Lost update é um tipo de anomalia de escrita, e por isso fica dentro de escrita, como o caso mais direto de sobrescrita.",
  "patente": 6,
  "motivo": "É fácil de causar com um simples ler e gravar, e a perda passa despercebida.",
- "frase": "Uma atualização sobrescreve outra sem ser vista.",
+ "frase": "Lost update é quando duas transações gravam por cima do mesmo valor lido, e uma das mudanças some sem nenhum erro.",
  "explicacao": [
-  "Lost update acontece quando duas transações leem o mesmo valor, calculam um novo com base nele e gravam. A segunda gravação sobrescreve a primeira, e a alteração feita pela primeira some sem erro. O padrão típico é ler, calcular na aplicação e gravar de novo.",
-  "Uma defesa simples é deixar o banco fazer a conta em um único comando, como SET saldo = saldo + 50, em que o cálculo acontece atomicamente. Outras defesas são o controle otimista, com uma coluna de versão, e o pessimista, com SELECT FOR UPDATE. Write-write conflict é a situação de duas escritas no mesmo dado, e lost update é um possível resultado incorreto dela."
+  "A perda nasce de três passos separados: ler o valor, fazer a conta na aplicação e gravar o resultado. Entre a leitura e a gravação, outra transação faz o mesmo, e quem grava por último apaga a conta da primeira.",
+  "A defesa mais simples é o banco fazer a conta num único comando: SET total = total + 100. Se a regra não couber nisso, trave a linha com SELECT FOR UPDATE ou confira um número de versão ao gravar.",
+  "No REPEATABLE READ do PostgreSQL, a segunda gravação falha em vez de apagar, e a transação precisa ser repetida."
  ],
- "exemplo": "Com saldo 100, uma transação soma 50 e grava 150, outra subtrai 20 e grava 80; o resultado final é 80, e não 130.",
+ "exemplo": "Uma vaquinha tem 500 reais. Duas doações, de 100 e de 40, leem 500 ao mesmo tempo. Uma grava 600, a outra grava 540. O total fica 540, e não 640. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que abrir uma transação basta. No READ COMMITTED, ler, somar na aplicação e gravar ainda perde mudanças.",
+  "Ler o total com um SELECT comum antes de gravar e achar que a linha ficou reservada."
+ ],
+ "desafio": {
+  "pergunta": "A vaquinha passa a recusar doações acima de uma meta de 1000 reais. Como gravar sem perder valores nem furar a meta?",
+  "resposta": "Um único UPDATE que soma a doação só WHERE total + doação <= 1000. Depois confira as linhas afetadas: zero quer dizer que passaria da meta."
  }
 }

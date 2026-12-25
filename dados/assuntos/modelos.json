@@ -6,16 +6,75 @@
  "lugar": "Modelos ficam dentro de armazenamento porque definem a forma lógica dos dados que depois serão gravados em algum motor físico.",
  "patente": 5,
  "motivo": "Ajuda a escolher o banco pelo uso, decisão feita poucas vezes.",
- "frase": "A forma lógica como os dados são organizados.",
+ "frase": "Modelo de banco é a forma como os dados são organizados e consultados, como tabelas, documentos ou medições ao longo do tempo.",
  "explicacao": [
-  "Um modelo de banco define como as informações são representadas e consultadas. O relacional organiza tabelas com linhas e colunas, normalizadas e ligadas por chaves, e garante ACID nas transações. Já os modelos NoSQL abrem mão de parte desse esquema rígido em troca de escala horizontal e flexibilidade.",
-  "As duas famílias principais são a relacional e a NoSQL. Relacional cobre o caso transacional com integridade forte e junções simples. NoSQL agrupa documentos, chave-valor, colunas largas e grafos, cada um otimizado para um padrão de acesso diferente. A escolha depende de como o dado será lido e escrito, e não só do volume."
+  "A escolha começou pelas perguntas que o sistema faz a cada dado, e não pelo nome do banco. Como o dado é escrito, como é lido e o que não pode dar errado dizem qual organização ajuda.",
+  "O relacional separa os dados em tabelas e os junta na consulta, com transações ACID. Serve quando as perguntas variam e a integridade pesa.",
+  "NoSQL reúne documentos, chave-valor, colunas largas e grafos. Em geral abre mão de parte do esquema rígido e das junções para crescer em várias máquinas. Por isso o formato é desenhado para as consultas já conhecidas.",
+  "O banco de séries temporais é um especialista em medições com data e hora. Ele não precisa ser uma terceira família: o TimescaleDB, por exemplo, é uma extensão do PostgreSQL, que é relacional."
  ],
- "exemplo": "Catálogos de produtos e perfis de usuário ficam bem em documentos, enquanto transações complexas pedem um banco relacional.",
+ "exemplo": {
+  "cena": "Uma loja virtual vai guardar três coisas: pedidos com pagamento, fichas de produtos e o número de visitas a cada minuto.",
+  "passos": [
+   "O pedido mexe em estoque e pagamento juntos, e não pode ficar pela metade. A equipe escolhe o modelo relacional.",
+   "Cada ficha tem campos diferentes: sapato tem numeração, geladeira tem voltagem. A tela lê a ficha inteira de uma vez, o que combina com documentos, um tipo de NoSQL.",
+   "As visitas chegam em ordem de hora e são consultadas por período. Isso combina com um banco de séries temporais.",
+   "Antes de instalar três bancos, a equipe mede o volume. Com pouco volume, o relacional dá conta das três, e cada banco a mais é mais um para operar."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
- }
+ },
+ "problema": "Uma loja virtual guarda tudo em um único documento por cliente, com os pedidos dentro. Quando o financeiro pede o total vendido de um produto, é preciso abrir o documento de todos os clientes. O formato servia a uma pergunta e não à outra.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Que pergunta a loja faz a cada dado",
+   "colunas": [
+    [
+     "Relacional",
+     [
+      "pedido e pagamento",
+      "juntar tabelas",
+      "não pode ficar pela metade"
+     ]
+    ],
+    [
+     "Documentos",
+     [
+      "ficha do produto",
+      "ler a ficha inteira",
+      "campos mudam por produto"
+     ]
+    ],
+    [
+     "Séries temporais",
+     [
+      "visitas por minuto",
+      "somar um período",
+      "dados antigos resumidos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "relac": "onde ficam os pedidos e pagamentos, que precisam mudar juntos e aceitam perguntas novas",
+  "nosql": "a alternativa quando o formato da consulta é conhecido e o esquema varia, como nas fichas",
+  "b-serie": "o especialista para as visitas por minuto, quando o volume de medições pesa no banco comum"
+ },
+ "erros": [
+  "Escolher o banco pela fama ou só pelo volume, sem listar como o dado será lido e escrito.",
+  "Achar que NoSQL sem esquema rígido dispensa pensar no formato dos dados.",
+  "Adicionar um banco novo para cada tipo de dado sem contar o trabalho de operar cada um."
+ ],
+ "comecar": "Liste as dez consultas e gravações mais frequentes do sistema e o que não pode dar errado em cada uma. Só depois compare os modelos, começando pelo relacional.",
+ "desafio": {
+  "pergunta": "Na loja, o financeiro passa a fazer perguntas novas toda semana sobre os pedidos. Os pedidos devem sair do relacional para documentos?",
+  "resposta": "Não. Perguntas novas e variadas são o ponto forte das tabelas com junções. Documentos favorecem a consulta para a qual foram desenhados."
+ },
+ "padrao": true
 }

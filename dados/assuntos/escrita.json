@@ -6,16 +6,65 @@
  "lugar": "Anomalias de escrita são o outro grupo de anomalias, por isso ficam sob anomalias, ao lado das de leitura.",
  "patente": 6,
  "motivo": "São as anomalias que perdem ou corrompem dados, mais graves que as de leitura.",
- "frase": "Duas transações alteram dados e uma delas se perde.",
+ "frase": "Anomalias de escrita são os erros em que duas transações gravam com base no que leram, e o resultado perde uma mudança ou quebra uma regra.",
  "explicacao": [
-  "Anomalias de escrita acontecem quando duas transações gravam ao mesmo tempo com base em uma mesma leitura. O resultado pode ser uma atualização sobrescrita, uma escrita conflitante ou uma regra de negócio quebrada por decisões que, isoladamente, pareciam corretas.",
-  "O ramo se divide em lost update, o caso em que uma gravação some, e write skew, em que as transações escrevem linhas diferentes mas quebram um invariante. A consequência é que um sistema sem leituras sujas ainda pode estar errado, e por isso essa classificação é separada da de leitura."
+  "Os dois casos começam igual: ler, decidir e gravar. A diferença está em onde se grava. No depósito e na compra, as duas transações escrevem a mesma linha, e a segunda apaga a primeira. Isso é lost update.",
+  "Nos saques, cada uma escreve a sua linha. Nada é apagado, mas a regra que vale para a soma das duas é quebrada. Isso é write skew, e é mais difícil de ver, porque não há duas gravações disputando o mesmo registro.",
+  "Por isso a defesa muda. Para o primeiro caso, basta o banco somar no próprio UPDATE ou travar a linha. Para o segundo, é preciso SERIALIZABLE ou uma trava em algo que as duas transações tenham de pegar.",
+  "Proibir leitura suja não resolve nenhum dos dois, porque tudo o que se leu aqui já estava confirmado."
  ],
- "exemplo": "Dois processos leem um saldo de 100, um soma 50 e outro subtrai 20, e o último a gravar faz o resultado do primeiro desaparecer.",
+ "exemplo": {
+  "cena": "Ana e Rui dividem uma conta com 100 reais na corrente e 100 na poupança. A regra é que a soma das duas nunca fique negativa. Números inventados para o exemplo.",
+  "passos": [
+   "Um depósito de 50 e uma compra de 20 leem a corrente ao mesmo tempo: 100.",
+   "O depósito grava 150 e a compra grava 80. A corrente fica em 80, e o certo era 130. O depósito sumiu.",
+   "Depois a equipe zera o erro e volta a corrente a 100. Ana saca 150 da corrente e Rui saca 150 da poupança, ao mesmo tempo.",
+   "Cada saque lê a soma 200, vê que sobrariam 50 e grava na sua conta. A soma final é menos 100."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "problema": "Uma conta conjunta fecha o dia com saldo errado. Todas as operações foram confirmadas, nenhuma leu dado sujo e o log não mostra erro. Mesmo assim falta dinheiro numa hora e a regra do banco foi furada em outra.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde cada transação grava",
+   "colunas": [
+    [
+     "Lost update",
+     [
+      "as duas gravam a corrente",
+      "a segunda apaga a primeira",
+      "corrente: 80 em vez de 130"
+     ]
+    ],
+    [
+     "Write skew",
+     [
+      "uma grava a corrente, outra a poupança",
+      "nada é apagado",
+      "soma: menos 100"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "lost": "o caso do depósito engolido pela compra, e o primeiro a procurar em qualquer ler, somar e gravar",
+  "skew": "o caso dos dois saques, que exige olhar a regra sobre várias linhas e não só cada linha"
+ },
+ "erros": [
+  "Achar que usar transação basta: o nível padrão costuma deixar os dois casos passarem.",
+  "Travar só a linha que vai gravar quando a regra depende de outras linhas também."
+ ],
+ "comecar": "Procure no código os pontos que leem um valor, decidem e gravam. Para cada um, anote se a gravação cai na mesma linha lida ou em outra, e qual regra depende disso.",
+ "desafio": {
+  "pergunta": "O banco troca a regra da soma por outra: cada conta, sozinha, pode ficar negativa até 100 reais. Os dois saques de 150 ainda são um risco de write skew?",
+  "resposta": "Não. Cada regra agora olha uma linha só. Basta cada UPDATE descontar apenas se aquele saldo ficar em pelo menos menos 100. Os dois saques deixam menos 50 e passam."
  }
 }

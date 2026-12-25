@@ -6,16 +6,65 @@
  "lugar": "Serializable é o nível mais forte da escada de isolamento, e fica sob isolamento como o ponto final dela.",
  "patente": 6,
  "motivo": "É a garantia mais forte. Vale conhecer o custo para saber quando pedir.",
- "frase": "O resultado equivale a alguma ordem serial das transações.",
+ "frase": "Serializable é o nível em que o resultado de transações simultâneas é o mesmo que o de alguma execução delas uma de cada vez.",
  "explicacao": [
-  "SERIALIZABLE é o nível mais forte. Ele exige que o resultado concorrente seja equivalente a executar as transações uma após a outra, em alguma ordem. Isso elimina dirty, non-repeatable e phantom reads, e também os casos de dependência circular que o snapshot não cobre.",
-  "Como o banco pode precisar bloquear intervalos inteiros ou abortar transações, a aplicação precisa estar preparada para repetir a transação quando houver falha de serialização. O PostgreSQL implementa esse nível com Serializable Snapshot Isolation, detectando dependências perigosas em vez de bloquear tudo. O custo é uma parcela maior de concorrência perdida."
+  "O nível não roda uma transação por vez. Ele garante que o resultado poderia ter saído de uma fila. Com duas buscas vazias e duas inserções, nenhuma fila explica o resultado, então uma delas não pode valer.",
+  "O PostgreSQL deixa as duas andarem, anota o que cada uma leu e aborta quando as dependências formam um ciclo perigoso. O SQL Server trava o intervalo lido: as inserções se esperam, vira deadlock e uma é escolhida para falhar.",
+  "Nos dois casos, falhar faz parte do contrato. A aplicação precisa repetir a transação inteira, inclusive a busca, e não só o último comando.",
+  "A garantia vale entre transações que usam o nível. Uma reserva feita em READ COMMITTED fica fora da proteção. O preço são repetições e menos paralelismo."
  ],
- "exemplo": "Duas transações que decidem quem sai de plantão podem ser impedidas de deixar ninguém de plantão: uma delas recebe erro de serialização e deve refazer a operação.",
+ "exemplo": {
+  "cena": "Duas equipes pedem a sala 2 às 14 horas ao mesmo tempo, no PostgreSQL, com o nível SERIALIZABLE. Números inventados para o exemplo.",
+  "passos": [
+   "A transação A procura reservas da sala 2 às 14 horas e não acha nenhuma.",
+   "A transação B faz a mesma busca e também não acha.",
+   "As duas inserem a sua reserva.",
+   "A confirma. O banco vê que B decidiu com uma busca que A invalidou e devolve a B um erro de serialização.",
+   "A aplicação repete B desde o começo. Agora a busca acha a reserva de A, e B é recusada."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "problema": "Uma sala de reunião aparece reservada por duas equipes no mesmo horário. Cada reserva consultou antes, viu a sala livre e inseriu. Como não havia linha para travar, nada as fez esperar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Como cada banco cumpre a promessa",
+   "colunas": [
+    [
+     "PostgreSQL",
+     [
+      "não bloqueia a busca",
+      "acompanha o que foi lido",
+      "aborta com erro 40001"
+     ]
+    ],
+    [
+     "SQL Server",
+     [
+      "trava o intervalo lido",
+      "a inserção alheia espera",
+      "no empate, há deadlock"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-range": "a trava que o SQL Server usa para impedir que uma reserva nova caia dentro da faixa já consultada"
+ },
+ "erros": [
+  "Usar o nível sem tratar o erro: o usuário vê uma falha em vez de a operação ser repetida.",
+  "Proteger só um dos caminhos que gravam reservas e deixar os outros em nível mais fraco."
+ ],
+ "comecar": "Escolha as transações que decidem com base numa busca. Ponha todas no nível, deixe-as curtas e crie uma rotina que repete a transação inteira um número limitado de vezes.",
+ "desafio": {
+  "pergunta": "As reservas passam a ser sempre de horas cheias, e a equipe quer voltar ao READ COMMITTED. Que proteção no banco ainda evita a dupla reserva?",
+  "resposta": "Uma restrição de unicidade em sala, dia e hora. A segunda inserção falha com erro de chave duplicada, e a aplicação informa que a sala está ocupada."
  }
 }

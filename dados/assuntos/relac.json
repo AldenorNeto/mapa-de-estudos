@@ -6,12 +6,13 @@
  "lugar": "Relacional é uma das opções de modelo de banco listadas, por isso fica dentro de modelos, ao lado de NoSQL.",
  "patente": 5,
  "motivo": "É o padrão da maioria dos sistemas e muito bem conhecido. O difícil está nas transações.",
- "frase": "Dados em tabelas, relacionamentos e transações ACID.",
+ "frase": "O banco relacional guarda os dados em tabelas ligadas entre si e permite mudar várias delas como uma única operação.",
  "explicacao": [
-  "O modelo relacional guarda dados em tabelas, em que cada linha é um registro e cada coluna um atributo. A normalização separa informações repetidas em tabelas distintas, ligadas por chaves, para reduzir redundância. Essas tabelas são consultadas com SQL e junções.",
-  "A grande força do modelo é a garantia ACID: atomicidade, consistência, isolamento e durabilidade. Uma transação ocorre por completo ou não ocorre, e o banco leva o dado de um estado válido a outro. Sistemas como PostgreSQL, MySQL, Oracle e SQL Server são o caminho usual quando a integridade é crítica."
+  "Cada tabela guarda um tipo de coisa: cada linha é um registro e cada coluna, um atributo. O nome do cliente fica só na tabela de clientes, e a conta aponta para ele por uma chave. Separar para não repetir se chama normalização. O SQL junta tudo de novo.",
+  "A força está na transação, que segue o ACID. Atomicidade: tudo acontece ou nada acontece. Consistência: as regras declaradas continuam valendo. Isolamento: uma transação não atrapalha a outra, no grau que o nível escolhido permite. Durabilidade: o confirmado não se perde.",
+  "PostgreSQL, MySQL e SQL Server são exemplos comuns quando o dado não pode ficar errado."
  ],
- "exemplo": "Uma transferência debita uma conta e credita outra na mesma transação, de modo que nunca fica metade feita.",
+ "exemplo": "Ana tem 500 reais e Bia tem 100. Ana transfere 200. O débito e o crédito vão na mesma transação: no fim, cada uma tem 300, e a soma continua 600.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "erros": [
+  "Fazer o débito e o crédito em duas transações: uma falha entre elas some com o dinheiro.",
+  "Achar que toda transação já vem isolada ao máximo. O padrão costuma ser um nível mais fraco."
+ ],
+ "desafio": {
+  "pergunta": "O servidor cai depois de tirar os 200 de Ana e antes de confirmar a transação. Quanto cada uma tem quando o banco volta?",
+  "resposta": "Ana tem 500 e Bia tem 100. A transação não foi confirmada, então o banco desfaz o que ficou pela metade."
+ },
+ "padrao": true
 }

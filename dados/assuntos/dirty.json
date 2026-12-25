@@ -6,16 +6,26 @@
  "lugar": "Dirty read é o primeiro tipo de anomalia de leitura, por isso fica dentro de leitura, e é o caso que o nível READ COMMITTED já elimina.",
  "patente": 5,
  "motivo": "É a anomalia mais simples, e poucos bancos a permitem por padrão.",
- "frase": "Ler uma alteração que ainda não foi confirmada.",
+ "frase": "Dirty read é ler um valor que outra transação escreveu e ainda não confirmou, e que pode ser desfeito.",
  "explicacao": [
-  "Dirty read acontece quando uma transação lê um valor escrito por outra transação que ainda não fez COMMIT. Se a outra transação faz ROLLBACK, o valor lido nunca existiu oficialmente. O dado lido era sujo porque podia desaparecer.",
-  "No SQL Server, o hint WITH (NOLOCK) permite exatamente essa leitura, por isso é a forma mais comum de dirty read em código de aplicação. A consequência prática é que a aplicação pode agir com base em um estado que nunca foi confirmado, por exemplo marcar um pedido como pago antes de o pagamento ser efetivado."
+  "A transação que grava ainda pode desistir com ROLLBACK. Se isso acontece, quem leu antes usou um valor que, para o banco, nunca chegou a valer. Nada avisa.",
+  "Para ver isso é preciso pedir o nível mais fraco, READ UNCOMMITTED. No SQL Server, o hint WITH (NOLOCK) faz o mesmo numa consulta. O PostgreSQL aceita o nome, mas age como READ COMMITTED e nunca mostra dado sujo.",
+  "Olhe o que se faz com o número. Uma estimativa numa tela tolera o risco; uma cobrança, um envio ou uma gravação não."
  ],
- "exemplo": "Uma transação muda o status de um pedido para Paid sem COMMIT; outra lê Paid com NOLOCK, e a primeira sofre ROLLBACK e volta para Pending.",
+ "exemplo": "Alguém digita 20 no preço de um tênis de 200 e ainda não confirmou. O carrinho lê 20 com NOLOCK e fecha a venda. O erro é percebido e desfeito, mas a venda já saiu por 20. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que o dado sujo se corrige sozinho: o ROLLBACK desfaz a linha, não o que o leitor já fez com ela.",
+  "Usar NOLOCK só por pressa, sem ver o que se decide."
+ ],
+ "desafio": {
+  "pergunta": "A consulta do carrinho perde o NOLOCK, no nível READ COMMITTED. Enquanto o preço 20 não é confirmado, o que ela recebe?",
+  "resposta": "Nunca o 20 não confirmado. No SQL Server sem RCSI ela espera e recebe o que ficar: 20 com COMMIT, 200 com ROLLBACK. Com RCSI ou no PostgreSQL, recebe na hora o último valor confirmado, 200."
  }
 }

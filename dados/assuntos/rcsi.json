@@ -3,19 +3,29 @@
  "nome": "RCSI",
  "pai": "rcommit",
  "ordem": 1,
- "lugar": "É uma variante de Read committed que usa versões no lugar de locks.",
+ "lugar": "É uma variante de Read committed que usa versões no lugar das travas de leitura.",
  "patente": 5,
  "motivo": "É a versão do SQL Server que reduz bloqueios. Útil, mas ligada a um produto.",
- "frase": "Read committed com versionamento, cada instrução vê um snapshot.",
+ "frase": "RCSI é o modo do SQL Server em que o READ COMMITTED lê a última versão confirmada da linha, sem esperar quem está gravando.",
  "explicacao": [
-  "RCSI significa Read Committed Snapshot Isolation. Ele mantém a semântica de READ COMMITTED, mas em vez de usar locks compartilhados para ler, o SQL Server busca uma versão confirmada da linha. Assim, leitores não precisam esperar escritores, e escritores não bloqueiam leitores na mesma medida.",
-  "A visão consistente dura uma instrução, não a transação inteira. Cada SELECT recebe um snapshot próprio, então duas consultas seguidas podem ver valores diferentes, sem que haja dirty read. A consequência é menos bloqueio em sistemas com muita concorrência entre leitura e escrita, com a contrapartida de que a transação não tem uma visão fixa."
+  "No modo tradicional, a leitura pede uma trava compartilhada e espera o escritor terminar. Com a opção READ_COMMITTED_SNAPSHOT ligada no banco de dados, ela recebe a versão que estava confirmada quando o comando começou.",
+  "A foto vale para um comando, não para a transação: o próximo SELECT pode ver outro valor. Escritores ainda se bloqueiam entre si.",
+  "No SQL Server a opção vem desligada; no Azure SQL Database vem ligada. Antes de ligar, procure código que dependia da leitura esperar, e reserve espaço para as versões antigas."
  ],
- "exemplo": "Na mesma transação, o primeiro SELECT retorna 100 e, após outro usuário confirmar 500, o segundo SELECT retorna 500, sem que nenhuma leitura seja suja.",
+ "exemplo": "Um lote reajusta preços numa transação de 30 segundos. Sem RCSI, a consulta da loja a uma linha alterada espera o lote terminar. Com RCSI, mostra na hora o preço anterior. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que ligar RCSI impede lost update: ler, calcular e gravar continua perdendo mudanças.",
+  "Confundir com SNAPSHOT, cuja foto dura a transação inteira."
+ ],
+ "desafio": {
+  "pergunta": "Depois do RCSI, a loja lê o estoque, subtrai na aplicação e grava. Duas vendas simultâneas estão seguras?",
+  "resposta": "Não. As duas podem ler o mesmo valor. Faça a subtração no próprio UPDATE ou leia com o hint UPDLOCK, que faz a segunda venda esperar."
  }
 }

@@ -6,16 +6,26 @@
  "lugar": "Phantom read é a terceira anomalia de leitura e fica sob leitura, porque trata da mudança no conjunto de linhas e não de uma linha isolada.",
  "patente": 5,
  "motivo": "Importa em regras que contam linhas, um caso mais específico.",
- "frase": "A mesma consulta passa a devolver linhas novas.",
+ "frase": "Phantom read é repetir uma consulta na mesma transação e encontrar linhas que antes não estavam no resultado, ou não achar mais as que estavam.",
  "explicacao": [
-  "Phantom read acontece quando uma transação refaz uma consulta com uma condição e encontra linhas que antes não existiam, porque outra transação inseriu ou removeu dados que atendem àquela condição. Nenhuma linha antiga precisou mudar: o que muda é o conjunto de resultados.",
-  "A diferença para non-repeatable read é o alvo da mudança, que é o conjunto e não uma linha. Por isso proteger as linhas já lidas não basta. Para evitar o fenômeno é preciso proteger a condição da consulta, o que leva ao nível SERIALIZABLE. Algumas implementações, como o REPEATABLE READ do PostgreSQL, já impedem esse caso por causa do snapshot."
+  "O que muda é o conjunto. Outra transação insere, apaga ou altera uma linha, que passa a atender ou deixa de atender à condição, e confirma. As linhas já lidas podem continuar idênticas.",
+  "Por isso travar o que foi lido não basta: a linha nova ainda não existia para ser travada. No SQL Server, o REPEATABLE READ deixa fantasmas passarem, e o SERIALIZABLE trava o intervalo da consulta. O SNAPSHOT evita lendo uma foto fixa.",
+  "No PostgreSQL, o REPEATABLE READ também não mostra fantasmas, por causa da foto. Isso protege a leitura, não uma decisão de gravar baseada na contagem."
  ],
- "exemplo": "A consulta de pedidos com total acima de 1000 retorna os pedidos 10 e 20; depois que um pedido 30 de 2000 é inserido e confirmado, a mesma consulta passa a retornar três pedidos.",
+ "exemplo": "Um resumo lista os chamados abertos e mostra 2. Um terceiro chamado é aberto e confirmado. Na mesma transação, a contagem devolve 3, e o resumo diz 3 acima de uma lista de 2. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Confundir com non-repeatable read, em que a linha já lida volta com outro valor.",
+  "Achar que travar as linhas retornadas impede que outra apareça no resultado."
+ ],
+ "desafio": {
+  "pergunta": "O resumo dos chamados roda no PostgreSQL e precisa só que lista e contagem batam. Qual o menor nível que resolve?",
+  "resposta": "REPEATABLE READ. As duas consultas leem a mesma foto, sem precisar de SERIALIZABLE. Outra opção é contar as linhas da própria lista."
  }
 }

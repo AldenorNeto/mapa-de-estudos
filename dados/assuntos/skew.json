@@ -6,16 +6,26 @@
  "lugar": "Write skew é o caso mais sutil de anomalia de escrita, por isso fica dentro de escrita, e exige níveis mais altos que o lost update.",
  "patente": 6,
  "motivo": "Quebra uma regra de negócio mesmo com cada transação certa, e poucos sabem reconhecer.",
- "frase": "Escritas em linhas diferentes que quebram uma regra global.",
+ "frase": "Write skew é quando duas transações leem o mesmo conjunto, gravam em linhas diferentes e juntas quebram uma regra que cada uma respeitou sozinha.",
  "explicacao": [
-  "Write skew acontece quando duas transações leem um mesmo conjunto de dados, decidem com base nele e escrevem em linhas diferentes. Como não há conflito na mesma linha, o banco pode aceitar as duas, e uma regra que depende do conjunto inteiro acaba quebrada.",
-  "O exemplo clássico é o de médicos de plantão, com a regra de que sempre deve haver pelo menos um. Cada um vê o outro de plantão e sai, e no fim ninguém está de plantão. O snapshot ajuda a ler de forma consistente, mas não garante serializabilidade. Por isso esse caso exige SERIALIZABLE, locks de intervalo ou detecção de dependências perigosas."
+  "Cada transação consulta o conjunto, vê que a regra ainda vale depois da sua mudança e grava. Como nenhuma escreve na linha da outra, não há conflito de gravação, e o banco aceita as duas.",
+  "Uma foto fixa não resolve: no REPEATABLE READ do PostgreSQL, as duas leem o mesmo total antigo e confirmam. Ali, SERIALIZABLE percebe a dependência entre elas e faz uma falhar, para ser repetida.",
+  "Outra saída, em READ COMMITTED, é forçar o conflito: travar com FOR UPDATE uma linha que as duas precisam, como a do projeto. Travar só as despesas existentes não impede inserir uma nova."
  ],
- "exemplo": "Alice e Bob estão de plantão; cada um vê que o outro continua e sai, e ao final a contagem de plantonistas fica zero.",
+ "exemplo": "Um projeto tem teto de 1000 reais e já gastou 800. Duas pessoas lançam despesas de 150 ao mesmo tempo. Cada uma soma 950 e insere. O total vai a 1100. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Confundir com lost update: aqui nenhuma gravação some, as duas ficam e a soma delas viola a regra.",
+  "Achar que uma foto fixa do banco protege a regra: as duas transações leem o mesmo total antigo."
+ ],
+ "desafio": {
+  "pergunta": "O projeto passa a guardar o total gasto numa coluna, atualizada por cada despesa. O risco muda?",
+  "resposta": "Sim. As duas gravam a mesma linha. Um UPDATE que soma 150 só se o total continuar até 1000 aceita uma e recusa a outra, com zero linhas afetadas."
  }
 }

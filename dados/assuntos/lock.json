@@ -6,18 +6,86 @@
  "lugar": "É um dos mecanismos de controle de concorrência, o que faz os outros esperarem.",
  "patente": 6,
  "motivo": "Está por trás de esperas e deadlocks que aparecem em qualquer banco sob carga.",
- "frase": "Bloquear um dado para que só uma transação o altere por vez.",
+ "frase": "Locking é marcar um dado com uma trava antes de usá-lo, para que operações incompatíveis esperem até ela ser liberada.",
  "explicacao": [
-  "Locking é o mecanismo em que a transação marca o dado com um lock antes de usá-lo. Um lock compartilhado (S) permite várias leituras ao mesmo tempo, e um lock exclusivo (X) bloqueia outras leituras e escritas. Quando dois locks são incompatíveis, a transação que chega depois espera.",
-  "Em bancos relacionais, os locks existem em várias granularidades, de linha a tabela, e usam intention locks para sinalizar o que está sendo feito em níveis mais finos. Por consequência, um ALTER pode ficar esperando uma transação longa que mantém locks de leitura. Quem vê um ALTER travado deve procurar transações abertas que seguram esses locks."
+  "Toda trava tem um modo. No modelo básico, a compartilhada convive com outra compartilhada, e a exclusiva não convive com nenhuma. Os bancos têm mais modos, e cada um define a sua tabela de quem convive com quem.",
+  "A trava costuma durar até o fim da transação, e não do comando. Por isso uma leitura rápida numa transação esquecida aberta pode segurar uma mudança de estrutura, e a espera dela segura os que chegam depois.",
+  "As travas têm tamanhos, da linha à tabela. Travar pouco deixa mais gente trabalhar. Travas de intenção avisam no nível de cima o que há embaixo, e o controle pessimista usa travas de linha para reservar o que vai ser decidido.",
+  "Quando duas transações esperam uma pela outra, há deadlock. O banco percebe e aborta uma delas, que precisa ser repetida."
  ],
- "exemplo": "Uma sessão faz um SELECT longo e mantém locks de leitura; outra sessão tenta um ALTER TABLE e fica bloqueada até a primeira terminar.",
- "valeConferir": "A tabela de compatibilidade de locks marca Sch-S como incompatível com X e com IX, mas o próprio texto diz que Sch-S só impede DDL; essa contradição merece conferência antes de usar a tabela.",
+ "exemplo": {
+  "cena": "No PostgreSQL, um relatório leu a tabela de pedidos dentro de uma transação que ficou aberta. Então a publicação dispara o ALTER TABLE.",
+  "passos": [
+   "O relatório lê pedidos e, sem COMMIT, segue segurando a trava de leitura da tabela.",
+   "O ALTER TABLE pede a trava exclusiva e entra na espera.",
+   "Consultas novas chegam e ficam na fila atrás do ALTER, embora convivessem com o relatório.",
+   "A equipe acha a transação aberta, encerra o relatório, o ALTER roda e a fila anda."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19,
    46
   ]
+ },
+ "padrao": true,
+ "problema": "Numa publicação à noite, um ALTER TABLE que acrescenta uma coluna não termina. Pouco depois, a loja inteira para de listar pedidos. O banco está ligado e quase sem uso de processador.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem espera no modelo básico",
+   "colunas": [
+    [
+     "Já há compartilhada",
+     [
+      "outra compartilhada entra",
+      "exclusiva espera"
+     ]
+    ],
+    [
+     "Já há exclusiva",
+     [
+      "compartilhada espera",
+      "outra exclusiva espera"
+     ]
+    ]
+   ],
+   "nota": "Modelo de livro. No PostgreSQL, um SELECT comum não espera trava de linha."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "A fila que parou a loja",
+   "passos": [
+    [
+     "passo",
+     "Relatório segura a tabela",
+     "transação aberta"
+    ],
+    [
+     "passo",
+     "ALTER TABLE espera",
+     "quer a tabela só para si"
+    ],
+    [
+     "fim",
+     "Consultas novas esperam",
+     "atrás do ALTER"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-pess": "o uso deliberado da trava para reservar uma linha antes de decidir com base nela",
+  "b-intent": "o aviso na tabela que faz o ALTER saber que há trava abaixo sem conferir linha por linha"
+ },
+ "erros": [
+  "Culpar o ALTER TABLE pela parada sem procurar a transação antiga que o faz esperar.",
+  "Manter a transação aberta enquanto espera uma pessoa ou um serviço externo."
+ ],
+ "comecar": "Numa espera, descubra quem segura a trava e há quanto tempo a transação está aberta. No PostgreSQL, comece por pg_locks e pg_stat_activity, e defina um lock_timeout nas mudanças de estrutura.",
+ "desafio": {
+  "pergunta": "Na próxima publicação, o relatório pode estar aberto de novo. O que fazer para o ALTER TABLE não parar a loja?",
+  "resposta": "Definir um lock_timeout curto na sessão que faz o ALTER. Se não conseguir a trava, ele desiste, a fila anda e a publicação tenta de novo depois."
  }
 }

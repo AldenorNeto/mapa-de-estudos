@@ -6,16 +6,64 @@
  "lugar": "É uma consulta de banco de dados, no caso em que as tabelas estão em nós diferentes.",
  "patente": 5,
  "motivo": "Mostra o custo de espalhar dados, problema de quem já passou para vários nós.",
- "frase": "Juntar dados que estão em nós diferentes é caro.",
+ "frase": "Join distribuído é juntar tabelas cujas linhas estão em servidores diferentes, o que custa rede e tempo.",
  "explicacao": [
-  "Join distribuído é uma junção entre tabelas que estão em nós ou shards diferentes. Um banco monolítico faz isso na memória local, mas em um sistema sharded o banco nem sabe que há outros nós, e a aplicação precisa coordenar a consulta. Por isso a regra prática é evitar esse cenário, e não resolvê-lo.",
-  "Há duas alternativas: enviar a consulta para todos os shards e juntar os resultados, ou planejar os dados para que a junção aconteça dentro de um mesmo nó. A consequência é que o custo de rede e de latência cresce com o número de shards, e a escolha da chave de partição define quais consultas ficam baratas."
+  "Em um banco único, o join acontece dentro de uma máquina. Dividido em shards, as linhas podem estar separadas, e juntá-las exige levar dados pela rede. Quando a própria aplicação faz a divisão, é ela que precisa coordenar isso.",
+  "A primeira defesa é desenhar os dados para o join ser local, escolhendo a chave de divisão pelas consultas mais frequentes. Isso é co-location.",
+  "Nenhuma chave serve a todas as perguntas. O que sobra vai a todos os shards, o scatter-gather, ou é calculado antes e guardado. A escolha da chave define o que fica barato."
  ],
- "exemplo": "Consultar os pedidos de um usuário é barato se usuários e pedidos estão no mesmo shard por user_id, mas listar produtos por nome exige consultar todos os shards.",
+ "exemplo": {
+  "cena": "A loja tem pedidos, clientes e produtos em 4 shards, que são pedaços do banco em servidores separados.",
+  "passos": [
+   "Clientes e pedidos são divididos pelo código do cliente. A tela Meus pedidos vai a um shard e junta os dois ali.",
+   "Produtos não têm cliente. Como a tabela é pequena e muda pouco, ganha uma cópia em cada shard, e o join com pedidos fica local.",
+   "A tela de mais vendidos não informa cliente. A consulta vai aos 4 shards, e um coordenador soma as partes antes de ordenar.",
+   "Como a tela é muito aberta, a loja passa a calcular esse total de tempos em tempos e guardar o resultado pronto."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
- }
+ },
+ "problema": "Uma loja divide o banco em 4 servidores pelo código do cliente. A tela de mais vendidos do mês, que antes era uma consulta só, agora precisa de dados dos 4. Ela fica lenta e ocupa todos a cada abertura.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas telas da mesma loja",
+   "colunas": [
+    [
+     "Meus pedidos",
+     [
+      "informa o cliente",
+      "usa 1 shard",
+      "join local"
+     ]
+    ],
+    [
+     "Mais vendidos",
+     [
+      "não informa cliente",
+      "usa os 4 shards",
+      "coordenador soma e ordena"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "coloc": "deixa clientes, pedidos e a cópia de produtos no mesmo shard, para o join não usar a rede",
+  "scatter": "atende a pergunta que a chave não cobre, consultando os 4 shards e juntando as partes"
+ },
+ "erros": [
+  "Dividir o banco antes de saber quais consultas cruzam os pedaços.",
+  "Pegar só os primeiros de cada shard e achar que isso dá o ranking certo do total."
+ ],
+ "comecar": "Liste as consultas com join mais frequentes e marque a coluna que todas filtram. Ela é a primeira candidata a chave de divisão.",
+ "desafio": {
+  "pergunta": "A loja ganha vendedores, e a tela mais usada passa a ser os pedidos de um vendedor. Com a chave por cliente, o que acontece?",
+  "resposta": "Os pedidos de um vendedor estão espalhados, então a tela vai aos 4 shards. Se isso pesar, vale manter uma cópia organizada por vendedor, ao custo de gravar duas vezes."
+ },
+ "padrao": true
 }

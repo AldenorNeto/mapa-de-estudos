@@ -6,16 +6,25 @@
  "lugar": "É a forma de evitar o custo do join distribuído: guardar junto o que será consultado junto.",
  "patente": 4,
  "motivo": "É a forma de evitar join caro, relevante só com dados particionados.",
- "frase": "Modelar os dados para que o join aconteça dentro do shard.",
+ "frase": "Co-location é dividir os dados de modo que as linhas que costumam ser juntadas fiquem no mesmo shard.",
  "explicacao": [
-  "Co-location é modelar os dados para que as tabelas que se juntam fiquem no mesmo shard. Ela é a solução mais usada em sistemas sharded: escolhe-se uma chave de partição dominante, como user_id, e organiza-se o restante em torno dela. Assim o join é local e não gasta rede.",
-  "Para tabelas que não seguem a chave, há três saídas: replicar a tabela pequena em todos os shards, denormalizar gravando o nome do produto no pedido, ou fazer uma consulta em duas etapas. Em bancos distribuídos como o CockroachDB, o mesmo efeito vem de table localities com PARTITION BY. O trade-off é que o schema fica mais rígido e algumas consultas ficam caras."
+  "Um shard é um pedaço do banco, em um servidor. Se as tabelas usam a mesma chave de divisão, as linhas relacionadas caem no mesmo pedaço, e o join acontece ali, sem atravessar a rede. No Citus, extensão do PostgreSQL, isso tem esse nome.",
+  "Tabela que não tem essa chave pede outra saída: copiá-la inteira em todos os shards, se for pequena e mudar pouco; gravar o dado repetido na linha; ou consultar em duas etapas. O preço é um desenho mais rígido."
  ],
- "exemplo": "Replicar a tabela de produtos em todos os shards permite que o join entre pedidos e produtos seja local em cada um deles.",
+ "exemplo": "Uma rede de academias divide alunos e treinos pelo código do aluno. A lista de 300 exercícios é copiada em todos os shards. A ficha de treino sai de um shard só.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
- }
+ },
+ "erros": [
+  "Escolher a chave pelo que é fácil de dividir, e não pelas tabelas que se juntam nas consultas.",
+  "Replicar em todos os shards uma tabela grande ou que muda o tempo todo."
+ ],
+ "desafio": {
+  "pergunta": "A academia quer a lista dos alunos que fizeram agachamento, em toda a rede. A co-location por aluno resolve em um shard?",
+  "resposta": "Não. Os alunos estão espalhados, então a consulta vai a todos os shards. O join com exercícios continua local em cada um, porque a tabela é replicada."
+ },
+ "padrao": true
 }

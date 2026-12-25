@@ -6,16 +6,62 @@
  "lugar": "Read committed é um nível de isolamento intermediário e fica sob isolamento, com o RCSI como uma implementação dele.",
  "patente": 5,
  "motivo": "É o padrão de muitos bancos, então vale saber o que ele não protege.",
- "frase": "A leitura só enxerga dados já confirmados.",
+ "frase": "Read committed é o nível de isolamento em que cada comando só enxerga dados já confirmados, mas não promete que eles continuem iguais depois.",
  "explicacao": [
-  "READ COMMITTED garante que uma leitura nunca vê dados não confirmados, o que elimina dirty reads. Porém, cada instrução enxerga o último estado confirmado no momento em que roda, então a mesma consulta pode devolver valores diferentes dentro de uma transação. O nome significa apenas leia dados confirmados, nada mais.",
-  "No SQL Server tradicional, essa garantia é implementada com locks compartilhados, e a leitura pode esperar um escritor. Há uma variante com versionamento de linhas, o RCSI. Para muitos sistemas, READ COMMITTED é um bom padrão, mas ele não serve para lógica que lê o mesmo dado mais de uma vez."
+  "O nível cumpriu o que promete: nenhuma compra viu dado não confirmado. O que ele não promete é que o valor lido continue valendo. Se a segunda compra relesse o cupom depois de a primeira confirmar, receberia 0 em vez de 1.",
+  "O erro estava na distância entre ler e gravar. No comando único, o banco confere a condição na própria gravação. Se outra transação está alterando a linha, ele espera e avalia a condição sobre o valor novo.",
+  "O modo de evitar a leitura suja varia. O SQL Server, por padrão, faz a leitura esperar o escritor. O PostgreSQL, e o SQL Server com RCSI, entregam a última versão confirmada sem esperar.",
+  "Como padrão, serve bem a comandos independentes. Quando a transação precisa ler e depois decidir, use comando atômico, trava na leitura ou um nível mais alto."
  ],
- "exemplo": "Uma transação lê o saldo como 100, outra confirma 500, e uma segunda leitura da primeira transação já retorna 500.",
+ "exemplo": {
+  "cena": "O cupom tem 1 uso restante. Dois clientes fecham a compra ao mesmo tempo, num banco no nível padrão. Números inventados para o exemplo.",
+  "passos": [
+   "A primeira compra lê o cupom: 1 uso.",
+   "A segunda compra também lê 1, porque a primeira ainda não gravou nada.",
+   "A primeira grava 0 e confirma. A segunda grava 0 por cima e também confirma.",
+   "A equipe troca leitura e gravação por um único comando: desconta 1 somente se usos for maior que zero. A segunda compra afeta zero linhas e é recusada."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "problema": "Um cupom de desconto vale um único uso, e a loja o concedeu duas vezes. O código consultava os usos restantes dentro de uma transação e nunca leu nada sem confirmação.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Alguém alterou a linha e não confirmou. E agora?",
+   "colunas": [
+    [
+     "SQL Server sem RCSI",
+     [
+      "ler a linha: espera o outro terminar",
+      "gravar nela: espera também"
+     ]
+    ],
+    [
+     "RCSI ou PostgreSQL",
+     [
+      "ler a linha: vem o último confirmado",
+      "gravar nela: espera o outro terminar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "rcsi": "a opção do SQL Server que mantém o nível, mas troca a espera na leitura pela última versão confirmada"
+ },
+ "erros": [
+  "Entender confirmado como atual até o fim: o valor pode mudar logo depois da leitura.",
+  "Achar que a transação inteira vê uma foto só. Aqui cada comando vê o seu momento."
+ ],
+ "comecar": "Descubra o nível e o modo que o banco usa de fato. Depois procure transações que leem um valor e gravam com base nele, e troque por um comando com a condição no WHERE.",
+ "desafio": {
+  "pergunta": "O cupom passa a exigir também um limite de 3 usos por cliente, contado numa tabela de compras. O comando único no cupom resolve essa regra?",
+  "resposta": "Não sozinho. Duas compras do mesmo cliente podem contar 2 e inserir. Trave antes a linha do cliente, ou use SERIALIZABLE e repita a transação que falhar."
  }
 }

@@ -6,16 +6,26 @@
  "lugar": "Non-repeatable read é uma das três anomalias de leitura, e fica sob leitura porque ocorre ao reler o mesmo dado.",
  "patente": 5,
  "motivo": "Ajuda a entender o limite do read committed. O impacto costuma ser menor que o de escrita.",
- "frase": "A mesma linha muda entre duas leituras da transação.",
+ "frase": "Non-repeatable read é ler a mesma linha duas vezes na mesma transação e receber valores diferentes, ambos confirmados.",
  "explicacao": [
-  "Non-repeatable read acontece quando uma transação lê uma linha, outra transação altera essa linha e confirma, e a primeira relê a mesma linha e encontra outro valor. Nenhuma das leituras é suja, porque as duas eram dados confirmados. O problema está na repetição dentro da mesma transação.",
-  "Este tipo é eliminado pelo nível REPEATABLE READ, cujo nome descreve a promessa de que o que foi lido continua repetível. A consequência é que uma lógica de negócio com várias leituras, como validar e depois gravar, só é coerente se o valor lido não mudar no meio do caminho."
+  "Entre a primeira e a segunda leitura, outra transação altera a linha e confirma. Nenhuma leitura é suja. O problema é que a primeira transação misturou dois momentos do banco numa decisão só.",
+  "O READ COMMITTED permite isso, porque só promete mostrar dado confirmado. O REPEATABLE READ impede: no SQL Server, segurando a trava de leitura até o fim; no PostgreSQL, lendo sempre a mesma foto do banco.",
+  "Muitas vezes não é preciso subir o nível. Ler uma vez, guardar o valor e usar o mesmo em todos os cálculos resolve, desde que nada dependa de ele continuar atual."
  ],
- "exemplo": "Uma transação lê o saldo como 100, outra grava 500 e confirma, e ao reler a primeira transação obtém 500.",
+ "exemplo": "O fechamento de um pedido lê o frete, 15 reais, e mostra o total. Outra transação muda o frete para 22 e confirma. Ao gravar a cobrança, o fechamento lê de novo e cobra com 22. Números inventados.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "erros": [
+  "Chamar de dirty read: o 22 já estava confirmado quando foi lido.",
+  "Achar que READ COMMITTED mantém o valor lido até o fim da transação."
+ ],
+ "desafio": {
+  "pergunta": "O fechamento precisa que o frete não mude até a cobrança ser gravada, no PostgreSQL em READ COMMITTED. O que fazer sem subir o nível?",
+  "resposta": "Ler o frete com SELECT FOR SHARE. A alteração do frete passa a esperar o fim do fechamento, e outras leituras seguem normalmente."
  }
 }

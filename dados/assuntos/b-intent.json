@@ -8,11 +8,11 @@
  "motivo": "Explica por que um ALTER TABLE espera mesmo sem ninguém mexer na tabela inteira.",
  "frase": "Trava de aviso que marca, no nível de cima, que alguma linha daquela tabela ou página está bloqueada.",
  "explicacao": [
-  "Os bancos travam em níveis: a linha, a página, a tabela. Um pedido de trava na tabela inteira teria de conferir cada linha. A intenção é um aviso no nível de cima, que diz que há trava de escrita em alguma linha dali. Com esse aviso, o pedido de tabela sabe logo do conflito.",
+  "Os bancos travam em níveis: a linha, a página, a tabela. Um pedido de trava na tabela inteira teria de conferir cada linha. A intenção é um aviso no nível de cima, que diz que há, ou vai haver, trava em alguma linha dali. Com esse aviso, o pedido de tabela sabe logo do conflito.",
   "Os tipos principais são IS, para leitura em linhas, e IX, para escrita em linhas. Dois IX convivem, porque as linhas podem ser diferentes. Um IX não convive com uma trava de leitura da tabela inteira.",
-  "Se muitas linhas de uma transação viram trava, o banco pode trocar tudo por uma trava de tabela. Essa escalada transforma paralelismo em espera. Ela aparece quando um ALTER TABLE fica parado esperando transações abertas."
+  "Se uma transação trava muitas linhas, o banco pode trocar tudo por uma trava de tabela. Essa escalada transforma paralelismo em espera. Depois dela, até transações que mexem em outras linhas esperam."
  ],
- "exemplo": "Uma transação atualiza o pedido 10 e outra lê o pedido 20, cada uma com sua trava de linha. Um ALTER TABLE que chega pede a tabela inteira e espera as duas terminarem.",
+ "exemplo": "Uma transação atualiza o pedido 10 e outra atualiza o pedido 20, cada uma com sua trava de linha. Um ALTER TABLE que chega pede a tabela inteira e espera as duas terminarem.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -28,5 +28,26 @@
  "desafio": {
   "pergunta": "Duas transações escrevem linhas diferentes da mesma tabela. Elas se bloqueiam?",
   "resposta": "Não. Cada uma pega IX na tabela, que convive com outro IX, e trava só a sua linha."
- }
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "As travas de quem atualiza o pedido 10",
+   "camadas": [
+    [
+     "Tabela: IX",
+     "aviso de que há escrita em algum ponto abaixo"
+    ],
+    [
+     "Página: IX",
+     "o mesmo aviso, um nível abaixo"
+    ],
+    [
+     "Linha do pedido 10: X",
+     "a trava que protege o dado"
+    ]
+   ],
+   "nota": "Níveis do SQL Server. O ALTER TABLE esbarra no aviso da tabela, sem olhar linha por linha."
+  }
+ ]
 }

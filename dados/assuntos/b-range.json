@@ -28,5 +28,46 @@
  "desafio": {
   "pergunta": "E se a consulta fosse 'pedidos entre 1000 e 1200'? O que muda?",
   "resposta": "O intervalo fica menor, então menos inserções esperam. A proteção continua, mas o custo cai."
- }
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Um pedido novo chega durante a soma de 1000 a 5000",
+   "linhas": [
+    "Pedido de 3000",
+    "Pedido de 8000"
+   ],
+   "colunas": [
+    "Só linhas travadas",
+    "Intervalo travado"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Entra",
+      "surge no meio da soma"
+     ],
+     [
+      "certo",
+      "Espera",
+      "até a soma terminar"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Entra",
+      "fora da consulta"
+     ],
+     [
+      "certo",
+      "Entra",
+      "em geral, fora da faixa"
+     ]
+    ]
+   ],
+   "nota": "A trava vai até a próxima chave do índice. Um valor logo acima de 5000 também pode esperar."
+  }
+ ]
 }

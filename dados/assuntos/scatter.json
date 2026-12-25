@@ -3,19 +3,56 @@
  "nome": "Scatter-gather",
  "pai": "joins",
  "ordem": 1,
- "lugar": "É uma das formas de fazer um join distribuído: perguntar a todos os nós.",
+ "lugar": "É o que acontece quando o join ou a consulta não cabe em um shard: perguntar a todos e juntar as respostas.",
  "patente": 4,
  "motivo": "Mostra por que consultar todos os nós sai caro, um caso de dados particionados.",
- "frase": "Enviar a consulta a todos os shards e juntar os resultados.",
+ "frase": "Scatter-gather envia a mesma consulta a todos os shards e junta as respostas em quem coordenou o pedido.",
  "explicacao": [
-  "Scatter-gather, também chamado de fan-out query, envia a mesma consulta para todos os shards. Cada um executa a sua parte e os resultados são agregados por quem coordenou. É a forma mais simples de consultar dados espalhados, e o ponto de partida de muitos engines analíticos.",
-  "O custo cresce com o número de shards, porque a latência passa a ser a do shard mais lento e o tráfego de rede aumenta. Quando a junção exige redistribuir dados, o scatter-gather vira um reshuffle. A consequência é que ele serve bem a agregações e a consultas que tocam poucos dados, mas pesa em OLTP. Presto e Spark são exemplos de engines analíticos que o usam."
+  "Também chamado de fan-out, serve quando não se sabe em qual shard está o dado, ou quando ele está em todos. Cada shard calcula a sua parte, e o coordenador soma, ordena ou concatena.",
+  "A resposta completa só sai quando o shard mais lento responde. Mais shards também significam mais tráfego e mais chances de um deles estar lento. Por isso pesa em telas frequentes, mas é comum em análises, como no Spark e no Presto.",
+  "Se um join exige mandar linhas de um shard para outro, há ainda uma redistribuição, chamada shuffle, que custa mais rede."
  ],
- "exemplo": "Contar os pedidos de todas as regiões envia o COUNT para cada shard, que devolvem valores parciais, e o coordenador soma tudo.",
+ "exemplo": "Para contar as corridas de hoje, o coordenador pede o total a 4 shards. Três respondem em cerca de 50 ms, um em 900 ms. A contagem só fica pronta após 900 ms.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
- }
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto cada shard demorou",
+   "unidade": " ms",
+   "max": 900,
+   "itens": [
+    [
+     "Shard 1",
+     40
+    ],
+    [
+     "Shard 2",
+     50
+    ],
+    [
+     "Shard 3",
+     45
+    ],
+    [
+     "Shard 4",
+     900
+    ]
+   ],
+   "nota": "Tempos inventados. Como os pedidos saem juntos, a espera é a do maior, e não a soma."
+  }
+ ],
+ "erros": [
+  "Usar fan-out numa tela aberta o tempo todo, sem perceber que ela ocupa todos os shards.",
+  "Somar as médias de cada shard: some totais e contagens, e divida no fim."
+ ],
+ "desafio": {
+  "pergunta": "Na contagem de corridas, o shard 4 cai para 60 ms e o shard 2 sobe para 700 ms. Em quanto tempo fica pronta?",
+  "resposta": "Após 700 ms, o tempo do shard mais lento agora. Melhorar um shard só ajuda até aparecer o próximo mais lento."
+ },
+ "padrao": true
 }

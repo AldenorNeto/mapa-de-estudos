@@ -6,12 +6,13 @@
  "lugar": "LSM é uma das formas de motor de armazenamento, por isso fica dentro de motores, ao lado do armazenamento colunar.",
  "patente": 5,
  "motivo": "Explica bancos de escrita rápida. É bom para escolher, longe do dia a dia.",
- "frase": "Escrita rápida por meio de arquivos ordenados e mesclados.",
+ "frase": "LSM Tree é um jeito de gravar que junta as escritas na memória e depois as descarrega no disco em arquivos ordenados.",
  "explicacao": [
-  "LSM Tree é uma estrutura de armazenamento que transforma escritas aleatórias em escritas sequenciais. Os dados entram primeiro em memória e depois são descarregados em arquivos ordenados no disco. Esses arquivos são mesclados em segundo plano para manter as leituras razoáveis.",
-  "Bancos como Cassandra, RocksDB e LevelDB usam essa estrutura. O ganho prático é escrever rápido em disco, o que serve bem a cargas de muita escrita. O custo aparece nas leituras, que podem precisar consultar mais de um arquivo até achar a versão mais recente."
+  "Gravar cada mudança no seu lugar exato do disco espalha escritas. A LSM Tree anota a escrita em um log, para não perdê-la numa queda, e a guarda em uma tabela ordenada na memória. Quando ela enche, vai para o disco de uma vez, como um arquivo ordenado que não muda mais.",
+  "A leitura procura primeiro na memória e depois nos arquivos, do mais novo para o mais antigo. Uma mesclagem em segundo plano, a compactação, junta arquivos e descarta versões velhas. Filtros de Bloom ajudam a pular arquivos que não têm a chave.",
+  "Cassandra, RocksDB e LevelDB usam essa estrutura. O ganho é na escrita; o custo aparece na leitura e no trabalho da compactação."
  ],
- "exemplo": "Um sistema de telemetria grava milhares de pontos por segundo; o motor LSM absorve essa carga e reorganiza os arquivos depois.",
+ "exemplo": "Um app de entregas grava a posição de cada moto a cada segundo. A moto 7 aparece em dois arquivos: às 13h50 na praça e às 14h05 na ponte. Vale o mais novo: ponte.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,42 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O caminho de uma posição gravada",
+   "passos": [
+    [
+     "passo",
+     "Anota no log",
+     "protege contra queda"
+    ],
+    [
+     "dado",
+     "Tabela na memória",
+     "fica ordenada"
+    ],
+    [
+     "passo",
+     "Descarrega no disco",
+     "um arquivo novo quando enche"
+    ],
+    [
+     "fim",
+     "Compacta",
+     "junta arquivos em segundo plano"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esperar leitura mais rápida: a LSM Tree otimiza principalmente a escrita.",
+  "Ignorar a compactação, que disputa o disco com as gravações e leituras."
+ ],
+ "desafio": {
+  "pergunta": "Chega a posição das 14h06 da moto 7, ainda só na memória. Que resposta a leitura dá, e precisa abrir os arquivos?",
+  "resposta": "Dá a posição das 14h06. Ela está na memória, que é consultada primeiro, então não é preciso abrir os arquivos para essa chave."
+ },
+ "padrao": true
 }

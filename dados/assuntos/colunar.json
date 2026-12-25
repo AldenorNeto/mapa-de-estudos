@@ -6,12 +6,12 @@
  "lugar": "Colunar é um tipo de motor de armazenamento, e por isso fica em motores, porque trata de como os bytes são organizados no disco.",
  "patente": 4,
  "motivo": "Explica por que consultas analíticas são rápidas. Escolha pontual.",
- "frase": "Guarda cada coluna junta, para ler menos dados.",
+ "frase": "Armazenamento colunar grava juntos os valores de cada coluna, para a consulta ler só as colunas de que precisa.",
  "explicacao": [
-  "Armazenamento colunar grava os valores de uma mesma coluna juntos, em vez de gravar linha por linha. Assim, uma consulta que precisa de apenas duas colunas de uma tabela larga lê só esses trechos do disco. Formatos como Parquet e ORC seguem essa ideia.",
-  "A consequência é que leituras analíticas, que agregam muitos registros e poucas colunas, ficam mais baratas. Em contrapartida, operações que mexem em uma linha inteira, como a alteração de um cadastro, tendem a ser menos eficientes. Por isso o formato colunar é associado a análise e não a transações."
+  "Um banco comum grava a linha inteira junta, o que é bom para abrir ou alterar um cadastro. O formato colunar grava junto todos os valores de uma coluna, depois todos os da outra. Valores do mesmo tipo e parecidos também se comprimem melhor. Parquet e ORC são formatos assim.",
+  "A consequência é que somas e médias sobre muitas linhas e poucas colunas leem bem menos disco. Já inserir ou alterar uma linha mexe em vários lugares. Por isso o colunar é associado a análise, e não a transações."
  ],
- "exemplo": "Uma média de vendas por região lê apenas as colunas valor e região, sem tocar nas demais colunas da tabela.",
+ "exemplo": "Uma tabela tem 1 milhão de vendas e 10 colunas. Para a média de valor por região, o formato colunar lê 2 colunas, ou 2 milhões de valores, e não os 10 milhões.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +19,39 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma tabela de vendas no disco",
+   "colunas": [
+    [
+     "Por linha",
+     [
+      "10, Sul, Ana",
+      "20, Norte, Bia",
+      "30, Sul, Caio"
+     ]
+    ],
+    [
+     "Por coluna",
+     [
+      "valor: 10, 20, 30",
+      "região: Sul, Norte, Sul",
+      "vendedor: Ana, Bia, Caio"
+     ]
+    ]
+   ],
+   "nota": "Três vendas inventadas, com três das colunas da tabela."
+  }
+ ],
+ "erros": [
+  "Usar formato colunar para o cadastro que é alterado uma linha por vez.",
+  "Pedir todas as colunas numa consulta e esperar o mesmo ganho."
+ ],
+ "desafio": {
+  "pergunta": "Na tabela de vendas, a tela nova mostra todas as 10 colunas de uma única venda. O formato colunar ainda ajuda?",
+  "resposta": "Pouco. Ela precisa de um valor de cada uma das 10 colunas, espalhados. Gravar por linha serve melhor a essa leitura."
+ },
+ "padrao": true
 }

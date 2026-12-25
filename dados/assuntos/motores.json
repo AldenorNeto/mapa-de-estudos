@@ -6,12 +6,21 @@
  "lugar": "São a camada física do armazenamento, abaixo da escolha do modelo.",
  "patente": 6,
  "motivo": "Explica por que um banco é bom em ler e outro em gravar. Ajuda a escolher, sem uso diário.",
- "frase": "Como os bytes são gravados no disco.",
+ "frase": "Motor de armazenamento é a parte do banco que decide como os registros viram bytes no disco e como são lidos depois.",
  "explicacao": [
-  "Motor de armazenamento é a parte do banco que transforma registros em bytes gravados no disco e decide como lê-los depois. Dois desenhos aparecem aqui. Eles representam escolhas de engenharia diferentes sobre o que otimizar, escrita ou leitura.",
-  "O ramo se divide em LSM Tree, pensada para escrever muito rápido, e armazenamento colunar, pensado para ler poucas colunas de muitos registros. A escolha de motor afeta diretamente quais consultas ficam baratas. Por isso a mesma informação pode ser guardada de formas diferentes de acordo com o uso."
+  "Todo banco tem um motor por baixo. O modelo diz como você vê o dado; o motor diz como ele é gravado. Os dois ajudam uma coisa e cobram em outra.",
+  "Muitos bancos relacionais, como o PostgreSQL e o MySQL, usam por padrão tabelas gravadas por linha e índices em árvore B. É um meio-termo que atende bem a leitura e a alteração de poucos registros.",
+  "Aqui aparecem dois desenhos para as pontas. A LSM Tree acelera a escrita contínua. O formato colunar barateia a análise de poucas colunas em muitas linhas. Eles respondem a eixos diferentes e até podem ser combinados."
  ],
- "exemplo": "Um sistema de sensores que grava milhares de leituras por segundo tende a usar um motor com escrita rápida, enquanto um painel que calcula médias por coluna tende a usar formato colunar.",
+ "exemplo": {
+  "cena": "O serviço registra cada exibição com 10 informações, e o painel quer só o tempo médio assistido por país. Números inventados.",
+  "passos": [
+   "Os registros chegam aos milhares por segundo. A equipe os grava em um banco com LSM Tree, feito para receber muita escrita.",
+   "O painel usa só 2 das 10 informações: país e segundos assistidos. Gravadas por linha, as outras 8 seriam lidas à toa.",
+   "A cada hora, a equipe copia os registros para arquivos colunares, e o painel passa a ler de lá.",
+   "O preço é guardar duas cópias e aceitar um painel atrasado em até cerca de uma hora."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +28,64 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Um serviço de vídeo grava cada toque no botão de assistir no mesmo banco onde o painel calcula médias. À noite os cliques disparam, o painel fica lento e a gravação atrasa. Um só jeito de guardar não serve igualmente aos dois trabalhos.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O caminho de uma exibição até o painel",
+   "passos": [
+    [
+     "dado",
+     "Exibição",
+     "10 informações"
+    ],
+    [
+     "passo",
+     "Grava com LSM Tree",
+     "recebe os picos de escrita"
+    ],
+    [
+     "passo",
+     "Copia a cada hora",
+     "para arquivos colunares"
+    ],
+    [
+     "fim",
+     "Painel",
+     "média por país"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Quanto do registro o painel precisa ler",
+   "unidade": "%",
+   "itens": [
+    [
+     "Gravado por linha",
+     100
+    ],
+    [
+     "Gravado por coluna",
+     20
+    ]
+   ],
+   "nota": "Conta: 2 de 10 informações são 20%. Supõe informações do mesmo tamanho e sem compressão."
+  }
+ ],
+ "partes": {
+  "lsm": "recebe as exibições que chegam sem parar, gravando em lotes ordenados",
+  "colunar": "guarda a cópia de análise, para o painel ler só país e segundos assistidos"
+ },
+ "erros": [
+  "Escolher o motor sem medir se o sistema mais grava, mais altera ou mais analisa.",
+  "Separar os dados em dois motores antes de o banco atual dar sinais de que não aguenta."
+ ],
+ "comecar": "Meça quantas gravações por segundo o sistema recebe e quantas colunas as consultas pesadas usam. Depois veja qual motor o seu banco já oferece.",
+ "desafio": {
+  "pergunta": "O painel agora precisa mostrar cada exibição com no máximo um minuto de atraso. O que muda no desenho das cópias por hora?",
+  "resposta": "A cópia precisa rodar em intervalos menores que um minuto, ou o painel ler também os registros recentes. A cópia por hora já não atende."
+ },
+ "padrao": true
 }

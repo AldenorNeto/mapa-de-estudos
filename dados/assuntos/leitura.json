@@ -6,16 +6,69 @@
  "lugar": "Leitura é um dos dois grupos de anomalias, por isso fica dentro de anomalias, separado das anomalias de escrita.",
  "patente": 6,
  "motivo": "Agrupa as anomalias que fazem um relatório ou uma regra enxergar dados incoerentes.",
- "frase": "A mesma consulta devolve resultados diferentes.",
+ "frase": "Anomalias de leitura são os erros em que uma transação vê dados que não foram confirmados ou que mudam enquanto ela ainda está trabalhando.",
  "explicacao": [
-  "Anomalias de leitura acontecem quando uma transação lê dados que mudam ou que nunca foram oficialmente confirmados. Os três tipos clássicos são dirty read, non-repeatable read e phantom read. Eles se diferenciam pelo que mudou: um valor não confirmado, uma linha já lida ou o conjunto de linhas que atende a uma condição.",
-  "A consequência prática é que a mesma transação pode tomar uma decisão com base em um dado que depois deixou de existir ou mudou. Níveis mais altos de isolamento eliminam esses tipos em ordem crescente, e o nível escolhido define quais deles a aplicação aceita."
+  "Os três passos parecem o mesmo erro, mas mudou uma coisa diferente em cada um. No primeiro, o valor nunca foi confirmado: é dirty read. No segundo, uma linha já lida mudou: é non-repeatable read. No terceiro, o conjunto de linhas mudou: é phantom read.",
+  "A diferença importa porque a proteção cresce junto. Ler só dado confirmado resolve o primeiro. Manter estável o que já foi lido resolve o segundo. Para o terceiro é preciso fixar também quais linhas a consulta enxerga, com uma foto do banco ou travando o intervalo.",
+  "Para o relatório, o que se quer é uma visão única do começo ao fim. No PostgreSQL, o REPEATABLE READ já entrega isso. No SQL Server, o SNAPSHOT entrega sem travar os atendentes."
  ],
- "exemplo": "Uma consulta de pedidos com total acima de 1000 retorna 2 linhas no início da transação e 3 depois que outra transação insere um novo pedido.",
+ "exemplo": {
+  "cena": "O fechamento roda uma transação que faz várias consultas enquanto os atendentes continuam vendendo. Números inventados para o exemplo.",
+  "passos": [
+   "Um atendente lança uma venda de 12 reais e ainda não confirma. O fechamento, lendo sem proteção, já a soma. A venda é cancelada com ROLLBACK.",
+   "O fechamento lê a venda 7: 30 reais. Um desconto é confirmado e, na releitura, ela vale 25.",
+   "O fechamento lista 40 vendas do dia. Uma nova é confirmada e a contagem seguinte dá 41."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    19
   ]
+ },
+ "padrao": true,
+ "problema": "O fechamento de caixa de uma cafeteria imprime um relatório em que o total não bate com a soma das vendas listadas. Cada número saiu do banco, só que de momentos diferentes.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que mudou no meio do fechamento",
+   "colunas": [
+    [
+     "Dirty read",
+     [
+      "um valor não confirmado",
+      "a venda de 12 cancelada"
+     ]
+    ],
+    [
+     "Non-repeatable read",
+     [
+      "uma linha já lida",
+      "a venda 7: 30 vira 25"
+     ]
+    ],
+    [
+     "Phantom read",
+     [
+      "o conjunto de linhas",
+      "40 vendas viram 41"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dirty": "o caso da venda cancelada que entrou na soma, o único que envolve dado não confirmado",
+  "nonrep": "o caso da venda 7, em que o relatório mistura o antes e o depois do desconto",
+  "phantom": "o caso da venda que surge na contagem sem que nenhuma linha lida tenha mudado"
+ },
+ "erros": [
+  "Achar que READ COMMITTED dá um relatório coerente: cada consulta pode ver um momento diferente.",
+  "Subir para o nível mais forte sem ver se uma foto fixa do banco já resolvia."
+ ],
+ "comecar": "Ache os relatórios e validações que fazem mais de uma consulta na mesma transação. Pergunte se os resultados precisam ser do mesmo instante e confira o nível em uso.",
+ "desafio": {
+  "pergunta": "O fechamento passa a fazer uma única consulta que devolve as vendas e o total juntos, no PostgreSQL em READ COMMITTED. Ainda pode haver diferença entre os dois?",
+  "resposta": "Não. Nesse banco, cada comando enxerga uma foto tirada no início dele. Lista e total saem do mesmo instante, sem mudar o nível."
  }
 }

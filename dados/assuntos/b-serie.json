@@ -24,5 +24,24 @@
    43
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pontos do sensor guardados depois de um ano",
+   "unidade": " milhões",
+   "max": 31.5,
+   "itens": [
+    [
+     "Tudo em detalhe",
+     31.5
+    ],
+    [
+     "30 dias e médias por hora",
+     2.6
+    ]
+   ],
+   "nota": "Conta: 30 x 86.400 = 2.592.000 medições, mais 335 x 24 = 8.040 médias, cerca de 2,6 milhões."
+  }
+ ]
 }
