@@ -9,14 +9,14 @@ Cada assunto é um arquivo `dados/assuntos/<id>.json` (formato em `FORMATO.md`).
 3. `node dados/validar.js conferir <id>` e corrija até aparecer APROVADA.
 4. Pare aí. A revisão é de outra pessoa. Não rode o `montar.js`, não edite outro arquivo e não faça commit.
 
-APROVADA com dúvidas também conta como pronto: quem escreve registra a dúvida, quem revisa resolve.
+APROVADA com dúvidas também conta como pronto para quem escreve: ele registra a dúvida, e quem revisa resolve e apaga. Enquanto houver dúvida, o `validar.js` sem argumento reprova e nada é publicado.
 
 ## Os dois tipos
 
 O `preparar` diz qual é. Não escolha.
 
 - **visao**: tem assuntos dentro. Precisa ser entendida sozinha, sem abrir mais nada. Explica o todo e como as partes se ligam. De 220 a 650 palavras, sem contar figuras e partes.
-- **peca**: não tem nada dentro. Explica uma coisa só. De 60 a 240 palavras.
+- **peca**: não tem nada dentro. Explica uma coisa só. De 60 a 240 palavras, contando frase, explicacao, exemplo, erros e desafio.
 
 ## Campos
 
@@ -45,6 +45,13 @@ O `preparar` diz qual é. Não escolha.
 7. **Conta aparece por extenso** e tem que fechar. Número inventado para ilustrar diz isso na `nota` da figura.
 8. **Português simples**, frase curta, sem travessão, sem markdown, sem emoji.
 9. O repo é público: nada de nome de pessoa real, empresa onde alguém trabalha ou contato.
+
+## O que o validador também reprova
+
+- Frase com mais de 30 palavras.
+- Palavra com mais de 24 letras, que não cabe no celular.
+- Travessão de qualquer tamanho, emoji, markdown, HTML, link e e-mail.
+- Expressões de enchimento, como "vale ressaltar", "em resumo", "crucial", "fundamental" e "robusto".
 
 ## Quando usar o placar
 

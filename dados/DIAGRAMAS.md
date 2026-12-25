@@ -25,7 +25,7 @@ Toda figura tem `tipo` e `titulo`, e pode ter `nota`.
 ## Regras
 
 - Um diagrama responde uma pergunta. Se precisa de legenda longa, são dois.
-- Até 6 passos, 3 colunas, 5 barras. Frases curtas.
+- Fluxo de 3 a 6 passos; comparar 2 ou 3 colunas de até 5 itens; camadas e barras de 2 a 5; matriz de 2 ou 3 linhas por 2 colunas; grafo de 3 a 7 nós, 2 a 4 fileiras e 2 a 8 ligações. Frases curtas.
 - Número inventado para ilustrar diz isso na `nota`. Número calculado mostra a conta.
 - Imagem só quando um diagrama não resolve, e nunca de fora do repo.
 
@@ -48,9 +48,10 @@ Use quando há ida e volta, mais de um caminho ou uma ligação que não deve ex
 {"tipo":"grafo","titulo":"Quem fala com quem num pedido","nos":[["cliente","pessoa","Cliente","Faz o pedido e recebe a resposta."],["loja","passo","Loja","Confere o pedido e responde."],["banco","dado","Banco","Guarda o estoque da loja."]],"fileiras":[["cliente"],["loja"],["banco"]],"ligacoes":[["cliente","loja","Pede duas canecas azuis."],["banco","loja","Informa que há cinco canecas.","dado"],["loja","cliente","Confirma o pedido das duas canecas."]]}
 ```
 
-- `nos`: `[id, tipo, nome, nota]`, de 3 a 7. A nota diz o papel do nó. Tipos: `pessoa`, `passo`, `dado`, `decisao`, `fim`.
+- `nos`: `[id, tipo, nome, nota]`, de 3 a 7. A nota diz o papel do nó. Tipos: `pessoa` (alguém que age), `passo` (programa, serviço ou processo que faz algo), `dado` (o que é guardado ou consultado), `decisao` (onde o caminho se divide), `fim` (resultado).
 - `fileiras`: de cima para baixo, com até 3 nós cada. `null` deixa um espaço vazio, para alinhar com a fileira vizinha.
 - `ligacoes`: `[de, para, texto]`, na ordem em que acontecem. O texto diz o que passa ali, no exemplo da página. Um quarto campo, opcional: `dado` para informação consultada, `barrada` para o que não deve passar (deixe por último).
+- Nome de nó: a maior palavra tem até 24 letras numa fileira de 1 nó, 14 numa de 2 e 9 numa de 3.
 - Só dá para ligar nós de fileiras vizinhas, ou vizinhos na mesma fileira, e as linhas não podem se cruzar. O conferidor acusa e diz o que mudar.
 
 No `placar`, cada algarismo é um caso: 1 acertou, 0 errou. O mesmo caso fica sempre na mesma posição em todas as versões. Não escreva porcentagem nem "aprovada" no `titulo` ou na `mudanca`: o app calcula.

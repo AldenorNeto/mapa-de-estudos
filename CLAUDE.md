@@ -1,5 +1,7 @@
 # Mapa de estudos
 
+Pegando o projeto agora? Comece por `dados/CONTINUAR.md`: para que serve, o que fazer e como.
+
 Repo e página públicos: nada de contato, chave ou assunto de trabalho.
 
 **Dados e app são separados.** `dados/` tem todo o conteúdo e se valida sozinho. `app/` tem só visual e navegação e se monta a partir dos dados. Texto de assunto nunca vai para `app/`, e o `dados/validar.js` nunca lê `app/`. Os arquivos da raiz (`index.html`, `dados.json`, `posicoes.json`, `sw.js`, `versao.txt`) são gerados: não edite.

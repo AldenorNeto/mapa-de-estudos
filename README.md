@@ -2,7 +2,7 @@
 
 Mapa navegável de tudo o que estudo: hierarquia entre os assuntos, texto de leitura em cada um e patente de importância (1 a 10).
 
-- `dados/`: todo o conteúdo, um JSON por assunto, com validador próprio. Não depende do app. Comece por `dados/FORMATO.md`.
+- `dados/`: todo o conteúdo, um JSON por assunto, com validador próprio. Não depende do app. Comece por `dados/CONTINUAR.md`.
 - `app/`: visual e navegação. Se monta a partir dos dados e não tem conteúdo dentro.
 - Raiz: o site pronto, gerado por `node app/montar.js`.
 

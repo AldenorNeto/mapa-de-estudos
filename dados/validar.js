@@ -5,6 +5,7 @@
 //   node dados/validar.js ler <id>         mostra o assunto inteiro em texto corrido, para revisar o conteúdo
 //   node dados/validar.js resposta <id>    mostra a resposta do desafio, que o ler esconde
 //   node dados/validar.js arvore [id]      mostra a hierarquia, com a patente de cada um
+//   node dados/validar.js falta            lista o que está incompleto, da maior patente para a menor
 //   node dados/validar.js situacao         diz quanto do conteúdo já foi conferido
 //   node dados/validar.js conferido <id> "<quem>" [fonte...]   registra que o conteúdo foi conferido
 const fs=require('fs'),crypto=require('crypto'),AQUI=__dirname.replace(/\\/g,'/'),PASTA=AQUI+'/assuntos',FORMATO=1;
@@ -132,6 +133,8 @@ if(require.main===module){const [cmd='tudo',id,...resto]=process.argv.slice(2),f
   s('Vale conferir',p.valeConferir);s('Dúvidas',...(p.duvidas||[]));s('Origem',`${p.origem.tipo}, issues: ${p.origem.issues.join(', ')||'nenhuma'}`);s('Conferido',!p.conferido?'ainda não':marca(p)===p.conferido.marca?`em ${p.conferido.em}, por ${p.conferido.por}. Fontes: ${(p.conferido.fontes||[]).join(', ')||'nenhuma'}`:'mudou depois da última conferência');console.log(l.join('\n'))}
  else if(cmd==='resposta'&&id)console.log(abrir(id).desafio?.resposta||'Este assunto não tem desafio.');
  else if(cmd==='arvore'){const arv=arvore();(function desce(k,n){const a=arv.get(k);console.log(' '.repeat(n)+`${k}=${a.nome} [${a.p.patente??'-'}]`);a.filhos.forEach(f=>desce(f,n+1))})(id||[...arv.values()].find(a=>a.pai==null).id,0)}
+ else if(cmd==='falta'){const arv=arvore(),l=[...arv.values()].sort((x,y)=>(y.p.patente??0)-(x.p.patente??0));
+  for(const [nome,f] of [['Fora do padrão novo',a=>!a.p.padrao],['Com assuntos dentro e sem figura',a=>a.filhos.length&&!a.p.figuras],['Com dúvida anotada (valeConferir)',a=>a.p.valeConferir]]){const s=l.filter(f);console.log(`\n${nome}: ${s.length}`);s.slice(0,15).forEach(a=>console.log(`  [${a.p.patente??'-'}] ${a.id} = ${a.nome}`))}}
  else if(cmd==='situacao'){const l=[...arvore().values()].map(a=>a.p),c=l.filter(p=>p.conferido),v=c.filter(p=>marca(p)!==p.conferido.marca);console.log([`${l.length} assuntos`,`${l.filter(p=>p.padrao).length} já no padrão novo`,`${c.length-v.length} com o conteúdo conferido`,`${v.length} mudaram depois de conferidos${v.length?': '+v.map(p=>p.id).join(' '):''}`,`${l.filter(p=>p.valeConferir).length} com uma dúvida anotada (valeConferir)`].join('\n'))}
  else if(cmd==='conferido'&&id&&resto[0]){const p=abrir(id),r=conferir(p,id);if(r.length){console.log('Antes de registrar, corrija:\n- '+r.join('\n- '));process.exit(1)}const h=new Date();p.conferido={em:[h.getFullYear(),h.getMonth()+1,h.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),por:resto[0],marca:marca(p),...(resto.length>1&&{fontes:resto.slice(1)})};gravar(p);console.log('Registrado. Se o texto mudar, o registro deixa de valer.')}
  else if(cmd==='preparar'&&id){const arv=arvore(),no=arv.get(id),p=no.p,A=k=>arv.get(k)?.p||{},nm=k=>arv.get(k)?.nome||k,visao=no.filhos.length>0,ramo=k=>arv.get(k).filhos.flatMap(f=>[f,...ramo(f)]),irmaos=(arv.get(no.pai)?.filhos||[]).filter(k=>k!==id),fundo=(visao?no.filhos.flatMap(ramo):irmaos).slice(0,40);
@@ -143,4 +146,4 @@ if(require.main===module){const [cmd='tudo',id,...resto]=process.argv.slice(2),f
    ...(fundo.length?['DEFINIÇÕES DOS TERMOS DESTE RAMO (antes de usar um destes nomes, confira se o caso bate com a definição)',...fundo.map(k=>`- ${nm(k)}: ${A(k).frase||''}`),'']:[]),
    'LIMITES',...LIMITES[visao?'visao':'peca'],'',
    `ARQUIVO A EDITAR: dados/assuntos/${id}.json`,'Não mude id, nome, pai, ordem, patente nem origem. Troque os campos abaixo, acrescente "padrao": true e use "duvidas": ["..."] para o que o revisor precisa resolver.',JSON.stringify(molde,null,1)].join('\n'))}
- else console.log('Comandos: conferir, preparar, ler, resposta <id>; arvore [id]; situacao; conferido <id> "<quem>" [fonte...]; sem comando, confere tudo')}
+ else console.log('Comandos: conferir, preparar, ler, resposta <id>; arvore [id]; falta; situacao; conferido <id> "<quem>" [fonte...]; sem comando, confere tudo')}
