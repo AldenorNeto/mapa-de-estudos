@@ -24,5 +24,34 @@
  "desafio": {
   "pergunta": "Quanta memória ocupam 1 milhão de vetores de 3.072 bytes e, depois, com 96 bytes cada?",
   "resposta": "Sem compressão, 1 milhão vezes 3.072 bytes dá cerca de 3,07 GB. Com PQ, 1 milhão vezes 96 bytes dá cerca de 96 MB. A conta mostra a economia, sem contar o dicionário."
- }
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "De onde vêm as 32 vezes",
+   "passos": [
+    [
+     "dado",
+     "Vetor original",
+     "768 números, 3.072 bytes"
+    ],
+    [
+     "passo",
+     "Divide em 96 partes",
+     "8 números em cada, 32 bytes"
+    ],
+    [
+     "passo",
+     "Procura no dicionário",
+     "o centro mais próximo de cada parte"
+    ],
+    [
+     "fim",
+     "Guarda os códigos",
+     "96 códigos de 1 byte: 96 bytes"
+    ]
+   ],
+   "nota": "32 bytes viram 1 byte em cada parte. O dicionário ocupa espaço à parte."
+  }
+ ]
 }

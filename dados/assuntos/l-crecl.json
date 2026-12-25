@@ -6,12 +6,22 @@
  "lugar": "Fica sob RAGAS como métrica de recuperação, complementar à precisão do contexto.",
  "patente": 4,
  "motivo": "Aponta trecho que faltou, uma das partes da avaliação.",
- "frase": "Recall do contexto verifica se a recuperação trouxe tudo o que era preciso para responder.",
+ "padrao": true,
+ "frase": "Recall do contexto mede quanto do que era preciso para responder chegou nos trechos recuperados.",
  "explicacao": [
-  "Recall do contexto, em inglês context recall, compara o contexto recuperado com o ground truth. A resposta correta é decomposta em afirmações necessárias, e a métrica conta quantas delas aparecem no contexto recuperado. Quando faltam informações, o retriever perdeu conteúdo importante.",
-  "A métrica é do retriever. Um valor baixo indica que a busca não trouxe o trecho certo, e a solução costuma passar por revisar o chunking, aumentar o K ou adotar busca híbrida. Como ela exige ground truth, é a métrica mais cara de manter, e por isso o RAGAS oferece geração sintética para criar casos de teste."
+  "Em inglês, context recall. A resposta de referência, escrita ou revisada antes, é quebrada em afirmações. A nota é quantas delas o contexto apoia, divididas pelo total.",
+  "É uma nota da busca: a resposta do modelo não entra. Se sai baixa, algo não veio. Vale revisar o tamanho dos trechos, trazer mais deles ou juntar busca por palavra com busca por sentido.",
+  "O custo está na referência, que alguém precisa manter. O Ragas também gera perguntas de teste a partir dos documentos, e convém que uma pessoa as revise."
  ],
- "exemplo": "Se a resposta correta diz que a capital é Brasília e foi fundada em 1960, mas o contexto traz só a parte da capital, o recall fica em 0,50.",
+ "exemplo": "A referência diz que Brasília é a capital do Brasil e foi inaugurada em 1960. O contexto recuperado só fala da capital. É 1 afirmação apoiada em 2: recall de 0,50.",
+ "erros": [
+  "Trocar o modelo que responde para subir o recall, que só depende do que a busca trouxe.",
+  "Aceitar uma referência incompleta, que deixa a nota alta sem cobrir o que era preciso."
+ ],
+ "desafio": {
+  "pergunta": "A resposta sobre Brasília saiu com o ano certo, mas o contexto não fala de 1960. O recall sobe?",
+  "resposta": "Não. Ele continua 0,50, porque compara a referência com o contexto e não olha a resposta. O ano veio da memória do modelo, e a busca ainda precisa trazer esse trecho."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

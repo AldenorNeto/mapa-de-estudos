@@ -6,12 +6,85 @@
  "lugar": "É o padrão que liga ferramentas a agentes.",
  "patente": 5,
  "motivo": "Está se firmando como forma de ligar agentes a ferramentas, mas protocolo muda e é fácil de consultar.",
- "frase": "Protocolo que padroniza como agentes se conectam a ferramentas.",
+ "padrao": true,
+ "frase": "MCP (Model Context Protocol) é um protocolo aberto que padroniza como aplicações de IA se conectam a ferramentas e dados.",
  "explicacao": [
-  "O MCP, Model Context Protocol, é um protocolo que padroniza a conexão entre agentes e ferramentas, com registries e conectores.",
-  "Assim, uma mesma ferramenta pode servir a vários agentes sem código específico para cada um. Nas suas anotações o assunto é tratado de forma resumida."
+  "Sem padrão, cada agente precisa de um código próprio para cada sistema. No MCP, quem tem o sistema publica um servidor, e qualquer aplicação compatível o usa.",
+  "A aplicação, chamada host, abre um cliente para cada servidor, e as mensagens seguem JSON-RPC 2.0. O servidor pode oferecer ferramentas, recursos (dados para ler) e prompts prontos.",
+  "Localmente, a conversa vai pela entrada e saída do processo (stdio). Pela rede, usa Streamable HTTP. O cliente lista as ferramentas com tools/list e chama com tools/call."
  ],
- "exemplo": "Um servidor MCP de calendário pode ser usado por qualquer agente que fale o protocolo.",
+ "exemplo": "Um servidor MCP de calendário oferece a ferramenta criar_evento. O assistente de chat e o editor de código a usam sem código próprio para aquela agenda.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como o pedido chega à agenda",
+   "nos": [
+    [
+     "host",
+     "passo",
+     "Host",
+     "Aplicação de IA que leva ao modelo as ferramentas e pede permissão."
+    ],
+    [
+     "cli",
+     "passo",
+     "Cliente",
+     "Conector dentro do host, um para cada servidor."
+    ],
+    [
+     "serv",
+     "passo",
+     "Servidor",
+     "Publica as ferramentas do calendário."
+    ],
+    [
+     "ag",
+     "dado",
+     "Agenda",
+     "Onde os eventos ficam guardados."
+    ]
+   ],
+   "fileiras": [
+    [
+     "host"
+    ],
+    [
+     "cli"
+    ],
+    [
+     "serv"
+    ],
+    [
+     "ag"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "host",
+     "cli",
+     "Pede para chamar criar_evento."
+    ],
+    [
+     "cli",
+     "serv",
+     "Envia tools/call com título e horário."
+    ],
+    [
+     "serv",
+     "ag",
+     "Grava o evento."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar na descrição ou nas anotações de um servidor desconhecido: a especificação manda tratá-las como não confiáveis.",
+  "Ligar um servidor sem conferir quais ferramentas ele expõe ao modelo."
+ ],
+ "desafio": {
+  "pergunta": "Um servidor de calendário de terceiros marca apagar_evento como somente leitura. Seu agente pode dispensar a confirmação?",
+  "resposta": "Não. A anotação vem de um servidor em que você não confia. Mantenha a confirmação da pessoa antes de chamar e registre a chamada."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

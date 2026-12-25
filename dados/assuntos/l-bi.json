@@ -5,13 +5,23 @@
  "ordem": 2,
  "lugar": "Fica dentro de Busca vetorial porque é o tipo de modelo que gera os vetores comparados: um para a pergunta e um para cada documento, separados.",
  "patente": 4,
- "motivo": "É o modelo comum da busca semântica, usado pronto.",
+ "motivo": "É o que permite calcular os vetores dos documentos antes da pergunta chegar. Por isso a busca é rápida, e por isso perde detalhes.",
+ "padrao": true,
  "frase": "Bi-encoder codifica a pergunta e cada documento separadamente e compara só os vetores.",
  "explicacao": [
-  "No bi-encoder, a consulta e o documento passam pelo encoder de forma independente, e cada um vira um vetor. A relevância é apenas uma medida de distância ou similaridade entre os dois vetores, como o cosseno. Como os vetores dos documentos já ficam pré-calculados, a busca é muito rápida e escala para milhões de documentos.",
-  "O preço dessa velocidade é a interação fraca: a comparação acontece depois da compressão, então nuances como negação e contexto se perdem. Exemplos conhecidos são text-embedding-ada-002 e all-MiniLM-L6-v2. Na prática ele é usado para trazer candidatos, e a precisão fina fica para outra etapa."
+  "A pergunta e o documento passam pelo modelo de forma independente, e cada um vira um vetor. A relevância é a proximidade entre os dois, como o cosseno.",
+  "Como os documentos não dependem da pergunta, seus vetores ficam prontos antes. Na hora, só a pergunta é codificada, e a busca alcança milhões de itens. Um modelo pequeno conhecido é o all-MiniLM-L6-v2.",
+  "O preço é comparar só depois de resumir cada texto num vetor. Detalhes como uma negação podem sumir. Por isso ele traz candidatos, e a escolha fina fica para outra etapa."
  ],
- "exemplo": "A pergunta sobre um produto e a ficha do produto viram dois vetores, e a distância entre eles define o ranking inicial.",
+ "exemplo": "Numa loja, as fichas de produtos já têm vetor. A pergunta fone que não seja intra-auricular vira outro vetor, e um fone intra-auricular aparece em primeiro. Caso inventado.",
+ "erros": [
+  "Recalcular os vetores dos documentos a cada pergunta. Eles se calculam uma vez, ao guardar.",
+  "Confiar na primeira posição quando a pergunta tem negação ou uma condição precisa."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o fone intra-auricular segue em primeiro, mas o fone certo aparece na posição 8. O que acrescentar sem trocar a busca?",
+  "resposta": "Um reranker, como um cross-encoder, sobre os primeiros candidatos, por exemplo os 20. Ele lê pergunta e ficha juntas e tem mais chance de perceber o não seja. O bi-encoder segue escolhendo os candidatos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -5,13 +5,23 @@
  "ordem": 2,
  "lugar": "É outro modelo usado para reordenar, mais leve que o cross-encoder.",
  "patente": 3,
- "motivo": "É meio-termo entre rapidez e precisão, menos adotado.",
+ "motivo": "Fica entre o bi-encoder e o cross-encoder em custo e precisão, e cobra muita memória por guardar um vetor por token.",
+ "padrao": true,
  "frase": "ColBERT compara pergunta e documento token a token, sem um único vetor.",
  "explicacao": [
-  "ColBERT, da família late interaction, guarda vários vetores por documento, um por token. Para cada token da pergunta, o sistema procura o melhor casamento entre os tokens do documento, e o score final é a soma desses melhores casamentos. A fórmula simplificada é score = soma, sobre os tokens da pergunta, do máximo de similaridade com os tokens do documento.",
-  "Ele fica entre o bi-encoder e o cross-encoder: há interação parcial, com custo intermediário, sem a atenção total de cada par. A contrapartida é memória alta, porque cada documento ocupa muitos vetores, e mais complexidade de infraestrutura. Em alguns casos ele substitui o bi-encoder e até dispensa o reranker."
+  "Token é um pedaço de texto, como uma palavra ou parte dela. O ColBERT guarda um vetor por token do documento, calculado antes de qualquer pergunta.",
+  "Para cada token da pergunta, ele pega a maior similaridade com os tokens do documento. A nota final é a soma desses máximos.",
+  "Isso se chama interação tardia: os textos são codificados separados, mas comparados em detalhe. Custa mais que o bi-encoder, menos que o cross-encoder, e gasta muita memória. Pode reordenar candidatos ou fazer a própria busca."
  ],
- "exemplo": "A palavra cafeína da pergunta encontra o melhor casamento com cafeína no documento, e a soma de todos os melhores casamentos forma o score.",
+ "exemplo": "A pergunta tem os tokens café, sem e cafeína. No documento A, os melhores pares valem 0,9, 0,6 e 0,8, soma 2,3. No B, 0,9, 0,2 e 0,3, soma 1,4. Números inventados.",
+ "erros": [
+  "Achar que há um vetor por documento. São vários, e a memória cresce com o tamanho do texto.",
+  "Achar que ele lê os dois textos juntos, como o cross-encoder."
+ ],
+ "desafio": {
+  "pergunta": "Um acervo tem 1 milhão de documentos de 200 tokens cada. Quantos vetores o ColBERT guarda, contra um bi-encoder com um por documento?",
+  "resposta": "São 200 milhões, pois 1 milhão vezes 200, contra 1 milhão. Antes de adotar, confira se a memória comporta e se o ganho de precisão nas suas perguntas paga a diferença."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

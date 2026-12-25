@@ -6,12 +6,65 @@
  "lugar": "É uma parte da avaliação do RAG, a que mede só a busca.",
  "patente": 5,
  "motivo": "São a régua para comparar buscas, um pedaço da avaliação do RAG.",
- "frase": "Notas para a ordem dos resultados de uma busca.",
+ "padrao": true,
+ "frase": "Métricas de ranking são notas para a ordem dos resultados de uma busca: os itens certos vieram, e vieram no alto?",
+ "problema": "O assistente de um condomínio busca trechos do regimento para responder moradores. Duas buscas trazem a regra certa em primeiro, mas uma deixa a exceção lá embaixo. Uma conta que só olha o primeiro acerto diz que são iguais.",
+ "exemplo": {
+  "cena": "Um morador pergunta se pode fazer obra no sábado. A regra tem grau 3 de relevância, a exceção tem grau 2, e os outros trechos, 0. Números inventados.",
+  "passos": [
+   "A busca A devolve a regra na posição 1 e a exceção na posição 5.",
+   "A busca B devolve a regra na posição 1 e a exceção na posição 2.",
+   "Pelo MRR, que para no primeiro acerto, as duas valem 1.",
+   "Pelo NDCG, que olha a lista toda, A fica com 0,89 e B com 1. A equipe escolhe B, porque a resposta precisa dos dois trechos."
+  ]
+ },
  "explicacao": [
-  "Uma busca devolve uma lista, e importa em que posição estão os itens certos. As métricas de ranking medem isso sem precisar olhar a resposta final do modelo.",
-  "MRR olha só o primeiro acerto. NDCG olha a lista toda, com graus de relevância."
+  "As duas métricas medem só a busca, sem olhar o texto que o modelo escreve. Precisam de perguntas em que alguém já marcou quais trechos são relevantes.",
+  "O MRR pergunta a que altura está o primeiro acerto. Basta quando um trecho resolve a pergunta. No sábado de obra, ele não enxerga a exceção.",
+  "O NDCG usa graus e conta todos os relevantes, com desconto para os que ficam embaixo. Custa mais marcação, e serve quando o modelo recebe vários trechos e a ordem deles importa."
  ],
- "exemplo": "Duas buscas trazem o mesmo documento certo, mas uma o coloca em primeiro e a outra em décimo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma regra em primeiro, notas diferentes",
+   "colunas": [
+    [
+     "Busca A",
+     [
+      "1: regra, grau 3",
+      "2 a 4: trechos sem uso",
+      "5: exceção, grau 2",
+      "MRR 1",
+      "NDCG 0,89"
+     ]
+    ],
+    [
+     "Busca B",
+     [
+      "1: regra, grau 3",
+      "2: exceção, grau 2",
+      "3 a 5: trechos sem uso",
+      "MRR 1",
+      "NDCG 1"
+     ]
+    ]
+   ],
+   "nota": "DCG de A: 3 + 2/2,585 = 3,77. DCG de B e ideal: 3 + 2/1,585 = 4,26. 3,77 / 4,26 = 0,89."
+  }
+ ],
+ "partes": {
+  "l-mrr": "responde a que altura aparece o primeiro trecho certo, quando um só já resolve",
+  "ndcg": "dá nota à lista toda, para saber se a regra e a exceção vieram no alto"
+ },
+ "erros": [
+  "Escolher a busca pelo MRR quando a resposta depende de mais de um trecho.",
+  "Comparar notas calculadas sobre perguntas ou marcações diferentes."
+ ],
+ "comecar": "Junte perguntas reais, marque em cada uma os trechos relevantes e o grau de cada um, e meça a busca atual antes de mudar qualquer coisa.",
+ "desafio": {
+  "pergunta": "Para a pergunta da obra, a busca C traz a exceção na posição 1 e a regra na posição 2. Ela empata com B no MRR e no NDCG?",
+  "resposta": "Só no MRR, que vale 1 nas duas. No NDCG, C tem 2 + 3/1,585 = 3,89, que dividido por 4,26 dá 0,91. O trecho de grau maior desceu."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

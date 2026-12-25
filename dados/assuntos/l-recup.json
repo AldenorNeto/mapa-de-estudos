@@ -6,12 +6,135 @@
  "lugar": "Fica sob RAG porque é a etapa online que busca o contexto, e o que ela traz define o que o modelo pode usar.",
  "patente": 6,
  "motivo": "Se o trecho certo não chega, o modelo não tem como acertar.",
+ "padrao": true,
  "frase": "Recuperação busca os trechos mais parecidos com a pergunta e os passa adiante.",
+ "problema": "O cliente de uma loja virtual pergunta o prazo de entrega para a região dele. A regra certa está na base, mas a busca traz uma tabela antiga. O modelo responde com segurança um prazo que já não vale.",
  "explicacao": [
-  "A recuperação é o núcleo do pipeline em tempo real. Quando chega uma pergunta, o retriever a converte em vetor, consulta o banco e devolve os K trechos mais similares. Essa lista é o candidato a contexto, e a comunicação vai e volta: o retriever manda a consulta e recebe os candidatos de volta.",
-  "A busca vetorial é otimizada para recall, ou seja, para não deixar passar candidatos bons, mesmo que traga alguns ruins. Por isso o K costuma ser maior do que o número de trechos que o modelo vai usar. Depois vem o reranking, que filtra e ordena essa lista com mais precisão, antes da geração da resposta."
+  "A recuperação roda a cada pergunta. O retriever, a parte que busca, recebe a consulta e devolve os K trechos mais parecidos. Só o que está nessa lista pode virar contexto.",
+  "Antes de buscar, vale preparar o pedido: reescrever o que depende da conversa e filtrar o que não pode aparecer. A busca em si pode ser por palavras, por sentido ou pelas duas.",
+  "O alvo aqui é o recall, ou seja, não deixar passar um candidato bom, mesmo que venham alguns ruins. Por isso K costuma ser maior que o número de trechos usados na resposta.",
+  "O reranking vem depois e limpa a lista. Quando a resposta junta fatos de documentos diferentes, uma rodada não basta, e a busca se repete em etapas."
  ],
- "exemplo": "Para a pergunta sobre prazo de entrega, o sistema traz os 20 trechos mais parecidos, e o reranker escolhe os 5 melhores.",
+ "exemplo": {
+  "cena": "Depois de falar de frete expresso, o cliente escreve: e para o Norte, demora quanto? A base guarda regras atuais e antigas. Números inventados.",
+  "passos": [
+   "O sistema reescreve a pergunta: prazo do frete expresso para a região Norte.",
+   "Um filtro pela data de validade tira as tabelas antigas.",
+   "A busca por palavras acha frete expresso, e a busca por sentido acha também o texto que fala em envio rápido.",
+   "As duas listas se juntam, e saem os 20 melhores candidatos.",
+   "O reranker escolhe 5 deles, e o modelo responde com o prazo da tabela vigente."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho da pergunta sobre o frete",
+   "nos": [
+    [
+     "perg",
+     "pessoa",
+     "Pergunta",
+     "O cliente quer saber o prazo para o Norte."
+    ],
+    [
+     "trat",
+     "passo",
+     "Reescrita",
+     "Põe na pergunta o que foi dito antes."
+    ],
+    [
+     "filtro",
+     "decisao",
+     "Filtro",
+     "Deixa passar só as tabelas vigentes."
+    ],
+    [
+     "lex",
+     "passo",
+     "Por palavras",
+     "Acha os termos exatos, como frete expresso."
+    ],
+    [
+     "vet",
+     "passo",
+     "Por sentido",
+     "Acha também quem fala em envio rápido."
+    ],
+    [
+     "lista",
+     "fim",
+     "20 candidatos",
+     "Lista que segue para o reranker."
+    ]
+   ],
+   "fileiras": [
+    [
+     "perg",
+     "trat"
+    ],
+    [
+     "filtro"
+    ],
+    [
+     "lex",
+     "vet"
+    ],
+    [
+     "lista"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "perg",
+     "trat",
+     "E para o Norte, demora quanto?"
+    ],
+    [
+     "trat",
+     "filtro",
+     "Prazo do frete expresso para a região Norte."
+    ],
+    [
+     "filtro",
+     "lex",
+     "Trechos das tabelas vigentes."
+    ],
+    [
+     "filtro",
+     "vet",
+     "Os mesmos trechos vigentes."
+    ],
+    [
+     "lex",
+     "lista",
+     "Os que têm as mesmas palavras."
+    ],
+    [
+     "vet",
+     "lista",
+     "Os de sentido parecido."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-lex": "acha pelo termo exato, como um nome de serviço, um código ou uma sigla",
+  "l-vetorial": "acha pelo sentido, quando o cliente usa outras palavras",
+  "l-hib": "junta as duas listas numa só, para cobrir a falha de cada uma",
+  "l-consulta": "melhora a pergunta antes da busca, com o que a conversa já disse",
+  "l-multihop": "repete a busca quando a resposta depende do que a anterior trouxe",
+  "l-filtro": "limita os trechos por data, área ou permissão, como tirar tabelas antigas"
+ },
+ "erros": [
+  "Trocar o modelo que responde quando o trecho certo nem chegou até ele.",
+  "Usar K igual ao número de trechos da resposta e não dar folga ao reranker.",
+  "Guardar tabelas antigas e novas sem um campo que as separe."
+ ],
+ "comecar": "Separe 20 perguntas reais, anote o trecho que responde cada uma e conte em quantas ele aparece entre os K devolvidos.",
+ "desafio": {
+  "pergunta": "No caso do frete, o trecho vigente sobre o Norte está na base, passa pelo filtro, mas fica na posição 35. O sistema pega 20. O que você faz?",
+  "resposta": "Primeiro teste K maior, como 50, e deixe o reranker escolher os 5. Meça a espera. Se o trecho continuar baixo em outras perguntas, ajuste a busca ou a reescrita."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

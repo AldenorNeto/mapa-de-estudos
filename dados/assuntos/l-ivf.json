@@ -24,5 +24,81 @@
  "desafio": {
   "pergunta": "Um banco tem 1 milhão de vetores em mil grupos. Se a busca abre 8 grupos, quantos vetores são comparados? E se o acerto estiver baixo, o que você aumenta?",
   "resposta": "São 8 mil vetores, 8 grupos vezes mil cada. Para subir o acerto, aumenta-se o nprobe, e a busca fica mais lenta."
- }
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde um vizinho verdadeiro se perde",
+   "nos": [
+    [
+     "perg",
+     "dado",
+     "Pergunta",
+     "Vetor da pergunta."
+    ],
+    [
+     "centros",
+     "passo",
+     "Mil centros",
+     "Um centro para cada grupo de vetores."
+    ],
+    [
+     "abertos",
+     "dado",
+     "8 abertos",
+     "Os grupos de centro mais próximo da pergunta."
+    ],
+    [
+     "fora",
+     "dado",
+     "Fechado",
+     "Um grupo não aberto, com um vizinho na fronteira."
+    ],
+    [
+     "resp",
+     "fim",
+     "Resultado",
+     "Os melhores entre os 8 mil comparados."
+    ]
+   ],
+   "fileiras": [
+    [
+     "perg"
+    ],
+    [
+     "centros"
+    ],
+    [
+     "abertos",
+     "fora"
+    ],
+    [
+     "resp"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "perg",
+     "centros",
+     "Compara a pergunta com os mil centros."
+    ],
+    [
+     "centros",
+     "abertos",
+     "Abre os 8 grupos mais próximos."
+    ],
+    [
+     "abertos",
+     "resp",
+     "Compara 8 mil vetores."
+    ],
+    [
+     "centros",
+     "fora",
+     "O vizinho deste grupo não é comparado.",
+     "barrada"
+    ]
+   ]
+  }
+ ]
 }

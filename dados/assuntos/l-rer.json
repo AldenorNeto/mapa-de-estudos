@@ -5,13 +5,70 @@
  "ordem": 3,
  "lugar": "Fica sob RAG porque é uma etapa posterior à recuperação, que existe só para refinar a lista de candidatos.",
  "patente": 5,
- "motivo": "Melhora a busca com pouco esforço, geralmente usando modelo pronto.",
+ "motivo": "Um modelo pronto que relê os candidatos costuma subir o trecho certo, sem refazer o índice.",
+ "padrao": true,
  "frase": "Reranking reordena os candidatos com um modelo mais preciso, trocando velocidade por qualidade.",
+ "problema": "O aluno pergunta ao assistente da academia se pode pausar o plano numa viagem. A regra existe, mas ficou na posição 14 da busca. O modelo só recebe os 5 primeiros e responde que não sabe.",
  "explicacao": [
-  "A busca vetorial é rápida porque compara vetores pré-calculados, mas compara a pergunta e o documento de forma independente. O reranking entra depois que a busca trouxe um conjunto de candidatos, por exemplo os 100 melhores, e reordena esse conjunto com um modelo mais pesado, que lê a pergunta e o documento juntos.",
-  "A divisão de papéis é a ideia central: a busca vetorial é otimizada para recall, trazendo candidatos plausíveis, e o reranker é otimizado para precisão, decidindo quais realmente importam. Ele melhora o contexto porque o modelo recebe menos trechos inúteis, economizando tokens e evitando confusão."
+  "A busca vetorial é rápida porque os vetores dos documentos já estão prontos. Em troca, compara pergunta e documento sem ler os dois juntos, e a ordem sai aproximada.",
+  "O reranking entra depois, só sobre os candidatos. A busca cuida do recall, que é não deixar o trecho certo de fora. O reranker cuida da precisão, que é pôr no alto o que responde.",
+  "Com a ordem melhor, o modelo pode receber menos trechos. Isso gasta menos tokens e reduz a confusão com texto inútil.",
+  "O preço é mais espera, que cresce com o número de candidatos. E há um limite: o que a busca não trouxe, o reranker não recupera."
  ],
- "exemplo": "Entre 20 trechos sobre férias, o reranker coloca no topo a regra de férias para contratados, mesmo que ela use palavras diferentes da pergunta.",
+ "exemplo": {
+  "cena": "A academia tem um assistente sobre o contrato. A busca vetorial traz 100 candidatos, e só 5 cabem no pedido ao modelo. Posições inventadas.",
+  "passos": [
+   "O aluno escreve: vou viajar, posso pausar meu plano?",
+   "A busca traz no topo trechos sobre planos e preços. A regra chama a pausa de congelamento de matrícula e fica na posição 14.",
+   "O reranker lê a pergunta junto com cada um dos 100 candidatos e dá uma nota nova a cada par.",
+   "A regra do congelamento sobe para a posição 1.",
+   "Os 5 primeiros seguem para o modelo, que agora responde com a regra certa."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os 5 trechos que chegam ao modelo",
+   "colunas": [
+    [
+     "Só a busca",
+     [
+      "1. tabela de planos",
+      "2. preço do plano anual",
+      "3. troca de plano",
+      "4. formas de pagamento",
+      "5. horário de funcionamento"
+     ]
+    ],
+    [
+     "Com reranking",
+     [
+      "1. congelamento de matrícula",
+      "2. troca de plano",
+      "3. cancelamento",
+      "4. tabela de planos",
+      "5. preço do plano anual"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-cross": "o reranker mais comum, que lê pergunta e trecho juntos e dá a nota nova",
+  "l-colb": "a opção do meio, que compara token a token com vetores de documento já prontos",
+  "l-ajuste": "o passo para quando o modelo pronto erra o vocabulário do seu assunto",
+  "l-funil": "o arranjo que põe um modelo barato antes do caro, para caber no tempo"
+ },
+ "erros": [
+  "Usar reranking para consertar uma busca que não traz o trecho certo entre os candidatos.",
+  "Reordenar tudo sem medir a espera que cada candidato acrescenta.",
+  "Comparar a nota do reranker com o cosseno da busca, como se fossem a mesma escala."
+ ],
+ "comecar": "Com perguntas reais, veja se o trecho certo está entre os 100 candidatos e fora dos 5 primeiros. Se estiver, teste um reranker pronto.",
+ "desafio": {
+  "pergunta": "Na academia, a regra do congelamento agora aparece na posição 130 da busca, e o reranker lê só os 100 primeiros. Trocar de reranker resolve?",
+  "resposta": "Não. O reranker nunca vê o trecho. Aumente os candidatos para além de 130 e meça a espera, ou melhore a busca, por exemplo com busca híbrida ou reescrita da pergunta."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

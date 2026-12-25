@@ -6,12 +6,46 @@
  "lugar": "Fica sob RAGAS como métrica de geração, porque mede a resposta em relação à pergunta e não ao contexto.",
  "patente": 4,
  "motivo": "Mede se a pergunta foi respondida, mas não garante que está certo.",
- "frase": "Relevância da resposta verifica se a resposta de fato responde à pergunta feita.",
+ "padrao": true,
+ "frase": "Relevância da resposta mede se a resposta trata da pergunta que foi feita, sem julgar se ela é verdadeira.",
  "explicacao": [
-  "Relevância da resposta, em inglês answer relevance, detecta respostas verdadeiras mas fora do assunto. O cálculo é contraintuitivo: o LLM gera várias perguntas hipotéticas a partir da resposta, e o sistema mede a similaridade de embedding entre essas perguntas e a pergunta original. Se as perguntas geradas apontam para outro tema, a pontuação é baixa.",
-  "O exemplo típico é uma pergunta sobre LSTM que recebe uma resposta sobre a história das redes neurais. A resposta pode até estar correta, mas não responde ao que foi perguntado. Essa métrica ajuda a achar problemas de formulação do prompt, que a fidelidade não enxerga, porque a fidelidade só olha o contexto."
+  "Em inglês, answer relevancy. O cálculo vai ao contrário: um modelo lê só a resposta e escreve as perguntas que ela responderia, três por padrão no Ragas.",
+  "Cada pergunta criada é comparada com a original pela similaridade de embeddings, números que representam o sentido do texto. A nota é a média. Resposta fora do assunto, incompleta ou cheia de sobras tende a perder pontos."
  ],
- "exemplo": "Para a pergunta sobre como funciona o LSTM, uma resposta sobre a história das redes neurais recebe relevância baixa.",
+ "exemplo": "Alguém pergunta como funciona uma rede LSTM e recebe a história das redes neurais. As três perguntas criadas falam de história, com similaridades 0,35, 0,40 e 0,45. A nota é a média, 0,40. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da resposta de volta para a pergunta",
+   "passos": [
+    [
+     "dado",
+     "Resposta",
+     "conta a história das redes neurais"
+    ],
+    [
+     "passo",
+     "Modelo cria 3 perguntas",
+     "todas sobre história"
+    ],
+    [
+     "passo",
+     "Compara com a original",
+     "como funciona a LSTM"
+    ],
+    [
+     "fim",
+     "Média 0,40",
+     "0,35, 0,40 e 0,45"
+    ]
+   ],
+   "nota": "Números inventados. (0,35 + 0,40 + 0,45) / 3 = 0,40."
+  }
+ ],
+ "erros": [
+  "Tratar nota alta como prova de que a resposta está certa.",
+  "Esperar que a fidelidade pegue resposta fora do assunto, quando ela só olha o apoio no contexto."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

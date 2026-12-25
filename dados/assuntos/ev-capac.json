@@ -6,11 +6,21 @@
  "lugar": "É um tipo de avaliação offline, voltado a progredir.",
  "patente": 5,
  "motivo": "Ajuda a priorizar melhorias, mas vem depois de proteger o que já funciona.",
- "frase": "Eval de capacidade mede o que o agente ainda não consegue fazer bem.",
+ "padrao": true,
+ "frase": "Eval de capacidade mede o que o agente ainda não faz bem, com tarefas difíceis que servem de meta.",
  "explicacao": [
-  "Começa com nota baixa de propósito e serve para orientar o esforço. Quando os casos passam com folga, migram para a regressão."
+  "Ela começa com nota baixa de propósito. Cada falha mostra onde investir, e a nota subindo mostra se o esforço está funcionando.",
+  "Quando os casos passam a dar certo quase sempre, eles deixam de orientar o trabalho. Aí migram para a eval de regressão, que os protege de piorar. Casos novos e mais difíceis ocupam o lugar."
  ],
- "exemplo": "Tarefas com vários arquivos, onde o agente hoje acerta 30%.",
+ "exemplo": "Um agente de programação recebe 20 tarefas que mexem em vários arquivos e acerta 6, ou 30%. Depois de meses de ajustes, acerta 18, ou 90%. Números inventados.",
+ "erros": [
+  "Exigir 100% para publicar, quando a nota baixa é esperada nesse tipo de conjunto.",
+  "Manter só casos que já passam e achar que o agente não tem mais onde melhorar."
+ ],
+ "desafio": {
+  "pergunta": "Com 18 acertos em 20, a equipe quer continuar usando essas tarefas como meta de melhoria. O que você faz com elas?",
+  "resposta": "Passo as 18 que dão certo para a regressão e mantenho as 2 que falham como meta. Depois acrescento tarefas mais difíceis, porque um conjunto quase todo resolvido mostra pouco avanço."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

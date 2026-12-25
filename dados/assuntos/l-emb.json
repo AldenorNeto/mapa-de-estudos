@@ -6,25 +6,65 @@
  "lugar": "Fica em Busca vetorial porque é a matéria-prima da busca pelo sentido. Sem o vetor, não há comparação para fazer.",
  "patente": 6,
  "motivo": "É por ele que dois textos sem nenhuma palavra em comum são achados como parecidos. Se o vetor é ruim, a busca toda é ruim.",
+ "padrao": true,
  "frase": "Embedding é um vetor de números que representa o sentido de um texto, uma imagem ou outro dado.",
+ "problema": "Um cliente escreve minha cafeteira não liga, e a ajuda tem o artigo Aparelho sem energia. Nenhuma palavra bate. Um programa que compara letras conclui que os dois textos não têm relação.",
  "explicacao": [
-  "Um modelo lê o texto e devolve uma lista de números. Textos com sentido parecido recebem listas parecidas. A posição vem do que o modelo aprendeu, e não de uma regra escrita à mão.",
-  "Para comparar dois vetores, mede-se a distância ou a similaridade, por exemplo pelo cosseno. Quanto mais próximos, mais parecidos os sentidos. A medida herda os limites do modelo."
+  "Um modelo lê o texto e devolve uma lista de números. A posição de cada texto vem do que o modelo aprendeu no treino, e não de uma regra escrita à mão.",
+  "Textos com sentido parecido tendem a receber listas parecidas. Para medir isso, usa-se por exemplo o cosseno, que olha o ângulo entre dois vetores. Perto de 1, apontam para o mesmo lado.",
+  "O número só faz sentido dentro do modelo que o gerou. Cada modelo cria o seu próprio espaço, então pergunta e documentos precisam passar pelo mesmo. Trocar de modelo exige vetorizar tudo de novo.",
+  "A medida também herda os limites do modelo. Se ele conhece mal o assunto, aproxima o que não tem relação. O pior caso é o colapso, em que quase tudo parece parecido."
  ],
- "exemplo": "Um modelo gera vetores curtos só para a conta ficar simples: \"gato\" vira [0,23; -0,91; 0,14] e \"cachorro\" vira [0,20; -0,88; 0,19]. Os dois ficam perto. Os números são inventados.",
+ "exemplo": {
+  "cena": "Para a conta caber na tela, um modelo dá só 2 números a cada texto. Os vetores são inventados, e os modelos reais usam centenas de números ou mais.",
+  "passos": [
+   "A pergunta minha cafeteira não liga vira [3, 4].",
+   "O artigo Aparelho sem energia vira [4, 3], o de Como limpar vira [0, 5] e o de Prazo de garantia vira [4, -3].",
+   "O sistema calcula o cosseno: multiplica posição por posição, soma e divide pelos dois tamanhos, que aqui valem 5.",
+   "Para energia: 3 vezes 4 mais 4 vezes 3 dá 24, e 24 dividido por 25 é 0,96.",
+   "Limpeza fica com 0,8 e garantia com 0. O artigo de energia sobe para o topo, sem ter nenhuma palavra da pergunta."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Cosseno entre a pergunta e cada artigo",
+   "max": 1,
+   "itens": [
+    [
+     "Aparelho sem energia",
+     0.96
+    ],
+    [
+     "Como limpar",
+     0.8
+    ],
+    [
+     "Prazo de garantia",
+     0
+    ]
+   ],
+   "nota": "Vetores inventados de 2 números. A pergunta é [3, 4] e cada vetor tem tamanho 5. Energia: 24/25. Limpeza: 20/25. Garantia: 0/25."
+  }
+ ],
+ "partes": {
+  "n-aniso": "o defeito em que os vetores se amontoam e a similaridade deixa de separar o que tem do que não tem relação"
+ },
+ "erros": [
+  "Achar que o embedding guarda fatos. Ele guarda uma posição de sentido, não uma lista de verdades.",
+  "Misturar vetores de modelos diferentes. Cada modelo tem o seu espaço, e as distâncias não se comparam.",
+  "Tratar uma similaridade alta como prova de que o trecho responde à pergunta."
+ ],
+ "comecar": "Pegue dez perguntas reais, anote o artigo certo de cada uma e veja em que posição o modelo o coloca.",
+ "desafio": {
+  "pergunta": "Os artigos da cafeteira foram vetorizados com o modelo antigo. Hoje a pergunta minha cafeteira não liga passou por um modelo novo. O que fazer?",
+  "resposta": "Gerar de novo os vetores dos artigos com o modelo novo, ou voltar a usar o antigo na pergunta. Os dois espaços não se comparam, e o 0,96 de antes deixa de valer."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    47
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Achar que o embedding guarda fatos. Ele guarda uma posição de sentido, não uma lista de verdades.",
-  "Misturar vetores de modelos diferentes. Cada modelo tem o seu espaço, e as distâncias não se comparam."
- ],
- "desafio": {
-  "pergunta": "Os textos de ontem foram vetorizados com o modelo antigo. Hoje a pergunta foi vetorizada com o modelo novo. O que pode dar errado?",
-  "resposta": "As distâncias deixam de ter sentido, porque cada modelo tem o seu espaço. Os resultados saem aleatórios ou pouco úteis. É preciso gerar de novo os vetores dos textos com o modelo novo."
  }
 }

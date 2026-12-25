@@ -6,12 +6,142 @@
  "lugar": "É um tipo de sistema com LLM, o que busca documentos antes de responder.",
  "patente": 6,
  "motivo": "É uma das formas mais usadas de dar dados próprios ao modelo, com montagem básica já bem conhecida.",
+ "padrao": true,
  "frase": "RAG busca trechos de documentos antes de pedir a resposta ao modelo.",
+ "problema": "Um cliente pergunta ao assistente de uma loja se pode devolver um fone já aberto. O modelo nunca leu as regras da loja e responde que sim, em até 30 dias. A loja não promete isso.",
  "explicacao": [
-  "RAG significa geração aumentada por recuperação, em inglês retrieval-augmented generation. Em vez de confiar só no que o modelo aprendeu no treinamento, o sistema procura primeiro trechos relevantes numa base de documentos e os insere no prompt. Assim a resposta usa informação específica e atual, e fica mais fácil conferir de onde ela veio.",
-  "O fluxo tem duas partes. A parte offline prepara os documentos: divide, converte em vetores e guarda. A parte online recebe a pergunta, busca os trechos mais parecidos, opcionalmente reordena e entrega o contexto ao modelo. Na prática, a qualidade depende muito da recuperação, porque contexto ruim gera resposta ruim."
+  "RAG significa geração aumentada por recuperação. Em vez de confiar no que o modelo aprendeu no treino, o sistema procura trechos numa base de documentos e os põe no pedido.",
+  "Há duas partes. A de preparo roda antes: divide os documentos, gera os vetores e guarda. A de atendimento roda a cada pergunta: busca, às vezes reordena, e entrega o contexto ao modelo.",
+  "Mudou a regra, basta atualizar o documento e o índice, sem treinar o modelo. E a resposta pode citar de onde veio, o que ajuda a conferir.",
+  "Nada disso é garantia. Se a busca traz o trecho errado, a resposta tende a sair errada. E o modelo pode ignorar o trecho certo, por isso as duas partes se medem separadas."
  ],
- "exemplo": "A pergunta sobre a política de devolução é respondida com o trecho do manual de devolução, e não com uma lembrança vaga do treinamento.",
+ "exemplo": {
+  "cena": "A loja tem um manual de devolução: fone aberto só volta com defeito, em até 15 dias. A regra é inventada para o exemplo.",
+  "passos": [
+   "Antes de qualquer pergunta, o manual é dividido em trechos, e cada trecho vira um vetor guardado no índice.",
+   "O cliente pergunta se pode devolver o fone aberto.",
+   "O sistema busca no índice os trechos mais parecidos e traz o que fala de fones abertos.",
+   "Esse trecho vai no pedido ao modelo, junto com a pergunta e a ordem de responder só com base nele.",
+   "O modelo responde que só há devolução com defeito, em até 15 dias, e cita o manual."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O preparo e a pergunta",
+   "nos": [
+    [
+     "manual",
+     "dado",
+     "Manual",
+     "Guarda as regras de devolução da loja."
+    ],
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Pergunta sobre o fone aberto."
+    ],
+    [
+     "preparo",
+     "passo",
+     "Preparo",
+     "Divide o manual e gera os vetores, antes das perguntas."
+    ],
+    [
+     "busca",
+     "passo",
+     "Busca",
+     "Procura os trechos parecidos com a pergunta."
+    ],
+    [
+     "indice",
+     "dado",
+     "Índice",
+     "Guarda os trechos e seus vetores."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Responde com o trecho na frente."
+    ],
+    [
+     "resp",
+     "fim",
+     "Resposta",
+     "Diz a regra e cita o manual."
+    ]
+   ],
+   "fileiras": [
+    [
+     "manual",
+     "cliente"
+    ],
+    [
+     "preparo",
+     "busca"
+    ],
+    [
+     "indice",
+     "modelo"
+    ],
+    [
+     null,
+     "resp"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "manual",
+     "preparo",
+     "O texto das regras de devolução."
+    ],
+    [
+     "preparo",
+     "indice",
+     "Trechos e vetores guardados."
+    ],
+    [
+     "cliente",
+     "busca",
+     "Posso devolver o fone aberto?"
+    ],
+    [
+     "indice",
+     "busca",
+     "O trecho sobre fones abertos.",
+     "dado"
+    ],
+    [
+     "busca",
+     "modelo",
+     "A pergunta e o trecho."
+    ],
+    [
+     "modelo",
+     "resp",
+     "Só com defeito, em até 15 dias."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-prep": "limpa, divide e guarda o manual antes de qualquer pergunta",
+  "l-recup": "acha, a cada pergunta, os trechos que podem responder",
+  "l-rer": "relê os candidatos e põe no topo os que de fato respondem",
+  "l-aval": "mede a busca e a resposta em separado, para saber o que consertar"
+ },
+ "erros": [
+  "Achar que RAG ensina o modelo. Ele só entrega texto junto com a pergunta.",
+  "Achar que, com documentos no pedido, o modelo não inventa mais.",
+  "Atualizar o manual e esquecer de atualizar o índice."
+ ],
+ "comecar": "Escolha um documento que muda pouco, monte dez perguntas com o trecho que responde cada uma e veja se a busca o traz.",
+ "desafio": {
+  "pergunta": "A loja passou o prazo do fone com defeito de 15 para 20 dias e salvou o manual novo. O assistente continua dizendo 15. Onde você olha primeiro?",
+  "resposta": "No índice. Provavelmente o preparo não rodou de novo, ou o trecho antigo ficou guardado junto com o novo. Refaça os vetores do manual e apague a versão velha. O modelo não precisa de treino."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

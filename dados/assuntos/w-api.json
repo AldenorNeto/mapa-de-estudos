@@ -6,13 +6,137 @@
  "lugar": "É a forma direta de um serviço falar com outro: um pede e o outro responde.",
  "patente": 5,
  "motivo": "É conhecimento de todo dia, mas bem documentado e fácil para a IA gerar.",
- "frase": "APIs expõem o backend por contratos, como REST, GraphQL, gRPC, WebSocket ou SSE.",
+ "padrao": true,
+ "frase": "API é o contrato pelo qual um programa pede algo a outro: quais operações existem, o que enviar e o que volta.",
+ "problema": "Um app cobra a matrícula de um curso. A rede cai antes da resposta, o app tenta de novo, e o aluno paga duas vezes. O servidor não tinha como saber que os dois pedidos eram o mesmo.",
  "explicacao": [
-  "API é a forma como o backend expõe suas funções a outros sistemas. Os estilos mais comuns são REST, GraphQL, gRPC, WebSocket e SSE, cada um para um tipo de troca, como requisição e resposta, consulta flexível, chamada binária ou fluxo contínuo.",
-  "Os cuidados comuns são contratos estáveis, versionamento, status codes corretos, schemas, validação, paginação, rate limiting e idempotência. Idempotência permite repetir uma requisição, por exemplo com um Idempotency-Key no header, sem efeito duplicado.",
-  "Validar a entrada na borda usa a mesma ideia de um schema único, que define tipo e validação ao mesmo tempo. Em APIs de pagamento, idempotência e rate limiting costumam ser obrigatórios."
+  "A API é uma promessa a quem você não controla. Por isso o contrato precisa dizer campos, tipos e erros, e o servidor valida tudo o que entra, mesmo vindo do próprio app.",
+  "O estilo segue a troca. REST usa URLs e verbos HTTP. GraphQL deixa o cliente escolher os campos. gRPC usa mensagens binárias, comum entre serviços. SSE manda avisos do servidor ao cliente, e WebSocket conversa nos dois sentidos.",
+  "Como a rede falha, o cliente repete pedidos. Idempotência é a repetição não ter efeito novo. Em POST, a chave resolve; o nome Idempotency-Key é muito usado, mas seguia como rascunho no IETF em dezembro de 2026.",
+  "Com o uso vêm outros cuidados: código de status que diga o que houve, limite de pedidos por cliente, listas em páginas e versões para mudar sem quebrar."
  ],
- "exemplo": "Um POST de pagamento com Idempotency-Key, repetido pelo cliente após falha de rede, cobra uma só vez.",
+ "exemplo": {
+  "cena": "O app envia POST /matriculas para cobrar 200 reais, com uma chave única no cabeçalho Idempotency-Key. Valores inventados.",
+  "passos": [
+   "A API valida o corpo contra um schema. Se faltar o aluno, responde 400 e não cobra nada.",
+   "Ela anota a chave como em andamento e cobra o cartão.",
+   "A cobrança dá certo, mas a resposta se perde na rede.",
+   "O app repete o pedido com a mesma chave.",
+   "A API acha a chave e devolve o resultado guardado, sem cobrar outra vez."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho do pedido repetido",
+   "nos": [
+    [
+     "app",
+     "pessoa",
+     "App",
+     "Envia a matrícula e repete se não houver resposta."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Valida o pedido e consulta a chave."
+    ],
+    [
+     "chaves",
+     "dado",
+     "Chaves",
+     "Guarda a chave e o resultado de cada pedido."
+    ],
+    [
+     "cartao",
+     "passo",
+     "Cartão",
+     "Faz a cobrança."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "api"
+    ],
+    [
+     "chaves",
+     "cartao"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "api",
+     "POST de 200 reais com uma chave única."
+    ],
+    [
+     "api",
+     "chaves",
+     "Anota a chave como em andamento."
+    ],
+    [
+     "api",
+     "cartao",
+     "Cobra 200 reais uma vez."
+    ],
+    [
+     "chaves",
+     "api",
+     "Na repetição, devolve o resultado já guardado.",
+     "dado"
+    ],
+    [
+     "api",
+     "app",
+     "Responde com a mesma matrícula."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Quem manda mensagem, e quando",
+   "colunas": [
+    [
+     "Pede e responde",
+     [
+      "REST",
+      "GraphQL",
+      "gRPC, que também faz fluxo"
+     ]
+    ],
+    [
+     "Servidor avisa",
+     [
+      "SSE"
+     ]
+    ],
+    [
+     "Os dois falam",
+     [
+      "WebSocket"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "a-versao": "deixa mudar o formato da matrícula sem quebrar o app já instalado",
+  "a-pagina": "entrega a lista de matrículas em lotes, em vez de inteira"
+ },
+ "erros": [
+  "Numa API REST, responder 200 quando o pedido falhou, com o erro só no corpo.",
+  "Gerar uma chave nova a cada tentativa, o que anula a idempotência.",
+  "Escolher o estilo pela moda, sem olhar quem consome e como."
+ ],
+ "comecar": "Escreva o contrato de uma operação: entrada, saída, erros com seus códigos e o que acontece se o mesmo pedido chegar duas vezes.",
+ "desafio": {
+  "pergunta": "O app repete o POST com a mesma chave enquanto a primeira cobrança de 200 reais ainda está em andamento. O que a API responde?",
+  "resposta": "Não cobra de novo. Responde 409, avisando que o pedido está em processamento, e o app tenta mais tarde com a mesma chave para receber o resultado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

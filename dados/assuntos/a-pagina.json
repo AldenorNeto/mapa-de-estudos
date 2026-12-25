@@ -6,12 +6,44 @@
  "lugar": "Paginação é uma técnica de desenho de APIs, usada para controlar o tamanho das respostas em listas grandes.",
  "patente": 4,
  "motivo": "É necessária em listas grandes e tem soluções conhecidas.",
- "frase": "Forma de dividir uma lista grande de resultados em partes menores.",
+ "padrao": true,
+ "frase": "Paginação é entregar uma lista grande em partes, para o servidor e o cliente não carregarem tudo de uma vez.",
  "explicacao": [
-  "Paginação entrega grandes conjuntos de dados em lotes, em vez de devolver tudo de uma vez. Ela reduz o tempo de resposta, o consumo de memória e o volume trafegado. Sem ela, uma consulta sobre milhões de registros pode travar o servidor e o cliente.",
-  "Há duas abordagens principais. A paginação por offset usa limite e deslocamento, como pular 40 registros, mas fica lenta em tabelas grandes e pode repetir ou perder itens quando os dados mudam. A paginação por cursor guarda a posição do último item visto e busca a partir dela, o que escala melhor e mantém a consistência em listas que mudam."
+  "Devolver milhões de linhas gasta memória, rede e tempo. A API devolve um lote e diz como pedir o próximo.",
+  "Por offset, o cliente diz quantos itens pular. É simples e permite saltar para a página 5, mas o banco ainda percorre o que pula.",
+  "Por cursor, o cliente devolve uma marca do último item visto, e o servidor busca os que vêm depois dela. A ordem precisa ser única, como data mais identificador."
  ],
- "exemplo": "Uma API de pedidos devolve vinte itens e um cursor opaco, que o cliente envia na próxima chamada para receber os vinte seguintes.",
+ "exemplo": "Um mural mostra comentários do mais novo ao mais antigo, 20 por página. Enquanto alguém lê a primeira, chegam 3 comentários. A segunda página por offset 20 repete os 3 últimos já vistos.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Segunda página depois de 3 comentários novos",
+   "colunas": [
+    [
+     "Por offset",
+     [
+      "pula os 20 primeiros de agora",
+      "os vistos 18, 19 e 20 voltam"
+     ]
+    ],
+    [
+     "Por cursor",
+     [
+      "busca depois do item 20 visto",
+      "começa no item 21, sem repetir"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ordenar só pela data e perder itens com o mesmo horário.",
+  "Deixar o cliente pedir um lote sem tamanho máximo."
+ ],
+ "desafio": {
+  "pergunta": "No mural, 3 comentários que o leitor já viu na primeira página são apagados. O que a página 2 por offset 20 faz?",
+  "resposta": "Pula 3 que ele nunca viu, os antigos 21, 22 e 23, porque a fila andou. Com cursor no item 20, a página começa no 21."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

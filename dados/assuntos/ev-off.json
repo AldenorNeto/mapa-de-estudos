@@ -6,11 +6,79 @@
  "lugar": "É um momento de avaliação, anterior à publicação.",
  "patente": 6,
  "motivo": "É a base do ciclo de desenvolvimento do agente, parecida com testes comuns.",
- "frase": "Avaliação offline roda o agente contra um conjunto fixo, sem usuários.",
+ "padrao": true,
+ "frase": "Avaliação offline roda o agente num conjunto fixo de casos, sem usuários, antes de a mudança chegar a alguém.",
+ "problema": "Uma loja virtual troca o modelo do agente de atendimento porque as respostas parecem melhores em algumas conversas. No dia seguinte, ele para de cancelar pedidos direito. Ninguém tinha rodado os casos que já funcionavam.",
+ "exemplo": {
+  "cena": "A equipe guarda 20 casos fixos: 10 que o agente já resolve e 10 de trocas complicadas, que ele ainda erra. Números inventados para o exemplo.",
+  "passos": [
+   "A versão atual acerta os 10 antigos e 3 das trocas complicadas. São 13 de 20, ou 65%.",
+   "O modelo novo acerta 6 trocas, mas erra um cancelamento que antes dava certo. São 15 de 20, ou 75%.",
+   "A nota geral subiu, e mesmo assim a publicação é barrada, porque um caso antigo quebrou.",
+   "A equipe ajusta a instrução e roda os mesmos 20 casos. Ficam 10 antigos e 6 trocas, ou 80%, e a versão é publicada."
+  ]
+ },
  "explicacao": [
-  "Como o conjunto não muda entre execuções, dá para comparar versões. Deve rodar a cada mudança de prompt, modelo ou ferramenta."
+  "Como o conjunto não muda entre as execuções, a diferença de nota aponta para o que mudou na versão. A resposta varia, então rode cada caso mais de uma vez. O conjunto deve rodar a cada mudança de prompt, modelo ou ferramenta.",
+  "Os casos fazem dois trabalhos diferentes. Os que já passam formam a regressão, que deve ficar perto de 100% e pode barrar a publicação. Os difíceis formam a eval de capacidade, que começa baixa e mostra onde melhorar.",
+  "Somar os dois numa nota só esconde a quebra, como na loja, onde a média subiu dez pontos. Leia os dois números separados. E lembre que o conjunto só acha o que alguém previu: o resto aparece na avaliação online."
  ],
- "exemplo": "A pipeline roda o conjunto e bloqueia a publicação se a regressão cair.",
+ "figuras": [
+  {
+   "tipo": "placar",
+   "titulo": "A nota geral sobe e um cancelamento quebra",
+   "meta": 60,
+   "grupos": [
+    {
+     "nome": "Regressão",
+     "caso": "cancelar e rastrear pedido",
+     "meta": 100
+    },
+    {
+     "nome": "Capacidade",
+     "caso": "trocas complicadas"
+    }
+   ],
+   "versoes": [
+    {
+     "mudanca": "Versão atual.",
+     "resultados": [
+      "1111111111",
+      "1110000000"
+     ]
+    },
+    {
+     "mudanca": "Modelo novo.",
+     "resultados": [
+      "1111111011",
+      "1111110000"
+     ]
+    },
+    {
+     "mudanca": "Modelo novo com a instrução ajustada.",
+     "resultados": [
+      "1111111111",
+      "1111110000"
+     ]
+    }
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "ev-regr": "protege o que a loja já atende, como cancelar pedido, e barra a versão que quebrar um desses casos",
+  "ev-capac": "dá a meta nas trocas complicadas e mostra se o esforço da equipe está rendendo"
+ },
+ "erros": [
+  "Olhar só a nota geral e publicar uma versão que quebrou um caso antigo.",
+  "Mudar os casos junto com a versão e depois comparar as duas notas.",
+  "Achar que passar no conjunto fixo garante que o uso real vai dar certo."
+ ],
+ "comecar": "Junte de 10 a 20 pedidos reais, de preferência falhas já vistas, e escreva o resultado esperado de cada um. Depois separe os que o agente já resolve dos que ainda erra.",
+ "desafio": {
+  "pergunta": "Na loja, outra versão acerta 9 trocas complicadas, mas falha em 1 caso de rastreio que antes passava. São 18 de 20, ou 90%. Você publica?",
+  "resposta": "Não como está. O ganho nas trocas é bom, mas o rastreio já funcionava e o cliente vai sentir. Corrija o rastreio, rode os 20 casos de novo e então publique."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

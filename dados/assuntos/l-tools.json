@@ -6,12 +6,121 @@
  "lugar": "São a parte do agente que age no mundo.",
  "patente": 6,
  "motivo": "São as mãos do agente. Descrição ruim da ferramenta vira ação errada.",
- "frase": "Funções que o agente pode pedir para executar, como consultar um banco.",
+ "padrao": true,
+ "frase": "Ferramentas são funções que o modelo pode pedir para o sistema executar, como consultar uma agenda ou remarcar um horário.",
+ "problema": "Um pet shop liga um agente à agenda. A ferramenta se chama atualizar e aceita um texto livre em data. Um cliente pede para passar o banho para sexta, e o agente cancela o horário em vez de mudar.",
  "explicacao": [
-  "Ferramentas, ou tools, são funções que o modelo pode pedir para executar, como consultar um banco, buscar uma página ou abrir um arquivo. O modelo recebe o nome, a descrição e o schema dos parâmetros, escolhe quando chamar e recebe o resultado como observação.",
-  "A qualidade do schema pesa muito, porque é por ele que o modelo entende o que pode passar."
+  "O modelo só escreve texto. Para agir, ele devolve um pedido com o nome da ferramenta e os argumentos. Quem executa é o harness, e o resultado volta ao modelo como observação.",
+  "Por isso a descrição e o schema são o manual que o modelo lê. Nome vago e campo livre deixam ele adivinhar. Tipos, opções fechadas e exemplos de uso reduzem o espaço para erro.",
+  "Schema certo não prova valor certo: uma data bem formada pode ser a errada. Ação que muda ou apaga algo pede validação no código, permissão limitada e confirmação. O erro devolvido deve dizer o que corrigir.",
+  "Para não escrever a mesma ligação em cada agente, um protocolo como o MCP publica ferramentas de forma padronizada."
  ],
- "exemplo": "Uma ferramenta de busca de pedidos recebe o número do pedido como parâmetro e devolve o status como texto para o modelo.",
+ "exemplo": {
+  "cena": "O cliente escreve: passe o banho do Bidu para sexta às 10h. O agente tem acesso à agenda por ferramentas.",
+  "passos": [
+   "O modelo recebe o nome, a descrição e o schema (o formato dos parâmetros) de cada ferramenta.",
+   "A equipe troca atualizar por remarcar_banho, com descrição que diz quando usar e quando não usar.",
+   "O modelo pede remarcar_banho com o código do horário e a data completa, não a palavra sexta.",
+   "O harness, programa em volta do modelo, valida os campos, confirma com o cliente e só então chama a agenda.",
+   "A agenda responde que 10h está ocupado, e o agente oferece 11h em vez de inventar que deu certo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem executa a ferramenta",
+   "nos": [
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Escolhe a ferramenta e os argumentos."
+    ],
+    [
+     "harness",
+     "passo",
+     "Harness",
+     "Valida, pede confirmação e executa."
+    ],
+    [
+     "agenda",
+     "dado",
+     "Agenda",
+     "Guarda os horários do pet shop."
+    ]
+   ],
+   "fileiras": [
+    [
+     "modelo"
+    ],
+    [
+     "harness"
+    ],
+    [
+     "agenda"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "modelo",
+     "harness",
+     "Pede remarcar_banho para sexta às 10h."
+    ],
+    [
+     "harness",
+     "agenda",
+     "Depois de validar e confirmar, tenta remarcar."
+    ],
+    [
+     "agenda",
+     "harness",
+     "Responde que 10h está ocupado.",
+     "dado"
+    ],
+    [
+     "harness",
+     "modelo",
+     "Devolve o erro como observação.",
+     "dado"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que o modelo lê antes de escolher",
+   "colunas": [
+    [
+     "Vaga",
+     [
+      "nome: atualizar",
+      "data: texto livre",
+      "sem dizer quando usar"
+     ]
+    ],
+    [
+     "Clara",
+     [
+      "nome: remarcar_banho",
+      "data: dia e hora completos",
+      "diz que não serve para cancelar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "mcp": "é o padrão para publicar a ferramenta da agenda uma vez e usá-la em vários agentes"
+ },
+ "erros": [
+  "Achar que o modelo executa a função; ele só pede.",
+  "Expor uma ferramenta genérica que faz tudo, difícil de limitar e de confirmar.",
+  "Devolver apenas falhou, sem dizer o motivo que o agente poderia corrigir."
+ ],
+ "comecar": "Escolha uma ação só, de leitura. Dê nome de verbo e objeto, escreva quando usar, feche os campos e teste com pedidos ambíguos.",
+ "desafio": {
+  "pergunta": "O pet shop quer que o agente também cancele o banho do Bidu. Você junta isso em remarcar_banho com um campo opcional ou cria outra ferramenta?",
+  "resposta": "Crio cancelar_banho, separada. O nome deixa a escolha clara e permite exigir confirmação mais forte no cancelamento, sem um campo que o modelo possa preencher por engano."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

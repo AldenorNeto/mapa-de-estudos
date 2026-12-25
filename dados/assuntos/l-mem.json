@@ -6,12 +6,106 @@
  "lugar": "É uma das partes do agente, a que guarda o que já aconteceu.",
  "patente": 5,
  "motivo": "Importa em agentes de uso contínuo. A maioria funciona bem com pouco.",
- "frase": "Memória guarda o que o agente precisa lembrar além do contexto imediato.",
+ "padrao": true,
+ "frase": "Memória é o que permite ao agente usar o que já aconteceu, mesmo depois que aquilo saiu da janela de contexto.",
+ "problema": "Na segunda, uma programadora ensina ao agente que os testes rodam com um comando próprio do projeto. Na terça, em conversa nova, ele tenta o comando errado de novo, falha três vezes e pergunta tudo outra vez.",
  "explicacao": [
-  "A memória do agente é o que sobrevive além da janela de contexto imediata. Sem ela, cada volta começa do zero, e o agente não sabe o que já tentou, quais preferências o usuário tem ou o que aprendeu em execuções anteriores. A memória se divide em camadas, com escopo e tempo de retenção diferentes.",
-  "As camadas são a de trabalho, de curto prazo, guardada no contexto; a episódica, o diário das ações; a semântica, com fatos e regras; e a procedural, com scripts e workflows validados. Cada camada tem um lugar de armazenamento próprio, como o contexto, um banco vetorial, um grafo de conhecimento ou um registro de ferramentas."
+  "A janela de contexto é tudo que o modelo lê numa chamada. Ela é limitada e não passa para a conversa seguinte. Memória é o conjunto de lugares e regras que decide o que continua disponível.",
+  "Há dois prazos. A memória de trabalho fica no contexto e acompanha a tarefa em curso. A de longo prazo fica fora, em bancos ou arquivos, e se divide em episódica (o que aconteceu), semântica (fatos e regras) e procedural (roteiros validados).",
+  "Entre as duas está a consolidação, que escolhe o que passa de uma para a outra. Na volta, a busca traz só o que serve à tarefa. Guardar tudo e carregar tudo daria um contexto caro e confuso."
  ],
- "exemplo": "Um agente lembra que o usuário prefere respostas curtas, e essa preferência é lida em todas as conversas seguintes.",
+ "exemplo": {
+  "cena": "Um agente de programação ajuda no mesmo projeto durante dias. O que ele aprende na segunda precisa valer na terça, sem carregar a conversa inteira.",
+  "passos": [
+   "Na segunda, ele tenta testar, erra, e a programadora informa o comando certo. Isso fica na memória de trabalho, dentro do contexto.",
+   "Ao fim da conversa, a consolidação separa o que vale guardar: o comando certo e o episódio do erro.",
+   "O comando vai para a memória de longo prazo como fato do projeto, com data.",
+   "Na terça, a conversa começa vazia. O agente busca fatos do projeto e traz só o comando para o contexto.",
+   "Ele roda os testes de primeira."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde o comando de teste passa",
+   "nos": [
+    [
+     "prog",
+     "pessoa",
+     "Programadora",
+     "Ensina o comando certo na segunda."
+    ],
+    [
+     "trab",
+     "dado",
+     "Trabalho",
+     "Contexto da conversa em curso."
+    ],
+    [
+     "cons",
+     "passo",
+     "Consolidar",
+     "Escolhe o que merece ser guardado."
+    ],
+    [
+     "longo",
+     "dado",
+     "Longo prazo",
+     "Guarda fatos e episódios entre conversas."
+    ]
+   ],
+   "fileiras": [
+    [
+     "prog"
+    ],
+    [
+     "trab"
+    ],
+    [
+     "cons",
+     "longo"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "prog",
+     "trab",
+     "Segunda: informa o comando de teste certo."
+    ],
+    [
+     "trab",
+     "cons",
+     "Entrega a conversa para escolher o que fica."
+    ],
+    [
+     "cons",
+     "longo",
+     "Grava o comando como fato do projeto, com data."
+    ],
+    [
+     "longo",
+     "trab",
+     "Terça: a busca devolve o comando à conversa nova.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-mtrab": "segura o objetivo e as últimas voltas enquanto o agente trabalha nos testes",
+  "l-mlong": "mantém o comando e o episódio do erro para as conversas seguintes",
+  "l-mcons": "escolhe, na segunda, o que sai da conversa e fica guardado"
+ },
+ "erros": [
+  "Achar que o modelo aprende sozinho com a conversa; quem guarda é o sistema em volta dele.",
+  "Guardar tudo sem critério e encher a busca de ruído.",
+  "Guardar um fato sem data e continuar usando o comando antigo depois que ele mudou."
+ ],
+ "comecar": "Liste o que o agente já precisou perguntar duas vezes. Grave esses itens num arquivo de fatos com data, lido no começo de cada conversa, antes de pensar em banco vetorial.",
+ "desafio": {
+  "pergunta": "Na sexta, o projeto troca o comando de teste, mas o agente ainda tem o antigo guardado. O que a memória precisa fazer?",
+  "resposta": "Substituir o fato que vale, com data, e manter o antigo só como histórico. Quando o comando guardado falhar, o agente deve conferir no projeto e atualizar, sem insistir nele."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

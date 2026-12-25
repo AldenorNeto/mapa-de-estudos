@@ -5,13 +5,44 @@
  "ordem": 3,
  "lugar": "Fica sob RAGAS porque é uma métrica de recuperação que depende também do reranker, e mede a ordem dos resultados.",
  "patente": 4,
- "motivo": "Aponta excesso de trecho inútil, uma das partes da avaliação.",
- "frase": "Precisão do contexto verifica se os trechos úteis aparecem no topo da lista recuperada.",
+ "motivo": "Aponta trecho inútil na frente dos úteis, uma das partes da avaliação.",
+ "padrao": true,
+ "frase": "Precisão do contexto mede se os trechos úteis aparecem antes dos inúteis na lista que a busca devolve.",
  "explicacao": [
-  "Precisão do contexto, em inglês context precision, pergunta se os chunks relevantes estão no topo do ranking. Ela avalia o retriever e o reranker juntos e penaliza quando trechos irrelevantes aparecem antes dos úteis. Assim, mede o ruído que chega ao LLM.",
-  "O cálculo usa a média das precisões nas posições em que há trecho relevante. Por exemplo, se os relevantes estão nas posições 1 e 3 de cinco trechos, a conta é (1/1 + 2/3) dividido por 2, que dá cerca de 0,83. Um valor baixo com recall alto indica que o reranker está fraco ou que o K está grande demais."
+  "Em inglês, context precision. Em cada posição que tem um trecho útil, calcule a fração de úteis até ali. A nota é a média dessas frações. No Ragas, um modelo julga a utilidade de cada trecho, em geral contra uma resposta de referência.",
+  "Ela avalia a ordem, feita pela busca e pelo reranker, um segundo modelo que reordena os trechos. Trecho inútil depois do último útil não baixa a nota."
  ],
- "exemplo": "Com os trechos na ordem relevante, irrelevante, relevante, irrelevante e irrelevante, a precisão do contexto fica em cerca de 0,83.",
+ "exemplo": "Para uma pergunta sobre devolução de fone aberto, vêm 5 trechos, e os úteis estão nas posições 1 e 3. A conta é (1/1 + 2/3) / 2 = 0,83, ou 83%.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde estão os 2 trechos úteis, entre 5",
+   "unidade": "%",
+   "itens": [
+    [
+     "Posições 1 e 2",
+     100
+    ],
+    [
+     "Posições 1 e 3",
+     83
+    ],
+    [
+     "Posições 3 e 4",
+     42
+    ]
+   ],
+   "nota": "(1/1 + 2/2) / 2 = 100%. (1/1 + 2/3) / 2 = 83%. (1/3 + 2/4) / 2 = 42%, arredondado."
+  }
+ ],
+ "erros": [
+  "Concluir que não há sobra porque a nota é 1, quando os inúteis podem estar no fim da lista.",
+  "Ler nota baixa como trecho que faltou, o que quem mede é o recall do contexto."
+ ],
+ "desafio": {
+  "pergunta": "Na pergunta do fone, o recall do contexto é alto, mas os 2 trechos úteis caem nas posições 3 e 4. Você aumenta o número de trechos ou reordena?",
+  "resposta": "Reordeno. O conteúdo já chegou, só que depois de dois trechos inúteis. Um reranker que leve os úteis às posições 1 e 2 faz a nota ir de 42% a 100%."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -3,15 +3,24 @@
  "nome": "Fidelidade",
  "pai": "l-ragas",
  "ordem": 1,
- "lugar": "Fica sob RAGAS como uma das quatro métricas do conjunto, e é a que mede a geração do LLM.",
+ "lugar": "Fica sob RAGAS como uma das métricas mais usadas do conjunto, e é uma das que medem a geração do LLM.",
  "patente": 5,
  "motivo": "Entre as métricas do RAG, é a que pega resposta inventada.",
- "frase": "Fidelidade verifica se cada afirmação da resposta está apoiada no contexto recuperado.",
+ "padrao": true,
+ "frase": "Fidelidade verifica se cada afirmação da resposta está apoiada no contexto que a busca recuperou.",
  "explicacao": [
-  "Fidelidade, em inglês faithfulness, mede se a resposta está ancorada no contexto que o retriever trouxe. Ela detecta alucinação do LLM. O método é decompor a resposta em afirmações atômicas, verificar cada uma contra o contexto e calcular a fração de afirmações suportadas.",
-  "A fórmula é simples: fidelidade = afirmações suportadas / total de afirmações. Se a resposta tem três afirmações e duas estão no contexto, a fidelidade é 0,67. A métrica olha para o LLM, não para a recuperação, então ela aponta se o modelo está inventando além do que recebeu."
+  "Em inglês, faithfulness. A resposta é quebrada em afirmações simples, e cada uma é conferida contra o contexto. A nota é o número de afirmações apoiadas dividido pelo total, de 0 a 1.",
+  "Nota baixa indica que o modelo escreveu além do que recebeu. Ela não mede se a resposta é verdadeira: repetir um trecho desatualizado dá nota alta, e acertar de memória conta como sem apoio."
  ],
- "exemplo": "Na resposta sobre Einstein, nascer em 1879 e na Alemanha estão no contexto, mas o Nobel de 1922 não está, e a fidelidade fica em 0,67.",
+ "exemplo": "O contexto diz que a garantia é de 12 meses e cobre o motor. A resposta afirma isso e acrescenta que a troca sai em 5 dias. São 2 afirmações apoiadas em 3, e a fidelidade é 2 / 3 = 0,67.",
+ "erros": [
+  "Ler fidelidade alta como resposta correta, quando o trecho recuperado pode estar errado.",
+  "Culpar a busca por nota baixa sem ver se o modelo acrescentou algo por conta própria."
+ ],
+ "desafio": {
+  "pergunta": "O prazo de 5 dias da resposta sobre a garantia é verdadeiro, mas não está no contexto. A nota muda? O que você ajusta?",
+  "resposta": "Não muda, continua 0,67, porque só vale o que o contexto apoia. Se o prazo deve ser informado, faça a busca trazer o trecho que fala dele."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

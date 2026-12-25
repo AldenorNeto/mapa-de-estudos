@@ -6,12 +6,44 @@
  "lugar": "Versionamento é um dos aspectos do desenho de APIs, porque decide como a interface evolui sem quebrar os clientes.",
  "patente": 7,
  "motivo": "Quebrar quem já consome a API é um defeito que aparece longe de quem mudou, e a mudança gerada depressa esconde isso.",
- "frase": "Estratégia para publicar mudanças de uma API sem quebrar quem já a consome.",
+ "padrao": true,
+ "frase": "Versionar uma API é mudá-la sem quebrar os programas que já a usam, dando a eles um caminho e um prazo para migrar.",
  "explicacao": [
-  "Versionar uma API é deixar explícito que a interface pode mudar com o tempo. A forma mais comum é colocar a versão na URL, como /v1 e /v2, e manter as duas funcionando durante uma transição. Mudanças que não quebram nada, como acrescentar um campo opcional na resposta, podem entrar na versão atual.",
-  "Mudanças que quebram o contrato, como remover um campo ou mudar o tipo de um dado, exigem uma nova versão. Os endpoints antigos devem ser marcados como descontinuados, com aviso aos clientes e prazo claro para a migração. Só depois de esgotado o prazo a versão antiga é desligada."
+  "Quem consome a API foi escrito para um formato. Acrescentar um campo opcional na resposta costuma caber na versão atual, se os clientes ignoram o que não conhecem.",
+  "Remover ou renomear campo, mudar tipo ou exigir parâmetro novo quebra o contrato. Aí se publica outra versão, muitas vezes na URL, como /v2, e as duas convivem.",
+  "A antiga é anunciada como descontinuada, com data de desligamento. Os cabeçalhos HTTP Deprecation e Sunset informam isso na própria resposta. Meça quem ainda chama antes de desligar."
  ],
- "exemplo": "Um endpoint GET /v1/pedidos continua respondendo com o formato antigo, enquanto GET /v2/pedidos devolve o campo novo de status.",
+ "exemplo": "Um app de rastreio lê de GET /v1/entregas o campo status como texto. A equipe quer um objeto com etapa e hora. Ela mantém /v1 como está e publica o objeto em /v2.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde cada mudança no rastreio cabe",
+   "colunas": [
+    [
+     "Fica em /v1",
+     [
+      "campo opcional previsao"
+     ]
+    ],
+    [
+     "Vai para /v2",
+     [
+      "status de texto vira objeto",
+      "campo codigo é renomeado",
+      "cidade passa a ser obrigatória"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Mudar o significado de um campo mantendo nome e tipo.",
+  "Desligar na data sem ver quem ainda usa."
+ ],
+ "desafio": {
+  "pergunta": "No rastreio, status continua texto, mas ganha o valor extraviado. Há apps que travam com valor desconhecido. Vai em /v1?",
+  "resposta": "Não sem aviso e conferência. O tipo é o mesmo, mas quebra clientes reais. Entra em /v2, ou só em /v1 depois de confirmar que todos tratam valor desconhecido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

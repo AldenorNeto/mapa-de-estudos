@@ -6,12 +6,22 @@
  "lugar": "Fica dentro de memória porque é o caminho que liga a memória de trabalho às de longo prazo.",
  "patente": 4,
  "motivo": "É refinamento da memória de longo prazo, ainda sem padrão firme.",
- "frase": "Consolidação move a memória de curto prazo para o longo prazo em segundo plano.",
+ "padrao": true,
+ "frase": "Consolidação é o trabalho em segundo plano que passa o que importa da memória de trabalho para a de longo prazo.",
  "explicacao": [
-  "Consolidação é o processo que transfere a informação do buffer de trabalho para a memória de longo prazo. Ele roda em segundo plano, via heartbeat, ou quando o buffer atinge um limite, como 70% da janela de contexto. Um modelo menor processa o buffer bruto e extrai um JSON estruturado com timestamp, categoria, resumo e entidades.",
-  "Depois, o resumo vira embedding no banco vetorial e as entidades e o timestamp viram metadados em SQL. Por fim o buffer é limpo, e só o estado e o objetivo atual continuam no contexto. O risco é perder detalhes no resumo, por isso vale guardar o registro estruturado junto ao texto original."
+  "A memória de trabalho enche, e apagar o começo perde decisões. A consolidação roda à parte, por um disparo periódico (heartbeat) ou quando o contexto chega a um limite, como 70% da janela.",
+  "Um modelo menor lê o trecho bruto e devolve um registro estruturado: data, categoria, resumo e nomes citados. O resumo vira embedding, uma lista de números que permite buscar por sentido. Data e nomes vão para um banco SQL, como filtros.",
+  "Só depois de gravar é que o trecho sai do contexto. Ficam o objetivo e o estado atual. Como resumir perde detalhe, guarde também o texto original, ligado ao registro."
  ],
- "exemplo": "Uma conversa de 80 mensagens vira um JSON com a decisão tomada, a data e as pessoas citadas, e só esse registro vai para o banco.",
+ "exemplo": "Uma conversa de 80 mensagens organiza um jantar. O registro guarda: jantar no dia 12, com Ana e Caio. A mensagem 31, em que Caio diz não comer glúten, ficou fora do resumo. Números e nomes inventados.",
+ "erros": [
+  "Limpar o contexto antes de confirmar que o registro foi gravado.",
+  "Guardar só o resumo e jogar fora o texto que permitiria conferir."
+ ],
+ "desafio": {
+  "pergunta": "Uma semana depois, pedem ao agente o cardápio do jantar do dia 12. O registro não cita o glúten de Caio. O que muda na consolidação?",
+  "resposta": "Restrições de pessoas viram campo próprio do registro, não frase solta do resumo. O original fica guardado e ligado a ele, para recuperar a mensagem 31."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "É uma métrica de ranking que olha a lista inteira.",
  "patente": 3,
  "motivo": "É mais completa que o MRR, mas também basta consultar.",
- "frase": "Mede a qualidade da lista inteira, dando mais peso ao topo.",
+ "padrao": true,
+ "frase": "NDCG dá nota à lista inteira de uma busca: itens mais relevantes valem mais, e valem mais quanto mais alto estiverem.",
  "explicacao": [
-  "O NDCG, normalized discounted cumulative gain, considera todos os documentos relevantes, com graus de relevância e desconto logarítmico pela posição. A fórmula é DCG dividido pelo IDCG, que é o DCG do ranking ideal, e o resultado fica entre 0 e 1.",
-  "Use quando vários documentos alimentam o LLM e a ordem geral importa."
+  "O nome vem de normalized discounted cumulative gain. Cada item recebe um grau de relevância. No DCG, soma-se cada grau dividido pelo logaritmo na base 2 da posição mais 1.",
+  "Divide-se o DCG pelo IDCG, o DCG da melhor ordem possível. Com graus positivos, o resultado vai de 0 a 1. Há uma variante que usa 2 elevado ao grau, menos 1: compare só notas feitas do mesmo jeito."
  ],
- "exemplo": "Uma lista com os três melhores documentos no topo recebe nota perto de 1; com eles no fim, a nota cai.",
+ "exemplo": "Na ajuda de um app de banco, a busca devolve trechos de graus 1, 3 e 2. DCG: 1 + 3/1,585 + 2/2 = 3,89. O IDCG, na ordem 3, 2, 1, é 3 + 2/1,585 + 1/2 = 4,76. NDCG: 3,89 / 4,76 = 0,82.",
+ "erros": [
+  "Calcular o ideal só com o que a busca trouxe, o que esconde o documento relevante que ficou de fora.",
+  "Comparar um NDCG de ganho linear com um de ganho exponencial."
+ ],
+ "desafio": {
+  "pergunta": "Na ajuda do banco, uma busca devolve os graus 3, 1, 2 e outra devolve 2, 3, 1. Qual tem NDCG maior?",
+  "resposta": "A primeira: DCG 3 + 0,63 + 1 = 4,63, nota 0,97. A segunda: 2 + 1,89 + 0,5 = 4,39, nota 0,92. O topo pesa mais, e nela o grau 3 desceu."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

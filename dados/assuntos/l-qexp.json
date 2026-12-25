@@ -6,12 +6,22 @@
  "lugar": "Fica dentro de Tratamento da consulta porque mexe na pergunta antes da busca. Aqui ela vira várias versões, em vez de uma só reescrita.",
  "patente": 3,
  "motivo": "Refaz a pergunta de outras formas para achar mais trechos. Não ajuda se o problema está no documento.",
+ "padrao": true,
  "frase": "Expansão da consulta multiplica a pergunta em várias versões para encontrar mais candidatos relevantes.",
  "explicacao": [
-  "Antes da recuperação, a pergunta original pode ser transformada em várias consultas, seja por um LLM, seja por uma lista de sinônimos. O sistema busca com cada variação e junta os resultados. O objetivo é recall: uma pergunta curta ou mal formulada pode não casar com o vocabulário do documento, e a expansão aumenta a chance de achar o trecho certo.",
-  "Como aumenta o número de buscas, há custo de latência e de chamadas ao modelo. Por isso costuma-se limitar a quantidade de variações. A técnica ajuda em consultas ambíguas e pouco detalhadas, mas pouco ajuda quando a pergunta já é precisa e o problema está no próprio documento."
+  "Antes da busca, um modelo de linguagem ou uma lista de sinônimos cria outras versões da pergunta. O sistema busca com cada uma e junta os resultados, sem repetir trecho.",
+  "O objetivo é o recall, a fração dos trechos certos que a busca encontra. Uma pergunta curta pode não casar com o vocabulário do documento, e outra versão casa.",
+  "Cada versão é mais uma busca, com mais espera, e o modelo que as escreve também custa. Por isso se limita a quantidade. Se o documento não traz a resposta, nenhuma versão resolve."
  ],
- "exemplo": "A pergunta sobre prazo de troca vira também como trocar um produto e em quantos dias posso devolver, e os trechos encontrados se juntam.",
+ "exemplo": "Numa loja, o cliente pergunta: qual o prazo de troca? O sistema busca também como trocar um produto e em quantos dias posso devolver. A regra, escrita como devolução, aparece na terceira.",
+ "erros": [
+  "Gerar muitas versões sem medir se o recall subiu o bastante para pagar a espera.",
+  "Aceitar uma versão que muda o assunto, como trocar virar pagar o troco."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o manual não diz o prazo de troca em lugar nenhum. Vale gerar dez versões da pergunta em vez de três?",
+  "resposta": "Não. A expansão só acha o que está escrito. Mais versões trariam mais espera e trechos parecidos, sem a resposta. O conserto é escrever o prazo no documento."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

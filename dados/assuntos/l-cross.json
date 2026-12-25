@@ -6,12 +6,22 @@
  "lugar": "Fica dentro de reranking porque é o modelo que dá o score, em oposição ao bi-encoder usado na busca.",
  "patente": 4,
  "motivo": "Lê pergunta e documento juntos, por isso acerta mais e demora mais. Fica só para os finalistas.",
+ "padrao": true,
  "frase": "Cross-encoder lê a pergunta e o documento juntos e produz um score de relevância.",
  "explicacao": [
-  "No cross-encoder, o par formado pela consulta e pelo documento entra concatenado no modelo, e a atenção cruzada entre os tokens dos dois produz um score. Assim o modelo capta contexto, negação, dependências longas e a intenção da pergunta, algo que um vetor comprimido não guarda bem.",
-  "O custo é alto, porque cada par precisa de uma passagem completa pelo modelo. Com um milhão de documentos, comparar a pergunta com todos seria inviável, por isso ele fica depois da busca vetorial, sobre algumas dezenas de candidatos. A saída do token inicial passa por uma camada linear, que gera o score."
+  "A pergunta e o documento entram concatenados no modelo. A atenção liga os tokens de um aos do outro, e uma camada final transforma o resultado num score.",
+  "Por ver os dois ao mesmo tempo, ele tende a captar contexto, negação e intenção, que um vetor resumido pode perder.",
+  "O custo é uma passagem pelo modelo para cada par, e nada se calcula antes da pergunta. Por isso ele entra depois da busca, sobre algumas dezenas de candidatos."
  ],
- "exemplo": "Para a pergunta qual a capital do Brasil, o trecho Brasília é a capital federal recebe score alto, e o trecho sobre carnaval recebe score baixo.",
+ "exemplo": "Para qual a capital do Brasil, o trecho Brasília é a capital federal recebe 0,97, e um trecho sobre o carnaval recebe 0,04. Notas inventadas.",
+ "erros": [
+  "Usar o cross-encoder como busca no acervo inteiro. O tempo cresce com cada documento.",
+  "Guardar o score de um documento para outra pergunta. Ele vale só para aquele par."
+ ],
+ "desafio": {
+  "pergunta": "Suponha 10 milissegundos por par, um de cada vez. Quanto leva para pontuar 1 milhão de trechos sobre a capital, e quanto leva com 50 candidatos?",
+  "resposta": "1 milhão vezes 10 ms são 10.000 segundos, quase três horas. Com 50 candidatos são 500 ms. Por isso a busca escolhe os candidatos, e o cross-encoder só os reordena."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

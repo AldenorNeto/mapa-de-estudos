@@ -6,12 +6,48 @@
  "lugar": "Fica dentro de memória porque é a camada de curtíssimo prazo, que alimenta o restante do sistema de memória.",
  "patente": 4,
  "motivo": "Na prática, é o próprio contexto. O peso está em Context engineering.",
- "frase": "Memória de trabalho guarda as últimas voltas do laço, dentro do contexto.",
+ "padrao": true,
+ "frase": "Memória de trabalho é o que o agente tem à mão agora: o objetivo e as últimas voltas do laço, dentro do contexto.",
  "explicacao": [
-  "A memória de trabalho é o buffer ativo com as últimas iterações do laço. Ela vive no próprio contexto do modelo, ou num cache rápido como o Redis, e dura minutos ou horas. Serve para o agente saber o que acabou de acontecer e qual é o objetivo atual.",
-  "O problema é o tamanho: a janela tem limite, e um buffer que cresce sem controle encarece cada chamada e piora a atenção do modelo. Por isso essa memória precisa ser esvaziada em algum momento, por exemplo quando atinge 70% da janela, e o que sai dela vai para a memória de longo prazo."
+  "A cada volta do laço, o agente age e lê um resultado. A memória de trabalho junta essas últimas voltas e o objetivo, no próprio contexto. O sistema pode guardar uma cópia num cache, como o Redis, para montar a chamada seguinte. Dura minutos ou horas.",
+  "Ela tem teto, a janela do modelo. Quanto mais cheia, mais cara é cada chamada, e a atenção do modelo piora. Por isso há um limite, como 70% da janela, em que o trecho velho é resumido ou levado à memória de longo prazo."
  ],
- "exemplo": "Depois de 40 voltas de busca e correção, o buffer guarda só o objetivo atual e os últimos resultados, e o restante é resumido.",
+ "exemplo": "Um agente caça um defeito com janela de 100 mil tokens. Começa com 10 mil de instruções e soma 4 mil por volta. Na volta 15 chega a 70 mil: 10 mais 15 vezes 4.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Contexto ocupado, em mil tokens",
+   "max": 100,
+   "unidade": " mil",
+   "itens": [
+    [
+     "Início",
+     10
+    ],
+    [
+     "Volta 5",
+     30
+    ],
+    [
+     "Volta 10",
+     50
+    ],
+    [
+     "Volta 15",
+     70
+    ]
+   ],
+   "nota": "Números inventados: 10 mil fixos mais 4 mil por volta. O limite de 70% da janela de 100 mil é 70 mil."
+  }
+ ],
+ "erros": [
+  "Achar que janela maior dispensa limpar: cada chamada continua pagando pelo que sobra.",
+  "Resumir tudo, inclusive o objetivo, e o agente perder o rumo."
+ ],
+ "desafio": {
+  "pergunta": "Cada volta passa a devolver 12 mil tokens de log, em vez de 4 mil, e o limite segue em 70 mil. O que você faz primeiro?",
+  "resposta": "Corto o log na origem, deixando só as linhas do erro. Sem isso, o limite chega na volta 5 (10 mais 5 vezes 12) e o resumo roda toda hora."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

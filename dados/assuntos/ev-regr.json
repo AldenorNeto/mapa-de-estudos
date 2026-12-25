@@ -6,11 +6,21 @@
  "lugar": "É um tipo de avaliação offline, voltado a não piorar.",
  "patente": 7,
  "motivo": "É a rede de segurança para mudar prompt ou modelo sem medo.",
- "frase": "Eval de regressão confere se o que já funcionava continua funcionando.",
+ "padrao": true,
+ "frase": "Eval de regressão roda de novo os casos que já davam certo, para ver se uma mudança quebrou algum deles.",
  "explicacao": [
-  "A nota esperada é perto de 100%. Qualquer queda é alerta. É o teste automatizado do agente."
+  "O conjunto é feito de tarefas que o agente já resolve. Por isso a nota esperada fica perto de 100%, e qualquer queda pede investigação antes de publicar.",
+  "É o parente do teste automatizado de software. Como a resposta de um modelo varia, vale rodar cada caso mais de uma vez antes de concluir que ele quebrou."
  ],
- "exemplo": "Depois de trocar de modelo, 2 casos que sempre passavam falham.",
+ "exemplo": "O agente de uma biblioteca renova empréstimos e passava nos 50 casos fixos. Com o modelo novo, passa em 48, ou 96%. Nos 2 que falham, ele renova um livro já reservado por outra pessoa. Números inventados.",
+ "erros": [
+  "Aceitar uma queda pequena porque a média continua alta, sem ler quais casos falharam.",
+  "Apagar ou afrouxar um caso só porque ele passou a falhar."
+ ],
+ "desafio": {
+  "pergunta": "Na biblioteca, o modelo novo custa metade e falha só nesses 2 casos de livro reservado. Você publica?",
+  "resposta": "Ainda não. São casos que já funcionavam e prejudicam quem reservou. Corrija a instrução ou a ferramenta de renovação, rode os 50 de novo e só então publique."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

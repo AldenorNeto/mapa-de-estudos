@@ -6,12 +6,103 @@
  "lugar": "Fica sob avaliação do RAG porque é a biblioteca que aplica essas métricas ao pipeline completo.",
  "patente": 5,
  "motivo": "Organiza o que medir no RAG. O conceito vale mais que a ferramenta.",
- "frase": "RAGAS avalia o RAG em quatro métricas, cada uma ligada a um componente.",
+ "padrao": true,
+ "frase": "RAGAS é uma biblioteca de avaliação que dá notas separadas à busca e à resposta de um sistema RAG, que responde usando documentos.",
+ "problema": "O assistente de um curso online responde errado sobre prazos e certificados. A equipe tem uma nota geral de acerto, mas ela não diz se o trecho certo deixou de vir ou se o modelo inventou.",
+ "exemplo": {
+  "cena": "A equipe monta um conjunto de perguntas de alunos, cada uma com a resposta correta, e mede quatro notas de 0 a 1. Números inventados para o exemplo.",
+  "passos": [
+   "Para cada pergunta, guarda a resposta gerada, os trechos recuperados e a resposta de referência.",
+   "As médias saem: fidelidade 0,82, relevância 0,91, precisão do contexto 0,78 e recall do contexto 0,65.",
+   "A menor é o recall: em parte dos casos, o trecho com o prazo nem chegou ao modelo.",
+   "A equipe mexe na busca e mede de novo as quatro, para ver se o ganho não custou nas outras."
+  ]
+ },
  "explicacao": [
-  "RAGAS é uma biblioteca de avaliação de RAG que mede o sistema com quatro métricas: fidelidade, relevância da resposta, precisão do contexto e recall do contexto. Cada uma responde a uma pergunta diferente, e juntas indicam onde está a falha.",
-  "Para calcular, o RAGAS precisa de pergunta, resposta gerada, contextos recuperados e ground truth, que é a resposta correta esperada. O ground truth é o gargalo, porque é caro de produzir. Uma saída é a rotulagem humana, boa para um conjunto fixo de cerca de 100 a 200 perguntas, ou a geração sintética, em que um LLM cria perguntas a partir dos próprios documentos."
+  "As quatro notas olham partes diferentes. Precisão e recall do contexto avaliam o que a busca trouxe. Fidelidade e relevância da resposta avaliam o que o modelo escreveu.",
+  "Cada nota pede dados diferentes. Fidelidade e relevância dispensam a resposta correta. O recall precisa dela, chamada de referência, e a precisão a usa na forma mais comum. Produzir essas referências é a parte cara.",
+  "Para começar, pessoas escrevem um conjunto fixo, ou um modelo gera perguntas a partir dos documentos e alguém revisa. Como muitas das notas dependem do julgamento de um modelo, confira uma amostra à mão antes de confiar."
  ],
- "exemplo": "Com quatro métricas num conjunto de teste, o resultado pode ser fidelidade 0,82, relevância 0,91, precisão do contexto 0,78 e recall 0,65.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Qual nota do assistente do curso está pior?",
+   "unidade": "%",
+   "itens": [
+    [
+     "Fidelidade",
+     82
+    ],
+    [
+     "Relevância",
+     91
+    ],
+    [
+     "Precisão do contexto",
+     78
+    ],
+    [
+     "Recall do contexto",
+     65
+    ]
+   ],
+   "nota": "Números inventados. São as mesmas notas do texto, de 0 a 1, em porcentagem."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Onde procurar a falha?",
+   "linhas": [
+    "Recall alto",
+    "Recall baixo"
+   ],
+   "colunas": [
+    "Fidelidade alta",
+    "Fidelidade baixa"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Base boa",
+      "ainda confira se acerta"
+     ],
+     [
+      "erro",
+      "Olhe a geração",
+      "o trecho veio, o modelo foi além"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Olhe a busca",
+      "o modelo se ateve ao que veio"
+     ],
+     [
+      "erro",
+      "Busca primeiro",
+      "depois meça a geração"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-faith": "acusa o assistente que afirma um prazo que nenhum trecho recuperado sustenta",
+  "l-arel": "acusa a resposta que fala do curso, mas foge do que o aluno perguntou",
+  "l-cprec": "mostra se o trecho útil ficou atrás de trechos inúteis e pede reordenação",
+  "l-crecl": "mostra se o trecho necessário nem chegou, o ponto fraco do assistente do curso"
+ },
+ "erros": [
+  "Juntar as quatro numa média e perder a pista de qual parte falha.",
+  "Confundir fidelidade alta com resposta correta, quando o trecho usado pode estar errado.",
+  "Comparar notas de conjuntos ou de modelos avaliadores diferentes como se fossem a mesma régua."
+ ],
+ "comecar": "Separe 20 perguntas reais, escreva a resposta correta de cada uma, rode as quatro notas e leia à mão os casos com a menor nota.",
+ "desafio": {
+  "pergunta": "No assistente do curso, a busca melhora e o recall sobe para 0,90, mas a fidelidade cai para 0,60. Onde você mexe agora?",
+  "resposta": "Na geração. O conteúdo está chegando, e o modelo escreve além dele. Ajuste a instrução para se ater aos trechos, confira se eles não vieram cercados de sobras e meça de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
