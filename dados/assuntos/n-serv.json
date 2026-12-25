@@ -1,0 +1,26 @@
+{
+ "id": "n-serv",
+ "nome": "Inferência e serving",
+ "pai": "neu",
+ "ordem": 13,
+ "lugar": "Fica em Aprendizado de máquina porque é o uso do modelo depois de treinado.",
+ "patente": 6,
+ "motivo": "É onde o modelo gasta tempo e dinheiro em produção, com escolhas entre demora, volume de pedidos e custo.",
+ "frase": "Inferência é usar o modelo já treinado para responder pedidos, e servir é colocar isso de pé para muita gente usar.",
+ "explicacao": [
+  "Treinar acontece de vez em quando. Inferência acontece a cada pedido. Latência é o tempo de uma resposta. Vazão é quantos pedidos o servidor aguenta por segundo. Custo é o que se paga por resposta. Essas três metas puxam em direções diferentes.",
+  "Juntar pedidos num lote aumenta a vazão, porque o processador faz muitas contas de uma vez. Mas o primeiro pedido do lote espera os outros chegarem. Lote grande responde mais pedidos por segundo e mais devagar. Lote pequeno faz o contrário.",
+  "Servir também envolve fila, cache de respostas e limite de pedidos por usuário. Quantizar, que é guardar os números com menos bits, baixa o custo e tem página própria."
+ ],
+ "exemplo": "Um app de receitas recebe muitos pedidos no almoço. Com lote de um, cada pedido sai na hora, mas a fila cresce no pico. Com lote de oito, ele aguenta, mas quem chega primeiro espera os outros sete. A equipe escolhe pela espera que o usuário sente.",
+ "erros": [
+  "Achar que treino e inferência têm o mesmo custo. Treino pesa de vez em quando, e inferência pesa em cada pedido.",
+  "Achar que lote grande é sempre bom. Ele aumenta a vazão, mas também a espera.",
+  "Achar que servir é só rodar o modelo. Fila, limite de pedidos e cache também fazem parte."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

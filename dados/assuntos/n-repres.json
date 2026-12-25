@@ -1,0 +1,26 @@
+{
+ "id": "n-repres",
+ "nome": "Aprendizado de representação",
+ "pai": "neu",
+ "ordem": 11,
+ "lugar": "Fica em Aprendizado de máquina porque trata de como o modelo aprende a descrever os dados.",
+ "patente": 5,
+ "motivo": "É a ideia por trás de embeddings, autoencoders e transformers: saber o que o modelo aprendeu a enxergar ajuda a entender onde ele erra.",
+ "frase": "Aprendizado de representação é ensinar o modelo a transformar cada dado numa descrição útil antes de decidir algo.",
+ "explicacao": [
+  "Um modelo não enxerga uma foto como um olho humano. Ele recebe uma lista de números. Uma boa representação é outra lista, mais curta, em que coisas parecidas ficam perto. A tarefa final fica mais fácil nesse novo espaço.",
+  "Antes, alguém escolhia essa descrição à mão, como o tamanho de uma casa e o número de quartos. Com aprendizado de representação, o próprio modelo aprende a descrição olhando muitos exemplos.",
+  "Um jeito comum é o autoencoder. A rede comprime cada dado numa lista curta e tenta reconstruir o original a partir dela. O que sobrevive à compressão é o que importa. Embeddings são a mesma ideia aplicada a palavras, imagens e outros dados."
+ ],
+ "exemplo": "Uma loja tem fotos de roupas. Um modelo transforma cada foto em uma lista de 4 números. Camisetas azuis ficam perto umas das outras, e vestidos ficam longe delas. Para achar peças parecidas, basta comparar as listas.",
+ "erros": [
+  "Achar que a representação é sempre escolhida à mão. Ela pode ser aprendida junto com a tarefa.",
+  "Achar que comprimir é só economizar espaço. Se a lista perde o que importa, a tarefa piora.",
+  "Achar que embedding serve só para texto. Imagens, áudio e grafos também viram listas de números."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

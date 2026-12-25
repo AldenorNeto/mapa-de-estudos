@@ -1,0 +1,26 @@
+{
+ "id": "n-aval",
+ "nome": "Avaliação de modelos",
+ "pai": "neu",
+ "ordem": 12,
+ "lugar": "Fica em Aprendizado de máquina porque é como se mede se o que foi aprendido vale para dados novos.",
+ "patente": 7,
+ "motivo": "Uma nota medida no lugar errado faz um modelo ruim parecer bom, e a decisão de publicar sai dessa nota.",
+ "frase": "Avaliação de modelos é medir se o modelo acerta em dados que ele não viu durante o treino.",
+ "explicacao": [
+  "Os dados são divididos em partes. O treino é onde o modelo ajusta seus números. A validação serve para escolher entre versões. O teste fica guardado e é usado uma vez só.",
+  "Quando algo do teste chega ao treino, a nota sai alta sem motivo. Isso é vazamento de dados. Um caso comum é o mesmo cliente aparecer no treino e no teste.",
+  "Com poucos dados, a validação cruzada divide tudo em partes e troca qual delas serve de teste. A métrica também precisa combinar com o problema. Em uma doença rara, dizer sempre que não há doença acerta quase tudo e não serve para nada."
+ ],
+ "exemplo": "Uma equipe treina um modelo para detectar fraude em compras. Ela mistura todas as compras e sorteia as de treino e as de teste. O modelo vai muito bem no teste. Depois se descobre que o mesmo cartão aparece nas duas partes, e o modelo só reconheceu os cartões. Separando por cartão, a nota cai.",
+ "erros": [
+  "Achar que nota alta no treino prova que o modelo funciona. Ela mostra o que o modelo decorou, não o que aprendeu.",
+  "Usar o teste para escolher o modelo. Aí ele deixa de ser teste, porque já foi visto.",
+  "Achar que acerto é sempre a métrica certa. Com dados muito desbalanceados, um chute constante pode parecer bom."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
