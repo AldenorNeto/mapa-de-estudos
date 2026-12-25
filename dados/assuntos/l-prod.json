@@ -8,10 +8,63 @@
  "motivo": "Fazer uma demonstração é fácil. Operar com segurança e controle é a parte valiosa.",
  "frase": "Levar um agente à produção exige execução durável, avaliação, permissões e supervisão humana.",
  "explicacao": [
-  "Um agente em produção vai além do protótipo. O assunto se organiza em quatro frentes: execução durável, com checkpoints e retomada; avaliação, com evals e métricas de trajetória; permissões, com menor privilégio e aprovação; e supervisão humana, que intervém em pontos de risco. Cada frente aparece nos subtópicos a seguir.",
-  "Também entram os motores de infraestrutura: workers, filas, agendamento, execução distribuída, limitação de taxa, cache, roteamento de modelo e controle de orçamento. Como o agente é caro e seu comportamento varia de uma execução para outra, essas peças transformam uma demonstração num serviço confiável."
+  "Um agente em produção vai além do protótipo. Ele precisa de quatro frentes. A execução durável guarda checkpoints e retoma do último passo concluído. A avaliação mede cada versão antes de liberá-la. As permissões limitam o que ele toca, e a supervisão humana decide nos pontos de risco.",
+  "Por baixo disso estão os motores de infraestrutura: workers, que rodam as tarefas em segundo plano; filas; agendamento; limite de taxa; cache; escolha de modelo e controle de orçamento.",
+  "Como o agente é caro e seu comportamento muda de uma execução para outra, essas peças transformam uma demonstração num serviço confiável."
  ],
- "exemplo": "Um agente que roda à noite grava checkpoints a cada etapa e, se a fila reiniciar, retoma da última etapa concluída.",
+ "exemplo": {
+  "cena": "Um agente gera o relatório de estoque de 40 mil itens toda noite, para uma reunião às 8h. No teste, com cinquenta itens, tudo passou. Números inventados para o exemplo.",
+  "passos": [
+   "O servidor reinicia às 2h, e o agente recomeça as 40 mil linhas do zero, porque nenhum passo foi guardado.",
+   "Ao corrigir um cadastro errado, ele altera o item sem autorização, porque tinha acesso de escrita a tudo.",
+   "O time descobre o problema só depois da reunião, e ninguém sabia o que o agente tinha mexido.",
+   "Com checkpoints, permissão mínima, avaliação por versão e uma pessoa que aprova ajuste de cadastro, o agente roda de novo e o relatório sai às 8h."
+  ]
+ },
+ "problema": "Uma equipe testa um agente que gera o relatório de estoque de um depósito. Com cinquenta itens, tudo passa. Na primeira noite com o depósito inteiro, o trabalho cai no meio, recomeça do zero e ninguém sabe o que ele mexeu.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que muda do protótipo para a produção",
+   "colunas": [
+    [
+     "Protótipo",
+     [
+      "roda uma vez, sem marcar o progresso",
+      "ninguém confere o que ele mexe",
+      "os acessos são amplos"
+     ]
+    ],
+    [
+     "Em produção",
+     [
+      "retoma do último passo concluído",
+      "cada versão passa por avaliação",
+      "acesso só ao necessário, com aprovação",
+      "uma pessoa aprova ações de risco"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-dur": "a garantia de que uma tarefa longa segue do ponto em que parou, mesmo depois de uma queda",
+  "l-evals": "a medida que mostra se cada versão acerta, antes que ela chegue às pessoas",
+  "l-perm": "o limite do que o agente pode tocar, para que um erro não vire um estrago grande",
+  "l-hitl": "a pessoa que decide nos pontos de risco, com poder de aprovar, corrigir ou parar",
+  "l-modos": "a forma como o agente é disparado, que define quem acompanha e por quanto tempo",
+  "l-simula": "o ambiente de teste com clientes falsos, que cobre casos raros antes de pessoas reais"
+ },
+ "erros": [
+  "Achar que uma demonstração bem-sucedida já prova que o agente está pronto para o trabalho real.",
+  "Dar acesso amplo ao agente porque a equipe não quis definir as permissões antes do lançamento."
+ ],
+ "comecar": "Escreva, para o agente, o que ele pode fazer sozinho, o que exige aprovação e quem responde se algo der errado.",
+ "desafio": {
+  "pergunta": "O orçamento de chamadas ao modelo caiu pela metade, e o relatório continua tendo de sair às 8h. Qual frente você reforça primeiro?",
+  "resposta": "A execução durável. Quando o agente recomeça do zero, ele paga duas vezes pelas mesmas linhas, e agora não há folga para isso. Com checkpoint, uma queda custa só o passo interrompido. Depois, ponha um teto de gasto que pare o agente e avise alguém antes de o dinheiro acabar."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

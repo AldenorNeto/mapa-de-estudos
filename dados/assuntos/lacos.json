@@ -6,12 +6,92 @@
  "lugar": "É uma parte do agente, a que decide a ordem das ações.",
  "patente": 8,
  "motivo": "O laço decide quando agir, parar ou tentar de novo, e explica boa parte do custo e dos erros.",
- "frase": "O ciclo que decide o próximo passo do agente.",
+ "padrao": true,
+ "frase": "Laço de controle é o ciclo que decide o próximo passo do agente, até a tarefa terminar.",
+ "problema": "Um agente responde que um pedido já saiu, sem ter consultado o envio. A resposta sai pronta e confiante, mas faltava um dado, e ninguém percebe que o agente parou cedo demais.",
+ "exemplo": {
+  "cena": "Um agente deve dizer se um pedido já saiu do depósito. Ele consulta o estoque e vê que falta a data do último envio. Busca essa data no sistema de envios e só então responde.",
+  "passos": [
+   "Consulta o estoque e vê que o pedido aparece como separado, sem data de envio.",
+   "Percebe que falta um dado e chama a ferramenta do sistema de envios.",
+   "Recebe a data do último envio, confere que é o mesmo pedido e volta a avaliar.",
+   "Decide que tem o necessário e responde com a data, sem novas buscas."
+  ]
+ },
  "explicacao": [
-  "Um agente não responde de uma vez: ele repete um ciclo até terminar a tarefa. O laço de controle define como esse ciclo funciona e quando parar.",
-  "ReAct decide um passo de cada vez, bom para tarefas curtas. Plan-and-execute faz um plano antes, melhor para tarefas longas."
+  "Um agente não responde de uma vez: ele repete um ciclo até terminar a tarefa. A cada volta, o laço decide se busca mais um dado, age ou responde. O laço de controle define como esse ciclo funciona e quando parar.",
+  "Como o ciclo é montado muda o custo e o comportamento. ReAct decide um passo de cada vez, o que é bom para tarefas curtas. Plan-and-execute escreve um plano antes, o que ajuda em tarefas longas. Cada escolha tem uma contrapartida: o primeiro se perde em tarefa longa, e o segundo erra em cadeia se o plano for ruim."
  ],
- "exemplo": "O agente busca um dado, vê que falta outro, busca de novo e só então responde.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "ReAct ou plan-and-execute",
+   "colunas": [
+    [
+     "ReAct",
+     [
+      "decide um passo de cada vez",
+      "bom para tarefa curta",
+      "se perde em tarefa longa"
+     ]
+    ],
+    [
+     "Plan-and-execute",
+     [
+      "escreve o plano inteiro antes",
+      "bom para tarefa longa",
+      "plano ruim erra em cadeia"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "As voltas do laço",
+   "passos": [
+    [
+     "passo",
+     "Pensa",
+     "avalia o que falta"
+    ],
+    [
+     "passo",
+     "Age",
+     "chama uma ferramenta"
+    ],
+    [
+     "dado",
+     "Observa",
+     "recebe o resultado"
+    ],
+    [
+     "decisao",
+     "Terminou?",
+     "a tarefa está pronta"
+    ],
+    [
+     "fim",
+     "Responde",
+     "com o dado completo"
+    ]
+   ],
+   "volta": "Se não terminou, volta a pensar com o novo resultado."
+  }
+ ],
+ "partes": {
+  "l-react": "o motor que decide um passo de cada vez, reagindo ao resultado de cada ferramenta",
+  "l-plan": "o motor que escreve todas as etapas antes e depois as executa, uma de cada vez"
+ },
+ "erros": [
+  "Deixar o agente responder assim que tem algum dado, sem checar se falta outro.",
+  "Deixar o laço sem condição de parada, o que faz o agente repetir ações sem fim.",
+  "Achar que trocar de motor resolve um problema que está, na verdade, na ferramenta."
+ ],
+ "comecar": "Antes de escolher o motor, escreva a condição de parada: o que precisa estar pronto para o agente responder e quantas tentativas ele pode fazer antes de avisar uma pessoa.",
+ "desafio": {
+  "pergunta": "Uma tarefa tem poucos passos, mas cada passo depende de um dado que só aparece no meio. ReAct ou plan-and-execute?",
+  "resposta": "ReAct, porque cada passo depende do resultado do anterior. Com o plano escrito antes, a etapa do meio ficaria desatualizada assim que o dado chegasse."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

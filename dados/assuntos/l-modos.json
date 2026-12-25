@@ -24,5 +24,36 @@
  "erros": [
   "Tratar um agente agendado como se alguém estivesse vendo, e não preparar um aviso para falhas.",
   "Confundir segundo plano com agendado. Um roda quando a hora chega, o outro fica vivo esperando."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem acompanha em cada modo",
+   "colunas": [
+    [
+     "Por conversa",
+     [
+      "uma pessoa envia a mensagem e espera",
+      "a pessoa percebe o erro na hora"
+     ]
+    ],
+    [
+     "Por evento ou agendado",
+     [
+      "roda sem pedido, por arquivo novo ou horário fixo",
+      "o erro pode se repetir sem ninguém notar",
+      "pede permissões bem limitadas"
+     ]
+    ],
+    [
+     "Em segundo plano",
+     [
+      "pode ficar dias parado esperando",
+      "precisa de checkpoint para retomar",
+      "precisa de um jeito de chamar uma pessoa"
+     ]
+    ]
+   ]
+  }
  ]
 }

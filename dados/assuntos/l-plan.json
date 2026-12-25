@@ -6,12 +6,21 @@
  "lugar": "É um tipo de laço: planeja tudo antes de agir.",
  "patente": 4,
  "motivo": "Escreve o plano inteiro antes de agir. Ajuda em tarefa longa, mas um plano ruim contamina o resto.",
- "frase": "Plan-and-execute cria um plano completo antes de agir, indicado para tarefas longas.",
+ "padrao": true,
+ "frase": "Plan-and-execute é o motor em que o agente cria o plano inteiro antes de agir e depois executa uma etapa de cada vez.",
  "explicacao": [
-  "Nesse motor, o agente primeiro cria um plano com todas as etapas e só depois começa a executá-las. O plano funciona como uma lista de tarefas que pode ser revisada, o que dá visibilidade e controle sobre o trabalho. Ele é ideal para tarefas de longa duração, em que agir sem plano geraria passos desconexos.",
-  "Na arquitetura típica, um planejador escreve a sequência, um executor a cumpre e um revisor confere o resultado. O ganho aparece em ordem e reprodutibilidade, porque é possível retomar a execução do passo em que parou. A contrapartida é que um plano ruim vira erro em cadeia, por isso a revisão do plano faz parte do desenho."
+  "Nesse motor, o agente primeiro escreve um plano com todas as etapas e só depois começa a executá-las. O plano é uma lista de tarefas que pode ser revisada antes de rodar, o que dá visibilidade e controle sobre o trabalho. Em tarefa longa, sem plano, cada passo seria decidido no escuro e os passos ficariam desconexos.",
+  "Na arquitetura típica, um planejador escreve a sequência, um executor cumpre cada etapa e um revisor confere o resultado. O ganho está na ordem e na reprodutibilidade, porque dá para retomar a execução do passo em que parou. A contrapartida é que um plano ruim vira erro em cadeia, por isso a revisão do plano faz parte do desenho."
  ],
- "exemplo": "Para gerar um relatório mensal, o planejador lista as consultas, a análise e a montagem do gráfico, e o executor roda uma etapa por vez.",
+ "exemplo": "Para gerar um relatório mensal, o planejador lista as consultas, a análise e a montagem do gráfico. O executor roda uma etapa por vez.",
+ "erros": [
+  "Achar que o plano garante o resultado. Um plano ruim faz o erro aparecer em todas as etapas que dependem dele.",
+  "Usar plan-and-execute em tarefa curta, em que escrever o plano só atrasa o trabalho."
+ ],
+ "desafio": {
+  "pergunta": "O plano do relatório tem cinco etapas, e a terceira usa uma tabela que não existe. Quando esse erro deve ser pego?",
+  "resposta": "Na revisão do plano, antes de executar. Assim o erro não vira falha nas etapas seguintes."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

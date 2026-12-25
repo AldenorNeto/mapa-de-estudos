@@ -24,5 +24,71 @@
  "erros": [
   "Achar que o teste com usuários falsos dispensa o teste com pessoas reais.",
   "Usar sempre o mesmo roteiro, o que ensina o agente só a passar nesse roteiro."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem fala com quem no teste",
+   "nos": [
+    [
+     "roteiro",
+     "dado",
+     "Roteiro",
+     "Os casos e o jeito de agir de cada cliente falso, guardados para repetir o teste."
+    ],
+    [
+     "cliente",
+     "passo",
+     "Cliente sintético",
+     "Outro modelo que faz o papel do cliente, com pedidos e reclamações."
+    ],
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "O sistema que está sendo testado."
+    ],
+    [
+     "equipe",
+     "pessoa",
+     "Equipe",
+     "Lê o que o agente fez e decide o que ajustar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "roteiro"
+    ],
+    [
+     "cliente",
+     "agente"
+    ],
+    [
+     "equipe"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "roteiro",
+     "cliente",
+     "Define o pedido de cada cliente falso."
+    ],
+    [
+     "cliente",
+     "agente",
+     "Manda um pedido, como uma troca fora do prazo."
+    ],
+    [
+     "agente",
+     "equipe",
+     "Mostra a resposta dada em cada caso."
+    ],
+    [
+     "equipe",
+     "agente",
+     "Ajusta o prompt e manda o mesmo lote de novo."
+    ]
+   ]
+  }
  ]
 }

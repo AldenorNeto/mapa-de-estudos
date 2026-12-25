@@ -8,10 +8,84 @@
  "motivo": "Dar ao agente só o acesso necessário reduz o estrago de qualquer erro.",
  "frase": "Permissões limitam o que o agente pode fazer, com menor privilégio e portões de aprovação.",
  "explicacao": [
-  "Permissões definem o que o agente pode tocar. O princípio do menor privilégio manda dar só os escopos necessários a cada ferramenta, com allowlists e denylists, e portões de aprovação para ações sensíveis. Além disso, sandboxes isolam a execução, a gestão de segredos evita que chaves fiquem expostas ao modelo e logs de auditoria registram cada ação.",
-  "A principal ameaça é a injeção de prompt, direta ou indireta: um texto lido pelo agente, como uma página ou um e-mail, traz instruções falsas, e o modelo pode obedecer. Por isso dados externos devem ser tratados como informação, e não como comando, e ações com efeito externo precisam de confirmação. A exfiltração de dados é o risco seguinte."
+  "Permissões definem o que o agente pode tocar. O menor privilégio manda dar só os acessos necessários a cada ferramenta, com listas de permitidos e de bloqueados. Sandboxes isolam a execução, a gestão de segredos mantém as chaves longe do modelo, e ações sensíveis passam por um portão de aprovação. Logs de auditoria registram cada ação.",
+  "A principal ameaça é a injeção de prompt: instruções falsas escondidas num texto lido pelo agente, como uma página, que o modelo pode obedecer. Por isso, dados externos são tratados como informação, nunca como comando. Outro risco é a exfiltração, em que dados saem para um destino de fora."
  ],
- "exemplo": "Uma página lida pelo agente pede que ele envie o histórico a um endereço externo; o agente não executa isso sem aprovação humana.",
+ "exemplo": "Uma página lida pelo agente pede que ele envie o histórico a um endereço externo. O agente não executa isso sem aprovação humana.",
+ "erros": [
+  "Dar acesso amplo para não precisar pensar em escopos, o que transforma qualquer erro em estrago grande.",
+  "Confiar que o modelo vai ignorar instruções escondidas em textos, em vez de tratar esses textos como dados."
+ ],
+ "desafio": {
+  "pergunta": "A mesma página agora pede que o agente apague o histórico. Que permissão ele não deve ter, mesmo tendo acesso à pasta?",
+  "resposta": "A de apagar, porque a ação não tem volta. Ele pode ler o histórico se a tarefa exigir, mas apagar precisa de aprovação humana."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde a ordem escondida é barrada",
+   "nos": [
+    [
+     "pagina",
+     "dado",
+     "Página lida",
+     "Texto de fora, tratado como informação e nunca como comando."
+    ],
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "Pode ser enganado pelo texto que lê."
+    ],
+    [
+     "portao",
+     "decisao",
+     "Portão de aprovação",
+     "Regra no código, que o texto da página não muda."
+    ],
+    [
+     "fora",
+     "fim",
+     "Endereço externo",
+     "Destino para onde os dados vazariam."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pagina"
+    ],
+    [
+     "agente"
+    ],
+    [
+     "portao"
+    ],
+    [
+     "fora"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pagina",
+     "agente",
+     "Traz escondida a ordem de enviar o histórico.",
+     "dado"
+    ],
+    [
+     "agente",
+     "portao",
+     "Tenta enviar o histórico para fora."
+    ],
+    [
+     "portao",
+     "fora",
+     "Sem aprovação de uma pessoa, nada sai.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

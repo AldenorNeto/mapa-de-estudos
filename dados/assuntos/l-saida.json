@@ -14,6 +14,35 @@
  ],
  "exemplo": "Um agente de vendas deve responder com produto, quantidade e desconto. O modelo devolve quantidade como texto \"duas\". O schema recusa e o sistema pede de novo. Se o modelo devolver quantidade 20 para um pedido de 2, o schema aceita: a forma está certa e o número está errado.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Duas checagens antes de gravar",
+   "passos": [
+    [
+     "dado",
+     "Resposta do modelo",
+     "JSON com os campos"
+    ],
+    [
+     "decisao",
+     "Forma certa?",
+     "campos e tipos do schema"
+    ],
+    [
+     "decisao",
+     "Valor faz sentido?",
+     "regra de negócio"
+    ],
+    [
+     "fim",
+     "Grava",
+     "só após as duas checagens"
+    ]
+   ],
+   "volta": "Forma errada, pede de novo. Valor suspeito, pede confirmação."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

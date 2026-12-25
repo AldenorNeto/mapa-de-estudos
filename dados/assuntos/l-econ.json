@@ -13,16 +13,39 @@
   "O ponto frágil é que um agente pode estimar o custo de forma otimista e entregar mal depois. Sem checagem do resultado, o mercado premia quem promete mais e não quem entrega melhor."
  ],
  "exemplo": "Três agentes disputam a tarefa de resumir cem relatórios. O primeiro oferece 40 mil tokens e 10 minutos, o segundo 25 mil tokens e 20 minutos, o terceiro 30 mil tokens e 15 minutos. O orçamento total é de 60 mil tokens. A equipe não tem pressa e aceita o segundo, que gasta menos tokens, e sobram 35 mil tokens para a revisão.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto cada oferta gasta do orçamento de 60 mil",
+   "unidade": " mil tokens",
+   "max": 60,
+   "itens": [
+    [
+     "Primeiro",
+     40
+    ],
+    [
+     "Segundo",
+     25
+    ],
+    [
+     "Terceiro",
+     30
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. A oferta do segundo deixa 35 mil tokens para a revisão."
+  }
+ ],
  "padrao": true,
+ "erros": [
+  "Dar orçamento sem medir o gasto real, então o limite nunca chega a disparar.",
+  "Premiar só a oferta mais barata, sem olhar o histórico de entrega."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
    64
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Dar orçamento sem medir o gasto real, então o limite nunca chega a disparar.",
-  "Premiar só a oferta mais barata, sem olhar o histórico de entrega."
- ]
+ }
 }

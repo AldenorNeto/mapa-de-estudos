@@ -5,13 +5,103 @@
  "ordem": 3,
  "lugar": "Trata de construir sistemas em volta de um modelo de linguagem pronto. O modelo em si é um Transformer, que fica em Aprendizado de máquina.",
  "patente": 8,
- "motivo": "É a base dos produtos de IA atuais. Fica logo abaixo de Agentes, onde está a parte mais difícil.",
- "frase": "Sistemas com modelos de linguagem que recuperam documentos, agem, raciocinam e consultam dados.",
+ "motivo": "Quase todo produto com IA de hoje é um modelo pronto cercado de busca, ferramentas e testes, e é nesse entorno que você decide.",
+ "frase": "Sistemas com LLM são programas que usam um modelo de linguagem pronto como peça e cuidam, em volta dele, do que ele não sabe ou não garante.",
  "explicacao": [
-  "Sistemas com LLM usam um modelo de linguagem pronto como peça. São quatro frentes: recuperar conhecimento em documentos (RAG), agentes que usam ferramentas em ciclos, técnicas que melhoram o raciocínio do modelo e a conversa com bases de dados.",
-  "As frentes se somam. Um sistema de produção costuma combinar um agente que decide quando buscar informação, um RAG que traz o contexto certo e uma camada de avaliação que mede se a resposta é confiável. A ideia central é que o modelo sozinho erra e alucina, então o desenho do sistema em volta dele decide a qualidade."
+  "O modelo não ficou mais inteligente entre a primeira versão e a segunda. Mudou o que ele recebe e o que pode fazer. Um modelo sozinho completa texto de forma plausível, e plausível não é o mesmo que verdadeiro.",
+  "Cada pedido mostrou uma falta diferente. Faltava conhecimento do hotel, e a busca em documentos resolveu. Faltava agir, e a ferramenta resolveu. Faltava contar com exatidão, e o banco fez a conta no lugar do modelo.",
+  "As peças se somam, mas cada uma traz uma falha nova. A busca pode trazer o trecho errado, a ferramenta pode agir no quarto errado e a consulta pode contar a coisa errada. Por isso se testa o sistema inteiro, e não só o modelo.",
+  "Daí sai a ordem de trabalho: descobrir qual falta causa o erro antes de acrescentar uma peça. Trocar por um modelo maior não ensina a ele o horário do café."
  ],
- "exemplo": "Um assistente de suporte consulta a base de artigos, decide se precisa abrir um chamado e registra a resposta enviada ao cliente.",
+ "exemplo": {
+  "cena": "O hotel mantém o mesmo modelo e muda o que há em volta. O hóspede faz três pedidos no chat, e cada um exige uma peça diferente.",
+  "passos": [
+   "Pergunta: até que horas vai o café? O sistema busca o trecho certo no manual do hotel e o entrega ao modelo, que responde 10h.",
+   "Pedido: quero sair às 14h em vez de 12h. O modelo consulta a agenda do quarto por uma ferramenta, vê que está livre e registra a saída.",
+   "A gerente pergunta quantas saídas tardias houve no mês. O modelo escreve uma consulta ao banco, e o banco conta: 37.",
+   "A equipe guarda perguntas reais com a resposta certa e testa o conjunto a cada mudança."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um hotel liga um modelo de linguagem direto ao chat do site. Um hóspede pergunta até que horas vai o café, e o modelo responde 11h. O café fecha às 10h. O modelo nunca viu as regras do hotel e respondeu mesmo assim, com toda a segurança.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que faltava em cada pedido do hotel",
+   "colunas": [
+    [
+     "Saber",
+     [
+      "até que horas vai o café?",
+      "busca no manual"
+     ]
+    ],
+    [
+     "Agir",
+     [
+      "sair às 14h",
+      "ferramenta da agenda"
+     ]
+    ],
+    [
+     "Contar",
+     [
+      "saídas tardias no mês",
+      "consulta ao banco"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "A resposta saiu errada: onde mexer?",
+   "passos": [
+    [
+     "dado",
+     "Resposta errada",
+     "um caso real, guardado"
+    ],
+    [
+     "decisao",
+     "O dado certo chegou ao modelo?",
+     "leia o que ele recebeu"
+    ],
+    [
+     "passo",
+     "Se não chegou",
+     "conserte a busca, a ferramenta ou a consulta"
+    ],
+    [
+     "passo",
+     "Se chegou",
+     "melhore a instrução ou teste outro modelo"
+    ],
+    [
+     "fim",
+     "Rode todos os casos",
+     "para ver se nada piorou"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-rag": "traz o conhecimento que o modelo não tem, buscando trechos antes da resposta",
+  "l-agente": "dá ao modelo ferramentas e um laço, para agir em vez de só responder",
+  "l-rac": "melhora a resposta em problemas de vários passos, gastando mais processamento",
+  "l-dados": "troca o palpite por uma consulta, quando a pergunta pede número exato",
+  "l-decod": "escolhe cada pedaço do texto e explica por que a resposta varia entre tentativas"
+ },
+ "erros": [
+  "Tratar resposta bem escrita como resposta certa.",
+  "Trocar de modelo antes de olhar o que ele recebeu.",
+  "Pedir ao modelo uma contagem que o banco faz com exatidão.",
+  "Montar busca, agente e banco de uma vez, sem saber qual peça falhou."
+ ],
+ "comecar": "Junte vinte perguntas reais com a resposta certa e rode só o modelo. Agrupe os erros em saber, agir e contar, e construa primeiro a peça do maior grupo.",
+ "desafio": {
+  "pergunta": "O hotel muda o fim do café para 9h30 e atualiza o manual. No dia seguinte, o chat ainda responde 10h. O que você confere primeiro?",
+  "resposta": "O trecho que chegou ao modelo. Se ainda diz 10h, a busca usa uma cópia antiga do manual, e o conserto é atualizar essa cópia. Se já diz 9h30, o problema está na instrução ou no modelo. Trocar o modelo antes de olhar isso seria palpite."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -13,13 +13,25 @@
  ],
  "exemplo": "Um assistente de suporte envia a cada pedido 6 mil tokens de instruções fixas, seguidos da pergunta do cliente, com uns 50 tokens. Com as instruções idênticas no começo, as chamadas seguintes reaproveitam essas 6 mil. Se a data de hoje entra no começo, cada dia muda o prefixo. Números inventados para o exemplo.",
  "padrao": true,
- "origem": {
-  "tipo": "anotacao",
-  "issues": [
-   51
-  ],
-  "exemploDaIA": true
- },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tokens por chamada no suporte",
+   "unidade": " tokens",
+   "max": 6050,
+   "itens": [
+    [
+     "Instruções fixas, reaproveitadas",
+     6000
+    ],
+    [
+     "Pergunta do cliente, processada",
+     50
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. Com o começo igual, quase toda a chamada é reaproveitada."
+  }
+ ],
  "erros": [
   "Colocar um dado que muda, como a data ou o nome do cliente, no começo do prompt.",
   "Achar que o cache muda a resposta. Ele reaproveita o começo processado, e a resposta continua sendo gerada a cada chamada."
@@ -27,5 +39,12 @@
  "desafio": {
   "pergunta": "O prompt de um agente tem instruções fixas, a lista de ferramentas e, no fim, a mensagem do usuário. Onde pôr a data de hoje para aproveitar o cache?",
   "resposta": "No fim, junto da mensagem do usuário. Assim o começo continua idêntico entre chamadas, e o prefixo fixo continua sendo reaproveitado."
+ },
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   51
+  ],
+  "exemploDaIA": true
  }
 }

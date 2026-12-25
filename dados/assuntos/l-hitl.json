@@ -8,10 +8,60 @@
  "motivo": "Define em que ponto uma pessoa precisa decidir, peça central da responsabilidade sobre agentes.",
  "frase": "Humano no circuito aprova, interrompe ou corrige o agente nos pontos de risco.",
  "explicacao": [
-  "Humano no circuito, ou human in the loop, é o desenho em que uma pessoa participa das decisões do agente. Ela pode delegar, supervisionar, aprovar uma ação, interromper a execução ou corrigir o resultado. Essa dinâmica se chama mixed initiative, em que humano e agente dividem a iniciativa conforme o risco.",
-  "Os pontos principais são o nível de autonomia, que pode ser maior ou menor conforme a tarefa; a confiança calibrada, em que o agente informa o quanto está seguro; a explicabilidade e a comunicação de incerteza. Um circuit breaker, que para o agente quando algo sai do padrão, é uma forma prática de escalar para uma pessoa."
+  "Humano no circuito, ou human in the loop, é o desenho em que uma pessoa decide junto com o agente. Ela pode delegar, supervisionar, aprovar uma ação, interromper a execução ou corrigir o resultado.",
+  "Essa divisão de iniciativa, chamada mixed initiative, depende do risco: tarefas simples ficam com o agente, e as arriscadas param para uma pessoa. Dois recursos ajudam. A confiança calibrada faz o agente informar o quanto está seguro. O circuit breaker é um disjuntor que para o agente quando algo sai do padrão."
  ],
- "exemplo": "Um agente que pretende apagar 300 registros para e pede aprovação; se a pessoa recusar, a execução é interrompida e nada é apagado.",
+ "exemplo": "Um agente vai apagar 300 registros e para para pedir aprovação. Se a pessoa recusa, a execução é interrompida e nada é apagado.",
+ "erros": [
+  "Pedir aprovação para tudo, o que leva a pessoa a aprovar sem olhar e anula o controle.",
+  "Deixar o agente decidir sozinho nas ações irreversíveis, porque ninguém foi chamado a tempo."
+ ],
+ "desafio": {
+  "pergunta": "O agente vai apagar 300 registros, mas a pessoa que aprova está de férias. O que ele deve fazer?",
+  "resposta": "Manter tudo intacto, registrar o pedido como pendente e chamar outra pessoa autorizada. Ele não apaga nada enquanto ninguém aprova."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Quando parar e chamar alguém",
+   "linhas": [
+    "Dá para desfazer",
+    "Não dá para desfazer"
+   ],
+   "colunas": [
+    "Dano pequeno",
+    "Dano grande"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Agente faz",
+      "só registra"
+     ],
+     [
+      "certo",
+      "Agente faz e avisa",
+      "a pessoa pode reverter"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Aprova por amostra",
+      "a pessoa confere alguns"
+     ],
+     [
+      "certo",
+      "Para e pede aprovação",
+      "apagar 300 registros"
+     ]
+    ]
+   ],
+   "nota": "É um ponto de partida. Cada equipe ajusta o corte ao seu risco."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

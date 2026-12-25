@@ -6,12 +6,47 @@
  "lugar": "É um risco que só existe quando agentes passam informação uns aos outros.",
  "patente": 6,
  "motivo": "Mostra por que somar agentes pode piorar o resultado, algo a prever no projeto.",
- "frase": "Erros em sistemas multiagentes se espalham pela rede, principalmente em topologias densas.",
+ "padrao": true,
+ "frase": "Erro que se espalha é quando a resposta falsa de um agente vira dado confiável para os outros, que a repetem sem checar.",
  "explicacao": [
-  "Quando agentes usam LLMs, uma alucinação de um deles vira entrada confiável para os outros. Esse é o erro que se espalha: falsidades se propagam rapidamente em redes muito conectadas e também na estrela, em que tudo passa pelo centro, e vieses latentes são amplificados quando nenhum mecanismo verifica o que é dito. Assim, o erro de um agente pode contaminar o resultado de todos.",
-  "Os controles mais comuns são topologias esparsas com consenso, que permitem rejeitar conteúdo nocivo, e mais agentes confiáveis, que dão imunidade coletiva. Na prática, isso sugere isolar etapas, validar a saída de cada agente antes de repassá-la e medir a propagação do erro, em vez de confiar na cadeia inteira."
+  "Quando agentes usam LLMs, uma alucinação de um deles vira entrada confiável para os outros. Redes muito conectadas, e a estrela, em que tudo passa pelo centro, espalham falsidades mais rápido.",
+  "Os controles mais comuns são topologias esparsas com consenso, que permitem rejeitar conteúdo nocivo. Na prática, valide a saída de cada agente antes de repassá-la e meça a propagação do erro."
  ],
  "exemplo": "Um agente de pesquisa inventa uma data, e o agente de redação escreve o relatório com essa data, sem nenhuma verificação.",
+ "erros": [
+  "Achar que um agente confiável não erra, só porque a resposta está bem escrita.",
+  "Achar que mais agentes reduzem o erro, se todos leem a mesma informação falsa."
+ ],
+ "desafio": {
+  "pergunta": "O agente de redação passa a perguntar de novo ao agente de pesquisa, que confirma a data inventada. O erro ainda se espalha? Por quê?",
+  "resposta": "Sim. A confirmação vem da mesma fonte que inventou a data, então repete o erro em vez de checá-lo. Uma verificação só ajuda se vier de um caminho independente, como uma fonte que não passou pelo mesmo agente."
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Cadeia em que cada agente acerta 95%",
+   "unidade": "%",
+   "itens": [
+    [
+     "1 agente",
+     95
+    ],
+    [
+     "3 em sequência",
+     86
+    ],
+    [
+     "5 em sequência",
+     77
+    ],
+    [
+     "10 em sequência",
+     60
+    ]
+   ],
+   "nota": "Números inventados. Conta para erros independentes e sem checagem entre etapas: 0,95 elevado ao número de agentes."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

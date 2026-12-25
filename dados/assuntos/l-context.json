@@ -6,12 +6,81 @@
  "lugar": "É o cuidado com uma das partes do agente: o texto que o modelo recebe a cada passo.",
  "patente": 8,
  "motivo": "O que entra no contexto muda o resultado mais do que quase qualquer outro ajuste.",
- "frase": "Context engineering escolhe o que entra na janela do modelo a cada passo.",
+ "padrao": true,
+ "frase": "Context engineering é o trabalho de decidir o que entra na janela do modelo a cada passo, porque ela é limitada e custa caro.",
+ "problema": "Um agente recebe o resultado inteiro de uma consulta, com centenas de linhas, e esse texto é reenviado a cada passo. A conta cresce, a resposta demora e a parte que importava pode se perder no meio de tanto texto.",
  "explicacao": [
-  "Context engineering é o trabalho de decidir o que vai para a janela de contexto, que é limitada e custa caro. Envolve seleção de contexto, recuperação por RAG, ranqueamento e também poda, compactação e sumarização dos resultados de ferramentas, que costumam ser volumosos.",
+  "A janela de contexto é o texto que o modelo recebe a cada passo. Ela é limitada e custa caro, então o trabalho é decidir o que entra nela. Isso envolve seleção de contexto, recuperação por RAG, ranqueamento e também poda, compactação e sumarização dos resultados de ferramentas, que costumam ser volumosos.",
   "O objetivo é manter o contexto pequeno e relevante, porque informação demais dilui a atenção e pode piorar a resposta, mesmo com o modelo funcionando. Na prática, cada resultado de ferramenta passa por um filtro antes de entrar, e o agente guarda o estado em vez do histórico bruto."
  ],
- "exemplo": "Uma consulta devolve 500 linhas; o agente guarda o total e as 10 primeiras, e o restante fica fora do contexto.",
+ "exemplo": {
+  "cena": "Uma consulta devolve 500 linhas de pedidos, e o agente precisa só do total e de alguns exemplos. Números inventados para o exemplo.",
+  "passos": [
+   "Sem filtro, as 500 linhas entrariam inteiras na janela e seriam reenviadas a cada passo.",
+   "O agente guarda o total e as 10 primeiras linhas, e o restante fica fora do contexto.",
+   "O estado guardado segue para o próximo passo, e o histórico bruto não entra mais.",
+   "A resposta sai mais barata e cabe na janela, sem perder o total que importava."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Por onde passa um resultado de ferramenta",
+   "passos": [
+    [
+     "dado",
+     "Resultado bruto",
+     "centenas de linhas"
+    ],
+    [
+     "passo",
+     "Filtra",
+     "poda e resume o volume"
+    ],
+    [
+     "passo",
+     "Guarda o estado",
+     "total e alguns exemplos"
+    ],
+    [
+     "fim",
+     "Janela",
+     "entra só o que importa"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Linhas enviadas ao modelo em 5 passos",
+   "unidade": " linhas",
+   "max": 2500,
+   "itens": [
+    [
+     "Resultado bruto em todo passo",
+     2500
+    ],
+    [
+     "Total e 10 exemplos",
+     55
+    ]
+   ],
+   "nota": "Números inventados. Bruto: 500 linhas × 5 passos = 2.500. Filtrado: 1 linha de total mais 10 de exemplo, 11 × 5 = 55."
+  }
+ ],
+ "partes": {
+  "l-lost": "mostra que um contexto maior não garante que o modelo use tudo o que tem nele",
+  "l-pcache": "mostra que a ordem do prompt decide o que pode ser reaproveitado entre uma chamada e outra"
+ },
+ "erros": [
+  "Enviar o resultado bruto de toda ferramenta, achando que o modelo vai separar sozinho o que importa.",
+  "Tratar o contexto como memória sem limite, esquecendo que ele é limitado e custa caro.",
+  "Mudar a ordem do prompt sem pensar, o que pode quebrar o reaproveitamento do cache."
+ ],
+ "comecar": "Antes de ampliar o contexto, meça quais partes dele a resposta realmente usa. Corte ou resuma o que não é usado e compare a resposta com a versão antiga.",
+ "desafio": {
+  "pergunta": "Uma ferramenta devolve centenas de linhas, e o agente só precisa do total. O que guardar no estado, e o que deixar fora da janela?",
+  "resposta": "Guardar o total e algumas linhas de exemplo. O restante fica fora da janela, e o agente só busca mais se precisar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

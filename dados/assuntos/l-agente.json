@@ -5,13 +5,162 @@
  "ordem": 2,
  "lugar": "É um tipo de sistema com LLM, o que decide e executa ações.",
  "patente": 9,
- "motivo": "Projetar e supervisionar agentes é o centro do trabalho de quem constrói com IA.",
- "frase": "Agente é um LLM que decide ações num laço, usando ferramentas e observando resultados.",
+ "motivo": "Quem constrói com IA passa boa parte do tempo decidindo o que o agente pode fazer sozinho e respondendo quando ele erra.",
+ "frase": "Agente é um modelo de linguagem que escolhe a próxima ação num laço, usa ferramentas e olha o resultado antes de decidir de novo.",
  "explicacao": [
-  "Um agente é um LLM dentro de um laço de execução. Em cada volta, o modelo recebe o contexto, escolhe uma ferramenta ou responde, observa o resultado e continua até uma condição de parada. Os componentes típicos são o LLM, o system prompt, o contexto, as ferramentas, a memória, o estado e o próprio laço.",
-  "A diferença para uma chamada única do modelo é que o controle do fluxo fica com o LLM, dentro de limites definidos pelo código. Isso permite tarefas longas, como investigar um problema ou gerar um relatório, mas traz custos, falhas em cadeia e a necessidade de avaliação e permissões. O agente é o conjunto de harness, modelo e ferramentas, e não só o modelo."
+  "O que separa a segunda versão da primeira é o laço. O modelo recebe o contexto, escolhe uma ação, vê o resultado e decide outra vez, até uma condição de parada. Foi ver o extravio que o fez trocar a resposta pelo reenvio.",
+  "O modelo só pede. Quem executa é o código em volta dele, chamado de harness: monta o contexto, roda as ferramentas e guarda o estado. Por isso o limite de 200 reais mora no código, onde um texto enganoso no chamado não consegue mudá-lo.",
+  "Essa liberdade tem preço. Cada volta custa dinheiro e tempo, e um erro numa volta contamina as seguintes. Se a consulta trouxesse o pedido errado, o reenvio também sairia errado.",
+  "Então agente não é o ponto de partida. Se os passos são sempre os mesmos, um caminho fixo no código, chamado de workflow, é mais barato e mais fácil de testar. O agente vale quando o próximo passo depende do que se descobre."
  ],
- "exemplo": "Um agente de suporte lê o chamado, chama uma ferramenta que consulta o pedido, observa o status e então responde ao cliente.",
+ "exemplo": {
+  "cena": "A loja refaz o atendimento como agente. Ele pode consultar pedidos e pedir reenvio. O reenvio acima de 200 reais precisa da aprovação de uma pessoa.",
+  "passos": [
+   "O código entrega ao modelo o chamado da cliente e a lista de ferramentas disponíveis.",
+   "O modelo pede a consulta do pedido 318. Quem executa a consulta é o código, não o modelo.",
+   "O resultado volta ao modelo: pacote extraviado, valor de 340 reais.",
+   "Com esse dado novo, o modelo muda de rumo e pede o reenvio.",
+   "O código vê que 340 passa de 200, segura a ação e chama uma pessoa.",
+   "A pessoa aprova, o reenvio é feito e o modelo escreve a resposta à cliente. O laço termina."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma loja põe um modelo para responder chamados. A cliente escreve que o pedido 318 não chegou, e ele responde que está a caminho. O modelo não tinha como consultar o pedido, então escreveu a frase mais provável. O pacote estava extraviado.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem faz o quê no pedido 318",
+   "nos": [
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Abre o chamado e recebe a resposta."
+    ],
+    [
+     "codigo",
+     "passo",
+     "Código do laço",
+     "Executa as ferramentas e aplica o limite de 200 reais."
+    ],
+    [
+     "modelo",
+     "decisao",
+     "Modelo",
+     "Escolhe o próximo passo, mas não executa nada."
+    ],
+    [
+     "loja",
+     "dado",
+     "Sistema da loja",
+     "Guarda a situação e o valor de cada pedido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cliente"
+    ],
+    [
+     "codigo"
+    ],
+    [
+     "modelo",
+     "loja"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cliente",
+     "codigo",
+     "O pedido 318 não chegou."
+    ],
+    [
+     "codigo",
+     "modelo",
+     "Entrega o chamado e a lista de ferramentas."
+    ],
+    [
+     "modelo",
+     "codigo",
+     "Pede a consulta do pedido 318."
+    ],
+    [
+     "loja",
+     "codigo",
+     "Informa: extraviado, 340 reais.",
+     "dado"
+    ],
+    [
+     "codigo",
+     "cliente",
+     "Depois da aprovação, avisa que o reenvio foi feito."
+    ],
+    [
+     "modelo",
+     "loja",
+     "O modelo nunca mexe direto no sistema da loja.",
+     "barrada"
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Workflow ou agente?",
+   "linhas": [
+    "Passos conhecidos",
+    "Passos dependem do que se acha"
+   ],
+   "colunas": [
+    "Dá para desfazer",
+    "Não dá para desfazer"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Workflow",
+      "caminho fixo no código"
+     ],
+     [
+      "certo",
+      "Workflow com trava",
+      "confere antes do passo final"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Agente",
+      "com limite de voltas"
+     ],
+     [
+      "certo",
+      "Agente com pessoa",
+      "alguém aprova a ação"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-anat": "as peças que formam um agente: modelo, código em volta, ferramentas, memória e laço",
+  "l-mas": "o que muda quando um agente só não basta e o trabalho é dividido entre vários",
+  "l-prod": "o que falta para confiar nele com clientes reais: retomada, avaliação, permissão e pessoa",
+  "l-auton": "a régua para escolher quanto o modelo decide sozinho",
+  "l-fluxos": "as alternativas com caminho fixo no código, que vale testar antes do agente",
+  "l-ambiente": "o lugar onde ele age, que define o que percebe e que estrago pode causar"
+ },
+ "erros": [
+  "Usar agente numa tarefa que tem sempre os mesmos passos.",
+  "Achar que o modelo executa a ação. Ele pede, e o código decide se faz.",
+  "Escrever o limite só no prompt, onde um texto malicioso pode contorná-lo.",
+  "Deixar o laço sem número máximo de voltas nem limite de gasto."
+ ],
+ "comecar": "Escreva os passos da tarefa numa folha. Se couberem num caminho fixo, faça um workflow. Se não, comece com um agente de poucas ferramentas de leitura e um limite de voltas.",
+ "desafio": {
+  "pergunta": "A loja quer que o mesmo agente também mude o endereço de entrega quando a cliente pedir no chamado. A mudança não custa nada, então fica abaixo do limite de 200 reais. Você libera sem aprovação?",
+  "resposta": "Não só por causa do valor. Trocar o endereço pode mandar o pacote para um golpista, e depois do envio não dá para desfazer. O código deve confirmar a identidade da cliente e só aceitar a troca antes do envio. O limite segue o dano possível, não o preço da ação."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

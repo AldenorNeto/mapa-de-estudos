@@ -8,10 +8,53 @@
  "motivo": "Agente longo cai no meio do caminho. Retomar sem repetir ações é requisito de produção.",
  "frase": "Execução durável grava checkpoints para um agente longo retomar do ponto em que parou.",
  "explicacao": [
-  "A execução durável permite que uma tarefa longa sobreviva a falhas, reinícios e timeouts. Para isso o sistema grava checkpoints, guarda o estado a cada passo e retoma do último ponto concluído, com retries e backoff quando uma chamada falha. Os passos também devem ser idempotentes, para que repetir um passo não duplique efeitos.",
-  "Isso se conecta ao gerenciamento de tarefas, com decomposição em DAGs, em que cada nó depende de outros. Sem execução durável, um agente que roda por horas pode perder todo o trabalho num único erro de rede. Por isso ela é a base de qualquer agente que trabalha em segundo plano."
+  "A execução durável deixa uma tarefa longa sobreviver a falhas, reinícios e tempos limite. O sistema grava um checkpoint, que é uma marca do estado, a cada passo concluído, e retoma do último ponto gravado.",
+  "Cada chamada que falha é repetida com retries, esperando mais a cada tentativa (backoff). Os passos precisam ser idempotentes: repetir um passo não pode duplicar o efeito.",
+  "Sem isso, um agente que roda por horas perde todo o trabalho num único erro de rede. Por isso ela é a base de qualquer agente que trabalha em segundo plano."
  ],
- "exemplo": "Um agente que envia 200 mensagens cai no envio 120; ao retomar, ele pula as 120 já enviadas e segue do 121, sem reenviar.",
+ "exemplo": "Um agente envia 200 mensagens e cai logo depois de gravar o ponto da 120ª. Ao retomar, ele pula as 120 já enviadas, segue da 121 e não reenvia nenhuma.",
+ "erros": [
+  "Gravar checkpoints sem tornar os passos idempotentes, porque a retomada ainda pode repetir um envio.",
+  "Guardar o estado só no fim da tarefa, o que deixa a retomada sem nenhum ponto útil."
+ ],
+ "desafio": {
+  "pergunta": "O agente enviou a mensagem 121, mas caiu antes de gravar o checkpoint. Ao retomar, o que pode acontecer?",
+  "resposta": "A mensagem 121 pode ser enviada de novo, porque o checkpoint ainda marca o 120. Por isso o envio precisa ser idempotente, por exemplo com um identificador que o destino reconhece e descarta repetidos."
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A janela em que uma mensagem se repete",
+   "passos": [
+    [
+     "passo",
+     "Envia a mensagem 121",
+     "ela chega ao destino"
+    ],
+    [
+     "passo",
+     "Cai antes de gravar",
+     "o checkpoint ainda diz 120"
+    ],
+    [
+     "passo",
+     "Retoma do 120",
+     "e envia a 121 outra vez"
+    ],
+    [
+     "decisao",
+     "O destino já viu a 121?",
+     "confere o identificador"
+    ],
+    [
+     "fim",
+     "Descarta a repetida",
+     "uma entrega só"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

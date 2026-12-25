@@ -6,12 +6,111 @@
  "lugar": "Descreve as partes que todo agente tem.",
  "patente": 8,
  "motivo": "Conhecer as peças do agente é o que permite dizer qual delas falhou.",
+ "padrao": true,
  "frase": "Um agente combina modelo, harness, ferramentas, memória e um laço de controle.",
+ "problema": "Um agente falha e a equipe não sabe onde. Pode ter sido o modelo que escolheu mal, a ferramenta que devolveu erro, a memória que não guardou o dado ou um contexto cheio de texto inútil. Sem separar as peças, todos culpam o modelo e o conserto não vem.",
  "explicacao": [
-  "A anatomia de um agente separa o cérebro do chassi. O cérebro é o LLM, que escolhe o próximo passo; o chassi é o harness, ou scaffolding, um contêiner que cria o ambiente, injeta contexto no prompt, captura a saída do modelo, executa as ferramentas e devolve o estado. O harness é quem dá ao modelo um lugar para agir.",
+  "A anatomia de um agente separa o cérebro do chassi. O cérebro é o LLM, que escolhe o próximo passo. O chassi é o harness, ou scaffolding, um contêiner que cria o ambiente, injeta contexto no prompt, captura a saída do modelo, executa as ferramentas e devolve o estado. O harness é quem dá ao modelo um lugar para agir.",
+  "Cada peça resolve uma parte do problema. As ferramentas são o que o agente pode fazer. A memória guarda o que sobrevive além da janela. O contexto decide o que o modelo lê a cada passo, e o laço decide quando parar. Quando algo falha, a pergunta é qual peça não cumpriu o seu papel.",
   "Há alternativas com menos liberdade para o modelo. Máquinas de estado e grafos, como os montados no LangGraph, deixam no código os caminhos possíveis, mesmo quando o grafo tem laços. Roteadores semânticos chamam o LLM uma vez para classificar a intenção e disparam um script fixo. Pipelines zero-shot geram a resposta e o processo termina, sem laço, memória ou contêiner."
  ],
- "exemplo": "Um harness recebe o pedido do usuário, monta o prompt com o histórico, pede ao modelo a próxima ação e executa a ferramenta escolhida.",
+ "exemplo": {
+  "cena": "Uma pessoa pede ao agente o status de um pedido de compra. O harness monta o prompt com o histórico e pede ao modelo a próxima ação.",
+  "passos": [
+   "O harness recebe o pedido e monta o prompt com o histórico da conversa.",
+   "O modelo escolhe a ferramenta de consulta e pede a execução, sem executar nada por conta própria.",
+   "O harness executa a consulta e devolve o resultado ao modelo, guardando o estado.",
+   "O laço vê que a resposta está completa, e o modelo responde à pessoa."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem fala com quem num agente",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Pessoa",
+     "Faz o pedido e recebe a resposta."
+    ],
+    [
+     "harness",
+     "passo",
+     "Harness",
+     "Monta o prompt e executa as ferramentas."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Escolhe a próxima ação."
+    ],
+    [
+     "ferramenta",
+     "passo",
+     "Ferramenta",
+     "Consulta um sistema e devolve o resultado."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa"
+    ],
+    [
+     "harness"
+    ],
+    [
+     "modelo",
+     "ferramenta"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "harness",
+     "Envia o pedido."
+    ],
+    [
+     "harness",
+     "modelo",
+     "Manda o prompt com o histórico."
+    ],
+    [
+     "modelo",
+     "harness",
+     "Devolve a próxima ação."
+    ],
+    [
+     "harness",
+     "ferramenta",
+     "Pede a execução da consulta."
+    ],
+    [
+     "ferramenta",
+     "harness",
+     "Devolve o resultado."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "lacos": "decide quando agir, parar ou tentar de novo, a cada volta do ciclo",
+  "l-tools": "o que o agente pode fazer além de escrever texto, cada uma com nome, descrição e schema",
+  "l-mem": "o que sobrevive além da janela, para o agente não começar do zero a cada volta",
+  "l-context": "decide o que o modelo lê a cada passo, porque a janela é limitada e custa caro",
+  "l-saida": "faz a resposta do modelo chegar ao código em formato que dá para ler e validar"
+ },
+ "erros": [
+  "Culpar sempre o modelo, sem checar se a ferramenta, a memória ou o contexto falharam.",
+  "Confundir o harness com o modelo: o harness executa, e o modelo só escolhe o próximo passo.",
+  "Achar que todo agente precisa de todas as peças. Pipelines simples dispensam laço e memória."
+ ],
+ "comecar": "Ao montar um agente, liste cada peça e diga quem é responsável por ela. Quando algo falhar, teste uma peça de cada vez, começando pela ferramenta e pelo contexto.",
+ "desafio": {
+  "pergunta": "Uma resposta sai com um dado que não estava no pedido. Qual peça você investiga primeiro?",
+  "resposta": "O contexto e a ferramenta: o que entrou na janela e o que a consulta devolveu. Se estiverem certos, olhe a memória, que pode ter guardado algo antigo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

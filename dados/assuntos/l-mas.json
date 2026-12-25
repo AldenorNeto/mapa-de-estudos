@@ -6,12 +6,159 @@
  "lugar": "É o caso em que o sistema tem mais de um agente.",
  "patente": 8,
  "motivo": "Dividir trabalho entre agentes é poderoso, mas traz os problemas de um sistema distribuído.",
- "frase": "Vários agentes dividem o trabalho em papéis, com um coordenador, trabalhadores e passagem de bastão.",
+ "padrao": true,
+ "frase": "Sistema multiagente é um conjunto de agentes que dividem o trabalho em papéis, como um coordenador e trabalhadores que executam.",
+ "problema": "Um time coloca quatro agentes para responder um pedido, mas ninguém define quem decide a ordem. Quando um atrasa, o pedido inteiro para, e ninguém sabe onde ele ficou.",
+ "exemplo": {
+  "cena": "Um pedido de relatório chega a um planejador, que o divide em três partes. Três subagentes pesquisam cada parte ao mesmo tempo, e um revisor junta os resultados numa resposta só.",
+  "passos": [
+   "O planejador, ou orquestrador, lê o pedido, decide as três partes e delega cada uma a um subagente.",
+   "Os três subagentes pesquisam em paralelo. O tempo da pesquisa passa a ser o do mais lento, e não a soma dos três.",
+   "Cada um devolve seu resultado ao revisor, que junta as três partes numa resposta só.",
+   "O revisor entrega o relatório pronto, e o pedido sai do sistema."
+  ]
+ },
  "explicacao": [
-  "Sistemas multiagentes dividem o trabalho entre agentes especializados. Os papéis típicos são o orquestrador ou supervisor, que delega e roteia, e os subagentes, workers ou especialistas, que executam. Há também a passagem de bastão, o handoff, e a execução em paralelo, quando tarefas independentes rodam juntas.",
-  "A tendência se explica por uma comparação: um modelo único tem complexidade interna e escala vertical, enquanto muitos agentes têm complexidade distribuída e escala horizontal, com resiliência por redundância. A contrapartida é a coordenação explícita, que passa a ser crítica para o sistema funcionar."
+  "Vários agentes dividem o trabalho entre papéis. O orquestrador, ou supervisor, delega e roteia. Os subagentes, também chamados de workers ou especialistas, executam. Quando um termina, a tarefa passa a outro por handoff, a passagem de bastão. Tarefas independentes podem rodar juntas, como as três pesquisas da cena.",
+  "Por que dividir? As três pesquisas não dependem uma da outra, então rodam juntas, e cada subagente recebe só o contexto da sua parte. Um agente só faria tudo em fila, com as três pesquisas disputando a mesma janela de contexto.",
+  "A contrapartida é o custo e a coordenação. São mais chamadas ao modelo, e alguém precisa definir a ordem, quem recebe o quê e o que acontece quando um para. No relatório, cada subagente cuida de uma parte diferente. Se um falha, falta um pedaço, e nenhum outro cobre a ausência."
  ],
- "exemplo": "Um planejador divide um pedido em três partes, e cada subagente pesquisa uma delas enquanto um revisor junta o resultado.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem fala com quem no pedido do relatório",
+   "nos": [
+    [
+     "plan",
+     "passo",
+     "Planejador",
+     "Divide o pedido em três partes e delega."
+    ],
+    [
+     "p1",
+     "passo",
+     "Pesquisa 1",
+     "Pesquisa a primeira parte."
+    ],
+    [
+     "p2",
+     "passo",
+     "Pesquisa 2",
+     "Pesquisa a segunda parte."
+    ],
+    [
+     "p3",
+     "passo",
+     "Pesquisa 3",
+     "Pesquisa a terceira parte."
+    ],
+    [
+     "rev",
+     "passo",
+     "Revisor",
+     "Junta as três partes numa resposta só."
+    ],
+    [
+     "fim",
+     "fim",
+     "Relatório",
+     "Resposta pronta para quem pediu."
+    ]
+   ],
+   "fileiras": [
+    [
+     "plan"
+    ],
+    [
+     "p1",
+     "p2",
+     "p3"
+    ],
+    [
+     "rev"
+    ],
+    [
+     "fim"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "plan",
+     "p1",
+     "Entrega a primeira parte."
+    ],
+    [
+     "plan",
+     "p2",
+     "Entrega a segunda parte."
+    ],
+    [
+     "plan",
+     "p3",
+     "Entrega a terceira parte."
+    ],
+    [
+     "p1",
+     "rev",
+     "Devolve a parte 1 pesquisada."
+    ],
+    [
+     "p2",
+     "rev",
+     "Devolve a parte 2 pesquisada."
+    ],
+    [
+     "p3",
+     "rev",
+     "Devolve a parte 3 pesquisada."
+    ],
+    [
+     "rev",
+     "fim",
+     "Entrega o relatório pronto."
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que se ganha e o que se paga ao dividir",
+   "colunas": [
+    [
+     "Um agente só",
+     [
+      "faz as partes em fila",
+      "todo o contexto junto",
+      "menos chamadas ao modelo"
+     ]
+    ],
+    [
+     "Vários agentes",
+     [
+      "partes independentes ao mesmo tempo",
+      "cada um vê só a sua parte",
+      "mais chamadas e mais coordenação"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-topo": "o desenho das ligações entre os agentes, que decide até onde um erro ou uma falha se espalha",
+  "l-think": "um arranjo de dois papéis, pensar e falar, que divide o trabalho de um mesmo pedido",
+  "l-respr": "o risco de o erro de um agente passar a todos, o que cobra checagem entre as etapas",
+  "l-econ": "uma forma de dividir tarefas por preço e orçamento, em vez de um coordenador fixo",
+  "l-consenso": "a forma de juntar as respostas de vários agentes numa só, por voto ou por regra"
+ },
+ "erros": [
+  "Achar que mais agentes sempre dão um resultado melhor, sem contar o custo de coordená-los.",
+  "Deixar a ordem de execução sem dono, então ninguém sabe onde o pedido parou.",
+  "Dividir passos que dependem um do outro. Eles esperam na fila do mesmo jeito."
+ ],
+ "comecar": "Antes de criar o segundo agente, desenhe quem delega, quem executa e quem junta o resultado, e escreva quem responde quando um deles para.",
+ "desafio": {
+  "pergunta": "Na cena, o revisor espera as três pesquisas. Se a da terceira parte demora dez vezes mais que as outras, o que o sistema deveria fazer?",
+  "resposta": "Definir um limite de espera. Passado o tempo, o revisor entrega o que tem e marca a parte faltante, ou o planejador redistribui essa parte. Sem esse dono, o pedido inteiro fica parado esperando um agente."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

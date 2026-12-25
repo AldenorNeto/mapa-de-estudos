@@ -6,13 +6,51 @@
  "lugar": "É a forma como os agentes do sistema se conectam.",
  "patente": 4,
  "motivo": "Muda custo e propagação de erro, mas só depois que vários agentes se justificam.",
- "frase": "Topologia define como os agentes se conectam, e isso muda segurança, velocidade e resiliência.",
+ "padrao": true,
+ "frase": "Topologia é a forma como os agentes se conectam, e cada forma muda segurança, velocidade e resiliência.",
  "explicacao": [
-  "Topologia é a forma como os agentes se conectam, e ela influencia desempenho, segurança e escalabilidade. Estruturas centralizadas, como estrela ou mestre e escravo, são eficientes, mas frágeis: uma falha ou ataque no centro leva ao colapso. Descentralizadas, como hierárquica, federada ou líder e seguidor, equilibram controle e robustez.",
-  "Distribuídas, como ponto a ponto, anel ou mercado, são as mais resilientes, mas trazem troca entre segurança e latência. Nas topologias de cadeia e anel, um ataque se propaga menos, enquanto a estrela sofreu queda de até 29,7% de desempenho sob ataque nos testes do estudo NetSafe. Redes do tipo scale-free são eficientes, mas vulneráveis em seus hubs."
+  "Estruturas centralizadas, como estrela ou mestre e escravo, são eficientes, mas frágeis: uma falha ou ataque no centro leva ao colapso. Estruturas descentralizadas, como hierárquica, federada ou líder e seguidor, equilibram controle e robustez.",
+  "Distribuídas, como ponto a ponto, anel ou mercado, são as mais resilientes, mas cada salto a mais custa latência. Nas cadeias e nos anéis, um ataque se propaga menos. Já a estrela perdeu 29,7% de desempenho sob ataque nos testes do estudo NetSafe."
  ],
- "exemplo": "Em uma estrela, todas as mensagens passam por um coordenador; se ele cai, o sistema inteiro para.",
+ "exemplo": "Cinco agentes ligados a um coordenador. Quando ele cai, nenhuma mensagem chega a ninguém, e o sistema inteiro para.",
+ "erros": [
+  "Escolher a topologia mais resiliente sem medir o custo em latência.",
+  "Tratar a hierarquia como centralizada ou descentralizada sem olhar cada nível."
+ ],
+ "desafio": {
+  "pergunta": "Os mesmos cinco agentes passam a se ligar em anel, cada um falando só com dois vizinhos. Se um deles cai, o que acontece com os outros?",
+  "resposta": "Os que restaram continuam se falando, porque o anel vira uma linha que ainda liga todos. Só o agente caído fica de fora. Não depender de um centro dá resiliência, mas cada salto a mais soma latência."
+ },
  "valeConferir": "A hierarquia aparece como descentralizada, mas em muitos textos ela é tratada como centralizada em cada nível, então essa classificação é discutível.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Cinco agentes, e um deles cai",
+   "colunas": [
+    [
+     "Estrela",
+     [
+      "se cai o centro, tudo para",
+      "se cai uma ponta, o resto segue"
+     ]
+    ],
+    [
+     "Anel",
+     [
+      "vira uma linha e continua ligado",
+      "a mensagem dá mais saltos"
+     ]
+    ],
+    [
+     "Todos com todos",
+     [
+      "ninguém fica isolado",
+      "um erro chega a todos num salto"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [
