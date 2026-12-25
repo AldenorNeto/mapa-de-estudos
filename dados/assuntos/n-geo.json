@@ -6,12 +6,21 @@
  "lugar": "É uma família de otimizadores que usa também a curvatura do erro.",
  "patente": 2,
  "motivo": "Usam a curvatura do erro para dar passos melhores, mas a conta cresce demais em redes grandes, mesmo com atalhos.",
- "frase": "Métodos que usam a curvatura do erro para corrigir passos em direções mal condicionadas.",
+ "padrao": true,
+ "frase": "Métodos de segunda ordem usam a curvatura do erro, além da inclinação, para escolher o tamanho do passo em cada direção.",
  "explicacao": [
-  "Métodos de primeira ordem usam apenas o gradiente, que indica a inclinação. Métodos de segunda ordem também consideram a curvatura, aproximada por uma matriz chamada Hessiana. Com ela, o método percebe que a superfície é plana numa direção e íngreme em outra, e ajusta o tamanho do passo em cada uma.",
-  "O L-BFGS é um exemplo clássico: aproxima a Hessiana sem calculá-la por completo. Já o gradiente natural mede a distância entre distribuições de saída pela matriz de Fisher, minimizando a divergência KL em vez da distância euclidiana comum. Essa ideia é cara, por isso aparece em RL, como no TRPO, e em versões práticas como o K-FAC."
+  "O gradiente diz para onde o erro desce. A curvatura diz quão depressa essa inclinação muda, e fica numa tabela chamada Hessiana. Com um milhão de pesos, ela teria um trilhão de números, por isso se usam atalhos.",
+  "O L-BFGS estima o efeito dela a partir dos últimos gradientes. O gradiente natural mede o passo por quanto a saída do modelo muda, pela divergência KL, usando a matriz de Fisher. O K-FAC aproxima essa matriz, e o TRPO, em aprendizado por reforço, segue a mesma ideia."
  ],
- "exemplo": "Imagine uma ravina estreita: o SGD oscila nas paredes, enquanto um método de segunda ordem reconhece que o fundo é plano e dá passos maiores nessa direção.",
+ "exemplo": "Um vale tem curvatura 100 na largura e 1 no comprimento. O passo fixo precisa ficar abaixo de 2/100, e com 0,01 o comprimento anda só 1% por vez.",
+ "erros": [
+  "Achar que curvatura resolve qualquer caso. Longe de um formato de tigela, o passo calculado pode levar para o lado errado.",
+  "Esquecer o custo de cada passo, que pode anular o ganho de dar menos passos."
+ ],
+ "desafio": {
+  "pergunta": "No vale de curvaturas 100 e 1, a conta usa só 2 pesos. Vale calcular a curvatura exata, ou o mesmo serve a uma rede de um milhão?",
+  "resposta": "Com 2 pesos, sim: são 4 números e, se o erro for quadrático, um passo chega ao fundo. Com um milhão, não: use um otimizador de primeira ordem ou um atalho."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

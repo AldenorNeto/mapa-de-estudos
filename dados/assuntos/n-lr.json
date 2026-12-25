@@ -6,14 +6,85 @@
  "lugar": "É um ajuste do treinamento, não um otimizador. Todo otimizador precisa de um valor de learning rate.",
  "patente": 3,
  "motivo": "É o ajuste que mais afeta o treino, relevante só para quem treina.",
- "frase": "Tamanho do passo de cada atualização, que muda muito o resultado do treino.",
+ "padrao": true,
+ "frase": "Learning rate, ou taxa de aprendizado, é o número que define quanto cada peso muda em cada atualização do treino.",
+ "problema": "Um time treina um classificador com taxa 0,1 e a perda, a medida do erro, sobe e desce sem cair. Com 0,001 ela cai, mas tão devagar que o treino não termina no prazo.",
+ "exemplo": {
+  "cena": "O time tem um classificador de 10 classes, com perda inicial 2,3, e precisa escolher a taxa. Números inventados.",
+  "passos": [
+   "Roda um teste de faixa: começa em 0,0001 e aumenta a taxa a cada lote, anotando a perda.",
+   "A perda quase não muda no começo, cai depressa perto de 0,01 e dispara perto de 0,1.",
+   "Treina 5 épocas, ou seja, 5 passadas pelos dados, com cada candidata. Com 0,1 termina em 2,3, com 0,001 em 1,6 e com 0,01 em 0,4.",
+   "Fica com 0,01 como o topo de um agendamento, que sobe até ele e depois desce."
+  ]
+ },
  "explicacao": [
-  "O learning rate, ou taxa de aprendizado, controla quanto cada peso muda em uma atualização. Se for grande demais, o treino oscila ou diverge; se for pequeno demais, o avanço é lento e pode parar em regiões ruins.",
-  "Por isso surgiram agendas que variam o valor no tempo. Na política one cycle, o valor sobe no início, atinge um pico e desce até quase zero no final. O cosine annealing segue uma curva de cosseno, e a versão com reinícios volta a um valor alto para explorar de novo.",
-  "Os métodos cíclicos (CLR) variam o valor entre um mínimo e um máximo. Para achar o intervalo, usa-se o teste de faixa de learning rate, que aumenta o valor aos poucos e observa onde a perda cai rápido."
+  "A taxa multiplica a mudança que o otimizador propõe. Grande demais, o peso passa do ponto e o treino oscila ou diverge. Pequena demais, avança devagar e pode parar em região ruim.",
+  "O valor bom depende da rede, dos dados, do lote e do otimizador. Por isso se procura uma faixa, com um teste curto em que a taxa cresce e se observa onde a perda cai depressa.",
+  "Um valor bom no começo pode ser grande no fim. Agendas variam a taxa no tempo. No one cycle ela sobe, atinge um pico e desce até quase zero. No cosseno ela desce em curva, e com reinícios volta a subir.",
+  "Os métodos cíclicos variam a taxa entre um mínimo e um máximo, escolhidos a partir desse mesmo teste."
  ],
- "exemplo": "Com learning rate 0,1 a perda oscila sem cair; com 0,001 ela cai devagar, e o valor bom fica entre os dois.",
- "valeConferir": "O texto diz que o CLR encontra bons valores automaticamente, mas em seguida pede um teste de faixa feito à mão, então a afirmação parece exagerada.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Perda que ainda resta depois de 5 épocas",
+   "unidade": "%",
+   "itens": [
+    [
+     "Taxa 0,001",
+     70
+    ],
+    [
+     "Taxa 0,01",
+     17
+    ],
+    [
+     "Taxa 0,1",
+     100
+    ]
+   ],
+   "nota": "Perda inicial 2,3: sobram 1,6 (70%), 0,4 (17%) e 2,3 (100%). Números inventados."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o time achou a faixa",
+   "passos": [
+    [
+     "passo",
+     "Começa em 0,0001",
+     "perda quase parada"
+    ],
+    [
+     "passo",
+     "Aumenta a cada lote",
+     "anota a perda"
+    ],
+    [
+     "decisao",
+     "A perda disparou?",
+     "perto de 0,1"
+    ],
+    [
+     "fim",
+     "Escolhe 0,01",
+     "onde caía depressa"
+    ]
+   ],
+   "volta": "Enquanto não disparar, segue aumentando a taxa."
+  }
+ ],
+ "partes": {
+  "n-warm": "a regra que leva a taxa escolhida para cima no começo e para baixo no fim do treino"
+ },
+ "erros": [
+  "Copiar a taxa de outro projeto sem testar, apesar de rede, lote e otimizador serem outros.",
+  "Escolher o ponto em que a perda dispara. Ele já é alto demais, então fique abaixo."
+ ],
+ "comecar": "Antes de um treino longo, rode o teste de faixa por poucos lotes e escolha um valor na região em que a perda cai depressa, abaixo de onde ela dispara.",
+ "desafio": {
+  "pergunta": "O classificador treina bem com 0,01, mas nas últimas épocas a perda fica pulando em torno de 0,4. O que você muda primeiro?",
+  "resposta": "Faça a taxa descer no fim, por exemplo em curva de cosseno. Passos menores ajudam a assentar perto do mínimo sem perder a velocidade do começo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

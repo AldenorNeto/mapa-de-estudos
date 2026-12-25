@@ -6,12 +6,43 @@
  "lugar": "São os números que o neurônio usa na conta e que o treino ajusta.",
  "patente": 3,
  "motivo": "São os números que o treino ajusta, e o tamanho de um modelo se conta neles.",
- "frase": "Os pesos e o bias: números que o treino ajusta em cada neurônio.",
+ "frase": "Pesos e bias são os números que o treino ajusta em cada neurônio até a conta dar respostas boas.",
  "explicacao": [
-  "Pesos são multiplicadores ligados a cada entrada. Quando um peso é alto, aquela entrada influencia muito o neurônio seguinte. A rede aprende justamente ajustando esses valores durante o treino, por isso eles são chamados de parâmetros treináveis.",
-  "O bias é um valor somado ao total das entradas. Ele desloca o limiar de ativação, permitindo que o neurônio ative mesmo quando as entradas são pequenas. Pode-se pensar no bias como uma tendência inata do neurônio a ativar com mais ou menos facilidade."
+  "Cada entrada é multiplicada por um peso, que diz quanto e em que direção ela empurra o resultado. O bias é somado ao total, sem depender de entrada: ele desloca o ponto a partir do qual o neurônio ativa.",
+  "Esses são os parâmetros treináveis, e o tamanho de um modelo se conta neles. Um neurônio com 2 entradas tem 3 parâmetros: 2 pesos e 1 bias."
  ],
- "exemplo": "Em uma rede que prevê preço de imóvel, o peso ligado à área tende a ser maior que o peso ligado ao número de janelas.",
+ "exemplo": "Para estimar em milhares o preço de um imóvel de 100 metros quadrados e 4 janelas: 100 vezes 3, mais 4 vezes 0,5, mais bias 50, dá 352.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto cada termo soma no preço, em milhares",
+   "max": 300,
+   "itens": [
+    [
+     "Área: 100 vezes 3",
+     300
+    ],
+    [
+     "Janelas: 4 vezes 0,5",
+     2
+    ],
+    [
+     "Bias",
+     50
+    ]
+   ],
+   "nota": "Números inventados. Total: 300 + 2 + 50 = 352."
+  }
+ ],
+ "erros": [
+  "Comparar pesos de entradas em escalas diferentes como se medissem importância.",
+  "Escolher os pesos à mão: quem os encontra é o treino, a partir dos exemplos."
+ ],
+ "desafio": {
+  "pergunta": "A área passa a ser medida em centímetros quadrados e, após novo treino, seu peso vira 0,0003, menor que o das janelas. A área perdeu importância?",
+  "resposta": "Não. O imóvel tem agora 1.000.000 de centímetros quadrados, e vezes 0,0003 continua somando 300. Para comparar pesos, ponha antes as entradas em escalas parecidas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

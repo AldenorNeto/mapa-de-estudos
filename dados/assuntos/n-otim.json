@@ -6,12 +6,68 @@
  "lugar": "É a etapa do treinamento que corrige os pesos.",
  "patente": 4,
  "motivo": "Decide como os pesos andam a cada passo. As bibliotecas já trazem um bom padrão.",
- "frase": "Algoritmos que atualizam pesos e biases a partir do gradiente, em pequenos passos.",
+ "padrao": true,
+ "frase": "Otimizadores são as regras que transformam o gradiente, a inclinação do erro, em uma mudança de cada peso.",
+ "problema": "Uma rede tem o gradiente de todos os pesos, mas ele só diz a inclinação. Um peso recebe 0,2 e outro 0,002. Com o mesmo passo para os dois, o segundo quase não sai do lugar.",
+ "exemplo": {
+  "cena": "Um time treina uma rede pequena e acompanha dois pesos que valem 1,0, com gradientes 0,2 e 0,002. Números inventados.",
+  "passos": [
+   "No gradiente descendente com passo 0,1, o primeiro vai a 1,0 - 0,1 x 0,2 = 0,98.",
+   "O segundo vai a 1,0 - 0,1 x 0,002 = 0,9998, cem vezes menos.",
+   "Com momentum, o segundo acelera se o gradiente continuar apontando para o mesmo lado.",
+   "Com Adam e passo 0,001, os dois andam cerca de 0,001 já no primeiro passo, apesar da diferença de gradiente."
+  ]
+ },
  "explicacao": [
-  "O otimizador decide como usar o gradiente para mudar os pesos. O método mais simples é o gradiente descendente, que move cada peso um passo contrário à inclinação do erro. Outros métodos guardam memória das atualizações anteriores ou ajustam o passo de cada parâmetro separadamente.",
-  "Esses ajustes em pequenas etapas sucessivas fazem o modelo convergir. As principais famílias são o SGD, com ou sem momentum, o Adam e o AdamW, e os métodos de segunda ordem, que usam a curvatura da superfície de erro. Escolher o otimizador depende do tipo de rede e do custo de cada passo."
+  "A regra mais simples move cada peso no sentido contrário ao gradiente, um passo proporcional a ele. No SGD, o gradiente vem de um lote pequeno de exemplos, o que barateia o passo.",
+  "Como um passo só não serve a todos os pesos, surgiram métodos com memória. O momentum guarda a direção recente. RMSProp e Adam guardam o tamanho recente dos gradientes e ajustam o passo de cada peso.",
+  "Os métodos de segunda ordem vão além e usam a curvatura do erro. Acertam melhor a direção, mas cada passo custa muito mais, o que pesa em redes grandes.",
+  "Escolher um otimizador é pesar o que ele resolve contra o custo e contra quantos ajustes pede. Nenhum dispensa escolher o tamanho do passo."
  ],
- "exemplo": "Um peso igual a 1,0 com gradiente 0,2 e passo 0,1 passa para 0,98.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada família guarda para decidir o passo",
+   "colunas": [
+    [
+     "SGD",
+     [
+      "um passo igual para todos",
+      "momentum, se ligado, guarda a direção"
+     ]
+    ],
+    [
+     "Passo por peso",
+     [
+      "RMSProp e Adam",
+      "guardam o tamanho dos gradientes"
+     ]
+    ],
+    [
+     "Segunda ordem",
+     [
+      "usa a curvatura do erro",
+      "passo caro em redes grandes"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-sgd": "o ponto de partida: passo simples com um lote pequeno, ao qual os outros acrescentam memória",
+  "n-adam": "a escolha comum quando se quer passo por peso sem muito ajuste",
+  "n-geo": "o caminho que usa a curvatura quando um passo melhor compensa a conta maior",
+  "n-rms": "dão um passo próprio a cada peso pelo histórico dos gradientes, ideia que o Adam aproveita"
+ },
+ "erros": [
+  "Trocar de otimizador sem rever o passo. O mesmo valor significa coisas diferentes em cada um.",
+  "Achar que o otimizador calcula o gradiente. Quem calcula é o backpropagation, e o otimizador só o usa."
+ ],
+ "comecar": "Use o padrão da biblioteca para o seu tipo de rede, em geral Adam ou AdamW. Anote a curva de perda antes de trocar qualquer coisa, para ter com o que comparar.",
+ "desafio": {
+  "pergunta": "Os dois pesos usam o gradiente descendente, e o de gradiente 0,002 não anda. Aumentar o passo para 10 resolve?",
+  "resposta": "Não. O segundo andaria 0,02, mas o primeiro saltaria de 1,0 para -1,0. Use um método com passo por peso, como o Adam."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

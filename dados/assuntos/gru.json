@@ -6,12 +6,21 @@
  "lugar": "É um tipo de rede recorrente, com menos portas que a LSTM.",
  "patente": 2,
  "motivo": "Faz quase o mesmo que a LSTM com menos portas. Ainda serve a séries temporais, mas com linguagem o Transformer tomou o lugar.",
- "frase": "Rede recorrente mais simples que a LSTM, com menos portas.",
+ "padrao": true,
+ "frase": "GRU é uma rede recorrente com portas, mais simples que a LSTM, com duas portas e sem célula de memória separada.",
  "explicacao": [
-  "A GRU é uma versão mais simples da LSTM, com menos portas e menos custo de cálculo. Costuma ter desempenho parecido em muitas tarefas.",
-  "É uma boa primeira escolha para séries temporais quando o custo computacional importa."
+  "A porta de reinício decide quanto do estado anterior entra na proposta de novo estado. A porta de atualização mistura o estado antigo com essa proposta.",
+  "Com menos peças, há menos pesos e menos conta por passo. O desempenho costuma ficar perto do da LSTM, mas depende da tarefa, então compare nos seus dados."
  ],
- "exemplo": "Um sensor com pouco processamento usa uma GRU para prever a próxima leitura.",
+ "exemplo": "Um sensor de temperatura prevê a próxima leitura com 1 entrada e 32 valores de estado. A GRU tem 3 x (32 x 33 + 32) = 3.264 pesos, e a LSTM, 4 x 1.088 = 4.352.",
+ "erros": [
+  "Achar que a GRU é sempre pior por ter menos portas.",
+  "Contar a economia de pesos como economia do sistema todo, que também lê e prepara os dados."
+ ],
+ "desafio": {
+  "pergunta": "O sensor só tem espaço para 4.000 pesos e precisa manter 32 valores de estado. Qual das duas redes entra?",
+  "resposta": "A GRU, com 3.264 pesos. A LSTM de mesmo tamanho tem 4.352 e passa do limite."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

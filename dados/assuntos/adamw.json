@@ -6,12 +6,21 @@
  "lugar": "É uma versão corrigida do Adam.",
  "patente": 2,
  "motivo": "Corrige um detalhe do Adam e virou padrão ao treinar Transformers. Basta escolher na lista.",
- "frase": "Adam com o decaimento dos pesos aplicado à parte.",
+ "padrao": true,
+ "frase": "AdamW é o Adam com o decaimento dos pesos, um puxão de cada peso em direção a zero, aplicado à parte do gradiente.",
  "explicacao": [
-  "No Adam original, a regularização L2 entrava no gradiente e era distorcida pela adaptação do passo. O AdamW separa o decaimento dos pesos da atualização do gradiente, aplicando o decaimento diretamente nos pesos.",
-  "Essa correção melhora a convergência, e por isso o AdamW virou padrão em Transformers e em frameworks como o PyTorch."
+  "O decaimento é uma forma de regularização: segura os pesos pequenos para a rede não decorar o treino. No Adam com L2, o puxão entra no gradiente e é dividido pelo tamanho recente dele. Peso com gradiente grande acaba com bem menos decaimento.",
+  "O AdamW tira o puxão do gradiente e o aplica direto no peso, então todos encolhem na mesma proporção. Por isso virou escolha comum para treinar Transformers, e já vem pronto no PyTorch."
  ],
- "exemplo": "Em um treino de Transformer, usar AdamW com decaimento de 0,01 costuma ser o ponto de partida.",
+ "exemplo": "Dois pesos valem 2, com passo 0,001 e decaimento 0,01. No AdamW, o decaimento tira 0,001 x 0,01 x 2 = 0,00002 de cada um, com gradiente grande ou pequeno.",
+ "erros": [
+  "Usar Adam com L2 e achar que o resultado é o mesmo do AdamW.",
+  "Tomar 0,01 de decaimento como valor certo, quando é só um ponto de partida."
+ ],
+ "desafio": {
+  "pergunta": "No PyTorch, você dobra o passo para 0,002 e quer que os dois pesos de valor 2 encolham o mesmo de antes. O que muda?",
+  "resposta": "Baixe o decaimento de 0,01 para 0,005. O encolhimento é passo x decaimento x peso, e 0,002 x 0,005 x 2 continua dando 0,00002."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

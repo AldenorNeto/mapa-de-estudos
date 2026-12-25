@@ -6,13 +6,21 @@
  "lugar": "É uma análise automática, irmã de SAST e DAST. A diferença é o alvo: o código de terceiros.",
  "patente": 3,
  "motivo": "Cruza suas dependências com falhas e licenças conhecidas. O trabalho que sobra é atualizar.",
- "frase": "SCA analisa componentes de terceiros, cruzando o inventário com bases de vulnerabilidade e licenças.",
+ "frase": "SCA lista as bibliotecas de terceiros que o projeto usa e confere cada uma contra falhas e licenças conhecidas.",
  "explicacao": [
-  "Software Composition Analysis é a análise automatizada do uso de software open source. Ela pega a SBOM e a cruza com bancos de vulnerabilidade para achar riscos, que podem ser falhas ou licenças proibidas. Diferente do SAST, que olha o código próprio, o SCA olha as dependências.",
-  "A análise tem etapas: descoberta de dependências, correspondência com vulnerabilidades, análise de licença, aplicação de políticas e remediação, que normalmente é a atualização para a versão corrigida. ",
-  "O Grype é leve e feito para CI, lendo SBOMs ou diretórios; o Snyk é uma plataforma comercial com plano gratuito, que além da vulnerabilidade propõe um pull request de correção; e o Dependency-Check é um plugin de build que consulta o NVD diretamente, o que o deixa mais lento."
+  "SCA quer dizer análise de composição de software. Ela descobre as dependências, inclusive as que vêm dentro de outras, ou lê a SBOM, que é essa lista pronta. Depois cruza com bases de vulnerabilidade, confere licenças e aplica a política do time. O conserto costuma ser atualizar.",
+  "Entre as ferramentas, o Grype lê SBOMs, pastas e imagens e cabe bem na integração contínua. O Snyk é comercial, tem plano gratuito e propõe a correção em um pull request. O Dependency-Check entra no build e mantém uma cópia local da base NVD, lenta de baixar."
  ],
- "exemplo": "Um pipeline roda o Grype sobre a SBOM do projeto e reprova o build quando aparece uma falha grave sem correção aprovada.",
+ "exemplo": "Num app de receitas, o Grype lê a SBOM e acha uma falha grave numa biblioteca que veio junto do gerador de PDF. O build é reprovado até a atualização para a versão corrigida.",
+ "padrao": true,
+ "erros": [
+  "Conferir só as bibliotecas que o time instalou e esquecer as que vieram junto.",
+  "Ignorar a licença: uma biblioteca sem falhas ainda pode ter uso proibido pela política."
+ ],
+ "desafio": {
+  "pergunta": "No app de receitas, a falha grave do gerador de PDF ainda não tem versão corrigida. Você desliga a regra que reprova o build?",
+  "resposta": "Não. Veja se o app chega ao trecho vulnerável, reduza a exposição ou troque a biblioteca. Se for seguir, registre uma exceção só para essa falha, com responsável e prazo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

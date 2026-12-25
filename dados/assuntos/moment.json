@@ -6,12 +6,45 @@
  "lugar": "É um acréscimo ao SGD, que usa os passos anteriores para decidir o próximo.",
  "patente": 2,
  "motivo": "Dá inércia ao SGD para ele não ziguezaguear. O Adam já traz essa ideia embutida.",
- "frase": "Memória dos passos anteriores, que dá inércia ao otimizador.",
+ "frase": "Momentum faz o otimizador lembrar os passos anteriores e seguir com inércia na direção que se repete.",
  "explicacao": [
-  "O momentum acumula a direção dos passos anteriores, como uma bola que ganha inércia. Isso reduz as oscilações nas paredes de uma ravina e acelera o avanço no fundo dela.",
-  "A versão de Nesterov olha primeiro para o ponto para onde o impulso leva e calcula o gradiente ali, o que evita passar do ponto em mínimos estreitos."
+  "Em vez de andar só pelo gradiente atual, o SGD guarda uma velocidade: 0,9 da anterior mais o gradiente. O peso anda pela velocidade vezes o passo. O que aponta sempre para o mesmo lado se acumula, e o que alterna de sinal se cancela em parte.",
+  "A variante de Nesterov calcula o gradiente no ponto para onde o impulso já está levando, e assim corrige a rota antes de passar muito do alvo."
  ],
- "exemplo": "Uma bola que desce uma colina sem momentum ziguezagueia nas bordas; com momentum, segue mais reta em direção ao fundo.",
+ "exemplo": "Numa ravina, um vale estreito, o gradiente no fundo é sempre 1 e o das paredes alterna entre 10 e menos 10. Com momentum, a velocidade no fundo cresce e o vaivém encolhe.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Velocidade em três passos, com momentum 0,9",
+   "colunas": [
+    [
+     "Fundo: gradiente 1, 1, 1",
+     [
+      "passo 1: 1",
+      "passo 2: 1,9",
+      "passo 3: 2,71"
+     ]
+    ],
+    [
+     "Parede: gradiente 10, -10, 10",
+     [
+      "passo 1: 10",
+      "passo 2: -1",
+      "passo 3: 9,1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Subir o momentum sem rever o passo: a velocidade acumulada pode passar do mínimo.",
+  "Somar momentum ao Adam por fora: ele já guarda uma média dos gradientes."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma ravina, você baixa o momentum de 0,9 para 0,5. O que acontece com a velocidade no fundo no terceiro passo?",
+  "resposta": "Ela cai de 2,71 para 1,75, porque são 1, depois 1,5, depois 1,75. O avanço no fundo fica mais lento, então só vale baixar se o otimizador estiver passando do ponto."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

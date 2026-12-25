@@ -13,6 +13,35 @@
  ],
  "exemplo": "Um treino de 30 épocas. Nas 3 primeiras, o passo sobe de 0,0001 até 0,01. Depois ele desce em curva até quase zero na última época. Números inventados para ilustrar.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O passo nas 30 épocas, em décimos de milésimo",
+   "itens": [
+    [
+     "Começo do treino",
+     1
+    ],
+    [
+     "Fim da época 3, o pico",
+     100
+    ],
+    [
+     "Época 12",
+     75
+    ],
+    [
+     "Época 21",
+     25
+    ],
+    [
+     "Época 30",
+     0
+    ]
+   ],
+   "nota": "100 equivale a 0,01. A descida em cosseno vai da época 3 à 30."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

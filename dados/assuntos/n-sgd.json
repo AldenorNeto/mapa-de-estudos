@@ -6,12 +6,80 @@
  "lugar": "É o otimizador básico, do qual os outros partem.",
  "patente": 3,
  "motivo": "É a forma mais simples de treinar com poucos exemplos por vez, e as outras partem dela.",
- "frase": "Gradiente descendente que atualiza os pesos com um lote pequeno de exemplos.",
+ "frase": "SGD é o gradiente descendente que corrige os pesos depois de olhar um lote pequeno de exemplos, e não todos.",
  "explicacao": [
-  "SGD é a sigla de gradiente descendente estocástico, que atualiza os pesos com o gradiente calculado em um lote pequeno de exemplos. É mais barato que usar todos os dados a cada passo.",
-  "Cada passo é direto, mas pode oscilar quando a superfície de erro é uma ravina, com paredes íngremes dos dois lados. O momentum existe para reduzir essa oscilação."
+  "SGD quer dizer gradiente descendente estocástico, ou seja, com sorteio. O gradiente de um lote é uma estimativa do gradiente de todos os dados: menos exata, porém cem vezes mais barata neste caso.",
+  "A regra é curta: peso novo é o peso menos o passo vezes o gradiente. Ela se repete a cada lote, e uma passagem completa pelos dados se chama época.",
+  "Como cada lote conta uma história um pouco diferente, o caminho treme. Ele piora numa ravina, em que o erro sobe muito para os lados e desce pouco para a frente. O momentum reduz esse vaivém."
  ],
- "exemplo": "Com 10 mil exemplos e lotes de 100, a rede é corrigida 100 vezes a cada passagem pelos dados.",
+ "exemplo": {
+  "cena": "A equipe troca o passo único por lotes de 100 viagens e treina por 10 passagens pelos dados. Números inventados para o exemplo.",
+  "passos": [
+   "Os 10 mil exemplos são embaralhados e divididos em 100 lotes de 100.",
+   "No primeiro lote, um peso vale 2,0 e o gradiente dele é 0,5.",
+   "Com passo 0,1, o peso vira 2,0 menos 0,1 vezes 0,5, ou seja, 1,95.",
+   "O próximo lote já usa o peso novo. Uma passagem rende 100 correções, e as 10 rendem 1.000."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um modelo que prevê a duração de viagens de bicicleta tem 10 mil exemplos. Se cada correção exige ler todos, a rede lê 10 mil viagens para dar um único passo, e o treino demora a sair do lugar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Uma correção do SGD",
+   "passos": [
+    [
+     "dado",
+     "Próximo lote",
+     "100 viagens sorteadas"
+    ],
+    [
+     "passo",
+     "Calcula o gradiente",
+     "só com essas 100"
+    ],
+    [
+     "passo",
+     "Atualiza os pesos",
+     "peso menos passo vezes gradiente"
+    ],
+    [
+     "fim",
+     "Peso corrigido",
+     "2,0 vira 1,95"
+    ]
+   ],
+   "volta": "Repete com o lote seguinte, 100 vezes por época."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Correções em uma passagem pelas 10 mil viagens",
+   "max": 100,
+   "itens": [
+    [
+     "Todos os dados de uma vez",
+     1
+    ],
+    [
+     "Lotes de 100",
+     100
+    ]
+   ],
+   "nota": "Conta: 10.000 exemplos divididos por lotes de 100 dão 100 correções."
+  }
+ ],
+ "partes": {
+  "moment": "dá memória ao SGD, que soma os passos anteriores para tremer menos e avançar mais no rumo constante"
+ },
+ "erros": [
+  "Achar que mais correções significam sempre um modelo melhor. Passo grande demais faz o erro subir.",
+  "Manter os dados em ordem, por data ou rota, e entregar lotes viciados."
+ ],
+ "comecar": "Treine com um lote pequeno e um passo modesto, registre o erro de treino e o de validação por época e só então ajuste um dos dois.",
+ "desafio": {
+  "pergunta": "A equipe das bicicletas quer lotes de 1.000 em vez de 100, mantendo 10 épocas e o passo 0,1. Quantas correções haverá, e o que vigiar?",
+  "resposta": "São 10 por época e 100 no total, em vez de 1.000. Cada gradiente treme menos, mas há dez vezes menos passos. Compare o erro de validação por época e, se cair devagar, teste um passo maior."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

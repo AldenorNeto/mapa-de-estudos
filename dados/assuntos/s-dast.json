@@ -6,13 +6,21 @@
  "lugar": "Fica dentro de análise automática porque é a versão automática que testa o sistema em funcionamento, complemento do SAST.",
  "patente": 3,
  "motivo": "Ataca a aplicação rodando e vê o que o código não mostra. Costuma rodar só em homologação.",
- "frase": "DAST testa a aplicação em execução, sem acesso ao código-fonte.",
+ "frase": "DAST ataca a aplicação em funcionamento, de fora e sem ver o código, e julga o que ela responde.",
  "explicacao": [
-  "Dynamic Application Security Testing verifica o comportamento da aplicação rodando. Ele observa respostas, cabeçalhos e reações a diferentes entradas, e por isso encontra problemas que só aparecem em tempo de execução, como configurações erradas.",
-  "A diferença para o SAST é o ponto de observação. O SAST vê o código e o DAST vê a superfície exposta. Como não depende do código, o DAST serve para aplicações de terceiros ou legadas, e sua cobertura depende de quão bem o teste percorre as funcionalidades.",
-  "Testes dinâmicos costumam rodar em ambientes de homologação, porque podem alterar dados. Os resultados também precisam de triagem, e a combinação com o SAST dá uma visão mais completa."
+  "DAST quer dizer teste dinâmico de segurança. A ferramenta envia entradas variadas e observa respostas e cabeçalhos. Assim acha o que só aparece com o sistema rodando, como uma configuração errada, inclusive em aplicação legada ou de terceiros.",
+  "Ela só testa o que consegue alcançar, então precisa percorrer as funções e, muitas vezes, entrar com um usuário de teste. Como pode alterar dados, roda em homologação, uma cópia de teste. Os alertas pedem triagem, e o SAST cobre o lado do código."
  ],
- "exemplo": "Uma ferramenta de DAST roda contra o ambiente de homologação e aponta que um cabeçalho de segurança não aparece nas respostas.",
+ "exemplo": "Contra a homologação do portal de uma escola, a ferramenta percorre a matrícula. Ela avisa que falta nas respostas o cabeçalho que obriga o navegador a usar conexão segura.",
+ "padrao": true,
+ "erros": [
+  "Apontar o teste para produção e criar matrículas falsas ou apagar registros.",
+  "Achar que o portal inteiro foi testado quando a ferramenta só viu as páginas públicas."
+ ],
+ "desafio": {
+  "pergunta": "No portal da escola, o relatório veio sem alertas, mas as notas ficam atrás do login e a ferramenta não recebeu usuário. O que fazer?",
+  "resposta": "Criar um usuário de teste na homologação, com dados falsos, configurar a ferramenta para entrar e rodar de novo. Sem isso, o relatório só vale para a parte pública."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

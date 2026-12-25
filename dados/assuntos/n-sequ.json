@@ -6,12 +6,86 @@
  "lugar": "É a arquitetura feita para sequências, que guarda um estado de um passo para o outro.",
  "patente": 3,
  "motivo": "Foi substituída pelo Transformer em grande parte dos usos com texto.",
- "frase": "Rede que lê uma sequência passo a passo e guarda um resumo do que já viu.",
+ "padrao": true,
+ "frase": "Rede recorrente, ou RNN, é uma rede que lê uma sequência um item por vez e carrega um resumo do que já leu.",
+ "problema": "Para prever a conta de energia do próximo mês, a ordem importa: subir de 100 para 300 é diferente de cair de 300 para 100. Uma rede que mistura os valores sem ordem não vê a tendência.",
+ "exemplo": {
+  "cena": "Uma rede de brinquedo lê três meses de consumo: 100, 200 e 300. O resumo começa em zero e, a cada mês, vale metade do antigo mais metade do novo.",
+  "passos": [
+   "Lê 100: o resumo vira 0 + 50 = 50.",
+   "Lê 200: o resumo vira 25 + 100 = 125.",
+   "Lê 300: o resumo vira 62,5 + 150 = 212,5.",
+   "A previsão sai desse resumo. O primeiro mês já entra nele multiplicado por só 0,125."
+  ]
+ },
  "explicacao": [
-  "Algumas redes são feitas para dados em sequência, em que a ordem importa, como séries temporais, fala e texto. Elas leem um elemento por vez e guardam um estado interno que resume o que já foi visto.",
-  "A forma mais simples repassa um estado oculto de um passo para o seguinte, mas esquece o que aconteceu há muito tempo, por causa do desaparecimento do gradiente. LSTM e GRU são as variantes que corrigem isso. Hoje essas redes perderam espaço em NLP para os Transformers, mas continuam úteis em séries temporais e em aplicações com menos custo computacional."
+  "A mesma conta, com os mesmos pesos, se repete em cada item. O estado oculto, o resumo, leva informação de um passo ao seguinte, por isso a rede aceita sequências de qualquer comprimento.",
+  "Numa RNN de verdade, a conta é aprendida e usa mais de um número no estado. O treino leva o erro de volta pelos passos, e esse sinal tende a sumir. O que aconteceu há muito tempo acaba se apagando.",
+  "LSTM e GRU acrescentam portas para proteger a memória. Em texto, os Transformers tomaram quase todo o espaço. Redes recorrentes ainda servem a séries temporais e a aparelhos com pouco processamento."
  ],
- "exemplo": "Ao prever o próximo valor de uma conta de energia, a rede lê os últimos meses em ordem e usa o estado para estimar o consumo seguinte.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o resumo anda pelos meses",
+   "passos": [
+    [
+     "dado",
+     "Próximo mês",
+     "o consumo lido"
+    ],
+    [
+     "passo",
+     "Junta ao resumo",
+     "metade antigo, metade novo"
+    ],
+    [
+     "decisao",
+     "Acabaram os meses?",
+     ""
+    ],
+    [
+     "fim",
+     "Prevê",
+     "usa o resumo final"
+    ]
+   ],
+   "volta": "Se ainda há meses, lê o seguinte com o resumo novo."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Peso de cada mês no resumo final, em milésimos",
+   "max": 1000,
+   "itens": [
+    [
+     "Mês 1: 100",
+     125
+    ],
+    [
+     "Mês 2: 200",
+     250
+    ],
+    [
+     "Mês 3: 300",
+     500
+    ]
+   ],
+   "nota": "Na conta de brinquedo, cada passo corta o peso antigo pela metade. 125 milésimos são os 12,5% do mês 1."
+  }
+ ],
+ "partes": {
+  "n-lstm": "a variante com célula de memória e três portas, para guardar informação por mais passos",
+  "gru": "a variante com duas portas, que faz papel parecido com menos pesos",
+  "n-bptt": "o modo de treinar a rede, levando o erro de volta pelos passos da sequência"
+ },
+ "erros": [
+  "Achar que a rede guarda a sequência inteira. Ela guarda um resumo de tamanho fixo.",
+  "Ler os meses fora de ordem e esperar o mesmo resultado. O resumo depende da ordem."
+ ],
+ "comecar": "Antes da rede, faça uma previsão simples, como repetir o mês anterior. Depois treine uma GRU pequena e veja se ela erra menos que isso.",
+ "desafio": {
+  "pergunta": "O consumo sobe todo dezembro, e a rede lê 24 meses em ordem, mas erra dezembro. O que você tenta antes de aumentar a rede?",
+  "resposta": "Entregar o número do mês junto com o consumo. Assim a rede não precisa lembrar o que houve 12 passos atrás. Se não bastar, compare com LSTM ou GRU."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

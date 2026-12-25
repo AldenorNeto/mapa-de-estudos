@@ -6,12 +6,21 @@
  "lugar": "É uma rede convolucional com atalhos entre as camadas.",
  "patente": 2,
  "motivo": "A ideia do atalho segue viva no Transformer, mas a rede em si é de imagem.",
- "frase": "Rede com conexões que saltam camadas e permitem treinar redes muito profundas.",
+ "padrao": true,
+ "frase": "ResNet é uma rede em que atalhos levam a entrada de um bloco direto à saída, o que permite treinar redes muito profundas.",
  "explicacao": [
-  "A ResNet resolve o problema de que redes muito profundas pioram mesmo no treino. Em vez de aprender a saída diretamente, cada bloco aprende um resíduo F(x), e a entrada x é somada ao resultado, formando F(x) mais x.",
-  "Essas conexões de atalho, chamadas skip connections, criam caminhos diretos para o gradiente, como autoestradas, e assim evitam que ele desapareça nas camadas iniciais. Por isso a ideia se espalhou para quase todas as arquiteturas profundas."
+  "Ao empilhar muitas camadas simples, a rede pode errar mais até no próprio treino do que uma menor. A ResNet faz cada bloco aprender só a correção F(x), chamada resíduo, e somar a entrada: a saída é F(x) + x.",
+  "Esse atalho, a skip connection, também dá ao gradiente um caminho direto até as primeiras camadas. A ideia se espalhou, e o Transformer usa atalhos parecidos."
  ],
- "exemplo": "Se um bloco não tiver nada útil a aprender, ele pode aprender resíduo zero e apenas repassar a entrada sem piorar a rede.",
+ "exemplo": "Uma rede de fotos tem 20 camadas e funciona. O time acrescenta 36. Sem atalhos, o erro de treino sobe. Com atalhos, um bloco extra sem utilidade pode aprender F(x) = 0 e só repassar x.",
+ "erros": [
+  "Achar que a piora da rede profunda sem atalhos é overfitting. O erro sobe já nos dados de treino.",
+  "Achar que o atalho pula o treino do bloco. O bloco continua aprendendo, só que a correção."
+ ],
+ "desafio": {
+  "pergunta": "Num bloco, x vale 3 e a melhor saída é 3,1. O que F(x) precisa aprender com atalho, e sem atalho?",
+  "resposta": "Com atalho, só 0,1, porque 3 + 0,1 = 3,1. Sem atalho, as camadas precisam produzir o 3,1 inteiro."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,111 @@
  "lugar": "Fica dentro de testes de segurança porque é a parte que roda sem intervenção humana a cada mudança.",
  "patente": 4,
  "motivo": "Pega o comum com pouco esforço. O julgamento sobre o resultado é que vale.",
- "frase": "Análise automática examina código, aplicação e segredos sem depender de um especialista em cada teste.",
+ "frase": "Análise automática usa ferramentas para examinar código, dependências, aplicação e segredos sem um especialista a cada rodada.",
  "explicacao": [
-  "A análise automática usa ferramentas que rodam os testes sem intervenção manual em cada execução. Ela cobre três frentes: o código-fonte, sem executá-lo; a aplicação em funcionamento; e os segredos espalhados no repositório, como chaves e tokens.",
-  "Essa frente é a mais barata de escalar, porque roda em cada build e não exige tempo de especialista. Em contrapartida, o resultado precisa de triagem, pois a ferramenta acusa mais do que existe de fato.",
-  "Os motores de regra são o coração dessas ferramentas. Eles conhecem padrões de falha, mas só enxergam o que foi programado para buscar. Por isso a análise automática complementa, e não substitui, o teste manual."
+  "Cada verificação olha um lugar diferente. A busca de segredos vasculha arquivos e histórico, o SAST lê o código próprio, o SCA lê as dependências e o DAST provoca a aplicação rodando. Uma não substitui a outra.",
+  "Por isso a ordem segue o que cada uma precisa. As três primeiras só pedem o repositório e rodam cedo. O DAST espera existir uma versão no ar para testar.",
+  "Rodar é barato, mas ler o resultado não. A ferramenta acusa coisas que não são problema, e os 40 alertas só viraram 6 correções depois que alguém os julgou.",
+  "Ela também só acha o que suas regras sabem procurar. Falha de regra de negócio, como mostrar a consulta de um cliente a outro, pede teste manual."
  ],
- "exemplo": "Uma ferramenta analisa cada commit, aponta uma chave de API escrita no código e bloqueia a entrega até que ela seja removida.",
+ "exemplo": {
+  "cena": "O time liga quatro verificações no caminho de cada mudança do app da clínica. Na primeira rodada completa saem 40 alertas. Números inventados para o exemplo.",
+  "passos": [
+   "A busca de segredos acha a chave do serviço de mensagens. Ela é revogada, trocada e levada para um cofre.",
+   "O SAST marca uma consulta que cola o nome do animal no comando SQL, e o SCA aponta uma biblioteca com falha conhecida.",
+   "Com o app publicado em homologação, o DAST avisa que falta um cabeçalho de segurança nas respostas.",
+   "A triagem separa 6 falhas reais dos outros 34 alertas, que eram engano ou sem risco ali.",
+   "O time corrige as 6 e passa a bloquear a entrega só quando surge segredo ou falha grave."
+  ]
+ },
+ "padrao": true,
+ "problema": "O app de agenda de uma clínica veterinária muda toda semana. Ninguém consegue reler tudo a cada mudança, e uma chave do serviço de mensagens já foi parar no repositório sem que alguém notasse.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Onde cada verificação entra na clínica",
+   "passos": [
+    [
+     "passo",
+     "Busca de segredos",
+     "antes do commit e do push"
+    ],
+    [
+     "passo",
+     "SAST e SCA",
+     "a cada mudança"
+    ],
+    [
+     "passo",
+     "DAST",
+     "com o app em homologação"
+    ],
+    [
+     "decisao",
+     "Triagem",
+     "é falha real e grave?"
+    ],
+    [
+     "fim",
+     "Entrega liberada",
+     "sem segredo nem falha grave"
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "O que um alerta, ou a falta dele, quer dizer",
+   "linhas": [
+    "Há falha",
+    "Não há falha"
+   ],
+   "colunas": [
+    "Alertou",
+    "Ficou quieta"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Achado real",
+      "corrigir"
+     ],
+     [
+      "erro",
+      "Passou batido",
+      "o teste manual procura"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Alarme falso",
+      "a triagem descarta"
+     ],
+     [
+      "certo",
+      "Sem ruído",
+      ""
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-sast": "lê o código escrito pela equipe e marca linhas perigosas antes de o app rodar",
+  "s-dast": "provoca a versão publicada em homologação e vê o que só aparece em funcionamento",
+  "s-sca": "cobre o código que a equipe não escreveu, mas entrega junto com o app",
+  "s-secret": "barra a credencial antes que ela se espalhe por cópias do repositório"
+ },
+ "erros": [
+  "Ligar tudo bloqueando qualquer alerta. O time passa a ignorar ou desliga a ferramenta.",
+  "Ler um relatório sem alertas como prova de segurança."
+ ],
+ "comecar": "Comece pela busca de segredos e pelo SCA, que pedem só o repositório. Depois acrescente SAST e DAST, e decida quem faz a triagem e o que bloqueia a entrega.",
+ "desafio": {
+  "pergunta": "No app da clínica, um tutor troca o número no endereço e vê a consulta de outro. As quatro verificações passaram sem alerta. O que mudar?",
+  "resposta": "Corrigir no servidor, conferindo se a consulta pertence a quem pede, e criar um teste fixo para esse caso. Incluir teste manual de acesso nas telas novas, porque as ferramentas não conhecem essa regra."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

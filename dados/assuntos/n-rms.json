@@ -13,6 +13,28 @@
  ],
  "exemplo": "Dois pesos. O peso A recebe gradiente perto de 10 a cada passo. O peso B recebe perto de 0,01. Com passo fixo de 0,1, o peso A anda 1 e o peso B anda 0,001. Com RMSProp, os dois passos ficam perto de 0,1. Números inventados para ilustrar.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Passo do peso A, que recebe sempre 10",
+   "unidade": " milésimos",
+   "itens": [
+    [
+     "AdaGrad, no 1º passo",
+     100
+    ],
+    [
+     "AdaGrad, no 100º passo",
+     10
+    ],
+    [
+     "RMSProp, com a média assentada",
+     100
+    ]
+   ],
+   "nota": "Taxa 0,1. AdaGrad no 100º: 0,1 x 10 / raiz de (100 x 100) = 0,01. RMSProp: 0,1 x 10 / raiz de 100 = 0,1."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "É um tipo de rede recorrente, com portas que controlam a memória.",
  "patente": 2,
  "motivo": "Perdeu espaço para o Transformer, então fica como história.",
- "frase": "Rede recorrente com três portas que controlam o que esquecer, guardar e mostrar.",
+ "padrao": true,
+ "frase": "LSTM é uma rede recorrente com uma memória própria e três portas, que decidem o que esquecer, o que guardar e o que mostrar.",
  "explicacao": [
-  "Uma RNN simples sofre para lembrar informações de muito tempo atrás, por causa do desaparecimento do gradiente. A LSTM resolve isso com células de memória e três portas, que decidem o que esquecer, o que guardar e o que expor.",
-  "Foi muito usada em tradução e modelagem de linguagem antes dos Transformers, e ainda aparece em aplicações com dados temporais."
+  "Uma rede recorrente simples esquece o que viu há muito tempo, porque o gradiente some ao voltar pelos passos. A LSTM mantém uma célula de memória que passa de um passo ao outro com poucas mudanças.",
+  "Cada porta produz valores entre 0 e 1, calculados da entrada e do estado anterior. Foi muito usada em tradução e linguagem antes dos Transformers, e ainda aparece em dados temporais."
  ],
- "exemplo": "Um agente com LSTM mantém memória dos últimos frames, em vez de ver apenas o frame atual.",
+ "exemplo": "Um agente de jogo pega uma chave e anda 50 quadros até um baú. A porta de guardar registra a chave, a de esquecer a mantém, e a de mostrar a usa diante do baú.",
+ "erros": [
+  "Achar que a LSTM lembra de tudo. A memória é limitada, e as portas aprendem o que descartar.",
+  "Achar que as portas são regras escritas à mão. São pesos aprendidos no treino."
+ ],
+ "desafio": {
+  "pergunta": "O agente usa a chave e o baú se abre. Qual porta da LSTM deveria agir para a chave não continuar pesando nas próximas decisões?",
+  "resposta": "A de esquecer, que apaga a chave da célula de memória. A de mostrar só esconderia a informação naquele passo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

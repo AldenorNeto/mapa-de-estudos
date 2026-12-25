@@ -9,7 +9,7 @@
  "padrao": true,
  "frase": "Interface padrão entre agente e ambiente, com as funções reset e step e a descrição do que se pode observar e fazer.",
  "explicacao": [
-  "A biblioteca Gym definiu esse formato, mantido hoje pela Gymnasium. O reset começa um episódio. O step recebe uma ação e devolve observação, recompensa, dois sinais de fim e informações extras.",
+  "A biblioteca Gym criou esse formato, que a Gymnasium mantém e refinou. O reset começa um episódio. O step recebe uma ação e devolve observação, recompensa, dois sinais de fim e informações extras.",
   "O sinal terminated diz que a tarefa acabou. O truncated diz que o episódio foi cortado, por exemplo por tempo. Os espaços de observação e de ação descrevem o formato de cada um.",
   "Quem decide o que o agente vê é o ambiente, a camada de código sobre o simulador. Trocar o agente não exige reescrevê-lo."
  ],

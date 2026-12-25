@@ -13,6 +13,56 @@
  ],
  "exemplo": "Uma frase de 40 palavras começa com não e termina com gostei. Se o treino volta só 10 passos, o erro do fim não alcança a palavra não, e a rede não aprende a inverter o sentido. Frase e números inventados para ilustrar.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Até onde o erro volta com 10 passos",
+   "nos": [
+    [
+     "ini",
+     "dado",
+     "Palavra 1: não",
+     "Muda o sentido da frase inteira."
+    ],
+    [
+     "meio",
+     "passo",
+     "Palavra 30",
+     "Até perto daqui o erro volta, com 10 passos."
+    ],
+    [
+     "fim",
+     "fim",
+     "Palavra 40: gostei",
+     "É onde o erro é medido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ini"
+    ],
+    [
+     "meio"
+    ],
+    [
+     "fim"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "fim",
+     "meio",
+     "O erro volta 10 passos pela cadeia."
+    ],
+    [
+     "meio",
+     "ini",
+     "O corte impede o erro de chegar à palavra não.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

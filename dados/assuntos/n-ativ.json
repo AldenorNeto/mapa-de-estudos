@@ -6,12 +6,50 @@
  "lugar": "Função de ativação fica dentro de Neurônio porque é o último passo do cálculo do neurônio, depois da soma com o bias.",
  "patente": 4,
  "motivo": "É a peça que permite aprender relações complexas, um conceito curto.",
- "frase": "Função que introduz não linearidade, permitindo que a rede aprenda relações além de retas.",
+ "frase": "Função de ativação é a conta aplicada à soma do neurônio para produzir a saída, e é ela que permite ir além de retas.",
  "explicacao": [
-  "A função de ativação recebe a soma do neurônio e devolve a saída. Sem ela, a rede inteira seria apenas uma combinação linear, que só representa planos e retas, por mais camadas que existam.",
-  "Entre as mais usadas estão a sigmoid, que comprime valores entre 0 e 1 e serve para probabilidades; a tanh, centrada em zero e boa para normalização; e a ReLU, que devolve zero para valores negativos e o próprio valor para os positivos. A ReLU é eficiente e ajuda a evitar o problema de gradientes que desaparecem em redes profundas."
+  "Sem ela, empilhar camadas não adianta: somas ponderadas de somas ponderadas continuam dando retas e planos. Uma função curva ou com dobra quebra essa limitação.",
+  "A sigmoid espreme o valor entre 0 e 1 e serve para probabilidade. A tanh vai de menos 1 a 1, centrada em zero. A ReLU zera negativos e mantém positivos; é barata e ajuda contra o gradiente que some em redes profundas."
  ],
- "exemplo": "Com ReLU, uma soma igual a menos 2 vira 0, e uma soma igual a 3 continua 3.",
+ "exemplo": "Um neurônio calcula a soma menos 2 para uma foto e 3 para outra. Com ReLU, saem 0 e 3.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As mesmas somas em três funções",
+   "colunas": [
+    [
+     "Sigmoid",
+     [
+      "menos 2 vira 0,12",
+      "3 vira 0,95"
+     ]
+    ],
+    [
+     "Tanh",
+     [
+      "menos 2 vira menos 0,96",
+      "3 vira 0,995"
+     ]
+    ],
+    [
+     "ReLU",
+     [
+      "menos 2 vira 0",
+      "3 vira 3"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar ReLU na saída que precisa ser probabilidade: ela pode passar de 1.",
+  "Esquecer que um neurônio ReLU com soma sempre negativa deixa de aprender."
+ ],
+ "desafio": {
+  "pergunta": "Aquele neurônio agora é a saída da rede e precisa dar a chance de a foto ter um gato. Fica com ReLU?",
+  "resposta": "Não. Troque por sigmoid, que leva as somas menos 2 e 3 a cerca de 0,12 e 0,95, dentro do intervalo de uma probabilidade. Nas camadas internas a ReLU pode continuar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

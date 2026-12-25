@@ -6,12 +6,53 @@
  "lugar": "É um otimizador que ajusta o tamanho do passo de cada peso.",
  "patente": 4,
  "motivo": "É o otimizador mais comum. Usar é fácil, e raramente se ajusta.",
- "frase": "Otimizador que ajusta o tamanho do passo de cada peso.",
+ "padrao": true,
+ "frase": "Adam é um otimizador que dá a cada peso um tamanho de passo próprio, conforme o que os gradientes dele vêm fazendo.",
+ "problema": "Dois pesos de uma rede têm gradiente médio igual a 1. Um recebe sempre 1. O outro alterna entre 11 e -9. Com passo fixo, o segundo salta para lá e para cá, embora no fim ande para o mesmo lado.",
+ "exemplo": {
+  "cena": "Um time treina uma rede com Adam, passo 0,001 e os ajustes padrão, e observa o peso estável e o peso que oscila. Números inventados.",
+  "passos": [
+   "O Adam guarda para cada peso uma média móvel dos gradientes. Nos dois ela fica em torno de 1, porque 11 e -9 se compensam.",
+   "Guarda também a média móvel dos quadrados. No peso estável ela é 1. No outro é a média de 121 e 81, ou seja, 101.",
+   "O passo é 0,001 vezes a primeira média, dividida pela raiz da segunda.",
+   "O peso estável anda 0,001. O que oscila anda, em média, 0,001 dividido por 10,05, perto de 0,0001."
+  ]
+ },
  "explicacao": [
-  "O Adam combina duas médias do gradiente: a primeira, que funciona como momentum, e a segunda, que mede quanto o gradiente variou recentemente.",
-  "Quando o gradiente oscila muito, o passo daquele peso fica menor, o que evita saltos em regiões instáveis. Pesos com gradiente estável andam mais."
+  "A primeira média funciona como momentum, a inércia dos passos anteriores: gradientes que se contrariam se anulam, e os que concordam se somam.",
+  "A segunda mede o tamanho recente dos gradientes, sem olhar o sinal. Dividir pela raiz dela faz o passo depender menos da escala do gradiente e mais de quanto ele concorda consigo mesmo.",
+  "Por isso o peso que oscila anda dez vezes menos, mesmo com o mesmo gradiente médio. No começo, as duas médias partem de zero, e o Adam corrige esse viés antes de usá-las."
  ],
- "exemplo": "Dois pesos com o mesmo gradiente médio recebem passos diferentes se um deles oscila mais que o outro.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Passo médio de cada peso, em milionésimos",
+   "max": 1000,
+   "itens": [
+    [
+     "Peso estável: sempre 1",
+     1000
+    ],
+    [
+     "Peso que oscila: 11 e -9",
+     100
+    ]
+   ],
+   "nota": "Passo 0,001. O segundo é 0,001 / raiz de 101, perto de 0,0001, já com as médias estabilizadas."
+  }
+ ],
+ "partes": {
+  "adamw": "a versão que aplica o decaimento dos pesos à parte, comum no treino de Transformers"
+ },
+ "erros": [
+  "Achar que o Adam dispensa escolher a taxa de aprendizado. Ela continua multiplicando todos os passos.",
+  "Achar que passo pequeno indica gradiente pequeno. O peso que oscila tem gradientes grandes e anda pouco."
+ ],
+ "comecar": "Comece com os ajustes padrão da biblioteca e passo 0,001. Se quiser decaimento de pesos, use AdamW. Só mexa no passo depois de olhar a curva de perda.",
+ "desafio": {
+  "pergunta": "O peso que oscila passa a receber sempre 11, sem os valores de -9. O passo dele, depois de as médias se ajustarem, cresce ou encolhe?",
+  "resposta": "Cresce. A primeira média vira 11 e a raiz da segunda também, então a razão é 1 e o passo volta a 0,001, apesar do gradiente maior."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

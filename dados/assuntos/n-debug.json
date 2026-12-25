@@ -6,14 +6,85 @@
  "lugar": "É a leitura dos sinais do treinamento para achar o que está errado.",
  "patente": 4,
  "motivo": "Diagnosticar é mais valioso que montar, mas só para quem treina redes.",
- "frase": "Leitura de gradientes e ativações para descobrir se a rede está presa, explodindo ou saturando.",
+ "padrao": true,
+ "frase": "Diagnóstico da rede é ler gradientes, ativações e mapas de atenção para descobrir por que o treino não anda ou a resposta falha.",
+ "problema": "Um treino roda por horas e a perda não sai de 2,3, o mesmo valor do começo. Trocar camadas e taxa às cegas gasta dias e não diz onde está o defeito.",
+ "exemplo": {
+  "cena": "Uma rede de 10 camadas com ativação sigmoide classifica 10 tipos de imagem e não aprende. Números inventados.",
+  "passos": [
+   "O time mede a norma, o tamanho total, do gradiente em cada camada.",
+   "Na camada 10 ela é 0,5, na 5 é 0,000488 e na 1 é perto de 0,000002.",
+   "Isso é vanishing gradient: o sinal some antes de chegar às primeiras camadas.",
+   "O time troca a sigmoide por ReLU e mede de novo. A camada 1 passa a receber um gradiente útil e a perda começa a cair.",
+   "Depois olha as ativações e confere se muitas ReLUs não ficaram sempre em zero."
+  ]
+ },
  "explicacao": [
-  "Quando a rede não aprende, a primeira pergunta é o que está acontecendo com os gradientes. Gradientes muito pequenos indicam vanishing gradient, e gradientes muito grandes indicam exploding gradient. Ambos impedem o aprendizado, e acompanhar a norma dos gradientes mostra qual dos dois está acontecendo.",
-  "Nas ativações, a saturação leva os valores para os extremos, em que o gradiente quase some. A morte de neurônios ocorre quando as ReLUs ficam sempre inativas. O covariate shift é a diferença de distribuição entre dados de treino e de teste, que faz o modelo errar em dados reais.",
-  "Além dos números, ferramentas de visualização como o Grad-CAM mostram quais regiões da entrada influenciam a saída, e a visualização de atenção mostra padrões aprendidos em Transformers."
+  "Comece pelos gradientes. Muito pequenos nas primeiras camadas indicam vanishing gradient. Muito grandes, que fazem a perda saltar, indicam exploding gradient. Não há uma faixa boa que valha para toda rede, então compare camadas e passos entre si.",
+  "Depois vêm as ativações, as saídas dos neurônios. Na saturação elas ficam nos extremos, onde o gradiente quase some. Na morte de neurônios, uma ReLU fica sempre em zero e para de aprender.",
+  "Se o treino vai bem e o uso real vai mal, suspeite dos dados. Covariate shift é a entrada de uso ter distribuição diferente da de treino. Para ver em que a rede se apoia, servem o Grad-CAM, em imagens, e a visualização de atenção, em Transformers."
  ],
- "exemplo": "Se a norma dos gradientes passa de 1000 em poucas épocas, o treino provavelmente está explodindo e a taxa de aprendizado deve cair.",
- "valeConferir": "O texto indica que gradientes entre 0,1 e 1,0 são a zona ideal, mas não explica por que essa faixa valeria para qualquer rede, então a regra parece depender da escala de cada modelo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Norma do gradiente por camada, em milionésimos",
+   "max": 500000,
+   "itens": [
+    [
+     "Camada 10, perto da saída",
+     500000
+    ],
+    [
+     "Camada 5",
+     488
+    ],
+    [
+     "Camada 1, perto da entrada",
+     2
+    ]
+   ],
+   "nota": "Cada camada multiplica por 0,25, o maior valor da derivada da sigmoide: 0,5 x 0,25 elevado a 9 dá 0,0000019. Números inventados."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Onde olhar conforme o sintoma",
+   "colunas": [
+    [
+     "Gradientes",
+     [
+      "perda parada ou saltando",
+      "comparar a norma entre camadas"
+     ]
+    ],
+    [
+     "Ativações",
+     [
+      "neurônios que não mudam",
+      "ver saturação e ReLUs em zero"
+     ]
+    ],
+    [
+     "Dados",
+     [
+      "bom no treino, ruim no uso",
+      "comparar entradas de treino e de uso"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-gradcam": "quando o erro é de imagem, mostra em que região a rede se apoiou para decidir"
+ },
+ "erros": [
+  "Baixar a taxa de aprendizado para curar gradiente que some. Isso deixa os passos ainda menores.",
+  "Olhar só a perda final. Ela diz que há problema, mas não em qual camada."
+ ],
+ "comecar": "Registre desde o primeiro treino a perda e a norma do gradiente por camada. Quando algo der errado, você terá com o que comparar.",
+ "desafio": {
+  "pergunta": "Na mesma rede, já com ReLU, a norma salta de 2 para 4000 em poucos passos e a perda vira um valor inválido. O que fazer?",
+  "resposta": "É exploding gradient. Volte ao último ponto salvo, baixe a taxa de aprendizado e limite a norma do gradiente, técnica chamada gradient clipping."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
