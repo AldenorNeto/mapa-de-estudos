@@ -6,13 +6,21 @@
  "lugar": "É a etapa do pipeline que leva pontos do espaço para a tela. A conta usa matrizes, e por isso há uma ligação com elas.",
  "patente": 1,
  "motivo": "É conta de 3D feita pelo motor gráfico.",
- "frase": "Como pontos do espaço 3D são projetados em uma tela 2D, com efeito de profundidade.",
+ "padrao": true,
+ "frase": "Projeção perspectiva leva um ponto do espaço 3D para a tela 2D, fazendo o que está longe aparecer menor.",
  "explicacao": [
-  "Projeção perspectiva transforma coordenadas 3D em coordenadas de uma tela 2D. Objetos mais distantes aparecem menores, porque a posição na tela é dividida pela profundidade. A regra usa semelhança de triângulos.",
-  "Na forma simples, um ponto (x, y, z) vai para x' = K * x / (z + z0), onde K é um fator de escala e z0 é a distância da câmera. Esse passo, junto com a rotação do modelo, forma o pipeline básico de renderização.",
-  "O pipeline completo segue de modelo para rotação, projeção e rasterização, que pinta os pixels da tela."
+  "Por semelhança de triângulos, a posição na tela é dividida pela profundidade. Na forma simples, x' = K × x / (z + z0), e y' segue a mesma regra.",
+  "K é a escala da imagem, z a profundidade do ponto e z0 a distância da câmera até a origem da cena. Na prática, o motor faz isso com uma matriz e uma divisão final."
  ],
- "exemplo": "Com K = 1 e z0 = 1, o ponto (2, 0, 1) vai para x' = 2 / (1 + 1) = 1.",
+ "exemplo": "Com K = 1 e z0 = 1, o ponto de x = 2 e z = 1 vai para x' = 2 / (1 + 1) = 1. Levado para z = 3, vai para x' = 2 / (3 + 1) = 0,5: parece ter metade do tamanho.",
+ "erros": [
+  "Projetar um ponto atrás da câmera, com z + z0 negativo. A imagem sai invertida; essa parte precisa ser cortada antes.",
+  "Esquecer a divisão pela profundidade. Sem ela, um objeto distante fica do mesmo tamanho que um próximo."
+ ],
+ "desafio": {
+  "pergunta": "O ponto foi para z = 3. Que valor de K o mantém em x' = 1, e o que acontece com o resto da cena?",
+  "resposta": "K = 2, porque 2 × 2 / (3 + 1) = 1. Mas K vale para tudo, então a cena inteira dobra de tamanho na tela, como num zoom."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

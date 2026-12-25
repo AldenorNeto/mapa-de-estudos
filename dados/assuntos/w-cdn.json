@@ -5,14 +5,23 @@
  "ordem": 1,
  "lugar": "Fica dentro de Borda porque é a parte da borda que serve o conteúdo em vez de deixar o pedido chegar à origem.",
  "patente": 3,
- "motivo": "Acelera sites com pouco esforço, serviço pronto.",
- "frase": "CDN guarda cópias do conteúdo em servidores perto do usuário para responder mais rápido.",
+ "motivo": "Aproxima arquivos do usuário como serviço pronto; o que se aprende é o que guardar e por quanto tempo.",
+ "frase": "CDN é uma rede de servidores espalhados que guardam cópias do conteúdo perto de quem pede, para responder mais rápido.",
  "explicacao": [
-  "CDN, ou rede de distribuição de conteúdo, é um conjunto de servidores espalhados pelo mundo que guardam cópias do conteúdo. Quando um usuário pede um arquivo, ele é atendido pelo nó mais próximo, o que reduz a latência.",
-  "A CDN guarda conteúdo estático e também parte do dinâmico, e absorve picos, porque a origem recebe menos requisições. O mesmo conteúdo fica replicado, então a falha de um nó é contornada por outro.",
-  "A política de cache define o que pode ficar guardado e por quanto tempo. Invalidar um item depois de uma mudança é o ponto mais delicado."
+  "CDN quer dizer rede de distribuição de conteúdo. O pedido vai a um nó próximo. Se ele tem a cópia, responde na hora. Se não tem, busca no servidor de origem, entrega e guarda.",
+  "Com isso a origem recebe menos pedidos e aguenta melhor os picos. Se um nó cai, outro pode atender. Além de arquivos fixos, dá para guardar parte das respostas geradas na hora.",
+  "A política de cache diz o que pode ser guardado e por quanto tempo. O difícil é a invalidação, que é tirar de circulação a cópia que ficou velha."
  ],
- "exemplo": "Um logo servido por um nó de Frankfurt chega rápido a um usuário da mesma região, sem tocar a origem.",
+ "exemplo": "Um museu hospeda o site em São Paulo. Um visitante em Lisboa pede o logo, e um nó europeu entrega a cópia guardada, sem tocar a origem.",
+ "erros": [
+  "Guardar no cache uma página com dados de um usuário e acabar entregando a outra pessoa.",
+  "Trocar o arquivo na origem e achar que todos os nós já mostram o novo."
+ ],
+ "desafio": {
+  "pergunta": "O museu troca o logo, mas os nós podem guardar o antigo por um ano. Como fazer o visitante ver o novo já?",
+  "resposta": "Publique o logo com outro nome, como logo-v2.png, e aponte as páginas para ele. As páginas também precisam ser atualizadas no cache. Pedir a invalidação não limpa o que o navegador guardou."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

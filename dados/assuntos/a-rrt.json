@@ -8,7 +8,7 @@
  "motivo": "É o ponto de partida para planejar rota em espaço contínuo, como o braço de um robô, onde uma grade de casas não serve.",
  "frase": "RRT é um algoritmo que procura um caminho livre de obstáculos sorteando pontos e fazendo crescer uma árvore até chegar perto do alvo.",
  "explicacao": [
-  "Um robô precisa ir de um ponto a outro numa sala cheia de móveis. O RRT começa com uma árvore que tem só a posição inicial. A cada passo, sorteia um ponto livre, acha o nó mais próximo dele e avança um pedaço curto nessa direção.",
+  "Um braço robótico precisa chegar a uma peça sem bater na caixa. Cada pose das juntas é um ponto, e a árvore do RRT começa só com a pose inicial. A cada passo, sorteia um ponto livre, acha o nó mais próximo dele e avança um pedaço curto nessa direção.",
   "Quando um novo nó chega perto da meta e o trecho está livre, o algoritmo liga os dois. O caminho é lido de volta pelas arestas. O resultado é um caminho possível, mas não necessariamente o menor.",
   "Essa é a troca do método: acha rota rápido em muitas dimensões, mas o caminho costuma ter voltas. Variantes como o RRT* reescrevem ligações para encurtar a rota, com mais custo por passo."
  ],
@@ -18,6 +18,40 @@
   "Pular a checagem de colisão em cada trecho, o que deixa a rota atravessar parede."
  ],
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a árvore do RRT cresce",
+   "passos": [
+    [
+     "passo",
+     "Sorteia um ponto",
+     "em qualquer canto livre"
+    ],
+    [
+     "passo",
+     "Acha o nó mais próximo",
+     "entre os que já estão na árvore"
+    ],
+    [
+     "decisao",
+     "O trecho curto está livre?",
+     "um passo na direção do ponto"
+    ],
+    [
+     "passo",
+     "Cria o nó novo",
+     "ligado ao nó mais próximo"
+    ],
+    [
+     "fim",
+     "Perto da meta: caminho",
+     "lido de volta pelas arestas"
+    ]
+   ],
+   "volta": "Trecho bloqueado ou meta ainda longe: sorteia outro ponto."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

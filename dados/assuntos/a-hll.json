@@ -9,11 +9,33 @@
  "frase": "HyperLogLog estima quantos itens distintos chegaram, usando memória praticamente fixa e aceitando um pequeno erro.",
  "explicacao": [
   "Contar distintos de forma exata exige guardar cada item já visto. Com bilhões de itens, isso não cabe. O HyperLogLog guarda só alguns milhares de registradores, cada um com poucos bits.",
-  "Para cada item, calcula-se um hash, que parece aleatório. Conta-se a sequência de zeros no início do hash: quanto mais zeros, mais raro o item. Cada registrador guarda o maior número de zeros visto, e uma média harmônica deles dá a estimativa.",
+  "Para cada item, calcula-se um hash, que parece aleatório. Parte dele escolhe um registrador. No resto, contam-se os zeros do início: quanto mais zeros, mais rara a sequência. Cada registrador guarda o maior número visto, e uma média harmônica deles dá a estimativa.",
   "O erro padrão cai com mais registradores, perto de 1,04 dividido pela raiz do número de registradores. Itens repetidos não mudam o resultado, porque o hash de um mesmo item é sempre igual."
  ],
  "exemplo": "Um site quer saber quantos visitantes distintos chegaram hoje. Ele usa 16 384 registradores e estima 2 milhões, com erro padrão de cerca de 0,8%, pela conta 1,04 dividido pela raiz de 16 384. Números inventados para o exemplo.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Erro padrão conforme o número de registradores",
+   "unidade": "%",
+   "itens": [
+    [
+     "1 024 registradores",
+     3.25
+    ],
+    [
+     "4 096 registradores",
+     1.63
+    ],
+    [
+     "16 384 registradores",
+     0.81
+    ]
+   ],
+   "nota": "Conta: 1,04 dividido pela raiz, que vale 32, 64 e 128. Quatro vezes mais registradores cortam o erro pela metade."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

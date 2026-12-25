@@ -5,14 +5,23 @@
  "ordem": 2,
  "lugar": "Fica dentro de Proxy porque é o outro sentido do intermediário, o que sai da rede.",
  "patente": 3,
- "motivo": "É usado em redes de empresa e para controlar a saída de agentes. Uso restrito.",
- "frase": "Proxy de saída fica entre a rede interna e a internet, representando o cliente.",
+ "motivo": "Aparece em redes de empresa e para controlar para onde programas e agentes podem sair.",
+ "frase": "Forward proxy, ou proxy de saída, fica entre a rede interna e a internet e faz os pedidos em nome de quem navega.",
  "explicacao": [
-  "O forward proxy atua do lado do cliente: a máquina envia a requisição ao proxy, e ele a encaminha para a internet. Para o destino, quem faz a chamada é o proxy, e não a máquina original.",
-  "Empresas usam esse modelo para controle de acesso, cache e filtro de rede. Um exemplo é o proxy HTTP configurado no navegador corporativo. Ele também pode dar anonimato, porque o endereço original fica escondido.",
-  "A diferença para o reverse proxy está no lado protegido: aqui protege quem navega, e no reverse, quem recebe a requisição. A tecnologia pode ser a mesma, mudando apenas a posição na rede."
+  "A máquina manda o pedido ao proxy, e ele o encaminha. Para o site de destino, quem chamou foi o proxy, então o endereço original da máquina fica escondido.",
+  "Empresas usam isso para controlar o acesso, filtrar destinos e guardar cópias. O mesmo vale para um programa ou agente que só pode sair para endereços aprovados.",
+  "Em HTTPS, o proxy comum vê o nome do destino, mas não o conteúdo cifrado. Para ler o conteúdo, é preciso inspecionar o TLS com um certificado instalado nas máquinas."
  ],
- "exemplo": "O navegador da empresa envia a página pedida ao proxy corporativo, que consulta a internet e devolve a resposta.",
+ "exemplo": "O navegador de um escritório está configurado com o proxy. Ao abrir um site de apostas, o proxy vê o destino na lista proibida e recusa.",
+ "erros": [
+  "Achar que o proxy controla a saída quando a máquina ainda consegue ir direto à internet.",
+  "Confundir com o reverse proxy, que fica na frente dos servidores e não de quem navega."
+ ],
+ "desafio": {
+  "pergunta": "O escritório configura o proxy no navegador, mas um programa instalado continua acessando o site proibido. O que falta?",
+  "resposta": "Bloquear no firewall a saída direta das máquinas e liberar só a do proxy. Assim o programa passa por ele ou não sai."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "É a estrutura que divide o espaço em regiões, para a busca olhar só o que está perto.",
  "patente": 2,
  "motivo": "Corta o mapa em quadrantes para comparar só objetos vizinhos. Motores de jogo e bancos de dados já trazem algo assim.",
- "frase": "Árvores que dividem o espaço em regiões para buscar e testar colisões mais rápido.",
+ "padrao": true,
+ "frase": "Quadtree é uma árvore que divide um plano em quatro partes, e cada parte cheia em mais quatro, para procurar só onde importa.",
  "explicacao": [
-  "Quadtrees dividem o espaço 2D em quatro quadrantes, e octrees dividem o espaço 3D em oito. Uma região que tem muitos objetos é subdividida de novo, e uma região vazia não precisa ser visitada. A busca fica restrita às regiões relevantes.",
-  "Assim, buscas e testes de colisão deixam de comparar todos os pares e passam a comparar só os objetos de regiões vizinhas. O custo cai bastante quando os objetos estão espalhados."
+  "Começa com uma região só. Quando ela passa do limite de objetos, é dividida em quatro quadrantes. Região vazia ou longe da busca não é visitada. Em 3D, a octree faz o mesmo com oito partes.",
+  "Ela se adapta: onde há muita coisa, as partes ficam pequenas."
  ],
- "exemplo": "Um quadrante com 100 objetos é dividido em quatro, e cada parte fica com cerca de 25 objetos.",
+ "exemplo": "Um mapa tem 100 patinetes num quadrante, com limite de 30 por região. Ele é dividido em quatro, cada parte com cerca de 25. A busca por patinetes próximos abre só as partes que o seu raio toca.",
+ "erros": [
+  "Olhar só a região onde você está. Um patinete logo depois da borda fica de fora.",
+  "Achar que sempre ajuda. Com poucos objetos, comparar todos é mais simples."
+ ],
+ "desafio": {
+  "pergunta": "Os 100 patinetes estão exatamente no mesmo ponto de uma garagem. O limite de 30 por região ainda funciona?",
+  "resposta": "Não. Dividir nunca separa pontos iguais, e a árvore desceria sem parar. É preciso um limite de profundidade, e a última região fica com os 100."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

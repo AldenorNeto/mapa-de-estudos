@@ -6,13 +6,92 @@
  "lugar": "É o processo que transforma uma cena em imagem, o centro da computação gráfica. A GPU executa esse processo, mas não é ele.",
  "patente": 1,
  "motivo": "Explica o caminho do vértice ao pixel, que só interessa a quem desenha na GPU.",
- "frase": "Pipeline gráfico é a sequência que transforma vértices em pixels na tela.",
+ "padrao": true,
+ "frase": "Pipeline gráfico é a sequência de etapas que transforma os vértices de um objeto 3D em pixels na tela.",
+ "problema": "Você manda desenhar um triângulo e a tela fica preta, ou o jogo fica lento quando o objeto chega perto. Sem saber o que cada etapa faz, não há como saber onde procurar.",
+ "exemplo": {
+  "cena": "Um programa desenha um triângulo vermelho que cobre 5000 pixels da tela.",
+  "passos": [
+   "O programa entrega três vértices, cada um com sua posição no espaço 3D.",
+   "O vertex shader roda para cada vértice e calcula onde ele cai, já preparando a perspectiva.",
+   "A montagem de primitivas liga os três vértices num triângulo.",
+   "A rasterização descobre quais pixels o triângulo cobre e gera um fragmento, um candidato a pixel, para cada um.",
+   "O fragment shader roda nos cerca de 5000 fragmentos e dá a cor vermelha. O resultado vai para o framebuffer, a imagem que vai para a tela."
+  ]
+ },
  "explicacao": [
-  "Pipeline gráfico é a sequência de etapas que transforma os dados de um objeto 3D em pixels. Os vértices passam pelo vertex shader, depois pela primitive assembly, que forma triângulos, e depois pela rasterização.",
-  "Na rasterização, os triângulos viram fragmentos, que passam pelo fragment shader e são escritos no framebuffer, que vai para a tela. Um objeto 3D começa essencialmente como dados, e os shaders transformam esses dados até virar pixels.",
-  "Com Vulkan, cada etapa pode ser controlada explicitamente, o que dá previsibilidade e exige mais código. Os shaders são as etapas programáveis desse caminho."
+  "O dado muda de forma no caminho: vértice, triângulo, fragmento, pixel. Por isso o erro tem endereço. Forma no lugar errado aponta para os vértices. Cor errada aponta para o fragment shader.",
+  "Shaders são os programas que você escreve para as etapas programáveis, como a de vértice e a de fragmento. A montagem e a rasterização são feitas pela placa, e você apenas as configura.",
+  "O custo também se divide assim. O trabalho de vértice cresce com a quantidade de vértices. O de fragmento cresce com a área coberta na tela.",
+  "APIs como Vulkan deixam configurar cada etapa de forma explícita. O comportamento fica mais previsível, e o código, bem maior."
  ],
- "exemplo": "Três vértices formam um triângulo; a rasterização o transforma em pixels e o fragment shader colore cada um.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do vértice ao pixel",
+   "passos": [
+    [
+     "dado",
+     "3 vértices",
+     "posições em 3D"
+    ],
+    [
+     "passo",
+     "Vertex shader",
+     "posiciona cada vértice"
+    ],
+    [
+     "passo",
+     "Montagem de primitivas",
+     "forma o triângulo"
+    ],
+    [
+     "passo",
+     "Rasterização",
+     "gera os fragmentos"
+    ],
+    [
+     "passo",
+     "Fragment shader",
+     "dá a cor"
+    ],
+    [
+     "fim",
+     "Framebuffer",
+     "imagem que vai para a tela"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Quantas vezes cada shader roda no triângulo",
+   "unidade": "",
+   "max": 5000,
+   "itens": [
+    [
+     "Vertex shader",
+     3
+    ],
+    [
+     "Fragment shader",
+     5000
+    ]
+   ],
+   "nota": "Números inventados para o exemplo e aproximados: uma execução por vértice, um fragmento por pixel coberto."
+  }
+ ],
+ "partes": {
+  "m-proj": "é a conta que faz o longe parecer menor: o vertex shader a prepara e a placa divide pela profundidade"
+ },
+ "erros": [
+  "Achar que fragmento é o mesmo que pixel. Vários fragmentos podem disputar um pixel, e alguns são descartados.",
+  "Fazer no fragment shader uma conta que é igual para o triângulo inteiro, repetindo-a milhares de vezes."
+ ],
+ "comecar": "Desenhe um triângulo de uma cor só e confirme que aparece. Depois mude uma etapa por vez, primeiro a posição dos vértices e em seguida a cor.",
+ "desafio": {
+  "pergunta": "O triângulo chega perto da câmera e passa a cobrir 20 000 pixels, e o quadro fica lento. Qual dos dois shaders você simplifica primeiro?",
+  "resposta": "O fragment shader. Ele passa de cerca de 5000 para 20 000 execuções, quatro vezes mais, enquanto o vertex shader continua rodando para os mesmos três vértices."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

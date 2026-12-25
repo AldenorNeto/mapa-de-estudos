@@ -5,14 +5,63 @@
  "ordem": 2,
  "lugar": "Fica dentro de Borda porque bloqueia o ataque antes de o tráfego entrar na rede interna.",
  "patente": 3,
- "motivo": "É camada extra de proteção, comprada pronta.",
- "frase": "Firewall de aplicação que bloqueia padrões de ataque como injeção SQL e XSS.",
+ "motivo": "Vem pronto e barra ataques conhecidos; o trabalho é ajustar regras para não recusar cliente de verdade.",
+ "frase": "WAF é um firewall de aplicação: lê os pedidos de um site e bloqueia os que têm cara de ataque, como injeção SQL e XSS.",
  "explicacao": [
-  "WAF, ou Web Application Firewall, inspeciona o conteúdo das requisições HTTP e bloqueia as que casam com padrões de ataque. O conjunto de regras costuma ser o OWASP CRS, somado a regras próprias do serviço.",
-  "Ele filtra injeção SQL, XSS e tráfego de bots na borda, antes que a aplicação gaste recursos com eles. Diferente de um firewall de rede, que olha portas e endereços, o WAF entende o conteúdo HTTP.",
-  "O trade-off é que regras genéricas geram falsos positivos, e um WAF mal ajustado pode bloquear clientes legítimos. Por isso o recomendado é manter o CRS ativo e ajustá-lo com frequência."
+  "Um firewall de rede olha endereços e portas. O WAF lê o conteúdo do pedido HTTP e o compara com regras. Um conjunto comum é o OWASP CRS, somado a regras do próprio serviço.",
+  "Ele barra injeção SQL (comando de banco escondido num campo), XSS (script malicioso enfiado na página) e parte dos robôs, antes que a aplicação gaste recursos.",
+  "O preço é o falso positivo, quando um pedido legítimo é recusado. Por isso regra nova costuma rodar primeiro só registrando, e depois bloqueando."
  ],
- "exemplo": "Uma busca com OR 1=1 digitada em um campo de pesquisa é bloqueada antes de chegar ao banco.",
+ "exemplo": "Numa livraria online, alguém digita ' OR 1=1 -- no campo de busca. A regra reconhece o padrão e responde 403, o código de acesso recusado.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que o WAF pode fazer na busca da livraria",
+   "linhas": [
+    "Pedido é ataque",
+    "Pedido é legítimo"
+   ],
+   "colunas": [
+    "Bloqueia",
+    "Deixa passar"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Ataque barrado",
+      "o OR 1=1 recebe 403"
+     ],
+     [
+      "erro",
+      "Ataque passa",
+      "a aplicação precisa resistir"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Falso positivo",
+      "cliente de verdade é recusado"
+     ],
+     [
+      "certo",
+      "Busca atendida",
+      ""
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o WAF dispensa consultas parametrizadas no código. Ele é uma camada a mais.",
+  "Ligar regras novas já bloqueando, sem antes olhar o que seria recusado."
+ ],
+ "desafio": {
+  "pergunta": "A livraria liga uma regra nova e um cliente não consegue buscar um livro sobre SQL. O que fazer?",
+  "resposta": "Achar no registro qual regra recusou e criar uma exceção só para essa regra no campo de busca. Desligar o WAF inteiro tiraria a proteção do resto."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

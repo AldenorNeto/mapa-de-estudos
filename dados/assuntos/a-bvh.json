@@ -10,14 +10,77 @@
  "explicacao": [
   "As folhas guardam os objetos, por exemplo triângulos. Cada nó de cima guarda uma caixa, geralmente alinhada aos eixos, que cabe em todos os seus filhos. Assim a raiz envolve a cena inteira.",
   "Num teste de raio, o programa começa pela raiz. Se o raio não atinge a caixa de um nó, descarta tudo abaixo dele. Se atinge, desce para os nós de baixo. Só nas folhas faz o teste exato com o objeto.",
-  "Montar a árvore exige decidir como dividir os objetos. Divisão ruim deixa ramos desbalanceados e lentos. Se os objetos se mexem, as caixas ficam fora de lugar e a árvore precisa ser refeita, o que custa."
+  "Montar a árvore exige decidir como dividir os objetos. Divisão ruim deixa ramos desbalanceados e lentos. Se os objetos se mexem, as caixas ficam fora de lugar. É preciso ajustá-las ou refazer a árvore, o que custa."
  ],
- "exemplo": "Uma cena com 1 milhão de triângulos. Os números são de exemplo. O raio atinge só a caixa da raiz e de dois filhos, descarta quase tudo só pelas caixas e faz o teste exato em umas centenas de triângulos.",
+ "exemplo": "Uma cena com 1 milhão de triângulos. Os números são de exemplo. O raio atinge as caixas da raiz e do filho A, erra a do filho B e descarta o grupo todo. Repetindo isso, só umas centenas de triângulos vão ao teste exato.",
  "erros": [
   "Achar que a caixa de um nó pode ser menor que o que está dentro dela. Se não envolver tudo, o teste descarta algo que o raio atinge.",
   "Achar que BVH e octree são a mesma coisa. A octree divide o espaço; a BVH agrupa os objetos."
  ],
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que o raio abre e o que ele descarta",
+   "nos": [
+    [
+     "raiz",
+     "decisao",
+     "Raiz: cena",
+     "Caixa que envolve a cena inteira."
+    ],
+    [
+     "a",
+     "decisao",
+     "Caixa A",
+     "Filha que o raio atinge."
+    ],
+    [
+     "b",
+     "fim",
+     "Caixa B",
+     "Filha que o raio não atinge. Nada abaixo dela é testado."
+    ],
+    [
+     "folha",
+     "dado",
+     "Triângulos",
+     "Folha com os objetos, onde é feito o teste exato."
+    ]
+   ],
+   "fileiras": [
+    [
+     "raiz"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "folha",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "raiz",
+     "a",
+     "O raio atinge a caixa A, então desce."
+    ],
+    [
+     "a",
+     "folha",
+     "O raio atinge a folha e testa os triângulos um a um."
+    ],
+    [
+     "raiz",
+     "b",
+     "O raio erra a caixa B: o grupo inteiro fica de fora.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

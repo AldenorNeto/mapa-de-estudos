@@ -5,14 +5,84 @@
  "ordem": 1,
  "lugar": "Fica dentro de Proxy porque é a versão do lado do servidor, em oposição ao proxy de saída.",
  "patente": 4,
- "motivo": "Está na frente de quase todo serviço. Costuma ser configurado uma vez.",
- "frase": "Reverse proxy fica na frente dos servidores e decide qual servidor interno atende cada pedido.",
+ "motivo": "Está na frente de quase todo serviço, e saber ler suas rotas ajuda a achar por onde o pedido foi.",
+ "frase": "Reverse proxy fica na frente dos servidores, recebe os pedidos de fora e decide qual servidor interno atende cada um.",
  "explicacao": [
-  "Reverse proxy atua do lado do servidor: recebe as requisições vindas de fora e decide qual servidor interno deve atender. O cliente acredita que fala com o destino final, sem conhecer a rede interna.",
-  "Além de rotear, ele pode fazer cache, compressão, terminação TLS e balanceamento. Quando a rota é fixa, como /api indo para um serviço específico, basta configurar, e esse é o caso mais comum com NGINX.",
-  "Ele se diferencia do proxy de saída porque protege o servidor, e não o cliente. Quando as regras são de API, a mesma função costuma ser feita por um API gateway."
+  "Ele age do lado de quem serve. O cliente acha que fala com o destino final e não enxerga a rede interna.",
+  "Além de encaminhar, pode guardar cópias, comprimir respostas, repartir carga e terminar o TLS, ou seja, cuidar da conexão cifrada no lugar dos servidores.",
+  "Quando a rota é fixa, basta configurar, e o NGINX é uma escolha comum. Quando entram regras de API, como cota por cliente, o mesmo lugar costuma ser ocupado por um API gateway."
  ],
- "exemplo": "Um Nginx roteia /api para api.internal:3000 e deixa o restante do tráfego para o site.",
+ "exemplo": "Um Nginx recebe os pedidos de uma loja. O que começa com /api vai para api.internal:3000, e o restante vai para o servidor do site.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um endereço por fora, dois servidores por dentro",
+   "nos": [
+    [
+     "cli",
+     "pessoa",
+     "Cliente",
+     "Conhece só o endereço da loja."
+    ],
+    [
+     "ng",
+     "decisao",
+     "Nginx",
+     "Olha o caminho do pedido e escolhe o destino."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Roda em api.internal:3000."
+    ],
+    [
+     "site",
+     "passo",
+     "Site",
+     "Entrega as páginas."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cli"
+    ],
+    [
+     "ng"
+    ],
+    [
+     "api",
+     "site"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cli",
+     "ng",
+     "Pede um caminho do endereço da loja."
+    ],
+    [
+     "ng",
+     "api",
+     "Se começa com /api, vai para a API."
+    ],
+    [
+     "ng",
+     "site",
+     "Todo o resto vai para o site."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Deixar os servidores internos também abertos à internet, o que permite contornar o proxy.",
+  "Confundir com o proxy de saída: o reverse protege quem recebe o pedido, não quem navega."
+ ],
+ "desafio": {
+  "pergunta": "A loja cria um serviço de imagens em /img, sem mudar o endereço que o cliente usa. Onde mexer?",
+  "resposta": "Só no Nginx: uma nova rota manda /img ao serviço de imagens. O cliente continua vendo o mesmo endereço."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

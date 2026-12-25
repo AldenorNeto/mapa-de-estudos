@@ -6,13 +6,101 @@
  "lugar": "São algoritmos cuja entrada é um grafo. Jogos usam, mas rotas, redes e buscas também.",
  "patente": 4,
  "motivo": "Aparecem em dependências e rotas, com implementações prontas.",
- "frase": "Algoritmos que percorrem nós e arestas, por exemplo para achar uma rota.",
+ "padrao": true,
+ "frase": "Algoritmos em grafos percorrem pontos ligados entre si, para alcançar, ordenar ou achar a rota de menor custo.",
+ "problema": "Num jogo, um mensageiro precisa ir até o castelo. Ele anda em linha reta, bate na parede e fica ali. A rota com menos passos ainda o manda pela lama, onde ele quase para.",
+ "exemplo": {
+  "cena": "Cada casa livre do mapa é um nó, e cada passo entre casas vizinhas é uma aresta com custo. No chão seco o passo custa 1, na lama custa 3.",
+  "passos": [
+   "Há duas rotas até o castelo: uma com 4 passos, todos na lama, e outra com 8 passos em chão seco.",
+   "A busca em largura, ou BFS, conta só passos. Ela escolhe a rota de 4, que custa 4 × 3 = 12.",
+   "Dijkstra soma o custo das arestas e escolhe a rota seca, que custa 8 × 1 = 8.",
+   "O A* chega à mesma rota de custo 8. Como estima a distância que falta, tende a examinar menos casas."
+  ]
+ },
  "explicacao": [
-  "Muitos problemas podem ser desenhados como um grafo, com nós ligados por arestas. Encontrar rotas em um mapa é o caso mais conhecido. Nele, cada posição é um nó e cada passagem possível é uma aresta com custo.",
-  "Os principais são A* e Dijkstra, que buscam o caminho de menor custo, e BFS e DFS, que exploram o grafo sem custos. A diferença está em usar ou não uma heurística que guia a busca em direção ao destino.",
-  "Em jogos, é isso que faz NPCs e inimigos acharem o caminho pelo cenário."
+  "Um grafo é um conjunto de nós ligados por arestas. Paredes viram ligações que não existem, então contornar obstáculo é só seguir as arestas que sobraram.",
+  "Percorrer o grafo é visitar os nós sem repetir. A BFS vai por camadas, do mais perto ao mais longe. A DFS, busca em profundidade, segue um ramo até o fim antes de voltar. Nenhuma das duas olha custo.",
+  "Quando os passos custam diferente, Dijkstra explora primeiro o que é mais barato de alcançar, e exige custos sem valor negativo. O A* soma uma heurística, a estimativa do que falta. Se ela nunca passa do custo real, a rota continua a mais barata.",
+  "O desenho vale fora dos jogos: cidades e estradas, ou pacotes e as dependências entre eles. Bibliotecas já trazem essas buscas. O trabalho costuma estar em decidir o que é nó, o que é aresta e quanto ela custa."
  ],
- "exemplo": "Um inimigo precisa contornar paredes para chegar ao jogador; o algoritmo escolhe a sequência de casas livres de menor custo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Custo da rota que cada busca devolve",
+   "unidade": "",
+   "max": 12,
+   "itens": [
+    [
+     "BFS (4 passos na lama)",
+     12
+    ],
+    [
+     "Dijkstra (8 passos secos)",
+     8
+    ],
+    [
+     "A* (8 passos secos)",
+     8
+    ]
+   ],
+   "nota": "Custos inventados para o exemplo: 4 × 3 = 12 e 8 × 1 = 8."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Qual busca usar para a menor rota",
+   "linhas": [
+    "Passos de custo igual",
+    "Custos diferentes"
+   ],
+   "colunas": [
+    "Sem estimativa",
+    "Com estimativa"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "BFS",
+      "menos passos é menor custo"
+     ],
+     [
+      "certo",
+      "A*",
+      "vai na direção do destino"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Dijkstra",
+      "soma os custos"
+     ],
+     [
+      "certo",
+      "A*",
+      "soma custo e estimativa"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-perc": "é a base: define em que ordem os nós são visitados, o que basta para saber o que é alcançável",
+  "m-cmin": "entra quando importa o preço da rota, como a lama do mensageiro",
+  "a-campo": "calcula as direções uma vez para muitos viajantes que vão ao mesmo destino",
+  "a-rrt": "serve quando não há casas prontas, e o grafo é criado sorteando pontos no espaço livre"
+ },
+ "erros": [
+  "Achar que a rota com menos passos é sempre a mais barata. Só vale quando todos os passos custam igual.",
+  "Usar DFS para achar o caminho mais curto. Ela devolve o primeiro que encontra, que pode dar muitas voltas.",
+  "Dar ao A* uma estimativa maior que o custo real e ainda esperar a rota mais barata."
+ ],
+ "comecar": "Desenhe o seu problema: o que é nó, o que é aresta e se cada aresta tem custo. Depois teste num mapa pequeno, em que dá para conferir a rota à mão.",
+ "desafio": {
+  "pergunta": "A lama seca e todo passo passa a custar 1. O mensageiro quer a rota mais barata, sem calcular estimativa. Qual é a busca mais simples que resolve?",
+  "resposta": "A BFS. Com custos iguais, menos passos é menor custo, então a rota de 4 passos ganha da de 8. Dijkstra daria o mesmo, com o trabalho extra de ordenar custos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

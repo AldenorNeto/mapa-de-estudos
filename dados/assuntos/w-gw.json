@@ -5,15 +5,116 @@
  "ordem": 4,
  "lugar": "É o intermediário especializado em chamadas de API.",
  "patente": 4,
- "motivo": "Centraliza acesso e limites. É mais escolha de produto do que estudo.",
- "frase": "Ponto central que autentica, limita e roteia as chamadas de API entre serviços diferentes.",
+ "motivo": "Concentra acesso e limites de várias APIs; a decisão principal é qual produto usar e o que deixar nele.",
+ "frase": "API Gateway é a porta única das APIs: confere quem chama, limita quantas vezes e encaminha cada chamada ao serviço certo.",
  "explicacao": [
-  "API Gateway é um reverse proxy especializado em APIs, que conhece rotas e contratos. Ele faz autenticação e autorização com JWT, OAuth2 ou OPA, aplica rate limiting por IP, usuário, tenant ou endpoint, valida schema e termina o TLS.",
-  "Ele também transforma payloads, agrega respostas de vários serviços e centraliza métricas e tracing. Pode atuar como gateway de sistema, a entrada única do ecossistema, ou como wrapper de serviço, que compõe e protege outros serviços.",
-  "As implementações vão de Nginx com Lua a Kong, APISIX e Tyk, passando por NestJS e AWS API Gateway com Lambda. A escolha pesa desempenho, flexibilidade e custo operacional."
+  "O gateway é um reverse proxy especializado em APIs: além de repassar, ele conhece rotas e o formato esperado de cada chamada.",
+  "Como tudo passa por ele, é ali que se conferem tokens JWT ou OAuth2 e regras de acesso, por exemplo com OPA. Ali ficam também o limite por IP, usuário, cliente ou rota, a conexão cifrada e as medições.",
+  "Ele também pode adaptar e juntar respostas. Pode ser a entrada única do sistema ou só a casca de um serviço, que o protege e compõe.",
+  "Há opções como Nginx com Lua, Kong, APISIX e Tyk, um gateway escrito em NestJS e o AWS API Gateway com Lambda. A escolha pesa desempenho, flexibilidade e trabalho de operação."
  ],
- "exemplo": "Um gateway recebe GET /api/user/42 e chama user-service, billing-service e auth-service, devolvendo um JSON agregado.",
- "valeConferir": "Algumas técnicas listadas, como Quick Sort para priorizar middlewares e Levenshtein para roteamento, não são práticas usuais de gateway e merecem conferência.",
+ "exemplo": {
+  "cena": "A academia põe um gateway na frente dos três serviços. O aluno 42 abre a tela de perfil no app.",
+  "passos": [
+   "O app faz uma só chamada, GET /api/user/42, ao gateway.",
+   "O gateway confere o token de acesso e se esse token pode ver o aluno 42.",
+   "Ele confere o limite de chamadas daquele aluno e o formato do pedido.",
+   "Chama cadastro, cobrança e treinos, junta as três respostas em um JSON e devolve ao app.",
+   "O tempo de cada chamada fica registrado num lugar só."
+  ]
+ },
+ "problema": "O app de uma academia chama direto os serviços de cadastro, cobrança e treinos. Cada um confere o token de um jeito, um não tem limite, e o app precisa conhecer os três endereços.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A tela de perfil passando pelo gateway",
+   "nos": [
+    [
+     "app",
+     "pessoa",
+     "App",
+     "Faz uma chamada só."
+    ],
+    [
+     "gw",
+     "passo",
+     "Gateway",
+     "Confere token e limite, encaminha e junta as respostas."
+    ],
+    [
+     "cad",
+     "passo",
+     "Cadastro",
+     "Dados do aluno."
+    ],
+    [
+     "cob",
+     "passo",
+     "Cobrança",
+     "Situação da mensalidade."
+    ],
+    [
+     "tre",
+     "passo",
+     "Treinos",
+     "Ficha de exercícios."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "gw"
+    ],
+    [
+     "cad",
+     "cob",
+     "tre"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "gw",
+     "GET /api/user/42 com o token."
+    ],
+    [
+     "gw",
+     "cad",
+     "Pede os dados do aluno 42."
+    ],
+    [
+     "gw",
+     "cob",
+     "Pede a situação da mensalidade."
+    ],
+    [
+     "gw",
+     "tre",
+     "Pede a ficha de treino."
+    ],
+    [
+     "gw",
+     "app",
+     "Devolve um JSON com as três respostas."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-bff": "é o gateway moldado para um tipo de tela, quando celular e web pedem respostas bem diferentes"
+ },
+ "erros": [
+  "Pôr regra de negócio no gateway e transformá-lo num monólito que todo time precisa mudar.",
+  "Confiar só no gateway e deixar os serviços aceitarem qualquer chamada vinda de dentro."
+ ],
+ "comecar": "Liste as rotas expostas e, para cada uma, quem pode chamar e quantas vezes por minuto. Comece o gateway só com essa conferência e o encaminhamento.",
+ "desafio": {
+  "pergunta": "Na academia, o serviço de treinos está fora do ar. A tela de perfil inteira deve falhar?",
+  "resposta": "Não precisa. O gateway pode esperar um tempo curto e devolver cadastro e cobrança, marcando que os treinos estão indisponíveis. O app tem de saber mostrar isso."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

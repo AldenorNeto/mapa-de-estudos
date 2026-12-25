@@ -5,14 +5,119 @@
  "ordem": 2,
  "lugar": "É a forma básica de intermediário: recebe um pedido e o repassa.",
  "patente": 4,
- "motivo": "É conceito de base para os outros intermediários, simples de aprender.",
- "frase": "Proxy é um intermediário que recebe a requisição e repassa para outro destino.",
+ "motivo": "É a base de reverse proxy, gateway e sidecar: entendido um, os outros são variações.",
+ "frase": "Proxy é um intermediário que recebe um pedido e o repassa a outro destino em nome de um dos lados.",
  "explicacao": [
-  "Proxy é um intermediário que fica no meio da comunicação e encaminha requisições em nome de outro. Os dois sentidos principais são o proxy de saída, que representa o cliente, e o reverse proxy, que representa o servidor.",
-  "Como intermediário, ele pode fazer roteamento, terminação TLS, cache e balanceamento, além de esconder a topologia interna. Nas arquiteturas modernas, a mesma ideia aparece como sidecar, junto de cada serviço.",
-  "Os mais conhecidos são NGINX, HAProxy e Envoy. A escolha entre eles depende de quanta lógica deve ficar no intermediário e de quanto precisa ficar visível ao cliente."
+  "A pergunta que separa os tipos é em nome de quem o intermediário age. O proxy de saída representa quem pede: o site externo vê o proxy, não o computador de leitura.",
+  "O reverse proxy representa quem responde: o visitante vê um endereço só e não sabe qual máquina atendeu. A tecnologia pode ser a mesma, e o que muda é a posição na rede.",
+  "Por estar no meio, o proxy pode encaminhar, guardar cópias, repartir carga e terminar a conexão cifrada (TLS). O sidecar leva a mesma ideia para o lado de cada serviço.",
+  "NGINX, HAProxy e Envoy são nomes conhecidos. Escolha conforme quanta lógica precisa ficar no intermediário e quanto o cliente precisa perceber."
  ],
- "exemplo": "Um Nginx recebe /api e encaminha a chamada para api.internal:3000.",
+ "exemplo": {
+  "cena": "A biblioteca põe intermediários nos dois sentidos e, mais tarde, ao lado de um serviço interno.",
+  "passos": [
+   "Os computadores passam a sair por um proxy, que recusa sites proibidos e guarda cópia do que se repete.",
+   "Na entrada, um reverse proxy recebe quem consulta o catálogo de casa e encaminha ao servidor interno.",
+   "O servidor do catálogo é trocado. Muda só a rota no reverse proxy, e o endereço público continua igual.",
+   "O catálogo passa a chamar o serviço de empréstimos. Um sidecar em cada um cifra essa conversa."
+  ]
+ },
+ "problema": "Uma biblioteca deixa os computadores de leitura irem direto à internet e expõe o servidor do catálogo ao mundo. Não há como bloquear um site nem como trocar o servidor sem mudar o endereço público.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Os dois sentidos na biblioteca",
+   "nos": [
+    [
+     "pc",
+     "pessoa",
+     "Leitor",
+     "Usa um computador da biblioteca."
+    ],
+    [
+     "vis",
+     "pessoa",
+     "Visitante",
+     "Consulta o catálogo de casa."
+    ],
+    [
+     "fwd",
+     "passo",
+     "Proxy de saída",
+     "Fala com a internet em nome do leitor."
+    ],
+    [
+     "rev",
+     "passo",
+     "Reverse proxy",
+     "Recebe os pedidos em nome do catálogo."
+    ],
+    [
+     "ext",
+     "passo",
+     "Site externo",
+     "Enxerga só o proxy de saída."
+    ],
+    [
+     "cat",
+     "passo",
+     "Catálogo",
+     "Servidor interno da biblioteca."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pc",
+     "vis"
+    ],
+    [
+     "fwd",
+     "rev"
+    ],
+    [
+     "ext",
+     "cat"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pc",
+     "fwd",
+     "Pede uma página da internet."
+    ],
+    [
+     "fwd",
+     "ext",
+     "Busca a página no lugar do leitor."
+    ],
+    [
+     "vis",
+     "rev",
+     "Procura um livro no endereço público."
+    ],
+    [
+     "rev",
+     "cat",
+     "Encaminha a busca ao servidor interno."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-rev": "é a porta de entrada: esconde os servidores e escolhe qual atende o visitante",
+  "w-fwd": "é o controle de saída: decide aonde as máquinas internas podem ir",
+  "w-side": "é o proxy ao lado de cada serviço, que cuida das chamadas entre eles"
+ },
+ "erros": [
+  "Achar que proxy sempre esconde o usuário. O de saída pode registrar tudo o que passa por ele.",
+  "Deixar um único proxy no caminho sem reserva. Se ele cai, tudo atrás fica inacessível."
+ ],
+ "comecar": "Desenhe quem chama quem e, em cada seta, diga em nome de quem o intermediário age. Comece pelo reverse proxy na frente do serviço exposto.",
+ "desafio": {
+  "pergunta": "A biblioteca quer impedir que os computadores de leitura abram sites de jogos. Vale mexer no reverse proxy do catálogo?",
+  "resposta": "Não. Esse pedido sai da rede, então a regra vai no proxy de saída. O reverse proxy só vê quem chega para usar o catálogo."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

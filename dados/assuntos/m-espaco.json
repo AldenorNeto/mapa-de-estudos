@@ -6,12 +6,86 @@
  "lugar": "São algoritmos que trabalham com posições e formas no espaço.",
  "patente": 2,
  "motivo": "Responde o que está perto e o que colide, dúvida de mapas e jogos.",
- "frase": "Algoritmos que respondem perguntas sobre posições e formas no espaço.",
+ "padrao": true,
+ "frase": "Geometria computacional reúne algoritmos que respondem perguntas sobre posições e formas, como quem está perto de quem.",
+ "problema": "Um jogo roda liso com 10 objetos e engasga com 100. Para saber quem bateu em quem, ele compara cada objeto com todos os outros, a cada quadro, mesmo os que estão do outro lado do mapa.",
+ "exemplo": {
+  "cena": "Há 100 objetos espalhados por igual no mapa, e o jogo mostra 60 quadros por segundo.",
+  "passos": [
+   "Testar todos os pares dá 100 × 99 / 2 = 4950 testes por quadro, ou 297 000 por segundo.",
+   "A equipe divide o mapa em 4 regiões, com 25 objetos cada, e compara só quem está na mesma região.",
+   "Cada região pede 25 × 24 / 2 = 300 testes. As quatro somam 1200 por quadro.",
+   "Sobra tratar a borda: quem encosta numa linha divisória precisa ser testado também com o lado vizinho."
+  ]
+ },
  "explicacao": [
-  "Geometria computacional reúne algoritmos que respondem perguntas sobre posições e formas, como quem está perto de quem ou o que um raio atinge. Muitos existem para evitar testar cada objeto contra todos os outros. Sem elas, um jogo com n objetos faz n * (n - 1) / 2 testes por quadro. Com uma divisão espacial, cada objeto só é comparado com os vizinhos próximos.",
-  "A quadtree divide o espaço, a BVH agrupa os objetos em caixas, e o ray casting testa raios."
+  "A ideia que se repete é descartar antes de calcular. Dois objetos distantes não podem colidir, então não vale gastar um teste com eles.",
+  "Para isso, organiza-se o espaço. A quadtree e o spatial hashing dividem a área em regiões ou células. A BVH faz diferente: agrupa os objetos em caixas, e uma caixa que não interessa elimina o grupo inteiro.",
+  "Outras respondem sobre a forma do conjunto. O ray casting diz o que um raio atinge primeiro, o Voronoi diz de qual ponto cada lugar está mais perto, e a envoltória convexa dá o contorno."
  ],
- "exemplo": "Com 100 objetos, testar todos os pares dá 4950 verificações por quadro.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Testes de colisão por quadro com 100 objetos",
+   "unidade": "",
+   "max": 4950,
+   "itens": [
+    [
+     "Todos contra todos",
+     4950
+    ],
+    [
+     "4 regiões de 25",
+     1200
+    ]
+   ],
+   "nota": "Contas: 100 × 99 / 2 = 4950 e 4 × 25 × 24 / 2 = 1200, sem os testes extras na borda."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Qual pergunta cada estrutura responde",
+   "colunas": [
+    [
+     "Quem está perto?",
+     [
+      "Quadtree",
+      "Spatial hashing",
+      "Voronoi e Delaunay"
+     ]
+    ],
+    [
+     "O que o raio atinge?",
+     [
+      "Ray casting faz o teste",
+      "BVH descarta caixas antes"
+     ]
+    ],
+    [
+     "Qual é o contorno?",
+     [
+      "Envoltória convexa"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "m-quad": "divide mais onde há mais objetos, quando eles se amontoam em alguns cantos",
+  "m-ray": "responde o que está no caminho numa direção, como a linha de visão no jogo",
+  "a-voro": "reparte o mapa pelo ponto mais próximo e liga os vizinhos em triângulos",
+  "a-hull": "resume um grupo de pontos pelo seu contorno, para um primeiro teste de forma",
+  "a-shash": "acha vizinhos com células de tamanho fixo, boas para muitos objetos parecidos",
+  "a-bvh": "agrupa objetos em caixas para o raio pular grupos inteiros da cena"
+ },
+ "erros": [
+  "Comparar só dentro da mesma região e perder a colisão de quem está na borda.",
+  "Montar uma árvore para meia dúzia de objetos, em que comparar todos os pares é mais simples e basta."
+ ],
+ "comecar": "Escreva a pergunta que o programa faz a cada quadro e conte quantos testes ela custa hoje. Antes de escrever a sua estrutura, veja o que o motor ou a biblioteca já oferece.",
+ "desafio": {
+  "pergunta": "Os 100 objetos agora se amontoam dentro de uma só das 4 regiões. Quantos testes por quadro sobram, e o que fazer?",
+  "resposta": "Voltam os 4950, porque todos estão na mesma região. É preciso dividir essa região de novo, como faz a quadtree, ou usar células menores."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -5,14 +5,104 @@
  "ordem": 1,
  "lugar": "É o intermediário mais próximo do usuário.",
  "patente": 3,
- "motivo": "É configurada no provedor e raramente exige estudo.",
- "frase": "Primeira linha de defesa, perto do usuário, que filtra ataques e serve cache.",
+ "motivo": "Quase tudo se configura no provedor; basta saber o que dá para resolver antes do servidor.",
+ "frase": "Borda é a camada de servidores perto do usuário que recebe o tráfego primeiro, entrega cópias guardadas e barra pedidos abusivos.",
  "explicacao": [
-  "Borda é a camada que recebe o tráfego perto do usuário, na rede de distribuição global. Ela faz cache de conteúdo estático e dinâmico, filtra ataques com WAF, mitiga DDoS com limite por IP e análise de comportamento, e pode rodar lógica leve, como validar um JWT, em Workers ou WASM.",
-  "A vantagem é latência menor e ataques barrados antes do backend. O risco é que a lógica na borda é limitada em tempo e estado, e regras rígidas demais podem bloquear tráfego legítimo, gerando falsos positivos.",
-  "Os dois subtemas dividem esse papel: a CDN cuida de entregar e replicar conteúdo, e o WAF cuida de filtrar requisições maliciosas antes de elas tocarem a aplicação."
+  "A borda fica numa rede espalhada pelo mundo, então o pedido anda menos antes da primeira resposta. O que ela resolve sozinha não chega ao seu servidor.",
+  "Ela cuida de duas tarefas diferentes. A CDN entrega cópias, o que alivia o pico da matéria. O WAF e o limite por IP filtram, o que segura o robô e parte dos ataques de negação de serviço (DDoS), que tentam derrubar o site pelo volume.",
+  "A borda também pode rodar código leve, por exemplo conferir a assinatura de um token JWT com Workers ou WebAssembly. Como tempo e memória ali são curtos, regra de negócio e dado que muda toda hora continuam na origem."
  ],
- "exemplo": "Uma regra de borda responde 403 para /api/login quando o threat score do cliente passa de 15.",
+ "exemplo": {
+  "cena": "O portal passa a receber o tráfego por uma borda, com cópia das matérias, filtro de ataques e limite de tentativas. Números inventados.",
+  "passos": [
+   "10.000 leitores pedem a mesma matéria. Cada nó da borda busca uma cópia na origem e responde os demais sozinho.",
+   "Um robô tenta entrar em /login. A borda deixa 5 tentativas por minuto de cada endereço IP e recusa as seguintes.",
+   "Um pedido traz um comando de banco no campo de busca. O WAF o recusa.",
+   "A origem recebe bem menos, como os logins dentro do limite e a matéria que ainda não estava guardada."
+  ]
+ },
+ "problema": "Um portal de notícias tem um só servidor. Uma matéria viraliza e, ao mesmo tempo, um robô testa milhares de senhas no login. O servidor fica ocupado com tudo, e os leitores veem erro.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que a borda resolve antes do portal",
+   "nos": [
+    [
+     "leitor",
+     "pessoa",
+     "Leitor",
+     "Quer ler a matéria."
+    ],
+    [
+     "robo",
+     "pessoa",
+     "Robô",
+     "Testa senhas em sequência."
+    ],
+    [
+     "borda",
+     "passo",
+     "Borda",
+     "Guarda cópias, filtra e limita, perto de quem pede."
+    ],
+    [
+     "origem",
+     "passo",
+     "Origem",
+     "O servidor do portal, que gera as matérias e confere o login."
+    ]
+   ],
+   "fileiras": [
+    [
+     "leitor",
+     "robo"
+    ],
+    [
+     "borda"
+    ],
+    [
+     "origem"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "leitor",
+     "borda",
+     "Pede a matéria que viralizou."
+    ],
+    [
+     "borda",
+     "origem",
+     "Busca a matéria uma vez, porque ainda não tem cópia."
+    ],
+    [
+     "borda",
+     "leitor",
+     "Entrega a cópia guardada."
+    ],
+    [
+     "robo",
+     "borda",
+     "Passa de 5 tentativas no minuto e é recusado.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-cdn": "guarda perto do leitor as cópias das matérias e das imagens, e tira o pico de cima da origem",
+  "w-waf": "lê o conteúdo de cada pedido e recusa os que têm padrão de ataque"
+ },
+ "erros": [
+  "Deixar a origem aceitar pedidos direto da internet. Quem descobre o endereço pula a borda.",
+  "Apertar tanto o limite que uma empresa inteira, saindo pelo mesmo IP, é bloqueada."
+ ],
+ "comecar": "Ponha na borda o cache dos arquivos fixos e um limite no login. Ligue o WAF só registrando, olhe o que ele recusaria e então passe a bloquear.",
+ "desafio": {
+  "pergunta": "O robô do portal passa a usar milhares de endereços IP e faz só 2 tentativas de senha por minuto em cada um. O que muda?",
+  "resposta": "O limite de 5 por IP não dispara. Limite também por conta atacada e use análise de comportamento na borda para reconhecer o robô. A origem continua conferindo a senha."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

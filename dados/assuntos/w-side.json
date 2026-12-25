@@ -5,14 +5,82 @@
  "ordem": 3,
  "lugar": "É um proxy que roda ao lado de cada serviço.",
  "patente": 3,
- "motivo": "É peça de service mesh, só em ambientes grandes.",
- "frase": "Proxy local que roda junto de cada serviço e cuida de rede, segurança e logs.",
+ "motivo": "Aparece em service mesh e ambientes com muitos serviços; num sistema pequeno, raramente compensa.",
+ "frase": "Sidecar é um proxy que roda colado a cada serviço e cuida de rede, segurança e registros no lugar dele.",
  "explicacao": [
-  "Sidecar é um proxy implantado junto do serviço, no mesmo pod ou container. O aplicativo fala com o sidecar, e o sidecar fala com a rede, o que deixa o código do serviço mais simples.",
-  "Ele implementa funções transversais como mTLS, retry, fallback e observabilidade, e é configurado por um control plane, como o Istio. Assim a mesma política vale para todos os serviços sem mudar cada um.",
-  "Quando muitos sidecars são coordenados, o conjunto recebe o nome de service mesh, que é tema de outro ramo. Em um pedido, o sidecar do chamador e o do chamado conversam por mTLS sem que a aplicação saiba."
+  "Ele é implantado junto do serviço, no mesmo pod, que é o grupo de containers que sobe junto. A aplicação fala com ele, e ele fala com a rede.",
+  "Assim, mTLS (conexão cifrada em que os dois lados provam quem são), repetição de chamada, plano B e medições saem do código do serviço.",
+  "Um painel de controle, como o do Istio, envia a mesma política a todos. O conjunto de sidecars coordenados forma um service mesh. O custo é mais um processo por serviço."
  ],
- "exemplo": "O serviço de pedidos chama o de estoque pelo sidecar, que cifra a conexão e registra logs sem o código saber.",
+ "exemplo": "O serviço de pagamentos chama o de notas fiscais. Os dois sidecars cifram o trecho entre eles e registram o tempo, sem mudança no código.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho da chamada com dois sidecars",
+   "nos": [
+    [
+     "pag",
+     "passo",
+     "Pagamentos",
+     "A aplicação que chama; não cifra nada sozinha."
+    ],
+    [
+     "nf",
+     "passo",
+     "Notas fiscais",
+     "A aplicação chamada."
+    ],
+    [
+     "sa",
+     "passo",
+     "Sidecar A",
+     "Roda junto de Pagamentos."
+    ],
+    [
+     "sb",
+     "passo",
+     "Sidecar B",
+     "Roda junto de Notas fiscais."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pag",
+     "nf"
+    ],
+    [
+     "sa",
+     "sb"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pag",
+     "sa",
+     "Pede a emissão da nota, dentro do mesmo pod."
+    ],
+    [
+     "sa",
+     "sb",
+     "Leva o pedido cifrado com mTLS pela rede."
+    ],
+    [
+     "sb",
+     "nf",
+     "Entrega o pedido à aplicação."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Repetir a chamada no sidecar e também no código, multiplicando as tentativas.",
+  "Achar que o sidecar não custa nada: cada um gasta memória, processador e um pouco de tempo."
+ ],
+ "desafio": {
+  "pergunta": "A emissão de nota às vezes demora, e o sidecar repete a chamada. Saíram duas notas do mesmo pagamento. O que fazer?",
+  "resposta": "Fazer a emissão reconhecer o número do pagamento e emitir uma vez só, ou desligar a repetição nessa rota. O sidecar não sabe se a primeira chamada já teve efeito."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

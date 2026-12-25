@@ -18,6 +18,29 @@
   "Achar que um tamanho de célula serve para qualquer objeto. Ele precisa combinar com o tamanho típico dos objetos."
  ],
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Partículas conferidas por busca, conforme a célula",
+   "unidade": "",
+   "max": 900,
+   "itens": [
+    [
+     "Célula de 1 metro",
+     9
+    ],
+    [
+     "Célula de 5 metros",
+     225
+    ],
+    [
+     "Célula de 10 metros",
+     900
+    ]
+   ],
+   "nota": "1 partícula por metro quadrado, em média. São 9 células: 9 × 1 = 9, 9 × 25 = 225 e 9 × 100 = 900."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "É uma conta de geometria: onde uma reta encontra um objeto.",
  "patente": 1,
  "motivo": "Descobre o que um raio atinge primeiro, como a mira de um jogo. O motor já oferece a função.",
- "frase": "Teste de raio que descobre o primeiro objeto atingido em uma direção.",
+ "padrao": true,
+ "frase": "Ray casting lança um raio de um ponto numa direção e descobre qual é o primeiro objeto que ele atinge.",
  "explicacao": [
-  "Ray casting lança um raio de um ponto em uma direção e verifica qual objeto ele atinge primeiro. É um teste de interseção entre reta e superfície. Serve para visão de inimigos, iluminação, tiros e detecção de obstáculos.",
-  "Ray marching é uma variante que avança o raio em passos, em vez de calcular a interseção de uma vez. Ele é usado quando a superfície é definida por uma função. Já a BVH organiza os objetos em caixas para acelerar esses testes, especialmente em ray tracing."
+  "O raio é uma semirreta. O programa calcula onde ela cruza cada objeto e fica com a menor distância. Serve para visão de inimigos, mira, iluminação e detecção de obstáculos.",
+  "Com muitos objetos, uma BVH, árvore de caixas, evita testar um por um. Já o ray marching é a variante que avança em passos, usada quando a superfície é definida por uma função."
  ],
- "exemplo": "Um inimigo lança um raio até o jogador; se a parede é atingida antes, ele não vê o jogador.",
+ "exemplo": "Um inimigo lança um raio até o jogador, a 10 metros. O raio cruza uma parede a 4 metros. Como 4 é menor que 10, o primeiro atingido é a parede, e o inimigo não vê o jogador.",
+ "erros": [
+  "Parar no primeiro objeto da lista. O que vale é o de menor distância.",
+  "Contar o próprio inimigo como obstáculo, porque o raio nasce dentro dele."
+ ],
+ "desafio": {
+  "pergunta": "Uma caixa baixa cobre o peito do jogador, mas a cabeça aparece. O inimigo lança um só raio, até o peito. O que mudar para ele ver o jogador?",
+  "resposta": "Lançar mais de um raio, por exemplo ao peito e à cabeça, e considerar o jogador visto se algum chegar. Cada raio a mais custa mais um teste."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

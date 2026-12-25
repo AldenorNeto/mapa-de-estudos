@@ -6,13 +6,94 @@
  "lugar": "Fica dentro de API Gateway porque é uma especialização do gateway, feita por cliente em vez de por serviço.",
  "patente": 3,
  "motivo": "Vale quando celular e web pedem dados bem diferentes. Se são parecidos, é só mais um serviço para manter.",
- "frase": "BFF é um gateway feito sob medida para cada cliente, como mobile, web ou parceiro.",
+ "frase": "BFF, ou Backend for Frontend, é um gateway feito sob medida para um tipo de cliente, como celular, web ou parceiro.",
  "explicacao": [
-  "BFF, ou Backend for Frontend, é um gateway dedicado a um tipo de cliente. Há um para o app mobile, outro para a web e outro para parceiros, cada um com a forma de resposta que aquele cliente precisa.",
-  "Isso evita que um endpoint genérico vire um emaranhado de parâmetros e permite agregar chamadas para reduzir round trips. Ele é uma especialização do gateway, com regras de composição feitas para cada frontend.",
-  "O trade-off é manter mais de um ponto de entrada. Vale a pena quando os clientes têm necessidades bem diferentes, e não quando são quase iguais."
+  "Cada cliente ganha o seu ponto de entrada, que chama os serviços e monta a resposta no formato daquela tela. Isso reduz as idas e voltas pela rede.",
+  "Sem ele, um endpoint genérico tende a acumular parâmetros para agradar a todos. O preço é manter mais de uma entrada. Vale quando os clientes pedem coisas bem diferentes."
  ],
- "exemplo": "O BFF do app recebe uma tela de perfil, chama três serviços e devolve uma só resposta montada para o celular.",
+ "exemplo": "Numa loja de livros, a página de um título no celular mostra preço, estoque e 3 avaliações. Na web, mostra também 20 avaliações e sugestões.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Uma entrada por tipo de tela",
+   "nos": [
+    [
+     "cel",
+     "pessoa",
+     "Celular",
+     "Tela pequena, rede instável."
+    ],
+    [
+     "web",
+     "pessoa",
+     "Web",
+     "Tela grande, mostra mais."
+    ],
+    [
+     "bm",
+     "passo",
+     "BFF celular",
+     "Devolve só o que o celular mostra."
+    ],
+    [
+     "bw",
+     "passo",
+     "BFF web",
+     "Devolve a página completa."
+    ],
+    [
+     "sv",
+     "passo",
+     "Serviços",
+     "Preço, estoque, avaliações e sugestões."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cel",
+     "web"
+    ],
+    [
+     "bm",
+     "bw"
+    ],
+    [
+     "sv"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cel",
+     "bm",
+     "Faz um pedido pela página do livro."
+    ],
+    [
+     "web",
+     "bw",
+     "Faz um pedido pela mesma página."
+    ],
+    [
+     "bm",
+     "sv",
+     "Busca preço, estoque e 3 avaliações."
+    ],
+    [
+     "bw",
+     "sv",
+     "Busca também 20 avaliações e sugestões."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Colocar regra de negócio no BFF e acabar com preços calculados de um jeito em cada tela.",
+  "Criar um BFF por tela quando os clientes pedem quase a mesma coisa."
+ ],
+ "desafio": {
+  "pergunta": "A loja cria um app para tablet que mostra exatamente o mesmo que a web. Criar um terceiro BFF?",
+  "resposta": "Não. O tablet pode usar o BFF da web. Separe só quando as necessidades dele ficarem diferentes."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

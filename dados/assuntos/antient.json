@@ -5,15 +5,84 @@
  "ordem": 1,
  "lugar": "É a parte da replicação que conserta as cópias que ficaram diferentes.",
  "patente": 4,
- "motivo": "Bom para entender réplicas. Quem faz é o próprio banco.",
- "frase": "Processo que reconcilia réplicas que divergiram.",
+ "motivo": "Explica como cópias atrasadas voltam a ficar iguais; o banco faz o trabalho, mas às vezes é você quem agenda.",
+ "frase": "Anti-entropia é o processo que compara de tempos em tempos as cópias de um dado e conserta as que ficaram diferentes.",
  "explicacao": [
-  "Anti-entropia é um processo deliberado de reconciliação periódica entre réplicas de um sistema distribuído. Em oposição à entropia, que é a tendência natural à desordem, ela restaura a consistência trocando dados entre nós em ciclos. Gossip e checksums periódicos são exemplos desse processo.",
-  "Sistemas como Cassandra e DynamoDB usam a troca de estado entre nós para detectar e corrigir inconsistências sem coordenação central. Como a troca é probabilística, a convergência acontece com o tempo, e não em um instante. A consequência é que leituras logo após uma escrita podem ver dados antigos, enquanto o processo ainda não alcançou todas as réplicas.",
-  "A entropia cruzada, usada em aprendizado de máquina, aparece como analogia para o desalinhamento entre réplicas, sem descrever um mecanismo."
+  "Cópias de um dado se afastam quando uma perde uma escrita. A anti-entropia é a reconciliação deliberada: procura as diferenças mesmo que ninguém leia o dado.",
+  "Comparar resumos evita mandar tudo pela rede. Bancos como o Cassandra organizam os resumos em árvore, chamada árvore de Merkle, para achar o trecho diferente descendo só pelos ramos que não batem.",
+  "Ela não é instantânea. Até o reparo passar, quem lê a cópia atrasada pode receber o endereço antigo. No Cassandra, o reparo pode ser disparado com o comando nodetool repair, já o gossip não compara os dados: espalha notícias, como quem está no ar."
  ],
- "exemplo": "Dois nós trocam estados por gossip, e os dados divergentes são copiados até os dois ficarem iguais, como acontece em Cassandra ou DynamoDB.",
- "valeConferir": "A anotação atribui a Eric Brewer, autor do CAP, a origem do conceito de anti-entropia, o que parece duvidoso.",
+ "exemplo": {
+  "cena": "As cópias A, B e C guardam 1.000.000 de cadastros, separados em 1.000 blocos de 1.000. Números inventados.",
+  "passos": [
+   "C fica fora do ar. Nesse intervalo, o endereço de um sócio muda em A e B.",
+   "C volta. Os nós trocam notícias por gossip e passam a saber que ela está de novo no ar.",
+   "No reparo agendado, A e C calculam um resumo (hash) de cada bloco e comparam os resumos.",
+   "Só 1 dos 1.000 resumos difere. A envia a C os 1.000 cadastros desse bloco, e C guarda a versão mais nova."
+  ]
+ },
+ "problema": "Um clube guarda o cadastro em três cópias. Uma ficou fora do ar e perdeu a mudança de um endereço. Ninguém consulta aquele sócio há meses, e a cópia segue errada sem que ninguém note.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Cadastros enviados para consertar uma cópia",
+   "itens": [
+    [
+     "Copiar tudo",
+     1000000
+    ],
+    [
+     "Só o bloco que difere",
+     1000
+    ]
+   ],
+   "unidade": " cadastros",
+   "max": 1000000,
+   "nota": "Números inventados: 1.000 blocos de 1.000 cadastros. Além do bloco, trafegam os resumos, que são pequenos."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Três jeitos de consertar a cópia atrasada",
+   "colunas": [
+    [
+     "Aviso guardado",
+     [
+      "outro nó guarda a escrita perdida",
+      "entrega quando a cópia volta",
+      "o aviso expira se ela demora"
+     ]
+    ],
+    [
+     "Conserto na leitura",
+     [
+      "acontece quando alguém lê",
+      "dado não lido continua errado"
+     ]
+    ],
+    [
+     "Anti-entropia",
+     [
+      "compara as cópias de tempos em tempos",
+      "alcança o dado que ninguém lê",
+      "gasta disco, processador e rede"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "d-gossip": "espalha entre os nós quem está vivo e em que estado está, sem central; o conserto do dado vem na comparação"
+ },
+ "erros": [
+  "Achar que gossip já iguala os dados. Ele espalha notícias, e o reparo compara e copia.",
+  "Nunca rodar o reparo num banco que depende dele. Um dado apagado pode reaparecer."
+ ],
+ "comecar": "Veja na documentação do seu banco o que ele conserta sozinho e o que precisa ser agendado. Depois marque o reparo para fora do pico e acompanhe se ele termina.",
+ "desafio": {
+  "pergunta": "No clube, C ficou fora por uma semana, mas o banco guarda avisos para ela por poucas horas. Basta esperar alguém consultar os sócios?",
+  "resposta": "Não. Os avisos não cobrem a semana toda, e o conserto na leitura só alcança o que for lido. Rode o reparo de anti-entropia em C."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [
