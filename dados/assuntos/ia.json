@@ -3,15 +3,101 @@
  "nome": "Inteligência artificial",
  "pai": "comp",
  "ordem": 15,
- "lugar": "É uma área da computação, e a maior das suas anotações.",
+ "lugar": "É uma área da computação: usa programas, dados e máquinas para tarefas em que é difícil escrever a regra à mão.",
  "patente": 9,
  "motivo": "É a área que está mudando a profissão. Não é 10 porque o peso maior está em avaliar e operar, dentro dela.",
- "frase": "Programas que fazem tarefas que pedem percepção, decisão ou linguagem.",
+ "frase": "Inteligência artificial é a área que cria programas para tarefas que pedem percepção, previsão, decisão ou linguagem.",
  "explicacao": [
-  "Inteligência artificial é a área que constrói programas capazes de reconhecer, decidir, prever ou conversar. Existem várias formas de fazer isso.",
-  "Nas suas anotações aparecem três: aprender com dados ou recompensas, evoluir populações de soluções e montar sistemas em volta de modelos de linguagem prontos."
+  "As três soluções são IA, mas a origem do acerto é diferente. A previsão acerta porque há exemplos do passado. A ordem dos fornos melhora porque dá para dar nota a cada tentativa. A leitura das mensagens funciona porque alguém já treinou um modelo com muito texto.",
+  "Isso vira a pergunta que escolhe o caminho: o que eu tenho em mãos? Exemplos com resposta levam ao aprendizado de máquina. Uma nota fácil de calcular permite a computação evolutiva. Texto livre leva a um modelo de linguagem pronto.",
+  "Nenhuma das três garante a resposta certa. Prever 240 pães é uma estimativa, e um feriado pode derrubá-la. Quem usa IA precisa medir o erro e decidir quanto dele aceita.",
+  "Por isso a regra exata vem primeiro. Se uma conta resolve, como no preço, ela é mais barata, explicável e não erra de um dia para o outro."
  ],
- "exemplo": "Um filtro de spam que melhora com os e-mails marcados pelo usuário.",
+ "exemplo": {
+  "cena": "A padaria separa o pedido em três problemas e percebe que cada um pede uma forma diferente de IA. Os números são inventados.",
+  "passos": [
+   "Quantos pães assar amanhã? Há dois anos de vendas anotadas. Um modelo aprende com elas e prevê 240 pães.",
+   "Em que ordem usar os dois fornos? Há muitas ordens possíveis e é fácil dar nota a cada uma. Um programa cria várias, combina as melhores e repete.",
+   "Como responder às encomendas por mensagem? O texto chega de qualquer jeito. Um modelo de linguagem pronto lê e preenche o pedido.",
+   "O preço do pão especial é o peso vezes o preço do quilo. Uma conta simples resolve, sem IA."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma padaria joga pão fora todo dia e pede um sistema com IA. Um fornecedor oferece um chat, porque é o que está em alta. O chat conversa bem, mas ninguém precisava de conversa. A pergunta era quantos pães assar amanhã.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que você tem em mãos?",
+   "passos": [
+    [
+     "decisao",
+     "Uma regra exata resolve?",
+     "se sim, use a regra e pare"
+    ],
+    [
+     "decisao",
+     "O problema é texto livre?",
+     "se sim, modelo de linguagem pronto"
+    ],
+    [
+     "decisao",
+     "Há exemplos com resposta?",
+     "se sim, aprendizado de máquina"
+    ],
+    [
+     "decisao",
+     "Dá para dar nota a cada tentativa?",
+     "se sim, computação evolutiva"
+    ],
+    [
+     "fim",
+     "Nada disso",
+     "junte dados antes de falar em IA"
+    ]
+   ],
+   "nota": "É um primeiro filtro. Os casos reais podem combinar caminhos."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "De onde vem o acerto na padaria",
+   "colunas": [
+    [
+     "Previsão de pães",
+     [
+      "aprende com dois anos de vendas"
+     ]
+    ],
+    [
+     "Ordem dos fornos",
+     [
+      "compara notas de muitas tentativas"
+     ]
+    ],
+    [
+     "Encomendas",
+     [
+      "usa um modelo já treinado com texto"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "neu": "o caminho de quem tem exemplos ou recompensas e quer que o programa ajuste a si mesmo",
+  "evo": "o caminho de quem sabe dar nota a uma solução, mas não sabe como construí-la",
+  "llm": "o caminho de quem parte de um modelo de linguagem pronto e monta o sistema em volta"
+ },
+ "erros": [
+  "Escolher a técnica pela moda, antes de escrever o problema.",
+  "Achar que IA é só chat. Previsão e busca também são.",
+  "Usar IA onde uma conta exata resolve.",
+  "Cobrar certeza de um sistema que entrega estimativa."
+ ],
+ "comecar": "Escreva o problema numa frase, sem a palavra IA. Depois liste o que você tem: regra, exemplos, uma nota ou texto livre. Só então escolha o caminho.",
+ "desafio": {
+  "pergunta": "A padaria abre uma segunda loja, em outro bairro, e quer saber quantos pães assar lá no primeiro dia. Dá para usar o mesmo modelo de previsão?",
+  "resposta": "Só como chute inicial. O modelo aprendeu com as vendas da primeira loja, e o bairro novo pode comprar diferente. Comece com uma quantidade cautelosa, anote as vendas de cada dia e ajuste o modelo quando houver exemplos da loja nova."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

@@ -3,12 +3,76 @@
  "nome": "O que estudo",
  "pai": null,
  "ordem": 1,
- "frase": "Tudo o que você anotou, do mais amplo ao mais específico.",
+ "frase": "Este mapa reúne o que vale a pena saber para decidir, conferir e responder pelo trabalho que a IA ajuda a fazer.",
  "explicacao": [
-  "Este mapa junta suas anotações em uma só hierarquia. Cada assunto fica dentro de outro maior quando é um tipo, uma parte ou um caso dele.",
-  "Quando dois assuntos só se relacionam, a ligação é lateral e aparece tracejada. Alguns ramos são bem maiores que outros porque você estudou mais aqueles temas."
+  "A IA escreveu o código nas duas vezes. O que mudou foi o que a pessoa sabia pedir e conferir. É esse conhecimento que o mapa organiza.",
+  "Um assunto fica dentro de outro quando é um tipo, uma parte ou um mecanismo dele. Quando dois só se relacionam, há uma ligação lateral, tracejada. Assim dá para descer num tema ou pular para um vizinho.",
+  "Cada assunto tem uma patente de 1 a 10, que diz o quanto ele pesa nas decisões. A patente alta marca o que causa dano caro ou é difícil de delegar. A baixa marca o que basta reconhecer e consultar quando precisar.",
+  "Então o mapa não é para ler em ordem. O melhor começo é um problema seu, e a patente ajuda a escolher onde parar para ir mais fundo."
  ],
- "exemplo": "Vulkan fica em Programação, dentro de Programação de GPU, e tem uma ligação lateral com a GPU, que é hardware.",
+ "exemplo": {
+  "cena": "A pessoa volta ao mapa para entender a cobrança dupla. Ela não lê tudo: segue um caminho a partir do erro.",
+  "passos": [
+   "Ela descobre que a resposta do banco demorou e o sistema tentou de novo. Isso está em Computação, dentro de Sistemas distribuídos.",
+   "Ali ela aprende que repetir um pedido precisa ser seguro, o que se chama idempotência.",
+   "Em Decisão e responsabilidade, vê que cobrança é difícil de desfazer e pede conferência antes de publicar.",
+   "Ela volta à IA com um pedido melhor: cada compra tem um número único, e o mesmo número nunca cobra duas vezes.",
+   "Antes de publicar, ela testa o caso que falhou: a mesma compra enviada duas vezes gera uma cobrança só."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma pessoa pede à IA uma função que cobra o cartão. O código roda, o teste passa e ela publica. Na semana seguinte, alguns clientes são cobrados duas vezes. O código estava bem escrito. Ela é que não sabia o que perguntar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como usar o mapa a partir de um erro",
+   "passos": [
+    [
+     "dado",
+     "Um problema seu",
+     "cliente cobrado duas vezes"
+    ],
+    [
+     "passo",
+     "Ache o assunto",
+     "o pedido foi repetido"
+    ],
+    [
+     "decisao",
+     "A patente é alta?",
+     "se sim, estude a fundo"
+    ],
+    [
+     "passo",
+     "Resolva o desafio",
+     "antes de ver a resposta"
+    ],
+    [
+     "fim",
+     "Peça e confira melhor",
+     "número único por compra"
+    ]
+   ],
+   "volta": "Cada erro novo mostra o próximo assunto."
+  }
+ ],
+ "partes": {
+  "mat": "a base que explica por que os modelos e os algoritmos funcionam",
+  "comp": "o maior ramo: máquinas, programas, dados, sistemas e IA",
+  "ing": "a língua da documentação, dos artigos e de muitas equipes",
+  "carr": "como mostrar o que você sabe em currículo e entrevista",
+  "dec": "como escolher sem resposta certa e responder pelo resultado"
+ },
+ "erros": [
+  "Tentar ler o mapa inteiro em ordem, em vez de partir de um problema.",
+  "Ler o desafio e a resposta juntos, sem tentar resolver.",
+  "Confiar no código da IA porque ele rodou uma vez."
+ ],
+ "comecar": "Pense no último erro que você demorou a entender. Procure o assunto dele no mapa, leia a página, resolva o desafio e siga uma ligação lateral.",
+ "desafio": {
+  "pergunta": "Agora a mesma pessoa pede à IA uma função que envia o recibo por e-mail. Se ela falhar, alguém recebe o recibo duas vezes. Ela deve estudar e conferir tanto quanto na cobrança?",
+  "resposta": "Não. Um recibo repetido incomoda, mas não tira dinheiro de ninguém. A ideia de repetir com segurança é a mesma, e ela já aprendeu. Basta um teste simples. O esforço de conferir acompanha o dano possível."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

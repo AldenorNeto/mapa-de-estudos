@@ -3,15 +3,109 @@
  "nome": "Computação",
  "pai": "raiz",
  "ordem": 2,
- "lugar": "É o outro grande campo das suas anotações. Usa a matemática como ferramenta, mas estuda outra coisa: máquinas, programas e sistemas.",
+ "lugar": "É um dos grandes campos do mapa. Usa a matemática como ferramenta, mas estuda outra coisa: máquinas, programas e sistemas.",
  "patente": 9,
  "motivo": "Reúne quase tudo o que sustenta o trabalho com IA. Só não chega a 10 por ser ampla demais para virar um alvo de estudo.",
- "frase": "Estudo de como máquinas e programas guardam, processam e trocam informação.",
+ "frase": "Computação é o estudo de como máquinas e programas guardam, processam e trocam informação.",
  "explicacao": [
-  "A computação vai do hardware, que executa instruções, até os sistemas que as pessoas usam. No meio ficam as áreas que tratam de sistemas operacionais, programação, algoritmos, redes, dados e engenharia de software.",
-  "Algumas áreas tratam de como as coisas funcionam, como hardware e redes. Outras são aplicações que juntam várias delas, como desenvolvimento web, jogos e inteligência artificial. Segurança aparece em todas."
+  "Um clique simples atravessou várias áreas da computação. Cada uma esconde a complexidade da que está embaixo: a tela não sabe como a rede entrega, e o servidor não sabe como o banco procura. Esse esconder se chama abstração.",
+  "A abstração deixa cada pessoa trabalhar numa camada só. O preço aparece quando algo falha, porque o sintoma surge longe da causa. A lentidão aparecia na tela, e a causa estava no banco.",
+  "Por isso há dois tipos de área aqui. Umas explicam como as coisas funcionam, como hardware, redes e algoritmos. Outras juntam várias delas para um fim, como web, jogos e inteligência artificial. Segurança e engenharia atravessam todas.",
+  "Ninguém domina tudo. O que ajuda a decidir é conhecer o papel de cada camada, saber medir onde o tempo ou o erro está e ir fundo só ali."
  ],
- "exemplo": "Abrir um site usa redes para buscar a página, um banco para achar os dados, criptografia para proteger o caminho e a GPU para desenhar a tela.",
+ "exemplo": {
+  "cena": "Uma pessoa mede o caminho inteiro de um clique na página do produto. A resposta leva 2.000 milissegundos. Os números são inventados.",
+  "passos": [
+   "A tela gasta 100 milissegundos para desenhar a página.",
+   "A ida e a volta pela rede gastam 150.",
+   "O código do servidor gasta 50.",
+   "O banco gasta 1.700, porque lê a tabela inteira para achar um produto. A soma fecha: 100 + 150 + 50 + 1.700 = 2.000.",
+   "Ela cria um índice, uma estrutura que leva direto ao produto. O banco passa a gastar 20 e o total cai para 320."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma loja virtual fica lenta. Quem cuida da tela diz que é o servidor, quem cuida do servidor diz que é o banco, e alguém sugere uma máquina maior. Cada um só enxerga a sua parte, e a loja paga por uma máquina que não resolve.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde foram os 2.000 milissegundos",
+   "unidade": " ms",
+   "max": 2000,
+   "itens": [
+    [
+     "Tela",
+     100
+    ],
+    [
+     "Rede",
+     150
+    ],
+    [
+     "Servidor",
+     50
+    ],
+    [
+     "Banco",
+     1700
+    ]
+   ],
+   "nota": "Números inventados. A soma é 100 + 150 + 50 + 1.700 = 2.000."
+  },
+  {
+   "tipo": "camadas",
+   "titulo": "O que se apoia em quê",
+   "camadas": [
+    [
+     "Aplicações",
+     "web, jogos, inteligência artificial"
+    ],
+    [
+     "Sistemas de apoio",
+     "bancos de dados e sistemas distribuídos"
+    ],
+    [
+     "Programas e redes",
+     "programação, algoritmos e protocolos"
+    ],
+    [
+     "Sistema operacional",
+     "divide a máquina entre os programas"
+    ],
+    [
+     "Hardware",
+     "executa as instruções"
+    ]
+   ],
+   "nota": "Desenho simplificado. Segurança e engenharia de software atravessam todas as camadas."
+  }
+ ],
+ "partes": {
+  "hw": "a base física que executa tudo e impõe os limites de velocidade e memória",
+  "so": "divide a máquina entre os programas e os isola uns dos outros",
+  "prog": "a forma de dizer à máquina o que fazer e de usar bem os seus recursos",
+  "alg": "o jeito de resolver, e quanto ele custa quando os dados crescem",
+  "graf": "transforma a descrição de uma cena na imagem que aparece na tela",
+  "m-jogos": "junta gráficos, regras e personagens para rodar em tempo real",
+  "redes": "leva os dados de uma máquina a outra e diz o que fazer quando se perdem",
+  "dist": "faz várias máquinas trabalharem como uma, mesmo quando alguma falha",
+  "dados": "guarda a informação e a mantém correta com muita gente usando",
+  "arq": "decide como o sistema se divide e quais qualidades ele garante",
+  "eng": "organiza o trabalho de construir e manter software em equipe",
+  "w-infra": "cuida de onde o software roda e de como continua no ar",
+  "web": "junta tela e servidor em sistemas usados pelo navegador",
+  "seg": "protege todas as outras áreas contra abuso e falha",
+  "ia": "resolve tarefas em que é difícil escrever a regra à mão"
+ },
+ "erros": [
+  "Consertar a camada onde o problema aparece, sem medir onde ele nasce.",
+  "Comprar máquina maior antes de saber o que está lento.",
+  "Tentar estudar todas as áreas com a mesma profundidade."
+ ],
+ "comecar": "Pegue uma ação de um sistema que você usa e escreva por onde ela passa, da tela ao banco. A camada que você não souber explicar é a próxima a estudar.",
+ "desafio": {
+  "pergunta": "Depois do índice, a página leva 320 milissegundos: tela 100, rede 150, servidor 50 e banco 20. Alguém propõe uma máquina duas vezes mais rápida para o banco. Vale a pena?",
+  "resposta": "Não para esta página. Mesmo que o banco caia de 20 para 10, o total vai de 320 para 310. A maior parte agora é a rede, com 150. Se ainda for preciso acelerar, o caminho é guardar a página mais perto de quem usa ou mandar menos dados."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
