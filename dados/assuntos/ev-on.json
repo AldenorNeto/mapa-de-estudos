@@ -6,11 +6,104 @@
  "lugar": "É um momento de avaliação, com o sistema no ar.",
  "patente": 7,
  "motivo": "O uso real mostra o que o conjunto fixo não previu.",
- "frase": "Avaliação online mede o agente enquanto pessoas o usam.",
+ "padrao": true,
+ "frase": "Avaliação online mede o agente enquanto pessoas de verdade o usam, por sinais do uso e revisão de conversas.",
+ "problema": "O assistente de um site de passagens de ônibus passou na prova antes de publicar. No ar, muita gente repete a pergunta e desiste. Como ninguém mede o uso, a equipe só descobre por reclamação.",
  "explicacao": [
-  "Usa sinais como tarefa concluída, pedido refeito, correção manual e reclamação, além de juízes rodando sobre uma parte das conversas."
+  "Online, a matéria-prima é o que as pessoas fazem: tarefa concluída, pedido refeito, correção manual e reclamação. Juízes podem avaliar parte das conversas.",
+  "O sinal diz que algo mudou, mas não diz por quê. Para achar a causa, é preciso abrir os registros, e uma amostra bem escolhida torna isso possível.",
+  "Com a causa em mãos, comparar a correção com a versão atual em grupos sorteados mostra se ela ajudou de fato, sem confundir com um feriado ou uma promoção.",
+  "O preço é que o erro já chegou a alguém. Vale liberar aos poucos e ter um jeito rápido de voltar atrás."
  ],
- "exemplo": "Muitos usuários reescrevendo o pedido logo em seguida indica resposta ruim.",
+ "exemplo": {
+  "cena": "O assistente tem 5.000 conversas por semana. Em 400 delas, 8%, a pessoa reescreve o pedido logo em seguida. Depois de uma mudança, são 900, ou 18%. Números inventados.",
+  "passos": [
+   "O painel mostra a subida do pedido refeito, um sinal de resposta ruim que ninguém precisou escrever para a prova.",
+   "A equipe sorteia conversas com pedido refeito e lê os registros. O assistente erra o dia em viagens logo depois da meia-noite.",
+   "Ela corrige e testa: metade dos usuários, por sorteio, recebe a correção, e a outra metade continua como estava.",
+   "No grupo corrigido o pedido refeito volta a 8%, e no outro segue em 18%. A correção vai para todos.",
+   "A pergunta sobre viagem de madrugada entra na prova usada antes de publicar."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como o uso vira correção",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Cliente",
+     "Pergunta sobre passagens e reescreve quando a resposta não serve."
+    ],
+    [
+     "agente",
+     "passo",
+     "Assistente",
+     "Responde e é a parte que a equipe corrige."
+    ],
+    [
+     "equipe",
+     "pessoa",
+     "Equipe",
+     "Acompanha os sinais, lê conversas e corrige."
+    ],
+    [
+     "registro",
+     "dado",
+     "Registros",
+     "Guardam cada conversa e o que a pessoa fez depois."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa",
+     "agente"
+    ],
+    [
+     "equipe",
+     "registro"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "agente",
+     "Pergunta por um ônibus depois da meia-noite."
+    ],
+    [
+     "agente",
+     "registro",
+     "Grava a resposta e o pedido refeito.",
+     "dado"
+    ],
+    [
+     "registro",
+     "equipe",
+     "Mostra o pedido refeito em 18% das conversas.",
+     "dado"
+    ],
+    [
+     "equipe",
+     "agente",
+     "Corrige o erro de data e libera para um grupo."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "ev-ab": "compara a versão atual com a mudança em grupos sorteados, para decidir se ela vai para todos",
+  "ev-amostra": "escolhe quais conversas ler, para achar a causa sem revisar todas"
+ },
+ "erros": [
+  "Tratar silêncio como satisfação: quem desiste muitas vezes não reclama.",
+  "Trocar o prompt no escuro depois de um sinal, sem ler as conversas."
+ ],
+ "comecar": "Grave os registros das conversas, escondendo dados pessoais. Escolha um ou dois sinais, como pedido refeito, e anote o valor de hoje para comparar.",
+ "desafio": {
+  "pergunta": "O pedido refeito do assistente cai de 8% para 4%, mas as compras de passagem caem junto. Você comemora?",
+  "resposta": "Ainda não. As pessoas podem estar desistindo antes de reescrever. Leia conversas sem compra e olhe o pedido refeito junto com a tarefa concluída."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

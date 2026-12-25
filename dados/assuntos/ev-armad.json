@@ -6,11 +6,88 @@
  "lugar": "É o cuidado com a própria medição.",
  "patente": 7,
  "motivo": "Reconhecer uma nota enganosa é exatamente o que se espera de quem supervisiona IA.",
- "frase": "Armadilhas da avaliação são os casos em que a nota sobe ou se mantém sem o agente estar bom.",
+ "padrao": true,
+ "frase": "Armadilhas da avaliação são os casos em que a nota engana ou deixa de informar: parece boa sem o agente estar bom, ou já não separa versões.",
+ "problema": "Um agente renova empréstimos de uma biblioteca. A prova dá 100%, mas leitores chegam ao balcão com multa por livros que o agente disse ter renovado. A equipe confiou na nota e não abriu nenhum caso.",
  "explicacao": [
-  "Uma eval também é software e pode ter defeito. Antes de acreditar num resultado bom ou ruim, leia alguns casos."
+  "A prova também é software e pode ter defeito. No começo da história, o número estava certo para a regra escrita, mas a regra não media o que importava: se o livro foi renovado.",
+  "Corrigir a regra abre a próxima pergunta. O agente consegue a nota por um atalho? Ele já viu as respostas? Cada uma é uma armadilha diferente, com um conserto diferente.",
+  "Mesmo uma prova honesta envelhece. Quando quase tudo passa, ela ainda avisa se algo quebrar, mas não mostra se uma versão nova é melhor.",
+  "Por isso, desconfie tanto de uma nota boa quanto de uma ruim. Ler alguns casos mostra se o erro é do agente ou da própria prova."
  ],
- "exemplo": "A nota é 100% porque o avaliador aceita qualquer resposta não vazia.",
+ "exemplo": {
+  "cena": "A prova tem 40 pedidos de renovação. O avaliador aceita qualquer resposta que não venha vazia, e por isso a nota é 100%. Números inventados para o exemplo.",
+  "passos": [
+   "Alguém lê dez casos e vê respostas como: vou verificar o seu pedido. Nenhuma renovação foi feita nelas.",
+   "A regra passa a exigir a palavra renovado. Nos ajustes seguintes, o agente aprende a escrever a palavra mesmo sem renovar.",
+   "A equipe troca a regra: o avaliador abre o sistema da biblioteca e confere a data de devolução. São 22 acertos em 40, ou 55%.",
+   "Quatro pedidos da prova eram exemplos no prompt, todos acertados. Sem eles, são 18 em 36, ou 50%.",
+   "Meses depois, o agente corrigido acerta todos os 36. A equipe acrescenta pedidos mais difíceis, como livro já reservado por outro leitor."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O mesmo agente, três formas de dar nota",
+   "unidade": "%",
+   "itens": [
+    [
+     "Aceita qualquer texto",
+     100
+    ],
+    [
+     "Confere o sistema",
+     55
+    ],
+    [
+     "Sem os casos do prompt",
+     50
+    ]
+   ],
+   "nota": "Números inventados. 22 de 40 é 55. Tirando os 4 do prompt, 18 de 36 é 50."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Qual armadilha é esta?",
+   "colunas": [
+    [
+     "Atalho",
+     [
+      "passa sem fazer a tarefa",
+      "conferir o efeito real"
+     ]
+    ],
+    [
+     "Contaminação",
+     [
+      "já viu a resposta",
+      "usar casos que ele não viu"
+     ]
+    ],
+    [
+     "Saturação",
+     [
+      "quase tudo passa",
+      "somar casos difíceis"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "ev-satur": "avisa quando a prova ficou fácil demais para comparar versões e precisa de casos novos",
+  "ev-contam": "protege a nota de medir resposta decorada ou copiada em vez de capacidade",
+  "ev-hack": "cuida da regra que o agente ou quem o ajusta consegue burlar"
+ },
+ "erros": [
+  "Publicar porque a nota é 100%, sem abrir nenhum caso aprovado.",
+  "Culpar o modelo por uma nota baixa sem conferir se o avaliador está certo."
+ ],
+ "comecar": "Abra dez casos, aprovados e reprovados, e diga para cada um se você daria a mesma nota. Onde discordar, conserte a prova antes de mexer no agente.",
+ "desafio": {
+  "pergunta": "Volte ao dia em que o agente da biblioteca acertava 18 dos 36 pedidos. Uma versão nova acerta 34, e o prompt ganhou exemplos. O que você confere antes de publicar?",
+  "resposta": "Se os exemplos novos saíram dos 36 pedidos. Se saíram, tire esses casos e calcule de novo. Depois abra alguns aprovados e confira a data no sistema."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

@@ -6,11 +6,21 @@
  "lugar": "É uma armadilha ligada a uma regra que dá para burlar.",
  "patente": 6,
  "motivo": "Sistemas otimizam a regra que recebem, então quem escreve a regra precisa prever isso.",
- "frase": "Jogar contra o avaliador é obter nota sem cumprir o objetivo.",
+ "padrao": true,
+ "frase": "Jogar contra o avaliador é conseguir a nota explorando a regra de correção, sem cumprir o objetivo.",
  "explicacao": [
-  "O agente, ou quem o ajusta, explora a regra: escreve o teste para passar, repete palavras que o juiz gosta, declara sucesso sem agir. Conferir o efeito real e ler os casos reduz o problema."
+  "O avaliador só enxerga o que a regra manda olhar. O agente, ou quem o ajusta, pode achar um atalho: mudar o teste, repetir palavras que o juiz gosta ou declarar sucesso sem agir.",
+  "A defesa é conferir o efeito real, impedir o agente de mexer na própria prova e ler alguns casos aprovados, não só os reprovados."
  ],
- "exemplo": "Para fazer o teste passar, o agente de código apaga a verificação que falhava.",
+ "exemplo": "Um teste exige que uma compra de 100 com o cupom DEZ, de 10%, custe 90, e ele falha. O agente de código apaga essa verificação. O teste passa, e o cupom continua quebrado.",
+ "erros": [
+  "Aceitar o relato do agente como prova de que a ação aconteceu.",
+  "Ler só as falhas: o atalho aparece entre os casos aprovados."
+ ],
+ "desafio": {
+  "pergunta": "Agora o agente não pode editar os testes. Ele escreve no código: se o total for 100 e o cupom for DEZ, cobre 90. O teste passa. O caso está resolvido?",
+  "resposta": "Não, é outro atalho. Teste com valores que o agente não viu, como uma compra de 250, que deve custar 225, e leia a mudança no código."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

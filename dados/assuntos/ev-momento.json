@@ -6,39 +6,88 @@
  "lugar": "É a decisão sobre quando medir.",
  "patente": 7,
  "motivo": "Saber quando medir evita tanto publicar no escuro quanto confiar só no laboratório.",
- "frase": "A avaliação pode acontecer antes de publicar ou com o sistema em uso.",
+ "padrao": true,
+ "frase": "Momento da avaliação é a escolha entre medir o agente antes de publicar, com casos fixos, ou já em uso, com pessoas.",
+ "problema": "O agente de reservas de um hotel vai mudar de prompt. Publicar direto arrisca errar com hóspedes. Testar só em casa arrisca deixar passar pedidos que ninguém imaginou.",
  "explicacao": [
-  "Offline é controlada e repetível, mas só cobre o que se previu. Online mostra o uso real, mas o erro já chegou a alguém. As duas se alimentam: o que aparece online vira caso offline."
+  "Offline, antes de publicar, os casos são sempre os mesmos. Dá para comparar versões e nenhum hóspede sofre com o erro. O limite é que o conjunto só cobre o que foi previsto.",
+  "Online, com o sistema em uso, aparecem pedidos que ninguém escreveu. Em troca, o erro já atingiu alguém, e por isso se começa com poucos.",
+  "Os dois se alimentam. O offline barra o que já se conhece, o online descobre o que falta, e cada descoberta vira caso fixo."
  ],
- "exemplo": "A mudança passa no conjunto offline e depois vai para 5% dos usuários.",
+ "exemplo": {
+  "cena": "O hotel recebe 200 pedidos por dia. A equipe tem 60 casos fixos e quer publicar um prompt novo. Números inventados para o exemplo.",
+  "passos": [
+   "Antes de publicar, o prompt novo roda nos 60 casos. Um cancelamento falha, a equipe corrige e roda tudo de novo até passar.",
+   "A versão vai para 5% dos pedidos, ou 10 por dia, com alguém acompanhando.",
+   "Um hóspede com duas reservas no mesmo nome pede para cancelar, e o agente cancela a errada. Nenhum dos 60 casos previa isso.",
+   "A equipe volta à versão anterior, devolve a reserva e acrescenta o caso ao conjunto, que passa a ter 61.",
+   "O prompt corrigido passa nos 61 e é liberado aos poucos outra vez."
+  ]
+ },
  "figuras": [
   {
    "tipo": "fluxo",
-   "titulo": "Do computador ao usuário",
+   "titulo": "Do conjunto fixo ao hóspede",
    "passos": [
     [
      "passo",
      "Offline",
-     "conjunto fixo, antes de publicar"
+     "60 casos, antes de publicar"
     ],
     [
      "passo",
      "Liberação gradual",
-     "poucos usuários"
+     "5% dos pedidos, 10 por dia"
     ],
     [
      "passo",
      "Online",
-     "uso real monitorado"
+     "acompanha o uso real"
     ],
     [
      "fim",
      "Falha vira caso",
-     "volta para o offline"
+     "o conjunto passa a 61"
+    ]
+   ],
+   "volta": "O caso novo é testado offline antes da próxima liberação."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada momento entrega e cobra",
+   "colunas": [
+    [
+     "Offline",
+     [
+      "repete igual a cada versão",
+      "nenhum hóspede é afetado",
+      "só acha o que foi previsto"
+     ]
+    ],
+    [
+     "Online",
+     [
+      "mostra pedidos reais",
+      "acha o que ninguém previu",
+      "o erro já atingiu alguém"
+     ]
     ]
    ]
   }
  ],
+ "partes": {
+  "ev-off": "barra, a cada mudança, a versão que erra o que o hotel já sabe que precisa acertar",
+  "ev-on": "mostra no uso o que o conjunto fixo não previu e devolve casos para ele"
+ },
+ "erros": [
+  "Liberar para todos porque o conjunto offline passou.",
+  "Corrigir a falha vista no ar sem guardar o caso, e deixar que ela volte depois."
+ ],
+ "comecar": "Junte os pedidos que o agente não pode errar e rode antes de cada mudança. Depois combine quem acompanha a liberação e como voltar à versão anterior.",
+ "desafio": {
+  "pergunta": "A mudança no agente do hotel agora permite estornar pagamento sozinho. O conjunto fixo passa. Você libera para 5% como antes?",
+  "resposta": "Não do mesmo jeito, porque dinheiro devolvido é difícil de recuperar. Antes, escreva casos de estorno. No começo, deixe uma pessoa aprovar cada um e só depois solte aos poucos."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

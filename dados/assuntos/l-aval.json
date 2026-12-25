@@ -6,12 +6,95 @@
  "lugar": "Fica dentro de RAG porque a avaliação mede as partes do pipeline descritas em preparo, recuperação e reranking.",
  "patente": 7,
  "motivo": "Separa erro de busca de erro de geração. Sem isso, melhorar o RAG é adivinhação.",
- "frase": "Avaliar o RAG exige medir separadamente a recuperação e a geração, com métricas próprias.",
+ "padrao": true,
+ "frase": "Avaliar um RAG é medir em separado a busca dos trechos e a resposta que o modelo escreve a partir deles.",
+ "problema": "Um assistente responde dúvidas sobre o manual de uma máquina de café e erra muito. A equipe testa cinco perguntas na mão e troca o modelo duas vezes. Nada muda, porque ninguém sabe qual parte falha.",
  "explicacao": [
-  "Avaliar um RAG é diferente de avaliar um LLM comum, porque há componentes que podem falhar de forma independente. Um retrieval ruim leva a contexto errado e resposta errada; um retrieval bom pode ser ignorado pelo LLM ou ser alucinado por ele. Sem métricas separadas, não se sabe onde o sistema está quebrando.",
-  "O ciclo sugerido começa com um baseline do retriever puro, mede o ganho de um reranker genérico, coleta dados do domínio, faz fine-tuning com hard negatives, mede de novo e analisa os erros. Para medir, usam-se métricas de ranking, como MRR e NDCG, e métricas de ponta a ponta, como as do RAGAS. Testar com cinco perguntas manuais é insuficiente."
+  "Um RAG tem duas partes que falham sozinhas. A busca pode não trazer o trecho, e o modelo pode receber o trecho certo e ignorá-lo ou inventar. Uma nota única esconde qual foi.",
+  "Na busca, métricas de ranking como MRR e NDCG dizem em que posição os trechos certos aparecem. Na resposta e de ponta a ponta, o RAGAS dá notas como fidelidade ao contexto.",
+  "Medir cada passo mostra o ganho de cada mudança. Se o reranker genérico não basta, pode-se treinar o modelo de busca com exemplos do assunto, inclusive trechos parecidos mas errados.",
+  "Depois de cada ajuste, meça de novo com as mesmas perguntas e leia os erros que sobraram."
  ],
- "exemplo": "Antes de trocar o modelo, mede-se o MRR da busca; se o MRR já está baixo, o problema está no retrieval e não no LLM.",
+ "exemplo": {
+  "cena": "A equipe monta 50 perguntas reais e marca, para cada uma, o trecho do manual que a responde. Números inventados para o exemplo.",
+  "passos": [
+   "Primeiro mede só a busca, do jeito que está. Esse é o ponto de partida. O trecho certo aparece entre os 5 primeiros em 30 perguntas, ou 60%.",
+   "Depois confere as respostas. Com o trecho, saem 27 certas e 3 erradas. Sem ele, 18 erradas e 2 certas por sorte ou memória do modelo.",
+   "Como 18 dos 21 erros não tinham o trecho, ela mexe na busca e deixa o modelo como está.",
+   "Ela acrescenta um reranker, que reordena mais candidatos e põe os melhores no topo. O trecho certo chega aos 5 primeiros em 42, ou 84%.",
+   "Ela lê as 8 perguntas em que o trecho ainda não vem, para decidir o próximo ajuste."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Onde está a falha nas 50 perguntas",
+   "linhas": [
+    "O trecho veio",
+    "Não veio"
+   ],
+   "colunas": [
+    "Resposta certa",
+    "Resposta errada"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "27 casos",
+      "busca e modelo acertaram"
+     ],
+     [
+      "erro",
+      "3 casos",
+      "falha na geração"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "2 casos",
+      "acerto sem base no manual"
+     ],
+     [
+      "erro",
+      "18 casos",
+      "falha na busca"
+     ]
+    ]
+   ],
+   "nota": "Números inventados. 27 + 3 + 2 + 18 = 50."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Trecho certo entre os 5 primeiros",
+   "unidade": "%",
+   "itens": [
+    [
+     "Só a busca",
+     60
+    ],
+    [
+     "Com reranker",
+     84
+    ]
+   ],
+   "nota": "Números inventados. 30 de 50 é 60 e 42 de 50 é 84."
+  }
+ ],
+ "partes": {
+  "l-rank": "dão nota à busca pela posição dos trechos certos, sem depender da resposta escrita",
+  "l-ragas": "dá notas separadas para contexto e resposta, que apontam qual lado consertar"
+ },
+ "erros": [
+  "Julgar o sistema com cinco perguntas feitas na mão.",
+  "Trocar o modelo quando o trecho certo nem chega até ele."
+ ],
+ "comecar": "Junte perguntas reais, marque o trecho que responde cada uma e meça quantas vezes a busca o traz. Faça isso antes de mexer em qualquer parte.",
+ "desafio": {
+  "pergunta": "Em outra versão do assistente do manual, o trecho certo vem em 48 das 50 perguntas, mas 14 dessas 48 respostas saem erradas. Você melhora a busca ou a geração?",
+  "resposta": "A geração. A busca já entrega o trecho em 96% dos casos, e 14 erros aconteceram com ele na mão. Leia esses 14 e ajuste a instrução ou o modelo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

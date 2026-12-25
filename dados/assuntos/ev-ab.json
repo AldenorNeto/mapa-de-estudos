@@ -5,12 +5,22 @@
  "ordem": 1,
  "lugar": "É uma técnica de avaliação online, por comparação entre grupos.",
  "patente": 4,
- "motivo": "É técnica conhecida de produto, útil quando há muito volume.",
- "frase": "Teste A/B entrega duas versões a grupos diferentes e compara o resultado.",
+ "motivo": "Só convence com muito volume e sorteio justo, por isso serve a quem já tem bastante uso.",
+ "padrao": true,
+ "frase": "Teste A/B entrega duas versões do agente a grupos sorteados de usuários, ao mesmo tempo, e compara o resultado.",
  "explicacao": [
-  "Responde se a mudança melhora o que importa no uso real. Precisa de volume e de sorteio justo, e a métrica deve ser escolhida antes."
+  "Como os grupos são sorteados e rodam no mesmo período, a diferença entre eles tende a vir da versão, e não do dia ou do tipo de cliente.",
+  "Antes de começar, escolha a medida que decide, quanto tempo o teste dura e quantos usuários precisa. Sorteie por usuário, para ninguém alternar entre as versões."
  ],
- "exemplo": "Metade dos usuários usa o prompt novo por duas semanas.",
+ "exemplo": "O suporte de um serviço de assinatura testa um prompt novo por duas semanas. Resolveram sem atendente 600 de 1.000 usuários no antigo, 60%, e 660 de 1.000 no novo, 66%.",
+ "erros": [
+  "Escolher a medida depois de ver os números, pegando a que favorece a versão preferida.",
+  "Parar no primeiro dia em que a versão nova aparece na frente."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo teste só alcança 50 usuários por versão. O antigo resolve 30 e o novo, 33. Você troca o prompt?",
+  "resposta": "Ainda não por esse teste. São só 3 usuários de diferença, o que o acaso explica. Junte mais usuários ou decida por outra evidência, como a leitura das conversas."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

@@ -5,12 +5,44 @@
  "ordem": 1,
  "lugar": "É uma armadilha ligada a casos fáceis demais.",
  "patente": 5,
- "motivo": "É um problema de manutenção, fácil de resolver quando percebido.",
- "frase": "Saturação é quando o agente acerta quase tudo e a eval deixa de mostrar diferença.",
+ "motivo": "Uma prova em que quase tudo passa continua verde e já não ajuda a escolher entre duas versões.",
+ "padrao": true,
+ "frase": "Saturação é quando o agente acerta quase tudo na prova e a nota deixa de mostrar a diferença entre versões.",
  "explicacao": [
-  "Com 98%, duas versões muito diferentes parecem iguais. É hora de acrescentar casos difíceis."
+  "Perto do teto sobra pouco espaço para subir. Uma versão muito melhor no uso real quase não muda a nota, porque os casos que separam as duas não estão na prova.",
+  "A saída é acrescentar casos difíceis, tirados de falhas reais. Os fáceis podem continuar, para avisar se algo que funcionava quebrar."
  ],
- "exemplo": "O modelo novo é claramente melhor no uso, mas a eval mudou 1 ponto.",
+ "exemplo": "Um agente que marca consultas faz 48 de 50 na versão antiga, ou 96%, e 49 de 50 na nova, ou 98%. Com 20 casos de remarcação complicada, a antiga acerta 8 e a nova, 17.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "A mesma troca de versão em duas provas",
+   "unidade": "%",
+   "itens": [
+    [
+     "Antiga, casos fáceis",
+     96
+    ],
+    [
+     "Nova, casos fáceis",
+     98
+    ],
+    [
+     "Antiga, casos difíceis",
+     40
+    ],
+    [
+     "Nova, casos difíceis",
+     85
+    ]
+   ],
+   "nota": "Números inventados. 48 de 50 é 96, 49 de 50 é 98, 8 de 20 é 40 e 17 de 20 é 85."
+  }
+ ],
+ "desafio": {
+  "pergunta": "A equipe quer somar mais 50 pedidos simples à prova de consultas para ela ficar mais confiável. Isso resolve a saturação?",
+  "resposta": "Não. Pedidos que as duas versões já acertam não separam uma da outra. Melhor somar menos casos, mas difíceis, como as remarcações que falharam no uso."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

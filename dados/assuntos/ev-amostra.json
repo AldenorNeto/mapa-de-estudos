@@ -6,11 +6,18 @@
  "lugar": "É uma técnica de avaliação online, por amostra dos registros.",
  "patente": 6,
  "motivo": "Dá visão do uso real sem revisar tudo.",
- "frase": "Amostragem de traces é revisar uma parte das execuções reais registradas.",
+ "padrao": true,
+ "frase": "Amostragem de traces é revisar só uma parte das execuções reais registradas, escolhida para revelar os problemas.",
  "explicacao": [
-  "Um trace guarda cada passo da execução. Sorteia-se uma fração, e juízes ou pessoas avaliam. Casos com erro, demora ou reclamação merecem peso maior."
+  "Um trace é o registro de cada passo de uma execução. Ler todos custa caro, então pessoas ou juízes avaliam uma parte.",
+  "Sorteie uma fração, para saber como vai o uso comum. Some os casos com erro, demora ou reclamação, para achar falhas. Guarde de qual grupo veio cada um.",
+  "Traces podem conter dados pessoais: esconda o que a revisão não precisa ver."
  ],
- "exemplo": "2% das conversas, mais todas as que terminaram em erro.",
+ "exemplo": "Numa semana há 10.000 conversas, 150 com erro. A equipe revisa as 150 e sorteia 2% das outras 9.850, ou 197. São 347 para ler.",
+ "desafio": {
+  "pergunta": "Há resposta ruim em 90 das 150 com erro e em 10 das 197 sorteadas. São 100 em 347, ou 29%. Dá para dizer que 29% das conversas da semana foram ruins?",
+  "resposta": "Não, os casos com erro pesam demais na amostra. Os 10 em 197 indicam cerca de 500 nas 9.850. Com os 90, são cerca de 590 em 10.000, perto de 6%."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

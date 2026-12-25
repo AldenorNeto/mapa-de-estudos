@@ -10,10 +10,34 @@
  "explicacao": [
   "A primeira forma divide o trabalho em partes que não dependem uma da outra. Um documento longo pode ser resumido em seções separadas, e depois os resumos são juntados.",
   "A segunda forma repete a mesma tarefa e junta as respostas por voto. Ajuda quando a resposta pode variar. É preciso definir antes o que fazer em caso de empate. Voto não garante acerto: se o modelo errar do mesmo jeito em todas as chamadas, a maioria erra junta.",
-  "Paralelo custa mais, porque cada chamada gasta tokens. Vale quando o ganho de velocidade ou de consenso compensa."
+  "Dividir não aumenta o número de chamadas. Votar custa mais, porque repete a chamada e gasta tokens."
  ],
  "exemplo": "Uma loja precisa classificar 3 mil avaliações de produtos. Em vez de rodar uma após a outra, o sistema manda 50 de cada vez em paralelo. Para uma avaliação ambígua, três chamadas votam, e a categoria mais citada vence. Números inventados para o exemplo.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Na loja, o que cada forma ganha e cobra",
+   "colunas": [
+    [
+     "Dividir as 3 mil",
+     [
+      "cada chamada lê uma avaliação",
+      "3 mil chamadas, como em fila",
+      "60 rodadas de 50, menos espera"
+     ]
+    ],
+    [
+     "Votar numa ambígua",
+     [
+      "três chamadas leem a mesma",
+      "3 chamadas no lugar de 1",
+      "ganha consenso, não velocidade"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

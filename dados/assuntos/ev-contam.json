@@ -5,12 +5,22 @@
  "ordem": 2,
  "lugar": "É uma armadilha ligada a vazamento das respostas.",
  "patente": 5,
- "motivo": "Importa conhecer para não se iludir, embora apareça menos no dia a dia.",
- "frase": "Contaminação é quando o agente já teve acesso às respostas da prova.",
+ "motivo": "Uma resposta que vazou para o treino, o prompt ou os arquivos infla a nota sem aparecer na tela.",
+ "padrao": true,
+ "frase": "Contaminação é quando o agente já teve acesso às respostas da prova, e a nota passa a medir memória ou cópia.",
  "explicacao": [
-  "Acontece se os casos estão no treino do modelo, nos exemplos do prompt ou em arquivos que o agente consegue ler. A nota deixa de medir capacidade."
+  "As respostas vazam por três caminhos: os casos estavam no treino do modelo, viraram exemplos no prompt ou ficam em arquivos que o agente consegue ler.",
+  "Para achar, procure as perguntas da prova no prompt e nas pastas do agente. No treino de um modelo de terceiros você não enxerga, então use casos novos, escritos por você."
  ],
- "exemplo": "O prompt usa como exemplo três perguntas que também estão no conjunto.",
+ "exemplo": "Um assistente de condomínio acerta 24 de 30 perguntas, ou 80%. Dez delas eram exemplos no prompt, e ele acertou todas. Nas outras 20, acertou 14, ou 70%.",
+ "erros": [
+  "Deixar o gabarito na mesma pasta que o agente usa para trabalhar.",
+  "Copiar um caso que falhou para o prompt e continuar usando o mesmo caso como prova."
+ ],
+ "desafio": {
+  "pergunta": "A equipe tira do prompt as dez perguntas. Depois descobre que o agente consegue abrir a planilha com o gabarito das outras 20. A nota de 70% vale?",
+  "resposta": "Não. O gabarito é outro caminho de vazamento. Tire a planilha do alcance do agente e rode a prova de novo antes de usar a nota."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],
