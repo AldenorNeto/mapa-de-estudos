@@ -6,13 +6,63 @@
  "lugar": "É uma etapa do pipeline, a que decide se o código segue.",
  "patente": 4,
  "motivo": "Barra código ruim sem depender de revisão, útil com muito código gerado.",
- "frase": "Quality gate é um portão automático que bloqueia código novo abaixo de critérios objetivos.",
+ "frase": "Quality gate é um portão automático que impede a integração de código novo que não cumpre critérios objetivos.",
  "explicacao": [
-  "Quality gate é um critério automático que impede a integração de código fora do padrão. Pode ser implementado com Sonar ou com regras de CI, e costuma olhar o código novo, e não o legado inteiro.",
-  "Critérios comuns são cobertura de pelo menos 80% em código novo, duplicação de até 3%, nota A em confiabilidade, segurança e manutenibilidade, todos os security hotspots revisados e alerta de complexidade cognitiva acima de cerca de 15 por função.",
-  "O princípio Clean as You Code é barrar o código novo ruim, em vez de limpar tudo de uma vez. Um gate que falha o tempo todo acaba ignorado, então os limites precisam ser realistas."
+  "O gate troca a opinião de cada revisor por uma regra igual para todos, rodada pelo CI ou por uma ferramenta como o SonarQube.",
+  "Ele olha o código novo, e não o legado. Essa é a ideia do Clean as You Code: não deixar entrar coisa ruim, sem exigir limpar anos de código de uma vez.",
+  "O gate padrão do Sonar, chamado Sonar way, exige no código novo: nenhum problema novo, todos os security hotspots, trechos sensíveis de segurança, revisados, cobertura de 80% e duplicação de até 3%.",
+  "Times também montam gates próprios, por exemplo com nota A em confiabilidade, segurança e manutenibilidade. Alertas como complexidade cognitiva acima de 15 numa função vêm de regras de análise. Os limites precisam ser realistas, porque gate que falha o tempo todo acaba ignorado."
  ],
- "exemplo": "Um pull request com 60% de cobertura em código novo fica bloqueado até ganhar testes que levem a 80%.",
+ "exemplo": {
+  "cena": "A equipe cria um gate que roda em cada pull request. O sistema todo tem 30% de cobertura, a parte do código que os testes executam.",
+  "passos": [
+   "Um pull request muda a multa e traz 80 linhas novas. Os testes passam por 48 delas, ou 60%.",
+   "O mínimo para código novo é 80%, então o gate bloqueia, mesmo com todos os testes passando.",
+   "A pessoa escreve testes para o atraso em feriado e a devolução parcial, que cobrem mais 16 linhas.",
+   "Agora são 64 de 80 linhas, ou 80%. O gate libera, e a revisão humana segue."
+  ]
+ },
+ "padrao": true,
+ "problema": "Num sistema de biblioteca com anos de código, cada revisor cobra uma coisa. Um dia entra o cálculo de multa sem teste nenhum, e leitores são cobrados a mais.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Cobertura no pull request da multa",
+   "unidade": "%",
+   "itens": [
+    [
+     "Sistema todo",
+     30
+    ],
+    [
+     "Código novo no início",
+     60
+    ],
+    [
+     "Código novo após testes",
+     80
+    ],
+    [
+     "Mínimo exigido",
+     80
+    ]
+   ],
+   "nota": "Números inventados. 48 de 80 linhas são 60%, e 64 de 80 são 80%. O sistema todo não entra na regra."
+  }
+ ],
+ "partes": {
+  "s-gates": "aplica a mesma ideia aos achados de segurança, antes de assinar e publicar o pacote"
+ },
+ "erros": [
+  "Exigir a meta no sistema inteiro e travar toda mudança por causa do código antigo.",
+  "Escrever teste que executa linhas sem conferir nada, só para subir a cobertura.",
+  "Deixar qualquer pessoa pular o gate quando há pressa, sem registro."
+ ],
+ "comecar": "Ligue o gate só para código novo, com poucos critérios que o time aceita. Faça o pull request mostrar qual condição falhou.",
+ "desafio": {
+  "pergunta": "A biblioteca quer passar a exigir os 80% no sistema todo, hoje com 30%. O que acontece com o próximo ajuste na multa, e o que você propõe?",
+  "resposta": "Ele fica bloqueado, mesmo bem testado, porque não alcança o legado sozinho. Mantenha a regra no código novo e suba a cobertura antiga aos poucos, começando pelo que mais muda."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

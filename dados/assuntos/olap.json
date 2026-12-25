@@ -6,12 +6,117 @@
  "lugar": "Descreve para que um banco é usado, e isso orienta a escolha de modelo e de motor.",
  "patente": 4,
  "motivo": "Separar os dois usos evita escolher o banco errado, e a ideia é simples.",
- "frase": "O padrão de uso do banco: muitas transações pequenas ou poucas análises grandes.",
+ "padrao": true,
+ "frase": "Carga de trabalho é o padrão do que se pede a um banco: muitas operações pequenas do dia a dia ou poucas análises grandes.",
+ "problema": "Num cinema, o gerente pede a ocupação de todas as salas nos últimos três anos, no sábado às 20 horas. O relatório roda no banco das vendas, e a fila do caixa para.",
  "explicacao": [
-  "Carga de trabalho é o tipo de operação que o banco recebe no dia a dia. As duas principais são a transacional, chamada OLTP, e a analítica, chamada OLAP.",
-  "A diferença de padrão muda quase tudo, como índices, formato de armazenamento e até o banco escolhido. Por isso a mesma informação costuma ser copiada de um banco para outro antes de ser analisada."
+  "As duas cargas principais têm nomes: OLTP, o processamento de transações, como vender o ingresso, e OLAP, o processamento analítico, como o relatório de ocupação.",
+  "O que separa as duas é o tanto de dado que cada pedido toca. A venda acha poucas linhas por um índice e grava. O relatório varre muitas linhas e poucas colunas. O que ajuda um pode atrapalhar o outro.",
+  "Por isso é comum copiar o dado do banco das operações para outro, feito para análise. A cópia traz um preço: mais uma peça para cuidar e números com algum atraso.",
+  "Nem todo sistema precisa separar. Com pouco dado, o mesmo banco atende os dois usos, ou o relatório roda fora do horário de movimento."
  ],
- "exemplo": "Cadastrar um cliente é uma operação OLTP, enquanto calcular o faturamento de cada região nos últimos cinco anos é OLAP.",
+ "exemplo": {
+  "cena": "O cinema tem um só banco, usado pela bilheteria e pelos relatórios. A equipe quer entender por que o sábado trava.",
+  "passos": [
+   "A venda de um ingresso grava poucas linhas: a poltrona, o pagamento e o registro da venda. Precisa responder na hora.",
+   "O relatório de ocupação lê os ingressos de três anos inteiros. Ele disputa disco, memória e processador com a bilheteria.",
+   "A equipe passa a copiar as vendas, toda noite, para um segundo banco voltado à análise.",
+   "O gerente consulta a cópia a qualquer hora. Os números vão até a véspera, e ele sabe disso."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Linhas tocadas por pedido no cinema",
+   "itens": [
+    [
+     "Vender um ingresso",
+     3
+    ],
+    [
+     "Relatório de três anos",
+     900000
+    ]
+   ],
+   "max": 900000,
+   "nota": "Números inventados: poltrona, pagamento e venda somam 3 linhas; 300 mil ingressos por ano durante 3 anos dão 900 mil."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde passam a venda e o relatório",
+   "nos": [
+    [
+     "caixa",
+     "pessoa",
+     "Bilheteria",
+     "Vende o ingresso e espera a resposta na hora."
+    ],
+    [
+     "vendas",
+     "dado",
+     "Banco de vendas",
+     "Recebe cada venda, gravada numa transação."
+    ],
+    [
+     "analise",
+     "dado",
+     "Banco de análise",
+     "Guarda a cópia usada nos relatórios."
+    ],
+    [
+     "gerente",
+     "pessoa",
+     "Gerente",
+     "Pergunta sobre a ocupação das salas."
+    ]
+   ],
+   "fileiras": [
+    [
+     "caixa"
+    ],
+    [
+     "vendas"
+    ],
+    [
+     "analise"
+    ],
+    [
+     "gerente"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "caixa",
+     "vendas",
+     "Grava a poltrona, o pagamento e a venda."
+    ],
+    [
+     "vendas",
+     "analise",
+     "Copia as vendas do dia, à noite."
+    ],
+    [
+     "analise",
+     "gerente",
+     "Entrega a ocupação por sala em três anos.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "oltp": "a carga da bilheteria, que precisa gravar cada venda rápido e por inteiro",
+  "olapn": "a carga do gerente, que lê anos de vendas e pode trabalhar numa cópia"
+ },
+ "erros": [
+  "Escolher o banco sem olhar o que será pedido a ele e com que frequência.",
+  "Separar em dois bancos cedo demais, com pouco dado e sem problema medido."
+ ],
+ "comecar": "Liste as consultas e gravações do sistema e marque, em cada uma, quantas linhas ela toca, quantas vezes por dia roda e quanto pode esperar.",
+ "desafio": {
+  "pergunta": "O gerente agora quer ver quantas poltronas restam na sessão de hoje às 20 horas, para abrir outra sala. Deve consultar a cópia da noite?",
+  "resposta": "Não. A cópia não tem as vendas de hoje. É uma consulta pequena, de uma sessão só, que cabe no banco de vendas com um índice."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

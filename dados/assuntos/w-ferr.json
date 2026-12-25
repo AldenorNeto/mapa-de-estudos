@@ -6,13 +6,68 @@
  "lugar": "É a forma de medir parte da qualidade sem depender de alguém ler tudo.",
  "patente": 3,
  "motivo": "Reúne o que a máquina confere sozinha. Configura-se uma vez e sobra revisão para o que importa.",
- "frase": "Ferramentas que checam o código sozinhas, da aparência às construções suspeitas.",
+ "frase": "Verificação automática de código é o conjunto de ferramentas que checam sozinhas o código, da aparência ao comportamento testado.",
  "explicacao": [
-  "Ferramentas de qualidade se dividem por função: o formatter padroniza a aparência, o linter detecta padrões problemáticos, o static analyzer raciocina sem executar, o type checker confere tipos, e o test runner e o coverage medem os testes.",
-  "Também existem o complexity analyzer, que mede complexidade, o SAST, que procura vulnerabilidades, os scanners de dependências e o quality gate, que impede integrar código abaixo de um padrão. Exemplos são Prettier, Biome, ESLint, TypeScript, SonarQube, Jest, Vitest e Playwright.",
-  "Formatter e linter resolvem problemas diferentes: um cuida do visual, o outro de construções suspeitas. O Biome junta os dois em uma só ferramenta."
+  "Cada ferramenta responde uma pergunta. O formatter cuida do visual. Lendo o código sem executar, o linter acha padrões suspeitos, o type checker confere tipos e o static analyzer raciocina sobre caminhos possíveis.",
+  "Há também o complexity analyzer, que mede quão difícil é seguir a lógica. O SAST procura vulnerabilidades no código, e o scanner de dependências olha as bibliotecas de terceiros.",
+  "Já o test runner executa o código, e o coverage mostra que partes os testes percorreram. Um quality gate junta os resultados e impede integrar o que está abaixo do padrão.",
+  "Exemplos são Prettier, Biome, ESLint, TypeScript, SonarQube, Jest, Vitest e Playwright. Uma ferramenta pode cobrir mais de um papel: o Biome formata e faz lint na mesma passada, com biome check."
  ],
- "exemplo": "biome check . executa formatação e lint na mesma passada e falha se encontrar algum problema.",
+ "exemplo": {
+  "cena": "A clínica coloca as checagens para rodar em cada mudança da agenda, antes de qualquer pessoa olhar.",
+  "passos": [
+   "O formatter acerta espaços e aspas, e a discussão de estilo acaba.",
+   "O linter aponta uma variável de intervalo que ninguém usa, e o type checker acusa um horário passado como texto.",
+   "O test runner roda um teste que tenta marcar consulta no almoço, e ele falha. O coverage mostra que o cancelamento não tem teste.",
+   "O scanner de dependências avisa de uma biblioteca de datas com vulnerabilidade conhecida.",
+   "Quem revisa agora gasta o tempo em saber se a regra de almoço está certa."
+  ]
+ },
+ "padrao": true,
+ "problema": "Numa clínica, a revisão de uma mudança na agenda vira discussão sobre espaços. Ninguém percebe que o horário de almoço passou a aceitar consultas, e pacientes são marcados quando não há quem atenda.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada checagem olha na agenda da clínica",
+   "colunas": [
+    [
+     "Aparência",
+     [
+      "formatter: espaços e aspas"
+     ]
+    ],
+    [
+     "Lê sem executar",
+     [
+      "linter: variável sem uso",
+      "type checker: horário como texto",
+      "scanner: biblioteca vulnerável"
+     ]
+    ],
+    [
+     "Executa",
+     [
+      "test runner: marcar no almoço",
+      "coverage: cancelamento sem teste"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-form": "tira a aparência da discussão, para a revisão olhar o que o código faz",
+  "linter": "aponta enquanto se escreve os padrões suspeitos que as regras conhecem"
+ },
+ "erros": [
+  "Achar que ferramenta sem alerta significa regra de negócio certa.",
+  "Ler cobertura alta como prova de teste bom. Ela só mostra o que foi executado.",
+  "Deixar cada checagem só no computador de quem escreve, sem rodar na integração."
+ ],
+ "comecar": "Ligue primeiro formatter e linter, que são baratos e rápidos, e faça os dois rodarem em cada pull request. Depois acrescente tipos, testes e dependências.",
+ "desafio": {
+  "pergunta": "Na clínica, alguém escreve um teste que só chama o cancelamento, sem conferir o resultado. O coverage passa a mostrar o trecho coberto. Isso basta?",
+  "resposta": "Não. O coverage só mostra que o código foi executado. O teste precisa conferir o que se espera, por exemplo que o horário cancelado voltou a ficar livre."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

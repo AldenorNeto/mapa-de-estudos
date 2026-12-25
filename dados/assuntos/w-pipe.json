@@ -5,14 +5,95 @@
  "ordem": 3,
  "lugar": "É a sequência automática que executa a entrega. A integração contínua usa só o começo dela.",
  "patente": 4,
- "motivo": "É a esteira da entrega, montada poucas vezes.",
- "frase": "Sequência de estágios em que cada etapa funciona como portão que pode parar a entrega.",
+ "motivo": "É montado poucas vezes, mas no dia a dia é preciso ler em que estágio a entrega parou e por quê.",
+ "frase": "Pipeline é a sequência automática de estágios que leva o código até a produção, e cada estágio pode parar a entrega.",
  "explicacao": [
-  "Pipeline é a sequência automática de etapas que leva o código do commit à produção. Cada estágio é um portão de qualidade: se algo falha, o pipeline para ali e o time é avisado.",
-  "Uma ordem comum é commit, build, testes unitários, análise estática com SonarQube, testes de integração, deploy em staging, testes E2E, aprovação, deploy em produção e monitoramento. A análise estática funciona como quality gate automatizado logo depois do build.",
-  "A ideia central é falhar rápido e barato, porque um erro de formatação não deveria chegar ao teste de integração. O pipeline também é código, guardado junto do repositório."
+  "Cada estágio é um portão: se falha, os seguintes não rodam. Por isso a ordem importa. O que é rápido e barato vem primeiro, e um erro de formatação não deveria chegar ao teste de integração.",
+  "Uma ordem comum é build, testes unitários, análise estática, testes de integração, ensaio, testes E2E, que percorrem o app como o usuário, aprovação, produção e monitoramento. A análise estática logo depois do build serve de quality gate.",
+  "O que sai do build deve ser o mesmo pacote que chega à produção. Se cada ambiente gera o seu, o teste valeu para outra coisa.",
+  "A própria definição dos estágios é guardada no repositório, para ter revisão e histórico."
  ],
- "exemplo": "Se a análise estática reprova o código novo, o pipeline para antes do deploy em staging.",
+ "exemplo": {
+  "cena": "A academia troca o roteiro manual por um pipeline, disparado a cada commit, o registro de uma mudança no repositório.",
+  "passos": [
+   "Uma mudança na fila de espera entra. O build compila e gera o pacote, e os testes unitários passam.",
+   "A análise estática do SonarQube reprova o código novo. O pipeline para, e o time é avisado antes de qualquer publicação.",
+   "Corrigido o código, os testes de integração passam, a versão vai ao ambiente de ensaio e os testes E2E simulam uma reserva completa.",
+   "Uma pessoa aprova, o pacote vai para produção e o monitoramento acompanha as reservas."
+  ]
+ },
+ "padrao": true,
+ "problema": "Numa academia, a versão do app de reserva de aulas é montada no computador de quem estiver disponível. Na pressa, os testes são pulados, e alunos reservam aulas já lotadas.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A fila de espera até a produção",
+   "passos": [
+    [
+     "passo",
+     "Build e testes unitários",
+     "gera o pacote uma vez"
+    ],
+    [
+     "decisao",
+     "Análise aprova?",
+     "SonarQube no código novo"
+    ],
+    [
+     "passo",
+     "Integração, ensaio e E2E",
+     "o mesmo pacote"
+    ],
+    [
+     "passo",
+     "Aprovação",
+     "uma pessoa decide"
+    ],
+    [
+     "fim",
+     "Produção",
+     "com monitoramento"
+    ]
+   ],
+   "volta": "Se um estágio falha, o pipeline para, e a correção entra por novo commit."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Quanto se espera para saber que falhou",
+   "unidade": " min",
+   "itens": [
+    [
+     "Análise estática",
+     5
+    ],
+    [
+     "Testes de integração",
+     15
+    ],
+    [
+     "Testes E2E",
+     35
+    ]
+   ],
+   "max": 35,
+   "nota": "Tempos acumulados desde o commit, inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "s-artif": "é o pacote gerado no build, que os estágios seguintes testam e publicam",
+  "w-gate": "é o portão que reprova o código novo por critérios objetivos",
+  "e-pcode": "guarda os estágios num arquivo do repositório, com revisão e histórico"
+ },
+ "erros": [
+  "Pôr os testes mais lentos no começo e esperar muito por um erro simples.",
+  "Reexecutar até passar um teste que falha de vez em quando, sem investigar.",
+  "Deixar um caminho manual por fora, que vira o atalho de toda urgência."
+ ],
+ "comecar": "Automatize primeiro o build e os testes que já existem, e faça a falha barrar de verdade. Acrescente um estágio por vez.",
+ "desafio": {
+  "pergunta": "Os testes E2E da academia falham às vezes sem motivo, e o time pensa em deixá-los só avisando. O que você faz?",
+  "resposta": "Não transforme o portão todo em aviso. Separe o teste instável, dê dono e prazo para consertar, e mantenha bloqueando os que cobrem a reserva e são confiáveis."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

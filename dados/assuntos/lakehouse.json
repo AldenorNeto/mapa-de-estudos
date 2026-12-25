@@ -5,13 +5,39 @@
  "ordem": 3,
  "lugar": "É um tipo de repositório analítico, o que junta lake e warehouse.",
  "patente": 3,
- "motivo": "É a junção dos dois anteriores, conhecimento de contexto.",
- "frase": "Data lake com transações e controle de esquema.",
+ "motivo": "Junta lake e warehouse numa cópia só dos dados. Basta saber quando isso dispensa manter os dois.",
+ "frase": "Lakehouse é um data lake com transações e controle de esquema, para tratar arquivos baratos como tabelas confiáveis.",
  "explicacao": [
-  "O lakehouse combina os dois modelos anteriores. Acrescenta transações ACID e controle de esquema sobre arquivos de lake, com formatos como Delta Lake, Iceberg e Hudi.",
-  "A ideia é ter o custo baixo do lake com a organização do warehouse, sem manter duas cópias dos dados."
+  "No lake puro, o dado são arquivos soltos. Corrigir um registro significa reescrever arquivos, e quem lê no meio pode ver o trabalho pela metade.",
+  "O lakehouse põe sobre os arquivos um formato de tabela, como Delta Lake, Iceberg ou Hudi. Ele traz transações ACID, em que a mudança vale inteira ou não vale, e recusa dado fora do esquema.",
+  "Assim se tem o custo baixo do lake com a organização do warehouse, sem manter duas cópias."
  ],
- "exemplo": "Uma tabela em Delta Lake aceita consultas SQL e atualizações, mesmo guardada como arquivos comuns.",
+ "exemplo": "Uma livraria guarda os pedidos numa tabela Delta Lake. Para corrigir o CEP de um pedido, roda um UPDATE em SQL, embora os dados continuem em arquivos comuns.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que sustenta a tabela de pedidos",
+   "camadas": [
+    [
+     "Consulta SQL",
+     "o analista lê e corrige pedidos"
+    ],
+    [
+     "Formato de tabela",
+     "Delta Lake: transações e esquema"
+    ],
+    [
+     "Arquivos",
+     "armazenamento barato do lake"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que qualquer pasta de arquivos vira lakehouse. Sem o formato de tabela, não há transação.",
+  "Manter o lake e um warehouse com as mesmas tabelas sem precisar, e pagar para sincronizar duas cópias."
+ ],
  "origem": {
   "tipo": "separado",
   "issues": [

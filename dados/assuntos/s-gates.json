@@ -6,13 +6,47 @@
  "lugar": "É um tipo de quality gate, com critérios de segurança.",
  "patente": 3,
  "motivo": "O difícil é calibrar: rígido demais gera exceção, frouxo vira enfeite. Com os critérios definidos, a checagem é automática.",
- "frase": "Security gates são pontos do pipeline que bloqueiam entregas sem critério de segurança atendido.",
+ "frase": "Security gate é uma etapa do pipeline que aprova ou reprova a entrega conforme critérios de segurança.",
  "explicacao": [
-  "Um security gate é uma etapa de decisão no pipeline de entrega. Ele lê os resultados das ferramentas, como SCA, SAST e busca de segredos, e aprova ou reprova a passagem para o próximo estágio. Sem ele, os achados ficam em relatórios que ninguém bloqueia.",
-  "O pipeline completo tem a sequência: código, dependências, build, artifact, SBOM, análise de vulnerabilidades, política, assinatura, registry e deploy. O gate fica entre a análise e a assinatura, porque só um artifact aprovado deve ser assinado.",
-  "O cuidado é calibrar a política. Um gate que bloqueia tudo gera exceções em massa, e um gate permissivo demais vira enfeite. Por isso os critérios devem ser graduados por gravidade e revistos com frequência."
+  "Ele lê os resultados das ferramentas: SCA, que examina bibliotecas, SAST, que examina o código, e a busca de segredos. Sem essa decisão, os achados ficam em relatórios que ninguém bloqueia.",
+  "No caminho, vêm o build, o artifact, a SBOM, que lista o que há dentro dele, e a análise. O gate vem antes da assinatura, porque só se assina o que foi aprovado. Depois seguem registry e deploy.",
+  "Calibre por gravidade e reveja sempre: rígido demais gera exceções em massa, frouxo demais vira enfeite."
  ],
- "exemplo": "O gate reprova a entrega se há vulnerabilidade crítica com correção disponível, mas libera quando a única falha encontrada é de baixa gravidade.",
+ "exemplo": "A imagem de um serviço de pagamentos tem uma vulnerabilidade crítica com correção disponível e seis baixas. O gate reprova pela crítica. Só com as baixas, passaria.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Onde o gate decide",
+   "passos": [
+    [
+     "dado",
+     "Artifact e SBOM",
+     "a imagem de pagamentos"
+    ],
+    [
+     "passo",
+     "Análise",
+     "1 crítica e 6 baixas"
+    ],
+    [
+     "decisao",
+     "Crítica com correção?",
+     "a política"
+    ],
+    [
+     "fim",
+     "Assina e publica",
+     "só o aprovado"
+    ]
+   ],
+   "volta": "Se sim, atualiza e gera outro build. Sem correção, só com exceção registrada."
+  }
+ ],
+ "desafio": {
+  "pergunta": "A crítica do serviço de pagamentos ainda não tem correção. Liberar em silêncio ou travar tudo?",
+  "resposta": "Nenhum dos dois. Avalie se a falha é alcançável, registre uma exceção com dono e prazo, reduza a exposição e revise quando sair a correção."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

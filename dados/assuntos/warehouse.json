@@ -6,12 +6,21 @@
  "lugar": "É um tipo de repositório analítico, o que guarda o dado já organizado.",
  "patente": 3,
  "motivo": "Aparece ao consultar dados com IA, mas é mantido por outra especialidade.",
- "frase": "Repositório de dados já organizados, pronto para consultas em SQL.",
+ "frase": "Data warehouse é um repositório onde o dado entra já organizado, pronto para relatórios e consultas em SQL.",
  "explicacao": [
-  "Data warehouse guarda dados já estruturados, com esquema definido na escrita, para consultas e BI em SQL.",
-  "O trabalho de organizar acontece antes de gravar. A consulta fica mais simples e rápida, mas mudar a estrutura dá mais trabalho."
+  "O esquema, que são as tabelas, colunas e tipos, é definido antes de gravar. Isso se chama esquema na escrita: o dado fora do formato é tratado antes de entrar.",
+  "Por isso a consulta de BI, os relatórios e painéis do negócio, fica simples e rápida. O preço é que mudar a estrutura dá mais trabalho."
  ],
- "exemplo": "Uma tabela agregada de vendas mensais fica no warehouse para o time comercial.",
+ "exemplo": "O time comercial de uma rede de livrarias consulta a tabela vendas_mensais, com mês, loja e total. A soma já chega pronta, sem vasculhar cada venda.",
+ "padrao": true,
+ "erros": [
+  "Jogar arquivo bruto no warehouse esperando que alguém organize depois. O trabalho de organizar vem antes.",
+  "Usar o warehouse para registrar cada venda no caixa. Isso é papel do banco da aplicação."
+ ],
+ "desafio": {
+  "pergunta": "O comercial quer separar vendas_mensais por canal, loja física ou site. O que muda antes de o relatório funcionar?",
+  "resposta": "A tabela ganha a coluna canal e a carga passa a preenchê-la. Os meses antigos precisam ser recalculados a partir das vendas, ou marcados como canal desconhecido."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

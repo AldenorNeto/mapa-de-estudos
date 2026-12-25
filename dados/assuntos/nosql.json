@@ -3,17 +3,76 @@
  "nome": "NoSQL",
  "pai": "modelos",
  "ordem": 2,
- "lugar": "NoSQL é uma das duas famílias de modelo, junto com o relacional, por isso fica sob modelos de banco como alternativa ao esquema rígido.",
+ "lugar": "Fica em Modelos de banco como a opção que organiza os dados pelo formato da consulta, em vez de tabelas ligadas por junções.",
  "patente": 4,
  "motivo": "É alternativa para casos certos, mas o relacional atende a maioria.",
- "frase": "Modelos sem esquema rígido, feitos para escala horizontal.",
+ "padrao": true,
+ "frase": "NoSQL é o nome de vários tipos de banco que não se baseiam em tabelas ligadas e costumam ser feitos para crescer em muitas máquinas.",
+ "problema": "Um app de academia guarda tudo em tabelas num único servidor. Os relógios dos alunos passam a enviar batimentos a cada segundo, o servidor satura e até o login fica lento.",
  "explicacao": [
-  "NoSQL é um conjunto de bancos que abre mão de esquema rígido e de junções complexas para ganhar escala horizontal, isto é, adicionar nós ao cluster em vez de um servidor maior. O esquema flexível, chamado schema-on-read, permite evoluir a estrutura dos dados sem alterar tabelas.",
-  "Os tipos principais são quatro. Chave-valor, como Redis e DynamoDB, serve a sessões e caches. Documentos, como MongoDB, guardam JSON com dados relacionados juntos. Colunas largas, como Cassandra, lidam com alta taxa de escrita. Grafos, como Neo4j, tratam relações entre entidades. Cada tipo responde a um padrão de acesso, e não a uma regra geral de melhor banco.",
-  "Com NoSQL, o modelo de consulta é definido antes, junto com o padrão de uso. Sem junções, o dado costuma ser duplicado de propósito."
+  "Os quatro tipos respondem a perguntas diferentes. Chave-valor acha um valor pela chave. Documento entrega um registro inteiro. Colunas largas recebem muita gravação e leem por chave. Grafo percorre ligações. Não existe um melhor em geral.",
+  "Muitos deles crescem na horizontal, isto é, somando máquinas em vez de comprar uma maior. Para isso, cada dado precisa ter uma chave que diga em qual máquina ele fica.",
+  "Juntar dados espalhados por várias máquinas é caro. Por isso o formato é desenhado para consultas já conhecidas, e o mesmo dado costuma ser copiado de propósito. Quem copia precisa atualizar as cópias.",
+  "O esquema costuma ser flexível: o banco aceita registros com campos diferentes. O formato continua existindo, só que quem o confere é o código que grava e lê."
  ],
- "exemplo": "Um carrinho de compras guardado por usuário em Redis usa chave-valor, enquanto uma rede de amizades fica melhor em um grafo.",
- "valeConferir": "O material classifica colunas largas como Cassandra entre as opções para consultas analíticas em grande escala, mas depois descreve o mesmo tipo pela alta taxa de escrita; a classificação analítica parece pouco precisa.",
+ "exemplo": {
+  "cena": "O app guarda quatro coisas: quem está logado, a ficha de treino, os batimentos do relógio e quem segue quem. Cada uma é lida e gravada de um jeito.",
+  "passos": [
+   "Sessão de login: o app só busca pelo código da sessão. É um caso de chave-valor, como o Redis.",
+   "Ficha de treino: a tela lê a ficha inteira, e cada aluno tem exercícios diferentes. É um caso de documentos, como o MongoDB.",
+   "Batimentos: chegam milhares de gravações por segundo, lidas por aluno e por período. É um caso de colunas largas, como o Cassandra.",
+   "Quem segue quem: a pergunta é quais amigos dos amigos treinam na mesma unidade. É um caso de grafo, como o Neo4j.",
+   "Antes de instalar tudo, a equipe mede. Os batimentos saem do servidor primeiro, e o resto fica no relacional até haver motivo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os tipos que o app de academia cogita",
+   "colunas": [
+    [
+     "Chave-valor",
+     [
+      "sessão de login",
+      "busca pela chave",
+      "exemplo: Redis"
+     ]
+    ],
+    [
+     "Documentos",
+     [
+      "ficha de treino",
+      "lê o registro inteiro",
+      "exemplo: MongoDB"
+     ]
+    ],
+    [
+     "Colunas largas",
+     [
+      "batimentos",
+      "muita gravação",
+      "exemplo: Cassandra"
+     ]
+    ]
+   ],
+   "nota": "Grafos, como o Neo4j, são o quarto tipo e cuidam de quem segue quem."
+  }
+ ],
+ "partes": {
+  "b-mongo": "o banco de documentos que poderia guardar a ficha de treino inteira de cada aluno",
+  "b-dynamo": "o serviço da AWS em que o app buscaria dados por chave sem cuidar de servidor",
+  "b-cosmos": "o serviço da Azure para quando os alunos estão em várias regiões e o app escolhe quanto a leitura pode atrasar"
+ },
+ "erros": [
+  "Trocar de banco antes de medir onde está o gargalo.",
+  "Achar que NoSQL nunca tem transação ou junção: isso varia de um produto para outro.",
+  "Copiar dados em vários lugares sem definir quem atualiza as cópias."
+ ],
+ "comecar": "Para cada dado, escreva como ele é buscado, quanto se grava por segundo e o que acontece se uma leitura vier atrasada. Só então escolha o tipo.",
+ "desafio": {
+  "pergunta": "O financeiro do app quer cruzar mensalidades, alunos e unidades com perguntas novas toda semana. Há pouco volume. Qual banco usar para isso?",
+  "resposta": "O relacional. As perguntas não são conhecidas de antemão, pedem junções, e o volume é pequeno. NoSQL pediria desenhar o formato para consultas que ainda não existem."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

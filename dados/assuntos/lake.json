@@ -6,12 +6,117 @@
  "lugar": "É um tipo de repositório analítico, o que guarda o dado bruto.",
  "patente": 3,
  "motivo": "Vale saber o que é, já que a montagem fica com a equipe de dados.",
- "frase": "Repositório que guarda o dado bruto, em grande escala e com baixo custo.",
+ "padrao": true,
+ "frase": "Data lake é um repositório que guarda dados como chegam, em arquivos, para muitos usos, inclusive os que ainda não foram pensados.",
+ "problema": "Um app de música guarda só o total de vezes que cada canção tocou. Meses depois, alguém pergunta em que ponto as pessoas pulam as músicas, e o detalhe já foi jogado fora.",
  "explicacao": [
-  "Data lake é um repositório que guarda o dado em formato bruto, estruturado ou não, em grande escala e a baixo custo, sobre armazenamento de arquivos. O esquema é aplicado só na leitura.",
-  "Na prática, o lake recebe a ingestão, e camadas como Bronze, Silver e Gold organizam o caminho até o warehouse ou o dashboard."
+  "O lake aceita qualquer formato: eventos, planilhas, imagens, registros de sistema. Guardar arquivos é barato comparado a manter tudo num banco, e por isso dá para ficar com o detalhe.",
+  "Na gravação não se exige um formato de tabela. Quem lê aplica o esquema, isto é, a descrição dos campos e tipos. Isso se chama esquema na leitura. A liberdade na entrada vira trabalho na saída.",
+  "Sem catálogo, dono e regras de acesso, ninguém sabe o que há ali nem em que confiar. O apelido desse estado é pântano de dados.",
+  "Dado bruto também pode conter dado pessoal. Ele precisa de controle de acesso e prazo para ser apagado, como em qualquer outro lugar."
  ],
- "exemplo": "Eventos brutos de cliques caem no lake antes de alguém decidir que relatório fazer com eles.",
+ "exemplo": {
+  "cena": "O app passa a guardar cada evento de tocar, pausar e pular, com a música, o segundo e a hora. Ninguém sabe ainda todas as perguntas que virão.",
+  "passos": [
+   "Cada evento é gravado em arquivos no armazenamento em nuvem, do jeito que o app enviou, separados em pastas por dia.",
+   "A equipe anota num catálogo o que há em cada pasta, o significado dos campos e quem pode ler.",
+   "Meses depois surge a pergunta sobre os pulos. Um analista lê os arquivos do período e, só então, diz quais campos quer e de que tipo são.",
+   "A resposta vira um passo que roda todo dia e grava uma tabela limpa, que o painel consulta."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho dos eventos do app de música",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "App",
+     "Envia cada toque, pausa e pulo."
+    ],
+    [
+     "lake",
+     "dado",
+     "Data lake",
+     "Guarda os eventos como chegaram, por dia."
+    ],
+    [
+     "analista",
+     "pessoa",
+     "Analista",
+     "Lê o bruto para uma pergunta nova."
+    ],
+    [
+     "tabela",
+     "dado",
+     "Tabela limpa",
+     "Guarda o resultado já organizado."
+    ],
+    [
+     "painel",
+     "fim",
+     "Painel",
+     "Mostra onde as pessoas pulam."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app",
+     null
+    ],
+    [
+     "lake",
+     "analista"
+    ],
+    [
+     "tabela",
+     null
+    ],
+    [
+     "painel",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "lake",
+     "Envia o evento: pulou a música aos 40 segundos."
+    ],
+    [
+     "lake",
+     "analista",
+     "Entrega os eventos brutos do período.",
+     "dado"
+    ],
+    [
+     "lake",
+     "tabela",
+     "Um passo diário limpa e resume os eventos."
+    ],
+    [
+     "tabela",
+     "painel",
+     "Fornece os pulos por música e por segundo.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-medal": "a forma de organizar os eventos em etapas, do que chegou ao que o painel pode usar"
+ },
+ "erros": [
+  "Jogar tudo no lake sem catálogo nem dono, esperando que alguém descubra o que é depois.",
+  "Achar que guardar o bruto já responde perguntas: ainda é preciso limpar e interpretar.",
+  "Guardar dado pessoal para sempre só porque o armazenamento é barato."
+ ],
+ "comecar": "Escolha uma fonte, guarde o dado como chega, separado por data, e registre no catálogo o dono, os campos, quem acessa e por quanto tempo fica.",
+ "desafio": {
+  "pergunta": "O app muda o nome do campo de segundo para posição numa versão nova. O lake recebe os dois formatos. A gravação falha? O que fazer?",
+  "resposta": "Em geral não falha, porque o lake não confere o formato na entrada. O passo de limpeza precisa aceitar os dois nomes, e o catálogo deve registrar a partir de qual versão mudou."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

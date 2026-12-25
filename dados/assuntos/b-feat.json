@@ -14,14 +14,6 @@
  ],
  "exemplo": "Um modelo de crédito usa 'compras nos últimos 30 dias'. No treino, a regra soma só pedidos pagos. Na produção, um script soma também os cancelados. O modelo recebe um número diferente do que aprendeu.",
  "padrao": true,
- "origem": {
-  "tipo": "anotacao",
-  "issues": [
-   27,
-   47
-  ],
-  "exemploDaIA": true
- },
  "erros": [
   "Achar que feature store é só um banco: o que importa é a mesma regra nos dois lados, com versão.",
   "Calcular a feature no treino com uma consulta e na produção com outra, sem perceber."
@@ -29,5 +21,103 @@
  "desafio": {
   "pergunta": "Se a regra 'compras nos últimos 30 dias' virar 60 dias, o que precisa acontecer com as versões?",
   "resposta": "A feature ganha nova versão, o modelo é treinado de novo com ela, e a versão antiga continua disponível até a troca."
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Uma regra só para o treino e a produção",
+   "nos": [
+    [
+     "ped",
+     "dado",
+     "Pedidos",
+     "Os dados de compra de onde sai a variável."
+    ],
+    [
+     "regra",
+     "passo",
+     "Regra única",
+     "Soma só pedidos pagos dos últimos 30 dias, com versão."
+    ],
+    [
+     "hist",
+     "dado",
+     "Histórico",
+     "Guarda os valores usados no treino."
+    ],
+    [
+     "rapida",
+     "dado",
+     "Camada rápida",
+     "Responde depressa em produção."
+    ],
+    [
+     "treino",
+     "passo",
+     "Treino",
+     "O modelo aprende com o valor."
+    ],
+    [
+     "uso",
+     "passo",
+     "Produção",
+     "O modelo responde com o mesmo valor."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ped"
+    ],
+    [
+     "regra"
+    ],
+    [
+     "hist",
+     "rapida"
+    ],
+    [
+     "treino",
+     "uso"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ped",
+     "regra",
+     "Entrega os pedidos do cliente.",
+     "dado"
+    ],
+    [
+     "regra",
+     "hist",
+     "Grava compras nos últimos 30 dias para o treino."
+    ],
+    [
+     "regra",
+     "rapida",
+     "Grava a mesma conta para o uso online."
+    ],
+    [
+     "hist",
+     "treino",
+     "Fornece o valor com que o modelo aprende.",
+     "dado"
+    ],
+    [
+     "rapida",
+     "uso",
+     "Fornece o valor na hora da resposta.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "anotacao",
+  "issues": [
+   27,
+   47
+  ],
+  "exemploDaIA": true
  }
 }

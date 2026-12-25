@@ -6,13 +6,47 @@
  "lugar": "É uma ferramenta concreta, e linter é a categoria principal dela. Como também formata, tem ligação com Formatter.",
  "patente": 2,
  "motivo": "Junta formatter e linter de JavaScript numa ferramenta só, e rápida. Instala-se uma vez e segue a documentação.",
- "frase": "Biome reúne formatter, linter e análise de código JavaScript e TypeScript em uma só ferramenta.",
+ "frase": "Biome é uma ferramenta só, escrita em Rust, que formata e analisa código JavaScript e TypeScript.",
  "explicacao": [
-  "Biome é um toolchain para JavaScript e TypeScript, escrito em Rust, que junta formatter, linter, analisador e ações automáticas. Ele consolida o que antes exigia ESLint, typescript-eslint, Prettier e vários plugins.",
-  "A vantagem é ter menos dependências e menos configuração, menos conflito entre formatter e linter, e execução rápida. Mas o Biome não é o compilador TypeScript, não substitui Jest ou Vitest, nem SonarQube, nem scanners de dependência, e não é um SAST completo.",
-  "Na prática, biome check mostra formatação e lint sem alterar nada, biome check --write aplica as correções seguras, e biome ci falha em qualquer problema no CI, antes de tsc, testes e quality gate."
+  "Ela junta formatter, linter e ações automáticas, no lugar de ESLint, typescript-eslint, Prettier e plugins. São menos dependências, menos configuração e conflito, e execução rápida.",
+  "O comando biome check só mostra os problemas. biome check --write aplica a formatação e as correções seguras. biome ci é para a integração contínua e não altera arquivos.",
+  "Ela não substitui o compilador TypeScript, o Jest, o Vitest, o SonarQube ou o scanner de dependências, nem é um SAST completo, que procura falhas de segurança."
  ],
- "exemplo": "Um any explícito em uma função é apontado pelo linter, e a correção de formato é aplicada com biome check --write.",
+ "exemplo": "Um projeto roda biome ci e passa, mesmo com um any explícito numa função de frete. Essa regra vem como aviso, e aviso sozinho não reprova.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual comando do Biome usar",
+   "colunas": [
+    [
+     "check",
+     [
+      "mostra os problemas",
+      "não altera arquivos"
+     ]
+    ],
+    [
+     "check --write",
+     [
+      "formata o código",
+      "aplica correções seguras"
+     ]
+    ],
+    [
+     "ci",
+     [
+      "roda no servidor",
+      "não altera arquivos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O time quer que o any explícito da função de frete barre a integração. Basta trocar biome ci por biome check --write?",
+  "resposta": "Não. Esse comando corrige arquivos e a regra do any não tem correção. Suba a regra para erro na configuração, ou rode biome ci --error-on-warnings."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

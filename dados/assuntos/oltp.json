@@ -6,12 +6,21 @@
  "lugar": "É um dos dois tipos de carga de trabalho, o do dia a dia da aplicação.",
  "patente": 4,
  "motivo": "É o uso padrão dos sistemas. O peso está em Transações.",
- "frase": "Muitas operações pequenas e rápidas, como pedidos e pagamentos.",
+ "padrao": true,
+ "frase": "OLTP é o trabalho de registrar as operações do dia a dia: muitas, pequenas, rápidas e que não podem ficar pela metade.",
  "explicacao": [
-  "OLTP é o processamento de transações: muitas operações pequenas, com baixa latência, como pedidos, pagamentos e cadastros.",
-  "Um banco para OLTP costuma ser otimizado para escrita e integridade."
+  "Cada operação mexe em poucas linhas, achadas por um índice, que é um atalho de busca. Muita gente faz isso ao mesmo tempo, e quem espera quer resposta em instantes.",
+  "Os passos de uma operação vão numa transação: ou todos valem, ou nenhum. Por isso o banco para esse uso cuida da gravação e das regras que mantêm o dado correto."
  ],
- "exemplo": "Cadastrar um cliente é uma operação OLTP.",
+ "exemplo": "No caixa de uma farmácia, vender um xarope registra o pagamento e baixa o estoque de 8 para 7. Se o pagamento falhar, o estoque continua 8.",
+ "erros": [
+  "Rodar um relatório de anos no mesmo banco do caixa na hora de movimento: a venda passa a esperar.",
+  "Gravar pagamento e estoque em transações separadas: uma falha entre elas deixa os dois em desacordo."
+ ],
+ "desafio": {
+  "pergunta": "A farmácia quer somar, no caixa, os pontos de fidelidade do cliente a cada venda. Isso entra na mesma operação ou vira um relatório noturno?",
+  "resposta": "Na mesma transação, se o cliente pode usar os pontos logo em seguida: é uma gravação pequena, ligada à venda. O relatório noturno serve para analisar os pontos, não para registrá-los."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

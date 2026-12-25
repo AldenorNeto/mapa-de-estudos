@@ -6,12 +6,21 @@
  "lugar": "É um tipo de verificação, a que cuida só da aparência do código.",
  "patente": 2,
  "motivo": "Acaba com a discussão sobre espaços e aspas. Depois de ligado, ninguém pensa mais nele.",
- "frase": "Ferramenta que padroniza a aparência do código sem mudar o que ele faz.",
+ "frase": "Formatter é a ferramenta que padroniza a aparência do código sem mudar o que ele faz.",
  "explicacao": [
-  "Formatter responde como o código deveria estar escrito visualmente. Ele normaliza espaços, quebras de linha e aspas, sem mudar o significado, como ao transformar um objeto escrito em uma linha em um objeto em várias linhas.",
-  "Ele não substitui o linter. Um código pode estar formatado e cheio de problemas, por isso as duas checagens rodam juntas."
+  "Ele reescreve espaços, quebras de linha e aspas por uma regra única. Um objeto escrito numa linha pode virar um objeto em várias linhas, com o mesmo significado.",
+  "Como a máquina decide, a revisão deixa de discutir estilo. Ele não substitui o linter: código bem formatado pode estar cheio de problemas, então as duas checagens rodam juntas."
  ],
- "exemplo": "Um objeto escrito em uma linha é reformatado em várias linhas.",
+ "exemplo": "Duas pessoas editam o cardápio de um restaurante. O editor de uma troca aspas duplas por simples, e a revisão mostra 80 linhas alteradas para um preço que mudou.",
+ "padrao": true,
+ "erros": [
+  "Cada pessoa usar a própria configuração no editor. A regra deve ficar no repositório.",
+  "Formatar o projeto inteiro junto com uma mudança de regra de negócio."
+ ],
+ "desafio": {
+  "pergunta": "O restaurante vai adotar um formatter, e há outra mudança de preço aberta. Vai tudo no mesmo pull request?",
+  "resposta": "Não. Faça um pull request só de formatação, com a configuração no repositório, e depois a mudança de preço. Assim a revisão do preço mostra só a linha que importa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

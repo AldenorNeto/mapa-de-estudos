@@ -6,12 +6,77 @@
  "lugar": "É um tipo de verificação, a que procura problemas no que o código faz.",
  "patente": 3,
  "motivo": "Aponta código suspeito enquanto você digita. Escolhem-se as regras uma vez, muitas vezes prontas no projeto.",
- "frase": "Ferramenta que aponta construções suspeitas no código.",
+ "frase": "Linter é uma ferramenta que lê o código sem executá-lo e aponta construções suspeitas, segundo regras configuradas.",
  "explicacao": [
-  "Linter responde se existe alguma construção suspeita, como any explícito, variável sem uso, console esquecido ou padrão inseguro. Ele depende de regras configuradas.",
-  "Enquanto o formatter cuida da aparência, o linter olha o significado. Um código pode estar bem formatado e cheio de problemas."
+  "O linter compara o código com uma lista de regras: variável sem uso, any explícito, console esquecido, padrão inseguro. Ele só enxerga o que alguma regra descreve. Se o desconto fosse usado com a conta errada, ficaria calado.",
+  "Cada regra tem uma severidade, o peso do achado. Em geral, o aviso aparece na tela mas não reprova o comando, e o erro reprova. Há opções que fazem avisos reprovarem também.",
+  "Ele é diferente do formatter, que só cuida da aparência: um código bem formatado pode estar cheio de problemas. ESLint é um linter, e o Biome faz os dois papéis."
  ],
- "exemplo": "Um any explícito em TypeScript é apontado pelo linter.",
+ "exemplo": {
+  "cena": "A loja liga o linter no projeto do carrinho, que já tem meses de código escrito sem nenhuma regra.",
+  "passos": [
+   "O linter aponta a variável desconto, calculada e nunca usada. Era o erro do preço cheio.",
+   "Também aponta um console esquecido, que mostrava o endereço do cliente, e um any explícito, que aceita qualquer tipo.",
+   "O time deixa a regra de variável sem uso como aviso, e na semana seguinte outra sobra passa pela integração.",
+   "O time passa essa regra para erro. Agora a integração reprova, e a mudança só entra depois de corrigida."
+  ]
+ },
+ "padrao": true,
+ "problema": "Numa loja de discos, a função do carrinho calcula o desconto e devolve o total sem usá-lo. O código está bem formatado, compila, e os clientes pagam preço cheio.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "A regra da variável sem uso na loja",
+   "linhas": [
+    "Como aviso",
+    "Como erro"
+   ],
+   "colunas": [
+    "No editor",
+    "Na integração"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Aparece",
+      "quem escreve vê"
+     ],
+     [
+      "erro",
+      "Passa",
+      "a sobra entra no código"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Aparece",
+      "quem escreve vê"
+     ],
+     [
+      "certo",
+      "Reprova",
+      "a mudança não entra"
+     ]
+    ]
+   ],
+   "nota": "Vale para o comando sem opção que faça avisos reprovarem."
+  }
+ ],
+ "partes": {
+  "w-biome": "traz o linter e o formatter numa ferramenta só, para projetos JavaScript e TypeScript"
+ },
+ "erros": [
+  "Achar que passar no linter prova que a conta está certa. Isso é trabalho de teste.",
+  "Acumular centenas de avisos que ninguém lê.",
+  "Desligar a regra na linha só para a integração passar, sem anotar o motivo."
+ ],
+ "comecar": "Ligue o conjunto de regras recomendado, rode no projeto e corrija primeiro o que indica erro de verdade. Deixe como erro o que você não quer que entre.",
+ "desafio": {
+  "pergunta": "Ao ligar a regra de any como erro, a loja de discos descobre 400 ocorrências antigas e tudo reprova. Você desliga a regra ou faz o quê?",
+  "resposta": "Não desligue. Cobre como erro só nos arquivos novos ou alterados, deixe o antigo como aviso e vá corrigindo por partes. Assim nenhum any novo entra sem parar as entregas."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

@@ -5,13 +5,136 @@
  "ordem": 5,
  "lugar": "São os sistemas que guardam dados para consulta e relatório, separados do banco da aplicação.",
  "patente": 3,
- "motivo": "É mais do mundo da engenharia de dados.",
- "frase": "Onde ficam os dados usados em relatórios, separados do banco da aplicação.",
+ "motivo": "Explica por que relatório pesado não deve rodar no banco da aplicação. Montar esses repositórios costuma ser da engenharia de dados.",
+ "frase": "Repositórios analíticos guardam os dados usados em relatórios e painéis, separados do banco que atende a aplicação.",
  "explicacao": [
-  "Dados para análise são os que alimentam relatórios, indicadores e dashboards, e não o fluxo do dia a dia de uma aplicação. O processamento transacional, chamado OLTP, faz muitas operações pequenas e de baixa latência. O processamento analítico, chamado OLAP, lê grandes volumes para agregar e comparar.",
-  "A diferença está no padrão de acesso. Data lake, data warehouse e lakehouse são os repositórios em que os dados analíticos costumam ser guardados. Essa separação evita que relatórios pesados derrubem o sistema operacional."
+  "As duas perguntas usam o banco de jeitos diferentes. OLTP, o processamento transacional, faz muitas operações pequenas e rápidas, como gravar um pedido. OLAP, o analítico, lê grandes volumes para somar e comparar.",
+  "Como os dois disputam disco, memória e processador, o relatório pesado vai para outro lugar. A cópia leva atraso, então o time decide quão fresco o número precisa ser.",
+  "Esse outro lugar pode ser um data lake, com o dado bruto, um data warehouse, com o dado organizado, ou um lakehouse, que junta os dois. A escolha depende do formato dos dados e de quem vai consultar.",
+  "Guardar não basta. Alguém precisa ser dono de cada dado, e as variáveis dos modelos de aprendizado precisam ser calculadas do mesmo jeito no treino e no uso."
  ],
- "exemplo": "Perguntas como qual é o pedido atual deste usuário vão ao banco operacional, enquanto como o churn evoluiu por região vai a uma plataforma analítica.",
+ "exemplo": {
+  "cena": "A assinatura de café precisa responder duas perguntas: qual é o pedido atual deste cliente, e como o churn, a taxa de cancelamento, evoluiu por região.",
+  "passos": [
+   "O pedido atual continua no banco do aplicativo, que busca poucas linhas e responde na hora.",
+   "O time passa a copiar pedidos e cancelamentos para um repositório separado, uma vez por noite.",
+   "O relatório de churn roda nessa cópia e pode ler três anos sem travar quem está comprando.",
+   "O time aceita o preço: o painel mostra os dados até a noite anterior, e não o minuto atual."
+  ]
+ },
+ "padrao": true,
+ "problema": "Numa assinatura de café, alguém roda no banco do aplicativo um relatório de cancelamentos dos últimos três anos. Enquanto ele lê milhões de linhas, clientes não conseguem fechar o pedido.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde o relatório passa na assinatura de café",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "Aplicativo",
+     "Atende o cliente que faz e consulta pedidos."
+    ],
+    [
+     "painel",
+     "passo",
+     "Painel de churn",
+     "Mostra os cancelamentos por região."
+    ],
+    [
+     "oper",
+     "dado",
+     "Banco do app",
+     "Guarda o pedido atual, com muitas operações pequenas."
+    ],
+    [
+     "rep",
+     "dado",
+     "Repositório analítico",
+     "Guarda o histórico para somar e comparar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app",
+     "painel"
+    ],
+    [
+     "oper",
+     "rep"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "oper",
+     "Grava e lê o pedido atual do cliente."
+    ],
+    [
+     "oper",
+     "rep",
+     "Uma vez por noite, copia pedidos e cancelamentos.",
+     "dado"
+    ],
+    [
+     "rep",
+     "painel",
+     "Entrega três anos de histórico para o relatório.",
+     "dado"
+    ],
+    [
+     "painel",
+     "oper",
+     "O relatório pesado não consulta o banco do aplicativo.",
+     "barrada"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Onde guardar o histórico",
+   "colunas": [
+    [
+     "Data lake",
+     [
+      "dado bruto, como chegou",
+      "esquema aplicado na leitura"
+     ]
+    ],
+    [
+     "Data warehouse",
+     [
+      "dado organizado antes de gravar",
+      "SQL simples para o negócio"
+     ]
+    ],
+    [
+     "Lakehouse",
+     [
+      "arquivos do lake",
+      "com transações e esquema"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "lake": "recebe o dado bruto, como os cliques do aplicativo, antes de se saber que relatório virá",
+  "warehouse": "entrega ao negócio tabelas prontas, como cancelamentos por mês e região",
+  "lakehouse": "evita duas cópias quando se quer arquivo barato e tabela confiável ao mesmo tempo",
+  "b-mesh": "define que área é dona de cada dado publicado e responde quando ele está errado",
+  "b-feat": "serve aos modelos a mesma variável, calculada igual no treino e em produção"
+ },
+ "erros": [
+  "Rodar o relatório pesado no banco da aplicação porque o dado já está lá.",
+  "Prometer número em tempo real a partir de uma cópia feita uma vez por noite.",
+  "Criar um data lake sem dono nem descrição, onde ninguém sabe o que cada arquivo é."
+ ],
+ "comecar": "Liste os relatórios que hoje consultam o banco da aplicação, quanto cada um demora e com que atraso o negócio aceita o número. Comece pelo mais pesado.",
+ "desafio": {
+  "pergunta": "O atendimento da assinatura de café quer ver no painel o pedido que o cliente fez há um minuto. Ele deve consultar o repositório noturno?",
+  "resposta": "Não. O repositório só tem dados até a noite anterior. O pedido atual é uma consulta pequena e vai ao banco do aplicativo. O repositório fica para as perguntas sobre histórico."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,62 @@
  "lugar": "MongoDB é um dos modelos de banco NoSQL, com documentos no lugar de tabelas e linhas.",
  "patente": 3,
  "motivo": "É produto específico. Os conceitos de NoSQL e modelagem duram mais.",
- "frase": "Banco de documentos JSON, orientado a agregados e com esquema flexível.",
+ "padrao": true,
+ "frase": "MongoDB é um banco de dados que guarda cada registro como um documento, parecido com um JSON, com campos, listas e objetos dentro.",
+ "problema": "Numa clínica veterinária, a ficha do animal está espalhada em cinco tabelas. Cada atendimento começa com várias junções, e um exame novo, com campos próprios, pede mais uma tabela.",
  "explicacao": [
-  "MongoDB é um banco NoSQL que guarda dados em documentos no formato BSON, uma variação binária do JSON. Os documentos de uma mesma coleção não precisam ter exatamente a mesma estrutura, o que facilita a evolução do modelo. Cada documento pode conter objetos e listas aninhados.",
-  "A modelagem gira em torno de como o dado é lido. Dados acessados juntos costumam ficar no mesmo documento, e os índices são criados para as consultas reais da aplicação. O Mongo escala horizontalmente por sharding e oferece transações entre vários documentos desde a versão 4.0, com custo maior que o de uma escrita simples."
+  "O documento é guardado em BSON, uma forma binária do JSON, e documentos de uma mesma coleção, o equivalente da tabela, podem ter campos diferentes. Por isso os dois exames convivem. Dá para exigir regras de formato, se a equipe quiser.",
+  "A modelagem começa pela leitura: o que a tela pede junto fica no mesmo documento. Cada documento tem no máximo 16 MiB, então listas que crescem sem parar vão para outra coleção.",
+  "Gravar um único documento é atômico: ou tudo muda, ou nada. Para vários documentos há transações, desde a versão 4.0 em conjuntos de réplicas e 4.2 em dados divididos. Custam mais que uma gravação simples e, por padrão, expiram em 60 segundos.",
+  "Para crescer, o MongoDB divide a coleção entre servidores, o que se chama sharding. Um campo escolhido, a chave de divisão, decide onde cada documento fica, e uma escolha ruim sobrecarrega um só servidor."
  ],
- "exemplo": "Um cadastro de cliente guarda endereços e telefones dentro do próprio documento, e a tela carrega tudo em uma única leitura.",
- "valeConferir": "Diz que o Mongo não serve para transações fortes, mas ele tem transações entre vários documentos desde a versão 4.0; o custo é maior, não a falta de suporte.",
+ "exemplo": {
+  "cena": "A clínica decide refazer a ficha do animal no MongoDB. A recepção precisa abrir a ficha com tutor, telefones e vacinas, achar o tutor pelo telefone e vender ração baixando o estoque.",
+  "passos": [
+   "A equipe lista o que a tela lê junto: dados do animal, telefones do tutor e vacinas. Tudo isso vai para um só documento, e a ficha abre com uma leitura.",
+   "Um exame de sangue e um raio X têm campos diferentes. Os dois entram na mesma coleção, sem criar tabela nova.",
+   "Buscar o tutor pelo telefone estava lento, porque o banco olhava documento por documento. Um índice no campo telefone resolve.",
+   "Vender a ração mexe na venda e no estoque, que são documentos separados. A equipe usa uma transação para os dois mudarem juntos ou nenhum.",
+   "A clínica vira uma rede com muitas unidades. Só quando um servidor não dá conta, a equipe divide os dados entre vários."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A ficha do animal nos dois modelos",
+   "colunas": [
+    [
+     "Cinco tabelas",
+     [
+      "animal, tutor e telefones separados",
+      "junção a cada atendimento",
+      "exame novo pede tabela ou coluna"
+     ]
+    ],
+    [
+     "Um documento",
+     [
+      "tutor, telefones e vacinas dentro",
+      "uma leitura abre a ficha",
+      "exame novo traz os próprios campos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-embed": "a decisão do que entra na ficha do animal e do que fica em outra coleção, apontado por um identificador"
+ },
+ "erros": [
+  "Achar que sem esquema fixo não é preciso planejar: o formato decide quais consultas ficam baratas.",
+  "Copiar as tabelas uma a uma para coleções e depois juntar tudo na aplicação.",
+  "Criar índice para todo campo: cada índice ocupa espaço e encarece a gravação."
+ ],
+ "comecar": "Liste as telas e gravações mais usadas, desenhe um documento para cada leitura principal e confira se alguma lista dentro dele cresce sem limite.",
+ "desafio": {
+  "pergunta": "A clínica quer guardar na ficha cada pesagem enviada por uma balança a cada minuto, durante a internação e a vida toda. A lista vai dentro do documento do animal?",
+  "resposta": "Não. A lista cresce sem limite e encheria o documento. Guarde as pesagens em outra coleção, apontando para o animal, e deixe na ficha só o peso mais recente."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

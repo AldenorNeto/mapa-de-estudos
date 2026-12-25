@@ -6,12 +6,40 @@
  "lugar": "DynamoDB é um dos bancos NoSQL, com modelo de chave e valor e acesso pensado a partir das chaves.",
  "patente": 3,
  "motivo": "É serviço de um provedor, estudado quando o projeto pede.",
- "frase": "Serviço NoSQL gerenciado da AWS, de chave e valor com escala automática.",
+ "padrao": true,
+ "frase": "DynamoDB é um banco gerenciado da AWS, de chave e valor e de documentos, em que as consultas são planejadas em torno da chave.",
  "explicacao": [
-  "DynamoDB é um banco NoSQL gerenciado pela AWS. Cada tabela tem uma chave de partição, que decide em qual partição o item é guardado, e uma chave de classificação opcional, que ordena os itens dentro da mesma partição. Essas chaves definem o padrão de acesso.",
-  "O modelo exige pensar nas consultas antes de criar a tabela, porque buscas que não usam a chave de partição tendem a ser caras. O custo é cobrado por capacidade de leitura e escrita, com modo provisionado ou sob demanda. O DynamoDB oferece leitura eventualmente consistente e leitura fortemente consistente, escolhida a cada requisição."
+  "A chave de partição decide onde o item é guardado. A chave de classificação, opcional, ordena os itens da mesma partição. Cada item tem até 400 KB.",
+  "A consulta chamada Query usa a chave e lê só uma parte. Sem a chave, resta o Scan, que lê a tabela inteira e cobra por tudo o que leu. Para outra pergunta, cria-se um índice secundário global.",
+  "A leitura é eventualmente consistente por padrão, podendo vir atrasada. A fortemente consistente custa o dobro e não existe nesse índice global. A cobrança é sob demanda ou por capacidade provisionada."
  ],
- "exemplo": "Uma tabela de pedidos usa o identificador do cliente como chave de partição e a data do pedido como chave de classificação.",
+ "exemplo": "Num jogo, a chave de partição é o jogador e a de classificação é a data da partida. As últimas 10 partidas de um jogador saem de uma Query, já em ordem.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Unidades de leitura para achar 200 partidas de um jogador",
+   "itens": [
+    [
+     "Query pelo jogador",
+     25
+    ],
+    [
+     "Scan da tabela",
+     125000
+    ]
+   ],
+   "max": 125000,
+   "nota": "Números inventados: 1 KB por partida, 1 milhão na tabela, leitura eventual. Uma unidade lê 8 KB: 200/8 = 25 e 1.000.000/8 = 125.000."
+  }
+ ],
+ "erros": [
+  "Criar a tabela antes de listar as perguntas: a chave escolhida pode não atender nenhuma.",
+  "Filtrar um Scan achando que sai barato: o filtro age depois da leitura, que já foi cobrada."
+ ],
+ "desafio": {
+  "pergunta": "O jogo passa a listar as partidas de um mapa. A chave da tabela continua no jogador. O que fazer sem ler tudo?",
+  "resposta": "Criar um índice secundário global com o mapa como chave de partição e a data para ordenar. A leitura dele é eventual, o que basta aqui."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

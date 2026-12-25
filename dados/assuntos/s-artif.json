@@ -6,13 +6,22 @@
  "lugar": "É o que o pipeline produz: o pacote que vai para produção. Não é uma dependência de terceiros.",
  "patente": 3,
  "motivo": "É só o nome do resultado do build, necessário para entender o resto.",
- "frase": "Artifact é a saída versionada de um build, como um jar ou uma imagem OCI.",
+ "frase": "Artifact é o arquivo versionado que sai de um build e que de fato vai para o ambiente de execução.",
  "explicacao": [
-  "Artifact é qualquer saída versionada do processo de build, o arquivo que de fato vai para o ambiente de execução. Exemplos são um jar em Java, um tgz do npm, um wheel do Python, um zip ou tar.gz implantável e uma imagem Docker ou OCI.",
-  "A relação com a SBOM é direta: a SBOM descreve o conteúdo interno de um artifact. Por isso a segurança do artifact importa, porque o que foi conferido no código-fonte pode não ser exatamente o que foi empacotado.",
-  "O recomendado é guardar os artifacts em registro com controle de acesso e assinatura, para que o que está em produção seja rastreável até o build que o gerou. Essa garantia é a base da verificação de artifacts."
+  "Pode ser um jar em Java, um tgz do npm, um wheel do Python, um zip ou tar.gz implantável, ou uma imagem OCI, o padrão de contêiner usado pelo Docker.",
+  "O que foi conferido no código-fonte pode não ser o que foi empacotado. A SBOM, a lista de componentes, descreve o conteúdo do artifact.",
+  "Guarde-o num registry, o repositório de artifacts, com controle de acesso e assinatura. Assim se rastreia a produção até o build de origem."
  ],
- "exemplo": "Uma imagem de contêiner publicada em um registry é um artifact; a SBOM dela lista os pacotes que foram empacotados dentro da imagem.",
+ "exemplo": "Uma imagem de um app de receitas é testada em ensaio. Para produção, o time gera outra do mesmo commit, e ela traz uma biblioteca mais nova que ninguém testou.",
+ "padrao": true,
+ "erros": [
+  "Gerar um build para cada ambiente. Gere uma vez e promova o mesmo artifact.",
+  "Confiar numa etiqueta como latest, que pode passar a apontar para outra imagem."
+ ],
+ "desafio": {
+  "pergunta": "No app de receitas, o endereço do banco muda entre ensaio e produção. Isso obriga a gerar duas imagens?",
+  "resposta": "Não. Deixe o endereço na configuração do ambiente e publique em produção a mesma imagem testada, identificada pelo digest, o código calculado do seu conteúdo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

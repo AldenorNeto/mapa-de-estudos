@@ -6,12 +6,21 @@
  "lugar": "É um dos dois tipos de carga de trabalho, o dos relatórios e análises.",
  "patente": 4,
  "motivo": "Importa em relatórios e IA sobre dados, mais para quem trabalha com análise.",
- "frase": "Poucas consultas que percorrem milhões de linhas para comparar e somar.",
+ "padrao": true,
+ "frase": "OLAP é o trabalho de responder perguntas de análise, lendo muitas linhas de um período longo para somar e comparar.",
  "explicacao": [
-  "OLAP é o processamento analítico: poucas consultas, mas que percorrem milhões de linhas para agregar, comparar e observar tendências ao longo do tempo.",
-  "Um sistema OLAP é otimizado para leitura de grandes volumes. Por isso a mesma informação costuma ser copiada do banco transacional para ele antes de ser analisada."
+  "São poucas consultas, mas cada uma percorre milhões de linhas e devolve um resumo, como total por bairro e por ano. Quem pergunta aceita esperar segundos ou minutos.",
+  "Bancos feitos para isso costumam guardar cada coluna separada, o armazenamento colunar. Assim a consulta lê só as colunas que usa. Os dados em geral chegam copiados do banco das operações, em intervalos."
  ],
- "exemplo": "Calcular o faturamento de cada região nos últimos cinco anos é uma consulta OLAP.",
+ "exemplo": "Uma empresa de energia pergunta o consumo médio por bairro nos últimos cinco anos. A tabela de medições tem 40 colunas, e a consulta usa só bairro, data e consumo.",
+ "erros": [
+  "Esperar o dado do último segundo numa cópia que é carregada uma vez por noite.",
+  "Fazer a análise no banco que recebe as operações e deixar quem está usando o sistema esperando."
+ ],
+ "desafio": {
+  "pergunta": "A empresa quer avisar o morador no instante em que o consumo dele passa do limite. A base de análise é carregada à noite. O aviso deve sair dela?",
+  "resposta": "Não. Ela só teria o dado no dia seguinte. O aviso deve sair de onde a medição chega, e a base de análise segue para médias e comparações."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [
