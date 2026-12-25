@@ -6,13 +6,44 @@
  "lugar": "Fica dentro de Estratégias de deploy porque é a troca gradual que dispensa um ambiente paralelo.",
  "patente": 4,
  "motivo": "É o comportamento padrão de várias plataformas, então raramente exige decisão.",
- "frase": "Rolling update substitui instâncias antigas pelas novas aos poucos, sem trocar tudo de uma vez.",
+ "frase": "Rolling update troca as cópias de um serviço em lotes, desligando as antigas à medida que as novas ficam prontas.",
  "explicacao": [
-  "Rolling update atualiza as instâncias em lotes, substituindo servidores ou pods antigos pelos novos progressivamente. Durante a troca, parte do sistema roda a versão antiga e parte roda a nova.",
-  "É o padrão do Deployment no Kubernetes. Ele não exige dois ambientes completos, ao contrário do blue/green, e por isso costuma ser mais barato.",
-  "O ponto de atenção é a convivência das duas versões, que precisam ser compatíveis com o mesmo banco e com as mesmas chamadas."
+  "O serviço roda em várias cópias, chamadas pods no Kubernetes. Em vez de desligar todas, a plataforma sobe algumas novas, espera ficarem prontas e retira antigas.",
+  "No Deployment do Kubernetes esse é o padrão. Duas opções controlam o ritmo: quantos pods extras podem existir e quantos podem faltar, ambas com padrão de 25 por cento.",
+  "Não exige um segundo ambiente inteiro. Em troca, durante a atualização as duas versões atendem juntas, e voltar atrás é outra troca em lotes."
  ],
- "exemplo": "Um Deployment com 10 pods atualiza três de cada vez, e o serviço continua respondendo durante a troca.",
+ "exemplo": "Uma API de boletos tem 10 pods. Com o padrão, o extra arredonda para cima, 3, e a falta arredonda para baixo, 2. Na troca há no máximo 13 pods e pelo menos 8 disponíveis.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Limites durante a troca dos 10 pods",
+   "max": 13,
+   "itens": [
+    [
+     "Máximo de pods",
+     13
+    ],
+    [
+     "Desejado",
+     10
+    ],
+    [
+     "Mínimo disponível",
+     8
+    ]
+   ],
+   "nota": "10 mais 3 dá 13; 10 menos 2 dá 8. O 25% de 10 é 2,5."
+  }
+ ],
+ "erros": [
+  "Não dizer à plataforma quando o pod está pronto, e ela mandar pedidos cedo demais.",
+  "Publicar versões que não convivem, como uma que muda o formato da resposta."
+ ],
+ "desafio": {
+  "pergunta": "Na API de boletos, a versão nova grava a data em um formato que a antiga não lê. O rolling update padrão serve?",
+  "resposta": "Não como está, porque as duas atendem juntas. Publique antes uma versão que leia os dois formatos e só depois a que grava o novo. Trocar tudo de uma vez com blue/green evita a mistura, mas a volta só funciona se a antiga ler o que a nova gravou."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

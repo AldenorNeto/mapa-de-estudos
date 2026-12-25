@@ -6,13 +6,22 @@
  "lugar": "Pinia é uma implementação de gerenciamento de estado global, parte do tema de estado no frontend com Vue.",
  "patente": 3,
  "motivo": "É biblioteca específica. O conceito está em Gerenciamento de estado.",
- "frase": "Biblioteca oficial do Vue para estado global, com devtools e suporte a SSR.",
+ "padrao": true,
+ "frase": "Pinia é a biblioteca oficial do Vue para guardar estado global, o dado que várias partes da tela leem e alteram.",
  "explicacao": [
-  "Pinia é a biblioteca oficial de estado global do Vue. Uma store reúne state, getters, que são como computeds da store, e actions, que alteram o estado e podem ser assíncronas. Ela é usada para dados que muitas partes da tela precisam, como usuário logado, tema ou carrinho.",
-  "Pinia traz integração com as devtools, suporte a SSR e uma API pequena, em que cada store é um módulo separado. Nem tudo precisa estar nela: estado que morre quando a tela muda pode ficar em um composable. A persistência no armazenamento do navegador não vem pronta e costuma ser feita com um plugin."
+  "Uma store reúne o state, que é o dado, os getters, que são valores calculados a partir dele, e as actions, funções que o alteram e podem ser assíncronas.",
+  "Ela serve para dados como usuário logado, tema ou carrinho. O que morre quando a tela fecha fica no componente ou em um composable, que é uma função com lógica reutilizável.",
+  "A Pinia se integra às devtools e tem suporte a SSR, a página montada no servidor. Ela não grava nada no navegador sozinha: para sobreviver ao recarregar, escreva esse código ou use um plugin."
  ],
- "exemplo": "Uma store de carrinho guarda os itens, um getter calcula o total e uma action adiciona um produto de forma assíncrona.",
- "valeConferir": "O texto apresenta a persistência como recurso do Pinia, mas ela depende de um plugin.",
+ "exemplo": "A store carrinho guarda 2 canecas de R$ 30 cada. O getter total dá R$ 60. A action adicionar consulta o preço na API e inclui a terceira: o total vira R$ 90.",
+ "erros": [
+  "Desestruturar o state direto da store perde a reatividade; use storeToRefs.",
+  "Colocar tudo na store, até o estado de um modal que só um componente usa."
+ ],
+ "desafio": {
+  "pergunta": "Na loja do exemplo, a cliente recarrega a página e o carrinho com 3 canecas volta vazio. A store está certa. O que falta?",
+  "resposta": "Falta persistir. A Pinia mantém o estado só na memória. Grave o carrinho no localStorage, com um plugin de persistência ou código próprio, e leia de volta ao iniciar."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

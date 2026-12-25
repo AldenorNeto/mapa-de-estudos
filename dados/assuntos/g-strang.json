@@ -6,12 +6,13 @@
  "lugar": "O strangler pattern é uma estratégia de refatoração de legado, feita por substituição gradual em vez de reescrita total.",
  "patente": 2,
  "motivo": "É a técnica mais conhecida para trocar legado aos poucos, rápida de entender.",
- "frase": "Padrão que substitui um sistema antigo aos poucos, por trás de uma fachada.",
+ "frase": "Strangler pattern é trocar um sistema antigo aos poucos: uma fachada recebe os pedidos e manda cada rota para o código antigo ou para o novo.",
  "explicacao": [
-  "O strangler pattern consiste em colocar uma camada de roteamento na frente do sistema antigo. As requisições passam por ela, e cada funcionalidade é reimplementada em um sistema novo e direcionada para lá quando estiver pronta. Com o tempo, o sistema antigo fica sem uso e pode ser desligado.",
-  "O nome vem da figueira estranguladora, que cresce em volta de uma árvore até substituí-la. A vantagem é que a troca acontece sem uma data única de virada, e cada etapa pode ser revertida direcionando a rota de volta ao antigo. O desafio é manter os dois sistemas consistentes enquanto convivem."
+  "A fachada é uma camada de roteamento, como um proxy, que fica na frente do sistema antigo. Quem usa continua no mesmo endereço.",
+  "Cada funcionalidade é refeita no sistema novo e, quando fica pronta, a rota dela passa a apontar para lá. Se der errado, a rota volta para o antigo. Quando nenhuma rota usa o antigo, ele pode ser desligado.",
+  "Não existe uma data única de virada. O preço é que os dois sistemas convivem por um tempo e precisam enxergar os mesmos dados. O nome vem de uma figueira que envolve a árvore até substituí-la."
  ],
- "exemplo": "Um proxy envia as rotas de login para o serviço novo e todas as outras para o sistema antigo, que vai sendo reduzido rota a rota.",
+ "exemplo": "Numa loja virtual, um proxy manda as rotas de login para o serviço novo e todas as outras para o sistema antigo. Depois migram o carrinho e o pagamento, uma rota de cada vez.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -19,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "padrao": true,
+ "erros": [
+  "Migrar rotas sem combinar como os sistemas vão ver os mesmos dados.",
+  "Parar no meio e manter os dois sistemas para sempre."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, um cliente troca a senha no serviço novo de login. Depois, uma falha faz a rota voltar ao antigo. O que precisa estar garantido para ele entrar?",
+  "resposta": "A senha nova tem de ter chegado também ao sistema antigo, ou os dois precisam ler o mesmo cadastro. Sem isso, voltar a rota faz o sistema antigo recusar a senha nova."
  }
 }

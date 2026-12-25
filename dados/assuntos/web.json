@@ -6,12 +6,119 @@
  "lugar": "É uma área de aplicação da computação: sistemas acessados pelo navegador.",
  "patente": 6,
  "motivo": "É por onde a maioria dos produtos chega às pessoas, mas a construção de telas é das partes mais automatizadas.",
- "frase": "Construção de sistemas usados pelo navegador, da tela ao servidor.",
+ "padrao": true,
+ "frase": "Desenvolvimento web é construir sistemas usados pelo navegador, desde a tela que a pessoa vê até o servidor que grava os dados.",
+ "problema": "Um cliente clica em comprar e nada acontece. O erro pode estar no navegador, no servidor que recebe o pedido, na regra de negócio ou no banco, e quem não conhece o caminho procura no lugar errado.",
+ "exemplo": {
+  "cena": "Ana compra uma caneca de R$ 30 numa loja online. O pedido sai do navegador dela e precisa terminar gravado no banco.",
+  "passos": [
+   "A tela, em JavaScript, envia o pedido por HTTP, o protocolo de pedido e resposta da web.",
+   "O servidor web recebe. Arquivo como imagem ele mesmo entrega; o pedido de compra ele encaminha à aplicação.",
+   "O backend confere o preço e o estoque, sem confiar no valor que veio do navegador.",
+   "O backend grava o pedido no banco e responde.",
+   "A tela mostra a confirmação sem recarregar a página."
+  ]
+ },
  "explicacao": [
-  "Uma aplicação web tem duas metades. No navegador, o JavaScript roda na main thread e cuida da tela. No servidor, o backend executa as regras de negócio e grava os dados.",
-  "Entre as duas fica o servidor web, que recebe os pedidos HTTP, entrega arquivos e encaminha o resto. O caminho pela rede, a entrega do código e a infraestrutura são áreas próprias, porque servem a qualquer sistema, e não só à web."
+  "Uma aplicação web tem duas metades que só conversam por pedidos e respostas. O frontend roda no computador da pessoa e cuida da tela. O backend roda no servidor, aplica as regras e guarda os dados.",
+  "Entre as duas costuma ficar o servidor web, que entrega arquivos e encaminha o resto. Ele não decide se Ana pode comprar: essa regra é do backend.",
+  "A divisão define onde cada decisão deve morar. O navegador é do visitante, que pode alterar o que ele envia. Por isso a tela valida para ajudar, e o servidor valida para proteger.",
+  "Ela também orienta a busca do erro: veja se o pedido saiu do navegador, que código a resposta trouxe e o que os registros do servidor mostram. Rede, entrega do código e infraestrutura valem para qualquer sistema e têm assuntos próprios."
  ],
- "exemplo": "Uma loja online passa pela CDN e pelo WAF, depois pelo balanceador e pelo Node, até gravar o pedido no PostgreSQL.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A compra de Ana, ida e volta",
+   "nos": [
+    [
+     "nav",
+     "passo",
+     "Navegador",
+     "Roda o frontend, a tela que Ana usa."
+    ],
+    [
+     "web",
+     "passo",
+     "Servidor web",
+     "Recebe HTTP, entrega arquivos e encaminha o resto."
+    ],
+    [
+     "app",
+     "passo",
+     "Backend",
+     "Aplica as regras de preço e estoque."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda pedidos e estoque."
+    ]
+   ],
+   "fileiras": [
+    [
+     "nav"
+    ],
+    [
+     "web"
+    ],
+    [
+     "app"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "nav",
+     "web",
+     "Envia o pedido de compra."
+    ],
+    [
+     "web",
+     "app",
+     "Encaminha o pedido."
+    ],
+    [
+     "app",
+     "banco",
+     "Confere o estoque e grava o pedido."
+    ],
+    [
+     "banco",
+     "app",
+     "Confirma a gravação.",
+     "dado"
+    ],
+    [
+     "app",
+     "web",
+     "Responde que o pedido foi criado."
+    ],
+    [
+     "web",
+     "nav",
+     "Entrega a confirmação."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-front": "a metade que Ana vê: monta a tela, envia o pedido e mostra a resposta",
+  "w-back": "a metade que decide: confere preço e estoque e grava o pedido",
+  "w-serv": "a porta de entrada que entrega arquivos e encaminha o pedido ao backend"
+ },
+ "erros": [
+  "Confiar no preço enviado pelo navegador.",
+  "Mostrar sucesso na tela antes de o servidor confirmar, sem tratar a falha.",
+  "Procurar o erro no código antes de ver se o pedido saiu e o que voltou."
+ ],
+ "comecar": "Abra a aba de rede das ferramentas do navegador, faça uma ação num site e leia o pedido: endereço, método, código da resposta e tempo.",
+ "desafio": {
+  "pergunta": "Ana altera o pedido no navegador e compra a caneca de R$ 30 por R$ 1. Onde corrigir, sabendo que a tela já esconde o campo de preço?",
+  "resposta": "No backend. Ele deve buscar o preço pelo código do produto no banco e ignorar o valor recebido. Esconder ou travar o campo na tela não impede quem monta o próprio pedido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

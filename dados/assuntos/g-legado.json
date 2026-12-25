@@ -6,17 +6,67 @@
  "lugar": "É uma prática da engenharia de software: muda a estrutura de um sistema em uso sem mudar o que ele faz.",
  "patente": 6,
  "motivo": "Existe muito sistema antigo, e mudar sem quebrar exige critério. A execução já recebe ajuda da IA.",
- "frase": "Melhorar código antigo aos poucos, mantendo o sistema funcionando em produção.",
+ "frase": "Refatorar um legado é melhorar por dentro um código antigo, em passos pequenos, sem mudar o que ele faz e sem parar o sistema.",
  "explicacao": [
-  "Refatorar um sistema legado é mudar a estrutura interna sem alterar o comportamento que o usuário percebe. O risco está em reescrever tudo de uma vez, o que costuma atrasar, acumular bugs e parar entregas. Por isso, a abordagem mais segura é incremental.",
-  "Antes de mexer, convém criar testes que descrevam o comportamento atual, para ter uma rede de segurança. Depois, cada mudança deve ser pequena, revisada, testada e implantada com impacto controlado, com possibilidade de voltar atrás. Um padrão comum é envolver o legado com novas camadas e migrar partes uma a uma, como no strangler pattern."
+  "Refatorar é mudar a estrutura interna sem mudar o comportamento que o usuário percebe. Por isso, a primeira coisa é saber qual é o comportamento de hoje.",
+  "Os testes que descrevem o que o código já faz, certo ou estranho, viram a rede de segurança. Sem eles, ninguém sabe se a mudança alterou algo.",
+  "Com a rede pronta, cada passo é pequeno, revisado, testado e reversível. Reescrever tudo de uma vez junta todos os riscos num só dia e costuma atrasar e acumular defeitos.",
+  "Quando o que precisa sair é um sistema inteiro, a mesma ideia vale em escala maior: uma camada na frente encaminha parte por parte para o código novo."
  ],
- "exemplo": "Uma função de cálculo de frete é coberta por testes, depois reescrita em um módulo novo, e a chamada antiga passa a usar esse módulo aos poucos.",
+ "exemplo": {
+  "cena": "A função de frete funciona em produção, mas ninguém entende todas as regras dela. A equipe decide melhorar só esse pedaço, sem parar de vender.",
+  "passos": [
+   "Antes de mexer, escreve testes que registram o que a função faz hoje, inclusive as regras estranhas.",
+   "Descobre que um frete de R$ 12,40 sai como R$ 13, porque o código antigo arredonda para cima. O teste registra isso.",
+   "Reescreve o cálculo num módulo novo e roda os mesmos testes até darem o mesmo resultado.",
+   "Faz a chamada antiga usar o módulo novo primeiro em parte dos pedidos, podendo voltar atrás.",
+   "Quando todos os pedidos usam o novo, apaga a função antiga."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    55
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "Uma loja precisa mexer no cálculo de frete, escrito há anos e sem testes. Cada ajuste quebra outra coisa. A proposta de reescrever o sistema inteiro pararia as entregas por meses.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Dois jeitos de mexer no frete",
+   "colunas": [
+    [
+     "Reescrever tudo",
+     [
+      "entregas novas paradas por meses",
+      "o erro aparece só na virada",
+      "voltar atrás é difícil"
+     ]
+    ],
+    [
+     "Aos poucos",
+     [
+      "a loja continua vendendo",
+      "o teste acusa a cada passo",
+      "dá para voltar ao código antigo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-strang": "leva o passo a passo para um sistema inteiro, com uma fachada que escolhe quem responde cada rota"
+ },
+ "erros": [
+  "Reescrever tudo de uma vez esperando uma virada sem surpresas.",
+  "Mexer antes de ter testes que mostrem o comportamento atual.",
+  "Corrigir uma regra de negócio no mesmo passo em que se reorganiza o código."
+ ],
+ "comecar": "Escolha um trecho pequeno que dói para mudar e escreva testes que registrem o que ele devolve hoje para entradas reais.",
+ "desafio": {
+  "pergunta": "O arredondamento do frete de R$ 12,40 para R$ 13 parece um erro. A equipe deve corrigir enquanto reescreve o módulo?",
+  "resposta": "Não no mesmo passo. Mantenha o comportamento, confirme com quem cuida da regra e, se for erro, corrija depois numa mudança separada, com o teste atualizado."
  }
 }

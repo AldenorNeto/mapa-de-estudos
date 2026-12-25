@@ -6,18 +6,86 @@
  "lugar": "É uma das preocupações da engenharia de software, ao lado de projetar, entregar e observar.",
  "patente": 5,
  "motivo": "É o vocabulário para revisar código. As ferramentas já cobrem boa parte.",
- "frase": "Conjunto de propriedades que fazem um software funcionar bem e ser fácil de mudar.",
+ "frase": "Qualidade de software é o quanto um programa funciona bem para quem usa e continua fácil de entender, testar e mudar.",
  "explicacao": [
-  "Qualidade de código é o conjunto de propriedades que determinam quão fácil é entender, modificar, testar, operar e evoluir um software. Não existe uma métrica única, e funcionar não basta: o código precisa continuar compreensível daqui a dois anos.",
-  "As dimensões incluem correção, legibilidade, manutenibilidade, testabilidade, confiabilidade, segurança, desempenho, consistência e evolutividade. Elas se dividem em qualidade interna, como arquitetura e nomes, e externa, como bugs, latência e disponibilidade.",
-  "Parte disso pode ser medida por ferramentas que checam cedo, do formatter ao quality gate."
+  "Funcionar hoje não basta. A escola sentiu dois problemas diferentes: o boleto errado, que as famílias viram, e o código confuso, que só a equipe via.",
+  "O primeiro é qualidade externa: correção, disponibilidade, desempenho, segurança. O segundo é interna: legibilidade, facilidade de testar e de mudar. O confuso tornou o erro mais provável.",
+  "Não existe uma nota única. Cada dimensão se observa de um jeito, e parte se mede por ferramenta, desde a aparência do código. Um quality gate usa essas medidas para barrar a mudança fora do mínimo.",
+  "As defesas se completam: a ferramenta pega o padrão conhecido, o teste pega o resultado errado e a revisão julga se a mudança faz sentido."
  ],
- "exemplo": "Uma função com parâmetros any e 150 linhas dentro de um if pode funcionar hoje e ainda assim ser difícil de manter.",
+ "exemplo": {
+  "cena": "A função que calcula a mensalidade tem 150 linhas dentro de um if e parâmetros do tipo any, que aceitam qualquer coisa. Funciona, até precisar mudar.",
+  "passos": [
+   "A escola pede que o vencimento de fim de semana passe para o próximo dia útil.",
+   "A alteração quebra o desconto de irmãos, e as famílias recebem boletos errados.",
+   "A equipe escreve testes que fixam os valores corretos e separa a função em partes com tipos claros.",
+   "A verificação automática passa a barrar any novo, e outra pessoa revisa cada mudança."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11,
    69
   ]
+ },
+ "padrao": true,
+ "problema": "O sistema de mensalidades de uma escola emite os boletos sem reclamações. Quando a regra de vencimento muda, um ajuste simples leva dias e estraga o desconto de irmãos.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Por fora e por dentro na escola",
+   "linhas": [
+    "Código claro",
+    "Código confuso"
+   ],
+   "colunas": [
+    "Boleto certo",
+    "Boleto errado"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Bom dos dois lados",
+      "onde se quer chegar"
+     ],
+     [
+      "erro",
+      "Claro e errado",
+      "clareza não garante acerto"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Funciona, caro de mudar",
+      "a escola antes do pedido"
+     ],
+     [
+      "erro",
+      "Confuso e errado",
+      "a escola depois do ajuste"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-inter": "o lado de dentro, que decide quanto custa a próxima mudança",
+  "w-exter": "o lado de fora, onde as famílias percebem se o sistema serve",
+  "w-ferr": "a checagem mais barata, que aponta problemas conhecidos sozinha",
+  "g-teste": "a prova repetível de que o resultado continua certo depois de mexer",
+  "g-revisao": "o julgamento de outra pessoa sobre o que ferramenta e teste não enxergam"
+ },
+ "erros": [
+  "Tratar software que funciona como software de qualidade.",
+  "Procurar um número único que resuma tudo.",
+  "Cuidar só da aparência do código e deixar o resultado sem teste."
+ ],
+ "comecar": "Escolha o trecho que mais muda, anote o que dói por fora e por dentro e trate primeiro o que o usuário sente.",
+ "desafio": {
+  "pergunta": "Com a função de mensalidade já separada e legível, um boleto sai com o desconto de irmãos errado. O problema é de qualidade interna ou externa, e o que acrescentar?",
+  "resposta": "Externa: a família recebe o valor errado, mesmo com código claro. Acrescente um teste com o caso dos irmãos, que falha antes da correção e passa depois."
  }
 }

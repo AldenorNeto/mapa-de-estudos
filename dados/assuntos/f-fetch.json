@@ -6,12 +6,22 @@
  "lugar": "Estado do servidor é um tipo de gerenciamento de estado, distinto do estado local e do estado global do cliente.",
  "patente": 4,
  "motivo": "Tratar dado do servidor à parte simplifica a tela, com bibliotecas prontas.",
- "frase": "Estado vindo do servidor, com cache, loading, erro e atualização automática.",
+ "padrao": true,
+ "frase": "Estado do servidor é o dado que pertence a uma API e que a tela guarda só como cópia, a qual pode ficar velha.",
  "explicacao": [
-  "Estado do servidor são dados que pertencem a uma API e apenas são exibidos no frontend. Chamar o axios direto no componente mistura busca, cache e controle de estados com a tela. Uma camada de data fetching, como o TanStack Query, centraliza essas tarefas.",
-  "Com ela, o cache é automático, a aplicação ganha estados de loading, erro e sucesso prontos, e a busca é refeita quando a aba volta ao foco ou quando os dados ficam obsoletos. Isso trata o dado desatualizado de forma explícita, o que torna a aplicação mais robusta."
+  "Outra pessoa pode mudar o dado a qualquer momento. Chamar o axios direto no componente mistura busca, cache e erro com a tela.",
+  "Uma camada como o TanStack Query assume isso. Cada consulta tem uma chave, o resultado fica em cache e a tela recebe carregando, erro ou sucesso. A cópia velha é buscada de novo quando a aba volta ao foco.",
+  "A decisão é o prazo de validade da cópia, o staleTime. O padrão é zero: ela já nasce velha. Um prazo maior poupa pedidos e mostra dado antigo por mais tempo."
  ],
- "exemplo": "Uma tela de produtos usa uma query com chave fixa, e ao voltar para a aba o TanStack Query refaz a busca para trazer dados atualizados.",
+ "exemplo": "Bia abre a tela de estoque, chave produtos, e vê 3 canecas. Outra pessoa vende 2. Quando Bia volta à aba, a consulta é refeita e mostra 1.",
+ "erros": [
+  "Copiar o resultado para uma store: uma das cópias fica para trás.",
+  "Achar que o cache está sempre atual."
+ ],
+ "desafio": {
+  "pergunta": "Bia reclama que a tela de estoque faz um pedido a cada volta à aba. O estoque muda poucas vezes por dia, e um atraso de um minuto é aceito. O que você ajusta?",
+  "resposta": "Defina staleTime de um minuto nessa consulta. Dentro do prazo a volta à aba usa o cache; depois dele, busca de novo. Desligar toda atualização deixaria o número velho sem limite."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

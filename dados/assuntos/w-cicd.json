@@ -6,17 +6,105 @@
  "lugar": "É a primeira etapa da entrega: juntar o código de todos com frequência.",
  "patente": 6,
  "motivo": "É prática esperada em qualquer equipe, com ferramentas já maduras.",
- "frase": "Juntar o código de todos com frequência e testar a cada push.",
+ "frase": "Integração contínua é juntar o código de todos várias vezes por dia e deixar uma máquina compilar e testar cada envio.",
  "explicacao": [
-  "Integração contínua, ou CI, junta o código de todos em um repositório compartilhado várias vezes por dia. A cada push, builds e testes rodam sozinhos, para achar problemas quando ainda são baratos de corrigir.",
-  "O trunk-based development ajuda nisso, porque mantém todos na branch principal, com branches de vida curta."
+  "Integração contínua, ou CI, troca uma junção grande e rara por muitas pequenas. Com pouca coisa nova por vez, o conflito é menor e o suspeito é a última mudança.",
+  "Juntar sem conferir só espalha o defeito. Por isso cada push dispara build e testes sozinho, sem depender de alguém lembrar.",
+  "O aviso só vale se for levado a sério: principal quebrada é consertada ou revertida antes de seguir. E o retorno precisa ser rápido, ou as pessoas deixam de esperar.",
+  "Para integrar com frequência, o trabalho não pode ficar escondido em branches longas. Ter só o servidor rodando não basta."
  ],
- "exemplo": "Um push dispara lint, testes e build da imagem. Se algo falha, o autor descobre em minutos.",
+ "exemplo": {
+  "cena": "A equipe de um app de reservas passa a enviar o código ao repositório compartilhado várias vezes por dia. Um servidor de CI reage a cada push.",
+  "passos": [
+   "Uma pessoa envia uma mudança pequena no cadastro.",
+   "O servidor roda o lint, que procura construções suspeitas, depois os testes e o build da imagem.",
+   "Um teste de login falha, e o autor é avisado em minutos.",
+   "Ele corrige antes de qualquer outra coisa, e a branch principal volta a passar."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    11,
    56
   ]
+ },
+ "padrao": true,
+ "problema": "Duas pessoas trabalham duas semanas separadas no mesmo app. Na hora de juntar, há conflitos por toda parte e o login para de funcionar. Ninguém sabe qual mudança causou.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho de um push",
+   "nos": [
+    [
+     "a",
+     "pessoa",
+     "Autor A",
+     "Envia mudanças pequenas várias vezes por dia."
+    ],
+    [
+     "b",
+     "pessoa",
+     "Autor B",
+     "Envia a mudança no cadastro."
+    ],
+    [
+     "main",
+     "dado",
+     "Principal",
+     "O código compartilhado por todos."
+    ],
+    [
+     "ci",
+     "passo",
+     "CI",
+     "Roda lint, testes e build a cada push."
+    ]
+   ],
+   "fileiras": [
+    [
+     "a",
+     "b"
+    ],
+    [
+     "main",
+     "ci"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "a",
+     "main",
+     "Junta sua parte mais cedo, no mesmo dia."
+    ],
+    [
+     "b",
+     "main",
+     "Faz o push da mudança no cadastro."
+    ],
+    [
+     "main",
+     "ci",
+     "O push dispara lint, testes e build."
+    ],
+    [
+     "ci",
+     "b",
+     "Avisa em minutos que o teste de login falhou."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-trunk": "o hábito de branches curtas que faz a junção acontecer de fato todos os dias"
+ },
+ "erros": [
+  "Chamar de CI um servidor que testa branches que só se juntam no fim do mês.",
+  "Deixar a branch principal quebrada e continuar empilhando mudanças."
+ ],
+ "comecar": "Faça cada push rodar o build e os testes que já existem, e combine que consertar a principal quebrada vem antes de tudo.",
+ "desafio": {
+  "pergunta": "No app de reservas, os testes passaram a levar 50 minutos e as pessoas enviam código uma vez por dia para não esperar. O que mudar?",
+  "resposta": "Encurtar o retorno: rodar primeiro lint e testes rápidos em cada push, paralelizar ou mover os lentos para uma etapa seguinte. Assim volta a valer a pena integrar em pedaços pequenos."
  }
 }

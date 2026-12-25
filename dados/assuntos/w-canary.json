@@ -6,13 +6,40 @@
  "lugar": "Fica dentro de Estratégias de deploy porque é a estratégia que troca a versão de forma gradual.",
  "patente": 5,
  "motivo": "É a estratégia mais útil para mudanças arriscadas, inclusive troca de modelo.",
- "frase": "Canary libera a nova versão para uma pequena parte dos usuários e aumenta aos poucos.",
+ "frase": "Canary entrega a versão nova primeiro a uma pequena parte dos usuários e só aumenta essa parte se os números continuarem bons.",
  "explicacao": [
-  "Canary release expõe a nova versão primeiro a uma pequena porcentagem de usuários, como 5% ou 10%. Enquanto isso, o time monitora métricas e erros.",
-  "Se tudo estiver bem, a porcentagem sobe gradualmente até chegar a 100%. Se os indicadores piorarem, o tráfego volta para a versão anterior, e o dano fica limitado a quem viu a mudança.",
-  "A técnica é usada por grandes empresas de internet e depende de monitoramento confiável, porque sem métricas não há como comparar a versão nova com a antiga."
+  "Parte pequena dos pedidos, como 5 por cento, vai para a versão nova. O resto segue na antiga, que serve de comparação.",
+  "A equipe compara erros e tempo de resposta das duas. Se a nova está igual ou melhor, a fatia sobe em degraus até 100 por cento. Se piora, volta a zero.",
+  "Assim o dano fica limitado a quem caiu na fatia. Sem medir cada versão em separado, o canary vira só uma troca lenta."
  ],
- "exemplo": "Uma versão nova atende 5% das requisições; quando a taxa de erro sobe, o tráfego para ela volta a zero.",
+ "exemplo": "Um app de música troca o motor de recomendação. Em 10 mil pedidos, 5 por cento, ou 500, vão ao novo. Ele falha em 4 por cento, ou 20 pedidos; o antigo falha em 0,5 por cento. A fatia volta a zero.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Falhas da versão nova em 10 mil pedidos",
+   "max": 400,
+   "itens": [
+    [
+     "Nova para todos",
+     400
+    ],
+    [
+     "Nova só em 5%",
+     20
+    ]
+   ],
+   "nota": "Números inventados. 4% de 10.000 é 400; 4% de 500 é 20."
+  }
+ ],
+ "erros": [
+  "Olhar só o total de erros, onde a fatia pequena some no meio do resto.",
+  "Aumentar a fatia antes de haver pedidos suficientes para comparar."
+ ],
+ "desafio": {
+  "pergunta": "No app de música, o novo motor não dá erro, mas quem cai na fatia pula o dobro de músicas. A fatia sobe?",
+  "resposta": "Não. Erro técnico zero não prova que melhorou. Uma métrica de uso piorou, então volte a fatia a zero e investigue. Essa métrica devia estar entre os critérios antes de começar."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

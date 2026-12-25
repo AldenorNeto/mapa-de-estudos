@@ -16,13 +16,57 @@
  "motivo": "Mostra em que carga o sistema começa a falhar, antes que o usuário descubra.",
  "frase": "Teste de carga envia um volume controlado de requisições a um sistema para ver até onde ele aguenta antes de ficar lento ou falhar.",
  "explicacao": [
-  "O teste começa com a carga esperada e sobe até o ponto em que o tempo de resposta piora. Esse ponto mostra a capacidade real. A medida principal é o p95 e o p99, porque a média esconde os casos lentos.",
-  "Para que p95 e p99 sejam confiáveis, o gerador de carga precisa enviar pedidos em ritmo fixo. Quando ele espera cada resposta antes de enviar o próximo, acontece a omissão coordenada, e os números parecem melhores do que são.",
-  "Por isso o teste de carga depende de duas escolhas: ritmo fixo de envio e percentis altos. Juntas, mostram a degradação de verdade."
+  "O teste começa na carga de hoje e sobe até a que se espera. Onde o tempo de resposta piora, está o limite atual, e é melhor achá-lo num ensaio do que com cliente.",
+  "A medida que importa é o percentil alto, como p95 e p99, porque a média esconde os pedidos lentos. A meta é escrita antes, para o resultado ser sim ou não.",
+  "Esses números só valem se o gerador enviar em ritmo fixo. Se ele espera cada resposta para mandar a próxima, manda menos justo quando o sistema trava e esconde a lentidão.",
+  "Achado o limite, olhe qual recurso esgotou, corrija e repita. Forçar além do esperado só para ver como quebra costuma se chamar teste de estresse."
  ],
- "exemplo": "Uma loja espera 300 pedidos por segundo no pico. O teste sobe até 600 e vê que o p99 passa de 1 s a partir de 450 pedidos por segundo. Esse número vira o limite conhecido, e a equipe decide escalar o banco antes da campanha.",
+ "exemplo": {
+  "cena": "A meta é que o p99 fique abaixo de 1 s com 600 pedidos por segundo, o esperado na campanha. O p99 é o tempo que 99 de cada 100 pedidos não passam.",
+  "passos": [
+   "O gerador envia 300 pedidos por segundo, em ritmo fixo, num ambiente parecido com o de produção.",
+   "A carga sobe em degraus até 600, e o p99 é anotado em cada um.",
+   "O p99 já passa de 1 s com 450 pedidos por segundo, menos que os 600 esperados na campanha.",
+   "A equipe olha os recursos, vê o banco no limite e aumenta a capacidade dele.",
+   "Repete o mesmo teste antes da campanha para confirmar a meta."
+  ]
+ },
  "erros": [
-  "Testar só a média de tempo de resposta.",
-  "Usar carga bem abaixo do pico real e concluir que o sistema aguenta."
- ]
+  "Olhar só a média do tempo de resposta.",
+  "Testar com carga bem abaixo do pico esperado e concluir que o sistema aguenta.",
+  "Testar num ambiente muito menor que o real e tratar o número como o limite de produção."
+ ],
+ "padrao": true,
+ "problema": "Uma loja atende bem o pico de 300 pedidos por segundo e vai lançar uma campanha que deve dobrar isso. Ninguém sabe se o sistema aguenta, e descobrir no dia significa perder vendas.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "p99 da loja em cada degrau de carga",
+   "unidade": " ms",
+   "max": 4000,
+   "itens": [
+    [
+     "300 pedidos por segundo",
+     300
+    ],
+    [
+     "450 pedidos por segundo",
+     1100
+    ],
+    [
+     "600 pedidos por segundo",
+     4000
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. A meta é ficar abaixo de 1.000 ms."
+  }
+ ],
+ "partes": {
+  "e-omiss": "o erro de medição que faz o teste parecer bom, evitado quando o envio segue ritmo fixo"
+ },
+ "comecar": "Escreva a carga esperada em pedidos por segundo e a meta de p99. Depois suba a carga em degraus, em ritmo fixo, até chegar nela.",
+ "desafio": {
+  "pergunta": "Depois do ajuste no banco, o teste marca p99 de 400 ms com 600 pedidos por segundo. Mas o gerador esperava cada resposta antes de enviar a próxima. Libera a campanha?",
+  "resposta": "Ainda não. O gerador pode ter enviado menos que 600 e escondido as esperas. Repita em ritmo fixo, confira a taxa realmente enviada e só então compare o p99 com a meta."
+ }
 }

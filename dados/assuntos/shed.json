@@ -6,12 +6,22 @@
  "lugar": "É um dos mecanismos do controle de admissão, o que descarta parte da carga.",
  "patente": 5,
  "motivo": "Recusar parte salva o resto. É valioso em pico, situação menos comum.",
- "frase": "Recusar parte da carga para preservar o que importa.",
+ "frase": "Load shedding é recusar ou simplificar de propósito parte dos pedidos, na sobrecarga, para o sistema continuar fazendo o que importa.",
  "explicacao": [
-  "Load shedding é rejeitar ou degradar deliberadamente parte da carga para preservar a capacidade do sistema para o trabalho mais importante. Prefere-se negar uma pequena parcela rapidamente a aceitar tudo e deixar todas as requisições expirarem.",
-  "As formas comuns são responder HTTP 429 ou 503 com uma política clara de retry, limitar a fila ou o número de requisições em voo, dar prioridade ao trabalho interativo sobre o batch e desligar recursos não essenciais durante a sobrecarga. A consequência é que o sistema perde algo de forma previsível, em vez de degradar para todos."
+  "Um sistema que aceita mais do que aguenta acumula fila, e todos os pedidos podem expirar. É melhor negar alguns na hora.",
+  "Escolhe-se antes o que sai primeiro: trabalho em lote antes do interativo, recurso dispensável antes do principal. A recusa responde 503, serviço indisponível, ou 429, com orientação de quando tentar de novo.",
+  "Diferente do rate limiting, o gatilho é o estado do sistema, e não a cota de um cliente."
  ],
- "exemplo": "Durante um pico, a API responde 503 aos relatórios em lote e mantém o checkout funcionando normalmente.",
+ "exemplo": "Uma plataforma de aulas aguenta 500 pedidos por segundo e recebe 650: 400 de vídeo, 100 de chat e 150 de relatórios. Ela recusa os 150 de relatórios, e restam 500.",
+ "erros": [
+  "Recusar sem prioridade e derrubar a aula para manter o relatório.",
+  "Fazer o cliente tentar de novo na hora, o que devolve a carga."
+ ],
+ "desafio": {
+  "pergunta": "Na plataforma, o vídeo sobe para 450 e o chat segue em 100, com os relatórios já recusados. O que sai agora?",
+  "resposta": "Restam 550 pedidos para uma capacidade de 500, então é preciso cortar 50 do chat, que é menos essencial que o vídeo. Pode ser atualizando o chat com menos frequência, o que reduz pedidos sem desligá-lo."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

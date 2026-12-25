@@ -6,12 +6,120 @@
  "lugar": "É a metade da aplicação web que roda no navegador.",
  "patente": 5,
  "motivo": "Pesa pela arquitetura da tela. Montar componente é das tarefas mais automatizadas.",
- "frase": "Código que roda no navegador e monta a interface que o usuário vê.",
+ "padrao": true,
+ "frase": "Frontend é o código que roda no navegador, monta a interface que a pessoa vê e reage ao que ela faz.",
+ "problema": "Uma busca de produtos funciona no teste com 20 itens. Com 5.000, digitar trava, a lista mostra o resultado da palavra anterior e ninguém sabe qual parte do código é dona do quê.",
+ "exemplo": {
+  "cena": "Ana busca caneca numa loja. A tela tem um campo de busca, uma lista de produtos e um contador no topo.",
+  "passos": [
+   "O navegador baixa HTML, que dá a estrutura, CSS, que dá a aparência, e JavaScript, que dá o comportamento.",
+   "A tela é dividida em componentes: campo, lista e contador. Cada um cuida do seu pedaço.",
+   "Ana digita. O campo avisa a página, que guarda o termo e pede os produtos ao servidor.",
+   "A resposta chega, o estado muda e o framework atualiza a lista e o contador, sem recarregar a página.",
+   "Com 5.000 resultados, o time desenha só os visíveis, para a digitação não travar."
+  ]
+ },
  "explicacao": [
-  "Frontend é tudo o que executa no navegador do usuário: HTML para a estrutura, CSS para a aparência e JavaScript para o comportamento. O navegador lê esses arquivos, monta a árvore da página e pinta a tela. Quando o usuário clica, o JavaScript reage sem recarregar a página.",
-  "Há um trabalho comum a qualquer projeto, que é usar bem o JavaScript do navegador sem travar a tela. Em cima disso ficam os frameworks, como Vue e React, o gerenciamento de estado e as técnicas de desempenho."
+  "A base de tudo é o navegador: ele lê os arquivos, monta a árvore da página e pinta a tela. O JavaScript divide com essa pintura uma única thread, então código demorado vira tela parada.",
+  "Sobre a base vêm os frameworks, como Vue e React. Eles organizam a tela em componentes e a redesenham a partir dos dados, em vez de o código alterar cada elemento na mão.",
+  "Se a tela nasce dos dados, é preciso decidir onde cada dado vive: o termo da busca, o usuário, os produtos que vieram do servidor. Com dois donos, a lista e o contador discordam.",
+  "Por último, o desempenho depende das três coisas anteriores, e se resolve medindo onde o tempo vai. E nada do que está no navegador é secreto: regra de preço e permissão precisam ser conferidas no servidor."
  ],
- "exemplo": "O componente ButtonStyled emite clicked com o valor 2, e o pai executa somar(2) para aumentar o contador.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A busca de Ana, ida e volta",
+   "nos": [
+    [
+     "ana",
+     "pessoa",
+     "Ana",
+     "Digita e vê o resultado."
+    ],
+    [
+     "tela",
+     "passo",
+     "Componentes",
+     "Campo, lista e contador."
+    ],
+    [
+     "estado",
+     "dado",
+     "Estado",
+     "Guarda o termo e os produtos recebidos."
+    ],
+    [
+     "api",
+     "passo",
+     "Servidor",
+     "Faz a busca no catálogo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ana"
+    ],
+    [
+     "tela"
+    ],
+    [
+     "estado",
+     "api"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ana",
+     "tela",
+     "Digita a palavra caneca."
+    ],
+    [
+     "tela",
+     "estado",
+     "Guarda o termo."
+    ],
+    [
+     "tela",
+     "api",
+     "Pede os produtos desse termo."
+    ],
+    [
+     "api",
+     "estado",
+     "Devolve os produtos.",
+     "dado"
+    ],
+    [
+     "estado",
+     "tela",
+     "Atualiza lista e contador.",
+     "dado"
+    ],
+    [
+     "tela",
+     "ana",
+     "Mostra as canecas."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-js": "a base que roda tudo numa thread só, e onde se evita travar a tela",
+  "w-vue": "um framework para dividir a busca em componentes que avisam uns aos outros",
+  "f-react": "outra escolha para montar os componentes, que redesenha a partir de estado e props",
+  "f-estado": "a decisão de onde ficam o termo e os produtos, para lista e contador concordarem",
+  "f-perf": "o cuidado para a busca continuar rápida com milhares de itens"
+ },
+ "erros": [
+  "Guardar chave secreta no código do frontend, que qualquer visitante pode ler.",
+  "Testar só com poucos dados, rede rápida e computador potente.",
+  "Tratar só o caso em que dá certo e esquecer carregando, vazio e erro."
+ ],
+ "comecar": "Faça uma tela pequena com um campo e uma lista vinda de uma API. Mostre carregando, vazio e erro antes de enfeitar.",
+ "desafio": {
+  "pergunta": "Na busca de Ana, o resultado de can chega depois do resultado de caneca e substitui a lista certa. Onde está o problema e o que fazer?",
+  "resposta": "No estado: ele aceita qualquer resposta que chega por último. Ligue cada resposta ao termo pedido e ignore ou cancele a antiga. Desenhar mais rápido não resolveria."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,13 +6,104 @@
  "lugar": "Fica dentro de Estratégias de deploy porque é a estratégia que troca tudo de uma vez, com rollback imediato.",
  "patente": 4,
  "motivo": "Permite voltar rápido, a custo de manter dois ambientes. Uso específico.",
- "frase": "Blue/green mantém dois ambientes idênticos e troca o tráfego do atual para o novo.",
+ "frase": "Blue/green mantém dois ambientes iguais, põe a versão nova no que está parado e passa todo o tráfego para ele de uma vez.",
  "explicacao": [
-  "No blue/green existem dois ambientes idênticos: o blue, que é o atual, e o green, que recebe a nova versão. Enquanto o green é preparado e testado, todo o tráfego continua indo para o blue.",
-  "Depois do teste, o roteamento muda para o green de uma vez. Se algo der errado, basta apontar de volta para o blue, e o rollback é instantâneo.",
-  "O custo é manter dois ambientes completos em paralelo durante a troca, o que pesa na infraestrutura. Em mudanças de banco, a compatibilidade entre as duas versões também precisa ser pensada."
+  "O ambiente que atende agora é o blue. O green é uma cópia dele, onde a versão nova é instalada e testada sem receber usuários.",
+  "Aprovado o teste, o roteador, que decide para onde vai cada pedido, aponta para o green. Se algo falhar, ele volta a apontar para o blue, em segundos.",
+  "O preço é pagar dois ambientes durante a troca. E o banco costuma ser um só, então a mudança de dados precisa servir às duas versões."
  ],
- "exemplo": "A versão 2 sobe no green, passa nos testes e o roteamento muda para ela; voltar à versão 1 leva segundos.",
+ "exemplo": "Uma escola instala no green a versão 2 do sistema de matrículas. Os testes passam, o roteador muda e todos usam a 2. Surge um erro no boleto, e o roteador volta ao blue.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A troca na escola",
+   "nos": [
+    [
+     "pais",
+     "pessoa",
+     "Famílias",
+     "Fazem a matrícula pelo site."
+    ],
+    [
+     "rot",
+     "decisao",
+     "Roteador",
+     "Aponta para um ambiente por vez."
+    ],
+    [
+     "blue",
+     "passo",
+     "Blue: versão 1",
+     "Fica ligado para a volta."
+    ],
+    [
+     "green",
+     "passo",
+     "Green: versão 2",
+     "Testado antes de receber gente."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Um só, usado pelas duas versões."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pais"
+    ],
+    [
+     "rot"
+    ],
+    [
+     "blue",
+     "green"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pais",
+     "rot",
+     "Pedem a matrícula."
+    ],
+    [
+     "rot",
+     "blue",
+     "Antes da troca, e de novo na volta."
+    ],
+    [
+     "rot",
+     "green",
+     "Depois do teste, todo o tráfego."
+    ],
+    [
+     "banco",
+     "blue",
+     "Os dados que a versão 1 lê.",
+     "dado"
+    ],
+    [
+     "banco",
+     "green",
+     "Os mesmos dados, lidos pela 2.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que voltar o roteador desfaz o que a versão nova gravou no banco.",
+  "Desligar o blue logo após a troca e perder a volta rápida."
+ ],
+ "desafio": {
+  "pergunta": "Na escola, a versão 2 apaga uma coluna do banco que a versão 1 lê. Dá para confiar na volta pelo roteador?",
+  "resposta": "Não. A versão 1 quebraria ao voltar. Primeiro publique a 2 sem apagar a coluna, e só remova a coluna quando não houver mais chance de retornar."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

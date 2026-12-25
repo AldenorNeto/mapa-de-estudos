@@ -6,13 +6,116 @@
  "lugar": "Gerenciamento de estado é um tema do desenvolvimento de frontend, sobre como os dados se organizam entre componentes.",
  "patente": 5,
  "motivo": "É a decisão de arquitetura que mais complica um frontend quando sai errada.",
- "frase": "Forma de organizar onde cada dado da aplicação vive e quem pode alterá-lo.",
+ "padrao": true,
+ "frase": "Gerenciamento de estado é decidir onde cada dado da aplicação vive, quem é o dono dele e quem pode alterá-lo.",
+ "problema": "Numa loja, o menu diz que há 3 pedidos e a tela de pedidos mostra 2. Cada parte buscou e guardou a própria cópia, e o cancelamento de um pedido só atualizou uma delas.",
+ "exemplo": {
+  "cena": "Ana usa o painel de uma loja: o menu do topo mostra quantos pedidos estão abertos, a tela lista esses pedidos, e os dois seguem o tema escuro que ela escolheu.",
+  "passos": [
+   "Ana abre um modal de filtros. Só a tela de pedidos precisa saber disso, então esse sim ou não fica no componente.",
+   "O tema escuro muda o menu e a tela, e só existe no navegador. Ele vai para uma store global, um lugar único que qualquer componente lê.",
+   "Os pedidos pertencem à API. Menu e tela usam a mesma consulta em cache, em vez de cada um guardar a própria lista.",
+   "Ana cancela um pedido. A tela avisa a API, marca a consulta como velha, e a nova busca leva o número 2 aos dois lugares."
+  ]
+ },
  "explicacao": [
-  "Gerenciamento de estado define onde fica guardada a fonte de verdade de cada dado da aplicação. Estado local fica dentro de um componente, como saber se um modal está aberto. Estado compartilhado entre componentes irmãos pode ir para composables. Estado global, usado por toda a aplicação, como usuário logado e tema, vai para uma store como o Pinia.",
-  "Separar esses níveis evita que tudo vire global e dificulte a manutenção. Também convém distinguir o estado do cliente do estado do servidor, que vem de uma API, tem cache e pode ficar desatualizado. As duas coisas exigem ferramentas diferentes e não devem ser misturadas no mesmo lugar."
+  "Cada dado precisa de uma fonte de verdade, o único lugar onde ele é guardado e alterado. Com duas cópias independentes, cedo ou tarde elas discordam, como no menu e na tela de Ana.",
+  "Para achar o lugar, pergunte primeiro quem é o dono. Se é o servidor, o que há no navegador é uma cópia em cache, que pode ficar velha e precisa ser buscada de novo.",
+  "Se o dono é o navegador, pergunte quem usa. Um só componente: estado local. Poucos componentes vizinhos: o pai guarda e passa adiante, ou um composable compartilha. Muitas partes distantes: store global, como a Pinia no Vue.",
+  "Um composable, função que reúne lógica reutilizável, só compartilha o dado se ele for declarado fora da função, no módulo. Declarado dentro, cada chamada cria um estado novo. Com página montada no servidor, o estado no módulo vaza entre visitantes."
  ],
- "exemplo": "O estado de um modal aberto fica no componente, o usuário logado fica na store e a lista de pedidos vem do cache de uma API.",
- "valeConferir": "A tabela diz que composables compartilham estado entre irmãos, mas isso só ocorre quando o estado é declarado fora da função, no nível do módulo; dentro da função, cada chamada cria um estado novo.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "De onde o menu e a tela de Ana leem cada dado",
+   "nos": [
+    [
+     "menu",
+     "passo",
+     "Menu",
+     "Mostra o número de pedidos abertos, no tema escolhido."
+    ],
+    [
+     "tela",
+     "passo",
+     "Tela",
+     "Lista os pedidos. O modal de filtros é estado local dela."
+    ],
+    [
+     "store",
+     "dado",
+     "Store",
+     "Guarda o tema escuro, que Ana escolheu no navegador."
+    ],
+    [
+     "cache",
+     "dado",
+     "Cache",
+     "Cópia dos pedidos que veio da API."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Dona dos pedidos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "menu",
+     "tela"
+    ],
+    [
+     "store",
+     "cache"
+    ],
+    [
+     null,
+     "api"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "api",
+     "cache",
+     "Envia os 3 pedidos abertos.",
+     "dado"
+    ],
+    [
+     "store",
+     "menu",
+     "Diz que o tema é escuro.",
+     "dado"
+    ],
+    [
+     "cache",
+     "tela",
+     "Entrega a lista de pedidos.",
+     "dado"
+    ],
+    [
+     "cache",
+     "menu",
+     "Entrega a contagem de pedidos.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "v-pinia": "a store do Vue onde fica o que nasce no navegador e muita gente usa, como o tema escolhido por Ana",
+  "f-fetch": "o tratamento da cópia que veio da API, como os pedidos, com cache e nova busca"
+ },
+ "erros": [
+  "Colocar tudo na store global: qualquer parte altera qualquer dado, e fica difícil saber quem mudou.",
+  "Guardar em estado próprio um valor que dá para calcular, como a contagem da lista.",
+  "Copiar a resposta da API para a store e esquecer de atualizar essa cópia."
+ ],
+ "comecar": "Liste os dados de uma tela e anote ao lado de cada um quem é o dono, quem lê e quem altera. Dado com dois donos é o primeiro a corrigir.",
+ "desafio": {
+  "pergunta": "O painel de Ana ganha um botão no menu que abre o modal de filtros da tela de pedidos. Onde passa a viver o aberto ou fechado?",
+  "resposta": "No lugar mais baixo que os dois alcançam: o pai comum do menu e da tela, ou um composable compartilhado. Uma store também funciona, mas é mais do que dois componentes pedem."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

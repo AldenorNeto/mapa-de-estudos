@@ -6,13 +6,22 @@
  "lugar": "É uma forma de usar o tempo livre da main thread.",
  "patente": 2,
  "motivo": "Aproveita as folgas do navegador para tarefa sem pressa. Poucas telas precisam disso.",
- "frase": "RequestIdleCallback agenda trabalho não urgente para quando o navegador está livre.",
+ "padrao": true,
+ "frase": "requestIdleCallback pede ao navegador que rode uma função sem pressa quando ele tiver uma folga entre as outras tarefas.",
  "explicacao": [
-  "requestIdleCallback é uma API do navegador que chama uma função quando a thread está ociosa, sem atrapalhar a renderização nem a interação. A função recebe um objeto com timeRemaining, que informa quanto tempo ainda sobra no intervalo livre.",
-  "Ela serve para trabalho que pode esperar: partes da tela fora da área visível, rodapé, analytics e pré-carregamento de dados. O padrão típico renderiza um lote enquanto timeRemaining for maior que zero e agenda a si mesmo de novo, até terminar a lista.",
-  "Como o tempo ocioso não é garantido, a chamada pode receber um timeout para forçar a execução. A API não substitui Web Workers, porque ainda roda na main thread."
+  "A função recebe um objeto com timeRemaining, quanto ainda resta da folga, no máximo 50 milissegundos. O padrão é fazer itens enquanto houver tempo e agendar o resto de novo.",
+  "A folga não é garantida. A opção timeout força a execução depois de um prazo, e aí didTimeout vem verdadeiro e o tempo restante é zero.",
+  "O código continua na main thread: um item demorado trava a tela do mesmo jeito. Para cálculo pesado, use um Web Worker. O Safari não traz a API ligada por padrão, então teste se ela existe e tenha um plano com setTimeout."
  ],
- "exemplo": "Renderizar uma lista de milhares de itens em lotes, aproveitando os momentos livres do navegador.",
+ "exemplo": "Uma página de notícia tem 600 comentários abaixo do texto. Cada folga desenha um lote pequeno, e quem lê o começo não sente travar.",
+ "erros": [
+  "Usar para responder a um clique: a resposta fica esperando uma folga que pode demorar.",
+  "Ignorar didTimeout: com tempo restante zero, o laço não anda quando o prazo força a chamada."
+ ],
+ "desafio": {
+  "pergunta": "Os 600 comentários precisam aparecer em até 2 segundos, mas em celulares ocupados a folga quase não vem. O que você muda?",
+  "resposta": "Divida o prazo: em 10 lotes de 60, passe timeout de cerca de 200 em cada agendamento. Quando didTimeout for verdadeiro, desenhe o lote mesmo sem folga. Com 2000 em cada um, a espera poderia chegar a 20 segundos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

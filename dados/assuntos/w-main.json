@@ -6,13 +6,60 @@
  "lugar": "Fica dentro de JavaScript no navegador porque é a thread em que esse código de fato executa.",
  "patente": 5,
  "motivo": "Explica por que a tela trava, base para investigar desempenho.",
- "frase": "A thread principal executa o JavaScript e desenha a tela, por isso não pode travar.",
+ "padrao": true,
+ "frase": "Main thread é a linha única em que o navegador roda o JavaScript da página, responde a cliques e desenha a tela.",
+ "problema": "A pessoa clica em calcular frete e a página congela por 3 segundos. O botão não afunda, a animação para e ela clica de novo, achando que não funcionou.",
+ "exemplo": {
+  "cena": "Numa loja, um clique calcula o frete de 30.000 combinações dentro do navegador. O laço leva 3 segundos. Números inventados.",
+  "passos": [
+   "Durante o laço, a pilha de execução está ocupada. Um clique em cancelar entra na fila e espera.",
+   "O time divide o laço em 60 lotes de 500 combinações, de 50 milissegundos cada, e devolve o controle entre eles.",
+   "Agora o navegador atende o cancelar e atualiza a barra de progresso entre um lote e outro.",
+   "Como o cálculo ainda disputa a thread, o time o leva para um Web Worker, que roda em paralelo e devolve o resultado por mensagem."
+  ]
+ },
  "explicacao": [
-  "Main thread é o fluxo único em que o JavaScript do navegador roda, linha por linha. Ela tem duas tarefas ao mesmo tempo: executar o código, que fica na call stack, e atualizar e desenhar a interface.",
-  "Ela pode coordenar outras threads, delegando requisições e timers a APIs do navegador e criando Web Workers para cálculo pesado. O problema aparece quando uma função longa ocupa a call stack: o navegador deixa de atualizar o layout, não responde a cliques e não anima transições.",
-  "A saída é manter cada tarefa curta, com operações assíncronas, divisão do trabalho em partes e, quando o processamento é realmente pesado, Web Workers."
+  "A mesma thread executa o código e atualiza a interface, uma coisa de cada vez. Enquanto uma função não termina, nada é redesenhado e nenhum clique é tratado.",
+  "Esperar não é o problema. Pedidos de rede e timers são aguardados pelo navegador, fora da thread, e a resposta volta por uma fila que o event loop consome. O que trava é calcular.",
+  "Daí a ordem das saídas: fazer menos trabalho, dividir em tarefas curtas e, se ainda for pesado, mandar para um worker. O navegador considera longa a tarefa que passa de 50 milissegundos. O worker não mexe na página, só troca mensagens."
  ],
- "exemplo": "Um laço que faz um cálculo de três segundos deixa o botão sem resposta até o fim do cálculo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto o clique em cancelar pode esperar",
+   "unidade": " ms",
+   "max": 3000,
+   "itens": [
+    [
+     "Um laço só",
+     3000
+    ],
+    [
+     "Lotes curtos",
+     50
+    ],
+    [
+     "Web Worker",
+     5
+    ]
+   ],
+   "nota": "Pior caso aproximado, com números inventados. 60 lotes de 50 ms somam os mesmos 3.000 ms de cálculo."
+  }
+ ],
+ "partes": {
+  "w-loop": "a regra que decide o que roda a seguir, e por isso quando o cancelar é atendido",
+  "w-idle": "o jeito de encaixar trabalho sem pressa nas folgas da thread"
+ },
+ "erros": [
+  "Achar que async torna o cálculo paralelo: o trecho que calcula continua na mesma thread.",
+  "Dividir o laço só com Promise.then: microtarefas não deixam a tela ser desenhada no meio.",
+  "Criar worker para tarefa minúscula, em que copiar os dados custa mais que calcular."
+ ],
+ "comecar": "Grave a ação lenta no painel de desempenho do navegador e procure as tarefas marcadas como longas. Comece pela que roda no clique de que as pessoas reclamam.",
+ "desafio": {
+  "pergunta": "Na loja, o cálculo foi para o worker, mas a tela ainda congela 1 segundo ao mostrar as 30.000 linhas do resultado. Um segundo worker resolve?",
+  "resposta": "Não. Worker não mexe na página, e desenhar as linhas é trabalho da main thread. Mostre menos de uma vez, virtualizando a lista ou inserindo em partes."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

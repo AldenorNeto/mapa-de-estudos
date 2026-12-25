@@ -23,5 +23,22 @@
  "erros": [
   "Achar que o servidor é rápido porque o p99 está baixo. O gerador pode ter escondido a espera.",
   "Medir latência de pico com clientes que esperam cada resposta antes de mandar a próxima."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pedidos que entram na conta nos 10 s de travamento",
+   "itens": [
+    [
+     "Gerador que espera a resposta",
+     1
+    ],
+    [
+     "Gerador em ritmo fixo",
+     100
+    ]
+   ],
+   "nota": "10 pedidos por segundo vezes 10 s dá 100 pedidos."
+  }
  ]
 }

@@ -6,12 +6,67 @@
  "lugar": "Desempenho do frontend é um tema do desenvolvimento web, ligado à experiência do usuário e ao custo de renderização.",
  "patente": 5,
  "motivo": "O usuário sente a diferença, e diagnosticar exige entendimento, não só ferramenta.",
- "frase": "Conjunto de práticas para deixar uma aplicação frontend rápida e fluida.",
+ "padrao": true,
+ "frase": "Desempenho do frontend é fazer a tela abrir cedo e responder rápido, medindo onde o tempo vai antes de mexer no código.",
+ "problema": "Um painel de vendas leva vários segundos para abrir, a tabela engasga na rolagem e o campo de busca atrasa as letras. Trocar código no palpite não muda nenhum dos três.",
+ "exemplo": {
+  "cena": "Caio cuida de um relatório em Vue com 10.000 linhas e um botão que abre um modal de exportação. Os clientes dizem que está lento.",
+  "passos": [
+   "Caio grava o uso com as ferramentas do navegador e separa três queixas: abrir, rolar e digitar.",
+   "Na abertura, o pacote traz a biblioteca de planilhas do modal. Ele passa a carregá-la só quando o modal é aberto.",
+   "Na rolagem, há 10.000 linhas na página. Ele passa a desenhar só as visíveis.",
+   "Na busca, um watcher recalcula e copia a lista inteira a cada letra. Ele troca por um computed e espera a pessoa parar de digitar.",
+   "Caio mede de novo e confere cada queixa em separado."
+  ]
+ },
  "explicacao": [
-  "Os problemas mais comuns de desempenho em frontend são reatividade excessiva, re-renderizações desnecessárias e listas grandes. O bundle inicial também pesa, e cresce quando a aplicação carrega tudo de uma vez. Medir antes de otimizar evita mexer no que não é gargalo.",
-  "As estratégias principais são carregar sob demanda, dividindo o código em partes, usar computed no lugar de watchers pesados, usar keys corretas e virtualizar listas grandes. Uma boa organização das dependências reativas também faz diferença, porque o custo cresce com o que é observado."
+  "Lentidão não é uma coisa só. Demora para abrir costuma vir do que é baixado e executado no começo. Rolagem pesada vem do que há para desenhar. Atraso ao digitar ou clicar vem de trabalho longo na thread que também desenha a tela.",
+  "Por isso medir vem primeiro: cada causa tem um remédio, e o remédio errado só deixa o código mais complicado.",
+  "No Vue há ainda o custo da reatividade, o mecanismo que observa os dados e atualiza a tela. Um computed guarda o resultado até uma dependência mudar. A key estável ajuda a reaproveitar linhas, e dados grandes que só são lidos dispensam observação profunda."
  ],
- "exemplo": "Uma tabela com dez mil linhas renderiza só as linhas visíveis na tela, e o modal de exportação só é carregado quando é aberto.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Cada queixa do relatório pede um remédio",
+   "colunas": [
+    [
+     "Demora a abrir",
+     [
+      "biblioteca do modal no pacote",
+      "dividir o código"
+     ]
+    ],
+    [
+     "Rolagem engasga",
+     [
+      "10.000 linhas na página",
+      "virtualizar a lista"
+     ]
+    ],
+    [
+     "Busca atrasa",
+     [
+      "recálculo a cada letra",
+      "computed e esperar a pausa"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "f-split": "ataca a demora de abrir, deixando para depois o que a primeira tela não usa",
+  "f-virt": "ataca a lista enorme, desenhando só as linhas que aparecem"
+ },
+ "erros": [
+  "Otimizar sem medir e gastar dias no que não era o gargalo.",
+  "Testar só no computador do time, com poucos dados e rede rápida.",
+  "Usar o índice como key numa lista que é reordenada ou filtrada."
+ ],
+ "comecar": "Escolha a queixa que mais incomoda, grave no painel de desempenho do navegador, com dados do tamanho real, e anote o tempo antes de mudar qualquer linha.",
+ "desafio": {
+  "pergunta": "Depois das correções, o relatório de Caio abre rápido e rola bem, mas ao clicar em exportar 10.000 linhas a tela congela por 4 segundos. Dividir o código resolve?",
+  "resposta": "Não. O código já chegou; o travamento é o processamento na thread da tela. Gere o arquivo em um Web Worker, uma thread à parte, ou em partes curtas, e meça de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

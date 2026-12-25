@@ -6,12 +6,22 @@
  "lugar": "Code splitting é uma técnica de desempenho do frontend, voltada a reduzir o tamanho do que é carregado de início.",
  "patente": 4,
  "motivo": "Reduz o carregamento inicial e costuma ser automático.",
- "frase": "Técnica que divide o código em partes carregadas somente quando necessárias.",
+ "padrao": true,
+ "frase": "Code splitting é dividir o JavaScript da aplicação em pedaços, para o navegador baixar cada um só quando for usar.",
  "explicacao": [
-  "Code splitting separa o bundle em pedaços menores, que o navegador baixa sob demanda. Assim, o carregamento inicial fica mais leve e a página aparece mais cedo. Ferramentas como Vite e Webpack geram esses pedaços automaticamente a partir de imports dinâmicos.",
-  "No Vue, defineAsyncComponent carrega um componente apenas quando ele é renderizado, o que serve bem a modais pesados. O lazy loading de rotas faz o mesmo por tela, de modo que o usuário não baixa a aplicação inteira no primeiro acesso. Vale medir o resultado para confirmar o ganho."
+  "Sem divisão, tudo vai num pacote só, o bundle, e o primeiro acesso paga até pelas telas que a pessoa nunca abre.",
+  "Com um import dinâmico, import() no lugar do import do topo do arquivo, ferramentas como Vite e Webpack geram um pedaço separado. No Vue, defineAsyncComponent faz isso com um componente, como um modal pesado. Para rotas, o Vue Router recebe o próprio import().",
+  "O custo é uma espera na hora do uso, além de um possível erro de rede. Divida o que é grande e pouco usado, e meça antes e depois."
  ],
- "exemplo": "Um modal de edição com editor rico só é carregado quando o usuário clica em editar, usando defineAsyncComponent.",
+ "exemplo": "Um painel pesa 900 KB, e 400 KB são do editor de texto rico de um modal. Com defineAsyncComponent, o primeiro acesso baixa 500 KB, e o editor só vem ao clicar em editar. Números inventados.",
+ "erros": [
+  "Importar o mesmo editor direto em outro arquivo da tela inicial: ele volta para o pacote do começo.",
+  "Dividir em pedaços minúsculos, que trocam um download por muitos pedidos."
+ ],
+ "desafio": {
+  "pergunta": "No painel, quase todo usuário clica em editar logo ao entrar e reclama da espera no modal. Você volta o editor para o pacote inicial?",
+  "resposta": "Não de imediato. Mantenha separado e baixe o pedaço antes, assim que a tela já estiver pronta ou quando o mouse chegar ao botão. A tela abre leve e o clique espera menos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

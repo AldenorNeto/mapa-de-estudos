@@ -6,12 +6,13 @@
  "lugar": "É um dos dois lados da qualidade: como o código é por dentro.",
  "patente": 4,
  "motivo": "Código claro é mais fácil de revisar, e parte disso já é medida por ferramenta.",
- "frase": "Como o código é construído por dentro: estrutura, nomes, dependências e complexidade.",
+ "frase": "Qualidade interna é o jeito como o código é construído por dentro: estrutura, nomes, dependências, repetição e complexidade.",
  "explicacao": [
-  "Qualidade interna trata de como o código é construído: arquitetura, estrutura, abstrações, nomes, duplicação, dependências e complexidade. Ela não aparece para o usuário, mas define o custo de mudar.",
-  "Ela não garante a qualidade externa. Um sistema pode ter código muito elegante e cair todo dia, e um legado feio pode funcionar há quinze anos."
+  "O usuário não vê nada disso. Quem sente é quem precisa ler e mudar o código: quanto mais confuso, mais demorada e arriscada fica cada mudança.",
+  "Entram aqui a arquitetura, as abstrações, que são as peças que escondem detalhes, os nomes, o código duplicado, as dependências entre partes e a complexidade de cada função.",
+  "Ela não garante que o sistema funcione. Um código elegante pode cair todo dia, e um antigo e feio pode funcionar há anos. O custo do feio aparece quando é preciso mexer."
  ],
- "exemplo": "Um código com nomes claros e poucas dependências tem boa qualidade interna.",
+ "exemplo": "Num sistema de matrículas, a regra do desconto está copiada em 4 telas. Tudo funciona, mas mudar o desconto exige achar e testar as 4, e esquecer uma gera cobrança errada.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +21,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "padrao": true,
+ "erros": [
+  "Refatorar código que ninguém vai mudar só para deixá-lo bonito.",
+  "Concluir que, por funcionar hoje, o código não custa nada."
+ ],
+ "desafio": {
+  "pergunta": "No sistema de matrículas, o desconto vai mudar todo semestre a partir de agora. Vale juntar as 4 cópias antes da próxima mudança?",
+  "resposta": "Sim. Como a regra vai mudar muitas vezes, deixá-la num lugar só paga o trabalho. Antes, um teste registra o desconto atual para garantir que nada mudou."
  }
 }

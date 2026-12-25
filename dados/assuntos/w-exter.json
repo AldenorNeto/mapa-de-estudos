@@ -6,12 +6,13 @@
  "lugar": "É um dos dois lados da qualidade: o que se vê por fora.",
  "patente": 3,
  "motivo": "É o que o usuário percebe, e já aparece em Observabilidade.",
- "frase": "Como o sistema se comporta para quem usa: erros, latência, disponibilidade.",
+ "frase": "Qualidade externa é como o software se comporta para quem usa: se faz o certo, fica no ar, responde rápido e protege os dados.",
  "explicacao": [
-  "Qualidade externa trata de como o sistema se comporta: bugs, disponibilidade, latência, segurança, consistência e a experiência que o usuário percebe.",
-  "Ela e a qualidade interna se relacionam, mas não são equivalentes. A distinção ajuda a saber qual problema se está tratando."
+  "Ela aparece sem abrir o código: erros, quedas, demora, falhas de segurança, dados que não batem e a experiência de quem usa.",
+  "Como se vê de fora, dá para medir rodando o sistema, por exemplo a parte dos pagamentos que falha ou o tempo de resposta.",
+  "Ela se liga à qualidade interna, o jeito como o código é construído, mas não é a mesma coisa. Um código elogiado pode falhar todo dia. Saber qual lado dói diz onde agir primeiro."
  ],
- "exemplo": "Um sistema que cai toda sexta-feira tem qualidade externa ruim, mesmo com código bonito.",
+ "exemplo": "Num site de ingressos, o código é bem organizado, mas no sábado à noite 3 de cada 100 pagamentos falham. A qualidade externa está ruim, por mais bonito que o código seja.",
  "origem": {
   "tipo": "separado",
   "issues": [
@@ -20,5 +21,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que código bem escrito garante que o usuário não terá problema.",
+  "Contar só os erros e esquecer a lentidão e as quedas."
+ ],
+ "desafio": {
+  "pergunta": "No site de ingressos, a equipe propõe passar o mês renomeando funções enquanto os pagamentos seguem falhando no sábado. O que fazer primeiro?",
+  "resposta": "Atacar a falha do pagamento, que o comprador sente agora. Renomear melhora a qualidade interna e só entra antes se o código estiver impedindo de achar ou corrigir a falha."
  }
 }

@@ -6,13 +6,118 @@
  "lugar": "É uma forma de contenção na entrada: decide quem passa quando a carga é maior que a capacidade.",
  "patente": 5,
  "motivo": "Decidir quem entra protege o sistema lotado, preocupação de quem já tem escala.",
- "frase": "Controle de admissão decide quais requisições entram quando o sistema está sobrecarregado.",
+ "frase": "Controle de admissão é decidir, antes de processar, quais pedidos entram quando chega mais do que o sistema aguenta.",
  "explicacao": [
-  "Admission control é a camada que decide, antes do processamento, quais requisições entram. Quando o sistema chega perto do limite, prefere recusar pedidos menos importantes a deixar tudo lento.",
-  "Os mecanismos são filas com prioridade, como critical para pagamentos, standard para busca e low para analytics; load shedding, que rejeita tráfego não crítico quando a latência p99 passa de 1 segundo ou a fila passa de 1000 itens; e backpressure, que avisa o cliente com 429 ou UNAVAILABLE.",
-  "A boa prática é definir os limites antes de precisar e sinalizar isso com clareza, para que o cliente possa tentar de novo depois."
+  "A loja falhou porque tratou todo pedido como igual. A admissão escolhe na entrada, onde recusar é barato, antes de o trabalho consumir o servidor.",
+  "Há duas perguntas diferentes. Este cliente passou da cota dele? Isso é rate limiting. O sistema todo está lotado? Aí entra o load shedding, que corta por prioridade.",
+  "Os sinais de lotação são medidos, como a fila acima de 1000 itens ou a latência p99 acima de 1 segundo. O p99 é o tempo dentro do qual ficam 99 por cento dos pedidos.",
+  "A recusa precisa ser clara para o cliente saber esperar. Esse aviso ajuda quem envia a reduzir o ritmo."
  ],
- "exemplo": "Com a fila acima de 1000 itens, um pedido de analytics recebe 503, mas um pagamento continua entrando.",
+ "exemplo": {
+  "cena": "Antes da liquidação seguinte, a loja define três classes: pagamento é crítico, busca é comum e coleta de estatísticas é baixa.",
+  "passos": [
+   "Cada parceiro que consulta o catálogo ganha uma cota de 20 pedidos por segundo. O que passar da cota recebe 429.",
+   "A fila de entrada passa de 1000 itens. A loja começa a recusar as estatísticas com 503.",
+   "A busca continua entrando, e o pagamento passa à frente na fila.",
+   "A resposta informa quando tentar de novo. Passado o pico, a fila encurta e as estatísticas voltam."
+  ]
+ },
+ "problema": "Numa liquidação, uma loja aceita tudo que chega. Relatórios internos e buscas disputam o servidor com os pagamentos, a fila passa de milhares e clientes não conseguem pagar.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A entrada da loja",
+   "nos": [
+    [
+     "cli",
+     "pessoa",
+     "Clientes",
+     "Compradores, parceiros e coletores."
+    ],
+    [
+     "cota",
+     "decisao",
+     "Passou da cota?",
+     "Olha só quem está pedindo."
+    ],
+    [
+     "corte",
+     "decisao",
+     "Lotado e baixa prioridade?",
+     "Olha a fila e a classe do pedido."
+    ],
+    [
+     "nao",
+     "fim",
+     "Recusa",
+     "Resposta curta, com o tempo de espera."
+    ],
+    [
+     "loja",
+     "passo",
+     "Loja",
+     "Processa o que foi admitido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cli"
+    ],
+    [
+     "cota"
+    ],
+    [
+     "corte",
+     "nao"
+    ],
+    [
+     "loja"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cli",
+     "cota",
+     "Chega o pedido."
+    ],
+    [
+     "cota",
+     "nao",
+     "Acima da cota: 429."
+    ],
+    [
+     "cota",
+     "corte",
+     "Dentro da cota."
+    ],
+    [
+     "corte",
+     "nao",
+     "Fila cheia e estatística: 503."
+    ],
+    [
+     "corte",
+     "loja",
+     "Os demais entram, pagamento na frente."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "shed": "o corte por prioridade quando o sistema inteiro está lotado",
+  "w-rate": "a cota que impede um único cliente de tomar a capacidade dos outros"
+ },
+ "erros": [
+  "Decidir as prioridades no meio do pico, sem critério combinado antes.",
+  "Recusar só depois de gastar o processamento do pedido.",
+  "Deixar a fila sem limite e chamar isso de não recusar ninguém."
+ ],
+ "comecar": "Liste os tipos de pedido do sistema e marque quais podem esperar ou falhar. Depois escolha o sinal medido que dispara a primeira recusa.",
+ "desafio": {
+  "pergunta": "Na loja, as estatísticas já são recusadas, mas a fila segue acima de 1000 e a p99 passa de 1 segundo. Nenhum parceiro passou da cota. O que fazer?",
+  "resposta": "Cortar a próxima classe: limitar ou simplificar a busca, por exemplo sem sugestões, preservando o pagamento. A cota não ajuda aqui, porque ninguém a ultrapassou; o problema é a soma de todos."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

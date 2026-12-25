@@ -6,13 +6,83 @@
  "lugar": "Separa publicar o código de liberar a funcionalidade. Não troca a versão em produção, por isso fica ao lado das estratégias de deploy.",
  "patente": 4,
  "motivo": "Separa publicar de liberar, prática útil e simples.",
- "frase": "Feature flag liga ou desliga uma funcionalidade sem novo deploy, por grupo de usuários.",
+ "frase": "Feature flag é uma chave no código que liga ou desliga uma funcionalidade, para um grupo de usuários, sem fazer outro deploy.",
  "explicacao": [
-  "Feature flag separa deploy de release. O código sobe desativado e a funcionalidade é ativada depois, de forma gradual, para grupos específicos, como uma região, um plano ou um perfil de usuário.",
-  "Tecnicamente, não é uma estratégia de deploy, mas complementa todas as outras. Com ela é possível desligar rapidamente uma funcionalidade problemática, o que funciona como um circuit breaker de produto.",
-  "A dívida é a limpeza: flags antigas acumulam complexidade e precisam ser removidas quando a funcionalidade vira padrão. Trunk-based e feature flags andam juntos."
+  "Deploy é instalar o código; release é deixar a pessoa usar. A flag separa os dois: o código sobe desligado e é liberado depois.",
+  "A regra pode olhar região, plano ou perfil, e a liberação cresce aos poucos. Se der problema, desliga-se a chave, sem republicar nada.",
+  "Ela não troca a versão em produção, então complementa o blue/green, o canary e o rolling. Flag antiga acumula caminhos no código e deve ser removida."
  ],
- "exemplo": "Uma nova tela de checkout sobe desligada, e a equipe ativa só para 10% dos usuários de uma região.",
+ "exemplo": "Uma loja de roupas publica a nova tela de pagamento desligada. Depois liga para 10 por cento dos clientes de uma região. Os pagamentos travam, a chave é desligada e todos voltam à tela antiga.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O que a chave decide na loja",
+   "nos": [
+    [
+     "cli",
+     "pessoa",
+     "Cliente",
+     "Vai pagar a compra."
+    ],
+    [
+     "flag",
+     "decisao",
+     "Flag ligada?",
+     "Olha a região e o sorteio dos 10%."
+    ],
+    [
+     "nova",
+     "passo",
+     "Tela nova",
+     "Já está no código publicado."
+    ],
+    [
+     "velha",
+     "passo",
+     "Tela antiga",
+     "Continua no código até a limpeza."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cli"
+    ],
+    [
+     "flag"
+    ],
+    [
+     "nova",
+     "velha"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cli",
+     "flag",
+     "Abre o pagamento."
+    ],
+    [
+     "flag",
+     "nova",
+     "Sim: está nos 10% da região."
+    ],
+    [
+     "flag",
+     "velha",
+     "Não, ou a chave foi desligada."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Deixar a flag no código depois que a tela nova virou padrão.",
+  "Testar só com a chave ligada e descobrir que o caminho antigo quebrou."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, a tela nova já está ligada para todos há dois meses, sem problemas. O que fazer com a flag?",
+  "resposta": "Remover a chave, a regra e a tela antiga, num deploy próprio e testado. Mantê-la deixa dois caminhos para cuidar e permite que alguém desligue por engano algo que já é o padrão."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

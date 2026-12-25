@@ -6,13 +6,13 @@
  "lugar": "É a prática de versionamento que torna a integração realmente contínua.",
  "patente": 3,
  "motivo": "É hábito de equipe, simples de explicar.",
- "frase": "Trunk-based development mantém todos na branch principal, com branches curtas e merges frequentes.",
+ "frase": "Trunk-based development é todos juntarem o trabalho na branch principal várias vezes, direto ou por branches que duram pouco.",
  "explicacao": [
-  "Trunk-based development é o modo em que todos trabalham na branch principal, usando branches de vida curta. Ele evita o pesadelo do merge tardio, em que branches longas divergem e a integração vira um susto.",
-  "A integração fica diária, e o código novo precisa estar protegido por testes automatizados e, muitas vezes, por feature flags. Sem testes confiáveis, esse modelo não se sustenta.",
-  "Essa prática é a base que torna CI e CD viáveis, porque a branch principal fica sempre em estado de ser entregue."
+  "A branch principal, chamada de trunk ou main, é a linha de onde sai a versão. Quanto mais tempo uma cópia fica separada, mais ela diverge e mais difícil é juntar.",
+  "Por isso a branch dura no máximo um ou dois dias. A mudança grande é cortada em pedaços que entram sem quebrar nada, muitas vezes escondidos por uma feature flag, que é uma chave liga e desliga.",
+  "Só se sustenta com testes automáticos confiáveis, porque um erro na principal atinge todo mundo."
  ],
- "exemplo": "Um desenvolvedor faz merge na main no fim do dia, com a mudança escondida atrás de uma feature flag.",
+ "exemplo": "Uma desenvolvedora refaz a tela de busca. No fim de cada dia ela faz merge na main do que já funciona, com a tela nova desligada por uma feature flag.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -20,5 +20,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "padrao": true,
+ "erros": [
+  "Criar uma branch chamada curta que fica semanas sem voltar.",
+  "Juntar na principal sem testes que avisem quando algo quebrou."
+ ],
+ "desafio": {
+  "pergunta": "A nova busca vai levar duas semanas. A desenvolvedora quer ficar numa branch só dela até terminar. O que propor?",
+  "resposta": "Fatiar em partes que entram na main todo dia, com a busca nova desligada pela flag. Assim os conflitos aparecem cedo e pequenos, e não num merge grande no fim."
  }
 }

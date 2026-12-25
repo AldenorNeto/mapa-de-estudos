@@ -6,12 +6,22 @@
  "lugar": "Virtualização de listas é uma técnica de desempenho do frontend, aplicada a listas e tabelas grandes.",
  "patente": 3,
  "motivo": "Resolve listas enormes, caso raro e com biblioteca pronta.",
- "frase": "Técnica que renderiza só os itens visíveis de uma lista muito grande.",
+ "padrao": true,
+ "frase": "Virtualização de listas é desenhar na página só os itens que aparecem na tela, e trocar esses itens conforme a rolagem.",
  "explicacao": [
-  "Virtualização de listas mantém no DOM apenas os itens que estão na área visível, e troca os demais conforme a rolagem. Assim, uma lista de milhares de itens não cria milhares de elementos. O ganho aparece em memória e no tempo de renderização.",
-  "Bibliotecas como o vue-virtual-scroller, ou o TanStack Virtual, fazem o cálculo de posição dos itens. Ainda assim, a virtualização aumenta a complexidade e pode atrapalhar a busca do navegador e a acessibilidade. Por isso, deve ser usada quando a lista realmente é grande."
+  "O navegador guarda cada elemento da página numa estrutura chamada DOM. Milhares de itens viram milhares de elementos, que ocupam memória e demoram a ser desenhados, mesmo fora da vista.",
+  "Na virtualização, o DOM tem só os itens visíveis e uma pequena folga. Um espaço vazio mantém o tamanho da barra de rolagem. Bibliotecas como vue-virtual-scroller e TanStack Virtual calculam a posição de cada item.",
+  "O preço é real: a busca da página com Ctrl F não acha o que está fora do DOM, o leitor de tela pode se perder e itens de altura variável dão trabalho."
  ],
- "exemplo": "Um histórico de mensagens com cinco mil itens renderiza cerca de vinte elementos por vez, conforme o usuário rola a lista.",
+ "exemplo": "Um histórico de conversa tem 5.000 mensagens. A tela mostra cerca de 20. Em vez de criar 5.000 blocos, a página mantém uns 20 e reaproveita o espaço enquanto a pessoa rola.",
+ "erros": [
+  "Virtualizar uma lista de 50 itens: ganha quase nada e herda os problemas.",
+  "Confundir com paginação: virtualizar reduz o que é desenhado, não o que é baixado."
+ ],
+ "desafio": {
+  "pergunta": "O histórico de 5.000 mensagens foi virtualizado. Agora alguém procura uma palavra antiga com Ctrl F e não acha nada. O que fazer?",
+  "resposta": "Criar uma busca própria, que procura nos dados e rola até a mensagem encontrada. Desfazer a virtualização traria a busca de volta, mas também os 5.000 blocos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

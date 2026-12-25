@@ -6,12 +6,22 @@
  "lugar": "É a etapa da entrega que vem depois da integração contínua.",
  "patente": 5,
  "motivo": "Reduz o risco de cada entrega. Depende mais de disciplina do que de estudo.",
- "frase": "Manter o código sempre pronto para ir à produção.",
+ "frase": "Entrega contínua é manter o software sempre testado e pronto para ir à produção, de modo que publicar seja uma decisão simples.",
  "explicacao": [
-  "Entrega contínua, ou CD, mantém o código sempre pronto para produção, e o deploy sai com um clique. Deployment contínuo vai um passo além e publica cada mudança que passa nos testes, sem intervenção humana.",
-  "As duas dependem da integração contínua: sem testes confiáveis a cada push, publicar com frequência é arriscado."
+  "Entrega contínua, ou CD, faz o código estar sempre em condição de ser publicado. O que era um evento tenso vira rotina, porque o caminho é repetido a cada mudança.",
+  "Ela se apoia na integração contínua: sem testes confiáveis a cada push, não dá para dizer que algo está pronto.",
+  "A sigla CD também aparece para deploy contínuo, que vai um passo além: o que passa nos testes é publicado sem aprovação. Na entrega contínua, uma pessoa ainda escolhe a hora.",
+  "Publicar pouco de cada vez deixa a causa de uma falha fácil de achar. Voltar à versão anterior reduz o estrago enquanto se corrige."
  ],
- "exemplo": "Depois dos testes, a versão vai para o staging e fica esperando só a aprovação para ir à produção.",
+ "exemplo": {
+  "cena": "A equipe da clínica automatiza o caminho da versão. Cada mudança que passa nos testes vai para o staging, uma cópia de ensaio da produção.",
+  "passos": [
+   "Uma correção no horário das consultas entra na branch principal e os testes passam.",
+   "A versão é instalada no staging pelo mesmo roteiro automático que será usado na produção.",
+   "A responsável confere e aprova quando quiser, inclusive no mesmo dia.",
+   "Um clique publica aquela mesma versão. Se falhar, a anterior volta."
+  ]
+ },
  "origem": {
   "tipo": "separado",
   "issues": [
@@ -19,5 +29,71 @@
    56
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "Uma clínica publica seu sistema de agendamento uma vez por mês, à noite, com passos manuais. Juntam-se dezenas de mudanças, algo falha, e ninguém sabe qual delas foi.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Depois dos testes: dois caminhos até a produção",
+   "nos": [
+    [
+     "pronta",
+     "passo",
+     "Versão pronta",
+     "Passou nos testes e foi ensaiada no staging."
+    ],
+    [
+     "pessoa",
+     "pessoa",
+     "Responsável",
+     "Só na entrega contínua: decide a hora."
+    ],
+    [
+     "prod",
+     "fim",
+     "Produção",
+     "O sistema que os pacientes usam."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pronta",
+     "pessoa"
+    ],
+    [
+     "prod"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pronta",
+     "pessoa",
+     "Entrega contínua: a versão espera a aprovação."
+    ],
+    [
+     "pessoa",
+     "prod",
+     "O clique publica a versão aprovada."
+    ],
+    [
+     "pronta",
+     "prod",
+     "Deploy contínuo: vai sozinha, sem aprovação."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "e-cdep": "o passo além, em que a aprovação sai e o próprio pipeline publica"
+ },
+ "erros": [
+  "Confundir com deploy contínuo e achar que tudo precisa ir ao ar sozinho.",
+  "Ensaiar no staging de um jeito e publicar na produção por outro."
+ ],
+ "comecar": "Escreva os passos manuais da última publicação e automatize um por um, começando pelo que mais falha.",
+ "desafio": {
+  "pergunta": "A clínica quer manter a aprovação da responsável, mas ela só olha as versões no fim do mês. A equipe ainda ganha com entrega contínua?",
+  "resposta": "Ganha pouco: o roteiro fica confiável, mas as mudanças voltam a se acumular. Vale aprovar com mais frequência, já que cada versão está pronta e é pequena."
  }
 }
