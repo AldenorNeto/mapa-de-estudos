@@ -1,0 +1,29 @@
+{
+ "id": "g-gwt",
+ "nome": "Dado, quando, então",
+ "pai": "g-aceite",
+ "ordem": 1,
+ "lugar": "Fica em Critérios de aceitação porque é um formato para escrever cada critério como um exemplo que se pode executar.",
+ "patente": 7,
+ "motivo": "Um exemplo com valores expõe a dúvida que a frase geral esconde, como se o limite exato conta, antes de o código existir.",
+ "frase": "Dado, quando, então é escrever um critério como um caso concreto: a situação inicial, a ação e o resultado que se vê.",
+ "explicacao": [
+  "Dado monta o cenário, quando é a ação e então é o resultado observável, na tela ou numa mensagem. A frase frete grátis em compras grandes vira números, e a discussão sobre o que é grande acontece antes.",
+  "Um exemplo por regra não basta no limite. Escreva o valor logo abaixo, o exato e o logo acima. Quando muda só o número, uma tabela de exemplos evita repetir o texto. Ferramentas como o Cucumber leem esse formato e o transformam em teste automático, desde que alguém programe cada passo.",
+  "Não vale para tudo. Detalhe de cliques deixa o critério frágil, e qualidades como velocidade pedem número medido, não cenário."
+ ],
+ "exemplo": "Dado um carrinho de R$ 200,00, quando o cliente pede o frete para a capital, então o frete mostrado é R$ 0,00. A regra diz a partir de R$ 200,00.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Descrever botões e cliques em vez do comportamento.",
+  "Pôr várias ações num cenário e não saber qual falhou."
+ ],
+ "desafio": {
+  "pergunta": "O cliente tem R$ 210,00 no carrinho e um cupom de R$ 20,00. O frete é grátis? O que falta no critério?",
+  "resposta": "Não dá para saber: falta dizer se o limite vale antes ou depois do cupom. Quem pede decide e escreve um cenário com R$ 210,00 e o cupom, com o frete esperado."
+ }
+}

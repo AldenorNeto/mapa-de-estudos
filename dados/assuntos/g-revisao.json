@@ -12,15 +12,69 @@
  },
  "frase": "Revisão de código é outra pessoa ler uma mudança antes de ela entrar no projeto, para achar defeito, risco e falta de clareza.",
  "explicacao": [
-  "Quem escreveu o código conhece a intenção, mas costuma enxergar menos os próprios erros. Quem revisa chega sem essa história e lê o que está escrito, que é o que vai rodar.",
-  "A revisão confere se a mudança resolve o problema pedido e se não quebra o resto. Também pergunta se o código será fácil de entender daqui a um tempo.",
-  "Com a IA escrevendo mais código, a revisão fica mais importante. Uma mudança grande gerada depressa pode parecer certa e esconder um defeito. Por isso a mudança precisa ser pequena o bastante para ser lida de verdade."
+  "Quem escreveu conhece a intenção e por isso lê o que quis escrever. Quem revisa chega sem essa história e lê o que vai rodar. Quando o autor é uma IA, ninguém tem intenção para contar: sobra o pedido, e é contra ele que se confere.",
+  "A ordem importa. Primeiro, a mudança precisa caber na atenção do revisor. Depois vêm os riscos: resultado errado, segurança e dado perdido, e só então clareza. Por fim, o revisor diz o que bloqueia e o que é sugestão.",
+  "Aprovar não exige perfeição. A pergunta é se o projeto fica melhor com a mudança do que sem ela, sem defeito grave conhecido."
  ],
- "exemplo": "Uma colega muda a função que calcula o desconto. A revisão nota que o caso de desconto zero deixou de ser tratado. Ela pede um teste para esse caso. Depois da correção, a mudança entra.",
+ "exemplo": {
+  "cena": "A loja aceita cupom de desconto. A colega pede a um agente de código um cupom de valor fixo, em reais, e recebe 900 linhas. Os números são inventados.",
+  "passos": [
+   "O revisor devolve o pedido: a arrumação de nomes entra antes, sozinha, e o cupom vem depois, em 90 linhas.",
+   "Na parte do cupom, ele calcula à mão antes de ler: compra de R$ 30,00 com cupom de R$ 50,00 deve pagar R$ 0,00.",
+   "O código devolve R$ 20,00 negativos, e nenhum teste da IA usa cupom maior que a compra.",
+   "Ele escreve: bloqueio, o total fica negativo e pode gerar crédito indevido. Como sugestão à parte, pede um nome mais claro para a função.",
+   "A colega limita o total em zero, acrescenta o teste e aceita a sugestão. A mudança entra."
+  ]
+ },
  "erros": [
   "Aprovar sem ler, só porque os testes passaram.",
   "Gastar a revisão com estilo e deixar passar um defeito de verdade.",
-  "Revisar uma mudança enorme de uma vez e deixar escapar o que importa."
+  "Aceitar uma mudança enorme para não atrasar o colega."
  ],
- "padrao": true
+ "padrao": true,
+ "problema": "Uma colega pede para aprovar 900 linhas geradas por IA que mudam o cálculo de desconto e arrumam nomes. Os testes estão verdes. O revisor passa os olhos, aprova, e na segunda uma compra fica com total negativo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A revisão do cupom",
+   "passos": [
+    [
+     "decisao",
+     "Cabe numa leitura?",
+     "se não, pede para dividir"
+    ],
+    [
+     "passo",
+     "Calcula o esperado",
+     "a partir do pedido, não do código"
+    ],
+    [
+     "passo",
+     "Lê e testa o risco",
+     "dinheiro, segurança, dados"
+    ],
+    [
+     "passo",
+     "Comenta",
+     "bloqueio ou sugestão, com motivo"
+    ],
+    [
+     "fim",
+     "Aprova",
+     "quando o bloqueio foi resolvido"
+    ]
+   ],
+   "volta": "Se há bloqueio, volta ao autor e a parte mudada é revista."
+  }
+ ],
+ "partes": {
+  "g-rvia": "o que muda quando o autor é uma ferramenta: valores esperados seus, dependências conferidas e teste sob suspeita",
+  "g-rvtam": "mantém cada pedido do tamanho que o revisor consegue ler inteiro, separando arrumação de mudança de regra",
+  "g-rvcom": "leva o achado de volta ao autor dizendo se impede a entrada, por quê e como resolver a discordância"
+ },
+ "comecar": "Antes de abrir o código, leia o pedido e anote dois casos com o resultado esperado, um comum e um de borda. Depois confira se a mudança os cumpre.",
+ "desafio": {
+  "pergunta": "O cupom já foi corrigido, mas a colega quer incluir na mesma mudança uma troca da biblioteca de pagamento. É sexta à tarde. Você aprova?",
+  "resposta": "Não junto. A troca toca dinheiro e tem outro risco: peça uma mudança separada, com teste próprio. O cupom, pequeno e conferido, pode entrar sozinho."
+ }
 }

@@ -1,0 +1,29 @@
+{
+ "id": "g-borda",
+ "nome": "Casos de borda",
+ "pai": "g-aceite",
+ "ordem": 2,
+ "lugar": "Fica em Critérios de aceitação porque são os critérios que ficam fora do caminho feliz e precisam ser combinados também.",
+ "patente": 8,
+ "motivo": "A IA escreve bem o caso comum, e o defeito costuma morar no vazio, no limite, no repetido e no simultâneo que ninguém pediu.",
+ "frase": "Casos de borda são as entradas e situações nos extremos da regra, onde o programa costuma fazer o que ninguém combinou.",
+ "explicacao": [
+  "Percorra cinco perguntas. E se vier vazio? E no limite exato, um a menos e um a mais? E repetido, como o mesmo clique duas vezes? E fora de ordem, como o cancelamento antes da confirmação? E simultâneo, duas pessoas pelo mesmo item?",
+  "Para cada uma, escreva o resultado esperado. Quem decide é o negócio, não o programador nem a IA: recusar, ignorar e avisar são respostas diferentes.",
+  "O simultâneo raramente aparece num teste manual, porque os pedidos chegam um depois do outro. Proteja no ponto onde o dado é gravado, por exemplo com uma condição na atualização, e não só conferindo antes."
+ ],
+ "exemplo": "Venda de ingressos com 1 lugar. Duas pessoas veem o lugar livre e compram juntas. Conferir antes não basta: a gravação só vende se o lugar ainda estiver livre.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Testar só o caminho em que tudo dá certo.",
+  "Deixar o gerador escolher o que fazer com o vazio."
+ ],
+ "desafio": {
+  "pergunta": "A mesma pessoa toca duas vezes em Comprar e sobram 5 lugares. Que borda é essa e o que você pede?",
+  "resposta": "Repetido. Peça que o mesmo pedido, identificado por um código, gere uma compra só. A sobra de lugares não protege contra cobrar duas vezes."
+ }
+}

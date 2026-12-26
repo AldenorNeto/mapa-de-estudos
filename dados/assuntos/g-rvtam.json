@@ -1,0 +1,29 @@
+{
+ "id": "g-rvtam",
+ "nome": "Tamanho da mudança",
+ "pai": "g-revisao",
+ "ordem": 2,
+ "lugar": "Fica em Revisão de código porque decide quanto o revisor recebe de cada vez, e isso limita o que ele consegue enxergar.",
+ "patente": 6,
+ "motivo": "Uma mudança grande se aprova no cansaço: o defeito fica no meio de linhas repetidas que ninguém leu com atenção.",
+ "frase": "Tamanho da mudança é o quanto se pede para revisar de uma vez; uma mudança pequena, com um assunto só, é lida de verdade.",
+ "explicacao": [
+  "Numa mudança grande, o revisor não consegue guardar tudo na cabeça e passa a olhar por amostra. O guia de revisão do Google cita cerca de 100 linhas como tamanho razoável e cerca de 1000 como grande demais, mas quem julga é o revisor. Espalhar as linhas por muitos arquivos também pesa.",
+  "Divida por assunto, não por número de linhas. Primeiro a mudança que só renomeia ou move código, sem alterar comportamento. Depois a que muda o comportamento, com seu teste. Cada parte precisa deixar o sistema funcionando.",
+  "O limite: apagar um arquivo inteiro ou renomear com ferramenta confiável pode ser grande e fácil de conferir."
+ ],
+ "exemplo": "Uma IA entrega 1.200 linhas: renomeia a classe Cliente e muda a regra de juros. A autora separa em duas: a primeira só renomeia, a segunda tem 80 linhas, com a regra e o teste.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Cortar no meio e deixar uma parte que quebra o sistema sozinha.",
+  "Juntar arrumação e correção, o que esconde a linha que importa."
+ ],
+ "desafio": {
+  "pergunta": "A regra de juros precisa de uma coluna nova no banco, usada só pelo novo cálculo. Vai junto ou separada?",
+  "resposta": "Separada e antes: a coluna entra primeiro, aceitando vazio para o código antigo seguir funcionando. Depois vem o cálculo que a usa."
+ }
+}

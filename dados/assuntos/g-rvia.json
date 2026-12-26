@@ -1,0 +1,30 @@
+{
+ "id": "g-rvia",
+ "nome": "Revisão de código gerado por IA",
+ "pai": "g-revisao",
+ "ordem": 1,
+ "lugar": "Fica em Revisão de código porque é a revisão com um cuidado a mais: o autor é uma ferramenta que escreve texto plausível e não responde pelo resultado.",
+ "patente": 9,
+ "motivo": "O código gerado costuma parecer certo até no lugar errado, e o revisor é quem percebe a função inventada ou o teste que só repete o erro.",
+ "frase": "Revisar código gerado por IA é desconfiar do que parece certo e conferir contra o requisito e a documentação, não contra a explicação dele.",
+ "explicacao": [
+  "A IA gera o provável, que nem sempre é verdade. Pode chamar um método que não existe ou pedir um pacote inventado, que alguém pode depois publicar com código malicioso. Num estudo com 16 modelos, os comerciais inventaram em média ao menos 5,2% dos pacotes.",
+  "O pior caso é o teste escrito pelo mesmo gerador. Se ele entendeu errado a regra, escreve o código errado e um teste que espera o resultado errado. Tudo fica verde.",
+  "Comece pelos valores esperados dos testes, calculados por você a partir do pedido. Depois confira dependências e chamadas novas na documentação oficial, e leia o resto olhando dinheiro, permissão e exclusão de dados."
+ ],
+ "exemplo": "A IA divide R$ 100,00 em 3 parcelas de R$ 33,33 e escreve um teste que espera a soma de R$ 99,99. O teste passa. O pedido dizia que a soma deve ser R$ 100,00: falta um centavo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aceitar o teste verde sem saber de onde veio o esperado.",
+  "Instalar o pacote sugerido sem conferir se existe e quem o publica.",
+  "Tratar a confirmação da própria IA como prova."
+ ],
+ "desafio": {
+  "pergunta": "A IA corrige as parcelas para 33,34, 33,33 e 33,33 e ajusta o teste. Qual valor você ainda testaria antes de aprovar?",
+  "resposta": "Um com duas sobras, como R$ 100,01 em 3: esperado 33,34, 33,34 e 33,33."
+ }
+}

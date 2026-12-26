@@ -1,0 +1,29 @@
+{
+ "id": "g-rvcom",
+ "nome": "Comentário de revisão",
+ "pai": "g-revisao",
+ "ordem": 3,
+ "lugar": "Fica em Revisão de código porque é o que o revisor devolve ao autor, e é dele que sai a correção.",
+ "patente": 6,
+ "motivo": "Um comentário sem dizer se impede a entrada e por quê gera retrabalho, briga ou defeito que passa como mera opinião.",
+ "frase": "Comentário de revisão é o recado que aponta algo na mudança, diz se impede a entrada e explica o motivo.",
+ "explicacao": [
+  "O autor precisa saber duas coisas: se tem de resolver antes de entrar e por quê. Sem rótulo, ele trata todo comentário como obrigatório, ou ignora o grave. Vale começar com bloqueio, sugestão ou detalhe.",
+  "O motivo liga o comentário a uma consequência: o que quebra, para quem, em que caso. Fale do código, não da pessoa. Em vez de você errou, escreva que esta consulta aceita texto do usuário e permite injeção de SQL.",
+  "Na discordância, fato e dado pesam mais que gosto. Se dois caminhos são válidos, vale a escolha do autor. Se travar, conversem e chamem uma terceira pessoa, sem deixar a mudança parada."
+ ],
+ "exemplo": "Bloqueio: o nome digitado é colado na consulta; um texto malicioso pode apagar dados, use parâmetros. Sugestão: a função buscar poderia se chamar buscarPorNome.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Marcar preferência pessoal como bloqueio.",
+  "Comentar o que uma ferramenta de formatação resolveria sozinha."
+ ],
+ "desafio": {
+  "pergunta": "O autor responde que o campo só é usado por administradores e não quer mudar a consulta. O comentário continua bloqueio?",
+  "resposta": "Sim. A conta de um administrador pode ser invadida e o texto ainda é colado na consulta. A correção é pequena. Se ele insistir, chame uma terceira pessoa."
+ }
+}

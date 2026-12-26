@@ -1,0 +1,52 @@
+{
+ "id": "g-repro",
+ "nome": "Reproduzir a falha",
+ "pai": "g-depura",
+ "ordem": 1,
+ "lugar": "Fica em Depuração por hipóteses porque sem uma falha que se repete fica difícil testar qualquer hipótese.",
+ "patente": 8,
+ "motivo": "Quem não consegue provocar a falha não sabe se a corrigiu: só sabe que ela não apareceu.",
+ "frase": "Reproduzir a falha é achar os passos e os dados que fazem o defeito acontecer quando você quiser, com o mínimo possível em volta.",
+ "explicacao": [
+  "Anote o que se esperava, o que aconteceu, a versão e a entrada. Depois corte: tire registros, telas e serviços, um de cada vez. Se a falha continua, aquilo não importava. O que sobra é o caso mínimo, que vira teste.",
+  "A falha intermitente depende de algo que você ainda não controla: ordem, horário, duas ações ao mesmo tempo, dado antigo em cache. Registre essas condições e force uma por vez.",
+  "Se não dá para forçar, conte a frequência. Se falha 1 vez em 10, dez execuções limpas provam pouco: com execuções independentes, isso ainda acontece 35% das vezes."
+ ],
+ "exemplo": "O relatório falha às vezes. Com 2 pedidos, um deles sem data, falha sempre. Os outros 5.000 pedidos saem do teste.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Corrigir pela suspeita antes de ver a falha acontecer.",
+  "Rodar uma vez, não falhar e declarar resolvido."
+ ],
+ "desafio": {
+  "pergunta": "Outro erro do relatório aparece 1 vez em 10. Após a correção, ele rodou 10 vezes sem falhar. Você fecha o chamado?",
+  "resposta": "Não. Sem correção nenhuma isso aconteceria 35% das vezes. Com 30 execuções limpas cairia para 4%, mas o melhor é forçar a condição e ver a falha sumir."
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chance de não ver a falha mesmo sem corrigir",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "10 execuções",
+     35
+    ],
+    [
+     "20 execuções",
+     12
+    ],
+    [
+     "30 execuções",
+     4
+    ]
+   ],
+   "nota": "Falha 1 em 10, execuções independentes: 0,9 elevado a 10, a 20 e a 30 dá cerca de 0,35, 0,12 e 0,04."
+  }
+ ]
+}

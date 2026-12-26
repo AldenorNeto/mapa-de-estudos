@@ -1,0 +1,52 @@
+{
+ "id": "g-nfr",
+ "nome": "Requisitos não funcionais",
+ "pai": "g-aceite",
+ "ordem": 3,
+ "lugar": "Fica em Critérios de aceitação porque também são condições de pronto, só que sobre como o sistema se comporta, não sobre o que ele faz.",
+ "patente": 7,
+ "motivo": "Sem número combinado, a lentidão ou a queda só viram defeito quando o usuário reclama, e o desenho já está feito.",
+ "frase": "Requisitos não funcionais dizem quão bem o sistema deve fazer o que faz, com número, condição e jeito de medir.",
+ "explicacao": [
+  "Rápido não se testa. A busca responde em até 800 ms em 95 de cada 100 pedidos, com 100 buscas por segundo e 1 milhão de produtos, se testa. O número, a carga e o volume andam juntos: sem eles, o teste passa numa base vazia.",
+  "Use percentil, o tempo que uma fração dos pedidos não passa, e não só média, que esconde os lentos. Dê número também à segurança, como bloquear a conta após 5 senhas erradas, e com disponibilidade, como minutos de parada por mês.",
+  "O número tem custo. Peça o que o usuário precisa, não o máximo, e escolha quem aceita o risco quando a meta não couber no orçamento."
+ ],
+ "exemplo": "A busca tem média de 300 ms, mas o p95 é de 2.400 ms: 5 em cada 100 pedidos levam isso ou mais. A meta de 800 ms falha, e a média parecia ótima.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever a meta sem a carga e o volume de dados.",
+  "Deixar a medição para depois de o sistema estar no ar."
+ ],
+ "desafio": {
+  "pergunta": "Na busca, o p95 cai para 700 ms num teste com 1.000 produtos. O requisito foi atendido?",
+  "resposta": "Não. A meta vale com 1 milhão de produtos e 100 buscas por segundo. Com base pequena, o resultado não diz nada sobre ela."
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "A busca vista por duas medidas",
+   "unidade": " ms",
+   "max": 2500,
+   "itens": [
+    [
+     "Meta do p95",
+     800
+    ],
+    [
+     "Média medida",
+     300
+    ],
+    [
+     "p95 medido",
+     2400
+    ]
+   ],
+   "nota": "Números inventados. O p95 é o tempo que 95 de cada 100 pedidos não passam."
+  }
+ ]
+}

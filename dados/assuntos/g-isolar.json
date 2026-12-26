@@ -1,0 +1,57 @@
+{
+ "id": "g-isolar",
+ "nome": "Isolar a causa",
+ "pai": "g-depura",
+ "ordem": 2,
+ "lugar": "Fica em Depuração por hipóteses porque é como se escolhe cada hipótese para eliminar o máximo de código por teste.",
+ "patente": 7,
+ "motivo": "Procurar linha por linha num caminho longo custa horas, e mudar várias coisas juntas apaga a pista de qual era a causa.",
+ "frase": "Isolar a causa é cortar o caminho da falha em partes e descobrir, por observação, em qual delas o valor deixa de estar certo.",
+ "explicacao": [
+  "Se a entrada está certa e a saída errada, o defeito está no meio. Olhe o valor no ponto do meio. Se está certo, o problema vem depois; se está errado, vem antes. Cada olhada descarta metade.",
+  "Observe o estado, não imagine: registro, depurador ou consulta mostram o que há ali. Mude uma coisa por vez: duas podem se compensar ou esconder qual resolveu.",
+  "O método supõe uma causa num caminho em sequência. Com corrida entre tarefas, o próprio registro pode mudar o tempo e sumir com a falha. Com duas causas, a metade descartada pode esconder a segunda. Se o defeito surgiu entre duas versões, divida o histórico com o git bisect."
+ ],
+ "exemplo": "O total da nota sai errado depois de 8 etapas. Na etapa 4 está certo, na 6 errado, na 5 errado. O defeito está na etapa 5, o cálculo do desconto.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar várias coisas até funcionar e não saber por quê.",
+  "Parar no primeiro valor estranho sem ver de onde ele veio."
+ ],
+ "desafio": {
+  "pergunta": "Na nota, o valor na etapa 4 já está errado. Onde você olha em seguida, e por quê?",
+  "resposta": "Na etapa 2, o meio do que sobrou antes. Se estiver certa, o defeito está na 3 ou na 4. Se errada, está na 1 ou na 2."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Três olhadas em oito etapas",
+   "passos": [
+    [
+     "passo",
+     "Olha a etapa 4",
+     "certo: o erro vem depois"
+    ],
+    [
+     "passo",
+     "Olha a etapa 6",
+     "errado: o erro está em 5 ou 6"
+    ],
+    [
+     "passo",
+     "Olha a etapa 5",
+     "errado: aqui o valor estraga"
+    ],
+    [
+     "fim",
+     "Defeito na etapa 5",
+     "cálculo do desconto"
+    ]
+   ]
+  }
+ ]
+}

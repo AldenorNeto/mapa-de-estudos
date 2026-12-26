@@ -12,44 +12,63 @@
  },
  "frase": "Depuração por hipóteses é achar a causa de um defeito testando uma suposição por vez, em vez de mudar o código no escuro.",
  "explicacao": [
-  "Quando um defeito aparece, a reação comum é mexer no trecho que parece suspeito. Às vezes isso funciona por sorte, mas não ensina nada e pode esconder o problema real.",
-  "O método é outro. Escreva uma hipótese clara sobre a causa, por exemplo: o valor chega vazio nesta função. Depois prepare um teste ou uma observação que confirme ou derrube essa hipótese.",
-  "Cada resposta reduz o lugar onde a causa pode estar. Quando uma hipótese cai, a próxima sai do que foi aprendido, e não de um palpite novo."
+  "Primeiro torne a falha repetível. Sem isso, qualquer mudança parece funcionar até a falha voltar.",
+  "Depois escreva uma suposição que possa ser derrubada, como o pedido não chega à fila, e olhe um ponto que separe o caminho em dois. Cada resposta corta parte do lugar onde a causa pode estar. A próxima suposição sai do que foi visto, não de um palpite novo.",
+  "Só chame de causa o que explica todos os sintomas, inclusive por que só alguns pedidos falham. A IA ajuda a levantar suposições, mas quem as confirma é a observação. Peça a ela o teste que derrubaria a ideia dela."
  ],
- "exemplo": "Um pedido some antes de chegar ao banco. Hipótese 1: a fila descarta mensagens grandes. Teste: manda uma mensagem grande pela fila, e ela chega. A hipótese cai. Hipótese 2: quem lê a fila joga fora pedidos sem telefone. Teste: manda um pedido sem telefone, e ele some. Confirmada.",
+ "exemplo": {
+  "cena": "Numa loja, cerca de 1 pedido em cada 20 não aparece no banco. O caminho é tela, servidor, fila, consumidor e banco. Os números são inventados.",
+  "passos": [
+   "A equipe compara os sumidos com os gravados e vê que todos os sumidos estão sem telefone.",
+   "Com um único pedido sem telefone, a falha acontece sempre. O caso mínimo virou um teste.",
+   "Hipótese: o pedido se perde antes da fila. O registro na fila mostra que ele chegou. A hipótese cai.",
+   "Hipótese: o consumidor o descarta. O registro mostra que ele lê o pedido e sai sem gravar. Confirmada.",
+   "A causa é uma regra que ignora pedido incompleto sem avisar. Corrigida, o teste passa e o pedido grava."
+  ]
+ },
  "erros": [
   "Mudar três coisas de uma vez e não saber qual delas resolveu.",
   "Aceitar a suspeita favorita como causa, sem testar.",
-  "Parar na primeira explicação que parece certa, sem checar se ela explica todos os sintomas."
+  "Parar na primeira explicação que parece certa, sem ver se explica todos os sintomas."
  ],
  "padrao": true,
  "figuras": [
   {
    "tipo": "fluxo",
-   "titulo": "Uma hipótese por vez",
+   "titulo": "Da falha rara à causa",
    "passos": [
     [
      "passo",
-     "Escreve uma hipótese",
-     "uma causa clara, em uma frase"
+     "Reproduz",
+     "um pedido sem telefone falha sempre"
     ],
     [
      "passo",
-     "Prepara um teste",
-     "confirma ou derruba a hipótese"
+     "Supõe e observa",
+     "olha um ponto no meio do caminho"
     ],
     [
      "decisao",
-     "O teste confirma?",
-     "compara com o resultado esperado"
+     "A suposição se confirma?",
+     "compara com o esperado"
     ],
     [
      "fim",
-     "Corrige a causa",
-     "só depois de confirmada"
+     "Corrige e roda o teste",
+     "o mesmo caso agora grava"
     ]
    ],
-   "volta": "Se a hipótese cai, a próxima sai do que o teste mostrou."
+   "volta": "Se a suposição cai, a próxima sai do que foi visto."
   }
- ]
+ ],
+ "problema": "Alguns pedidos somem antes de chegar ao banco. Alguém aumenta o tempo limite, outro reinicia a fila, um terceiro pede uma correção à IA. O sumiço continua, e agora ninguém sabe qual mudança fez o quê.",
+ "partes": {
+  "g-repro": "transforma a falha rara num caso mínimo que acontece sempre e depois prova que sumiu",
+  "g-isolar": "escolhe onde olhar para descartar metade do caminho a cada observação"
+ },
+ "comecar": "Escreva em uma linha o que se esperava e o que aconteceu. Depois ache uma entrada que provoque a diferença quando você quiser.",
+ "desafio": {
+  "pergunta": "Depois da correção, dos pedidos sem telefone todos gravam, mas 1 pedido com telefone sumiu. O chamado está resolvido?",
+  "resposta": "O defeito do telefone sim, o sumiço não. A causa achada não explica esse caso: abra nova hipótese, partindo do que esse pedido tem de diferente."
+ }
 }

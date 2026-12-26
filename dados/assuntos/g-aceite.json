@@ -12,11 +12,20 @@
  },
  "frase": "Critérios de aceitação são condições escritas e testáveis, combinadas antes do trabalho, que dizem quando uma entrega está pronta.",
  "explicacao": [
-  "Um critério de aceitação responde a uma pergunta simples: como saber que isso ficou pronto? Cada critério descreve um comportamento que pode ser testado, com uma entrada e um resultado esperado.",
-  "Sem critério escrito, cada pessoa imagina uma coisa diferente. Quem constrói entrega o que entendeu, quem pede aceita o que imaginou, e a discussão começa só depois do erro.",
-  "Com a IA gerando código, esse papel cresce. O gerador faz o que foi pedido, nem mais nem menos. Se o pedido for vago, o resultado também será vago. O critério separa o certo do errado."
+  "Um critério responde como saber que ficou pronto: uma entrada, uma ação e um resultado que se observa. Palavra como seguro ou rápido só vira critério com número e condição.",
+  "São três olhares sobre a mesma entrega. O exemplo concreto fixa o comportamento. Os casos de borda perguntam o que acontece fora do caminho comum. Os requisitos não funcionais dizem quão bem, em tempo, volume, segurança e disponibilidade.",
+  "Com código gerado por IA, o critério vem antes e é de quem pede. O gerador preenche o que não foi dito com um palpite plausível, e testes escritos por ele podem só confirmar esse palpite. Critério demais também custa: detalhe o que causaria dano se saísse errado."
  ],
- "exemplo": "Uma tela de login precisa aceitar e-mail e senha. Critério 1: com senha errada, a tela mostra a mensagem de erro e não deixa entrar. Critério 2: com e-mail e senha certos, a pessoa cai na área inicial.",
+ "exemplo": {
+  "cena": "Uma equipe pede a um agente de código a tela de login de um sistema de reservas. Antes, escreve o que conta como pronto. Os números são inventados.",
+  "passos": [
+   "Caminho comum: dado um cadastro válido, quando entra com a senha certa, então vê suas reservas. Com senha errada, vê um erro e não entra.",
+   "Bordas: e-mail vazio mostra aviso no campo; maiúscula no e-mail não muda a conta; dois toques em Entrar criam uma sessão só.",
+   "Qualidades: após 5 senhas erradas, a conta espera 15 minutos; o login responde em até 1 s em 95 de cada 100 pedidos, com 50 por segundo.",
+   "O agente recebe os critérios junto do pedido e entrega a tela com os testes.",
+   "A equipe confere cada critério e vê que dois toques em Entrar criam duas sessões. A entrega volta."
+  ]
+ },
  "erros": [
   "Escrever o critério depois de construir, só para bater com o que saiu.",
   "Usar palavras vagas, como rápido ou bonito, que ninguém consegue testar.",
@@ -40,7 +49,7 @@
      [
       "certo",
       "Entra",
-      "cai na área inicial"
+      "vê suas reservas"
      ],
      [
       "erro",
@@ -61,7 +70,18 @@
      ]
     ]
    ],
-   "nota": "Os dois critérios do exemplo cobrem a diagonal. Os outros dois casos também precisam de critério."
+   "nota": "A tabela vale fora da espera por senhas erradas. Vazio, repetição e tempo de resposta não aparecem aqui e pedem critério próprio."
   }
- ]
+ ],
+ "problema": "O pedido era fazer o login com e-mail e senha. A entrega deixa tentar senhas sem limite, aceita e-mail vazio e demora no primeiro acesso. Quem construiu diz que está pronto, quem pediu diz que não.",
+ "partes": {
+  "g-gwt": "dá a cada regra um exemplo com situação, ação e resultado, que pode virar teste automático",
+  "g-borda": "procura o vazio, o limite, o repetido, o fora de ordem e o simultâneo antes que o usuário ache",
+  "g-nfr": "põe número e condição em tempo, volume, segurança e disponibilidade, para também poderem reprovar a entrega"
+ },
+ "comecar": "Para a próxima tarefa, escreva o caso que dá certo, um que deve ser recusado e uma borda. Mostre a quem pediu antes de construir.",
+ "desafio": {
+  "pergunta": "No login, um usuário erra 5 vezes e, durante a espera, digita a senha certa. O agente o deixou entrar. Isso cumpre os critérios?",
+  "resposta": "O critério não deixa claro. O esperado é recusar, senão um ataque continua testando senhas durante a espera. Reescreva: na espera, até a senha certa é recusada."
+ }
 }
