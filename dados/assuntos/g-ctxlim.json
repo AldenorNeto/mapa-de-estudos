@@ -1,0 +1,58 @@
+{
+ "id": "g-ctxlim",
+ "nome": "Contexto delimitado",
+ "pai": "g-modelo",
+ "ordem": 2,
+ "lugar": "Fica em Modelagem de domínio porque diz até onde cada modelo e cada nome valem.",
+ "patente": 7,
+ "motivo": "Forçar um só cadastro para áreas que pensam diferente cria campos sem dono e mudanças que quebram o vizinho.",
+ "frase": "Contexto delimitado é a fronteira dentro da qual um modelo e suas palavras têm um só significado.",
+ "exemplo": "Numa editora, para o catálogo livro é título, autor e capa. Para o estoque, é um volume com prateleira. Para o financeiro, é o que gera direitos ao autor. Uma classe Livro única ganha 40 campos, quase todos vazios em cada tela.",
+ "explicacao": [
+  "A mesma palavra nomeia coisas diferentes, e tentar um modelo único para todas mistura regras. Em vez disso, cada contexto tem o seu Livro, pequeno e coerente, e a passagem de um para outro é escrita de propósito.",
+  "As áreas se ligam por algo comum, como o ISBN, o número que identifica a edição. O estoque não precisa da capa; recebe só o que usa.",
+  "A fronteira costuma aparecer onde o significado muda ou onde outra equipe decide as regras. Ela pode ser um módulo dentro do mesmo sistema: não obriga a criar microsserviços. Em sistema pequeno, com uma área só, um modelo basta."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Uma palavra, três modelos",
+   "colunas": [
+    [
+     "Catálogo",
+     [
+      "título e autor",
+      "capa e sinopse"
+     ]
+    ],
+    [
+     "Estoque",
+     [
+      "volume na prateleira",
+      "quantidade disponível"
+     ]
+    ],
+    [
+     "Financeiro",
+     [
+      "contrato do autor",
+      "direitos a pagar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Criar um só modelo de cliente ou produto para a empresa inteira.",
+  "Achar que cada contexto precisa virar um serviço separado."
+ ],
+ "desafio": {
+  "pergunta": "O financeiro quer um campo de percentual de direitos na classe Livro do catálogo da editora. Onde você põe?",
+  "resposta": "No contexto financeiro, ligado pelo ISBN ou outro identificador. O catálogo não usa o campo, e mudar a regra de direitos não deve mexer na vitrine."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

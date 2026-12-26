@@ -1,0 +1,29 @@
+{
+ "id": "g-doc",
+ "nome": "Documentação viva",
+ "pai": "eng",
+ "ordem": 14,
+ "lugar": "Fica em Engenharia de software porque é parte de manter um sistema: passar adiante o que o código sozinho não conta.",
+ "patente": 5,
+ "motivo": "Documento velho engana tanto a pessoa nova quanto o agente de código, e a escolha do que escrever é o que evita isso.",
+ "frase": "Documentação viva é a que fica junto do código e muda junto com ele, para não descrever um sistema que já não existe.",
+ "exemplo": "O manual de uma biblioteca diz que o empréstimo dura 7 dias, mas o código usa 14. Um agente lê o manual, escreve o aviso de atraso com 7 e cobra quem está em dia.",
+ "explicacao": [
+  "O erro nasce da cópia: nada obriga o manual a acompanhar o código. Quanto mais um texto repete o código, mais depressa envelhece.",
+  "Escreva o que o código não mostra: como rodar o projeto, por que uma escolha foi feita e o que não pode ser feito. Um registro de decisão datado dura, porque conta o motivo daquele momento.",
+  "O resto, prefira que a máquina confira: um teste que exige 14 dias documenta o prazo e falha se ele mudar. O texto que sobrar fica no repositório e muda na mesma revisão. Página que ninguém vai manter é melhor apagar."
+ ],
+ "erros": [
+  "Descrever o que o código faz, linha por linha, em vez do porquê.",
+  "Guardar o texto num lugar que a revisão da mudança nunca vê."
+ ],
+ "desafio": {
+  "pergunta": "A biblioteca quer explicar o prazo de 14 dias a quem chega. Copiar o número no manual?",
+  "resposta": "Não. Deixe o número num só lugar do código, com um teste, e no manual diga onde ele está e por que é 14."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

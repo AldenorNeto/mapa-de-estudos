@@ -1,0 +1,29 @@
+{
+ "id": "g-leitura",
+ "nome": "Leitura de código",
+ "pai": "eng",
+ "ordem": 13,
+ "lugar": "Fica em Engenharia de software porque manter um sistema exige entender código escrito por outras pessoas, e hoje também por agentes.",
+ "patente": 8,
+ "motivo": "Quem aceita código da IA responde por ele, e não dá para responder por um trecho que não se consegue explicar.",
+ "frase": "Leitura de código é entender o que um programa faz sem tê-lo escrito, seguindo um caminho de cada vez e testando o que se supõe.",
+ "exemplo": "A IA entrega a função que calcula a multa de atraso. Você segue um boleto vencido há 3 dias e supõe uma multa só. O teste mostra três: ela é cobrada por dia.",
+ "explicacao": [
+  "Não leia do primeiro arquivo ao último. Comece por uma pergunta, como o que acontece quando o boleto vence, e ache a entrada: a rota, o botão ou o teste.",
+  "Siga o dado até o que é gravado ou devolvido. Nomes e comentários são pistas, não prova: uma função chamada validar pode também gravar.",
+  "Diga o que espera e confira rodando. Ler mostra o que o código pode fazer; rodar mostra o que fez com aquela entrada. Teste também as bordas, como zero dias ou feriado. Um resumo da IA ajuda a achar o caminho, mas passa pela mesma conferência."
+ ],
+ "erros": [
+  "Confiar no nome da função sem seguir o que ela chama.",
+  "Aceitar o código porque parece familiar, sem rodar um caso."
+ ],
+ "desafio": {
+  "pergunta": "Um comentário diz que a multa é cobrada uma vez só, mas o teste dá três. Em que você acredita?",
+  "resposta": "No teste, sobre o que o código faz. O comentário diz o que alguém quis. Descubra qual é a regra do negócio e corrija o lado errado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

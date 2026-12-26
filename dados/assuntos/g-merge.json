@@ -1,0 +1,53 @@
+{
+ "id": "g-merge",
+ "nome": "Merge ou rebase",
+ "pai": "g-git",
+ "ordem": 2,
+ "lugar": "Fica em Controle de versão porque são os dois jeitos de juntar o trabalho de branches diferentes no histórico.",
+ "patente": 4,
+ "motivo": "O comando errado numa branch compartilhada reescreve o trabalho dos colegas, mas a escolha em si aparece poucas vezes.",
+ "frase": "Merge une duas linhas de trabalho com um novo commit; rebase reaplica os seus commits em cima da outra linha, criando commits novos.",
+ "exemplo": "Ana e Bia trabalham na mesma branch. Ana já puxou o commit C4 de Bia. Bia faz rebase e força o envio: C4 vira outro commit, C4 novo. Ana ainda tem o antigo, e as duas versões podem acabar no histórico.",
+ "explicacao": [
+  "O conteúdo final pode ser igual; muda o histórico. O merge preserva o que aconteceu, e, se só um lado andou, apenas avança a branch, sem commit novo. O rebase deixa uma fila reta, legível, mas cada commit reaplicado ganha outro identificador.",
+  "Por isso a regra: não faça rebase de commits que outra pessoa pode ter usado como base. Nos que só existem na sua máquina, ele serve para arrumar antes de enviar.",
+  "Se precisar mesmo reenviar uma branch reescrita, git push --force-with-lease recusa quando o servidor mudou desde o que você conhece. Uma busca automática em segundo plano pode enfraquecer essa proteção."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que acontece com C4",
+   "colunas": [
+    [
+     "Merge",
+     [
+      "C4 continua igual",
+      "aparece um commit que une as linhas",
+      "seguro na branch compartilhada"
+     ]
+    ],
+    [
+     "Rebase",
+     [
+      "C4 é trocado por um commit novo",
+      "histórico em linha reta",
+      "só para commits ainda não compartilhados"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Fazer rebase de uma branch que outra pessoa já usa.",
+  "Usar push forçado simples para resolver uma recusa do servidor sem ler o que há lá."
+ ],
+ "desafio": {
+  "pergunta": "Bia tem dois commits que nunca enviou, e a branch principal andou. Ela quer histórico reto. Pode usar rebase?",
+  "resposta": "Pode. Ninguém usou esses commits como base. Depois, ela testa e envia."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

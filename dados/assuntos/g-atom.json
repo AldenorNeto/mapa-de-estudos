@@ -1,0 +1,51 @@
+{
+ "id": "g-atom",
+ "nome": "Commit atômico",
+ "pai": "g-git",
+ "ordem": 1,
+ "lugar": "Fica em Controle de versão porque é o tamanho certo de cada registro no histórico, do qual desfazer e procurar dependem.",
+ "patente": 5,
+ "motivo": "Agentes mudam muitos arquivos de uma vez, e um commit misturado não deixa revisar nem desfazer só a parte errada.",
+ "frase": "Commit atômico é um registro no histórico com uma única mudança completa, que pode ser entendida, revisada e desfeita sozinha.",
+ "exemplo": "Um agente corrige o cálculo de juros e, na mesma passada, renomeia 30 arquivos. Se tudo vira um commit, desfazer o erro dos juros desfaz também a renomeação.",
+ "explicacao": [
+  "Atômico não quer dizer pequeno. Quer dizer que a mudança é uma só e está inteira: a função nova, seu uso e seu teste vão juntos, e o projeto continua funcionando depois dela.",
+  "Quando as mudanças já estão misturadas no mesmo arquivo, o git add -p deixa escolher trecho por trecho o que entra em cada commit.",
+  "A mensagem diz o porquê, porque o que mudou já aparece na diferença entre as versões. Corrige juros cobrados no dia do vencimento vale mais que ajustes: quem procura um defeito meses depois sabe o que aquele commit pretendia."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os juros e a renomeação",
+   "colunas": [
+    [
+     "Um commit misturado",
+     [
+      "a revisão lê 30 arquivos para achar o erro",
+      "desfazer leva junto a renomeação"
+     ]
+    ],
+    [
+     "Dois commits",
+     [
+      "a correção dos juros se lê sozinha",
+      "desfazer os juros não toca nos nomes"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Juntar o dia inteiro num commit chamado ajustes.",
+  "Separar tanto que um commit sozinho quebra o projeto."
+ ],
+ "desafio": {
+  "pergunta": "A correção dos juros só funciona depois de renomear uma das funções. Um commit ou dois?",
+  "resposta": "Dois, na ordem: primeiro a renomeação, que não muda o comportamento, depois a correção. Cada um deixa o projeto funcionando."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

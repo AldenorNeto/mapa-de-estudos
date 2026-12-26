@@ -1,0 +1,82 @@
+{
+ "id": "g-agreg",
+ "nome": "Agregado",
+ "pai": "g-modelo",
+ "ordem": 3,
+ "lugar": "Fica em Modelagem de domínio porque diz quais objetos do modelo precisam ser gravados juntos para uma regra continuar verdadeira.",
+ "patente": 6,
+ "motivo": "É onde uma regra do negócio encontra a transação, e um código gerado que grava peça por peça a quebra sob uso simultâneo.",
+ "frase": "Agregado é um grupo de objetos tratado como uma unidade, com uma única porta de entrada que mantém verdadeira uma regra entre eles.",
+ "exemplo": "Uma turma de natação tem 12 vagas. Há 11 alunos, e dois se matriculam ao mesmo tempo. Se cada pedido só conta e insere uma matrícula, os dois veem 11, e a turma fica com 13.",
+ "explicacao": [
+  "O agregado junta a turma e as matrículas e elege uma raiz, a Turma. Ninguém cria matrícula por fora: chama turma.matricular, que confere o limite. A turma é carregada e gravada inteira, numa transação.",
+  "Só a porta única não resolve a corrida. O banco também precisa notar o conflito, por exemplo com um número de versão na turma: a segunda gravação falha e é repetida, agora vendo 12 alunos.",
+  "Mantenha o agregado pequeno, só com o que a regra exige. Se a escola inteira for um agregado, matrículas em turmas diferentes disputam o mesmo registro. Entre agregados, guarde o identificador e aceite acertar depois o que pode esperar."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Toda matrícula passa pela Turma",
+   "nos": [
+    [
+     "pedido",
+     "pessoa",
+     "Pedido",
+     "Quer matricular um aluno."
+    ],
+    [
+     "turma",
+     "passo",
+     "Turma",
+     "Raiz do agregado: confere o limite de 12."
+    ],
+    [
+     "mat",
+     "dado",
+     "Matrículas",
+     "Só mudam através da turma."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pedido"
+    ],
+    [
+     "turma",
+     "mat"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pedido",
+     "turma",
+     "Pede para matricular o aluno."
+    ],
+    [
+     "turma",
+     "mat",
+     "Com vaga, grava a matrícula e a nova versão juntas."
+    ],
+    [
+     "pedido",
+     "mat",
+     "Não insere matrícula direto.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Gravar o filho direto no banco, sem passar pela raiz que guarda a regra.",
+  "Fazer um agregado gigante e criar disputa entre operações sem relação."
+ ],
+ "desafio": {
+  "pergunta": "A escola quer também que um aluno não tenha duas turmas no mesmo horário. Junta todas as turmas no agregado Turma?",
+  "resposta": "Não. Ficaria grande e disputado. Essa regra pertence à agenda do aluno, ou, com horários fixos, a uma restrição única sobre aluno e horário."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

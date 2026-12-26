@@ -1,0 +1,29 @@
+{
+ "id": "g-ubiq",
+ "nome": "Linguagem ubíqua",
+ "pai": "g-modelo",
+ "ordem": 1,
+ "lugar": "Fica em Modelagem de domínio porque é o vocabulário com que o modelo é discutido e escrito.",
+ "patente": 7,
+ "motivo": "Quando o nome no código difere do nome falado, a IA e a pessoa nova implementam a regra de outra coisa.",
+ "frase": "Linguagem ubíqua é o vocabulário único que a equipe e quem entende do negócio usam na conversa, no código e nos testes.",
+ "exemplo": "Numa locadora de ferramentas, o balcão diz devolvida quando o cliente entrega e liberada quando a máquina passa na inspeção. O código tem só o campo returned. O sistema oferece para aluguel uma furadeira ainda quebrada.",
+ "explicacao": [
+  "Um só nome escondia dois momentos. A linguagem ubíqua, termo do Domain-Driven Design (projeto guiado pelo domínio), pede um nome preciso por ideia, igual no código. Ele vale dentro de um contexto delimitado.",
+  "O vocabulário é construído junto. O balcão corrige o termo que soa errado, e quem programa aponta o que serve para duas coisas. Quando o entendimento muda, o nome muda no código também.",
+  "Uma lista curta de termos ajuda pessoa e agente, se o código a segue. Termos técnicos como fila ou cache não precisam entrar."
+ ],
+ "erros": [
+  "Traduzir o termo do negócio para um nome genérico, como status ou item.",
+  "Criar um glossário que ninguém atualiza enquanto o código usa outros nomes."
+ ],
+ "desafio": {
+  "pergunta": "A locadora passa a ter ferramentas entregues pelo cliente, mas à espera de uma peça. O agente propõe usar devolvida. Você aceita?",
+  "resposta": "Devolvida não distingue quem espera inspeção de quem espera peça. Se o balcão trata os dois casos de modo diferente, falta um termo, como em reparo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

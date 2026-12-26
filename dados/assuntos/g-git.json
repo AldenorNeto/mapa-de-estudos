@@ -1,0 +1,86 @@
+{
+ "id": "g-git",
+ "nome": "Controle de versão",
+ "pai": "eng",
+ "ordem": 15,
+ "lugar": "Fica em Engenharia de software porque é a base para mudar um sistema em equipe sem perder o que funcionava.",
+ "patente": 6,
+ "motivo": "É o que permite deixar um agente mexer no projeto e voltar atrás, mas o uso diário se resume a poucos comandos.",
+ "frase": "Controle de versão guarda o histórico das mudanças do projeto, para várias pessoas trabalharem juntas, comparar versões e desfazer com segurança.",
+ "problema": "Um agente muda doze arquivos numa loja virtual. Algo quebra, e ninguém sabe separar o que ele fez do que a equipe fez nem como voltar sem apagar o resto.",
+ "exemplo": {
+  "cena": "Davi mantém uma loja virtual com Git, a ferramenta que guarda o histórico. Ele vai pedir a um agente um novo cupom de desconto.",
+  "passos": [
+   "Antes de pedir, Davi confirma o que já tinha feito e cria uma branch, uma linha de trabalho separada.",
+   "O agente entrega. Davi lê a diferença e separa em dois commits, cada um um registro: o cupom e um ajuste de texto.",
+   "Os testes passam, a branch entra na principal e é publicada.",
+   "No dia seguinte o cupom zera o frete. Davi usa git revert no commit do cupom, que cria um commit novo com o inverso.",
+   "O ajuste de texto continua no ar, e o histórico mostra o que foi feito e desfeito."
+  ]
+ },
+ "explicacao": [
+  "O Git guarda cada commit com autor, mensagem e o commit anterior. Uma branch é só um nome que aponta para um deles. Por isso criar uma é barato, e vale criar antes de qualquer experiência.",
+  "Desfazer depende de onde a mudança está. O que não foi confirmado em commit pode se perder de vez com git reset --hard ou git restore. O que já foi publicado se desfaz com git revert, que acrescenta história em vez de apagar. Commit que só existe na sua máquina pode ser reescrito.",
+  "Se um commit sumiu da branch por engano, git reflog lista por onde você passou na sua máquina, e dá para criar uma branch nele. Essas entradas expiram: por padrão, 90 dias, ou 30 quando a ponta atual da branch já não leva ao commit. Não serve para o que nunca foi confirmado."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Como desfazer a mudança do cupom",
+   "linhas": [
+    "Só na máquina de Davi",
+    "Já publicada"
+   ],
+   "colunas": [
+    "Reescrever histórico",
+    "git revert"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Pode",
+      "ninguém depende dela"
+     ],
+     [
+      "certo",
+      "Pode",
+      "também funciona"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Quebra os outros",
+      "a base deles some"
+     ],
+     [
+      "certo",
+      "Indicado",
+      "acrescenta o inverso"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-atom": "faz cada registro conter uma mudança só, para desfazer o cupom sem levar o resto",
+  "g-merge": "escolhe como juntar a branch do cupom, sem reescrever o que outros já usam",
+  "g-bisect": "acha no histórico o commit que quebrou, quando ninguém sabe qual foi"
+ },
+ "erros": [
+  "Deixar um agente mexer no projeto com mudanças suas ainda sem commit.",
+  "Usar git reset --hard para desfazer algo que outras pessoas já receberam.",
+  "Guardar senhas no repositório: apagar o arquivo depois não as tira do histórico."
+ ],
+ "comecar": "Antes da próxima tarefa de um agente, rode git status, confirme o que é seu e crie uma branch. Depois leia a diferença antes de aceitar.",
+ "desafio": {
+  "pergunta": "Davi nota, antes de publicar, que o commit do cupom está errado. Ninguém mais o recebeu. Precisa de git revert?",
+  "resposta": "Não precisa. O commit só existe na máquina dele, então pode ser corrigido ou refeito. O revert também funcionaria, mas deixaria no histórico um erro e o seu inverso."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

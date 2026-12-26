@@ -1,0 +1,48 @@
+{
+ "id": "g-divida",
+ "nome": "Dívida técnica",
+ "pai": "eng",
+ "ordem": 12,
+ "lugar": "Fica em Engenharia de software porque trata de como um projeto escolhe, ao longo do tempo, entre entregar já e manter o código fácil de mudar.",
+ "patente": 7,
+ "motivo": "A IA produz atalhos e cópias de código muito depressa, e alguém precisa decidir quais ficam, quais se pagam e quando.",
+ "frase": "Dívida técnica é o custo extra que cada mudança futura paga porque o código foi deixado pior do que poderia, muitas vezes para entregar antes.",
+ "exemplo": "Uma loja copia o cálculo de frete para o checkout. Cada mudança nele passa a custar 6 dias em vez de 4. Limpar custa 5 dias. Três mudanças: 18 sem limpar contra 17 limpando.",
+ "explicacao": [
+  "O principal é o trabalho de arrumar o código. Os juros são o esforço a mais toda vez que alguém mexe nele, e só são cobrados quando há mudança.",
+  "Por isso um trecho confuso que ninguém toca pode ficar, e o que muda toda semana deve ser arrumado aos poucos.",
+  "O atalho consciente vale quando o prazo importa, desde que anotado: o que falta e quando pagar. Código ruim por descuido também cobra juros, mas não comprou nada. Já o defeito que o usuário vê não é juro: é erro, e se trata como erro."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Custo acumulado depois de 3 mudanças no frete",
+   "unidade": " dias",
+   "itens": [
+    [
+     "Conviver com o atalho",
+     18
+    ],
+    [
+     "Limpar antes",
+     17
+    ]
+   ],
+   "max": 20,
+   "nota": "Sem limpar: 3 × 6 = 18. Limpando: 5 + 3 × 4 = 17. Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Chamar todo código feio de dívida urgente, mesmo o que ninguém vai mudar.",
+  "Pegar o atalho sem anotar o que falta."
+ ],
+ "desafio": {
+  "pergunta": "A loja vai desligar esse checkout depois de uma única mudança no frete. Vale limpar antes?",
+  "resposta": "Não. Conviver custa 6 dias e limpar custa 5 + 4 = 9. Anote a dívida e deixe o código sair com ela."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

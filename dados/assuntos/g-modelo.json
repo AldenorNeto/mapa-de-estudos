@@ -6,21 +6,74 @@
  "lugar": "Fica em Engenharia de software porque é a parte do projeto que representa o negócio dentro do programa.",
  "patente": 8,
  "motivo": "Dar nome certo às coisas e regras do negócio é conhecimento que não está no código genérico que a IA já viu.",
- "origem": {
-  "tipo": "criado",
-  "issues": []
- },
  "frase": "Modelagem de domínio é dar nomes certos e regras claras às coisas do negócio, para o código falar a mesma língua de quem usa o sistema.",
+ "problema": "Numa loja, o código chama tudo de registro. Reserva, venda e orçamento se misturam, e um cliente recebe cobrança por algo que só tinha separado para ver depois.",
+ "exemplo": {
+  "cena": "A loja vende bicicletas e separa peças para clientes. A equipe vai pedir a um agente a função de cancelar pedidos.",
+  "passos": [
+   "Antes de pedir, conversa com o balcão e descobre: reserva vale 2 dias e não é venda.",
+   "Os nomes reserva, venda e orçamento passam a existir no código, cada um com seu sentido.",
+   "A oficina também fala em pedido, mas é um conserto. Ela ganha o seu próprio modelo, separado do da loja.",
+   "A regra de só vender o que há no estoque passa a morar num só lugar, gravado junto com a reserva.",
+   "Com os nomes e a regra escritos, o agente recebe a tarefa, e a equipe confere o resultado contra eles."
+  ]
+ },
  "explicacao": [
-  "Antes de escrever código, é preciso saber quais coisas existem no negócio e como elas se relacionam. Um pedido tem itens, um item tem preço, e um pedido só pode ser cancelado antes da entrega.",
-  "Esse conhecimento costuma estar com as pessoas que usam o sistema, e não no código genérico. Por isso a modelagem começa numa conversa curta, com os termos usados no dia a dia.",
-  "Quando o código usa os mesmos nomes do negócio, fica mais fácil achar onde cada regra mora e conferir se ela está certa. Se o nome for técnico e vago, cada leitor entende de um jeito."
+  "O código genérico que a IA já viu não sabe quanto dura uma reserva nesta loja. Esse conhecimento está com quem atende, e a modelagem o traz para dentro do programa.",
+  "Primeiro vêm as palavras, usadas iguais na conversa e no código. Depois vem a fronteira: onde a mesma palavra muda de sentido, começa outro modelo. Por último, quais objetos precisam mudar juntos para uma regra nunca ficar falsa.",
+  "Não é preciso adotar um método inteiro. Uma tela de cadastro sem regra quase não pede modelagem. Ela compensa onde há regras que mudam, exceções e gente discutindo o que um termo quer dizer."
  ],
- "exemplo": "Uma loja fala em reserva, mas o código chama tudo de registro. Ao modelar, a equipe decide que reserva tem prazo curto e só vira venda se houver estoque. Esses nomes e regras passam para o código.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da conversa à regra no código",
+   "passos": [
+    [
+     "passo",
+     "Ouvir o balcão",
+     "reserva vale 2 dias"
+    ],
+    [
+     "passo",
+     "Fixar os nomes",
+     "reserva, venda, orçamento"
+    ],
+    [
+     "decisao",
+     "A palavra muda de sentido?",
+     "pedido na loja e na oficina"
+    ],
+    [
+     "passo",
+     "Separar as fronteiras",
+     "um modelo para cada"
+    ],
+    [
+     "fim",
+     "Guardar a regra junta",
+     "estoque e reserva"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-ubiq": "fixa as palavras que o balcão e o código usam, como reserva e venda",
+  "g-ctxlim": "separa a loja da oficina, onde pedido quer dizer outra coisa",
+  "g-agreg": "mantém juntos os objetos que precisam mudar de uma vez para a regra valer"
+ },
  "erros": [
   "Dar a uma mesma coisa um nome diferente no código e na conversa.",
   "Usar nome técnico e vago, como registro ou dado, no lugar do termo do negócio.",
   "Modelar sozinho, sem ouvir quem usa o sistema no dia a dia."
  ],
- "padrao": true
+ "comecar": "Escolha uma tela em uso, peça a quem a opera que explique o que faz e anote cada termo que não aparece no código.",
+ "desafio": {
+  "pergunta": "O agente propõe uma única classe Pedido para a loja de bicicletas e a oficina, com um campo tipo. Você aceita?",
+  "resposta": "Não, se as regras são diferentes. A classe juntaria sentidos distintos e cada regra teria de testar o tipo. Separe os dois modelos e ligue-os por um identificador."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
 }

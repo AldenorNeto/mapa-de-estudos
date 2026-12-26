@@ -1,0 +1,59 @@
+{
+ "id": "g-bisect",
+ "nome": "Git bisect",
+ "pai": "g-git",
+ "ordem": 3,
+ "lugar": "Fica em Controle de versão porque usa o próprio histórico como instrumento de investigação.",
+ "patente": 4,
+ "motivo": "É uma ferramenta de uso ocasional, que encurta muito a busca quando um defeito apareceu sem se saber em qual mudança.",
+ "frase": "Git bisect é a busca que acha o commit que quebrou algo testando o meio do histórico e descartando metade a cada resposta.",
+ "exemplo": "O relatório de vendas funcionava há 64 commits e hoje soma errado. Você marca o atual como ruim e o antigo como bom. Testando o meio que o Git escolhe, em cerca de 6 testes sobra o culpado.",
+ "explicacao": [
+  "Use git bisect start, git bisect bad e git bisect good com um commit antigo. A cada resposta a faixa cai pela metade. No fim, git bisect reset volta.",
+  "Com um script que termina em 0 se está certo e em 1 se está errado, git bisect run busca sozinho. O código 125 pula um commit que não dá para testar, como um que nem compila.",
+  "Vale quando há um bom conhecido, um ruim, um defeito que continua depois que entra e um teste que sempre responde igual. Teste que falha às vezes aponta o commit errado. Commit enorme é difícil de ler, mesmo achado."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Commits suspeitos depois de cada teste",
+   "itens": [
+    [
+     "Início",
+     64
+    ],
+    [
+     "1 teste",
+     32
+    ],
+    [
+     "2 testes",
+     16
+    ],
+    [
+     "3 testes",
+     8
+    ],
+    [
+     "6 testes",
+     1
+    ]
+   ],
+   "max": 64,
+   "nota": "Cada teste corta a faixa pela metade: 64, 32, 16, 8, 4, 2, 1."
+  }
+ ],
+ "erros": [
+  "Marcar como bom um commit que não foi testado.",
+  "Usar um script que falha por outro motivo, como dependência ausente, em vez de pular o commit."
+ ],
+ "desafio": {
+  "pergunta": "Um dos commits do meio não compila, por um problema que nada tem a ver com o relatório. Você o marca como ruim?",
+  "resposta": "Não. Isso pode descartar a metade do culpado. Use git bisect skip, ou faça o script terminar em 125."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
