@@ -1,0 +1,65 @@
+{
+ "id": "dec-comissao",
+ "nome": "Erro por comissão",
+ "pai": "dec-autvies",
+ "ordem": 2,
+ "lugar": "É um dos dois tipos de erro do viés de automação.",
+ "patente": 6,
+ "motivo": "A pessoa executa a recomendação errada tendo à mão a informação que a desmentia.",
+ "frase": "Erro por comissão é seguir uma recomendação errada mesmo tendo à mão a informação que a desmentia.",
+ "explicacao": [
+  "A pessoa vê a sugestão da máquina, vê também o dado que a contradiz, e age de acordo com a sugestão. A falta de informação não explica o erro: ela tinha o que precisava e não usou.",
+  "Parasuraman e Manzey descrevem a complacência e o viés de automação como fenômenos que se sobrepõem, ligados à atenção. A comissão é um dos erros do viés: a sugestão vira atalho, e a checagem fica para trás."
+ ],
+ "exemplo": "Um assistente de compras sugere um fornecedor que o cadastro marca como bloqueado. A pessoa vê as duas telas, confia na sugestão e fecha o pedido com esse fornecedor.",
+ "erros": [
+  "Achar que o erro é falta de treino, quando a pessoa tinha o dado à mão.",
+  "Culpar o treinamento da equipe por um erro que o desenho permitiu."
+ ],
+ "desafio": {
+  "pergunta": "O assistente de compras mostra o bloqueio num aviso amarelo no canto da tela. Isso basta para evitar o erro?",
+  "resposta": "Não. O aviso fica longe da decisão e é fácil ignorar. Mostre o bloqueio junto ao botão de confirmar, e peça um motivo para seguir mesmo assim."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a sugestão chega ao pedido",
+   "passos": [
+    [
+     "dado",
+     "Cadastro: bloqueado",
+     "já estava na tabela"
+    ],
+    [
+     "passo",
+     "Assistente sugere",
+     "o fornecedor da vez"
+    ],
+    [
+     "decisao",
+     "Confere o cadastro?",
+     "pode ou não olhar"
+    ],
+    [
+     "fim",
+     "Pedido fechado",
+     "com fornecedor bloqueado"
+    ]
+   ],
+   "nota": "Caso inventado, para ilustrar o exemplo."
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: só o resumo do artigo",
+  "marca": "5cd99efa29",
+  "fontes": [
+   "https://pubmed.ncbi.nlm.nih.gov/21077562/"
+  ]
+ }
+}

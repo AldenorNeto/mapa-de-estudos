@@ -1,0 +1,80 @@
+{
+ "id": "dec-autvies",
+ "nome": "Viés de automação",
+ "pai": "dec-compl",
+ "ordem": 1,
+ "lugar": "É o parente próximo da complacência em que a máquina vira atalho para decidir.",
+ "patente": 8,
+ "motivo": "Faz a pessoa seguir a máquina mesmo quando outro sinal diz o contrário.",
+ "frase": "Viés de automação é seguir a máquina como atalho para decidir, mesmo quando outro sinal diz o contrário.",
+ "problema": "Uma transportadora põe um sistema para sugerir a rota de cada caminhão, e a central aprova as sugestões. Um dia a rota passa por uma ponte que não aguenta aquele peso, e a obra na estrada nunca chega à tela. Ninguém sabe se o erro veio da máquina ou de quem aprovou.",
+ "exemplo": {
+  "cena": "Uma central de expedição usa um sistema que sugere a rota de cada caminhão, e uma pessoa aprova cada uma.",
+  "passos": [
+   "Numa segunda-feira, o sistema sugere uma rota por uma ponte com limite de peso, e a pessoa aprova, mesmo com a ficha da ponte aberta na tela ao lado.",
+   "Na quinta, uma estrada fechada por obra não entra no sistema, que não avisa nada. A rota sugerida continua passando por ela.",
+   "Um motorista telefona e conta da obra. A central confere, corrige a rota e o caminhão desvia.",
+   "Depois de semanas sem recusa, a equipe passa a aprovar as sugestões em lote, sem abrir cada uma."
+  ]
+ },
+ "explicacao": [
+  "A história mostra dois jeitos de errar com a mesma máquina. Na segunda-feira a pessoa seguiu a sugestão com a ficha da ponte à vista: esse é o erro por comissão. Na quinta a máquina calou, e ninguém foi olhar o mapa: esse é o erro por omissão.",
+  "Os dois têm a mesma raiz. A sugestão automática virou atalho para decidir, e a checagem que deveria vir depois foi trocada pela confiança na máquina. Parasuraman e Manzey chamam isso de viés de automação.",
+  "Quando a aprovação em lote entra na história, o atalho deixa de ser uma escolha de um dia e vira rotina. É aí que ele se junta à complacência, e cada tipo de erro pede um remédio próprio."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da sugestão ao caminhão",
+   "passos": [
+    [
+     "dado",
+     "Mapa de obras",
+     "chega com atraso"
+    ],
+    [
+     "passo",
+     "Sistema sugere",
+     "a rota da vez"
+    ],
+    [
+     "decisao",
+     "Central aprova?",
+     "pode abrir a ficha"
+    ],
+    [
+     "fim",
+     "Caminhão sai",
+     "pela rota aprovada"
+    ]
+   ],
+   "nota": "Caso inventado, para ilustrar o exemplo."
+  }
+ ],
+ "partes": {
+  "dec-omissao": "é a metade que aparece quando a máquina calou e ninguém procurou",
+  "dec-comissao": "é a metade que aparece quando a máquina errou e a pessoa seguiu mesmo tendo o dado"
+ },
+ "erros": [
+  "Achar que o viés só atinge quem é desatento.",
+  "Tratar a rota sugerida como neutra, só porque nenhuma pessoa a escreveu."
+ ],
+ "comecar": "Liste as decisões que a máquina sugere e, para cada uma, anote onde o dado que a contradiz aparece na tela e o que acontece se a máquina não souber. Esses dois campos mostram onde cada erro pode entrar.",
+ "desafio": {
+  "pergunta": "E se, na quinta, o sistema tivesse mostrado a obra no mapa, mas a pessoa aprovasse a rota mesmo assim? Qual seria o erro?",
+  "resposta": "Comissão. O sistema avisou e a pessoa seguiu a sugestão mesmo assim. Omissão seria o silêncio, e aqui não houve silêncio."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: só o resumo do artigo",
+  "marca": "8171fcdb6d",
+  "fontes": [
+   "https://pubmed.ncbi.nlm.nih.gov/21077562/"
+  ]
+ }
+}

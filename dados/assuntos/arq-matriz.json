@@ -1,0 +1,47 @@
+{
+ "id": "arq-matriz",
+ "nome": "Matriz de decisão ponderada",
+ "pai": "arq-troca",
+ "ordem": 2,
+ "lugar": "É um mecanismo para comparar opções em vários critérios.",
+ "patente": 6,
+ "motivo": "Obriga a dizer o que pesa mais antes de escolher a opção preferida.",
+ "padrao": true,
+ "frase": "Matriz de decisão ponderada compara opções em vários critérios, com um peso para cada critério e uma nota para cada opção.",
+ "explicacao": [
+  "Cada opção recebe uma nota de 1 a 5 por critério. Antes disso, a equipe dá um peso a cada critério, o quanto ele pesa para o negócio. O total é a soma de cada peso vezes a nota.",
+  "O peso é o que mais vale a discussão, porque é ali que a preferência aparece. Escreva o peso antes de ver o resultado."
+ ],
+ "exemplo": "Loja de tênis escolhe entre banco único e cópias por região. Pesos: consistência 40, disponibilidade 35 e custo 25. Banco: 5 x 40 + 2 x 35 + 4 x 25 = 370. Cópias: 2 x 40 + 5 x 35 + 2 x 25 = 305.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pontuação com os pesos escritos",
+   "unidade": " pontos",
+   "max": 500,
+   "itens": [
+    [
+     "Banco único",
+     370
+    ],
+    [
+     "Cópias por região",
+     305
+    ]
+   ],
+   "nota": "Nota vezes peso, somada. Notas e pesos inventados. Máximo: 5 x 100 = 500."
+  }
+ ],
+ "erros": [
+  "Dar os pesos depois de ver as notas, para a conta confirmar a preferência.",
+  "Somar as notas sem peso, como se todos os critérios pesassem igual."
+ ],
+ "desafio": {
+  "pergunta": "Se a disponibilidade passa a pesar 50, a consistência cai para 30 e o custo fica em 20, qual opção vence com as mesmas notas?",
+  "resposta": "Cópias por região, com 350 pontos contra 330 do banco único. Uma mudança de peso inverte o resultado, então a decisão é frágil."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

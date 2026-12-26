@@ -385,5 +385,10 @@
 {"de":"dec-quem","para":"dec-afeta","motivo":"Quem é afetado por decisão automática tem também o direito de contestar."},
 {"de":"dec-observ","para":"dec-desc","motivo":"A entrevista ouve o relato que a observação confere."},
 {"de":"dec-hipot","para":"dec-exper","motivo":"O experimento é o teste barato que pode derrubar a hipótese."},
-{"de":"dec-enun","para":"g-spec","motivo":"A especificação para o agente parte do problema já escrito."}
+{"de":"dec-enun","para":"g-spec","motivo":"A especificação para o agente parte do problema já escrito."},
+{"de":"g-inv","para":"s-typo","motivo":"Quando alguém registra o nome que o modelo inventou, o erro vira ataque."},
+{"de":"l-oraculo","para":"g-rvia","motivo":"Na revisão, o valor esperado também precisa vir de fora do código gerado."},
+{"de":"arq-cen","para":"arq-qual","motivo":"O cenário põe número em cada atributo de qualidade."},
+{"de":"dec-carimbo","para":"l-hitl","motivo":"A aprovação humana é a etapa que pode virar carimbo."},
+{"de":"g-limit","para":"dec-escopo","motivo":"O escopo decide o que fica fora do problema; o limite diz o que não mexer no código."}
 ]

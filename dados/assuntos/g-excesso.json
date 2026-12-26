@@ -1,0 +1,57 @@
+{
+ "id": "g-excesso",
+ "nome": "Mudança além do pedido",
+ "pai": "g-rvia",
+ "ordem": 4,
+ "lugar": "É um erro de escopo que a revisão precisa barrar.",
+ "patente": 6,
+ "motivo": "Arquivo mexido sem necessidade esconde a mudança que importa.",
+ "padrao": true,
+ "frase": "Mudança além do pedido é alterar arquivos ou trechos que o pedido não mencionava, e isso esconde o que de fato mudou.",
+ "explicacao": [
+  "O modelo costuma mexer no que vê pelo caminho: renomeia uma variável, troca o estilo de um bloco, apaga um comentário. Cada ajuste parece inofensivo. Juntos, viram ruído no diff, e a mudança que importa fica no meio.",
+  "O risco também não é só o volume. Um ajuste fora do pedido pode quebrar um caso que ninguém testou. Por isso cada trecho é comparado com o pedido, e o que ficou de fora precisa de uma razão para estar lá."
+ ],
+ "exemplo": "Pedido: aceitar pagamento com cartão em parcelas. A IA também troca o nome de três funções, reescreve a tela de recibo e apaga um comentário de aviso sobre taxa. O aviso era o único registro de uma regra. Nomes inventados.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que fica na mudança",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "pede uma correção"
+    ],
+    [
+     "passo",
+     "Modelo",
+     "altera o que vê pelo caminho"
+    ],
+    [
+     "decisao",
+     "Está no pedido?",
+     "cada trecho da mudança"
+    ],
+    [
+     "fim",
+     "Aceita",
+     "só o que o pedido cobre"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aceitar a mudança inteira porque os testes passam.",
+  "Deixar o modelo mexer em arquivos fora do pedido, já que está aberto.",
+  "Revisar só o que aparece no pedido e não ver o que foi apagado."
+ ],
+ "desafio": {
+  "pergunta": "O pedido corrige o frete. A mudança também troca a cor do botão de pagamento e reformata o arquivo inteiro. O que você pede ao modelo?",
+  "resposta": "Que devolva só a correção do frete. A cor do botão e a reformatação viram outro pedido, se fizerem falta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

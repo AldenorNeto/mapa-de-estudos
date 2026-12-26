@@ -7,48 +7,75 @@
  "patente": 9,
  "motivo": "Quanto mais o agente acerta, menos se olha, e a aprovação humana que deveria barrar o erro raro deixa de barrar.",
  "frase": "Complacência com a automação é conferir cada vez menos o que a máquina faz, porque ela costuma acertar.",
+ "problema": "Uma equipe pôs um agente para propor mudanças no código, com aprovação humana antes de entrar. Com o tempo a aprovação virou um clique, e uma mudança com erro passou. Ninguém decidiu que a revisão podia ficar assim.",
+ "exemplo": {
+  "cena": "Um agente propõe mudanças no código, e uma pessoa aprova cada uma.",
+  "passos": [
+   "Depois de 40 aprovações sem problema, a pessoa aprova a 41ª mudança sem ler a fundo.",
+   "Essa mudança remove o filtro por cliente de uma consulta, e passa em segundos.",
+   "Uma loja passa a ver os pedidos de outra."
+  ]
+ },
  "explicacao": [
-  "Depois de muitos acertos, a tela de aprovação deixa de pedir atenção, ainda mais com outras tarefas disputando o tempo. Acontece com novatos e especialistas, e prática sozinha não resolve.",
-  "O erro parente é o viés de automação: seguir a máquina contra outros sinais, ou não agir porque ela não avisou.",
+  "A história mostra o mecanismo: a cada acerto, a tela de aprovação pede menos atenção, e a mudança seguinte passa quase sem leitura. Acontece com novatos e especialistas, e prática sozinha não resolve.",
+  "Por isso a complacência se apoia em três partes: o atalho em que a máquina decide no lugar da pessoa, a queda da vigilância ao longo do tempo e a aprovação que vira carimbo. Cada uma tem página própria dentro deste assunto.",
   "Pedir mais cuidado rende pouco. Mude o desenho: peça aprovação só do que tem risco, mostre o que foge do normal e bloqueie por regra o que nunca pode passar.",
   "Depois meça. Se quase tudo é aprovado em segundos, a etapa virou carimbo. Plantar um erro conhecido, sem efeito real, mostra se alguém o pega."
  ],
- "exemplo": "Um agente propõe mudanças no código, e uma pessoa aprova. Depois de 40 aprovações sem problema, a 41ª remove o filtro por cliente de uma consulta. Passa em segundos, e uma loja vê pedidos de outra.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a aprovação vira clique",
+   "passos": [
+    [
+     "passo",
+     "Agente propõe",
+     "uma mudança no código"
+    ],
+    [
+     "dado",
+     "Resumo da mudança",
+     "é o que a tela mostra"
+    ],
+    [
+     "decisao",
+     "A pessoa lê?",
+     "depois de muitos acertos, quase não"
+    ],
+    [
+     "fim",
+     "Mudança entra",
+     "no sistema"
+    ]
+   ],
+   "nota": "Os números 40 e 41 do exemplo são inventados."
+  }
+ ],
+ "partes": {
+  "dec-autvies": "é o atalho em que a máquina decide no lugar da pessoa",
+  "dec-vigil": "é a perda de atenção que deixa o atalho passar sem ser visto",
+  "dec-carimbo": "é a etapa de aprovação que continua no processo, mas já não barra"
+ },
  "erros": [
   "Contar o clique de aprovar como revisão feita.",
   "Confiar que um aviso para ter atenção mantém a atenção."
  ],
+ "comecar": "Liste as etapas em que uma pessoa aprova algo feito pela máquina, e para cada uma pergunte quando foi a última vez que ela recusou algo. Onde a resposta for nunca, essa etapa precisa de desenho novo.",
  "desafio": {
   "pergunta": "A equipe quer que a pessoa marque uma caixa \"revisei com cuidado\" antes de aprovar cada mudança do agente. Isso resolve o caso do filtro?",
   "resposta": "Não. A caixa vira mais um clique. Destaque o filtro removido nas mudanças que tocam acesso a dados e tenha um teste que reprove consulta sem ele."
  },
- "figuras": [
-  {
-   "tipo": "comparar",
-   "titulo": "Duas telas para a mesma mudança",
-   "colunas": [
-    [
-     "Convida ao carimbo",
-     [
-      "pede aprovação de tudo",
-      "mostra só o resumo do agente",
-      "botão aprovar já destacado"
-     ]
-    ],
-    [
-     "Faz olhar",
-     [
-      "pede só o que tem risco",
-      "mostra o filtro removido",
-      "teste barra consulta sem filtro"
-     ]
-    ]
-   ]
-  }
- ],
  "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: só o resumo do artigo",
+  "marca": "c59e34f77a",
+  "fontes": [
+   "https://pubmed.ncbi.nlm.nih.gov/21077562/"
+  ]
  }
 }

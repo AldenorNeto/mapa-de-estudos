@@ -1,0 +1,72 @@
+{
+ "id": "dec-carimbo",
+ "nome": "Aprovação que virou carimbo",
+ "pai": "dec-compl",
+ "ordem": 3,
+ "lugar": "É o que a complacência faz com a etapa de aprovação.",
+ "patente": 7,
+ "motivo": "A etapa continua no processo e no registro, mas já não barra nada.",
+ "frase": "Aprovação que virou carimbo é a etapa humana que continua no processo, mas já não barra nada.",
+ "problema": "Uma empresa exige que um gerente aprove cada pagamento a fornecedor acima de um valor. Com o tempo a aprovação leva segundos e quase nunca recusa. Um pagamento com a conta trocada passa no mesmo clique, e o registro mostra que alguém aprovou.",
+ "exemplo": {
+  "cena": "Um gerente aprova pagamentos a fornecedores acima de um limite, todos pelo mesmo painel.",
+  "passos": [
+   "No primeiro mês, ele confere o favorecido e o valor de cada pedido, e recusa dois por erro de conta.",
+   "No terceiro mês, aprova quase tudo em segundos, porque quase nunca há recusa.",
+   "Numa semana, chega um pedido com a conta bancária trocada, que não é a do fornecedor.",
+   "O gerente aprova como aprova os demais, e o dinheiro sai para a conta trocada.",
+   "Só no fechamento do mês alguém compara as contas e percebe a diferença."
+  ]
+ },
+ "explicacao": [
+  "A etapa continua no fluxo e no registro, e por isso parece segura. Mas uma aprovação que nunca recusa não muda o resultado: o pagamento sai igual com ou sem ela.",
+  "Ela vira carimbo quando o painel mostra só o que já está certo. A pessoa confirma sem ler, porque nada na tela pede leitura.",
+  "O registro prova que houve aprovação, e isso dá a falsa sensação de controle. Quem auditar depois vê um nome em cada linha, sem ver que a linha não foi lida."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como uma aprovação vira carimbo",
+   "passos": [
+    [
+     "passo",
+     "Pedido chega",
+     "com valor e favorecido"
+    ],
+    [
+     "decisao",
+     "Tem problema?",
+     "quase sempre não"
+    ],
+    [
+     "passo",
+     "Gerente aprova",
+     "em segundos"
+    ],
+    [
+     "fim",
+     "Registro com o nome",
+     "o dinheiro segue"
+    ]
+   ],
+   "nota": "Caso inventado, para ilustrar o exemplo."
+  }
+ ],
+ "partes": {
+  "dec-plant": "é a medida que mostra se a aprovação ainda pega erro, sem esperar um erro real"
+ },
+ "erros": [
+  "Achar que um registro com o nome de alguém prova que a conta foi lida.",
+  "Confundir o número de aprovações com o número de pagamentos conferidos."
+ ],
+ "comecar": "Conte, no último mês, quantas aprovações tiveram recusa. Se a conta der quase zero, pergunte o que a pessoa de fato olha antes de confirmar, e escreva a resposta.",
+ "desafio": {
+  "pergunta": "O gerente diz que aprova tudo porque confia no fornecedor. Isso muda o problema?",
+  "resposta": "Não muda. A confiança pode ser certa, mas a etapa precisa mostrar o que mudou desde a última vez, como a conta bancária. Sem isso, ela não tem como barrar uma troca."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

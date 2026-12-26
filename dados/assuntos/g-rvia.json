@@ -7,13 +7,53 @@
  "patente": 9,
  "motivo": "O código gerado costuma parecer certo até no lugar errado, e o revisor é quem percebe a função inventada ou o teste que só repete o erro.",
  "frase": "Revisar código gerado por IA é desconfiar do que parece certo e conferir contra o requisito e a documentação, não contra a explicação dele.",
+ "problema": "Um pedido de código sai pronto em segundos, com boa aparência. A revisão parece simples, e o defeito fica onde ninguém pensou em olhar. Falta um centavo, e quem aprovou não percebe.",
  "explicacao": [
   "A IA gera o provável, que nem sempre é verdade. Pode chamar um método que não existe ou pedir um pacote inventado, que alguém pode depois publicar com código malicioso. Num estudo com 16 modelos, os comerciais inventaram em média ao menos 5,2% dos pacotes.",
   "O pior caso é o teste escrito pelo mesmo gerador. Se ele entendeu errado a regra, escreve o código errado e um teste que espera o resultado errado. Tudo fica verde.",
-  "Comece pelos valores esperados dos testes, calculados por você a partir do pedido. Depois confira dependências e chamadas novas na documentação oficial, e leia o resto olhando dinheiro, permissão e exclusão de dados."
+  "Cada tipo de defeito pede um olhar diferente. A função inventada e o pacote falso aparecem ao conferir chamadas e dependências. A regra trocada aparece na conta feita à mão. Mudança grande ou fora do pedido esconde todos eles.",
+  "Por isso a ordem importa. Comece pelos valores esperados dos testes, calculados por você a partir do pedido. Depois confira dependências e chamadas novas na documentação oficial, e leia o resto olhando dinheiro, permissão e exclusão de dados."
  ],
- "exemplo": "A IA divide R$ 100,00 em 3 parcelas de R$ 33,33 e escreve um teste que espera a soma de R$ 99,99. O teste passa. O pedido dizia que a soma deve ser R$ 100,00: falta um centavo.",
+ "exemplo": {
+  "cena": "A IA divide R$ 100,00 em 3 parcelas de R$ 33,33 e escreve um teste que espera a soma de R$ 99,99. O teste passa. O pedido dizia que a soma deve ser R$ 100,00: falta um centavo. Valores inventados para o exemplo.",
+  "passos": [
+   "O pedido diz que o total de R$ 100,00 deve ser pago em três parcelas, sem centavo sobrando.",
+   "A IA divide por 3 e arredonda cada parcela para baixo, em R$ 33,33.",
+   "O teste foi escrito pela mesma IA. Ele espera R$ 99,99, a soma que o código entrega, e passa.",
+   "A revisora lê o código, acha limpo e aprova. Só a conta feita a partir do pedido mostra o centavo perdido."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem confere o quê",
+   "colunas": [
+    [
+     "O teste da IA",
+     [
+      "o que o código devolve",
+      "a regra como a IA a entendeu"
+     ]
+    ],
+    [
+     "Conferência de fora",
+     [
+      "o pedido escrito",
+      "a conta feita à mão",
+      "a documentação oficial"
+     ]
+    ]
+   ]
+  }
+ ],
  "padrao": true,
+ "partes": {
+  "g-inv": "é o defeito de chamar função ou pacote que não existe na versão usada, e que a leitura não percebe",
+  "g-plaus": "é o código bem escrito que erra num detalhe da regra, e por isso precisa de conta feita a partir do pedido",
+  "g-risco": "é a ordem de leitura do código: dinheiro, permissão e exclusão primeiro, porque a atenção acaba",
+  "g-excesso": "é a mudança que vai além do pedido e esconde o que realmente mudou",
+  "g-seg": "é a família de falhas que passa no caso feliz e abre uma porta para quem não deveria entrar"
+ },
  "origem": {
   "tipo": "criado",
   "issues": []
@@ -23,8 +63,17 @@
   "Instalar o pacote sugerido sem conferir se existe e quem o publica.",
   "Tratar a confirmação da própria IA como prova."
  ],
+ "comecar": "Antes de ler o código, escreva o valor esperado a partir do pedido, com as contas feitas por você.",
  "desafio": {
   "pergunta": "A IA corrige as parcelas para 33,34, 33,33 e 33,33 e ajusta o teste. Qual valor você ainda testaria antes de aprovar?",
-  "resposta": "Um com duas sobras, como R$ 100,01 em 3: esperado 33,34, 33,34 e 33,33."
+  "resposta": "Um valor com sobra de centavo que não divide certo, como R$ 100,01 em 3: esperado 33,34, 33,34 e 33,33."
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: só o resumo do artigo",
+  "marca": "05673ab5ec",
+  "fontes": [
+   "https://arxiv.org/abs/2406.10279"
+  ]
  }
 }

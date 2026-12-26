@@ -1,0 +1,66 @@
+{
+ "id": "dec-vigil",
+ "nome": "Queda da vigilância",
+ "pai": "dec-compl",
+ "ordem": 2,
+ "lugar": "É o mecanismo de atenção que sustenta a complacência.",
+ "patente": 6,
+ "motivo": "Esperar que alguém fique atento por horas a um erro raro é um desenho que falha.",
+ "frase": "Queda da vigilância é a perda gradual de atenção de quem só observa uma máquina que quase nunca falha.",
+ "explicacao": [
+  "Vigiar uma máquina que quase sempre acerta é monótono, e a atenção vai para outro lugar. Parasuraman e Manzey observam que a complacência aparece quando outras tarefas disputam a atenção com a vigiada.",
+  "Falha rara piora a situação: sem nada para achar, conferir parece tempo perdido, e o painel vira fundo.",
+  "Pedir uma ação de tempos em tempos, como confirmar um valor, é uma saída de desenho. Ela precisa ser testada, porque pode virar só mais um clique."
+ ],
+ "exemplo": "Um operador vigia, no fim de um turno longo, o painel de uma estação que dosa produtos químicos sozinha. O sistema acerta quase sempre, e ele passa a olhar o painel só de relance. Quando a dosagem sai da faixa, ninguém percebe por vários minutos.",
+ "erros": [
+  "Achar que a atenção é questão de caráter, e não de desenho.",
+  "Contar o painel parado como sinal de que tudo está bem."
+ ],
+ "desafio": {
+  "pergunta": "E se o painel pedisse uma confirmação de tempos em tempos? A queda de atenção ainda pesaria?",
+  "resposta": "Talvez menos, se a confirmação exigir olhar o valor de verdade. Se for só um botão, vira mais um clique. Só medir se as falhas passam a ser vistas responde."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a atenção se perde no turno",
+   "passos": [
+    [
+     "passo",
+     "Turno começa",
+     "o painel parece normal"
+    ],
+    [
+     "passo",
+     "Horas sem falha",
+     "o olhar fica mais curto"
+    ],
+    [
+     "decisao",
+     "Alarme soa",
+     "a pessoa olha a tempo?"
+    ],
+    [
+     "fim",
+     "Falha passa",
+     "ou é vista tarde"
+    ]
+   ],
+   "nota": "Caso inventado, para ilustrar o exemplo."
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: só o resumo do artigo",
+  "marca": "61af8d770b",
+  "fontes": [
+   "https://pubmed.ncbi.nlm.nih.gov/21077562/"
+  ]
+ }
+}

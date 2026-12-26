@@ -1,0 +1,57 @@
+{
+ "id": "arq-cen",
+ "nome": "Cenário de qualidade",
+ "pai": "arq-atam",
+ "ordem": 1,
+ "lugar": "É a unidade que a avaliação usa para testar a arquitetura.",
+ "patente": 6,
+ "motivo": "Sem cenário com número, rápido e seguro significam uma coisa para cada pessoa.",
+ "padrao": true,
+ "frase": "Cenário de qualidade é uma descrição curta de um pedido ao sistema, com o estímulo, o ambiente, a resposta e o número que a mede.",
+ "explicacao": [
+  "Uma meta solta diz o que se quer, mas não diz quando testar nem o que conta como falha. O cenário fecha isso em partes: a fonte, que pede; o estímulo, que é o pedido; o artefato, que é a parte atingida; o ambiente, que é a condição, como a sexta à noite; a resposta, o que o sistema faz; e a medida, que diz se ele passou.",
+  "Com essas partes escritas, dois testes diferentes chegam à mesma conclusão. Por isso a avaliação de trade-offs usa cenários, e não frases soltas, para comparar desenhos."
+ ],
+ "exemplo": "Na promoção de Natal, 2 mil consultas por minuto chegam ao serviço de estoque. A resposta deve sair em até 300 milissegundos para 95 em cada 100 consultas. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "As partes de um cenário",
+   "passos": [
+    [
+     "dado",
+     "Fonte e estímulo",
+     "clientes consultam o estoque"
+    ],
+    [
+     "passo",
+     "Artefato",
+     "o serviço de estoque"
+    ],
+    [
+     "passo",
+     "Ambiente",
+     "2 mil consultas por minuto"
+    ],
+    [
+     "fim",
+     "Resposta e medida",
+     "95 em cada 100 em até 300 ms"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Escrever a meta sem o ambiente e testar só em dia comum.",
+  "Tratar a resposta como medida: responder certo não diz quanto."
+ ],
+ "desafio": {
+  "pergunta": "Um colega escreve: o carrinho responde em até 300 milissegundos. Que condição e que medida ainda faltam para o teste passar ou falhar?",
+  "resposta": "Falta o ambiente, a carga em que se mede, e a fração dos pedidos, como 95 em cada 100. Também vale dizer quem pede e o quê."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

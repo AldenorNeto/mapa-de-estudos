@@ -1,0 +1,39 @@
+{
+ "id": "g-limit",
+ "nome": "Limites da mudança",
+ "pai": "g-spec",
+ "ordem": 3,
+ "lugar": "É a parte da especificação que diz o que não mexer.",
+ "patente": 7,
+ "motivo": "Sem limite escrito, o agente muda o que achar relacionado.",
+ "padrao": true,
+ "frase": "Limites da mudança são as partes do código, os formatos e os comportamentos que continuam iguais depois do trabalho.",
+ "explicacao": [
+  "Quem corrige uma função costuma tocar nas que a chamam, e um detalhe nelas pode quebrar quem depende do resultado. Escreva o que fica como está.",
+  "O limite com motivo serve mais que a proibição seca. Se o motivo é outro sistema lê esse campo, o agente sabe que renomear quebra o outro lado.",
+  "Quando o limite pode virar teste, faça o teste. Ele falha se alguém mudar a saída antiga, e a conferência deixa de depender de quem lembra da regra."
+ ],
+ "exemplo": "Pedido: corrigir o frete de pedidos acima de 30 quilos. A tela do carrinho e a função que grava o pedido não mudam, porque outro sistema lê o campo peso no formato atual. Um agente sem esse limite renomeou o campo e quebrou a leitura do faturamento.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cabe no pedido do frete",
+   "colunas": [
+    ["Pode mudar", ["função que calcula o frete", "teste do cálculo do frete"]],
+    ["Não mudar", ["campo peso e o formato dele", "tela do carrinho", "função que grava o pedido"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever não mexer no resto, que não diz o que é o resto.",
+  "Pôr como limite algo que o próprio pedido precisa mudar."
+ ],
+ "desafio": {
+  "pergunta": "Para testar o frete, o agente quer criar um campo novo de peso em quilos, ao lado do campo peso. Isso cabe no limite?",
+  "resposta": "Não. O limite proíbe mudar o formato gravado, e um campo novo muda esse formato. Se ele for necessário, peça antes a quem lê o pedido que aceite o campo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

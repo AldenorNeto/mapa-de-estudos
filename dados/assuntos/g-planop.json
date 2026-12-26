@@ -1,0 +1,42 @@
+{
+ "id": "g-planop",
+ "nome": "Plano antes do código",
+ "pai": "g-spec",
+ "ordem": 6,
+ "lugar": "É um mecanismo para conferir o entendimento antes da mudança.",
+ "patente": 7,
+ "motivo": "Corrigir um plano de dez linhas é mais barato que revisar a mudança pronta.",
+ "padrao": true,
+ "frase": "Plano antes do código é a lista curta, escrita pelo agente antes de editar, com os arquivos que ele vai tocar e a verificação de cada passo.",
+ "explicacao": [
+  "Antes de escrever código, peça o plano: os arquivos, na ordem, e o que será verificado em cada passo. São poucas linhas, e cada uma pode ser contestada pela pessoa.",
+  "O plano mostra o mal-entendido cedo. Se o agente lê o pedido como mudança de tela, e não de cálculo, o erro aparece na lista de arquivos, e não depois de cem linhas mudadas.",
+  "Aprove o plano, não o código que virá. Ele vira o critério de conferência, e um desvio aparece como mudança que ninguém pediu."
+ ],
+ "exemplo": "Pedido: corrigir o total do carrinho quando há desconto e frete juntos. O plano cita a função de total e um teste com os dois valores. A pessoa lê e vê que a tela de pagamento também mostra esse total e não está na lista. Pede a conferência dela antes de começar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do pedido à entrega",
+   "passos": [
+    ["passo", "Lê o pedido e o código", "lista os arquivos"],
+    ["passo", "Escreve o plano", "poucas linhas"],
+    ["decisao", "A pessoa aprova?", "confere a lista"],
+    ["passo", "Escreve o código", "só o que está no plano"],
+    ["fim", "Entrega conferida", "contra o plano aprovado"]
+   ]
+  }
+ ],
+ "erros": [
+  "Pedir o plano só para cumprir etapa, sem ler a lista de arquivos.",
+  "Aceitar um plano que não diz o que será verificado em cada passo."
+ ],
+ "desafio": {
+  "pergunta": "O plano foi aprovado, mas no meio do código o agente vê que um dos arquivos listados estava errado. O que ele faz?",
+  "resposta": "Para, atualiza o plano com o que mudou e por quê, e espera nova aprovação antes de seguir. Corrigir em silêncio apaga a conferência."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

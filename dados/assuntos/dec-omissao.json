@@ -1,0 +1,65 @@
+{
+ "id": "dec-omissao",
+ "nome": "Erro por omissão",
+ "pai": "dec-autvies",
+ "ordem": 1,
+ "lugar": "É um dos dois tipos de erro do viés de automação.",
+ "patente": 6,
+ "motivo": "A falha passa porque o sistema não avisou e ninguém foi olhar.",
+ "frase": "Erro por omissão é deixar de agir sobre um problema porque o sistema não avisou dele.",
+ "explicacao": [
+  "A pessoa não percebe o problema, ou não age sobre ele, porque nada na tela pediu isso. O silêncio do sistema passa a valer como sinal de que está tudo certo.",
+  "Parasuraman e Manzey descrevem o viés de automação como fonte de dois erros: o de omissão e o de comissão, quando o apoio à decisão falha. Este é o primeiro: nada é feito porque nada foi avisado."
+ ],
+ "exemplo": "Um sistema de cobrança marca pedidos como pagos sem esperar a confirmação do banco. Quando o banco recusa, o sistema não avisa, e a equipe só descobre semanas depois, ao ver clientes reclamando.",
+ "erros": [
+  "Achar que, sem alerta, não havia nada a ver.",
+  "Culpar quem não viu o que a tela nunca mostrou."
+ ],
+ "desafio": {
+  "pergunta": "Que dado a tela deveria mostrar para a equipe ver a recusa a tempo?",
+  "resposta": "O status que veio do banco, ao lado do 'pago' interno. Assim a recusa aparece onde a equipe olha, sem depender de aviso."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a recusa passa despercebida",
+   "passos": [
+    [
+     "dado",
+     "Banco recusa",
+     "a cobrança não passa"
+    ],
+    [
+     "passo",
+     "Sistema marca pago",
+     "usa só o status interno"
+    ],
+    [
+     "passo",
+     "Nenhum aviso",
+     "a tela segue normal"
+    ],
+    [
+     "fim",
+     "Ninguém age",
+     "o erro cresce sem ser visto"
+    ]
+   ],
+   "nota": "Caso inventado, para ilustrar o exemplo."
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: só o resumo do artigo",
+  "marca": "38d680bb2e",
+  "fontes": [
+   "https://pubmed.ncbi.nlm.nih.gov/21077562/"
+  ]
+ }
+}

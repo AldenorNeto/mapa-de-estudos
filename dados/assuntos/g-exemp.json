@@ -1,0 +1,51 @@
+{
+ "id": "g-exemp",
+ "nome": "Exemplos de entrada e saída",
+ "pai": "g-spec",
+ "ordem": 2,
+ "lugar": "É a parte da especificação que mostra o comportamento esperado.",
+ "patente": 7,
+ "motivo": "Um exemplo do caso difícil elimina leituras que um parágrafo deixa abertas.",
+ "padrao": true,
+ "frase": "Exemplo de entrada e saída é um caso concreto, com a entrada exata e a saída exata que deve sair dela.",
+ "explicacao": [
+  "Um exemplo diz a regra sem precisar descrevê-la. O agente vê o formato na própria linha e não precisa adivinhar se o separador é vírgula ou ponto.",
+  "Escolha o caso difícil, não o fácil. O caso comum quase todo código acerta. O que tem um detalhe, como um valor com vírgula ou um campo vazio, é o que fixa a regra.",
+  "Escreva a saída como texto literal, com os caracteres que vão aparecer. A frase formato de moeda deixa espaço para interpretação; R$ 3.450,00 não deixa."
+ ],
+ "exemplo": "Pedido: padronizar o preço digitado em texto com ponto decimal. Uma linha diz que 3.450,00 sai como 3450.00. Outra diz que a entrada vazia sai vazia, sem erro. Os números são inventados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Frase solta ou par exato",
+   "colunas": [
+    [
+     "Frase solta",
+     [
+      "formato de moeda com vírgula",
+      "vazio pode ser tratado de outro jeito"
+     ]
+    ],
+    [
+     "Par exato",
+     [
+      "3.450,00 vira 3450.00",
+      "vazio vira vazio, sem erro"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dar só o caso fácil, que o código acerta sem ajuda.",
+  "Escrever a saída com algo como ou mais ou menos, que não se compara com nada."
+ ],
+ "desafio": {
+  "pergunta": "Um cliente digita 7, sem centavos. O exemplo 3.450,00 cobre esse caso?",
+  "resposta": "Não. Acrescente o par 7 para 7.00. Sem ele o agente pode devolver 7 ou 7.0, e nenhum dos dois prova o formato."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

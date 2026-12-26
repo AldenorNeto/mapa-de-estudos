@@ -1,0 +1,38 @@
+{
+ "id": "l-oraculo",
+ "nome": "Oráculo de teste",
+ "pai": "l-cver",
+ "ordem": 1,
+ "lugar": "É a parte da verificação que diz qual resultado é o certo.",
+ "patente": 8,
+ "motivo": "Se o esperado sai do mesmo lugar que o código, o teste confirma o engano.",
+ "padrao": true,
+ "frase": "Oráculo de teste é a fonte do resultado certo, a regra que diz o que o programa deveria devolver, sem depender do código.",
+ "explicacao": [
+  "Todo teste compara o que o programa fez com um valor esperado. Esse valor é o oráculo, e precisa vir de fora do código: do pedido escrito ou de uma conta feita à mão.",
+  "Se o esperado é copiado da saída do código, o teste só confirma que o código concorda consigo mesmo. Qualquer regra mal lida passa sem aviso."
+ ],
+ "exemplo": "Prazo de 5 dias úteis a partir de uma sexta-feira. O código conta dias corridos e devolve quarta-feira. O teste espera quarta-feira e fica verde.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "De onde vem o valor esperado",
+   "colunas": [
+    ["Vem de fora", ["a regra escrita no pedido", "uma conta feita à mão"]],
+    ["Vem do código", ["a saída que o código já dá", "sempre bate com ele"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que a regra foi cumprida só porque o teste tem um valor escrito.",
+  "Calcular o esperado com a mesma lógica que está sendo testada."
+ ],
+ "desafio": {
+  "pergunta": "O teste espera quarta-feira e passa. Como saber que quarta-feira está errada sem rodar o código?",
+  "resposta": "Conte à mão, pulando sábado e domingo: 5 dias úteis a partir de sexta chegam à sexta da semana seguinte. Quarta não bate com a regra escrita."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

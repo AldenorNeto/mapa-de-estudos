@@ -1,0 +1,51 @@
+{
+ "id": "g-sdd",
+ "nome": "Desenvolvimento guiado por especificação",
+ "pai": "g-spec",
+ "ordem": 7,
+ "lugar": "É o jeito de trabalhar em que a especificação é guardada e guia o código.",
+ "patente": 5,
+ "motivo": "A decisão fica escrita para a próxima sessão, que não lembra da conversa.",
+ "padrao": true,
+ "frase": "Desenvolvimento guiado por especificação é trabalhar com o texto do comportamento guardado no repositório, aprovado antes e mantido junto de cada mudança.",
+ "explicacao": [
+  "Nesse jeito de trabalhar, o que o sistema deve fazer fica escrito num arquivo do repositório, ao lado do código. A mudança começa por esse arquivo, e o código é o que o cumpre.",
+  "A diferença para a conversa é a memória. Uma decisão dita no chat some quando a sessão acaba; no arquivo, a próxima sessão lê antes de mudar.",
+  "O arquivo pode envelhecer. Se o código muda e o texto não, a fonte vira mentira. Por isso a regra é atualizar os dois na mesma mudança."
+ ],
+ "exemplo": "Uma equipe decide que a devolução de produto aberto vale por 7 dias. A regra entra num arquivo do repositório, com o caso do produto aberto. Duas semanas depois, outra sessão lê o arquivo antes de mexer na tela e não propõe prazo diferente. Os números são inventados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Com e sem arquivo",
+   "colunas": [
+    [
+     "Sem arquivo",
+     [
+      "a regra fica só na conversa",
+      "a sessão nova recomeça do zero"
+     ]
+    ],
+    [
+     "Com arquivo",
+     [
+      "a regra fica no repositório",
+      "a sessão nova lê antes de mudar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Deixar o arquivo para depois, quando o código já mudou.",
+  "Tratar a especificação como documento de apresentação, que ninguém lê depois de aprovado."
+ ],
+ "desafio": {
+  "pergunta": "A equipe mudou o código para aceitar devolução de 10 dias, mas esqueceu o arquivo. Na próxima sessão, o agente segue o arquivo ou o código?",
+  "resposta": "Nenhum dos dois em silêncio. Avisa a divergência e pergunta qual vale, porque o código pode ter mudado de propósito. Depois acerta os dois na mesma mudança."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

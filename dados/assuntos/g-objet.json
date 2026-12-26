@@ -1,0 +1,39 @@
+{
+ "id": "g-objet",
+ "nome": "Objetivo e contexto da tarefa",
+ "pai": "g-spec",
+ "ordem": 1,
+ "lugar": "É a parte da especificação que diz para que serve o pedido.",
+ "patente": 7,
+ "motivo": "É o que orienta o agente nas escolhas que o texto não previu.",
+ "padrao": true,
+ "frase": "Objetivo e contexto da tarefa é a parte do pedido que diz para que a mudança serve e em que situação ela vai rodar.",
+ "explicacao": [
+  "Sem objetivo, o agente precisa adivinhar a prioridade quando duas soluções parecem certas. Com ele escrito, escolhe a que serve ao propósito, mesmo num caso que ninguém previu.",
+  "Escreva o resultado que se quer e o uso real: quem usa a tela, em que aparelho e em que momento. Isso é o contexto que o código não mostra.",
+  "Objetivo não é a lista de passos. Diga o que precisa ser verdade no fim e deixe o caminho para quem escreve o código."
+ ],
+ "exemplo": "Pedido: deixar o botão Pagar mais visível no celular. Sem objetivo, o agente aumenta o botão e muda a cor da barra inteira. Com o objetivo de concluir a compra sem rolar a tela, ele mexe só no que serve a isso.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo pedido do botão",
+   "colunas": [
+    ["Sem objetivo", ["aumenta o botão", "muda a cor da barra inteira", "pronto quando compila"]],
+    ["Com objetivo", ["objetivo: concluir a compra sem rolar", "limite: não mudar o resto da tela", "pronto quando a compra conclui no celular"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Pedir o resultado visual sem dizer para que ele serve.",
+  "Escrever um objetivo que repete a tarefa, como mudar o botão."
+ ],
+ "desafio": {
+  "pergunta": "O pedido não diz onde o botão deve ficar. Com o objetivo de concluir sem rolar a tela, o que o agente deve decidir além do tamanho?",
+  "resposta": "A posição: manter o botão na parte de baixo da tela, ao alcance do polegar. Tamanho sozinho não cumpre o objetivo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

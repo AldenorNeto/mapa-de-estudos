@@ -1,0 +1,51 @@
+{
+ "id": "g-perg",
+ "nome": "Perguntar antes de supor",
+ "pai": "g-amb",
+ "ordem": 1,
+ "lugar": "É um mecanismo para fechar a ambiguidade antes do código.",
+ "patente": 6,
+ "motivo": "Uma pergunta custa minutos; um palpite errado custa a revisão inteira.",
+ "padrao": true,
+ "frase": "Perguntar antes de supor é pedir à pessoa a escolha de uma dúvida que muda o resultado, antes de escrever o código.",
+ "explicacao": [
+  "Diante de uma dúvida, o agente pode supor ou perguntar. Supor é mais rápido no começo, mas o palpite segue para o código, e desfazer um código inteiro custa mais que uma pergunta.",
+  "A pergunta boa é fechada: traz as opções possíveis, a sugestão e o que muda em cada uma. Pergunta aberta obriga quem responde a pensar do zero.",
+  "Pergunte só o que muda o resultado. Dúvida que não altera a entrega se resolve com o padrão do sistema e um aviso no fim."
+ ],
+ "exemplo": "Pedido: exportar as vendas. O agente não sabe se o arquivo deve ter o mês atual ou o ano todo. Em vez de supor, pergunta: mês atual ou ano todo? A resposta cabe em uma palavra, e o código sai uma vez só.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Pergunta aberta e fechada",
+   "colunas": [
+    [
+     "Aberta",
+     [
+      "Como você quer a exportação?",
+      "volta com várias ideias"
+     ]
+    ],
+    [
+     "Fechada",
+     [
+      "Mês atual ou ano todo?",
+      "resposta cabe em uma palavra"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Perguntar tudo, até o que não muda o resultado.",
+  "Fazer pergunta aberta quando as opções já são conhecidas."
+ ],
+ "desafio": {
+  "pergunta": "O agente tem três dúvidas sobre a exportação: período, formato e separador. Deve perguntar as três de uma vez?",
+  "resposta": "Pergunte, numa mensagem só, as que mudam o resultado: o período e, se outro programa vai ler o arquivo, o formato e o separador. O resto usa o padrão, com aviso."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -8,12 +8,22 @@
  "motivo": "É a decisão que mais se repete em arquitetura, e quem não a enxerga só descobre a perda em produção.",
  "padrao": true,
  "frase": "Ganhar uma qualidade do sistema quase sempre custa outra, e a escolha precisa ser assumida.",
+ "problema": "Uma loja guarda o estoque num lugar só, e a página fica lenta para quem mora longe. O time copia o estoque para cada região, a página fica rápida, e duas pessoas compram o último tênis.",
  "explicacao": [
   "Não existe arquitetura barata, rápida, sempre disponível e simples ao mesmo tempo. Guardar o mesmo dado em vários lugares melhora a disponibilidade, mas as cópias podem ficar diferentes.",
   "Uma mudança demora a chegar às outras cópias. Esperar todas confirmarem mantém o acordo, mas é mais lento e trava se uma cair. Confirmar antes é rápido e pode errar. Sem rede entre regiões, resta recusar vendas ou acertar depois.",
+  "Três ferramentas ajudam a ver essas trocas. A avaliação de trade-offs confronta o desenho com cenários e marca onde as qualidades se encontram. A matriz ponderada compara as opções com pesos escritos antes da escolha. E a regra de latência ou consistência mostra que a troca existe também quando a rede está boa.",
   "A escolha vale para cada dado: o estoque pode tolerar atraso e o pagamento não. Escreva o que se ganha, o que se perde, por que se aceita e o que faria rever."
  ],
- "exemplo": "Uma loja online pode guardar o estoque num banco único, sempre exato, ou em cópias por região, mais rápidas. O time escolheu as cópias. No Natal, duas pessoas compram o último tênis e ambas recebem confirmação. A perda foi aceita por escrito: cancelar um pedido custa menos que deixar a página lenta.",
+ "exemplo": {
+  "cena": "Uma loja online precisa decidir onde guardar o estoque: num banco único ou em cópias por região.",
+  "passos": [
+   "O time testa o banco único e vê que a página demora para clientes longe dele.",
+   "Ele passa a guardar o estoque em cópias por região, e a página responde rápido.",
+   "Na semana de Natal, cada região vê uma peça, e duas pessoas compram o último tênis.",
+   "O time aceita a perda por escrito, porque cancelar um pedido custa menos que uma página lenta."
+  ]
+ },
  "figuras": [
   {
    "tipo": "comparar",
@@ -36,6 +46,21 @@
    ]
   }
  ],
+ "partes": {
+  "arq-atam": "o método que confronta o desenho com cenários e mostra onde as trocas aparecem antes de construir",
+  "arq-matriz": "a conta que obriga a pesar os critérios antes de escolher a opção",
+  "arq-pacelc": "a regra que mostra a troca entre latência e consistência também quando a rede está boa"
+ },
+ "erros": [
+  "Escolher uma vez para o sistema todo.",
+  "Anotar o ganho e descobrir a perda só em produção.",
+  "Tratar a troca como falha da equipe, e não como decisão assumida."
+ ],
+ "comecar": "Liste as decisões de dados do sistema, uma por uma, e escreva ao lado o que cada uma ganha e o que perde. Comece pelo dado que mais dói se ficar errado.",
+ "desafio": {
+  "pergunta": "Alguém propõe dar a cada região uma cota das peças, vendida sem consultar as outras. O que se ganha e o que se perde?",
+  "resposta": "A mesma peça deixa de ser vendida duas vezes, e a resposta continua rápida. Em troca, uma região pode recusar um cliente enquanto sobram peças em outra."
+ },
  "origem": {
   "tipo": "criado",
   "issues": []
@@ -48,13 +73,5 @@
    "https://learn.microsoft.com/en-us/azure/well-architected/reliability/tradeoffs",
    "https://www.postgresql.org/docs/current/warm-standby.html"
   ]
- },
- "erros": [
-  "Escolher uma vez para o sistema todo.",
-  "Anotar o ganho e descobrir a perda só em produção."
- ],
- "desafio": {
-  "pergunta": "Alguém propõe dar a cada região uma cota das peças, vendida sem consultar as outras. O que se ganha e o que se perde?",
-  "resposta": "A mesma peça deixa de ser vendida duas vezes, e a resposta continua rápida. Em troca, uma região pode recusar um cliente enquanto sobram peças em outra."
  }
 }

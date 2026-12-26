@@ -1,0 +1,39 @@
+{
+ "id": "l-roda",
+ "nome": "Executar e observar",
+ "pai": "l-cver",
+ "ordem": 4,
+ "lugar": "É a parte da verificação que olha o programa rodando.",
+ "patente": 7,
+ "motivo": "Há erros de tela, configuração e integração que nenhum teste escrito enxerga.",
+ "padrao": true,
+ "frase": "Executar e observar é rodar o programa de verdade e olhar o resultado, para pegar falhas de tela, configuração e integração.",
+ "explicacao": [
+  "Os testes conferem funções e regras, não a tela inteira. Uma mudança pode quebrar o layout, uma variável de ambiente ou a chamada a um serviço e continuar verde.",
+  "Executar cobre essa lacuna. Abra a tela no tamanho de celular, suba o programa com a configuração real e chame o serviço de verdade, ou um ambiente de teste que se pareça com ele.",
+  "Guarde o que foi visto. Uma captura de tela ou a saída do comando servem de prova; a frase 'deve funcionar' não serve."
+ ],
+ "exemplo": "Um formulário de cadastro salva bem, mas no celular o botão de enviar fica escondido sob a barra do navegador. Os testes de lógica passam, e só abrir a tela mostra o defeito.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada olhar pega",
+   "colunas": [
+    ["Testes de lógica", ["regras e contas", "funções chamadas direto"]],
+    ["Executar e olhar", ["a tela real", "a configuração de verdade"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que os testes de lógica cobrem a tela.",
+  "Dizer que funciona sem ter aberto o programa."
+ ],
+ "desafio": {
+  "pergunta": "A tela passa no navegador do computador, mas o botão some no celular pequeno. Qual o próximo passo?",
+  "resposta": "Abrir a mesma tela no tamanho de celular, ver o que aparece e corrigir o layout antes de aceitar a mudança."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

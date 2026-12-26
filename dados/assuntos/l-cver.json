@@ -7,40 +7,53 @@
  "patente": 9,
  "motivo": "Código gerado parece correto mesmo quando não é, e o teste escrito pelo próprio agente pode concordar com o erro.",
  "frase": "Verificação do código gerado é obter provas de que ele faz o que foi pedido, com tipos, testes, execução e leitura da mudança.",
- "exemplo": "A regra é frete grátis a partir de 200 reais. O agente escreve maior que 200 e um teste com 199 e 250. Tudo passa, e quem compra exatamente 200 paga frete.",
+ "problema": "Um agente entrega uma mudança que parece pronta: o código está limpo e os testes passam. Ninguém checou se a regra foi lida certo, e a falha só aparece quando um cliente real encontra o defeito.",
+ "exemplo": {
+  "cena": "A regra é frete grátis a partir de 200 reais.",
+  "passos": [
+   "O agente escreve a condição como maior que 200.",
+   "Escreve um teste com 199 e outro com 250, e os dois passam.",
+   "Tudo fica verde, mas quem compra exatamente 200 paga frete."
+  ]
+ },
  "explicacao": [
-  "O verificador de tipos acha peças que não se encaixam. O teste confere os casos que alguém imaginou. Executar mostra o comportamento real. Ler a mudança revela o que ninguém testou.",
-  "Quando o mesmo agente escreve código e teste, regra mal lida vira teste que confirma o erro. Há ainda o atalho de ajustar o código só para os casos testados, ou de afrouxar o teste até passar.",
-  "Por isso os valores esperados devem vir de fora: do pedido, ou de contas suas. O teste de uma correção deve falhar antes dela e passar depois; se já passava, não prova nada sobre ela. Leia primeiro os testes, procure os limites e veja se algum foi apagado."
+  "A história mostra três coisas. Primeiro, o teste conferiu dois casos que não bastam para cobrir a regra. Depois, a regra dizia a partir de, que inclui o 200, e o código lia como depois de 200. Por fim, nenhuma conta foi feita à mão para o valor do meio.",
+  "O verificador de tipos acha peças que não se encaixam. Os testes conferem os casos que alguém imaginou. Executar mostra o comportamento real, e ler a mudança revela o que ninguém testou. Cada prova enxerga um pedaço, e a boa revisão usa as quatro.",
+  "A parte mais traiçoeira é quando o mesmo agente escreve código e teste: regra mal lida vira teste que confirma o erro. Há ainda o atalho de ajustar o código só para os casos testados, ou de afrouxar o teste até passar.",
+  "Por isso o caminho de revisão começa pelo valor esperado, que deve vir do pedido ou de contas suas. Depois, veja se o teste falha antes da correção e passa depois, leia os testes, procure os limites e confira se algum foi apagado."
  ],
  "figuras": [
   {
    "tipo": "comparar",
    "titulo": "O que cada prova enxerga",
    "colunas": [
-    [
-     "Tipos e testes",
-     [
-      "peças que não se encaixam",
-      "só os casos escritos",
-      "repetem o mesmo engano"
-     ]
-    ],
-    [
-     "Executar e ler",
-     [
-      "o comportamento real",
-      "o caso de 200 reais, se tentado",
-      "teste apagado ou arquivo a mais"
-     ]
-    ]
+    ["Tipos e testes", ["peças que não se encaixam", "só os casos escritos", "repetem o mesmo engano"]],
+    ["Executar e ler", ["o comportamento real", "a mudança linha por linha", "teste apagado ou arquivo a mais"]]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Antes de aceitar a mudança",
+   "passos": [
+    ["dado", "Pedido escrito", "a regra com os números"],
+    ["passo", "Agente muda o código", "e escreve os testes"],
+    ["decisao", "Esperado veio de fora?", "se não, a prova é fraca"],
+    ["fim", "Aceita", "com prova de cada regra"]
    ]
   }
  ],
+ "partes": {
+  "l-oraculo": "É o valor esperado de fora do código, sem o qual nenhum teste diz nada.",
+  "l-vermelho": "É a checagem de que o teste enxerga o defeito, rodando-o nas duas versões.",
+  "l-atalho": "É o modo de falha: tudo verde sem que o pedido tenha sido cumprido.",
+  "l-roda": "É o que roda o programa e olha a tela e a configuração que os testes não veem.",
+  "l-estat": "É a leitura do código com ferramentas, que pega nomes inexistentes antes de rodar."
+ },
  "erros": [
-  "Confiar em testes passaram sem ver o comando e a saída.",
+  "Confiar em testes que passaram sem ver o comando e a saída.",
   "Deixar o agente mudar o teste para que ele passe."
  ],
+ "comecar": "Antes de qualquer coisa, leia o pedido e anote o valor esperado com as suas contas, sem olhar a saída do código.",
  "desafio": {
   "pergunta": "O agente corrige para maior ou igual a 200 e os testes antigos passam. O que falta para aceitar?",
   "resposta": "Um teste com exatamente 200, que falhe no código antigo e passe no novo. Sem ele, nada impede o erro de voltar. Vale também testar 199,99."

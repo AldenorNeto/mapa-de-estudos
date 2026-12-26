@@ -1,0 +1,51 @@
+{
+ "id": "arq-sens",
+ "nome": "Ponto de sensibilidade e de troca",
+ "pai": "arq-atam",
+ "ordem": 2,
+ "lugar": "É o que a avaliação procura nas decisões.",
+ "patente": 5,
+ "motivo": "Separa a decisão que mexe numa qualidade da que mexe em duas, em sentidos opostos.",
+ "padrao": true,
+ "frase": "Ponto de sensibilidade é uma decisão que mexe em uma qualidade. Ponto de troca é a que mexe em duas, em sentidos opostos.",
+ "explicacao": [
+  "Na avaliação, o grupo percorre as decisões do desenho e pergunta, para cada uma, o que ela faz com cada qualidade. Se muda uma qualidade e não toca nas outras, a decisão é um ponto de sensibilidade para ela.",
+  "Quando a mesma decisão melhora uma qualidade e piora outra, ela é um ponto de troca. É ali que se perde algo, por isso a avaliação procura esses pontos antes de qualquer outro.",
+  "Achar o ponto não basta. Anote a qualidade afetada e a direção do efeito, para que a decisão seja revista quando a meta dessa qualidade mudar."
+ ],
+ "exemplo": "Uma loja guarda o estoque em três regiões, com uma cópia em cada uma. O número de cópias mexe na disponibilidade, que sobe, e na consistência, que cai. A avaliação marca essa decisão como ponto de troca.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quantas qualidades a decisão mexe",
+   "colunas": [
+    [
+     "Ponto de sensibilidade",
+     [
+      "muda uma qualidade",
+      "o número mostra quanto"
+     ]
+    ],
+    [
+     "Ponto de troca",
+     [
+      "muda duas em sentidos opostos",
+      "precisa ser escrito junto"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Chamar de troca qualquer decisão que tem efeito. Troca precisa puxar duas qualidades em sentidos opostos.",
+  "Listar os pontos sem anotar o número e a direção, e a discussão vira opinião."
+ ],
+ "desafio": {
+  "pergunta": "Uma equipe propõe um banco único para o estoque, para não haver cópias diferentes. Ponto de sensibilidade ou de troca? Quais qualidades ele puxa?",
+  "resposta": "De troca. Ganha consistência, porque há uma só cópia, e perde disponibilidade, porque, se o banco cair, a loja inteira para de vender."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

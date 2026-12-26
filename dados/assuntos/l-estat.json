@@ -1,0 +1,39 @@
+{
+ "id": "l-estat",
+ "nome": "Verificação sem executar",
+ "pai": "l-cver",
+ "ordem": 5,
+ "lugar": "É a parte da verificação que lê o código com ferramentas.",
+ "patente": 5,
+ "motivo": "Pega sem custo o nome que não foi definido e o padrão de risco, antes de qualquer execução.",
+ "padrao": true,
+ "frase": "Verificação sem executar é rodar ferramentas que leem o código e apontam nomes não definidos, imports quebrados e padrões de risco, sem rodar nada.",
+ "explicacao": [
+  "Uma ferramenta de análise estática lê o texto do código e segue regras fixas. Não precisa de dados nem de servidor, então roda em segundos, antes mesmo de o programa subir.",
+  "Ela acha o que está escrito de forma errada, como um nome que não foi definido ou um padrão conhecido de risco. Não acha uma conta bem escrita que devolve o valor errado.",
+  "Por isso ela é a primeira barreira, barata, e não a última. O resultado errado que sobra fica para o teste e para a conta feita à mão."
+ ],
+ "exemplo": "Um cálculo de preço chama formatarMoeda, mas o arquivo só define formatar_moeda. O código só falha quando a tela chega nessa linha, depois de tudo rodar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O alcance da leitura",
+   "colunas": [
+    ["O que ela lê", ["a grafia dos nomes", "padrões de risco conhecidos"]],
+    ["O que escapa", ["o valor que a conta devolve", "a regra do pedido"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Tomar a ausência de aviso como prova de que o código está certo.",
+  "Desligar a regra que incomoda para o relatório ficar limpo."
+ ],
+ "desafio": {
+  "pergunta": "O cálculo passa a usar formatar_moeda certo, mas com um preço que sempre sai dobrado. O analisador acusa algo?",
+  "resposta": "Não. A escrita está correta, e a conta errada só aparece num teste com o preço esperado ou numa conta feita à mão."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

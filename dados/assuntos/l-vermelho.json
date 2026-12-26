@@ -1,0 +1,39 @@
+{
+ "id": "l-vermelho",
+ "nome": "Falhar antes e passar depois",
+ "pai": "l-cver",
+ "ordem": 2,
+ "lugar": "É um mecanismo que prova que o teste enxerga o defeito.",
+ "patente": 7,
+ "motivo": "Um teste que já passava não prova nada sobre a correção.",
+ "padrao": true,
+ "frase": "Falhar antes e passar depois é rodar o teste contra a versão antiga do código, que deve falhar, e contra a nova, que deve passar.",
+ "explicacao": [
+  "Um teste só prova a correção se reproduz o defeito. Por isso ele precisa falhar no código antigo e passar no novo, nessa ordem.",
+  "Se já passava antes, ele não enxergava o defeito. Mesmo verde, não diz nada sobre a correção, e a mudança pode estar errada sem que ninguém perceba.",
+  "Não se trata de escrever o teste antes do código, como um método de desenvolvimento. Pode ser depois: o que importa é a execução contra a versão antiga e o registro da falha."
+ ],
+ "exemplo": "Uma busca de clientes falha quando a pessoa digita 'ana' em minúscula e o cadastro diz 'Ana'. O teste de busca usa 'Ana', e já passava antes da correção.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Um teste, duas versões do código",
+   "colunas": [
+    ["Código antigo", ["busca com 'ana' ainda quebrada", "cadastro com 'Ana' funcionando"]],
+    ["Código novo", ["busca com 'ana' corrigida", "cadastro com 'Ana' funcionando"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Mostrar só o resultado verde final, sem a execução na versão antiga.",
+  "Escolher o caso que já funcionava e chamar de teste da correção."
+ ],
+ "desafio": {
+  "pergunta": "O agente mostra só o teste com 'Ana', e ele passa no código novo. Por que isso não prova a correção?",
+  "resposta": "Porque ele também passava no código antigo. Falta um teste com 'ana' em minúscula, que falha antes e passa depois."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

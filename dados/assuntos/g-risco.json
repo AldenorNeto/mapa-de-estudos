@@ -1,0 +1,38 @@
+{
+ "id": "g-risco",
+ "nome": "Ler primeiro o que dói",
+ "pai": "g-rvia",
+ "ordem": 3,
+ "lugar": "É a ordem de leitura de uma mudança gerada.",
+ "patente": 7,
+ "motivo": "Atenção é limitada, e dinheiro, permissão e exclusão não podem ficar por último.",
+ "padrao": true,
+ "frase": "Ler primeiro o que dói é começar a revisão pelo código que mexe com dinheiro, permissão ou dados apagados, e não pela ordem dos arquivos.",
+ "explicacao": [
+  "A IA entrega a mudança em ordem de arquivo, do começo ao fim. Quem segue essa ordem gasta a atenção nos arquivos de nome simples e chega cansado ao que importa.",
+  "Antes de ler linha por linha, marque o que pode causar dano caro ou difícil de desfazer: cobrança, acesso, exclusão, envio de mensagem. Esses trechos vão para o começo. O resto é lido depois, com menos pressa."
+ ],
+ "exemplo": "Uma IA entrega uma mudança com 14 arquivos. Dez são de formatação e textos. Quatro mexem na cobrança, em quem pode ver as notas e na exclusão de contas. A revisora abre primeiro a exclusão. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que a revisão lê primeiro",
+   "colunas": [
+    ["Ler primeiro", ["cobrança e saldo", "quem pode ver o quê", "exclusão de dados"]],
+    ["Ler depois", ["formatação e textos", "comentários do código"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Começar pelo primeiro arquivo da lista e deixar a exclusão para o fim.",
+  "Gastar a mesma atenção em uma troca de texto e em uma troca de cobrança."
+ ],
+ "desafio": {
+  "pergunta": "A mudança renomeia a coluna de saldo de 'valor' para 'saldo' e, no mesmo arquivo, troca a fórmula do saldo. Por qual parte você começa?",
+  "resposta": "Pela fórmula, que mexe no dinheiro. A renomeação é arrumação, mas confira se algum outro arquivo ainda usa o nome antigo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

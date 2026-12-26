@@ -1,0 +1,41 @@
+{
+ "id": "g-seg",
+ "nome": "Falhas de segurança no código gerado",
+ "pai": "g-rvia",
+ "ordem": 5,
+ "lugar": "É a família de erros que funciona no teste e abre uma porta.",
+ "patente": 7,
+ "motivo": "Consulta sem filtro e entrada sem validação passam em todo caminho feliz.",
+ "padrao": true,
+ "frase": "Falha de segurança no código gerado é um trecho que faz o esperado no caminho feliz e deixa alguém ver ou mudar o que não deveria.",
+ "explicacao": [
+  "O teste costuma usar o caso normal: uma pessoa logada pedindo os próprios dados. A consulta devolve a resposta certa, e a porta continua aberta para quem pedir os dados de outra pessoa.",
+  "O pedido costuma falar do que o usuário vê, e não do que ele não pode ver. Se a permissão não foi pedida, ela tende a ficar de fora. A revisão pergunta o que acontece quando a entrada é de outra pessoa."
+ ],
+ "exemplo": "Uma tela mostra as notas de um aluno. O código busca a nota pelo número de matrícula que chega na URL, e o teste passa, porque usa a matrícula do próprio aluno. Outro aluno troca o número na barra de endereço e lê as notas de alguém. Nomes e números inventados.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a nota chega a quem não devia",
+   "nota": "Matrícula inventada.",
+   "passos": [
+    ["dado", "Pedido", "vem com um número de matrícula"],
+    ["passo", "Servidor", "busca a nota por esse número"],
+    ["fim", "Nota", "devolvida a quem pediu"]
+   ]
+  }
+ ],
+ "erros": [
+  "Testar só com a própria conta, que é o caso mais fácil.",
+  "Achar que esconder o botão basta, já que a consulta pode ser chamada direto.",
+  "Confiar que o número na URL é de quem está logado só porque a tela foi feita para ele."
+ ],
+ "desafio": {
+  "pergunta": "O teste de notas usa a matrícula da própria pessoa logada e passa. O que você pede para cobrir?",
+  "resposta": "Um teste com a matrícula de outra pessoa. A consulta deve negar, e não devolver as notas. O caso feliz sozinho não cobre isso."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

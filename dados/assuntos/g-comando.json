@@ -1,0 +1,58 @@
+{
+ "id": "g-comando",
+ "nome": "Prova executável",
+ "pai": "g-spec",
+ "ordem": 4,
+ "lugar": "É a parte da especificação que diz como demonstrar que ficou pronto.",
+ "patente": 8,
+ "motivo": "Com um comando para rodar, o agente corrige o próprio erro antes de entregar.",
+ "padrao": true,
+ "frase": "Prova executável é um comando que o agente roda, com uma saída esperada escrita antes, para conferir sozinho se a mudança funciona.",
+ "explicacao": [
+  "O comando roda só o que importa para a mudança, e a saída esperada é uma linha que se compara com o resultado. Se bater, o agente pode dizer que ficou pronto. Se não bater, o erro aparece na hora.",
+  "Escreva o comando completo, com o caminho do arquivo. Rode os testes deixa o agente escolher quais, e ele tende a escolher os que já passam.",
+  "Diga também o que fazer se a prova falhar. Sem isso, o agente troca a saída esperada pela nova, e a prova passa sem provar nada."
+ ],
+ "exemplo": "Pedido: aceitar cupom de 10 por cento em compras acima de 100. O comando roda só o teste do cupom. A saída esperada: pedido de 200 com cupom dá 180. Se der 190, o agente volta ao código e não mexe na saída esperada.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O ciclo da prova",
+   "passos": [
+    [
+     "passo",
+     "Roda o comando da prova",
+     "só o teste do cupom"
+    ],
+    [
+     "decisao",
+     "Saiu a saída esperada?",
+     "compara a linha"
+    ],
+    [
+     "passo",
+     "Ajusta o código",
+     "pelo que a prova mostrou"
+    ],
+    [
+     "fim",
+     "Pronto",
+     "prova passando"
+    ]
+   ],
+   "volta": "Se a prova não passou, roda o comando de novo."
+  }
+ ],
+ "erros": [
+  "Pedir só rode os testes, sem dizer qual arquivo nem o que se espera.",
+  "Escrever a saída esperada depois do código, o que a torna igual ao resultado."
+ ],
+ "desafio": {
+  "pergunta": "A prova falhou e o agente propõe trocar a saída esperada, porque o novo valor parece certo. O que você responde?",
+  "resposta": "Não troca sozinho. Volta ao código e, se achar o esperado errado, mostra a conta e pede a decisão da pessoa. Quem escreveu o critério é quem muda."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

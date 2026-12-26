@@ -1,0 +1,39 @@
+{
+ "id": "g-plaus",
+ "nome": "Código plausível e errado",
+ "pai": "g-rvia",
+ "ordem": 2,
+ "lugar": "É o erro que a leitura rápida aprova.",
+ "patente": 7,
+ "motivo": "O estilo é bom, e a regra de negócio está trocada no detalhe.",
+ "padrao": true,
+ "frase": "Código plausível e errado é o que lê bem, segue o estilo do projeto e ainda assim faz outra coisa do que foi pedido.",
+ "explicacao": [
+  "A leitura rápida olha a forma: nomes claros, indentação certa, tratamento de erro no lugar. Nada disso mostra se a regra está certa. O modelo acerta a forma com facilidade, então a forma deixa de ser sinal.",
+  "O defeito costuma estar num detalhe da regra, como um limite que entra ou não, a ordem de duas condições ou uma taxa aplicada um dia antes. Só a conta feita a partir do pedido mostra a diferença."
+ ],
+ "exemplo": "O pedido diz que a taxa de atraso é de 2% ao dia, a partir do quinto dia. O código começa no quarto. O texto e o estilo estão perfeitos, e a primeira cobrança sai um dia antes. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O pedido e o código, lado a lado",
+   "colunas": [
+    ["O pedido diz", ["taxa de 2% por dia", "começa no quinto dia", "sem juros sobre juros"]],
+    ["O código faz", ["taxa de 2% por dia", "começa no quarto dia", "sem juros sobre juros"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Revisar só a forma e dar o código como certo.",
+  "Conferir a regra só com o caso do meio, e não com o limite.",
+  "Ler o código com o pedido na memória, em vez de com o pedido escrito ao lado."
+ ],
+ "desafio": {
+  "pergunta": "O pedido: 2% ao dia de atraso, a partir do quinto dia, sem juros sobre juros. Com 6 dias de atraso sobre R$ 100,00, quanto deve ser a cobrança?",
+  "resposta": "R$ 4,00, com a taxa do quinto e do sexto dia. Um código que começa no quarto cobraria R$ 6,00."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

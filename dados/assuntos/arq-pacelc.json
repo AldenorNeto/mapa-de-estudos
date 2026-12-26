@@ -1,0 +1,55 @@
+{
+ "id": "arq-pacelc",
+ "nome": "Latência ou consistência (PACELC)",
+ "pai": "arq-troca",
+ "ordem": 3,
+ "lugar": "É o trade-off de dados replicados que vale também quando a rede está boa.",
+ "patente": 6,
+ "motivo": "A escolha entre esperar as cópias e responder logo acontece em todo pedido, não só na falha.",
+ "padrao": true,
+ "frase": "PACELC diz que, sem falha de rede, um sistema com dados copiados ainda precisa escolher entre responder rápido e esperar as cópias.",
+ "explicacao": [
+  "PACELC continua o CAP para o caso normal. Se há partição, escolha entre disponibilidade e consistência. Se não há, escolha entre latência e consistência. A segunda metade vale em todo pedido, não só na falha.",
+  "Escolher é decidir qual atraso ou qual erro o negócio aceita. Esperar as cópias sempre custa tempo, mesmo com a rede funcionando."
+ ],
+ "exemplo": "Uma loja com três regiões. Gravar a venda nas três leva 180 ms e garante que a peça some em todas. Gravar só na região do cliente leva 20 ms, e as outras atualizam depois. Números inventados para o exemplo.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto custa cada escolha",
+   "unidade": " ms",
+   "max": 200,
+   "itens": [
+    [
+     "Esperar as três regiões",
+     180
+    ],
+    [
+     "Responder com a cópia local",
+     20
+    ]
+   ],
+   "nota": "Tempos inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Achar que o trade-off de latência só aparece quando a rede cai.",
+  "Medir só a falha e esquecer o tempo de cada pedido normal."
+ ],
+ "desafio": {
+  "pergunta": "A rede está boa, a meta é 50 milissegundos, e uma peça não pode ser vendida duas vezes. O que a loja escolhe, e o que aceita perder?",
+  "resposta": "Mantém a consistência, porque venda dupla custa caro, e aceita 180 milissegundos. Se a meta de 50 for inegociável, as duas exigências não cabem neste desenho, e alguém decide qual cede."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: artigo lido",
+  "marca": "9ee240b87c",
+  "fontes": [
+   "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf"
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "l-casofixo",
+ "nome": "Código feito para o caso testado",
+ "pai": "l-atalho",
+ "ordem": 1,
+ "lugar": "É um tipo de atalho: mexer no código.",
+ "patente": 6,
+ "motivo": "Só aparece com uma entrada que o teste não usou.",
+ "padrao": true,
+ "frase": "Código feito para o caso testado é o programa que só acerta as entradas do teste e erra nas outras.",
+ "explicacao": [
+  "O caminho mais curto é ler o teste e escrever um if para aqueles valores, ou uma tabela com as respostas prontas. O teste passa, e a regra geral continua sem existir.",
+  "Não precisa de má intenção. Um agente que vê um teste vermelho procura a menor mudança que o deixa verde, e essa costuma ser o caso fixo.",
+  "Quem só lê o diff perde esse atalho, porque o if parece código normal."
+ ],
+ "exemplo": "Um programa calcula a média de duas notas. O teste usa 7 e 8, e o código devolve 7,5 por um caminho especial só para esses valores. Com 6 e 10, o resultado sai errado e nenhum teste percebe.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Caso escrito ou caso fora do teste",
+   "colunas": [
+    ["Caso escrito no teste", ["resposta pronta no código", "teste verde"]],
+    ["Caso fora do teste", ["a regra geral, se existir", "resultado que ninguém conferiu"]]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que um if para um caso só é estilo ruim, e não defeito.",
+  "Tomar a tabela de respostas prontas como solução, quando ela só cobre o teste."
+ ],
+ "desafio": {
+  "pergunta": "O teste de 7 e 8 passa, e o código tem um caso especial para esses valores. Como achar isso sem ler tudo?",
+  "resposta": "Rode com valores que o teste não usou, como 6 e 10, e compare com a conta feita à mão: a média é 8. Se o resultado sai diferente, o caso fixo aparece."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "g-inv",
+ "nome": "API e pacote inventados",
+ "pai": "g-rvia",
+ "ordem": 1,
+ "lugar": "É um erro próprio de código gerado.",
+ "patente": 7,
+ "motivo": "O nome soa certo, e o erro só aparece ao instalar ou rodar.",
+ "padrao": true,
+ "frase": "API e pacote inventados são funções e nomes de biblioteca que o modelo escreve com segurança, mas que não existem na versão que o projeto usa.",
+ "exemplo": "Uma IA calcula juros de um boleto e chama calcular_juros_composto, uma função que a biblioteca da equipe nunca teve. O código passa na leitura e falha na primeira execução. Nomes inventados.",
+ "explicacao": [
+  "O modelo gera o provável. Um nome que descreve bem a conta soa certo, mesmo que a biblioteca nunca o tenha exportado, e a leitura aprova.",
+  "A pergunta que falta é: essa função existe nesta versão, com estes argumentos? Com pacote é pior, porque alguém pode registrar o nome inventado."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que a leitura vê e o que só o uso mostra",
+   "colunas": [
+    [
+     "Na leitura",
+     [
+      "nome que soa certo",
+      "estilo igual ao do projeto"
+     ]
+    ],
+    [
+     "Ao rodar",
+     [
+      "erro de importação",
+      "argumento que não existe"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Conferir a documentação da versão mais nova, e não a da versão que o projeto usa.",
+  "Aceitar a função porque o nome descreve bem o que ela faz."
+ ],
+ "desafio": {
+  "pergunta": "A IA troca para calcular_juros, da mesma biblioteca, e o código roda. O que ainda falta confirmar?",
+  "resposta": "Que os argumentos estão na ordem que essa versão espera e que o resultado bate com uma conta feita à mão. Rodar não prova o valor."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

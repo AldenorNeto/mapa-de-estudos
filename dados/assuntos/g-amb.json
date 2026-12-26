@@ -1,0 +1,52 @@
+{
+ "id": "g-amb",
+ "nome": "Ambiguidade no pedido",
+ "pai": "g-spec",
+ "ordem": 5,
+ "lugar": "É o defeito que a especificação existe para tirar.",
+ "patente": 7,
+ "motivo": "O agente resolve a dúvida sozinho e não avisa que havia dúvida.",
+ "padrao": true,
+ "frase": "Ambiguidade no pedido é quando a mesma frase aceita dois ou mais resultados certos, e quem executa escolhe um sem avisar.",
+ "problema": "Um pedido diz mostre os clientes ativos. Quem pediu pensa em quem comprou no último ano; o agente filtra quem tem conta aberta. O relatório sai bonito, com números errados para a decisão, e ninguém percebe até a reunião.",
+ "exemplo": {
+  "cena": "Uma loja pede a um agente um relatório de clientes ativos para a campanha de Natal. A frase cabe em dois sentidos. Os números são inventados.",
+  "passos": [
+   "O agente lê ativos como quem tem conta aberta, porque é o campo mais fácil de achar no banco.",
+   "Ele gera o relatório com 4.000 nomes e não diz que havia outra leitura.",
+   "A equipe da campanha manda a oferta a todos, e quase metade não comprou no último ano.",
+   "Quem pediu revisa e percebe a palavra com dois sentidos. O filtro inteiro está errado, não só o número."
+  ]
+ },
+ "explicacao": [
+  "Ambiguidade é diferente de erro. O pedido está escrito, mas cabe em mais de uma leitura, e nenhuma é claramente a certa. A história mostrou isso: o agente fez um filtro válido para uma das leituras.",
+  "Ela aparece em palavras que parecem claras para quem escreve: ativo, recente, grande, rápido. Quem pede sabe o que quer e não nota que a palavra cabe em mais de um sentido.",
+  "O defeito não é só do agente. Quando o texto não fecha a leitura, qualquer escolha é plausível e sai sem aviso. O remédio é fechar a palavra com um exemplo ou um número e, quando isso não der, perguntar antes de supor."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas leituras da mesma frase",
+   "colunas": [
+    ["Leitura um", ["ativo: comprou no último ano", "mostra quem gasta"]],
+    ["Leitura dois", ["ativo: tem conta aberta", "mostra quem só se cadastrou"]]
+   ]
+  }
+ ],
+ "partes": {
+  "g-perg": "Mostra o que fazer quando a dúvida não some sozinha: perguntar com opções antes de supor."
+ },
+ "erros": [
+  "Achar a palavra clara só porque é comum no negócio.",
+  "Escolher a leitura mais fácil de implementar e não avisar que havia outra."
+ ],
+ "comecar": "Antes de filtrar ou calcular, releia o pedido e escreva as leituras possíveis de cada palavra vaga.",
+ "desafio": {
+  "pergunta": "O pedido diz clientes novos. Antes de filtrar, o que o agente deve perguntar?",
+  "resposta": "O que novo quer dizer: cadastro recente ou primeira compra recente. Sem essa resposta, ele não escolhe sozinho, e o filtro fica sem base."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

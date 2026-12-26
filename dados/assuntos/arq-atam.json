@@ -1,0 +1,81 @@
+{
+ "id": "arq-atam",
+ "nome": "Avaliação de trade-offs (ATAM)",
+ "pai": "arq-troca",
+ "ordem": 1,
+ "lugar": "É um método para achar os trade-offs de uma arquitetura antes de construí-la.",
+ "patente": 6,
+ "motivo": "Cruzar cada decisão do desenho com um cenário mostra qual delas quebra na Black Friday, antes de construir.",
+ "padrao": true,
+ "frase": "Avaliação de trade-offs é um método que confronta um desenho com cenários de qualidade para achar as trocas antes de construir.",
+ "problema": "Uma loja decide o desenho do sistema de pedidos numa tarde. Na Black Friday, o pagamento e o estoque disputam o mesmo banco, e a fila cresce até a página travar. Ninguém tinha olhado essa conta antes.",
+ "explicacao": [
+  "O método testa o desenho antes de ele existir. Ele usa cenários de qualidade, que dizem o que o sistema precisa aguentar, e confronta cada decisão do desenho com esses cenários. A ordem importa: primeiro se escolhem os cenários mais importantes, para não gastar a sessão com o que ninguém vai medir.",
+  "O resultado não é uma nota. Saem cenários priorizados, riscos e não riscos, pontos de sensibilidade e de troca, e temas de risco, que juntam os riscos que ameaçam o negócio.",
+  "Os pontos de troca pedem atenção especial. Eles mostram onde a equipe precisa escolher, e não só onde algo pode falhar. Quem aprova o desenho deve conhecer essas trocas e aceitá-las por escrito."
+ ],
+ "exemplo": {
+  "cena": "Uma loja de tênis vai redesenhar o sistema antes da Black Friday. Reúne desenvolvedores, operação e negócio para uma avaliação, com o desenho em mãos.",
+  "passos": [
+   "A equipe explica o negócio: vender em várias regiões sem parar.",
+   "O grupo escreve os cenários mais importantes, como 2 mil consultas por minuto na sexta à noite.",
+   "Para cada cenário, os arquitetos mostram por onde a decisão passa, e o grupo marca os pontos de sensibilidade e de troca.",
+   "A cópia do estoque por região aparece como ponto de troca: ganha disponibilidade e perde consistência.",
+   "Os riscos e as trocas são escritos antes de qualquer linha de código."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a avaliação anda",
+   "passos": [
+    [
+     "passo",
+     "Negócio e cenários",
+     "o que mais importa, com número"
+    ],
+    [
+     "passo",
+     "Desenho em análise",
+     "por onde passa cada decisão"
+    ],
+    [
+     "passo",
+     "Cruzar decisão e cenário",
+     "marcar sensibilidade e troca"
+    ],
+    [
+     "fim",
+     "Riscos e trocas escritos",
+     "antes de construir"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "arq-cen": "a entrada da avaliação: cada preocupação vira um cenário com número, que pode ser testado",
+  "arq-sens": "a saída principal: os pontos onde uma decisão mexe numa qualidade ou em duas, em sentidos opostos"
+ },
+ "erros": [
+  "Fazer a avaliação depois de construir, quando mudar custa caro.",
+  "Avaliar sem cenários, e a conversa vira opinião sobre o que é bom.",
+  "Achar que a avaliação dá uma nota ou uma aprovação. Ela dá riscos e trocas."
+ ],
+ "comecar": "Antes da reunião, peça ao negócio e à operação os três cenários que mais doem se falharem. Escreva cada um no modelo de cenário de qualidade e só depois abra o desenho para discutir.",
+ "desafio": {
+  "pergunta": "Na avaliação, o grupo acha uma troca entre disponibilidade e consistência, mas ninguém sabe qual vale mais para o negócio. O que a equipe faz na sessão?",
+  "resposta": "Anota o ponto de troca com os cenários que ele afeta e leva a pergunta de prioridade ao negócio. Não decide no escuro, nem esconde o ponto."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: página do método no SEI",
+  "marca": "c04f049664",
+  "fontes": [
+   "https://www.sei.cmu.edu/library/architecture-tradeoff-analysis-method-collection/"
+  ]
+ }
+}

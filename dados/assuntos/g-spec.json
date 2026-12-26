@@ -6,8 +6,18 @@
  "lugar": "É o texto que abre a delegação: dele saem o trabalho do agente e a régua usada na conferência.",
  "patente": 9,
  "motivo": "O agente preenche sozinho tudo o que a especificação cala, e o palpite só aparece depois, já transformado em código.",
+ "padrao": true,
  "frase": "Especificação para o agente é o pedido escrito que diz o objetivo, os limites, exemplos de entrada e saída e como provar que ficou pronto.",
- "exemplo": "Pedido: exportar os pedidos do mês em CSV. O agente entrega com vírgula decimal e separador vírgula, e a planilha quebra as colunas. Faltava dizer que o separador é ponto e vírgula e mostrar uma linha com o valor 1.250,90.",
+ "problema": "Um pedido curto como exporte os pedidos parece completo para quem pede. O agente então escolhe formato, separador e critério de pronto sozinho, e a planilha quebra no primeiro uso.",
+ "exemplo": {
+  "cena": "Pedido: exportar os pedidos do mês em CSV, para o financeiro abrir na planilha. Os valores são inventados.",
+  "passos": [
+   "O agente entrega o arquivo com vírgula decimal e separador vírgula, que é o padrão que ele conhece.",
+   "A planilha do financeiro quebra as colunas, e o valor 1.250,90 vira dois campos.",
+   "Faltava dizer que o separador é ponto e vírgula e mostrar uma linha de exemplo com esse valor.",
+   "Com o exemplo escrito, o agente troca o separador, a prova passa e a planilha abre certo."
+  ]
+ },
  "explicacao": [
   "Onde o texto cala, o agente tende a escolher o mais comum, e o resultado sai plausível mesmo errado para o seu caso.",
   "Quatro blocos fecham as lacunas. Objetivo: para que serve, o que orienta escolhas não previstas. Limites: o que não mudar. Exemplos: entrada e saída, inclusive o caso difícil. Prova: o comando e o resultado esperado.",
@@ -18,35 +28,39 @@
    "tipo": "comparar",
    "titulo": "O mesmo pedido de exportação",
    "colunas": [
-    [
-     "Vago",
-     [
-      "exporte os pedidos",
-      "formato fica por conta do agente",
-      "pronto é quando parece pronto"
-     ]
-    ],
-    [
-     "Especificado",
-     [
-      "objetivo: abrir na planilha do financeiro",
-      "limite: não mudar a tela de pedidos",
-      "exemplo: 1.250,90 em uma só coluna",
-      "prova: teste da exportação passa"
-     ]
-    ]
+    ["Vago", ["exporte os pedidos", "formato fica por conta do agente", "pronto é quando parece pronto"]],
+    ["Especificado", ["objetivo: abrir na planilha do financeiro", "limite: não mudar a tela de pedidos", "exemplo: 1.250,90 em uma só coluna", "prova: teste da exportação passa"]]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a especificação entra na delegação",
+   "passos": [
+    ["dado", "Pedido vago", "só diz o que quer"],
+    ["passo", "Escreve os blocos", "objetivo, limites, exemplos e prova"],
+    ["decisao", "Sobrou dúvida?", "pergunta antes de supor"],
+    ["fim", "Entrega conferida", "pela prova escrita"]
    ]
   }
  ],
+ "partes": {
+  "g-objet": "Diz para que a mudança serve, para o agente escolher quando o texto não previu.",
+  "g-exemp": "Mostra uma entrada e a saída exata, para fixar o formato sem descrevê-lo.",
+  "g-limit": "Lista o que não pode mudar, para a mudança ficar do tamanho do pedido.",
+  "g-comando": "Dá o comando que prova o resultado, para o agente conferir antes de entregar.",
+  "g-amb": "Procura as palavras que cabem em mais de uma leitura, antes que o código as escolha.",
+  "g-planop": "Confere o entendimento do agente antes de ele escrever código.",
+  "g-sdd": "Guarda a especificação no repositório, para a próxima sessão ler antes de mudar."
+ },
  "erros": [
   "Descrever a solução passo a passo e esquecer de dizer qual problema ela resolve.",
   "Escrever funcione bem como critério, que ninguém consegue conferir."
  ],
+ "comecar": "Antes de pedir código, escreva objetivo, limites, exemplos e prova, e pergunte o que ainda estiver vago.",
  "desafio": {
   "pergunta": "O financeiro agora quer a coluna com o nome do cliente, e há nomes com ponto e vírgula. O que você acrescenta à especificação?",
   "resposta": "Um exemplo com um nome que tenha ponto e vírgula e a saída esperada, com o campo entre aspas. E um teste com esse caso como prova, além da abertura na planilha."
  },
- "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []

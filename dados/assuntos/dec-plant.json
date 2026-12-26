@@ -1,0 +1,58 @@
+{
+ "id": "dec-plant",
+ "nome": "Erro plantado de propósito",
+ "pai": "dec-carimbo",
+ "ordem": 1,
+ "lugar": "É um jeito de medir se a aprovação ainda barra erro.",
+ "patente": 6,
+ "motivo": "Sem medir, só se descobre que ninguém olhava no dia do erro verdadeiro.",
+ "frase": "Erro plantado de propósito é um erro conhecido, inserido na fila real sem efeito, para ver se a aprovação o pega.",
+ "explicacao": [
+  "Erros reais são raros, então quase nunca dá para saber se a aprovação pega algum. Um erro conhecido, colocado de propósito, dá uma resposta: a pessoa viu ou não viu.",
+  "O teste só vale se o erro for parecido com os reais e se nada de verdade for afetado. Por isso o item fica marcado como teste e não é executado, e quem revisa não sabe quando ele aparece.",
+  "A regra é combinada antes com a equipe, para que ninguém se sinta enganado depois."
+ ],
+ "exemplo": "Uma equipe revisa pedidos de compra. Em dia sorteado, sem aviso, entra na fila real um pedido de teste com um erro conhecido, como um valor pago duas vezes. Ele não é executado. Se o revisor aprovar, a equipe conversa sobre o caso.",
+ "erros": [
+  "Plantar um erro óbvio, que qualquer um pegaria.",
+  "Usar o resultado para punir quem aprovou, e não para mudar o desenho."
+ ],
+ "desafio": {
+  "pergunta": "A equipe plantou um erro e ninguém o pegou. A culpa é de quem revisou?",
+  "resposta": "Não necessariamente. Antes, veja se a tela destacava o problema. Se não destacava, o desenho falhou, e a pessoa só seguiu o que ele mostrava."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o erro de teste entra na fila",
+   "passos": [
+    [
+     "dado",
+     "Fila real",
+     "pedidos do dia"
+    ],
+    [
+     "passo",
+     "Entra um teste",
+     "erro conhecido, não executado"
+    ],
+    [
+     "decisao",
+     "Revisor aprova?",
+     "pode ou não ver o erro"
+    ],
+    [
+     "fim",
+     "Resultado anotado",
+     "e o desenho revisto"
+    ]
+   ],
+   "nota": "Caso inventado, para ilustrar o exemplo."
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
