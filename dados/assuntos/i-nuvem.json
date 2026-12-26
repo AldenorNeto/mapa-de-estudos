@@ -1,0 +1,73 @@
+{
+ "id": "i-nuvem",
+ "nome": "Computação em nuvem",
+ "pai": "w-infra",
+ "ordem": 6,
+ "lugar": "É uma forma de obter as máquinas e os serviços onde o software roda, por isso fica em Infraestrutura.",
+ "patente": 6,
+ "motivo": "A escolha entre alugar peças ou serviços prontos define quanto a equipe opera, quanto paga e quão difícil é sair depois.",
+ "frase": "Computação em nuvem é alugar de um provedor máquinas e serviços prontos, pedidos pela rede e pagos conforme o uso.",
+ "problema": "Uma escola de idiomas tem um servidor próprio. Nas semanas de prova, os acessos quadruplicam e o site trava. No resto do ano, a máquina fica quase parada.",
+ "exemplo": {
+  "cena": "A escola muda o site para a nuvem. Em semana comum bastam 2 máquinas. Em semana de prova ela precisa de 8. Números inventados para o exemplo.",
+  "passos": [
+   "A equipe escolhe uma região perto dos alunos e espalha as máquinas em duas zonas.",
+   "O banco vira um serviço gerenciado, e o provedor cuida das atualizações do sistema.",
+   "O site recebe um papel com acesso só ao que usa, sem chave no código.",
+   "Na prova, sobem 6 máquinas. Depois, voltam a ser 2.",
+   "Um alerta de gasto e etiquetas mostram quanto a escola paga e por quê."
+  ]
+ },
+ "explicacao": [
+  "O ganho está em trocar compra por aluguel. Quando a carga varia, pagar por 8 máquinas só na semana de prova sai melhor que mantê-las o ano todo. Com carga constante, a conta pode favorecer o equipamento próprio ou um contrato de prazo longo.",
+  "Há um leque entre alugar uma máquina e consumir um serviço gerenciado, que o provedor opera. Quanto mais pronto, menos trabalho e mais dependência: funções próprias de um provedor não se mudam sem reescrever.",
+  "Elasticidade também não é automática. A aplicação precisa funcionar com várias cópias, sem guardar a sessão do aluno só numa máquina, e o banco segue sendo um ponto de limite."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O banco da escola: dois caminhos",
+   "colunas": [
+    [
+     "Máquina alugada",
+     [
+      "você instala e atualiza",
+      "controle total",
+      "mais fácil de mudar",
+      "mais trabalho noturno"
+     ]
+    ],
+    [
+     "Serviço gerenciado",
+     [
+      "o provedor atualiza",
+      "controle limitado",
+      "recursos que prendem",
+      "menos trabalho"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-zona": "decide em que lugar e em quantos prédios isolados o site roda",
+  "i-compart": "separa o que o provedor protege do que continua sendo da escola",
+  "i-iam": "limita o que cada pessoa e programa pode fazer na conta",
+  "i-finops": "mostra quem gasta e corta o que sobra ligado"
+ },
+ "erros": [
+  "Achar que mudar para a nuvem torna o sistema disponível sem desenhar para falhas.",
+  "Mover um sistema como está e esperar pagar menos.",
+  "Adotar um serviço exclusivo sem saber quanto custaria sair."
+ ],
+ "comecar": "Liste o que o sistema usa hoje e quanto a carga varia na semana. Antes de criar qualquer recurso, ative um alerta de gasto e a autenticação em dois fatores na conta.",
+ "desafio": {
+  "pergunta": "A escola descobre que seus acessos agora são iguais o ano todo, sem pico de prova. A nuvem deixa de fazer sentido?",
+  "resposta": "Não necessariamente. Some o custo do aluguel e o de operar máquinas próprias, com energia, peças e gente. Sem variação, a elasticidade deixa de pesar, mas as outras vantagens continuam."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

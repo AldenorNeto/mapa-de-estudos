@@ -124,7 +124,12 @@
  "partes": {
   "w-entrada": "o que fica no caminho e decide para onde vai cada pedido, como o balanceador do cardápio",
   "i-tcp": "a conexão que o celular abre primeiro, e que leva os dados em ordem",
-  "i-http": "a forma do pedido e da resposta, e o que permite várias ao mesmo tempo na conexão"
+  "i-http": "a forma do pedido e da resposta, e o que permite várias ao mesmo tempo na conexão",
+  "i-dns": "transforma o nome do restaurante no endereço para onde o celular vai",
+  "i-tls": "cifra a conexão e confere que o servidor é mesmo o do cardápio",
+  "i-ws": "o que deixa o servidor avisar o celular sem novo pedido",
+  "i-ip": "o endereço que leva o pacote até a máquina e separa redes",
+  "i-fw": "o filtro que só deixa passar as conexões permitidas"
  },
  "erros": [
   "Culpar o programa pela demora sem medir quanto é rede.",

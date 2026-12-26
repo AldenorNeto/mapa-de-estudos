@@ -1,0 +1,55 @@
+{
+ "id": "i-compart",
+ "nome": "Responsabilidade compartilhada",
+ "pai": "i-nuvem",
+ "ordem": 2,
+ "lugar": "É a divisão de deveres que vale para tudo que se aluga de um provedor de nuvem.",
+ "patente": 7,
+ "motivo": "Arquivo deixado público ou senha fraca vazam dados pelo lado do cliente, e o provedor não corrige isso por você.",
+ "frase": "Responsabilidade compartilhada é a divisão em que o provedor protege a nuvem em si, e o cliente protege o que põe dentro dela.",
+ "exemplo": "Uma clínica guarda exames num serviço de arquivos da nuvem. Alguém marca a pasta como pública para mandar um exame a um paciente. O provedor funcionou como pedido, e os exames de todos ficaram abertos.",
+ "explicacao": [
+  "O provedor cuida dos prédios, das máquinas físicas, da rede dele e da camada que separa um cliente do outro. Os dados, quem pode acessá-los e como o serviço foi configurado continuam seus.",
+  "A linha se move conforme o serviço. Numa máquina virtual, você atualiza o sistema operacional e tudo acima. Num banco gerenciado, o provedor atualiza o sistema, mas você ainda define usuários, rede, cópias e criptografia. Quanto mais gerenciado, menos sobra, e nunca zera.",
+  "Para cada serviço, pergunte quem aplica a correção, quem faz o backup e quem pode ler."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que ainda é seu",
+   "colunas": [
+    [
+     "Máquina virtual",
+     [
+      "atualizar o sistema",
+      "configurar a rede",
+      "controlar o acesso",
+      "cuidar dos dados"
+     ]
+    ],
+    [
+     "Banco gerenciado",
+     [
+      "definir usuários",
+      "escolher a rede",
+      "conferir o backup",
+      "cuidar dos dados"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que certificação do provedor torna o seu sistema conforme.",
+  "Supor que o serviço gerenciado faz backup do jeito que você precisa sem conferir."
+ ],
+ "desafio": {
+  "pergunta": "A clínica troca a máquina virtual por um banco gerenciado. Um funcionário apaga uma tabela. Quem deve ter o plano de volta?",
+  "resposta": "A clínica. O provedor pode oferecer as cópias, mas cabe a ela conferir se estão ativas, escolher por quanto tempo guardar e testar a restauração."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

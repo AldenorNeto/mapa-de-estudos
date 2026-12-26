@@ -1,0 +1,48 @@
+{
+ "id": "i-finops",
+ "nome": "Custo na nuvem",
+ "pai": "i-nuvem",
+ "ordem": 4,
+ "lugar": "É o lado do dinheiro de alugar capacidade: cada recurso ligado vai para a fatura, use alguém ou não.",
+ "patente": 5,
+ "motivo": "A conta cresce sem erro na tela, e quem cria o recurso raramente é quem lê a fatura no fim do mês.",
+ "frase": "Custo na nuvem é cuidar do que se gasta alugando recursos, sabendo quem gasta, em quê e se ainda precisa.",
+ "exemplo": "Uma equipe de um museu deixa o ambiente de teste ligado o mês inteiro, 730 horas a 2 reais cada. Usado só em horário de trabalho, cerca de 220 horas, custaria 440 em vez de 1460.",
+ "explicacao": [
+  "O primeiro passo é etiquetar cada recurso com dono, sistema e ambiente. Na AWS, a etiqueta ainda precisa ser ativada para aparecer nos relatórios de custo.",
+  "Depois vêm os vazamentos comuns: máquina ociosa, disco solto, ambiente de teste ligado à noite e tráfego de saída, o que sai da nuvem para a internet e costuma ser cobrado, diferente da entrada.",
+  "O alerta de orçamento avisa, mas com atraso, porque os dados de cobrança levam horas para atualizar. Um alerta comum também não desliga nada: alguém precisa receber e agir, ou uma ação automática precisa estar configurada."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Ambiente de teste do museu por mês",
+   "unidade": " reais",
+   "max": 1460,
+   "itens": [
+    [
+     "Ligado sempre",
+     1460
+    ],
+    [
+     "Só no expediente",
+     440
+    ]
+   ],
+   "nota": "Preço inventado: 730 vezes 2 dá 1460, e 220 vezes 2 dá 440."
+  }
+ ],
+ "erros": [
+  "Criar recurso sem dono e descobrir na fatura.",
+  "Confiar no alerta como se fosse um limite."
+ ],
+ "desafio": {
+  "pergunta": "O museu cria um alerta de 1000 reais. Numa sexta, um teste liga dez máquinas por engano. O alerta basta?",
+  "resposta": "Não. Ele pode chegar horas depois e não desliga as máquinas. Junte um limite de quantas podem ser criadas, desligamento agendado e um responsável por responder."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

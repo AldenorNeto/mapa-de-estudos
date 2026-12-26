@@ -1,0 +1,69 @@
+{
+ "id": "i-zona",
+ "nome": "Regiões e zonas",
+ "pai": "i-nuvem",
+ "ordem": 1,
+ "lugar": "É a primeira escolha ao alugar capacidade: em que lugar do mundo e em quantos prédios separados o sistema roda.",
+ "patente": 5,
+ "motivo": "A escolha do lugar define a distância até o usuário e o que sobrevive a uma falha, e mudar dados de região depois dá trabalho.",
+ "frase": "Região é uma área geográfica do provedor, e zona de disponibilidade é um conjunto isolado de centros de dados dentro dela.",
+ "exemplo": "Um aplicativo de entregas roda em duas máquinas, ambas na zona A. A zona cai e o serviço some. Com uma em A, outra em B e o banco replicado, a máquina de B continua atendendo.",
+ "explicacao": [
+  "As zonas têm energia e rede próprias, separadas para que a falha de uma não derrube as outras, e ligações rápidas entre si. Por isso cópias em duas zonas cobrem incêndio ou queda de energia num prédio com pouco atraso a mais.",
+  "Regiões ficam distantes. Elas cobrem uma falha grande e aproximam o sistema de quem usa, mas cada cópia entre elas atravessa essa distância, o que complica manter os dados iguais. Tráfego entre zonas e entre regiões também pode ser cobrado.",
+  "Distribuir máquinas não basta: o banco precisa ter cópia na outra zona, e a troca tem de ser testada."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que sobrevive no aplicativo de entregas",
+   "linhas": [
+    "Cai uma zona",
+    "Cai a região"
+   ],
+   "colunas": [
+    "Duas zonas",
+    "Outra região também"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Continua",
+      "se o banco também troca"
+     ],
+     [
+      "certo",
+      "Continua",
+      "a primeira cobertura já basta"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Para",
+      "as duas zonas vão junto"
+     ],
+     [
+      "certo",
+      "Pode voltar",
+      "com cópia e plano testados"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Pôr duas máquinas e um único banco numa zona só.",
+  "Guardar o backup no mesmo lugar do original."
+ ],
+ "desafio": {
+  "pergunta": "No aplicativo, os usuários são todos de um país e uma hora fora do ar é aceitável. Duas regiões compensam?",
+  "resposta": "Em geral não. Duas zonas e backup em outra região cobrem o provável. A segunda região ativa só se paga se a parada custar mais que ela."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

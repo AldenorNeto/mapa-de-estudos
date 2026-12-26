@@ -1,0 +1,53 @@
+{
+ "id": "i-iam",
+ "nome": "Permissões na nuvem (IAM)",
+ "pai": "i-nuvem",
+ "ordem": 3,
+ "lugar": "É a parte da nuvem que diz quem, pessoa ou programa, pode fazer o quê com cada recurso alugado.",
+ "patente": 6,
+ "motivo": "Uma chave com poder demais que vaza permite apagar ou copiar tudo na conta, sem invadir máquina nenhuma.",
+ "frase": "IAM é o controle de identidades e permissões da nuvem: cada pedido é aceito ou negado conforme as regras de quem pede.",
+ "exemplo": "Um script de relatório de uma floricultura usa a chave de um administrador. A chave vai parar num repositório. Quem a achar pode apagar o banco, quando o script só precisava ler uma pasta de vendas.",
+ "explicacao": [
+  "A política é um documento que lista ações permitidas ou negadas sobre recursos. O papel é uma identidade sem senha fixa, que alguém ou algum programa assume e recebe credencial temporária.",
+  "Menor privilégio significa dar só o necessário para a tarefa. Começar amplo e apertar depois raramente acontece, e usar o registro do que foi de fato usado ajuda a cortar.",
+  "Chave de longa duração continua valendo até alguém apagar, mesmo copiada num repositório ou num notebook perdido. A credencial temporária expira sozinha, e o programa que roda na nuvem pode receber um papel sem guardar chave."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas formas de o relatório ter acesso",
+   "colunas": [
+    [
+     "Chave de administrador",
+     [
+      "fica no código",
+      "vale até ser apagada",
+      "faz qualquer coisa"
+     ]
+    ],
+    [
+     "Papel com pouco poder",
+     [
+      "nada salvo no código",
+      "expira sozinha",
+      "só lê a pasta de vendas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dar permissão de administrador para acabar com um erro de acesso negado.",
+  "Partilhar uma mesma chave entre vários programas e pessoas."
+ ],
+ "desafio": {
+  "pergunta": "O relatório da floricultura, já com o papel, precisa ler também a pasta de compras e recebe acesso negado. Um colega propõe dar administrador. O que fazer?",
+  "resposta": "Acrescentar ao papel só a leitura da pasta de compras. Administrador acaba com o erro, mas devolve ao script o poder de apagar o banco."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

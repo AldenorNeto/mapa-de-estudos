@@ -1,0 +1,62 @@
+{
+ "id": "i-dns",
+ "nome": "DNS",
+ "pai": "redes",
+ "ordem": 4,
+ "lugar": "É o primeiro passo de quase toda conversa em rede: antes de abrir a conexão, a máquina precisa descobrir para qual endereço ir.",
+ "patente": 6,
+ "motivo": "Um registro de nome errado ou guardado em cache derruba um site saudável, e a correção não chega a todos na mesma hora.",
+ "frase": "DNS é o sistema que traduz um nome, como loja.exemplo, no endereço IP da máquina que atende por ele.",
+ "exemplo": "Uma loja vai mudar de servidor. O registro tem TTL de 86400 segundos, um dia. A equipe baixa o TTL para 300 um dia antes, troca o endereço e mantém o servidor antigo ligado até o tráfego sumir.",
+ "explicacao": [
+  "A máquina pergunta a um resolvedor, um serviço que consulta outros servidores até chegar ao responsável pelo domínio. Esse responsável, o servidor autoritativo, devolve o registro.",
+  "Cada registro traz um TTL, o tempo em segundos que a resposta pode ficar guardada em cache. Enquanto o prazo não vence, o resolvedor repete o que já sabe, mesmo que o dono tenha mudado o endereço. Por isso a troca não se espalha: cada cache expira por conta própria.",
+  "A falta de resposta também fica guardada. Consultar um nome antes de criá-lo pode fazer ele parecer inexistente por algum tempo."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Trocar a loja de servidor sem sumir",
+   "passos": [
+    [
+     "passo",
+     "Baixar o TTL",
+     "de 86400 para 300 segundos"
+    ],
+    [
+     "passo",
+     "Esperar um dia",
+     "os caches com o prazo antigo vencem"
+    ],
+    [
+     "passo",
+     "Trocar o endereço",
+     "o registro aponta ao servidor novo"
+    ],
+    [
+     "passo",
+     "Observar o antigo",
+     "ainda pode receber pedidos"
+    ],
+    [
+     "fim",
+     "Desligar e subir o TTL",
+     "quando o tráfego sumir"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Baixar o TTL na hora da troca, quando os caches já guardaram o prazo longo.",
+  "Desligar o servidor antigo assim que o registro muda."
+ ],
+ "desafio": {
+  "pergunta": "A equipe da loja baixou o TTL para 300 e trocou o endereço dez minutos depois. Todos chegam ao servidor novo em cinco minutos?",
+  "resposta": "Não. Quem guardou a resposta pouco antes da redução ainda tem o prazo antigo, e pode usar o endereço velho por quase um dia."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

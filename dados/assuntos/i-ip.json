@@ -1,0 +1,78 @@
+{
+ "id": "i-ip",
+ "nome": "Endereços e sub-redes",
+ "pai": "redes",
+ "ordem": 7,
+ "lugar": "É o esquema de endereços que diz para onde os pacotes vão e quais máquinas estão na mesma rede.",
+ "patente": 4,
+ "motivo": "Faixas sobrepostas e máquina exposta por engano vêm de um plano de endereços que ninguém olhou, e refazê-lo depois é caro.",
+ "frase": "Um endereço IP identifica uma máquina na rede, e a sub-rede é o bloco de endereços vizinhos a que ela pertence.",
+ "exemplo": "O escritório e a nuvem de uma oficina usam ambos 192.168.1.0/24. Ao ligar os dois por VPN, um túnel cifrado entre redes, um computador do escritório trata 192.168.1.20 como vizinho local e não manda o pedido à nuvem.",
+ "explicacao": [
+  "No IPv4 o endereço tem 32 bits. A notação 10.0.1.0/24 diz que os 24 primeiros são fixos, sobrando 8 para as máquinas: 256 endereços. Quanto menor o número depois da barra, maior o bloco.",
+  "Algumas faixas são privadas, como 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16. Elas servem dentro de casa ou da empresa e não são roteadas na internet. Para sair, o NAT troca o endereço privado por um público e lembra a quem devolver a resposta.",
+  "Por isso quem está fora não começa a conversa com a máquina interna sem uma regra de encaminhamento. Isso esconde, mas não substitui o firewall."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como a máquina interna sai para a internet",
+   "nos": [
+    [
+     "maq",
+     "passo",
+     "Máquina",
+     "Tem só o endereço privado 192.168.1.20."
+    ],
+    [
+     "nat",
+     "passo",
+     "NAT",
+     "Troca o endereço de origem e anota a conversa."
+    ],
+    [
+     "api",
+     "passo",
+     "API externa",
+     "Vê apenas o endereço público da oficina."
+    ]
+   ],
+   "fileiras": [
+    [
+     "maq"
+    ],
+    [
+     "nat"
+    ],
+    [
+     "api"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "maq",
+     "nat",
+     "Sai com origem 192.168.1.20."
+    ],
+    [
+     "nat",
+     "api",
+     "Segue com o endereço público."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar a mesma faixa privada em redes que um dia vão se ligar.",
+  "Achar que NAT é proteção suficiente."
+ ],
+ "desafio": {
+  "pergunta": "A oficina vai criar a sub-rede da nuvem. Escolhe 192.168.1.0/24 de novo ou 10.20.0.0/24?",
+  "resposta": "10.20.0.0/24, que não se sobrepõe à do escritório. Os dois blocos têm 256 endereços, e a diferença é cada endereço ter um só destino."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

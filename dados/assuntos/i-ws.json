@@ -1,0 +1,61 @@
+{
+ "id": "i-ws",
+ "nome": "WebSocket e SSE",
+ "pai": "redes",
+ "ordem": 6,
+ "lugar": "É um modo de usar a conexão de rede em que o servidor manda dados sem esperar um novo pedido.",
+ "patente": 5,
+ "motivo": "Tela que precisa se atualizar sozinha cai nesta escolha, e a conexão longa muda o balanceamento, a queda e a escala.",
+ "frase": "WebSocket e SSE são duas formas de o servidor avisar o cliente na hora, sem o cliente ficar perguntando.",
+ "exemplo": "Um placar de campeonato amador tem duas cópias do servidor. O gol chega à cópia A, e metade do público está ligada à cópia B. Sem um canal entre elas, só metade vê.",
+ "explicacao": [
+  "No pedido comum, o servidor só responde. Perguntar de tempos em tempos resolve quando um atraso é aceitável e é o mais simples de manter.",
+  "SSE é uma resposta HTTP que não termina: só o servidor envia, e apenas texto. O navegador reconecta sozinho e informa o último identificador recebido, para o servidor repor o que faltou. WebSocket começa como HTTP e vira um canal de mão dupla, mas reconectar e repor é trabalho seu.",
+  "A conexão fica presa a uma cópia do servidor. Para avisar todos, as cópias precisam trocar as mensagens entre si, em geral por um intermediário."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três jeitos de atualizar o placar",
+   "colunas": [
+    [
+     "Perguntar sempre",
+     [
+      "cliente pergunta a cada 10 s",
+      "atraso de até 10 s",
+      "nada fica aberto"
+     ]
+    ],
+    [
+     "SSE",
+     [
+      "só o servidor envia",
+      "reconexão automática",
+      "conexão aberta"
+     ]
+    ],
+    [
+     "WebSocket",
+     [
+      "os dois enviam",
+      "reconexão é sua",
+      "conexão aberta"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escolher WebSocket quando o cliente só precisa ouvir.",
+  "Supor que nada se perdeu durante a queda da conexão."
+ ],
+ "desafio": {
+  "pergunta": "O placar ganha um bate-papo em que o público escreve a todo momento. SSE ainda basta?",
+  "resposta": "O envio pode continuar por pedidos HTTP comuns, com SSE para receber. Se o público escreve muito e a demora pesa, o WebSocket passa a compensar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

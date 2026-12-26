@@ -1,0 +1,57 @@
+{
+ "id": "i-amb",
+ "nome": "Ambientes de execução",
+ "pai": "w-infra",
+ "ordem": 7,
+ "lugar": "Fica em Infraestrutura porque trata dos lugares separados onde o mesmo sistema roda antes de chegar a quem usa.",
+ "patente": 5,
+ "motivo": "O defeito que só aparece em produção costuma nascer de uma diferença entre ambientes que ninguém anotou.",
+ "frase": "Ambientes são cópias separadas do sistema para fins diferentes: desenvolver, homologar, isto é, aprovar, e atender o usuário de verdade.",
+ "exemplo": "Uma academia testa a nova tela de alunos com 20 cadastros e tudo é instantâneo. Em produção há 200 mil, e a busca leva 40 segundos.",
+ "explicacao": [
+  "No desenvolvimento se experimenta. A homologação ensaia a entrega, e a produção serve o usuário. Separar impede que um teste apague dado real ou mande mensagem a um cliente.",
+  "O ensaio só vale se o ambiente for parecido: mesma versão do banco, mesmo pacote do programa, configuração criada do mesmo jeito. O que muda entre eles, como endereços e senhas, fica fora do código.",
+  "Copiar produção para testar leva dados pessoais a um lugar com menos proteção. Prefira dados inventados ou anonimizados, com volume parecido ao real, porque dez linhas não revelam uma consulta lenta."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O caminho da tela de alunos",
+   "passos": [
+    [
+     "passo",
+     "Desenvolvimento",
+     "experimenta com dados inventados"
+    ],
+    [
+     "passo",
+     "Homologação",
+     "mesmo pacote, volume parecido"
+    ],
+    [
+     "decisao",
+     "Passou?",
+     "inclusive no tempo da busca"
+    ],
+    [
+     "fim",
+     "Produção",
+     "o mesmo pacote"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Gerar um pacote diferente para produção, que nunca foi testado.",
+  "Deixar o teste enviar e-mail ou cobrar cartão de verdade."
+ ],
+ "desafio": {
+  "pergunta": "Para achar a lentidão, alguém propõe copiar a base de alunos para o computador pessoal. O que fazer?",
+  "resposta": "Não copiar. Gere 200 mil alunos inventados na homologação, com a mesma forma dos dados. Se um caso real for preciso, anonimize e controle o acesso."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

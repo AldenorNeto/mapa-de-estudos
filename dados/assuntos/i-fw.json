@@ -1,0 +1,82 @@
+{
+ "id": "i-fw",
+ "nome": "Firewall",
+ "pai": "redes",
+ "ordem": 8,
+ "lugar": "Fica junto às redes porque decide quais conexões podem passar de uma parte para outra.",
+ "patente": 4,
+ "motivo": "Uma porta de banco aberta ao mundo é achada por varredura automática, e a regra que evita isso é curta.",
+ "frase": "Firewall é o filtro que permite ou bloqueia conexões de rede conforme a origem, o destino, a porta e o protocolo.",
+ "exemplo": "Numa biblioteca, o site recebe o público na porta 443 e fala com o banco na porta 5432. O banco aceita só o endereço do site. Um estranho que tenta a 5432 nem recebe resposta.",
+ "explicacao": [
+  "A regra segura começa negando tudo e libera só o necessário: quem pode falar com quem, e em qual porta, o número que aponta o serviço dentro da máquina. Assim, o serviço esquecido continua fechado.",
+  "Muitos firewalls guardam o estado da conexão, e a resposta de uma conversa permitida volta sem regra própria. Num grupo de segurança novo da AWS é assim: a entrada precisa de regra, e a saída vem liberada até alguém restringir.",
+  "Ele olha endereços e portas, não a intenção. Um pedido malicioso numa porta liberada passa, e a aplicação ainda precisa se defender."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem pode falar com quem na biblioteca",
+   "nos": [
+    [
+     "net",
+     "pessoa",
+     "Internet",
+     "Qualquer pessoa, inclusive um atacante."
+    ],
+    [
+     "web",
+     "passo",
+     "Site",
+     "Atende o público na porta 443."
+    ],
+    [
+     "db",
+     "dado",
+     "Banco",
+     "Aceita só o site na porta 5432."
+    ]
+   ],
+   "fileiras": [
+    [
+     "net"
+    ],
+    [
+     "web",
+     "db"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "net",
+     "web",
+     "Porta 443 liberada para todos."
+    ],
+    [
+     "web",
+     "db",
+     "Porta 5432 liberada só para o site."
+    ],
+    [
+     "net",
+     "db",
+     "Porta 5432 bloqueada.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Liberar tudo de qualquer origem para resolver um erro de conexão e não desfazer.",
+  "Acumular regras sem dono que ninguém tem coragem de apagar."
+ ],
+ "desafio": {
+  "pergunta": "Um programador quer consultar o banco da biblioteca de casa e propõe abrir a 5432 para qualquer origem. O que fazer?",
+  "resposta": "Não abrir. Dê acesso por VPN ou por uma máquina de salto controlada, ou libere só o endereço dele por tempo curto, com registro de quem pediu."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

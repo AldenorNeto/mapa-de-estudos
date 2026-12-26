@@ -1,0 +1,54 @@
+{
+ "id": "i-tls",
+ "nome": "TLS",
+ "pai": "redes",
+ "ordem": 5,
+ "lugar": "É a camada que protege o que viaja pela rede, entre a conexão aberta e o pedido do programa.",
+ "patente": 5,
+ "motivo": "O certificado vencido tira o site do ar para todos de uma vez, e ignorar o aviso de verificação abre caminho para interceptação.",
+ "frase": "TLS é o protocolo que cifra a conexão e permite conferir com quem se fala. É o que está por trás do cadeado do navegador.",
+ "exemplo": "Um dia, o aplicativo de uma padaria para. O certificado de api.padaria.exemplo venceu à meia-noite, e todo cliente passou a recusar a conexão. O servidor ia bem.",
+ "explicacao": [
+  "Primeiro vem o aperto de mão, a troca inicial. O servidor mostra um certificado com o nome do site, e o cliente confere a assinatura, o prazo e o nome. Os dois combinam chaves só deles. No TLS 1.3 isso leva uma ida e volta numa conexão nova.",
+  "O cadeado garante que o conteúdo não foi lido nem alterado no caminho, e que o outro lado controla aquele nome. Ele não diz se o site é honesto nem se o servidor guarda bem os dados.",
+  "O certificado tem validade, e ela está encurtando: os públicos emitidos desde março de 2026 duram no máximo 200 dias. Automatize e vigie a renovação."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que o cadeado da padaria diz",
+   "colunas": [
+    [
+     "Garante",
+     [
+      "conteúdo cifrado no caminho",
+      "alteração no caminho é detectada",
+      "o servidor controla o nome"
+     ]
+    ],
+    [
+     "Não garante",
+     [
+      "que o site é honesto",
+      "que o banco está protegido",
+      "que o programa não tem falha"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Desligar a verificação do certificado para um teste passar e deixar assim.",
+  "Achar que o cadeado prova que o site é confiável.",
+  "Renovar o certificado e esquecer de recarregar o servidor que o usa."
+ ],
+ "desafio": {
+  "pergunta": "Na padaria, um programador propõe que o aplicativo aceite certificado vencido para voltar a vender. Vale?",
+  "resposta": "Não. Um cliente que aceita certificado inválido pode aceitar também o de um intruso. Renove o certificado, recarregue o servidor e crie um alerta antes do vencimento."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
