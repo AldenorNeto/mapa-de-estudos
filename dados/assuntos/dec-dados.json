@@ -1,0 +1,51 @@
+{
+ "id": "dec-dados",
+ "nome": "Dados que já existem",
+ "pai": "dec-evid",
+ "ordem": 2,
+ "lugar": "É um tipo de evidência: registros, chamados e métricas guardados.",
+ "patente": 7,
+ "motivo": "Chamados e logs respondem em minutos se a dor é frequente, sem montar pesquisa nova.",
+ "padrao": true,
+ "frase": "Dados que já existem são os registros que a operação guarda sem querer, como chamados, logs e planilhas de fechamento.",
+ "explicacao": [
+  "Antes de perguntar a alguém, veja o que o sistema já guardou. Chamados e logs registram cada ocorrência com data e sem depender de memória.",
+  "Esses registros têm limites. Mostram só o que passou por eles, e foram feitos para outro fim, então um campo pode querer dizer outra coisa. Leia o que cada campo significa antes de contar.",
+  "Com um registro, a dor já tem tamanho e frequência. Ele diz que a dor existe, não como ela acontece."
+ ],
+ "exemplo": "Numa loja de peças, o sistema de chamados guarda cada troca com data e motivo. Ao contar os motivos do último mês, a maior parte fala de pedido sem estoque, e poucos de defeito.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Motivos de troca no mês",
+   "unidade": "chamados",
+   "itens": [
+    [
+     "Pedido sem estoque",
+     18
+    ],
+    [
+     "Defeito de fábrica",
+     5
+    ],
+    [
+     "Endereço errado",
+     3
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Tomar o registro como retrato completo, sem ver o que ele deixa de fora.",
+  "Somar motivos que a equipe foi nomeando de jeitos diferentes ao longo do tempo."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o campo motivo tem a opção Outros, e quase ninguém a escolhe. O que essa ausência diz sobre o motivo Pedido sem estoque?",
+  "resposta": "Não prova que o motivo está certo. O atendente pode escolher o motivo mais próximo, mesmo quando outro é o real. Antes de confiar na lista, leia alguns chamados e veja se o motivo bate com o texto."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

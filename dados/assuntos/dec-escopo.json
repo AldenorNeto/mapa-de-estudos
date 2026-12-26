@@ -1,0 +1,39 @@
+{
+ "id": "dec-escopo",
+ "nome": "Escopo e não objetivos",
+ "pai": "dec-prob",
+ "ordem": 9,
+ "lugar": "É a parte que diz até onde vai o problema que será atacado.",
+ "patente": 7,
+ "motivo": "Um agente de código tende a fazer mais do que foi pedido quando ninguém diz o que fica de fora.",
+ "padrao": true,
+ "frase": "Escopo e não objetivos são a parte do problema que a solução vai atacar, junto com a lista explícita do que ela não vai tocar.",
+ "explicacao": [
+  "Escopo é uma escolha de quem decide. Restrições são impostas de fora, como prazo ou lei. Quando o escopo não é escrito, quem executa preenche o vazio com o que acha que falta.",
+  "Os não objetivos protegem o trabalho. Escrever o que fica de fora, com o motivo, impede que a solução cresça sozinha. Um agente de código sem essa lista tende a mexer em tudo que parece relacionado.",
+  "Para cada item fora, diga se ele fica para depois ou se é outro problema. Um não objetivo sem motivo vira convite para discutir tudo de novo."
+ ],
+ "exemplo": "Um agente recebe o pedido de corrigir o arredondamento do total do carrinho. A lista diz: não mudar a tela de pagamento e não trocar a biblioteca de datas. Sem ela, ao mexer no cálculo, o agente reescreve a tela inteira e atualiza a biblioteca.",
+ "erros": [
+  "Deixar o escopo implícito, na cabeça de quem pediu.",
+  "Escrever não objetivos genéricos, como não fazer nada errado, que não impedem nada."
+ ],
+ "desafio": {
+  "pergunta": "Ao testar o arredondamento, o agente nota que a tela de pagamento tem o mesmo bug. Ele já corrige a tela também?",
+  "resposta": "Não. Registre o bug como problema à parte, com dono e prazo. Corrigir agora mistura duas mudanças e impede saber qual delas causou um erro."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que entra no trabalho e o que fica fora",
+   "colunas": [
+    ["Dentro do escopo", ["arredondar o total do carrinho", "testar o arredondamento"]],
+    ["Não objetivo", ["tela de pagamento", "biblioteca de datas"]]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

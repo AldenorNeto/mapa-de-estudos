@@ -1,0 +1,44 @@
+{
+ "id": "dec-inacao",
+ "nome": "Custo de não fazer",
+ "pai": "dec-tam",
+ "ordem": 2,
+ "lugar": "É a parte do tamanho que compara agir com deixar como está.",
+ "patente": 6,
+ "motivo": "Às vezes a melhor decisão é não construir, e só essa conta mostra quando.",
+ "padrao": true,
+ "frase": "Custo de não fazer é quanto o problema continua custando enquanto ninguém age, para comparar com o preço do conserto.",
+ "explicacao": [
+  "Quem decide sobre um conserto costuma comparar o preço dele com zero, como se não agir fosse de graça. Não é: o problema segue custando a cada mês.",
+  "A conta é curta. Divida o preço do conserto pelo custo mensal do problema, e o resultado são os meses até o conserto se pagar. Se o problema deve acabar antes desse prazo, o conserto não compensa.",
+  "A conta supõe custo mensal estável e conserto que funciona. Um custo que cresce com o uso, ou um risco de incidente grande, muda o resultado."
+ ],
+ "exemplo": "Uma fila de pedidos gera reembolso e retrabalho de R$ 1.200 por mês. O ajuste no sistema custa R$ 9.600, uma vez só. Em oito meses o conserto se paga. Em um ano, deixar como está custa R$ 14.400, contra R$ 9.600 do conserto.",
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Custo em 12 meses: esperar ou consertar",
+   "unidade": "reais",
+   "max": 15000,
+   "itens": [
+    [
+     "Deixar como está",
+     14400
+    ],
+    [
+     "Consertar agora",
+     9600
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. 1.200 por mês vezes 12 meses dá 14.400. O conserto custa 9.600 uma vez."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Se a fila passar a custar R$ 600 por mês, e não R$ 1.200, o conserto ainda se paga em um ano?",
+  "resposta": "Não. Em 12 meses, os R$ 600 somam R$ 7.200, menos que os R$ 9.600 do conserto. O prazo passa para 16 meses. Se o horizonte for de dois anos, o conserto volta a compensar."
+ }
+}

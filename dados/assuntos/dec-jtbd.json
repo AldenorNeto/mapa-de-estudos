@@ -1,0 +1,53 @@
+{
+ "id": "dec-jtbd",
+ "nome": "Trabalho a ser feito",
+ "pai": "dec-pedido",
+ "ordem": 2,
+ "lugar": "É um mecanismo para chegar da solução pedida à necessidade.",
+ "patente": 5,
+ "motivo": "Ajuda a achar saídas diferentes da pedida quando o pedido já vem com o formato do produto.",
+ "padrao": true,
+ "frase": "Trabalho a ser feito é o avanço que a pessoa quer conseguir numa situação, descrito sem citar o produto que ela pediu.",
+ "explicacao": [
+  "Um pedido diz o produto, como um aplicativo ou um botão. O trabalho diz o que a pessoa precisa conseguir, e isso pode ser feito de outro jeito.",
+  "Por isso, descreva a tarefa antes de olhar o produto. Se a tarefa couber numa saída mais simples, ela pode ser a melhor saída, mesmo sem o produto pedido."
+ ],
+ "exemplo": "Uma padaria pede um aplicativo de fidelidade. O que o cliente quer é ganhar algo por voltar sempre, sem precisar carregar nada.",
+ "erros": [
+  "Descrever o trabalho com o nome do produto, como cartão digital.",
+  "Parar na primeira saída que aparece sem comparar com o pedido."
+ ],
+ "desafio": {
+  "pergunta": "O cliente já tem o cartão de papel e só esquece de levá-lo. O caixa com telefone ainda resolve o trabalho?",
+  "resposta": "Resolve. Quem esquece o cartão só precisa ser reconhecido na hora da compra, e o telefone cumpre isso sem app."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas saídas para o mesmo trabalho",
+   "colunas": [
+    [
+     "Aplicativo pedido",
+     [
+      "o cliente precisa instalar",
+      "só funciona no celular",
+      "exige cadastro"
+     ]
+    ],
+    [
+     "Telefone no caixa",
+     [
+      "basta dizer o número",
+      "nada para instalar",
+      "serve a quem esquece o cartão"
+     ]
+    ]
+   ],
+   "nota": "Exemplo da padaria."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

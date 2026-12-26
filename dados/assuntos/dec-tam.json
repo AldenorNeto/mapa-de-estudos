@@ -1,0 +1,79 @@
+{
+ "id": "dec-tam",
+ "nome": "Tamanho do problema",
+ "pai": "dec-prob",
+ "ordem": 4,
+ "lugar": "É a parte que mede quanto a dor pesa antes de alguém gastar com ela.",
+ "patente": 7,
+ "motivo": "Sem tamanho, um incômodo raro disputa o mesmo orçamento que uma perda diária.",
+ "padrao": true,
+ "frase": "Tamanho do problema é medir, antes de gastar, quantas vezes a dor acontece e quanto custa cada vez.",
+ "explicacao": [
+  "A história trocou a sensação pelo número. O erro de tela era o mais lembrado, mas o pagamento perdia venda todo mês. Tamanho é a conta de quantas vezes o problema acontece e quanto custa cada vez. Essa conta vem antes de qualquer decisão sobre conserto.",
+  "A conta tem duas partes, e cada uma tem sua página. Primeiro se ordenam as causas do maior peso para o menor. Depois se compara o custo de deixar como está com o custo de consertar. A primeira diz onde está o peso; a segunda diz se vale a pena mexer nele.",
+  "O tamanho não decide sozinho. Ele diz quanto a dor pesa, e o conserto ainda pode ser caro demais. Por isso a frase do problema deve trazer o número ao lado da descrição. Sem ele, a frase não serve de critério para escolher entre um incômodo raro e uma perda diária."
+ ],
+ "exemplo": {
+  "cena": "Uma loja online tem dois defeitos. O erro de tela é o mais comentado no time. A falha no pagamento aparece menos, e alguém propõe deixá-la para depois.",
+  "passos": [
+   "A falha no pagamento gera 8 reclamações por mês. Cada uma vira um pedido cancelado de R$ 150.",
+   "Oito pedidos de R$ 150 dão R$ 1.200 de venda perdida em cada mês sem conserto.",
+   "O erro de tela confunde um cliente uma vez por ano. Cada caso custa R$ 40 de atendimento.",
+   "Escrito lado a lado, o pagamento perde R$ 1.200 por mês e a tela custa R$ 40 por ano."
+  ]
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "Um problema sem tamanho disputa o orçamento com o que mais chama atenção. Um erro raro e barulhento pode parecer mais urgente que uma perda pequena que se repete todo dia. Sem medir, o time gasta onde a atenção foi, e não onde está o prejuízo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o tamanho se escreve",
+   "nota": "Números inventados para o exemplo: 8 por mês, R$ 150 e R$ 40.",
+   "passos": [
+    [
+     "dado",
+     "Reclamações",
+     "chegam pelo suporte"
+    ],
+    [
+     "passo",
+     "Contar por mês",
+     "a mesma queixa, do mesmo jeito"
+    ],
+    [
+     "passo",
+     "Multiplicar pelo custo",
+     "o que cada caso faz perder"
+    ],
+    [
+     "decisao",
+     "Compensa consertar?",
+     "compara com o preço do conserto"
+    ],
+    [
+     "fim",
+     "Tamanho escrito",
+     "quantas vezes e quanto custa"
+    ]
+   ],
+   "volta": "Se o número mudar, a decisão pode mudar junto."
+  }
+ ],
+ "partes": {
+  "dec-pareto": "Diz quais causas pesam mais no total, para o tamanho não depender do que mais incomoda.",
+  "dec-inacao": "Põe o custo de deixar como está ao lado do preço do conserto, para decidir se vale a pena."
+ },
+ "erros": [
+  "Ouvir a reclamação mais forte e tomar o barulho por tamanho.",
+  "Contar quantas vezes acontece e esquecer quanto custa cada vez.",
+  "Achar que um problema raro não merece número: ele também entra na conta."
+ ],
+ "comecar": "Escolha o problema da semana e conte quantas vezes ele aconteceu no último mês. Ao lado, escreva o custo de cada caso. Se não der para contar, escreva essa lacuna: ela é o próximo passo, não uma desculpa para seguir sem número.",
+ "desafio": {
+  "pergunta": "Se o erro de tela passar a acontecer quatro vezes por mês, com o mesmo custo de R$ 40, ele pesa mais que a perda de venda?",
+  "resposta": "Não. Quatro casos de R$ 40 dão R$ 160 por mês, contra R$ 1.200 da perda de venda. Para empatar, cada caso teria que custar R$ 300. O número decide, não a frequência."
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "dec-ishi",
+ "nome": "Diagrama de causa e efeito",
+ "pai": "dec-causa",
+ "ordem": 2,
+ "lugar": "É uma técnica que abre várias famílias de causa de uma vez.",
+ "patente": 5,
+ "motivo": "Evita que a primeira explicação plausível encerre a procura.",
+ "padrao": true,
+ "frase": "Diagrama de causa e efeito, ou de Ishikawa, põe o problema na ponta e famílias de causa em espinhas, para procurar em várias frentes.",
+ "explicacao": [
+  "O problema vai na cabeça do diagrama, e cada espinha é uma família de causas possíveis. Em vez de seguir um fio só, o time anota em cada espinha o que pode ter contribuído, sem julgar ainda.",
+  "Num reembolso que demora demais, uma espinha é o processo: a aprovação passa por três pessoas e não tem prazo para responder. Outra é as pessoas: a equipe de apoio não foi treinada no sistema. A terceira é a ferramenta: o cliente não vê o andamento e pergunta de novo.",
+  "Depois de listar, o time testa cada item com um dado real. O diagrama mostra onde procurar, não a resposta. Ele junta causas que uma cadeia de porquês deixaria de fora, porque cada espinha pode ter mais de uma causa."
+ ],
+ "exemplo": "Reembolsos de uma loja online demoram semanas. O time abriu o diagrama com esse efeito na cabeça.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três espinhas de um reembolso lento",
+   "colunas": [
+    [
+     "Processo",
+     [
+      "aprovação passa por três pessoas",
+      "sem prazo para responder"
+     ]
+    ],
+    [
+     "Pessoas",
+     [
+      "equipe de apoio sem treino no sistema"
+     ]
+    ],
+    [
+     "Ferramenta",
+     [
+      "cliente não vê o andamento"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever só a causa que parece mais provável e esquecer as outras espinhas.",
+  "Confundir a lista de palpites com uma causa provada."
+ ],
+ "desafio": {
+  "pergunta": "O time treinou a equipe de apoio, e o tempo do reembolso não caiu. Qual espinha testar em seguida, e por quê?",
+  "resposta": "A do processo é a candidata mais forte, porque são três aprovações sem prazo. Antes de mudar, meça quanto o pedido espera em cada uma."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

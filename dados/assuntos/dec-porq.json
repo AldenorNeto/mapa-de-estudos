@@ -1,0 +1,63 @@
+{
+ "id": "dec-porq",
+ "nome": "Cinco porquês",
+ "pai": "dec-causa",
+ "ordem": 1,
+ "lugar": "É uma técnica de busca de causa raiz.",
+ "patente": 6,
+ "motivo": "Rende rápido e erra quando as respostas não têm prova, inclusive quando um modelo as sugere.",
+ "padrao": true,
+ "frase": "Cinco porquês é perguntar por quê, de novo, sobre cada resposta, até chegar a algo que o time pode mudar.",
+ "explicacao": [
+  "O pedido 1042 segue como não pago, mesmo com o dinheiro recebido. A primeira resposta é que o sistema não recebeu a confirmação do banco. Essa resposta sozinha não conserta nada, então se pergunta de novo.",
+  "Por que não recebeu? O programa que lê o arquivo de retorno parou numa linha com um campo a mais. Por que parou nela? Porque foi escrito para parar em qualquer linha fora do padrão, e ninguém decidiu isso.",
+  "Por que ninguém percebeu? Não existe alerta quando o programa falha. Aqui o time pode mudar algo: tratar a linha fora do padrão e criar o alerta. Quem parasse na linha estranha corrigiria só aquela linha."
+ ],
+ "exemplo": "Pedido 1042 de uma loja de camisetas, pago e marcado como não pago.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da pergunta à causa que o time muda",
+   "passos": [
+    [
+     "dado",
+     "Pedido 1042",
+     "segue como não pago"
+    ],
+    [
+     "passo",
+     "Sem confirmação",
+     "o arquivo de retorno não foi lido"
+    ],
+    [
+     "passo",
+     "Leitor parou",
+     "parou numa linha fora do padrão"
+    ],
+    [
+     "passo",
+     "Ninguém viu",
+     "não há alerta de falha"
+    ],
+    [
+     "fim",
+     "Causa a mudar",
+     "tratar a linha e criar o alerta"
+    ]
+   ],
+   "volta": "Cada passo responde ao anterior com um por quê."
+  }
+ ],
+ "erros": [
+  "Parar no primeiro porquê que aponta uma pessoa.",
+  "Aceitar uma resposta sem um registro que a prove."
+ ],
+ "desafio": {
+  "pergunta": "O leitor passou a pular as linhas fora do padrão sem avisar. O pedido 1042 libera, e o time dá o caso por encerrado. Você concorda?",
+  "resposta": "Não. O pedido liberou, mas linhas puladas em silêncio escondem outras falhas. Falta o alerta, para o time saber quantas linhas foram puladas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

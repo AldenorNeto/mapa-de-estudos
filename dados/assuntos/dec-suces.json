@@ -1,0 +1,58 @@
+{
+ "id": "dec-suces",
+ "nome": "Critério de sucesso",
+ "pai": "dec-prob",
+ "ordem": 8,
+ "lugar": "É a parte que diz como saber que o problema sumiu.",
+ "patente": 8,
+ "motivo": "Sem critério combinado antes, qualquer resultado entregue parece ter resolvido.",
+ "padrao": true,
+ "frase": "Critério de sucesso é a condição escrita antes da solução que diz o que, ao ser observado, prova que o problema acabou.",
+ "explicacao": [
+  "Sem essa condição, cada entrega se defende sozinha. Quem construiu mostra o que fez, e ninguém consegue dizer se a dor sumiu.",
+  "O critério tem três partes: o sinal que se vê, o valor que separa sucesso de fracasso e o prazo para conferir.",
+  "Ele não é o teste de aceitação, que confere se o construído funciona, nem a medida de resultado, que acompanha o uso depois do lançamento. Vem antes dos dois e diz qual mudança conta como resolvido."
+ ],
+ "exemplo": "Uma loja de bicicletas recebe muitas reclamações de bicicletas paradas esperando peça. Antes de mudar qualquer coisa, o dono escreve: o problema acaba quando 9 de cada 10 consertos ficam prontos em até 2 dias, e as reclamações caem para 4 por mês ou menos, medidas por três meses. Os números são inventados.",
+ "erros": [
+  "Escrever o critério depois de ver o resultado, para ele caber no que saiu.",
+  "Escolher um sinal fácil de medir que não tem relação com a dor."
+ ],
+ "desafio": {
+  "pergunta": "A loja passa a emprestar uma bicicleta durante o conserto, que demora o mesmo. As reclamações caem para 3 por mês. O critério está cumprido?",
+  "resposta": "Ainda não. O critério mede o prazo do conserto, e esse prazo continua sem ser cumprido. A reclamação caiu por causa do empréstimo, o que esconde o problema que o critério queria medir."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o critério decide o fim do problema",
+   "passos": [
+    [
+     "dado",
+     "Critério escrito",
+     "antes da solução"
+    ],
+    [
+     "passo",
+     "Solução entregue",
+     "sem mudar o critério"
+    ],
+    [
+     "decisao",
+     "Sinal atingido?",
+     "confere no prazo combinado"
+    ],
+    [
+     "fim",
+     "Problema encerrado",
+     "com o sinal visto"
+    ]
+   ],
+   "volta": "Se o sinal não foi atingido, volta à definição, não ao conserto."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

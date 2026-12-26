@@ -1,0 +1,78 @@
+{
+ "id": "dec-enun",
+ "nome": "Enunciado do problema",
+ "pai": "dec-prob",
+ "ordem": 7,
+ "lugar": "É o que a definição entrega: o problema escrito.",
+ "patente": 8,
+ "motivo": "É o texto que o agente de código recebe, e o que estiver errado nele vira código errado.",
+ "padrao": true,
+ "frase": "Enunciado do problema é o texto que descreve o problema por inteiro, pronto para quem vai resolvê-lo, seja uma pessoa ou um agente de código.",
+ "problema": "Clientes perdem o carrinho quando atualizam a página e desistem da compra. Sem um enunciado claro, o time mexe no código sem saber o que está errado, o que precisa continuar igual e como saber que deu certo.",
+ "exemplo": {
+  "cena": "Uma loja online recebe a reclamação do carrinho que some. Antes de qualquer conserto, a equipe escreve o enunciado, passo a passo.",
+  "passos": [
+   "A reclamação chega: o carrinho some ao atualizar a página.",
+   "A equipe reformula sem citar solução: o cliente precisa recarregar sem perder o que escolheu.",
+   "Ela levanta uma hipótese: a compra some porque fica só na memória da página.",
+   "Um teste confere a previsão: depois de pôr um item, não há carrinho salvo no navegador nem no servidor.",
+   "O enunciado final junta quem sofre, a prova, a causa, os limites e o que não entra."
+  ]
+ },
+ "explicacao": [
+  "A história mostrou que a mesma dor pode ser escrita de formas diferentes, e cada forma leva a um conserto diferente. Por isso o enunciado nasce depois da reformulação, que testa outras maneiras de dizer o problema, e da hipótese, que transforma a melhor delas numa aposta que pode cair.",
+  "O enunciado junta o que a definição do problema descobriu: quem é afetado, a evidência, a causa raiz, as restrições, o critério de sucesso e o escopo. Se uma dessas partes faltar, o texto deixa uma escolha aberta, e quem resolve decide sozinho.",
+  "Um bom enunciado diz o que está errado e não diz como consertar. A solução entra depois, quando a hipótese foi testada. Escrever a solução cedo demais fecha a porta das outras saídas que a reformulação ainda poderia abrir."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da reclamação ao enunciado",
+   "passos": [
+    [
+     "dado",
+     "Reclamação",
+     "o carrinho some ao atualizar"
+    ],
+    [
+     "passo",
+     "Reformulação",
+     "recarregar sem perder a compra"
+    ],
+    [
+     "passo",
+     "Hipótese",
+     "a compra fica só na memória"
+    ],
+    [
+     "decisao",
+     "A previsão bate?",
+     "nada salvo em lugar nenhum"
+    ],
+    [
+     "fim",
+     "Enunciado",
+     "com a causa que sobreviveu"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-reform": "Testa outras formas de dizer a mesma dor, antes de fixar uma.",
+  "dec-hipot": "Transforma a melhor forma numa aposta que um teste pode derrubar."
+ },
+ "erros": [
+  "Escrever a solução dentro do enunciado. Ele diz o que está errado, e a solução vem depois.",
+  "Deixar a causa de fora. Sem ela, o enunciado descreve o sintoma e o conserto vira remendo.",
+  "Usar palavras vagas como melhorar ou otimizar, sem dizer quanto e para quem."
+ ],
+ "comecar": "Escreva o enunciado em uma página, com a história real que motivou o trabalho. Depois, marque cada frase que não tem prova ao lado. Essas frases viram perguntas para a definição do problema.",
+ "desafio": {
+  "pergunta": "Se a hipótese cair no teste, o que do enunciado muda e o que continua valendo?",
+  "resposta": "A hipótese cai, e a causa precisa ser procurada de novo. O problema, quem é afetado e a evidência continuam valendo, e a informação nova entra na próxima hipótese."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

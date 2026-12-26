@@ -1,0 +1,52 @@
+{
+ "id": "dec-quem",
+ "nome": "Quem é afetado",
+ "pai": "dec-prob",
+ "ordem": 2,
+ "lugar": "É a parte da definição que diz de quem é a dor.",
+ "patente": 7,
+ "motivo": "Quem fica fora da conversa costuma aparecer só depois, pedindo para desfazer o que foi construído.",
+ "padrao": true,
+ "frase": "Quem é afetado é a lista de pessoas que sofrem o problema, usam a solução ou sentem o efeito dela, mesmo quando não estão na conversa.",
+ "explicacao": [
+  "Quem pede costuma ser quem sente a dor, mas quase nunca é o único. Quem não está na reunião, como o time que recebe o arquivo gerado, muda a rotina sem ter sido ouvido.",
+  "Para cada grupo, pergunte três coisas: quem sofre o problema, quem usa a solução e quem ganha trabalho novo com ela. Uma mesma pessoa pode aparecer nas três.",
+  "Quem fica fora precisa de voz antes de a construção começar. Se não houver como ouvi-lo, registre o grupo como risco."
+ ],
+ "exemplo": "Um gerente pede um painel para aprovar férias sem papel. Na reunião estão ele e o RH. Quem usa é o funcionário, que não está na reunião. Quem aprova são os gerentes de cada área. Quem recebe o arquivo do fim do mês é a equipe da folha, que não foi chamada e agora precisa conferir outro formato.",
+ "erros": [
+  "Listar só quem pediu e esquecer quem recebe o resultado.",
+  "Tratar quem não foi ouvido como quem concordou."
+ ],
+ "desafio": {
+  "pergunta": "A equipe agora quer um sistema que avisa a folha sozinho, sem o arquivo. A equipe da folha ainda precisa ser ouvida?",
+  "resposta": "Sim. Ela muda o trabalho diário, e a troca pode quebrar o que ela já conferia. Antes de construir, pergunte o que ela recebe hoje e o que deixará de receber."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quem está na reunião e quem não está",
+   "colunas": [
+    [
+     "Aparece na reunião",
+     [
+      "o gerente que pede",
+      "o RH"
+     ]
+    ],
+    [
+     "Fica fora",
+     [
+      "o funcionário que usa",
+      "os gerentes que aprovam",
+      "a folha, que recebe o arquivo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

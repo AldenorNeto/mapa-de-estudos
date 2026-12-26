@@ -1,0 +1,57 @@
+{
+ "id": "dec-observ",
+ "nome": "Observação do trabalho real",
+ "pai": "dec-evid",
+ "ordem": 1,
+ "lugar": "É um tipo de evidência: ver a tarefa sendo feita.",
+ "patente": 7,
+ "motivo": "O que a pessoa faz e o que ela conta diferem, e só quem olha percebe o atalho.",
+ "padrao": true,
+ "frase": "Observação do trabalho real é ver alguém fazer a tarefa, em vez de só ouvir como ela é feita.",
+ "explicacao": [
+  "Quem conta uma tarefa conta a versão que lembra e acha certa. Os atalhos que a pessoa já nem percebe, como digitar o mesmo número duas vezes, ficam de fora da conversa.",
+  "Por isso a observação fica quieta por um tempo inteiro de trabalho e anota cada troca de tela, cópia, espera e retrabalho. Só depois pergunta o porquê, sobre o que foi visto."
+ ],
+ "exemplo": "Numa loja de peças, uma atendente responde pedidos de troca pelo chat. Ao lado dela, a observação mostra que o número do pedido é digitado duas vezes, no chat e no sistema de estoque.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como fazer a observação",
+   "passos": [
+    [
+     "passo",
+     "Observar em silêncio",
+     "sem interromper o trabalho"
+    ],
+    [
+     "passo",
+     "Anotar cada gesto",
+     "trocas de tela, cópias e esperas"
+    ],
+    [
+     "passo",
+     "Perguntar o porquê",
+     "só depois, sobre o que foi visto"
+    ],
+    [
+     "fim",
+     "Evidência",
+     "o que se viu, não só o que foi dito"
+    ]
+   ],
+   "volta": "Se o dia foi atípico, refaça em outro dia antes de concluir."
+  }
+ ],
+ "erros": [
+  "Tomar o que a pessoa conta como o que ela de fato faz.",
+  "Observar só o dia bom, quando nada trava, e perder a parte que dói."
+ ],
+ "desafio": {
+  "pergunta": "A atendente diz que digitar duas vezes é rápido e nunca atrasou um cliente. Antes de decidir se isso é problema, o que a observação deve medir?",
+  "resposta": "Quanto tempo cada pedido leva nessa digitação e quantos pedidos passam por ela num dia. A frase da atendente não basta, porque a soma de minutos só aparece na conta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "dec-hipot",
+ "nome": "Hipótese do problema",
+ "pai": "dec-enun",
+ "ordem": 2,
+ "lugar": "É a forma de escrever o enunciado como algo que pode estar errado.",
+ "patente": 7,
+ "motivo": "Escrito como aposta testável, o erro aparece num teste pequeno e não depois da entrega.",
+ "padrao": true,
+ "frase": "Hipótese do problema é escrever o enunciado como uma aposta que pode estar errada, para testá-la antes de gastar o esforço todo.",
+ "explicacao": [
+  "Um enunciado que só descreve o sintoma deixa o conserto sem direção. Já uma hipótese aponta uma causa e diz o que se veria se ela fosse verdade. Na loja, a aposta é que o carrinho some porque fica só na memória da página.",
+  "A aposta tem que poder cair. Ver o carrinho sumir de novo não basta, porque isso só repete o sintoma. O teste olha o que a causa prevê: nada do carrinho salvo no navegador nem no servidor. Se houver registro salvo, a aposta caiu."
+ ],
+ "exemplo": "Hipótese: o carrinho some porque a compra fica só na memória da página. Teste: pôr um item e olhar o que foi salvo. Se não houver carrinho no navegador nem no servidor, a aposta se sustenta.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a hipótese é testada",
+   "passos": [
+    [
+     "dado",
+     "Hipótese",
+     "o carrinho fica só na memória"
+    ],
+    [
+     "passo",
+     "Previsão",
+     "nada salvo depois de pôr um item"
+    ],
+    [
+     "decisao",
+     "Há algo salvo?",
+     "olhar navegador e servidor"
+    ],
+    [
+     "fim",
+     "Nada salvo: de pé",
+     "se houver registro, ela caiu"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever a hipótese como certeza. Ela só ganha força depois de um teste que podia falhar.",
+  "Testar tudo de uma vez. Um teste pequeno deixa claro qual parte da aposta caiu."
+ ],
+ "desafio": {
+  "pergunta": "No teste, o servidor tem o carrinho salvo, mas ele some da tela ao recarregar. O que isso diz sobre a hipótese?",
+  "resposta": "Ela caiu: a compra não fica só na memória da página. A nova suspeita é que a página não lê de volta o que o servidor guardou, e isso pede outro teste."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

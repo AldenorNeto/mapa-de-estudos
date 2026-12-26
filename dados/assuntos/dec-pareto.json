@@ -1,0 +1,56 @@
+{
+ "id": "dec-pareto",
+ "nome": "Análise de Pareto",
+ "pai": "dec-tam",
+ "ordem": 1,
+ "lugar": "É um mecanismo para comparar o peso de cada motivo.",
+ "patente": 5,
+ "motivo": "Mostra quais poucos motivos concentram as ocorrências e onde o conserto rende.",
+ "padrao": true,
+ "frase": "Análise de Pareto é ordenar as causas de um problema da maior para a menor, para ver quais poucas respondem pela maior parte dele.",
+ "explicacao": [
+  "Cada ocorrência vai para o motivo que a causou, e os motivos são ordenados do maior para o menor. A lista mostra de uma vez quantos motivos formam a maior parte.",
+  "A regra 80 e 20 é um costume, não uma lei: poucas causas costumam responder pela maior parte dos efeitos, mas a proporção muda de caso para caso. Olhe a lista antes de escolher o que consertar.",
+  "A análise tem limite. Ela mostra o peso passado, não o custo de cada conserto. Um motivo pequeno e barato pode valer mais que um grande e caro."
+ ],
+ "exemplo": "Num time de suporte, 200 chamados no mês se dividem em cinco motivos: 92 de senha esquecida, 48 de boleto que não abre, 24 de erro no upload, 20 de dúvida sobre o plano e 16 de outros. Os dois primeiros somam 140, ou 70% dos chamados.",
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chamados por motivo, do maior para o menor",
+   "unidade": "chamados",
+   "max": 200,
+   "itens": [
+    [
+     "Senha esquecida",
+     92
+    ],
+    [
+     "Boleto não abre",
+     48
+    ],
+    [
+     "Erro no upload",
+     24
+    ],
+    [
+     "Dúvida sobre plano",
+     20
+    ],
+    [
+     "Outros",
+     16
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. Os dois primeiros somam 140 de 200, ou 70%."
+  }
+ ],
+ "desafio": {
+  "pergunta": "O time pode consertar o boleto, com 48 chamados, em três semanas, ou a senha, com 92, em um dia. Qual vem primeiro, e o que a análise não disse?",
+  "resposta": "A senha: tem mais chamados e fica pronta antes. A análise deu só o peso de cada motivo. O prazo de cada conserto veio de fora dela."
+ }
+}

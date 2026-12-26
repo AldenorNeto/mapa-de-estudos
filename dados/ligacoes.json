@@ -379,5 +379,11 @@
  {"de":"s-cookie","para":"s-sess","motivo":"A sessão viaja no cookie, e os atributos decidem quem consegue usá-lo."},
  {"de":"s-cors","para":"s-csrf","motivo":"CORS esconde a resposta, mas um pedido simples ainda age e pede defesa contra CSRF."},
  {"de":"s-reten","para":"s-gov","motivo":"A governança marca a retenção no catálogo, e o descarte precisa alcançar as cópias."},
- {"de":"l-batch","para":"n-serv","motivo":"O lote fechado espera o mais demorado terminar; no LLM, o lote se refaz a cada token."}
+ {"de":"l-batch","para":"n-serv","motivo":"O lote fechado espera o mais demorado terminar; no LLM, o lote se refaz a cada token."},
+{"de":"dec-suces","para":"g-aceite","motivo":"O critério de aceitação confere o que foi construído; o de sucesso confere se o problema sumiu."},
+{"de":"dec-suces","para":"dec-medir","motivo":"As métricas de produto continuam olhando o resultado depois do lançamento."},
+{"de":"dec-quem","para":"dec-afeta","motivo":"Quem é afetado por decisão automática tem também o direito de contestar."},
+{"de":"dec-observ","para":"dec-desc","motivo":"A entrevista ouve o relato que a observação confere."},
+{"de":"dec-hipot","para":"dec-exper","motivo":"O experimento é o teste barato que pode derrubar a hipótese."},
+{"de":"dec-enun","para":"g-spec","motivo":"A especificação para o agente parte do problema já escrito."}
 ]

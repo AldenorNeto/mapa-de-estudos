@@ -2,99 +2,60 @@
  "id": "dec-causa",
  "nome": "Causa raiz",
  "pai": "dec-prob",
- "ordem": 2,
+ "ordem": 5,
  "lugar": "Fica dentro de Definição do problema porque, num defeito, o problema que aparece é só o último efeito de outros.",
  "patente": 8,
  "motivo": "Consertar o sintoma parece resolver e deixa o defeito voltar, e é esse o conserto que um agente costuma propor primeiro.",
  "padrao": true,
  "frase": "Causa raiz é a condição que, se for mudada, impede que o mesmo problema volte, e não apenas apaga o sinal que ele deu.",
+ "problema": "Um defeito volta de tempos em tempos, e o time reinicia o servidor cada vez. O reinício é rápido, mas o defeito continua lá, e ninguém sabe o que o criou.",
+ "exemplo": {
+  "cena": "Um site de ingressos caiu com o disco cheio.",
+  "passos": [
+   "O time apagou arquivos e o site voltou. O sintoma sumiu, mas o que encheu o disco continuou lá.",
+   "Perguntando por quê: o registro detalhado ficou ligado depois de um teste, e nada apagava registros velhos.",
+   "Nenhum alerta avisava do espaço. Três condições juntas levaram ao disco cheio, e só apagar arquivos não as tocou."
+  ]
+ },
  "explicacao": [
   "O sintoma é o que se vê. Reiniciar ou apagar arquivos tira o sinal e deixa intacto o que o produziu, então ele volta.",
-  "Os cinco porquês são perguntar por quê sobre cada resposta. Cinco é costume, não regra: pare quando chegar a algo que o time pode mudar. Cada resposta precisa de prova, como um registro, senão vira palpite em cadeia.",
+  "Para achar a causa, o time pode usar três técnicas. Os cinco porquês seguem uma resposta por vez até algo que o time possa mudar. O diagrama de causa e efeito abre várias famílias de causa de uma vez. A árvore de falhas mostra quando duas condições precisam ocorrer juntas. Cada resposta precisa de prova, como um registro, senão vira palpite em cadeia.",
   "A limitação é que a corrente de porquês segue um fio só. Falhas reais costumam juntar várias causas contribuintes, condições que só juntas derrubam. Pergunte também o que deixou isso passar. Erro de alguém não encerra a busca: falta saber por que o sistema permitiu."
  ],
- "exemplo": "Um site de ingressos caiu com o disco cheio. O time apagou arquivos e voltou. Perguntando por quê: o registro detalhado ficou ligado depois de um teste, nada apagava registros velhos e nenhum alerta avisava do espaço.",
  "figuras": [
   {
    "tipo": "grafo",
    "titulo": "Três causas contribuintes, um sintoma",
    "nos": [
-    [
-     "log",
-     "passo",
-     "Log longo",
-     "Ficou ligado depois de um teste e escreve muito mais."
-    ],
-    [
-     "rot",
-     "passo",
-     "Sem rotação",
-     "Nada apagava os registros velhos."
-    ],
-    [
-     "ale",
-     "passo",
-     "Sem alerta",
-     "Ninguém soube que o espaço estava acabando."
-    ],
-    [
-     "disco",
-     "dado",
-     "Disco cheio",
-     "Onde as três se encontram."
-    ],
-    [
-     "fora",
-     "fim",
-     "Site fora do ar",
-     "O sintoma que todos viram."
-    ]
+    ["log", "passo", "Log longo", "Ficou ligado depois de um teste e escreve muito mais."],
+    ["rot", "passo", "Sem rotação", "Nada apagava os registros velhos."],
+    ["ale", "passo", "Sem alerta", "Ninguém soube que o espaço estava acabando."],
+    ["disco", "dado", "Disco cheio", "Onde as três se encontram."],
+    ["fora", "fim", "Site fora do ar", "O sintoma que todos viram."]
    ],
    "fileiras": [
-    [
-     "log",
-     "rot",
-     "ale"
-    ],
-    [
-     null,
-     "disco",
-     null
-    ],
-    [
-     null,
-     "fora",
-     null
-    ]
+    ["log", "rot", "ale"],
+    [null, "disco", null],
+    [null, "fora", null]
    ],
    "ligacoes": [
-    [
-     "log",
-     "disco",
-     "Enche o disco depressa."
-    ],
-    [
-     "rot",
-     "disco",
-     "Deixa tudo acumular."
-    ],
-    [
-     "ale",
-     "disco",
-     "Deixa o disco encher sem ninguém agir."
-    ],
-    [
-     "disco",
-     "fora",
-     "Sem espaço, o site para."
-    ]
+    ["log", "disco", "Enche o disco depressa."],
+    ["rot", "disco", "Deixa tudo acumular."],
+    ["ale", "disco", "Deixa o disco encher sem ninguém agir."],
+    ["disco", "fora", "Sem espaço, o site para."]
    ]
   }
  ],
+ "partes": {
+  "dec-porq": "Perguntar por quê em sequência até chegar a algo que o time pode mudar.",
+  "dec-ishi": "Espalha as possíveis causas em famílias, para que nenhuma frente fique de fora.",
+  "dec-fta": "Mostra quando duas condições precisam ocorrer juntas, para cortar uma delas."
+ },
  "erros": [
   "Parar no primeiro porquê que aponta uma pessoa.",
   "Aceitar a causa que o agente sugeriu sem um registro ou teste que a confirme."
  ],
+ "comecar": "Antes de propor qualquer conserto, escreva o sintoma e pergunte por quê até achar algo que o time pode mudar, com prova em cada resposta.",
  "desafio": {
   "pergunta": "No mesmo site, o agente propõe aumentar o disco e dar o caso por encerrado. Você aceita?",
   "resposta": "Como alívio imediato, pode. Como correção, não: o disco maior só demora mais a encher. Faltam desligar o registro detalhado, apagar registros velhos e criar o alerta de espaço."

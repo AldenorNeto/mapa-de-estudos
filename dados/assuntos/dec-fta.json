@@ -1,0 +1,106 @@
+{
+ "id": "dec-fta",
+ "nome": "Árvore de falhas",
+ "pai": "dec-causa",
+ "ordem": 3,
+ "lugar": "É uma técnica que liga uma falha às combinações de causas.",
+ "patente": 5,
+ "motivo": "Mostra quando duas condições precisam ocorrer juntas, coisa que uma cadeia de porquês esconde.",
+ "padrao": true,
+ "frase": "Árvore de falhas é um desenho que parte do evento ruim no topo e desce pelas combinações de causas que o tornam possível.",
+ "explicacao": [
+  "Cliente cobrado duas vezes é o evento que se quer evitar, e fica no topo. Logo abaixo, cada ramo diz o que precisa acontecer para o ramo de cima acontecer. Uma porta E exige que todos os ramos ligados a ela ocorram. Numa porta OU, basta um deles.",
+  "A segunda cobrança depende de duas coisas: o pedido sair duas vezes e a cobrança não ser conferida antes. Pedido enviado duas vezes tem dois caminhos, e basta um: o servidor repete sem resposta, ou o cliente clica de novo.",
+  "Uma cadeia de porquês segue um fio só e para no primeiro culpado. A árvore mostra que o evento depende de duas condições, e cortar uma delas, numa porta E, já impede o evento."
+ ],
+ "exemplo": "Num site de compras, a tela demora a responder e o cliente clica de novo. Nenhuma checagem impede a segunda cobrança.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Cobrança duplicada: porta E e porta OU",
+   "nos": [
+    [
+     "topo",
+     "fim",
+     "Cobrado duas vezes",
+     "O evento que se quer evitar."
+    ],
+    [
+     "pedido",
+     "passo",
+     "Pedido enviado duas vezes",
+     "Acontece por um de dois caminhos."
+    ],
+    [
+     "checa",
+     "passo",
+     "Não confere",
+     "Nada confere a cobrança antes de enviar."
+    ],
+    [
+     "demora",
+     "passo",
+     "Resposta demora",
+     "O servidor repete sem resposta."
+    ],
+    [
+     "clique",
+     "pessoa",
+     "Clique repetido",
+     "A tela parece travada e o cliente clica de novo."
+    ]
+   ],
+   "fileiras": [
+    [
+     null,
+     "topo",
+     null
+    ],
+    [
+     "pedido",
+     null,
+     "checa"
+    ],
+    [
+     "demora",
+     "clique",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pedido",
+     "topo",
+     "Porta E: precisa junto com a outra."
+    ],
+    [
+     "checa",
+     "topo",
+     "Porta E: precisa junto com a outra."
+    ],
+    [
+     "demora",
+     "pedido",
+     "Porta OU: basta um dos dois."
+    ],
+    [
+     "clique",
+     "pedido",
+     "Porta OU: basta um dos dois."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ler a árvore como lista, e não como combinação de condições.",
+  "Tratar a porta OU como se as duas condições precisassem acontecer."
+ ],
+ "desafio": {
+  "pergunta": "Só o clique repetido é bloqueado, porque o botão passa a travar. O evento de topo some junto?",
+  "resposta": "Não. O servidor ainda repete sem resposta, e a checagem continua faltando. Para o evento sumir, basta cortar uma condição da porta E: conferir a cobrança antes de enviar."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

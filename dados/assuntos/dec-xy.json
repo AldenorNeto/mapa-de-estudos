@@ -1,0 +1,64 @@
+{
+ "id": "dec-xy",
+ "nome": "Problema XY",
+ "pai": "dec-pedido",
+ "ordem": 1,
+ "lugar": "É o caso de solução pedida em que a pessoa pede ajuda para a tentativa que ela mesma escolheu.",
+ "patente": 6,
+ "motivo": "Perguntar a um modelo sobre a solução tentada rende uma boa resposta para a pergunta errada.",
+ "padrao": true,
+ "frase": "Problema XY é pedir ajuda com a solução que você tentou, e não com o problema que tem.",
+ "explicacao": [
+  "A pessoa pensa num caminho, tenta, trava e pergunta sobre o caminho. A pergunta fica precisa e a resposta pode até funcionar, mas responde a outra coisa. O problema original continua lá.",
+  "Antes de responder a pergunta, pergunte qual era a meta. Se a meta for outra, a solução pedida pode ser a errada, mesmo que esteja bem escrita."
+ ],
+ "exemplo": "Rafael precisa somar vendas por mês. Ele pede ajuda para converter a coluna de valores em número, porque ela tem vírgula e ponto misturados.",
+ "erros": [
+  "Responder à conversão sem perguntar qual relatório ele precisa no fim.",
+  "Achar que a pergunta já veio certa porque tem detalhes técnicos."
+ ],
+ "desafio": {
+  "pergunta": "Agora Rafael descobre que a vírgula só aparece nas linhas de uma filial. Ainda vale converter a coluna no relatório?",
+  "resposta": "Não. O problema está na exportação daquela filial. Converter no relatório esconde a falha e deixa o erro voltar no mês seguinte."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da pergunta ao problema",
+   "passos": [
+    [
+     "dado",
+     "Pergunta feita",
+     "converter a coluna em número"
+    ],
+    [
+     "passo",
+     "Perguntar a meta",
+     "somar as vendas por mês"
+    ],
+    [
+     "passo",
+     "Olhar a origem",
+     "de onde vêm os valores"
+    ],
+    [
+     "fim",
+     "Escolher o conserto",
+     "na origem ou na conversão"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
+  "marca": "420b06d7f3",
+  "fontes": [
+   "http://xyproblem.info/"
+  ]
+ }
+}

@@ -8,16 +8,58 @@
  "motivo": "O pedido quase sempre chega já como tela ou botão, e um agente de código constrói exatamente isso, mesmo que não resolva nada.",
  "padrao": true,
  "frase": "Problema ou solução pedida é separar o que a pessoa mandou fazer daquilo que ela precisa que deixe de acontecer.",
+ "problema": "Uma escola recebe um pedido de botão para reenviar boletos, porque pais dizem que não receberam. O pedido parece simples, e quem faz o sistema começa a construir o botão. Quando o botão fica pronto, os pais continuam sem o boleto.",
+ "exemplo": {
+  "cena": "A secretaria de uma escola pede um botão para reenviar o boleto. O motivo: pais dizem que não receberam.",
+  "passos": [
+   "A secretaria pede o botão. O motivo é que os pais dizem que não receberam o boleto.",
+   "Antes de construir, alguém olha os cadastros e vê endereços de e-mail errados.",
+   "O botão mandaria o boleto de novo para o mesmo endereço errado.",
+   "Corrigir o cadastro resolve a dor. O botão, não."
+  ]
+ },
  "explicacao": [
-  "Quem pede já pensou num conserto e conta só o conserto. A dor que levou até ele fica de fora, junto com as outras saídas possíveis.",
-  "Para chegar à necessidade, pergunte o que aconteceu da última vez, o que a pessoa faria com o que pediu e como saberia que deu certo. Depois teste o pedido: se ele for entregue perfeito, a dor some?",
-  "Se o que foi pedido atende a necessidade e é o mais barato, faça como pediram."
+  "Na escola, o pedido era um botão e a necessidade era o boleto chegar aos pais. Quem pede já pensou num conserto e conta só o conserto. A dor que levou até ele fica de fora, junto com as outras saídas possíveis.",
+  "Para chegar à necessidade, pergunte o que aconteceu da última vez, o que a pessoa faria com o que pediu e como saberia que deu certo. Depois teste o pedido: se ele for entregue perfeito, a dor some? Na escola, o botão perfeito ainda reenviaria para o endereço errado, então a dor continuava.",
+  "Se o que foi pedido atende a necessidade e é o mais barato, faça como pediram. Se não atende, leve o fato à conversa, não a opinião sobre a solução."
  ],
- "exemplo": "A secretaria de uma escola pede um botão para reenviar o boleto. O motivo: pais dizem que não receberam. Ao olhar, os endereços de e-mail deles estavam errados. O botão mandaria o boleto de novo para o mesmo endereço errado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do pedido ao que resolve",
+   "passos": [
+    [
+     "passo",
+     "Pedido: botão de reenvio",
+     "a secretaria pede"
+    ],
+    [
+     "dado",
+     "Cadastro dos pais",
+     "endereços de e-mail errados"
+    ],
+    [
+     "decisao",
+     "O botão resolve?",
+     "não: repetiria o erro"
+    ],
+    [
+     "fim",
+     "Corrigir o cadastro",
+     "o boleto chega aos pais"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-xy": "Mostra o caso em que a solução tentada é o caminho errado, e a pergunta passa a ser outra.",
+  "dec-jtbd": "Mostra como achar, a partir do pedido, outra saída que cumpra a mesma tarefa."
+ },
  "erros": [
   "Perguntar por que a pessoa quer o botão em tom de cobrança, e receber defesa em vez de fatos.",
   "Passar o pedido direto ao agente, que não vai perguntar o que você não perguntou."
  ],
+ "comecar": "Antes de aceitar o pedido, pergunte o que aconteceu da última vez e como a pessoa saberia que deu certo. Escreva a necessidade numa frase e só então compare com o pedido.",
  "desafio": {
   "pergunta": "Na mesma escola, os e-mails estão certos, os boletos chegam, e os pais só perdem a mensagem e pedem outra. O botão vale a pena?",
   "resposta": "Vale. Agora a necessidade é ter o boleto de novo em mãos, e o botão atende. Ainda dá para comparar com deixar o próprio pai baixar o boleto, sem passar pela secretaria."

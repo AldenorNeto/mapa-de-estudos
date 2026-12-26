@@ -10,18 +10,19 @@
  "frase": "Definição do problema é descobrir o que está errado, por que acontece e o que limita o conserto, antes de começar a resolver.",
  "problema": "Uma transportadora encomenda um robô de conversa porque o telefone não para. O time constrói em um mês. O telefone continua tocando, porque o robô repete ao cliente a mesma informação atrasada que o fazia ligar.",
  "explicacao": [
-  "A história separou três coisas que chegam misturadas. O pedido era o robô. A necessidade era saber onde está a encomenda. Sem essa distinção, o time entregaria o que foi pedido e a ligação continuaria.",
-  "Achada a necessidade, falta saber por que ela não é atendida. A resposta estava numa cópia noturna, não no atendimento. Só então os limites reduzem as saídas: o sistema antigo fica, e a troca dele não cabe aqui.",
-  "O resultado é uma frase com quem sofre, o que acontece e por quê. Ela também diz como conferir: as ligações sobre encomenda devem cair. Se não caírem, o problema era outro, ou maior, e a frase precisa mudar. Para essa conferência valer, anote o número antes de mexer. Um dia só engana, e mais vendas trazem mais ligações. Acompanhe por algumas semanas as ligações sobre encomenda para cada 100 encomendas. Se o número cai pouco, sobrou um motivo que a frase não contava.",
-  "Nem tudo pede essa investigação. Um texto errado numa tela se corrige direto. O cuidado cresce com o custo do que se vai construir."
+  "O pedido era o robô. A necessidade era saber onde está a encomenda. Separar os dois, e dizer quem é afetado, evita entregar o que foi pedido enquanto a ligação continua.",
+  "Depois vem a prova. Ouvir ligações e ler registros mostra se a dor acontece mesmo, e contar mostra o tamanho dela. Aqui são 36 ligações em 60, o que pede comparar com o custo do conserto.",
+  "Só então se procura a causa, que estava numa cópia noturna, e se anotam as restrições. O sistema antigo fica, e a troca dele não cabe neste trabalho.",
+  "Tudo vira um enunciado, com um critério de sucesso e um escopo. Meça as ligações sobre encomenda para cada 100 encomendas, antes e depois, por algumas semanas. Um texto errado numa tela dispensa isso: o cuidado cresce com o custo do que se vai construir."
  ],
  "exemplo": {
   "cena": "A mesma transportadora, antes de construir. O pedido é um robô de conversa, e a equipe de atendimento recebe 60 ligações por dia.",
   "passos": [
-   "Alguém ouve as ligações de um dia: 36 das 60 perguntam onde está a encomenda. A necessidade é o cliente saber isso sem ligar.",
+   "Alguém ouve as ligações e fala com o atendimento: 36 das 60 perguntam onde está a encomenda. Quem sofre é o cliente, e também quem atende.",
    "A página de rastreio já existe, mas mostra dados de ontem. Por quê? A cópia do sistema do depósito roda só uma vez por noite.",
-   "O sistema do depósito é antigo e só gera arquivo, sem avisar mudanças. Isso é fixo. Já o robô de conversa é preferência do gerente.",
-   "O time escreve: clientes ligam porque o rastreio atrasa até um dia. A primeira tentativa é gerar o arquivo a cada 15 minutos."
+   "O sistema do depósito é antigo e só gera arquivo. Isso é fixo. Já o robô de conversa é preferência do gerente.",
+   "O time escreve: clientes ligam porque o rastreio atrasa até um dia. Deve cair o número de ligações sobre encomenda.",
+   "Fica fora, por ora, trocar o sistema do depósito e fazer o robô. A primeira tentativa é gerar o arquivo a cada 15 minutos."
   ]
  },
  "figuras": [
@@ -36,17 +37,17 @@
     ],
     [
      "passo",
-     "Achar a necessidade",
-     "saber onde está a encomenda"
+     "Necessidade e prova",
+     "36 de 60 querem a encomenda"
     ],
     [
      "passo",
-     "Buscar a causa",
+     "Causa",
      "a cópia roda uma vez por noite"
     ],
     [
      "passo",
-     "Separar os limites",
+     "Limites",
      "o sistema do depósito fica"
     ],
     [
@@ -56,12 +57,61 @@
     ]
    ],
    "volta": "Se as ligações não caírem, o problema escrito estava errado ou incompleto."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Por que o cliente liga, em um dia",
+   "unidade": "ligações",
+   "max": 60,
+   "itens": [
+    [
+     "Onde está a encomenda",
+     36
+    ],
+    [
+     "Troca ou devolução",
+     14
+    ],
+    [
+     "Outros",
+     10
+    ]
+   ],
+   "nota": "Números inventados para o exemplo. As três barras somam as 60 ligações do dia."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O pedido e o problema escrito",
+   "colunas": [
+    [
+     "Pedido: um robô",
+     [
+      "já traz a solução",
+      "não diz quem sofre",
+      "não diz como conferir"
+     ]
+    ],
+    [
+     "Problema escrito",
+     [
+      "diz o que acontece e a quem",
+      "aponta a causa",
+      "diz o que deve cair"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {
   "dec-pedido": "é o que tira o time do robô pedido e o leva à dor que gerou o pedido",
+  "dec-quem": "é o que lembra o cliente que liga e quem atende o telefone",
+  "dec-evid": "é o que confirma nas ligações que a dor acontece mesmo",
+  "dec-tam": "é o que mostra quanto essa dor pesa antes de gastar com ela",
   "dec-causa": "é o que liga a ligação do cliente à cópia noturna que a provoca",
-  "dec-restr": "é o que diz quais saídas estão fora, antes de alguém gastar tempo nelas"
+  "dec-restr": "é o que diz quais saídas estão fora, antes de alguém gastar tempo nelas",
+  "dec-enun": "é o texto que junta o que se descobriu, pronto para quem vai resolver",
+  "dec-suces": "é o que diz antes da solução como saber que as ligações pararam",
+  "dec-escopo": "é o que impede o trabalho de virar a troca do sistema do depósito"
  },
  "erros": [
   "Começar a construir antes de escrever o problema em uma frase.",
@@ -78,9 +128,9 @@
   "issues": []
  },
  "conferido": {
-  "em": "2026-12-24",
-  "por": "Claude (Opus 5.6)",
-  "marca": "c211e19a3f",
+  "em": "2026-12-26",
+  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
+  "marca": "5a50a36eaa",
   "fontes": [
    "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works"
   ]

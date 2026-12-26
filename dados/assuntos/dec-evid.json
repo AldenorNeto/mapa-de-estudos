@@ -1,0 +1,96 @@
+{
+ "id": "dec-evid",
+ "nome": "Evidência do problema",
+ "pai": "dec-prob",
+ "ordem": 3,
+ "lugar": "É a parte que mostra que a dor acontece de fato, e não só no relato.",
+ "patente": 8,
+ "motivo": "Um agente constrói com a mesma confiança sobre um relato errado; só a evidência separa os dois.",
+ "padrao": true,
+ "frase": "Evidência do problema é a prova de que a dor acontece de fato, vista em registros e na tarefa, e não só no relato.",
+ "problema": "Uma loja de peças responde pedidos de troca pelo chat. Os clientes esperam minutos pela resposta sobre o estoque e reclamam, mas ninguém sabe se a espera vem do sistema, do atendente ou do próprio estoque.",
+ "exemplo": {
+  "cena": "O gerente da loja quer um robô que responda o estoque sozinho. Antes de encomendar algo, o time confere de onde vem a espera.",
+  "passos": [
+   "Os chamados do último mês mostram que a maior parte das trocas pergunta sobre pedido sem estoque.",
+   "Um dia ao lado da atendente mostra que o número do pedido é digitado duas vezes, no chat e no sistema de estoque.",
+   "O sistema de estoque é antigo e não conversa com o chat. Isso é fixo, e a loja não planeja trocá-lo.",
+   "As duas fontes apontam a checagem de pedido sem estoque. Se a digitação dupla é o que atrasa a resposta, falta medir o tempo por pedido."
+  ]
+ },
+ "explicacao": [
+  "A história mostrou duas fontes que se confirmam. Os chamados dizem onde a dor aparece e quanto pesa. A observação mostra o gesto, como a digitação repetida, que o registro não guarda.",
+  "A ordem importa. Primeiro vem o registro, que mostra a dor sem montar pesquisa nova. Depois vem a observação, que mostra o caso por dentro. Quem começa por um dia observado pode tomar um atalho raro por regra.",
+  "Evidência mostra que a dor acontece e como acontece. Por que ela acontece, e o que limita o conserto, é trabalho da causa e das restrições, que vêm depois.",
+  "Quando as fontes não batem, a dúvida volta para a frase do problema, que ainda está incompleta."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como reunir a evidência",
+   "passos": [
+    [
+     "dado",
+     "Chamados do mês",
+     "a dor aparece no registro"
+    ],
+    [
+     "passo",
+     "Ver um dia ao lado",
+     "o atalho aparece no gesto"
+    ],
+    [
+     "decisao",
+     "As duas fontes batem?",
+     "se não, observe outro dia"
+    ],
+    [
+     "fim",
+     "Dor com prova",
+     "a frase do problema é escrita"
+    ]
+   ],
+   "volta": "Se não baterem, a frase do problema está incompleta."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada fonte mostra",
+   "colunas": [
+    [
+     "Registros",
+     [
+      "mostra a dor e a frequência",
+      "não mostra o caso por dentro",
+      "reflete como foi anotado"
+     ]
+    ],
+    [
+     "Observação",
+     [
+      "mostra o gesto e o atalho",
+      "vale só para os dias vistos",
+      "pode pegar um dia atípico"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-observ": "é a fonte que mostra o atalho e o gargalo dentro do caso, o que o registro deixa de fora",
+  "dec-dados": "é a fonte que mostra o tamanho e a frequência da dor, sem montar pesquisa nova"
+ },
+ "erros": [
+  "Tomar a primeira fonte como prova completa e parar ali.",
+  "Confundir evidência com causa: ela mostra que a dor existe, não por que existe.",
+  "Contar duas vezes o mesmo caso, quando dois registros dizem a mesma coisa com nomes diferentes."
+ ],
+ "comecar": "Antes de pedir código, leia os registros que já existem e liste o que mais aparece. Depois passe um dia ao lado de quem faz a tarefa e anote o que vê. Se as duas fontes não baterem, escreva a dúvida antes de seguir.",
+ "desafio": {
+  "pergunta": "Na loja, a observação mostra a digitação dupla, mas os chamados quase nunca citam demora. Qual das duas fontes você usa para dizer que a demora é o problema?",
+  "resposta": "Nenhuma sozinha. Os chamados mostram do que o cliente pergunta, e a observação mostra a digitação, mas nenhuma mediu demora. Antes de chamar a demora de problema, meça o tempo de cada resposta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

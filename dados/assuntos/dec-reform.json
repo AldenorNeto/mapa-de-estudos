@@ -1,0 +1,51 @@
+{
+ "id": "dec-reform",
+ "nome": "Reformulação do problema",
+ "pai": "dec-enun",
+ "ordem": 1,
+ "lugar": "É um mecanismo para trocar o enunciado e enxergar outras saídas.",
+ "patente": 6,
+ "motivo": "A mesma dor escrita de outro jeito pode ter um conserto muito mais barato.",
+ "padrao": true,
+ "frase": "Reformulação do problema é escrever a mesma dor com outras palavras, para ver se aparece uma saída mais barata.",
+ "explicacao": [
+  "O enunciado costuma chegar com o conserto escondido nas palavras. Na loja, pedir para corrigir o carrinho leva direto a mexer no código que já existe. Outras formas de não perder a compra ficam sem ser pensadas.",
+  "Reformular é escrever o mesmo fato de outros jeitos, sem nomear a solução. Cada versão abre caminhos diferentes, como salvar no navegador, salvar no servidor ou evitar a recarga. Depois se compara o custo de cada um."
+ ],
+ "exemplo": "Uma loja perde pedidos porque o carrinho some quando o cliente atualiza a página. O time escreve: corrigir o carrinho. Reformulado: como o cliente pode recarregar sem perder o que escolheu? A segunda pergunta aceita mais de uma saída.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo problema, dois enunciados",
+   "colunas": [
+    [
+     "Corrigir o carrinho",
+     [
+      "aponta para o código atual",
+      "leva a uma saída só"
+     ]
+    ],
+    [
+     "Não perder a compra",
+     [
+      "salvar no navegador",
+      "salvar no servidor",
+      "evitar que a página recarregue"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que reformular é mudar a meta. A meta continua a mesma, muda só a forma de olhar.",
+  "Parar na primeira reformulação. Vale escrever três ou quatro e comparar o custo de cada uma."
+ ],
+ "desafio": {
+  "pergunta": "Se a reformulação do carrinho sugerir guardar a compra no navegador, o que ainda precisa ser verdade para que essa saída seja boa?",
+  "resposta": "O carrinho precisa continuar disponível quando o cliente troca de aparelho ou limpa o navegador. Se isso não importa para o negócio, a saída serve. Se importa, ela deixa de ser a mais barata."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
