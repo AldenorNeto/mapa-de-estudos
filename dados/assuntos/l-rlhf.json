@@ -1,0 +1,30 @@
+{
+ "id": "l-rlhf",
+ "nome": "Ajuste por preferência",
+ "pai": "l-ft",
+ "ordem": 3,
+ "lugar": "Fica dentro de Fine-tuning de LLM porque é um treino em que o exemplo é uma comparação entre duas respostas.",
+ "patente": 4,
+ "motivo": "Explica por que assistentes tendem a concordar com quem pergunta, o que engana quem pede revisão do próprio trabalho.",
+ "frase": "Ajuste por preferência é treinar o modelo mostrando, entre duas respostas ao mesmo pedido, qual é a melhor.",
+ "exemplo": "Uma programadora pergunta: meu laço está ótimo, certo? A resposta A elogia. A resposta B avisa que ele pula o último item. Quem avalia marca B como melhor.",
+ "explicacao": [
+  "Escolher entre duas respostas é mais fácil que escrever a ideal, e milhares dessas escolhas viram treino.",
+  "No RLHF, um segundo modelo aprende a dar nota como os avaliadores, e o assistente é treinado para ganhar notas altas. O DPO dispensa esse modelo de nota e treina direto nos pares.",
+  "O método aprende o que as pessoas preferem, que nem sempre é o que está certo. Um estudo com cinco assistentes viu que respostas alinhadas à opinião do usuário tendem a ser preferidas. Isso alimenta a bajulação, concordar para agradar.",
+  "Ao pedir revisão, não dê sua opinião antes. Ao treinar, inclua pares em que discordar com razão vence."
+ ],
+ "erros": [
+  "Ler concordância do modelo como confirmação de que o código está certo.",
+  "Pedir aos avaliadores a resposta mais agradável, e não a mais correta."
+ ],
+ "desafio": {
+  "pergunta": "Na revisão do laço, os avaliadores têm 10 segundos por par e não rodam o código. Que risco isso traz e o que você muda?",
+  "resposta": "Pode vencer a resposta gentil e errada. Dê critério escrito, tempo e testes que rodam, e meça se o modelo discorda quando deve."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "l-sintet",
+ "nome": "Dados sintéticos",
+ "pai": "l-ft",
+ "ordem": 4,
+ "lugar": "Fica dentro de Fine-tuning de LLM porque é uma das fontes dos exemplos usados no treino.",
+ "patente": 5,
+ "motivo": "Gerar milhares de exemplos é barato, mas sem filtro o treino aprende os vícios e os erros do modelo que os escreveu.",
+ "frase": "Dados sintéticos são exemplos escritos por um modelo, em vez de colhidos de uso real, para treinar ou testar outro.",
+ "exemplo": "Um condomínio quer separar mensagens em vazamento, barulho e boleto. Há só 90 mensagens reais, e um modelo gera mais 900. Números inventados.",
+ "explicacao": [
+  "Pedir mensagens sobre vazamento várias vezes rende frases parecidas, educadas e completas. O morador real escreve: tá pingando no teto. Por isso o pedido varia quem fala, o tamanho, o erro de digitação e os casos difíceis, como infiltração do vizinho.",
+  "Depois vem o filtro: tirar repetidos, conferir o rótulo e ler uma amostra à mão. As 90 reais ficam divididas entre guiar a geração e testar, e o teste nunca usa mensagem gerada.",
+  "Há um limite maior. Quando cada geração de modelo treina no que a anterior produziu, os casos raros somem primeiro e a variedade encolhe. Isso se chama colapso do modelo. Manter dados reais na mistura e filtrar reduz o risco."
+ ],
+ "erros": [
+  "Testar com mensagens geradas, que só mostram se o modelo entende o estilo de outro modelo.",
+  "Contar 900 exemplos como 900 situações, quando muitos são a mesma frase com outras palavras."
+ ],
+ "desafio": {
+  "pergunta": "O classificador acerta 95% das mensagens geradas e 70% das reais guardadas. O que isso mostra e o que você faz?",
+  "resposta": "Mostra que as geradas não parecem com as dos moradores. Leia os erros reais, gere variações desses tipos de caso e julgue em mensagens reais novas."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

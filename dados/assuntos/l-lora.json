@@ -1,0 +1,46 @@
+{
+ "id": "l-lora",
+ "nome": "LoRA",
+ "pai": "l-ft",
+ "ordem": 2,
+ "lugar": "Fica dentro de Fine-tuning de LLM porque é um jeito de fazer esse treino mexendo em uma fração pequena dos pesos.",
+ "patente": 4,
+ "motivo": "Faz o treino caber em uma placa menor e permite guardar um ajuste por tarefa sem duplicar o modelo inteiro.",
+ "frase": "LoRA é treinar duas matrizes pequenas ao lado de matrizes escolhidas do modelo, deixando os pesos originais congelados.",
+ "exemplo": "Uma escola usa o mesmo modelo base para corrigir redação e para tirar dúvidas de matemática, cada tarefa com o seu adaptador, que é o par de matrizes treinado.",
+ "explicacao": [
+  "Os pesos são os números que o modelo aprendeu, em matrizes. LoRA os congela e aprende só a diferença, escrita como o produto de duas matrizes estreitas.",
+  "Em uma matriz de 4096 por 4096 são 16.777.216 números. Com posto 8, que é a largura das matrizes extras, treinam-se duas de 4096 por 8: 65.536 números, 256 vezes menos.",
+  "A escola guarda um modelo e dois arquivos pequenos. Se for somado aos pesos antes de servir, o adaptador não atrasa a resposta, mas o modelo somado atende só aquela tarefa.",
+  "O limite é o posto: pequeno demais, não representa mudanças grandes. E o adaptador só funciona sobre o modelo base em que foi treinado."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que é treinado e o que fica parado",
+   "camadas": [
+    [
+     "Adaptador de redação ou de matemática",
+     "treinado, 65.536 números por matriz no exemplo"
+    ],
+    [
+     "Modelo base",
+     "congelado, 16.777.216 números por matriz no exemplo"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Manter o adaptador antigo depois de trocar o modelo base.",
+  "Achar que LoRA ensina fatos com mais segurança: os limites do fine-tuning continuam valendo."
+ ],
+ "desafio": {
+  "pergunta": "O provedor do modelo base da escola lança uma versão nova. Os dois adaptadores podem ser copiados para ela?",
+  "resposta": "Não. Cada um é uma diferença sobre os pesos antigos. Treine de novo com os mesmos exemplos e compare nos testes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

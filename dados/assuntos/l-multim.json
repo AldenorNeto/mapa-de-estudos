@@ -1,0 +1,113 @@
+{
+ "id": "l-multim",
+ "nome": "Modelos multimodais",
+ "pai": "llm",
+ "ordem": 11,
+ "lugar": "Fica dentro de Sistemas com LLM porque amplia o que entra no modelo: além de texto, imagem e áudio.",
+ "patente": 5,
+ "motivo": "Permite resolver pedidos que chegam como foto ou fala, desde que alguém saiba onde essa leitura falha.",
+ "frase": "Modelo multimodal é o que recebe mais de um tipo de entrada, como texto, imagem e áudio, e relaciona uma com a outra.",
+ "problema": "Um morador manda a um serviço de reparos a foto de um cano e um áudio dizendo que pinga só quando a máquina de lavar funciona. O sistema lê apenas o texto digitado, que está vazio.",
+ "exemplo": {
+  "cena": "O serviço de reparos usa um modelo que aceita foto e áudio. O pedido chega às 22h. A história é inventada.",
+  "passos": [
+   "O morador envia a foto do cano sob a pia e grava o áudio sobre a máquina de lavar.",
+   "O modelo junta os dois e sugere vazamento na saída da máquina, pedindo uma foto mais próxima.",
+   "Na segunda foto aparece a etiqueta do registro, e o modelo lê um número errado porque a imagem está tremida.",
+   "O sistema confere o número no cadastro, não acha e pede que o morador o digite.",
+   "Um encanador recebe o resumo com as fotos originais e decide o reparo."
+  ]
+ },
+ "explicacao": [
+  "Cada tipo de entrada é convertido em uma sequência de números que o modelo processa junto com o texto. A imagem costuma ser cortada em blocos. Em um grande provedor, cada bloco de 28 por 28 pixels vira um token.",
+  "Assim, imagem custa e ocupa janela: 1.000 por 1.000 pixels divididos por 28 e arredondados para cima dão 36 vezes 36, ou 1.296 tokens. Reduzir a foto economiza, mas pode apagar a etiqueta pequena.",
+  "O modelo relaciona o que vê com o que ouve, e isso é o ganho sobre tratar cada arquivo separado. O limite é que ele pode descrever com segurança o que não está legível, além de errar contagem e posição.",
+  "Por isso o que dispara ação ou dinheiro precisa de conferência fora do modelo, e o arquivo original deve seguir junto. Foto e voz também são dado pessoal: guarde o mínimo."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O pedido de reparo",
+   "nos": [
+    [
+     "morador",
+     "pessoa",
+     "Morador",
+     "Envia fotos e áudio."
+    ],
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Relaciona imagem e fala."
+    ],
+    [
+     "cadastro",
+     "dado",
+     "Cadastro",
+     "Guarda os números de etiqueta válidos."
+    ],
+    [
+     "encanador",
+     "pessoa",
+     "Encanador",
+     "Decide o reparo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "morador"
+    ],
+    [
+     "modelo",
+     "cadastro"
+    ],
+    [
+     "encanador"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "morador",
+     "modelo",
+     "Fotos do cano e áudio sobre a máquina."
+    ],
+    [
+     "cadastro",
+     "modelo",
+     "Diz que o número lido não existe.",
+     "dado"
+    ],
+    [
+     "modelo",
+     "morador",
+     "Pede o número digitado."
+    ],
+    [
+     "modelo",
+     "encanador",
+     "Resumo e fotos originais."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-docs": "tira campos de fotos e PDFs e confere os valores com regras",
+  "l-voz": "conduz a conversa falada, com pouco atraso e direito a interromper"
+ },
+ "erros": [
+  "Confiar em número lido de foto ruim sem conferir.",
+  "Mandar toda imagem no tamanho máximo, pagando por detalhe que a tarefa não usa.",
+  "Guardar fotos e áudios sem necessidade nem prazo para apagar."
+ ],
+ "comecar": "Junte 30 fotos e áudios reais, inclusive os ruins, anote a resposta certa e veja em quais condições o modelo erra.",
+ "desafio": {
+  "pergunta": "Para economizar, o serviço reduz as fotos para um quarto da largura e da altura. A etiqueta do registro some. O que fazer?",
+  "resposta": "Reduza só a foto geral. Para a etiqueta, peça uma foto próxima ou recorte a região na resolução original, e continue conferindo o número no cadastro."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

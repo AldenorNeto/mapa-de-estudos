@@ -1,0 +1,61 @@
+{
+ "id": "l-qualt",
+ "nome": "Prompt, RAG ou fine-tuning",
+ "pai": "l-ft",
+ "ordem": 1,
+ "lugar": "Fica dentro de Fine-tuning de LLM porque é a pergunta que vem antes dele: se outra mudança resolve, não há o que treinar.",
+ "patente": 7,
+ "motivo": "Escolher errado entre prompt, RAG e treino custa semanas de exemplos para um defeito que uma instrução ou um documento corrigia.",
+ "frase": "É decidir se o defeito de uma resposta se corrige mudando o pedido, entregando documentos ou treinando o modelo.",
+ "exemplo": "O assistente de uma biblioteca erra de três jeitos: responde em textos longos demais, informa o horário do ano passado e classifica mal pedidos de renovação.",
+ "explicacao": [
+  "Texto longo é falta de instrução, e o prompt resolve. Horário velho é falta de informação: o RAG busca o aviso atual e o entrega com a pergunta.",
+  "Fine-tuning, que é continuar o treino com exemplos seus, muda o comportamento. Serve quando o modelo tem a informação, entende o pedido e ainda assim não age como você mostra. Para fatos novos funciona mal: um estudo de 2024 viu que treiná-los é lento e aumenta a invenção.",
+  "Tente na ordem do mais fácil de desfazer: prompt, depois RAG, e só então o treino, se os casos de teste ainda falharem. As três podem conviver."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual erro pede qual remédio",
+   "colunas": [
+    [
+     "Prompt",
+     [
+      "falta dizer o que você quer",
+      "texto longo demais",
+      "muda em minutos"
+     ]
+    ],
+    [
+     "RAG",
+     [
+      "falta informação",
+      "horário do ano passado",
+      "atualiza o documento"
+     ]
+    ],
+    [
+     "Fine-tuning",
+     [
+      "falta o hábito",
+      "renovação mal classificada",
+      "exige exemplos e treino"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Treinar o modelo para decorar preço ou horário, que muda e continua podendo sair inventado.",
+  "Treinar sem casos de teste para saber se melhorou."
+ ],
+ "desafio": {
+  "pergunta": "O prompt já traz a regra e cinco exemplos, mas as renovações seguem mal classificadas em 30 de cada 100. O que você tenta?",
+  "resposta": "Leia os erros. Se faltam dados do leitor, entregue-os no pedido. Se a informação está lá e o modelo ainda decide errado, faça fine-tuning e compare nos mesmos 100 casos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

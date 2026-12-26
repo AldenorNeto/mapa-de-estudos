@@ -1,0 +1,82 @@
+{
+ "id": "l-ft",
+ "nome": "Fine-tuning de LLM",
+ "pai": "llm",
+ "ordem": 9,
+ "lugar": "Fica dentro de Sistemas com LLM porque é a peça a considerar quando o que precisa mudar é o próprio modelo, e não o que está em volta.",
+ "patente": 5,
+ "motivo": "É caro de manter e costuma ser pedido cedo demais, mas resolve comportamento repetido que nenhuma instrução segura.",
+ "frase": "Fine-tuning é continuar o treino de um modelo pronto com exemplos seus, mudando os pesos para ele se comportar como os exemplos.",
+ "problema": "Uma assistência técnica pede resumos de chamados em três campos. Mesmo com instruções e exemplos no prompt, o modelo troca a ordem, inventa campos e usa nomes que a oficina não usa.",
+ "exemplo": {
+  "cena": "A oficina quer todo chamado resumido como aparelho, defeito e próximo passo. Ela tem 2.000 chamados antigos. Números inventados para o exemplo.",
+  "passos": [
+   "Antes de treinar, mede o prompt atual em 100 chamados separados: 72 saem no formato certo.",
+   "Uma técnica revisa 500 chamados e escreve o resumo ideal de cada um, sem dados do cliente.",
+   "O treino usa esses pares e nunca vê os 100 separados.",
+   "O modelo ajustado acerta o formato em 96 dos 100, mas ainda erra o nome de um aparelho lançado depois.",
+   "O catálogo de aparelhos passa a ser buscado e entregue no pedido, sem treinar de novo."
+  ]
+ },
+ "explicacao": [
+  "Um modelo pronto já sabe escrever. O treino extra empurra os pesos para que, diante de um chamado, a saída mais provável se pareça com a sua. Por isso ele é bom em formato, tom, classificação e termos da casa.",
+  "Ele não serve para guardar informação que muda. O aparelho novo ficou de fora, e ensinar fatos por treino tende a aumentar a invenção. Informação vai no pedido, por busca ou instrução.",
+  "O ganho tem preço: alguém precisa escrever bons exemplos, separar os de teste e repetir tudo quando o modelo base mudar. Um exemplo errado vira hábito errado.",
+  "Há três decisões dentro: se vale treinar, quanto do modelo mexer e de onde vêm os exemplos, que podem ser escritos, comparados em pares ou gerados."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do defeito ao modelo ajustado",
+   "passos": [
+    [
+     "passo",
+     "Medir o prompt",
+     "72 de 100 no formato"
+    ],
+    [
+     "dado",
+     "Escrever exemplos",
+     "500 resumos revisados"
+    ],
+    [
+     "passo",
+     "Treinar",
+     "sem ver os 100 de teste"
+    ],
+    [
+     "decisao",
+     "Melhorou?",
+     "96 de 100 contra 72"
+    ],
+    [
+     "fim",
+     "Usar o ajustado",
+     "catálogo vai no pedido"
+    ]
+   ],
+   "volta": "Se não melhorar, revise os exemplos antes de treinar de novo."
+  }
+ ],
+ "partes": {
+  "l-qualt": "decide antes se o defeito é de pedido, de informação ou de comportamento",
+  "l-lora": "reduz o custo do treino ao ajustar só matrizes pequenas ao lado das originais",
+  "l-rlhf": "ensina com pares de respostas quando é mais fácil escolher do que escrever a ideal",
+  "l-sintet": "produz exemplos quando os reais são poucos, com o risco de repetir o gerador"
+ },
+ "erros": [
+  "Treinar sem medir antes o que o prompt já resolve.",
+  "Esperar que o treino atualize preços, catálogos ou regras que mudam.",
+  "Treinar com dados de clientes que o modelo pode repetir depois."
+ ],
+ "comecar": "Separe 50 a 100 casos reais, escreva a resposta esperada de cada um e meça o melhor prompt que você consegue antes de pensar em treino.",
+ "desafio": {
+  "pergunta": "Na oficina, o formato já está em 96 de 100, mas a gerência quer que o modelo saiba o preço atual de cada conserto. Treinar de novo?",
+  "resposta": "Não. Preço muda e precisa ser exato. Busque a tabela atual e entregue no pedido, ou faça o código preencher o valor. O treino continua cuidando só do formato."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

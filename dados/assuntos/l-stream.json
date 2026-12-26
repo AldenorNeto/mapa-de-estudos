@@ -1,0 +1,30 @@
+{
+ "id": "l-stream",
+ "nome": "Streaming da resposta",
+ "pai": "l-serv",
+ "ordem": 3,
+ "lugar": "Fica dentro de Serving de LLM porque é a forma de entregar os tokens conforme o servidor os gera.",
+ "patente": 5,
+ "motivo": "Encurta a espera percebida, mas faz o usuário ler texto que o sistema ainda não terminou de conferir.",
+ "frase": "Streaming é mandar a resposta em pedaços enquanto o modelo escreve, sem esperar o texto inteiro ficar pronto.",
+ "exemplo": "Um gerador de e-mails leva 1 segundo até o primeiro token e escreve 400 tokens a 40 por segundo. São 11 segundos no total, mas o texto começa no primeiro. Números inventados.",
+ "explicacao": [
+  "O tempo total não muda, mas a pessoa lê cedo e pode interromper. Muitas APIs usam eventos do servidor, por uma conexão HTTP que fica aberta.",
+  "Cancelar precisa ir até o fim: fechar a tela não basta se o seu servidor continua pedindo tokens ao modelo. Repasse o cancelamento e confira no provedor o que é cobrado.",
+  "Um JSON pela metade não se lê, e um erro pode chegar depois de várias linhas. O que só será lido pode aparecer aos poucos; o que dispara ação espera o fim e a validação.",
+  "Resposta cortada no meio fica marcada como incompleta."
+ ],
+ "erros": [
+  "Enviar o e-mail ou chamar uma ferramenta antes de a resposta terminar e ser conferida.",
+  "Guardar como pronta uma resposta cortada."
+ ],
+ "desafio": {
+  "pergunta": "O gerador agora também dispara o e-mail sozinho e não pode citar desconto acima de 10%. Ainda vale mostrar aos poucos?",
+  "resposta": "Pode, como rascunho: o envio espera o texto completo passar na regra. Se o valor proibido não pode nem aparecer, segure até validar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -89,7 +89,13 @@
   "l-agente": "dá ao modelo ferramentas e um laço, para agir em vez de só responder",
   "l-rac": "melhora a resposta em problemas de vários passos, gastando mais processamento",
   "l-dados": "troca o palpite por uma consulta, quando a pergunta pede número exato",
-  "l-decod": "escolhe cada pedaço do texto e explica por que a resposta varia entre tentativas"
+  "l-decod": "escolhe cada pedaço do texto e explica por que a resposta varia entre tentativas",
+  "l-func": "mostra como o modelo gera texto, e desses limites sai o que construir em volta",
+  "l-prompt": "diz ao modelo a tarefa, o contexto e o formato, e mede se a mudança ajudou",
+  "l-escolha": "decide qual modelo usar, testando qualidade, custo, espera e dados no seu caso",
+  "l-ft": "treina mais o modelo com seus exemplos, quando pedir e buscar não bastam",
+  "l-serv": "põe o modelo para atender pedidos, cuidando de espera, custo e falhas",
+  "l-multim": "estende o sistema a imagens, documentos e voz, além do texto"
  },
  "erros": [
   "Tratar resposta bem escrita como resposta certa.",

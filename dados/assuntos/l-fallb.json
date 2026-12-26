@@ -1,0 +1,30 @@
+{
+ "id": "l-fallb",
+ "nome": "Modelo reserva",
+ "pai": "l-serv",
+ "ordem": 4,
+ "lugar": "Fica dentro de Serving de LLM porque é o que mantém o serviço respondendo quando o modelo principal não atende.",
+ "patente": 6,
+ "motivo": "Provedor fora do ar ou no limite de taxa acontece, e uma troca nunca testada pode responder errado sem ninguém notar.",
+ "frase": "Modelo reserva é um segundo modelo, já testado, que assume quando o principal falha, demora demais ou recusa por excesso de pedidos.",
+ "exemplo": "O atendimento de um pet shop recebe erro 429, que significa pedidos demais, na tarde de uma promoção. Há um reserva de outro provedor. Números inventados.",
+ "explicacao": [
+  "No 429, o cabeçalho Retry-After pode dizer quanto esperar. Se é pouco, espere e tente, poucas vezes. Se é muito ou o erro persiste, use o reserva.",
+  "Outro modelo pode responder o mesmo prompt de outro jeito, então o reserva passa antes pelos mesmos testes. O principal acerta 47 de 50 e o reserva, 41.",
+  "Os assuntos em que caem os 9 erros dizem o que o reserva não deve responder sozinho.",
+  "Registre quem atendeu cada conversa. Reserva no mesmo provedor pode cair junto."
+ ],
+ "erros": [
+  "Repetir o pedido sem pausa, prolongando o limite.",
+  "Ativar no incidente um modelo que nunca passou pelos casos de teste."
+ ],
+ "desafio": {
+  "pergunta": "No pet shop, o reserva acerta 41 de 50, mas 6 dos 9 erros são sobre remédio. O que ele pode fazer durante a falha?",
+  "resposta": "Atender os assuntos em que foi bem e não responder sobre remédio: avisar o cliente e passar para uma pessoa. A equipe testa de novo antes de ampliar o que o reserva faz."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "id": "l-batch",
+ "nome": "Batching contínuo",
+ "pai": "l-serv",
+ "ordem": 2,
+ "lugar": "Fica dentro de Serving de LLM porque é como o servidor divide a placa entre vários pedidos ao mesmo tempo.",
+ "patente": 4,
+ "motivo": "Muda muito quantos usuários a mesma placa atende e quanto um pedido curto espera atrás de um longo.",
+ "frase": "Batching contínuo é refazer o lote de pedidos a cada token gerado, tirando quem terminou e pondo quem estava esperando.",
+ "exemplo": "Um servidor com quatro vagas atende respostas de 20, 30, 200 e 500 tokens. Um quinto aluno chega logo depois, com todas as vagas ocupadas. Números inventados.",
+ "explicacao": [
+  "A placa rende mais calculando pedidos juntos, em lote. No lote fechado, o próximo só começa quando todos terminam, e o quinto aluno espera a resposta de 500.",
+  "Cada passo do modelo gera um token por pedido. No batching contínuo, o lote é revisto entre os passos: no passo 20 o primeiro sai e o quinto entra.",
+  "O ganho vem de tamanhos diferentes: com respostas iguais, haveria pouca vaga ociosa.",
+  "Há um preço: um prompt enorme que entra pode atrasar quem já estava gerando. E o número de vagas depende da memória do cache."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Passos que o quinto aluno espera para entrar",
+   "unidade": " passos",
+   "max": 500,
+   "itens": [
+    [
+     "Lote fechado",
+     500
+    ],
+    [
+     "Batching contínuo",
+     20
+    ]
+   ],
+   "nota": "Do exemplo: as quatro respostas têm 20, 30, 200 e 500 tokens."
+  }
+ ],
+ "erros": [
+  "Testar com um usuário só e concluir a velocidade que todos verão juntos.",
+  "Achar que lote maior é sempre melhor: cada pedido pode receber os tokens mais devagar."
+ ],
+ "desafio": {
+  "pergunta": "As quatro vagas geram resumos de 500 tokens cada um, e chega uma pergunta curta. O batching contínuo a atende na hora?",
+  "resposta": "Não. Ninguém sai do lote até perto do passo 500. Aumente as vagas se houver memória, reserve capacidade para pedidos curtos ou limite o tamanho dos resumos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

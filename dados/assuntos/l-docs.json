@@ -1,0 +1,57 @@
+{
+ "id": "l-docs",
+ "nome": "Leitura de documentos",
+ "pai": "l-multim",
+ "ordem": 1,
+ "lugar": "Fica dentro de Modelos multimodais porque usa a entrada de imagem para tirar dados de páginas e fotos.",
+ "patente": 6,
+ "motivo": "É um uso comum nas empresas, e um número lido errado segue para pagamento com cara de certo.",
+ "frase": "Leitura de documentos é transformar um PDF ou uma foto em campos que o sistema usa, como data, itens e total.",
+ "exemplo": "No reembolso, a foto de uma nota tem itens de 42,50, 18,00 e 9,50. O modelo devolve total 76,00, mas a soma é 70,00. Valores inventados.",
+ "explicacao": [
+  "O OCR reconhece caracteres e posições, e regras montam os campos. O modelo multimodal devolve os campos direto e lida com layouts variados. PDF que já tem texto dispensa ler a imagem.",
+  "Os dois erram em foto torta, borrada ou com letra pequena. O multimodal pode ainda completar com um valor plausível o que não dá para ler. Por isso o pedido deve aceitar vazio ou ilegível como resposta.",
+  "O formato certo não prova o valor certo. Confira com regra que não depende do modelo: soma dos itens igual ao total, data possível, fornecedor que existe no cadastro. O que falhar vai para uma pessoa, com a imagem ao lado."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A nota do reembolso",
+   "passos": [
+    [
+     "dado",
+     "Foto da nota",
+     "três itens e um total"
+    ],
+    [
+     "passo",
+     "Extrair campos",
+     "total lido: 76,00"
+    ],
+    [
+     "decisao",
+     "A soma bate?",
+     "itens dão 70,00"
+    ],
+    [
+     "fim",
+     "Pessoa confere",
+     "se não bate, com a imagem"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aceitar o campo porque veio no JSON certo, sem conferir o valor.",
+  "Usar como conferência o modelo dizer que tem certeza."
+ ],
+ "desafio": {
+  "pergunta": "Na próxima nota, a soma dos itens bate com o total lido, mas a foto está borrada na data. Pode pagar direto?",
+  "resposta": "Não. A soma confere só os valores. A data precisa de outra regra e, se estiver ilegível, o modelo deve dizer isso e uma pessoa conferir ou pedir nova foto."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

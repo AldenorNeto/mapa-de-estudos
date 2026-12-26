@@ -1,0 +1,70 @@
+{
+ "id": "l-serv",
+ "nome": "Serving de LLM",
+ "pai": "llm",
+ "ordem": 10,
+ "lugar": "Fica dentro de Sistemas com LLM porque é o que põe o modelo para responder a muitas pessoas, por API ou em máquina própria.",
+ "patente": 5,
+ "motivo": "Define a espera que o usuário sente e quantos cabem por placa, decisão de quem hospeda e de quem escolhe um provedor.",
+ "frase": "Serving de LLM é colocar um modelo para atender pedidos, controlando a espera, a velocidade da escrita, a memória e as falhas.",
+ "problema": "Um tutor com IA responde bem no teste, com uma pessoa. Às 20h, 40 alunos entram juntos, a tela fica parada por vários segundos e alguns recebem só uma mensagem de erro.",
+ "exemplo": {
+  "cena": "Uma escola hospeda o modelo do tutor em uma placa própria. A resposta típica tem 500 tokens. Números inventados para o exemplo.",
+  "passos": [
+   "Com um aluno, o primeiro token sai em 1 segundo e os demais a 25 por segundo: 21 segundos no total.",
+   "A escola passa a mostrar o texto enquanto é gerado, e o aluno começa a ler após 1 segundo.",
+   "Às 20h os pedidos formam fila, então o servidor passa a trocar quem está no lote a cada token.",
+   "Conversas longas enchem a memória da placa, e a escola limita o histórico enviado.",
+   "Quando a placa para, os pedidos vão para um modelo de um provedor, testado antes."
+  ]
+ },
+ "explicacao": [
+  "Há duas esperas. O tempo até o primeiro token inclui a fila e a leitura do prompt. Depois vem a velocidade em tokens por segundo. Total é a primeira espera mais os tokens divididos pela velocidade: 1 mais 500 dividido por 25 dá 21.",
+  "Gerar para vários ao mesmo tempo aproveita melhor a placa, mas todos disputam a memória: os pesos do modelo ocupam uma parte fixa e cada conversa soma a sua. Quando não cabe, o pedido espera.",
+  "Por isso se mede com a carga real, e olhando os piores casos, não só a média. Encurtar a resposta, limitar o histórico e aumentar o lote mexem em esperas diferentes.",
+  "Quem usa uma API não vê a placa, mas continua decidindo o que mostrar aos poucos e o que fazer quando vier erro ou limite de taxa."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Espera do aluno em uma resposta de 500 tokens",
+   "unidade": " s",
+   "itens": [
+    [
+     "Começa a ler, com streaming",
+     1
+    ],
+    [
+     "Resposta inteira",
+     21
+    ],
+    [
+     "Resposta curta de 200 tokens",
+     9
+    ]
+   ],
+   "nota": "1 s até o primeiro token e 25 tokens por segundo: 1 + 500/25 = 21 e 1 + 200/25 = 9."
+  }
+ ],
+ "partes": {
+  "l-kv": "é a memória de cada conversa, que limita o tamanho do histórico e o número de alunos",
+  "l-batch": "divide a placa entre os pedidos e encurta a fila do horário de pico",
+  "l-stream": "mostra o texto enquanto é escrito e reduz a espera que o aluno sente",
+  "l-fallb": "mantém o tutor respondendo quando a placa ou o provedor falham"
+ },
+ "erros": [
+  "Medir com um usuário só e esperar o mesmo com quarenta.",
+  "Olhar só tokens por segundo e ignorar quanto se espera pelo primeiro.",
+  "Comprar placa só pelo tamanho do modelo, sem contar a memória das conversas."
+ ],
+ "comecar": "Meça, com um número de usuários parecido com o do pico, o tempo até o primeiro token, os tokens por segundo e a taxa de erro.",
+ "desafio": {
+  "pergunta": "No tutor, o primeiro token passa a levar 8 segundos às 20h, mas a escrita segue a 25 por segundo. Encurtar as respostas resolve?",
+  "resposta": "Não direto: os 8 segundos vêm de fila ou de leitura de um prompt grande. Veja qual dos dois. Respostas curtas liberam vagas antes, mas mais capacidade ou menos histórico atacam a espera."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

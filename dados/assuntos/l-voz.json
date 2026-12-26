@@ -1,0 +1,53 @@
+{
+ "id": "l-voz",
+ "nome": "Voz",
+ "pai": "l-multim",
+ "ordem": 2,
+ "lugar": "Fica dentro de Modelos multimodais porque trata o áudio como entrada e saída de uma conversa falada.",
+ "patente": 4,
+ "motivo": "Só interessa a quem faz telefone ou assistente falado, onde o atraso e a interrupção decidem se a conversa funciona.",
+ "frase": "Um assistente de voz ouve a pessoa, entende o que foi dito e responde falando, dentro do ritmo de uma conversa.",
+ "exemplo": "Um restaurante atende reservas por telefone. Depois que o cliente se cala, passam 300 ms para concluir que acabou, 700 ms até o texto e 300 ms até o som. Números inventados.",
+ "explicacao": [
+  "Um caminho transcreve, gera o texto e sintetiza a voz, e dá para filtrar o texto no meio. Um modelo de áudio para áudio tem menos etapas, mas é mais difícil de conferir.",
+  "São 1.300 ms de silêncio. Entre pessoas, um estudo com dez línguas viu a troca de turno mais comum entre 0 e 200 ms. A espera encurta se a voz começa assim que a primeira frase fica pronta.",
+  "Concluir cedo demais que a pessoa terminou atropela a fala. Se ela fala por cima, pare o áudio e registre como dito só o trecho que ela chegou a ouvir.",
+  "Como nome e número são fáceis de ouvir errado, repita a reserva antes de gravar."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Silêncio depois que o cliente para de falar",
+   "unidade": " ms",
+   "max": 700,
+   "itens": [
+    [
+     "Detectar o fim",
+     300
+    ],
+    [
+     "Gerar o começo do texto",
+     700
+    ],
+    [
+     "Começar o som",
+     300
+    ]
+   ],
+   "nota": "Números inventados: 300 + 700 + 300 = 1.300 ms."
+  }
+ ],
+ "erros": [
+  "Testar só em sala silenciosa, sem ruído de rua nem sotaques diferentes.",
+  "Gravar a reserva sem repetir dia, hora e número de pessoas."
+ ],
+ "desafio": {
+  "pergunta": "O assistente está confirmando mesa para sexta e o cliente interrompe: não, sábado. O que o sistema precisa fazer?",
+  "resposta": "Parar o áudio na hora, cancelar o resto da frase, guardar que a confirmação não foi ouvida até o fim e repetir a reserva com sábado antes de gravar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "l-kv",
+ "nome": "Cache KV",
+ "pai": "l-serv",
+ "ordem": 1,
+ "lugar": "Fica dentro de Serving de LLM porque é a memória que cada conversa ocupa na placa enquanto a resposta é gerada.",
+ "patente": 4,
+ "motivo": "É o que faz conversas longas reduzirem quantas pessoas uma mesma placa atende ao mesmo tempo.",
+ "frase": "Cache KV é guardar as chaves e os valores da atenção dos tokens já lidos, para não calculá-los de novo a cada token.",
+ "exemplo": "Em um modelo inventado de 32 camadas, 32 cabeças e 128 números por cabeça, com 2 bytes cada, um aluno conversa até acumular 8.000 tokens.",
+ "explicacao": [
+  "Na atenção, cada token novo consulta os anteriores pela chave e recebe o valor de cada um. Os dois não mudam depois de calculados.",
+  "Sem o cache, o token 8.001 refaria a conta dos 8.000. Com ele, só o novo é calculado, e a memória cresce com o texto.",
+  "A conta por token é 2 (chave e valor) vezes 32 camadas, 32 cabeças, 128 números e 2 bytes: 524.288 bytes. Cabeças que dividem chaves e valores gastam menos. Aqui, 8.000 tokens dão cerca de 4,2 GB, e dez conversas assim, 42 GB, fora os pesos do modelo.",
+  "Se essa memória acaba, um servidor como o vLLM pode interromper um pedido e devolvê-lo à fila. Limitar o histórico reduz a conta."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Memória do cache por tamanho das conversas",
+   "unidade": " GB",
+   "itens": [
+    [
+     "1 conversa de 2.000 tokens",
+     1
+    ],
+    [
+     "1 conversa de 8.000 tokens",
+     4.2
+    ],
+    [
+     "10 conversas de 8.000",
+     42
+    ]
+   ],
+   "nota": "Modelo inventado; 524.288 bytes por token, valores arredondados."
+  }
+ ],
+ "erros": [
+  "Dimensionar a placa só pelo tamanho dos pesos e esquecer o que cada conversa ocupa.",
+  "Confundir com cache de resposta, que pula o modelo."
+ ],
+ "desafio": {
+  "pergunta": "A escola quer permitir conversas de 16.000 tokens no lugar de 8.000. O que acontece com quantos alunos cabem na mesma memória?",
+  "resposta": "Cada conversa cheia ocupa o dobro, cerca de 8,4 GB, e cabe mais ou menos metade. Veja quantas chegam a esse tamanho antes de liberar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
