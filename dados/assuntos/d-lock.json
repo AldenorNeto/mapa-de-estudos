@@ -1,0 +1,57 @@
+{
+ "id": "d-lock",
+ "nome": "Lock distribuído",
+ "pai": "d-consenso",
+ "ordem": 3,
+ "lugar": "Fica dentro de Consenso distribuído porque um lock confiável exige que as máquinas concordem sobre quem o tem agora.",
+ "patente": 5,
+ "motivo": "Um processo pausado acorda achando que ainda tem a trava e sobrescreve o trabalho de quem a recebeu depois.",
+ "padrao": true,
+ "frase": "Lock distribuído é uma trava guardada num serviço à parte, para que só um processo, entre várias máquinas, faça uma tarefa por vez.",
+ "explicacao": [
+  "A trava tem prazo, para soltar se o dono morrer. Mas o serviço não sabe se o dono morreu ou só está lento. Uma pausa da limpeza de memória ou um atraso de rede pode passar do prazo, outro processo pega a trava e os dois trabalham juntos.",
+  "Conferir o prazo antes de gravar não basta, pois a pausa pode vir logo depois. A saída é o token de cerca (fencing): cada concessão traz um número maior que o anterior, e quem recebe a gravação recusa número menor que o último visto.",
+  "Pergunte o que acontece se a trava falhar. Para evitar só trabalho repetido, um lock simples serve. Para proteger dados, o destino confere o token."
+ ],
+ "exemplo": "O processo 1 pega a trava do fechamento do caixa, com token 33, e congela por um minuto. A trava vence, o processo 2 recebe o token 34 e grava. Quando o 1 acorda, o banco recusa o 33.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o token barra o processo atrasado",
+   "passos": [
+    [
+     "passo",
+     "Processo 1 pega a trava",
+     "token 33, e congela"
+    ],
+    [
+     "passo",
+     "A trava vence",
+     "processo 2 recebe o 34"
+    ],
+    [
+     "passo",
+     "Processo 2 grava",
+     "o banco anota 34"
+    ],
+    [
+     "fim",
+     "Processo 1 acorda e grava",
+     "recusado: 33 é menor que 34"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que um prazo bem longo resolve.",
+  "Não conferir o token no destino."
+ ],
+ "desafio": {
+  "pergunta": "A trava protege o envio de um relatório a um serviço de e-mail que não confere token. O que fazer?",
+  "resposta": "O token não ajuda ali. Aceitar o envio repetido, se for tolerável, ou mandar uma chave de idempotência, se o serviço a aceitar."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "d-lider",
+ "nome": "Líder e seguidores",
+ "pai": "replica",
+ "ordem": 2,
+ "lugar": "Fica dentro de Replicação porque é a forma mais comum de organizar as cópias: uma recebe as escritas e as outras a seguem.",
+ "patente": 5,
+ "motivo": "Ler de uma cópia atrasada e promover um seguidor incompleto são as duas surpresas que aparecem assim que o banco ganha uma segunda máquina.",
+ "padrao": true,
+ "frase": "Líder e seguidores é o arranjo em que um só servidor aceita escritas e os demais copiam as mudanças dele, podendo atender leituras.",
+ "explicacao": [
+  "Um só ponto de escrita evita valores conflitantes. Em troca, o líder limita quanto se consegue escrever, e sem ele nada é gravado.",
+  "Se a cópia é assíncrona, como no padrão do PostgreSQL, o seguidor fica um pouco atrás. Quem salva o perfil e lê em seguida pode ver o valor antigo. Saída comum: ler do líder o que o usuário acabou de mudar.",
+  "Na troca de líder, um seguidor é promovido. O que o líder confirmou e ainda não enviou se perde. E o antigo líder precisa ser impedido de aceitar escritas, senão os dois divergem. Esperar um seguidor gravar evita perda se ele for promovido, mas, se ele parar e não houver outro, as escritas travam."
+ ],
+ "exemplo": "Ana troca o endereço de entrega, o líder grava, e a tela recarrega lendo um seguidor atrasado 2 segundos. Aparece o endereço velho, e ela salva outra vez. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por que Ana vê o endereço antigo",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "Loja",
+     "Grava num servidor e lê de outro."
+    ],
+    [
+     "lider",
+     "dado",
+     "Líder",
+     "Recebe todas as escritas."
+    ],
+    [
+     "seg",
+     "dado",
+     "Seguidor",
+     "Copia o líder com atraso."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "lider",
+     "seg"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "lider",
+     "Grava o endereço novo."
+    ],
+    [
+     "seg",
+     "app",
+     "Responde com o endereço velho.",
+     "dado"
+    ],
+    [
+     "lider",
+     "seg",
+     "A mudança chega 2 segundos depois."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Mandar toda leitura para os seguidores sem olhar quais precisam do valor recém-gravado.",
+  "Promover um seguidor sem conferir quanto ele estava atrasado."
+ ],
+ "desafio": {
+  "pergunta": "O líder caiu. O seguidor A está 1 segundo atrasado e o B, 40 segundos. Qual promover, e o que avisar?",
+  "resposta": "O A, que perde menos. Avisar que escritas do último segundo confirmadas pelo líder antigo podem ter sumido, e impedir que ele volte aceitando escritas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

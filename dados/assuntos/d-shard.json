@@ -53,7 +53,8 @@
   }
  ],
  "partes": {
-  "d-chash": "o método que escolhe o servidor de cada chave sem reembaralhar tudo quando uma máquina entra ou sai"
+  "d-chash": "o método que escolhe o servidor de cada chave sem reembaralhar tudo quando uma máquina entra ou sai",
+  "d-quente": "o caso em que uma só chave recebe muito mais pedidos que as outras e satura o seu servidor"
  },
  "erros": [
   "Escolher a chave de partição pelo que é mais cômodo, sem olhar o padrão de acesso às consultas.",

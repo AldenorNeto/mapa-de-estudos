@@ -52,7 +52,9 @@
  ],
  "partes": {
   "d-raft": "Versão de consenso feita para ser fácil de entender, com líder, mandato e registro replicado.",
-  "d-paxos": "Família de algoritmos com propostas numeradas e maioria, conhecida por ser difícil de entender."
+  "d-paxos": "Família de algoritmos com propostas numeradas e maioria, conhecida por ser difícil de entender.",
+  "d-lock": "a trava com prazo que dá a vez a um processo, protegida por um número de cerca",
+  "d-eleic": "a escolha de uma só máquina para coordenar, sem deixar surgirem duas"
  },
  "erros": [
   "Achar que consenso é só copiar o dado para todos. Copiar sem maioria pode deixar máquinas com valores diferentes.",

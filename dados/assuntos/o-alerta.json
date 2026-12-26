@@ -1,0 +1,69 @@
+{
+ "id": "o-alerta",
+ "nome": "Alertas",
+ "pai": "obs",
+ "ordem": 3,
+ "lugar": "Fica dentro de Observabilidade porque é a parte em que os dados do sistema chamam uma pessoa para agir.",
+ "patente": 7,
+ "motivo": "Quem recebe dezenas de avisos sem ação passa a ignorar todos, inclusive o que avisa que ninguém consegue pagar.",
+ "padrao": true,
+ "frase": "Alerta é um aviso automático, disparado por uma condição medida, que pede a uma pessoa uma ação em tempo determinado.",
+ "explicacao": [
+  "Alerte pelo sintoma, aquilo que o usuário sente, como erro ou demora. Causas, como processador alto, servem para investigar, porque muitas vezes sobem sem afetar ninguém, e há falhas que chegam sem elas. Uma exceção é o problema iminente e certo, como um disco que vai encher em horas.",
+  "Todo alerta que acorda alguém precisa exigir julgamento e ter o que fazer. Se a resposta é sempre a mesma, automatize. Se pode esperar, vira item de fila, não chamada.",
+  "Excesso gera fadiga: a pessoa passa a silenciar sem ler. Revise de tempos em tempos quais avisos levaram a uma ação e apague ou ajuste os demais. Cada um deve apontar o impacto, o painel e o primeiro passo."
+ ],
+ "exemplo": "Um serviço de boletos acordava o plantão com CPU acima de 80%, sem cliente afetado. Numa noite, os pagamentos falharam com CPU baixa e ninguém foi chamado. Passou a alertar quando mais de 2% falham por 5 minutos. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O alerta de CPU avisa do que importa?",
+   "linhas": [
+    "Pagamentos falhando",
+    "Pagamentos normais"
+   ],
+   "colunas": [
+    "CPU acima de 80%",
+    "CPU baixa"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Chamou",
+      "por sorte"
+     ],
+     [
+      "erro",
+      "Silêncio",
+      "o pior caso"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Acordou à toa",
+      "sem o que fazer"
+     ],
+     [
+      "certo",
+      "Silêncio",
+      "tudo bem"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Criar um alerta para cada gráfico do painel.",
+  "Manter por medo um alerta que todos já silenciam."
+ ],
+ "desafio": {
+  "pergunta": "No serviço de boletos, um servidor de três reinicia sozinho toda noite e os pagamentos seguem normais. Acordar o plantão?",
+  "resposta": "Não. Não há usuário afetado nem ação urgente. Abrir uma tarefa para achar a causa e alertar só se as falhas de pagamento subirem."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "id": "o-perfil",
+ "nome": "Profiling",
+ "pai": "sinais",
+ "ordem": 5,
+ "lugar": "Fica dentro de Sinais porque é mais um dado que o sistema emite sobre si: quanto cada função gasta de processador ou memória.",
+ "patente": 5,
+ "motivo": "Sem perfil, a equipe otimiza a função que suspeita ser lenta e o tempo continua igual.",
+ "padrao": true,
+ "frase": "Profiling é medir, por dentro do processo, quais funções consomem o tempo de processador ou a memória.",
+ "explicacao": [
+  "Um profiler por amostragem olha muitas vezes por segundo qual sequência de chamadas está rodando e conta as repetições. Custa menos que cronometrar toda função, mas pode não pegar o que é muito raro.",
+  "O flame graph desenha essa contagem. Cada barra é uma função, a de cima foi chamada pela de baixo, e a largura é a fração das amostras. O eixo horizontal não é o tempo passando: costuma vir em ordem alfabética.",
+  "Perfil de processador não mostra espera. Se o programa passa o tempo parado no banco ou na rede, pede-se um perfil fora do processador ou um trace. Para memória, mede-se quem aloca e o que continua preso. Meça com dados parecidos com os reais."
+ ],
+ "exemplo": "Um relatório leva 40 segundos de processador. A equipe ia reescrever a soma, mas o perfil mostra 70% das amostras em formatar datas. Guardar o formato pronto resolve a maior parte. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Amostras por função no relatório",
+   "unidade": "%",
+   "itens": [
+    [
+     "Formatar datas",
+     70
+    ],
+    [
+     "Somar valores",
+     20
+    ],
+    [
+     "Gravar arquivo",
+     10
+    ]
+   ],
+   "nota": "Números inventados: 70 + 20 + 10 = 100."
+  }
+ ],
+ "erros": [
+  "Ler o flame graph da esquerda para a direita como se fosse a ordem das chamadas.",
+  "Otimizar antes de medir."
+ ],
+ "desafio": {
+  "pergunta": "Outro relatório demora 40 segundos, mas o perfil de processador soma só 2. Onde procurar?",
+  "resposta": "Na espera: os outros 38 segundos o programa não estava rodando. Ver o trace ou um perfil fora do processador, à procura de banco, rede ou disco."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

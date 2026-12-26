@@ -1,0 +1,53 @@
+{
+ "id": "d-eleic",
+ "nome": "Eleição de líder",
+ "pai": "d-consenso",
+ "ordem": 4,
+ "lugar": "Fica dentro de Consenso distribuído porque escolher quem manda é um valor em que as máquinas precisam concordar.",
+ "patente": 4,
+ "motivo": "Uma troca automática mal montada cria dois líderes gravando ao mesmo tempo, e juntar os dados depois é trabalho manual.",
+ "padrao": true,
+ "frase": "Eleição de líder é o jeito de as máquinas escolherem sozinhas uma única para coordenar, e trocá-la quando ela para de responder.",
+ "explicacao": [
+  "Ninguém distingue um líder morto de um líder inalcançável. Se a rede se divide e cada lado decide sozinho, surgem dois líderes, o chamado split brain, e cada um aceita escritas que o outro não vê.",
+  "A defesa é exigir votos da maioria: só um lado de uma divisão a alcança. Por isso se usam três ou cinco votantes. Com dois, perder um impede a eleição.",
+  "Cada eleição recebe um número de mandato maior, e mensagens do mandato antigo são recusadas. O prazo para declarar o líder morto é uma troca: curto demais elege à toa numa lentidão; longo demais deixa o sistema sem escrita por mais tempo. Prefira a eleição pronta do banco."
+ ],
+ "exemplo": "Um estoque tem líder em São Paulo e reserva no Recife. O enlace cai, o Recife se promove sozinho e ambos vendem a última geladeira. Um terceiro votante daria a maioria a um lado só.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quando o enlace entre as cidades cai",
+   "colunas": [
+    [
+     "Dois votantes, cada um decide",
+     [
+      "São Paulo segue líder",
+      "Recife também vira líder",
+      "a geladeira é vendida duas vezes"
+     ]
+    ],
+    [
+     "Três votantes, por maioria",
+     [
+      "o lado com dois elege um líder",
+      "o lado isolado para de gravar",
+      "a geladeira é vendida uma vez"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Montar troca automática com só duas máquinas, sem um terceiro voto.",
+  "Achar que o líder antigo já parou."
+ ],
+ "desafio": {
+  "pergunta": "O banco usa cinco votantes, três em um prédio e dois em outro. O prédio com três pega fogo. O outro elege um líder?",
+  "resposta": "Não sozinho: dois de cinco não são maioria. Ele para de gravar até alguém intervir. Distribuir os votos em três locais, 2, 2 e 1, evitaria isso."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

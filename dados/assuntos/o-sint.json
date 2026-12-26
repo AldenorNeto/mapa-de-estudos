@@ -1,0 +1,29 @@
+{
+ "id": "o-sint",
+ "nome": "Monitoramento sintético",
+ "pai": "obs",
+ "ordem": 4,
+ "lugar": "Fica dentro de Observabilidade porque gera o sinal que falta quando não há tráfego real para observar.",
+ "patente": 4,
+ "motivo": "Descobre de madrugada que o login quebrou, antes que o primeiro cliente do dia encontre a tela parada.",
+ "padrao": true,
+ "frase": "Monitoramento sintético é um robô que repete, de tempos em tempos, o caminho de um usuário e avisa quando ele falha.",
+ "explicacao": [
+  "Métricas de tráfego real só existem quando alguém usa. O robô testa de fora, passando por rede, certificado e tela. Mede sempre o mesmo caminho, o que facilita comparar publicações.",
+  "Ele só vê o que foi roteirizado. Um erro que atinge apenas quem tem cupom, ou um navegador antigo, passa batido. Ele complementa a medição real.",
+  "O robô age no sistema de verdade. Use uma conta própria com pouca permissão, pare antes da cobrança ou use ambiente de teste do meio de pagamento, e marque os dados dele para não entrarem em relatórios. Exigir duas falhas seguidas evita chamar por um soluço de rede."
+ ],
+ "exemplo": "Uma loja tem um robô que, a cada 5 minutos, entra, busca uma caneca e põe no carrinho. Às 3h, o certificado vence e ele falha duas vezes. O plantão troca o certificado antes do movimento. Números inventados.",
+ "erros": [
+  "Testar só se a página inicial responde e achar que a compra funciona.",
+  "Deixar o robô criar pedidos reais que entram no estoque e nas vendas."
+ ],
+ "desafio": {
+  "pergunta": "O robô da loja está verde, mas clientes com cupom não conseguem fechar a compra. O que mudar?",
+  "resposta": "Acompanhar a taxa de erro do fechamento com tráfego real. Se o cupom for caminho importante, criar também um roteiro que o usa, com conta de teste."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

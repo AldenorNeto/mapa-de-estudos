@@ -91,7 +91,8 @@
  ],
  "partes": {
   "d-esrc": "a forma de guardar o estado como sequência de fatos, que pode ser recalculada quando preciso",
-  "d-cqrs": "a separação entre o modelo que recebe mudanças e o modelo que responde consultas"
+  "d-cqrs": "a separação entre o modelo que recebe mudanças e o modelo que responde consultas",
+  "d-cdc": "a produção de eventos a partir do log do banco, sem mudar o serviço que grava"
  },
  "erros": [
   "Achar que todo sistema com eventos precisa de event sourcing ou CQRS. São opções, e muitos casos usam só a publicação de fatos.",

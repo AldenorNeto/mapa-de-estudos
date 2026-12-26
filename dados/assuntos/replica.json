@@ -111,7 +111,9 @@
   }
  ],
  "partes": {
-  "antient": "o conserto periódico que compara as réplicas e copia o que falta até elas ficarem iguais"
+  "antient": "o conserto periódico que compara as réplicas e copia o que falta até elas ficarem iguais",
+  "d-lider": "o arranjo em que um nó recebe as escritas e os outros copiam, com atraso e troca a administrar",
+  "d-quorum": "a conta de quantas cópias precisam responder para a leitura cruzar a última escrita"
  },
  "erros": [
   "Tratar réplica como cópia de segurança: uma nota apagada por engano é apagada nas cópias também.",

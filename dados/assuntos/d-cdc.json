@@ -1,0 +1,53 @@
+{
+ "id": "d-cdc",
+ "nome": "Captura de mudanças (CDC)",
+ "pai": "d-evt",
+ "ordem": 3,
+ "lugar": "Fica dentro de Arquitetura orientada a eventos porque é um jeito de produzir eventos a partir do que o banco gravou, sem o serviço publicar nada.",
+ "patente": 5,
+ "motivo": "Leva cada linha alterada a busca, cache e relatório sem mexer no sistema antigo, mas passa a expor o formato das tabelas a quem consome.",
+ "padrao": true,
+ "frase": "Captura de mudanças, ou CDC, é ler o registro interno do banco e publicar cada inserção, alteração e exclusão para outros sistemas.",
+ "explicacao": [
+  "O banco já anota cada mudança num log, usado para recuperação e replicação. Uma ferramenta de CDC, como o Debezium, lê esse log na ordem em que as transações foram confirmadas e publica os eventos.",
+  "Consultar a tabela de tempos em tempos não vê linha apagada nem valores intermediários. O log registra tudo, até o UPDATE feito à mão.",
+  "O evento diz o que mudou, não por quê. Renomear uma coluna pode quebrar consumidores, e no PostgreSQL mudanças de estrutura não entram nesse fluxo. Se o leitor parar, o slot que marca a posição dele retém o log e pode encher o disco. Após uma queda, eventos podem se repetir."
+ ],
+ "exemplo": "Uma loja quer a busca atualizada quando o preço da caneca muda de 30 para 25. O CDC lê a alteração no log e a envia ao índice de busca.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Como a busca descobre que a caneca mudou",
+   "colunas": [
+    [
+     "Consultar a tabela",
+     [
+      "pergunta a cada minuto",
+      "não vê a linha apagada",
+      "só vê o último valor"
+     ]
+    ],
+    [
+     "Ler o log (CDC)",
+     [
+      "recebe cada mudança",
+      "vê a exclusão",
+      "precisa vigiar o log retido"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar \"status virou 3\" como fato de negócio.",
+  "Desligar o consumidor e esquecer o slot, que continua guardando o log."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de estorno precisa avisar o motivo de cada cancelamento, e o motivo não é gravado na tabela de pedidos. CDC sozinho basta?",
+  "resposta": "Não. O log só tem o que foi gravado. O serviço precisa gravar o motivo, por exemplo numa tabela de outbox na mesma transação, que o CDC então publica."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

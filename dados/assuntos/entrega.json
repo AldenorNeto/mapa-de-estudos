@@ -65,7 +65,8 @@
  ],
  "partes": {
   "ordem": "diz até onde a sequência das mensagens é mantida quando elas são divididas ou reenviadas",
-  "poison": "a mensagem que sempre falha e que, sem limite de tentativas, volta para sempre e prende o consumidor"
+  "poison": "a mensagem que sempre falha e que, sem limite de tentativas, volta para sempre e prende o consumidor",
+  "d-outbox": "grava a mensagem junto com o dado, para que o aviso não se perca antes de chegar à fila"
  },
  "erros": [
   "Achar que escolher exatamente uma vez no broker protege um banco ou uma cobrança que estão fora dele.",

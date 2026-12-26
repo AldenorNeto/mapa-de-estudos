@@ -64,7 +64,8 @@
   "logs": "o registro de cada evento, onde se lê o motivo de uma falha",
   "metr": "os números no tempo, que mostram a tendência e disparam o alerta",
   "trac": "o caminho de uma operação, que aponta a etapa com erro ou demora",
-  "o-otel": "o padrão que gera e transporta os sinais sem prender a aplicação a um fornecedor"
+  "o-otel": "o padrão que gera e transporta os sinais sem prender a aplicação a um fornecedor",
+  "o-perfil": "a medida de dentro do processo, que aponta qual função gasta processador ou memória"
  },
  "erros": [
   "Tentar responder tudo com um sinal só.",

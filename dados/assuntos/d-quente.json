@@ -1,0 +1,55 @@
+{
+ "id": "d-quente",
+ "nome": "Chave quente",
+ "pai": "d-shard",
+ "ordem": 2,
+ "lugar": "Fica dentro de Sharding porque é a falha típica da divisão: os dados estão espalhados, mas os pedidos caem quase todos no mesmo lugar.",
+ "patente": 5,
+ "motivo": "Um único produto ou cliente popular satura um shard enquanto os outros sobram, e acrescentar servidores não muda nada.",
+ "padrao": true,
+ "frase": "Chave quente é um valor da chave de partição que recebe muito mais pedidos que os outros e sobrecarrega o servidor que o guarda.",
+ "explicacao": [
+  "A regra de partição manda todos os pedidos de uma mesma chave ao mesmo lugar. Espalhar bem as chaves não espalha o tráfego de uma delas.",
+  "O sinal: a média parece folgada, mas um shard está no limite e devolve erros ou demora. Meça por shard e registre as chaves mais pedidas. No DynamoDB, cada partição atende até 1.000 unidades de escrita por segundo, mesmo com folga no total.",
+  "Para leitura, um cache na frente resolve muito. Para escrita, divide-se a chave em várias, como show-88#0 a show-88#9, somando tudo na leitura. Isso encarece a leitura e complica regras que exigem um total exato a cada escrita, como não vender além da lotação."
+ ],
+ "exemplo": "Na venda de ingressos do show 88, um de quatro shards recebe 8.500 de 10.000 pedidos por segundo. Os outros três ficam com 500 cada. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pedidos por segundo em cada shard",
+   "itens": [
+    [
+     "Shard do show 88",
+     8500
+    ],
+    [
+     "Shard B",
+     500
+    ],
+    [
+     "Shard C",
+     500
+    ],
+    [
+     "Shard D",
+     500
+    ]
+   ],
+   "max": 10000,
+   "nota": "Números inventados: 8.500 + 500 + 500 + 500 = 10.000."
+  }
+ ],
+ "erros": [
+  "Olhar só a média dos servidores, que esconde o único saturado.",
+  "Acrescentar shards esperando que uma chave só se divida."
+ ],
+ "desafio": {
+  "pergunta": "No show 88, quase todos os 8.500 pedidos só consultam o mapa de lugares, que muda pouco. Dividir a chave ou usar cache?",
+  "resposta": "Cache, porque o gargalo é leitura e o dado muda pouco. Dividir a chave obrigaria cada consulta a juntar várias partes. A compra continua conferida no banco."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

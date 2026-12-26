@@ -1,0 +1,93 @@
+{
+ "id": "d-outbox",
+ "nome": "Outbox",
+ "pai": "entrega",
+ "ordem": 3,
+ "lugar": "Fica dentro de Garantias de entrega porque trata do passo anterior à fila: garantir que o aviso de um dado gravado não se perca.",
+ "patente": 7,
+ "motivo": "Gravar no banco e publicar em seguida parece certo no teste e, numa queda entre os dois, deixa o pedido salvo sem que ninguém fique sabendo.",
+ "padrao": true,
+ "frase": "Outbox é gravar o dado e a mensagem a enviar na mesma transação do banco, e publicar a mensagem depois, por outro processo.",
+ "explicacao": [
+  "O problema se chama escrita dupla: banco e fila são dois sistemas, e uma transação comum não cobre os dois. Publicar antes pode anunciar o que o banco recusou.",
+  "No outbox, a mensagem vira uma linha numa tabela do mesmo banco. Ou a matrícula e a linha são gravadas, ou nenhuma. Um publicador lê as linhas pendentes, envia à fila e marca como enviadas.",
+  "Se o publicador cair depois de enviar e antes de marcar, envia de novo. A entrega é pelo menos uma vez, e o consumidor precisa ser idempotente. Limpe a tabela e alerte se uma linha envelhecer."
+ ],
+ "exemplo": "Uma escola de cursos grava a matrícula 318 e cai antes de avisar o serviço que libera as aulas. Com outbox, a linha \"liberar 318\" já está no banco, e o publicador a envia quando volta.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como a matrícula 318 chega à fila",
+   "nos": [
+    [
+     "serv",
+     "passo",
+     "Matrícula",
+     "Atende o aluno e grava numa só transação."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda a matrícula e a linha a enviar."
+    ],
+    [
+     "pub",
+     "passo",
+     "Publicador",
+     "Lê as linhas pendentes e as envia."
+    ],
+    [
+     "fila",
+     "dado",
+     "Fila",
+     "Entrega o aviso a quem libera as aulas."
+    ]
+   ],
+   "fileiras": [
+    [
+     "serv"
+    ],
+    [
+     "banco"
+    ],
+    [
+     "pub"
+    ],
+    [
+     "fila"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "serv",
+     "banco",
+     "Grava a matrícula 318 e a linha \"liberar 318\" juntas."
+    ],
+    [
+     "banco",
+     "pub",
+     "Entrega a linha pendente.",
+     "dado"
+    ],
+    [
+     "pub",
+     "fila",
+     "Publica \"liberar 318\". Se cair agora, publicará de novo."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Publicar logo após o COMMIT, dentro do mesmo código, e achar que a queda entre os dois é rara demais para importar.",
+  "Achar que o outbox garante uma só entrega."
+ ],
+ "desafio": {
+  "pergunta": "O aluno da matrícula 318 recebeu dois e-mails de boas-vindas, e há uma só linha no outbox. O que aconteceu e onde corrigir?",
+  "resposta": "O publicador provavelmente enviou, caiu antes de marcar a linha e enviou de novo. A correção fica no consumidor: guardar o número da mensagem e ignorar a repetida."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
