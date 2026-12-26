@@ -4,8 +4,8 @@
  "pai": "modelos",
  "ordem": 1,
  "lugar": "Relacional é uma das opções de modelo de banco listadas, por isso fica dentro de modelos, ao lado de NoSQL.",
- "patente": 5,
- "motivo": "É o padrão da maioria dos sistemas e muito bem conhecido. O difícil está nas transações.",
+ "patente": 7,
+ "motivo": "É onde mora a maior parte dos dados de uma empresa. Sem entender tabelas e chaves, não dá para julgar a consulta que a IA escreveu.",
  "frase": "O banco relacional guarda os dados em tabelas ligadas entre si e permite mudar várias delas como uma única operação.",
  "explicacao": [
   "Cada tabela guarda um tipo de coisa: cada linha é um registro e cada coluna, um atributo. O nome do cliente fica só na tabela de clientes, e a conta aponta para ele por uma chave. Separar para não repetir se chama normalização. O SQL junta tudo de novo.",

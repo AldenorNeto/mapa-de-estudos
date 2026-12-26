@@ -4,8 +4,8 @@
  "pai": "llm",
  "ordem": 7,
  "lugar": "Fica dentro de Sistemas com LLM porque é o meio direto de dizer ao modelo o que o sistema quer dele.",
- "patente": 7,
- "motivo": "É a mudança mais barata e mais frequente num sistema com modelo, e sem medir ela vira tentativa e erro.",
+ "patente": 5,
+ "motivo": "É a mudança mais barata num sistema com modelo, mas a frase envelhece rápido. O que dura é a especificação e a medida do resultado.",
  "frase": "Engenharia de prompt é escrever o que o modelo recebe, com tarefa, contexto, formato e critério, e medir o efeito de cada mudança.",
  "explicacao": [
   "O modelo só tem o que recebe. Quatro itens fecham as lacunas mais comuns: a tarefa, o contexto com os dados e o público, o formato da resposta e o critério do que é bom.",
