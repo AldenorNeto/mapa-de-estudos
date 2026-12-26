@@ -130,7 +130,9 @@
   "l-prep": "limpa, divide e guarda o manual antes de qualquer pergunta",
   "l-recup": "acha, a cada pergunta, os trechos que podem responder",
   "l-rer": "relê os candidatos e põe no topo os que de fato respondem",
-  "l-aval": "mede a busca e a resposta em separado, para saber o que consertar"
+  "l-aval": "mede a busca e a resposta em separado, para saber o que consertar",
+  "l-rperm": "filtra a busca para cada pessoa receber só o que pode ler",
+  "l-agrag": "deixa o modelo buscar de novo quando uma busca não basta"
  },
  "erros": [
   "Achar que RAG ensina o modelo. Ele só entrega texto junto com a pergunta.",

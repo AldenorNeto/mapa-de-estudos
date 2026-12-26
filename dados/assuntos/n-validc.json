@@ -1,0 +1,47 @@
+{
+ "id": "n-validc",
+ "nome": "Validação cruzada",
+ "pai": "n-aval",
+ "ordem": 3,
+ "lugar": "Fica em Avaliação de modelos porque é uma forma de medir que usa cada dado ora no treino, ora na prova.",
+ "patente": 5,
+ "motivo": "Com poucos dados, uma única divisão pode dar nota boa por sorte. Dividir do jeito errado dá nota boa em todas as rodadas.",
+ "frase": "Validação cruzada divide os dados em partes e treina várias vezes, deixando uma parte diferente para medir em cada rodada.",
+ "explicacao": [
+  "Com 5 partes, o modelo é treinado 5 vezes em 4 delas e medido na que sobrou. As notas de 61 a 78 mostram quanto o resultado depende de quem caiu na prova. Compare modelos nas mesmas partes, rodada a rodada.",
+  "A divisão precisa imitar o uso. Com a mesma pessoa no treino e na prova, o modelo pode reconhecer quem tossiu, e não a doença. Por isso cada pessoa fica numa parte só.",
+  "Com o tempo vale o mesmo: se o modelo vai prever o futuro, treine no passado e meça no período seguinte. Média usada para escolher versões sai otimista."
+ ],
+ "exemplo": "Uma clínica tem 400 gravações de tosse, 10 de cada uma de 40 pessoas, e quer um modelo que aponte bronquite em pessoas novas. Sorteando gravações, a média de 5 rodadas é 94%. Separando por pessoa, as notas são 78, 61, 74, 69 e 68, com média 70%.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Média das 5 rodadas em cada divisão",
+   "unidade": "%",
+   "itens": [
+    [
+     "Sorteando gravações",
+     94
+    ],
+    [
+     "Separando por pessoa",
+     70
+    ]
+   ],
+   "nota": "Números inventados. Por pessoa: 78+61+74+69+68 = 350, e 350 dividido por 5 = 70."
+  }
+ ],
+ "erros": [
+  "Informar só a média e esconder que as rodadas variam muito.",
+  "Preparar os dados com a base inteira antes de dividir."
+ ],
+ "desafio": {
+  "pergunta": "A clínica muda o plano: o modelo vai acompanhar só essas 40 pessoas nos próximos meses. Como você divide?",
+  "resposta": "Pelo tempo. Treine nas gravações mais antigas de cada pessoa e meça nas mais novas. Conhecer a voz agora faz parte do uso, mas conhecer o futuro não."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

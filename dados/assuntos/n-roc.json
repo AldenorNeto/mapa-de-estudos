@@ -1,0 +1,48 @@
+{
+ "id": "n-roc",
+ "nome": "Curvas ROC e precisão-recall",
+ "pai": "n-aval",
+ "ordem": 4,
+ "lugar": "Fica em Avaliação de modelos porque compara modelos em todos os limiares de uma vez, antes de alguém escolher um.",
+ "patente": 4,
+ "motivo": "Serve para comparar modelos sem fixar o corte. Importa quando o caso é raro e um gráfico bonito pode esconder alarmes demais.",
+ "frase": "As curvas ROC e precisão-recall mostram como os acertos e erros de um modelo mudam quando o limiar varia.",
+ "explicacao": [
+  "A curva ROC cruza o recall com a taxa de alarme falso, a fração dos sadios acusados. Como cada taxa é calculada dentro do próprio grupo, o ponto de 80% e 5% fica igual nos dois casos.",
+  "Já a curva precisão-recall pergunta quantos dos acusados estavam doentes, e sente os 500 alarmes. Com caso raro, olhe essa curva. Nela, o chute fica na fração de doentes: 50% no primeiro caso, 1% no segundo.",
+  "A área sob a ROC, a AUC, é a chance de um doente sorteado receber nota maior que um sadio sorteado. 0,5 é chute e 1 é separação perfeita."
+ ],
+ "exemplo": "Um teste de triagem pega 80% dos doentes e dá alarme em 5% dos sadios. Com 100 doentes e 100 sadios, são 80 acertos e 5 alarmes falsos: precisão de 94%. Com 100 doentes e 10000 sadios, são 80 acertos e 500 alarmes falsos: precisão de cerca de 14%.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Precisão do mesmo ponto da ROC",
+   "unidade": "%",
+   "itens": [
+    [
+     "100 doentes e 100 sadios",
+     94
+    ],
+    [
+     "100 doentes e 10000 sadios",
+     14
+    ]
+   ],
+   "max": 100,
+   "nota": "Números inventados. 80 de 85 é 94%, e 80 de 580 é cerca de 14%."
+  }
+ ],
+ "erros": [
+  "Ler AUC alta como poucos alarmes falsos num caso raro.",
+  "Escolher pela área quando só importa uma faixa de cortes."
+ ],
+ "desafio": {
+  "pergunta": "Dois testes têm a mesma AUC. A equipe só consegue confirmar os primeiros 200 suspeitos entre as 10100 pessoas. Como decide?",
+  "resposta": "Compare quantos doentes cada um põe entre os 200 de maior nota. A área resume todos os cortes, e a equipe só vai usar um deles."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

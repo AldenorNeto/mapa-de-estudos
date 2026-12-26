@@ -1,0 +1,58 @@
+{
+ "id": "l-grag",
+ "nome": "Busca em grafo de conhecimento",
+ "pai": "l-recup",
+ "ordem": 7,
+ "lugar": "Fica em Recuperação porque é outro jeito de montar o contexto, seguindo ligações entre entidades em vez de só comparar trechos.",
+ "patente": 4,
+ "motivo": "Ajuda em perguntas sobre relações e sobre a coleção inteira, mas montar o grafo custa caro e a maioria das perguntas não precisa.",
+ "frase": "A busca em grafo usa um mapa de entidades e das relações entre elas para juntar o contexto da resposta.",
+ "explicacao": [
+  "Antes das perguntas, um modelo lê cada trecho e anota entidades, como fornecedor e depósito, e o que liga uma à outra. No GraphRAG, da Microsoft, esse grafo é dividido em grupos de entidades muito ligadas, e cada grupo ganha um resumo.",
+  "Há dois usos. A busca local parte de uma entidade citada e anda pelos vizinhos: quem depende do mesmo depósito? A busca global responde sobre o todo juntando os resumos dos grupos.",
+  "O preço vem antes da primeira pergunta: o modelo lê a coleção inteira, e documentos novos pedem atualizar o grafo. Ligação extraída errada vira resposta errada com cara de certa. Para achar um prazo num contrato, a busca comum basta."
+ ],
+ "exemplo": "Uma distribuidora tem 2000 e-mails de fornecedores. A pergunta é quais problemas se repetem entre eles. A busca comum traz 10 trechos parecidos com a frase e ignora o resto.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três perguntas sobre os e-mails",
+   "colunas": [
+    [
+     "Busca comum",
+     [
+      "prazo do contrato de um fornecedor",
+      "poucos trechos respondem"
+     ]
+    ],
+    [
+     "Grafo, local",
+     [
+      "quem usa o mesmo depósito",
+      "anda pelas ligações"
+     ]
+    ],
+    [
+     "Grafo, global",
+     [
+      "que problemas se repetem",
+      "junta resumos de grupos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Montar o grafo antes de ver se as perguntas pedem relações.",
+  "Confiar numa ligação sem poder abrir o trecho de onde veio."
+ ],
+ "desafio": {
+  "pergunta": "Na distribuidora, quase todas as perguntas são sobre o prazo de um contrato, e chegam e-mails todo dia. Vale o grafo?",
+  "resposta": "Não por enquanto. A busca comum ou híbrida responde e é barata de atualizar. Meça antes quantas perguntas pedem relação entre fornecedores."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

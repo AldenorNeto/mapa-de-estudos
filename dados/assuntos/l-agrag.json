@@ -1,0 +1,47 @@
+{
+ "id": "l-agrag",
+ "nome": "RAG com agente",
+ "pai": "l-rag",
+ "ordem": 6,
+ "lugar": "Fica em RAG porque continua sendo buscar e responder, mas é o modelo que decide se busca outra vez.",
+ "patente": 5,
+ "motivo": "Resolve perguntas que pedem duas ou três buscas, ao preço de mais espera, mais custo e um laço que precisa parar.",
+ "frase": "No RAG com agente, o modelo escolhe o que buscar, lê o resultado e decide se responde ou procura de novo.",
+ "explicacao": [
+  "No RAG comum há uma busca, feita com a pergunta. Aqui o modelo lê o que veio na primeira e só então escreve a segunda. O modelo também pode trocar as palavras quando o resultado veio ruim.",
+  "Cada volta relê o que se acumulou. Se as três chamadas leem 4, 7 e 10 mil tokens, pedaços de texto cobrados, são 21 mil em vez de 4 mil.",
+  "Defina no código um máximo de buscas e de tempo, e o que fazer quando ele acaba: dizer que não achou. Se o caminho é sempre pedido e depois garantia, escreva as duas buscas fixas. Guarde o agente para quando o caminho varia."
+ ],
+ "exemplo": "Um cliente pergunta se o fone que comprou ainda está na garantia. O modelo busca o pedido e acha a data e o modelo do fone. Com o modelo em mãos, busca o prazo de garantia dele e então responde.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tokens lidos em uma pergunta",
+   "unidade": " mil",
+   "itens": [
+    [
+     "Uma busca",
+     4
+    ],
+    [
+     "Três chamadas: 4+7+10",
+     21
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Usar agente onde duas buscas fixas resolvem.",
+  "Deixar o laço sem limite e sem saída para quando nada é achado."
+ ],
+ "desafio": {
+  "pergunta": "O fone não aparece em nenhum pedido, e o agente já fez 3 buscas, o limite. O que ele faz?",
+  "resposta": "Diz que não encontrou o pedido e pede o número da compra, ou passa a uma pessoa. Não estima a garantia sem a data."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

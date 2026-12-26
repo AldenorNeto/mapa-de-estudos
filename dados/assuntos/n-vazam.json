@@ -1,0 +1,29 @@
+{
+ "id": "n-vazam",
+ "nome": "Vazamento de dados no treino",
+ "pai": "n-dados",
+ "ordem": 1,
+ "lugar": "Fica em Dados de treino porque nasce nos dados, numa coluna, numa linha repetida ou num preparo feito antes de dividir.",
+ "patente": 7,
+ "motivo": "A nota sobe em vez de cair, então ninguém desconfia. O modelo é publicado e falha no primeiro uso real.",
+ "frase": "Vazamento é o modelo receber no treino uma informação que não vai ter na hora de decidir de verdade.",
+ "explicacao": [
+  "O modelo usa o que ajudar a acertar, sem saber de onde veio. Há três entradas comuns. Uma coluna que só existe por causa da resposta, como a multa. Exemplos repetidos ou da mesma pessoa no treino e na prova. E um preparo, como escolher colunas ou calcular médias, feito com todos os dados antes de dividir.",
+  "Para cada coluna, pergunte: este valor já existia, desse jeito, no momento da decisão? Uma tabela atual guarda o estado de hoje, e não o daquele dia.",
+  "Divida primeiro e ajuste o preparo só no treino. Nota boa demais ou uma coluna que domina tudo pedem investigação antes de comemorar."
+ ],
+ "exemplo": "Uma academia quer prever quem vai cancelar no mês que vem. O modelo acerta 99% na prova. A coluna que mais pesa é multa de cancelamento cobrada, preenchida só depois que a pessoa já cancelou. Sem ela, o acerto cai para 71%. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Achar que separar o conjunto de teste basta: a coluna culpada está nos dois lados.",
+  "Calcular a média para preencher vazios usando também a prova."
+ ],
+ "desafio": {
+  "pergunta": "Sem a multa, outra coluna pesa muito: número de ligações ao atendimento, contado hoje. Você mantém?",
+  "resposta": "Só recalculada até a data da previsão. O total de hoje pode incluir a ligação em que a pessoa pediu para cancelar."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

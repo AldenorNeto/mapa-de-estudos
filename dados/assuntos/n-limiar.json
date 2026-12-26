@@ -1,0 +1,56 @@
+{
+ "id": "n-limiar",
+ "nome": "Escolha do limiar",
+ "pai": "n-aval",
+ "ordem": 2,
+ "lugar": "Fica em Avaliação de modelos porque o modelo entrega uma nota, e os erros medidos dependem do ponto em que ela vira decisão.",
+ "patente": 6,
+ "motivo": "Mover o corte muda quantas fraudes passam e quantos clientes bons são parados, sem treinar nada de novo.",
+ "frase": "O limiar é o valor a partir do qual a nota do modelo vira uma ação, como mandar um pedido para revisão.",
+ "explicacao": [
+  "O 0,5 que muitas bibliotecas usam por padrão não sabe quanto custa cada erro. Teste vários cortes em dados de validação e some o custo dos erros em cada um.",
+  "Subir o corte poupa revisões e deixa passar fraude. O melhor corte fica onde a soma é menor, e muda junto com os custos.",
+  "Há um atalho quando a nota é uma probabilidade calibrada, isto é, de cada 100 pedidos com nota 0,3, cerca de 30 são fraude. Aí compensa revisar acima de 10 dividido por 210, perto de 0,05. Na loja, 0,05 sai caro, sinal de que essa nota não está calibrada."
+ ],
+ "exemplo": "Uma loja tem 1000 pedidos, 20 deles fraudes. Deixar passar uma fraude custa R$ 200, e revisar um pedido bom custa R$ 10. Com corte 0,2, passam 2 fraudes e há 60 alarmes falsos: 2 vezes 200 mais 60 vezes 10 dá R$ 1.000.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Custo total em cada corte",
+   "unidade": " R$",
+   "itens": [
+    [
+     "0,9: passam 12, 2 alarmes",
+     2420
+    ],
+    [
+     "0,5: passam 6, 20 alarmes",
+     1400
+    ],
+    [
+     "0,2: passam 2, 60 alarmes",
+     1000
+    ],
+    [
+     "0,05: passa 1, 300 alarmes",
+     3200
+    ]
+   ],
+   "max": 3200,
+   "nota": "Números inventados. Custo: fraudes que passam vezes 200, mais alarmes falsos vezes 10."
+  }
+ ],
+ "erros": [
+  "Escolher o corte no conjunto de teste, que deixa de medir com honestidade.",
+  "Trocar de modelo quando bastava mover o corte."
+ ],
+ "desafio": {
+  "pergunta": "A revisão na loja passou a custar R$ 40 por pedido bom. Com os mesmos quatro cortes, qual você usa?",
+  "resposta": "O 0,5: 6 vezes 200 mais 20 vezes 40 dá R$ 2.000. O 0,9 dá R$ 2.480, o 0,2 dá R$ 2.800 e o 0,05 dá R$ 12.200."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

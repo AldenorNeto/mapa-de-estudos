@@ -1,0 +1,57 @@
+{
+ "id": "l-rperm",
+ "nome": "Permissões no RAG",
+ "pai": "l-rag",
+ "ordem": 5,
+ "lugar": "Fica em RAG porque a busca leva documentos até o modelo, e é nela que se decide o que cada pessoa pode ver.",
+ "patente": 7,
+ "motivo": "Sem filtro por usuário, o assistente entrega a qualquer um o trecho de um documento que ele nunca poderia abrir.",
+ "frase": "Permissão no RAG é buscar somente nos documentos que a pessoa que pergunta tem direito de ler.",
+ "explicacao": [
+  "O que entrou no pedido pode sair na resposta. Mandar na instrução que não revele salários falha com uma pergunta bem feita. O bloqueio tem de estar no código, antes do modelo.",
+  "Cada trecho leva no índice quem pode lê-lo, copiado do documento de origem. A busca recebe a identidade confirmada pelo login, nunca um nome digitado na conversa, e filtra durante a consulta. Filtrar só depois pode deixar vazio um resultado em que os primeiros colocados eram todos proibidos.",
+  "Permissões mudam. Se alguém perde o acesso, o índice e as respostas guardadas em cache precisam refletir isso. Teste com um usuário sem direito e confira os trechos recuperados, não só a resposta."
+ ],
+ "exemplo": "Num assistente interno, uma estagiária pergunta quanto ganha um coordenador. A planilha de salários está no mesmo índice do manual de férias. Sem filtro, a busca traz a planilha, e o modelo responde.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A pergunta da estagiária",
+   "passos": [
+    [
+     "dado",
+     "Login",
+     "diz quem pergunta"
+    ],
+    [
+     "passo",
+     "Filtra",
+     "só o que ela pode ler"
+    ],
+    [
+     "passo",
+     "Busca",
+     "o manual entra, salários não"
+    ],
+    [
+     "fim",
+     "Modelo",
+     "responde com o permitido"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar ao modelo a tarefa de esconder o que ele já recebeu.",
+  "Dividir uma resposta em cache entre pessoas com acessos diferentes."
+ ],
+ "desafio": {
+  "pergunta": "O índice copiou quem pode ler cada trecho quando a estagiária cobria um coordenador. Ela volta ao estágio. O que acontece?",
+  "resposta": "Ela continua vendo o que era do coordenador. Atualize o índice a cada mudança de acesso, ou consulte o sistema de permissões na hora da busca."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

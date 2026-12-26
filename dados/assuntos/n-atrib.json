@@ -1,0 +1,30 @@
+{
+ "id": "n-atrib",
+ "nome": "Engenharia de atributos",
+ "pai": "n-dados",
+ "ordem": 3,
+ "lugar": "Fica em Dados de treino porque trabalha sobre as colunas que o modelo vai receber, antes do treino.",
+ "patente": 5,
+ "motivo": "Em dados de tabela, uma coluna bem montada pode ensinar o que o modelo não tiraria sozinho do dado bruto.",
+ "frase": "Engenharia de atributos é transformar o dado bruto em colunas que mostram ao modelo o que importa.",
+ "explicacao": [
+  "Num carimbo de data, cada instante é único, e o padrão de sexta à noite fica escondido. Separado em dia e hora, ele se repete e pode ser aprendido.",
+  "As boas colunas vêm de quem conhece o trabalho: a cozinha sabe que a fila pesa. Crie poucas, com um motivo, e meça na validação se cada uma melhora.",
+  "Há dois cuidados. A conta precisa usar só o que existia no momento do pedido, senão vaza o futuro. E tem de ser feita igual no treino e no uso, de preferência pelo mesmo código.",
+  "Redes profundas aprendem muito disso sozinhas em imagem e texto. Em tabelas, o trabalho manual ainda costuma render."
+ ],
+ "exemplo": "Um restaurante quer prever atraso de entrega. A base tem a data e a hora do pedido como um carimbo só, além dos dois endereços. A equipe cria dia da semana, hora, distância e quantos pedidos estavam na fila naquele instante.",
+ "padrao": true,
+ "erros": [
+  "Criar centenas de colunas e manter as que parecem ajudar por sorte.",
+  "Calcular a fila com pedidos feitos depois do que se quer prever."
+ ],
+ "desafio": {
+  "pergunta": "A equipe quer a coluna tempo médio de atraso do entregador, calculada com a base inteira. Você aceita?",
+  "resposta": "Não desse jeito. A média inclui a própria entrega e entregas futuras. Calcule só com as entregas terminadas antes de cada pedido."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

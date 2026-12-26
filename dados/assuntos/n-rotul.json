@@ -1,0 +1,29 @@
+{
+ "id": "n-rotul",
+ "nome": "Rotulagem",
+ "pai": "n-dados",
+ "ordem": 4,
+ "lugar": "Fica em Dados de treino porque é o trabalho de pôr em cada exemplo a resposta que o modelo vai copiar.",
+ "patente": 5,
+ "motivo": "O modelo aprende as respostas que as pessoas marcaram, inclusive as confusas. Guia ruim vira erro que o treino não corrige.",
+ "frase": "Rotular é marcar em cada exemplo a resposta certa, e isso pede um guia e uma forma de conferir quem marca.",
+ "explicacao": [
+  "Os 86% parecem bons, mas quase tudo é dúvida. Se as duas sorteassem, cada uma com 10% de reclamação, já concordariam em 82: 81 dúvidas e 1 reclamação. O kappa de Cohen desconta essa sorte: 4 pontos ganhos dos 18 possíveis, cerca de 0,22. É pouco.",
+  "Discordância assim costuma apontar para o guia. “Cadê meu pedido?” é reclamação ou dúvida? Leiam juntos os 14 casos, escrevam a regra com exemplos e marquem um lote novo.",
+  "Depois, faça parte das mensagens passar por duas pessoas durante todo o trabalho, para ver se o critério se desviou. Um modelo pode sugerir rótulos e poupar tempo, mas quem aceita sem ler copia o erro dele."
+ ],
+ "exemplo": "Duas pessoas marcam 100 mensagens de clientes como reclamação ou dúvida. Cada uma marca 10 reclamações, mas só 3 são as mesmas. Elas concordam em 86 das 100.",
+ "padrao": true,
+ "erros": [
+  "Olhar só a porcentagem de acordo quando uma classe domina.",
+  "Forçar um rótulo em mensagem que o guia não cobre, sem opção de dúvida."
+ ],
+ "desafio": {
+  "pergunta": "A equipe propõe que uma terceira pessoa desempate os 14 casos e siga em frente. Isso basta?",
+  "resposta": "Não. O desempate limpa esses 14, mas a regra continua vaga e o próximo lote sai igual. Ajuste o guia e meça o acordo de novo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

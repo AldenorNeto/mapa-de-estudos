@@ -1,0 +1,29 @@
+{
+ "id": "n-desb",
+ "nome": "Classes desbalanceadas",
+ "pai": "n-dados",
+ "ordem": 2,
+ "lugar": "Fica em Dados de treino porque o problema é a proporção dos exemplos, com o caso que interessa aparecendo poucas vezes.",
+ "patente": 5,
+ "motivo": "Fraude, defeito e doença costumam ser raros. Um modelo que nunca os aponta ainda parece quase perfeito.",
+ "frase": "Há desbalanceamento quando uma resposta aparece muito mais que a outra, e o caso raro costuma ser o que importa.",
+ "explicacao": [
+  "O treino reduz o erro somado. Com 990 inteiros e 10 trincados, errar os raros custa pouco na soma. Por isso meça recall e precisão do caso raro, e não o acerto geral.",
+  "Há três saídas. Dar mais peso ao erro nos raros. Mudar a amostra, repetindo ou criando exemplos raros, ou usando menos dos comuns. E baixar o limiar, a nota a partir da qual se acusa defeito. Esta é a mais barata, sem novo treino.",
+  "Peso e amostragem mexem nas probabilidades que o modelo devolve, que deixam de refletir a proporção real. Reamostre só o treino: a prova precisa continuar com 1% de trincados. E nenhuma saída cria informação: se há 10 fotos de trincas, juntar mais trincas reais tende a valer mais."
+ ],
+ "exemplo": "Numa fábrica de copos, 10 de cada 1000 saem trincados. Um modelo que responde inteiro para todos acerta 99% e não acha nenhum trincado.",
+ "padrao": true,
+ "erros": [
+  "Balancear a base inteira antes de dividir, o que deixa a prova irreal.",
+  "Forçar metade e metade sem pensar no custo dos alarmes."
+ ],
+ "desafio": {
+  "pergunta": "A fábrica dobrou os pesos dos trincados e a prova foi equilibrada para 50% de cada. A precisão parece ótima. Você aceita?",
+  "resposta": "Não. Meça numa prova com 1% de trincados. Com metade de defeitos, os alarmes falsos parecem raros, e na linha real eles serão muitos."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

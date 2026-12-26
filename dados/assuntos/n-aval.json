@@ -6,19 +6,90 @@
  "lugar": "Fica em Aprendizado de máquina porque é como se mede se o que foi aprendido vale para dados novos.",
  "patente": 7,
  "motivo": "Uma nota medida no lugar errado faz um modelo ruim parecer bom, e a decisão de publicar sai dessa nota.",
- "frase": "Avaliação de modelos é medir se o modelo acerta em dados que ele não viu durante o treino.",
+ "frase": "Avaliação de modelos é medir se o modelo acerta em dados que ele não viu durante o treino, e de que jeito erra.",
  "explicacao": [
-  "Os dados são divididos em partes. O treino é onde o modelo ajusta seus números. A validação serve para escolher entre versões. O teste fica guardado e é usado uma vez só.",
-  "Quando algo do teste chega ao treino, a nota sai alta sem motivo. Isso é vazamento de dados. Um caso comum é o mesmo cliente aparecer no treino e no teste.",
-  "Com poucos dados, a validação cruzada divide tudo em partes e troca qual delas serve de teste. A métrica também precisa combinar com o problema. Em uma doença rara, dizer sempre que não há doença acerta quase tudo e não serve para nada."
+  "Os dados têm três papéis. No treino o modelo ajusta seus números. A validação escolhe entre versões e cortes. O teste dá a nota final, e perde o valor quando vira guia de escolha.",
+  "A separação precisa imitar o uso. Aqui o modelo deve servir também para cartões que nunca viu, então um cartão não pode estar dos dois lados. Como ele vai julgar compras futuras, o ideal é ainda testar num período posterior ao do treino. Informação que só a prova deveria ter e chega ao treino é vazamento.",
+  "A métrica vem do problema. Recall é a fração das fraudes achadas, e precisão é a fração dos alarmes que eram fraude. O modelo dá uma nota, e o corte que a transforma em ação decide o equilíbrio entre as duas. Quem decide o corte precisa conhecer o custo de cada erro.",
+  "A nota final vale para dados parecidos com os medidos. Se as fraudes mudam de jeito, é preciso medir de novo."
  ],
- "exemplo": "Uma equipe treina um modelo para detectar fraude em compras. Ela mistura todas as compras e sorteia as de treino e as de teste. O modelo vai muito bem no teste. Depois se descobre que o mesmo cartão aparece nas duas partes, e o modelo só reconheceu os cartões. Separando por cartão, a nota cai.",
+ "exemplo": {
+  "cena": "A equipe quer publicar o modelo para mandar compras suspeitas à revisão. Há 100 fraudes em cada 10000 compras. Os números são inventados.",
+  "passos": [
+   "Separa um teste por cartão e o guarda sem olhar.",
+   "Sorteando compras, o modelo pegava 90% das fraudes. Sem o mesmo cartão dos dois lados, pega 60%: antes ele reconhecia cartões.",
+   "Compara versões por validação cruzada, ainda separando por cartão, e olha as curvas de cada uma.",
+   "Escolhe o corte pelo custo de cada erro: pega 60 das 100 fraudes e gera 140 alarmes falsos, precisão de 30%.",
+   "Abre o teste uma vez, confirma números próximos e publica com acompanhamento."
+  ]
+ },
  "erros": [
-  "Achar que nota alta no treino prova que o modelo funciona. Ela mostra o que o modelo decorou, não o que aprendeu.",
-  "Usar o teste para escolher o modelo. Aí ele deixa de ser teste, porque já foi visto.",
-  "Achar que acerto é sempre a métrica certa. Com dados muito desbalanceados, um chute constante pode parecer bom."
+  "Achar que nota alta no treino prova que o modelo funciona.",
+  "Usar o teste para escolher o modelo ou o corte.",
+  "Aceitar o acerto geral quando o caso que importa é raro."
  ],
  "padrao": true,
+ "problema": "Um modelo de fraude em compras chega à reunião com 99% de acerto. Só 1 compra em 100 é fraude: responder sempre “não é fraude” dá os mesmos 99%. Ninguém sabe se ele serve.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do dado à decisão de publicar",
+   "passos": [
+    [
+     "passo",
+     "Separa o teste",
+     "por cartão"
+    ],
+    [
+     "passo",
+     "Compara versões",
+     "validação cruzada"
+    ],
+    [
+     "passo",
+     "Olha todos os cortes",
+     "curvas"
+    ],
+    [
+     "decisao",
+     "Escolhe o corte",
+     "custo de cada erro"
+    ],
+    [
+     "fim",
+     "Testa uma vez",
+     "e acompanha"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Fraudes achadas em cada divisão",
+   "unidade": "%",
+   "itens": [
+    [
+     "Sorteando compras",
+     90
+    ],
+    [
+     "Separando por cartão",
+     60
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "n-prec": "separa os dois erros: fraude que passa e cliente bom parado",
+  "n-limiar": "transforma a nota em revisão ou liberação, pelo custo de cada erro",
+  "n-validc": "mede várias vezes, para a escolha entre versões não depender de um sorteio",
+  "n-roc": "compara as versões em todos os cortes, antes de fixar um"
+ },
+ "comecar": "Escreva quem usa a resposta e quanto custa cada tipo de erro. Depois separe o teste imitando o que chegará no uso.",
+ "desafio": {
+  "pergunta": "Depois do teste, alguém move o corte até o teste mostrar 70% de fraudes achadas. Dá para anunciar 70%?",
+  "resposta": "Não. O corte foi escolhido olhando o teste, que virou validação. Escolha o corte na validação e meça em compras novas, ainda não vistas."
+ },
  "origem": {
   "tipo": "criado",
   "issues": []

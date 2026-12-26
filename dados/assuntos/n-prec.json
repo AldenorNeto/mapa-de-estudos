@@ -1,0 +1,70 @@
+{
+ "id": "n-prec",
+ "nome": "Precisão e recall",
+ "pai": "n-aval",
+ "ordem": 1,
+ "lugar": "Fica em Avaliação de modelos porque são as duas notas que dizem de que tipo são os erros de um classificador, coisa que o acerto geral esconde.",
+ "patente": 7,
+ "motivo": "Acerto alto pode esconder que o modelo deixa passar o que importa ou acusa quem não devia. Essas duas notas separam os dois erros.",
+ "frase": "Precisão diz quanto dos alarmes do modelo estava certo, e recall diz quanto dos casos reais ele encontrou.",
+ "explicacao": [
+  "A matriz de confusão, na figura, cruza o que era verdade com o que o modelo disse. O acerto geral é 954 de 1000, ou 95,4%, e não mostra nenhum dos dois problemas.",
+  "As duas notas costumam puxar uma contra a outra: um filtro mais desconfiado pega mais spam e também barra mais e-mail bom. Por isso decida antes qual erro custa mais. Sumir com a proposta de um cliente pesa mais que ver uma propaganda, então aqui a precisão manda. No uso, o recall pede sortear e-mails entregues.",
+  "A F1, média harmônica das duas, junta tudo num número, mas trata os erros como se pesassem igual."
+ ],
+ "exemplo": "Um filtro de spam lê 1000 e-mails, dos quais 100 são spam. Ele marca 90, e 72 desses são spam mesmo. A precisão é 72 de 90, ou 80%. O recall é 72 de 100, ou 72%.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Os 1000 e-mails do filtro",
+   "linhas": [
+    "Era spam",
+    "Era bom"
+   ],
+   "colunas": [
+    "Barrado",
+    "Entregue"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "72",
+      "spam barrado"
+     ],
+     [
+      "erro",
+      "28",
+      "spam que passou"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "18",
+      "e-mail bom sumido"
+     ],
+     [
+      "certo",
+      "882",
+      "entregue"
+     ]
+    ]
+   ],
+   "nota": "Números inventados. Precisão: 72 de 72+18. Recall: 72 de 72+28."
+  }
+ ],
+ "erros": [
+  "Citar só o recall: marcar tudo como spam dá 100% e não serve para nada.",
+  "Trocar as duas: a precisão olha o que foi marcado, o recall olha o que existia."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo filtro agora só move o suspeito para uma pasta que a pessoa olha todo dia. Você o deixa mais ou menos desconfiado?",
+  "resposta": "Mais desconfiado. Barrar um e-mail bom ficou barato, porque ele pode ser resgatado, então dá para trocar um pouco de precisão por recall."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

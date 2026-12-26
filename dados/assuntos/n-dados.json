@@ -1,0 +1,81 @@
+{
+ "id": "n-dados",
+ "nome": "Dados de treino",
+ "pai": "neu",
+ "ordem": 14,
+ "lugar": "Fica em Aprendizado de máquina porque os exemplos são a matéria de onde o modelo tira tudo o que sabe.",
+ "patente": 6,
+ "motivo": "Trocar de algoritmo não conserta exemplo que ensina a coisa errada. Quem responde pelo modelo precisa saber de onde eles vieram.",
+ "frase": "Dados de treino são os exemplos com que o modelo aprende, e ele só aprende o que esses exemplos mostram.",
+ "explicacao": [
+  "O modelo não sabe o que é doença. Ele ajusta números até acertar os exemplos, por qualquer pista que funcione. Se o papel branco acompanha a resposta sadia, o papel é uma ótima pista, e a prova tirada do mesmo lugar não denuncia nada.",
+  "Por isso a origem vem primeiro: os exemplos precisam parecer com o que o modelo vai encontrar, com a luz, os celulares e os casos difíceis da horta. Também é preciso poder usar esses dados, sobretudo quando são de pessoas.",
+  "Depois vêm a limpeza e os rótulos, e então a divisão. Dividir separa o que ensina do que prova, e os pedaços precisam ser independentes. Cada mudança na base fica registrada como uma versão, para repetir o treino e explicar uma piora."
+ ],
+ "exemplo": {
+  "cena": "A equipe refaz a base de fotos de folhas antes de treinar de novo. Os números são inventados.",
+  "passos": [
+   "Anota de onde veio cada foto: horta, celular, fundo, dia e quem marcou doente ou sadia.",
+   "Vê que o fundo separa as classes sozinho e fotografa folhas sadias na terra e doentes no papel.",
+   "Tira fotos repetidas e as que nem um agrônomo consegue ler, e revisa com um agrônomo os rótulos duvidosos.",
+   "Divide por planta, para que fotos da mesma planta não caiam no treino e na prova.",
+   "Mede numa horta que não forneceu nenhuma foto de treino, separando doentes e sadias."
+  ]
+ },
+ "padrao": true,
+ "problema": "Um aplicativo diz se a folha do tomateiro está doente e acerta muito na prova. Na horta, erra. As folhas doentes tinham sido fotografadas na terra, e as sadias, sobre papel branco.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da foto ao treino",
+   "passos": [
+    [
+     "dado",
+     "Fotos com origem",
+     "onde, quando e quem marcou"
+    ],
+    [
+     "passo",
+     "Cobre os casos",
+     "fundo e luz variados"
+    ],
+    [
+     "passo",
+     "Limpa e rotula",
+     "sem cópias e ilegíveis"
+    ],
+    [
+     "passo",
+     "Divide por planta",
+     "treino, validação, teste"
+    ],
+    [
+     "fim",
+     "Treina",
+     "com a versão anotada"
+    ]
+   ],
+   "volta": "Erro achado no uso, fora da prova, vira exemplo na próxima versão."
+  }
+ ],
+ "partes": {
+  "n-vazam": "acha a informação que a horta não vai dar, como a mesma planta nos dois lados",
+  "n-desb": "cuida do caso raro, como uma doença com poucas fotos",
+  "n-atrib": "monta colunas úteis quando o dado é tabela, como chuva e dias desde o plantio",
+  "n-rotul": "garante que doente e sadia sejam marcadas pelo mesmo critério"
+ },
+ "erros": [
+  "Achar que mais fotos do mesmo tipo resolvem o que falta.",
+  "Limpar os casos difíceis, que são os que o uso real traz.",
+  "Usar a horta de prova para corrigir a base e depois medir nela."
+ ],
+ "comecar": "Abra cem exemplos de cada classe e olhe um por um. Anote o que, além da resposta, diferencia as duas pilhas.",
+ "desafio": {
+  "pergunta": "A base ganhou 5000 fotos, todas de folhas sadias tiradas no papel branco. O acerto na prova sobe. Você publica?",
+  "resposta": "Não. O fundo voltou a indicar a resposta, e a prova deve ter o mesmo vício. Meça numa horta de fora e junte fotos sadias na terra."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
