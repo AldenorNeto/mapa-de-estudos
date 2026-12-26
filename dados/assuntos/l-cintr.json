@@ -1,0 +1,53 @@
+{
+ "id": "l-cintr",
+ "nome": "Arquivo de instruções do projeto",
+ "pai": "l-codag",
+ "ordem": 1,
+ "lugar": "É a parte do agente de código que carrega o que o projeto sabe e o código não conta.",
+ "patente": 7,
+ "motivo": "É lido em toda tarefa, então uma linha errada no AGENTS.md ou no CLAUDE.md se repete em todas elas.",
+ "frase": "Arquivo de instruções do projeto é um texto no repositório, como AGENTS.md ou CLAUDE.md, que o agente de código lê ao começar cada sessão.",
+ "exemplo": "O agente roda todos os testes, que levam meia hora, e edita uma pasta gerada por script. Duas linhas resolvem: como testar um arquivo só e de onde a pasta é gerada.",
+ "explicacao": [
+  "O agente começa cada sessão sem lembrar da anterior. O arquivo devolve a ele o que não dá para descobrir lendo o código: comandos, decisões da equipe, armadilhas, correções já repetidas.",
+  "Curto é melhor, porque cada linha disputa atenção com a tarefa. A documentação do Claude Code sugere menos de 200 linhas. No Claude Code, regra de uma pasta pode ir num arquivo lá dentro, lido só quando o agente trabalha ali.",
+  "O texto orienta, mas não obriga: o modelo pode deixar de seguir. O que não admite exceção vira verificação automática, como teste, bloqueio de permissão ou gancho, um comando que a ferramenta roda sozinha."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde pôr cada regra",
+   "colunas": [
+    [
+     "No arquivo",
+     [
+      "como testar um arquivo só",
+      "por que existe a pasta antiga",
+      "preferência com exceções"
+     ]
+    ],
+    [
+     "Em verificação",
+     [
+      "não editar a pasta gerada",
+      "formatar antes do commit",
+      "não ler o arquivo de senhas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Copiar para o arquivo o que o agente veria no próprio código.",
+  "Escrever IMPORTANTE em letras grandes e tratar isso como garantia."
+ ],
+ "desafio": {
+  "pergunta": "Mesmo com a linha no arquivo, o agente voltou a editar a pasta gerada. Você reescreve a linha com mais força?",
+  "resposta": "Não é o caminho mais seguro. Como essa regra não tem exceção, bloqueie a edição da pasta por permissão ou gancho, e deixe no arquivo a explicação de onde o conteúdo é gerado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

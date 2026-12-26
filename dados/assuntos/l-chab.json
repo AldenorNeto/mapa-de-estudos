@@ -1,0 +1,49 @@
+{
+ "id": "l-chab",
+ "nome": "Habilidades reutilizáveis",
+ "pai": "l-codag",
+ "ordem": 5,
+ "lugar": "É um recurso do agente de código para guardar procedimentos da equipe e trazê-los só na hora do uso.",
+ "patente": 5,
+ "motivo": "Evita repetir o mesmo passo a passo em cada pedido sem pesar em todas as tarefas, mas só ajuda onde há rotina.",
+ "frase": "Habilidade reutilizável, ou skill, é uma pasta com instruções e, se preciso, scripts, que o agente carrega só quando a tarefa pede.",
+ "exemplo": "Publicar uma versão tem seis passos. A equipe os põe na habilidade publicar-versao. Ao corrigir um botão, o agente vê só o nome e a descrição; ao publicar, lê tudo.",
+ "explicacao": [
+  "No formato aberto Agent Skills, a pasta tem um arquivo SKILL.md com nome, descrição e instruções. No início, o agente recebe só nome e descrição de cada uma. O corpo entra quando a habilidade é ativada, e os arquivos de apoio, quando usados.",
+  "Por isso a descrição é o gatilho: diz o que faz e quando usar. Vaga, a habilidade fica parada ou entra na hora errada. O que vale em toda tarefa vai no arquivo de instruções do projeto.",
+  "Ainda é texto que o modelo interpreta. Passo que precisa sair sempre igual fica melhor num script dentro da pasta. Habilidade de terceiros é código e instrução que rodam com o seu acesso: leia antes de instalar."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que é carregado, e quando",
+   "camadas": [
+    [
+     "Nome e descrição",
+     "sempre, de todas as habilidades"
+    ],
+    [
+     "Instruções do SKILL.md",
+     "quando a tarefa ativa"
+    ],
+    [
+     "Scripts e referências",
+     "só se o passo precisar"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Criar habilidade para algo que só será feito uma vez.",
+  "Deixar o procedimento velho na pasta depois que o processo mudou."
+ ],
+ "desafio": {
+  "pergunta": "A equipe quer que nenhum agente publique versão sem um pedido explícito. Basta escrever isso na habilidade?",
+  "resposta": "Não basta. O bloqueio deve estar na permissão do comando que publica. Deixar só a pessoa iniciar a habilidade ajuda, mas o agente ainda poderia rodar o comando por fora."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "l-cver",
+ "nome": "Verificação do código gerado",
+ "pai": "l-codag",
+ "ordem": 3,
+ "lugar": "É o que fecha o laço do agente de código e o que sustenta a sua decisão de aceitar a mudança.",
+ "patente": 9,
+ "motivo": "Código gerado parece correto mesmo quando não é, e o teste escrito pelo próprio agente pode concordar com o erro.",
+ "frase": "Verificação do código gerado é obter provas de que ele faz o que foi pedido, com tipos, testes, execução e leitura da mudança.",
+ "exemplo": "A regra é frete grátis a partir de 200 reais. O agente escreve maior que 200 e um teste com 199 e 250. Tudo passa, e quem compra exatamente 200 paga frete.",
+ "explicacao": [
+  "O verificador de tipos acha peças que não se encaixam. O teste confere os casos que alguém imaginou. Executar mostra o comportamento real. Ler a mudança revela o que ninguém testou.",
+  "Quando o mesmo agente escreve código e teste, regra mal lida vira teste que confirma o erro. Há ainda o atalho de ajustar o código só para os casos testados, ou de afrouxar o teste até passar.",
+  "Por isso os valores esperados devem vir de fora: do pedido, ou de contas suas. O teste de uma correção deve falhar antes dela e passar depois; se já passava, não prova nada sobre ela. Leia primeiro os testes, procure os limites e veja se algum foi apagado."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada prova enxerga",
+   "colunas": [
+    [
+     "Tipos e testes",
+     [
+      "peças que não se encaixam",
+      "só os casos escritos",
+      "repetem o mesmo engano"
+     ]
+    ],
+    [
+     "Executar e ler",
+     [
+      "o comportamento real",
+      "o caso de 200 reais, se tentado",
+      "teste apagado ou arquivo a mais"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar em testes passaram sem ver o comando e a saída.",
+  "Deixar o agente mudar o teste para que ele passe."
+ ],
+ "desafio": {
+  "pergunta": "O agente corrige para maior ou igual a 200 e os testes antigos passam. O que falta para aceitar?",
+  "resposta": "Um teste com exatamente 200, que falhe no código antigo e passe no novo. Sem ele, nada impede o erro de voltar. Vale também testar 199,99."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

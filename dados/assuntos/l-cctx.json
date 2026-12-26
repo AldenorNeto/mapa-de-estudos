@@ -1,0 +1,58 @@
+{
+ "id": "l-cctx",
+ "nome": "Contexto do repositório",
+ "pai": "l-codag",
+ "ordem": 2,
+ "lugar": "É a etapa do agente de código em que ele decide o que ler antes de mudar qualquer coisa.",
+ "patente": 7,
+ "motivo": "Arquivo certo fora da leitura vira função duplicada e chamada esquecida, por melhor que seja o modelo.",
+ "frase": "Contexto do repositório é o conjunto de arquivos e trechos que o agente de código de fato leu para entender onde e como mudar.",
+ "exemplo": "Pedido: mostrar a data no formato brasileiro. O agente não procura e cria outra função de data. Já havia uma, usada em 14 telas, que trata o fuso horário.",
+ "explicacao": [
+  "O agente não enxerga o repositório inteiro. Ele lista pastas, busca por texto e abre o que parece ligado à tarefa. Alguns produtos também montam um índice para buscar por sentido, que pode ficar atrasado em relação ao código. A busca por texto vê o estado atual, mas só acha o nome que foi procurado.",
+  "Ler demais também atrapalha. A janela de contexto é limitada, e a qualidade da lembrança cai quando ela enche. Despejar pastas inteiras esconde o trecho que importa.",
+  "Ajude com pistas: o arquivo, a mensagem de erro, um exemplo parecido do projeto. Em mudança grande, peça antes a lista do que será tocado e confira."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do pedido à mudança",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "data no formato brasileiro"
+    ],
+    [
+     "passo",
+     "Procura o que já existe",
+     "busca por data e por formatar"
+    ],
+    [
+     "passo",
+     "Lê a função e quem a chama",
+     "14 telas"
+    ],
+    [
+     "fim",
+     "Muda no lugar certo",
+     "sem criar outra igual"
+    ]
+   ],
+   "volta": "Se a busca não acha nada, tente outros nomes."
+  }
+ ],
+ "erros": [
+  "Colar o repositório inteiro achando que mais texto sempre ajuda.",
+  "Aceitar função nova sem perguntar se já existia uma."
+ ],
+ "desafio": {
+  "pergunta": "A busca por formatarData não acha nada, mas as telas já mostram datas certas. O que você pede ao agente?",
+  "resposta": "Que parta de uma tela que já mostra a data certa e siga o código até quem formata. O nome pode ser outro. Criar uma função nova só depois de confirmar que não há nenhuma."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

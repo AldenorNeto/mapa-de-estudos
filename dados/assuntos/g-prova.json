@@ -1,0 +1,69 @@
+{
+ "id": "g-prova",
+ "nome": "Conferência proporcional ao risco",
+ "pai": "g-delega",
+ "ordem": 3,
+ "lugar": "É o fim da delegação: quem pediu escolhe quanto examinar antes de aceitar e responder pelo resultado.",
+ "patente": 8,
+ "motivo": "Conferir tudo por igual gasta a atenção no botão e deixa passar o script que apaga dados sem volta.",
+ "frase": "Conferência proporcional ao risco é examinar mais a fundo a mudança que causa mais dano se estiver errada e que é mais difícil de desfazer.",
+ "exemplo": "No mesmo dia o agente muda a cor de um botão, o cálculo de juros e um script que apaga cadastros antigos. A pessoa olha o botão na tela, testa os juros à mão e ensaia o script numa cópia.",
+ "explicacao": [
+  "Duas perguntas definem o esforço: o que acontece se estiver errado, e dá para voltar atrás. O tamanho engana: uma linha errada num script de exclusão apaga a tabela inteira.",
+  "O esforço cresce em degraus: olhar funcionando, rodar os testes, ler cada linha, conferir contas com valores que você mesmo calculou, ensaiar numa cópia e pedir uma segunda pessoa.",
+  "Quando o dano não volta, a conferência não basta sozinha. Prepare a saída antes: cópia dos dados, liberação para poucos, botão de desligar. O ensaio só vale se a cópia tiver os casos estranhos dos dados reais."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Quanto conferir",
+   "linhas": [
+    "Dano pequeno",
+    "Dano grande"
+   ],
+   "colunas": [
+    "Dá para desfazer",
+    "Não dá para desfazer"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Olhar e testar",
+      "cor do botão"
+     ],
+     [
+      "certo",
+      "Ler antes de rodar",
+      "aviso enviado a clientes"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Ler e calcular à mão",
+      "juros da fatura"
+     ],
+     [
+      "certo",
+      "Ensaiar e ter cópia",
+      "apagar cadastros"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Decidir o quanto conferir pelo tamanho da mudança.",
+  "Ler tudo com o mesmo cuidado e chegar cansado justamente à parte perigosa."
+ ],
+ "desafio": {
+  "pergunta": "O script agora não apaga: só marca os cadastros antigos como inativos, e há um comando que desmarca. A conferência muda?",
+  "resposta": "Sim, pode ser menor, porque o erro se desfaz. Ainda vale contar quantos serão marcados e olhar uma amostra, já que cliente inativo por engano pode ficar sem acesso até alguém notar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

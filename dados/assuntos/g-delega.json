@@ -6,55 +6,114 @@
  "lugar": "Fica em Engenharia de software porque é um jeito de produzir o software, com tarefas entregues a um agente e conferidas depois.",
  "patente": 8,
  "motivo": "O resultado de um agente de código depende do tamanho da tarefa, do contexto entregue e da conferência no fim.",
+ "frase": "Delegar a um agente de código é entregar a ele uma tarefa escrita, com critério de pronto, e conferir o resultado antes de aceitar.",
+ "problema": "Alguém pede a um agente: melhore os lembretes de consulta. Ele muda o texto, o horário de envio e a tabela do banco, em doze arquivos. Ninguém sabe dizer se ficou certo, porque ninguém disse o que era certo.",
+ "exemplo": {
+  "cena": "Uma clínica quer que pacientes confirmem a consulta respondendo a uma mensagem. A pessoa responsável pelo sistema delega o trabalho a um agente.",
+  "passos": [
+   "Ela corta o trabalho: o primeiro pedido só registra a resposta SIM na consulta certa. Cancelar e remarcar ficam para depois.",
+   "Escreve a especificação: responder SIM marca como confirmada, não mexer no envio, e um teste com dois pacientes de mesmo nome.",
+   "O agente lê o projeto, muda o código, roda o teste, vê uma falha e corrige.",
+   "Ela vê que um erro marcaria a consulta errada. Lê cada linha que escolhe a consulta e testa numa cópia dos dados.",
+   "Acha que um paciente com duas consultas confirma as duas. Ajusta a especificação, pede a correção e só então aceita."
+  ]
+ },
+ "explicacao": [
+  "O agente só conhece o que está no pedido e o que consegue ver no projeto. Delegar é, antes de tudo, pôr por escrito o que estava na sua cabeça: para que serve, o que não tocar e como provar.",
+  "O tamanho vem antes do texto. Uma fatia pequena cabe numa especificação curta e numa leitura atenta. O pedido dos lembretes inteiros não permitiria nem uma coisa nem outra.",
+  "A conferência fecha o ciclo e não é igual para tudo: cresce com o dano e com a dificuldade de desfazer. O que ela acha volta para a especificação, como as duas consultas do mesmo paciente. Se você corrige a mesma coisa duas vezes e ela continua errada, recomece a conversa com um pedido que já traga o que aprendeu.",
+  "A tarefa passa para o agente, a responsabilidade não. Se o paciente errado for confirmado, quem aceitou a mudança responde. Por isso, delegue o que você consegue conferir."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A ida e a volta da delegação",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Pessoa",
+     "Escreve o pedido e decide se aceita."
+    ],
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "Lê o projeto, muda o código e roda os testes."
+    ],
+    [
+     "conferir",
+     "decisao",
+     "Conferência",
+     "Testes, leitura e ensaio, na medida do risco."
+    ],
+    [
+     "projeto",
+     "dado",
+     "Projeto",
+     "O código que já está em uso."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa"
+    ],
+    [
+     "agente",
+     "conferir"
+    ],
+    [
+     "projeto"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "agente",
+     "Especificação: registrar o SIM na consulta certa."
+    ],
+    [
+     "projeto",
+     "agente",
+     "Código que trata as mensagens.",
+     "dado"
+    ],
+    [
+     "agente",
+     "conferir",
+     "Mudança e saída dos testes."
+    ],
+    [
+     "conferir",
+     "pessoa",
+     "Duas consultas foram confirmadas de uma vez."
+    ],
+    [
+     "conferir",
+     "projeto",
+     "Depois de corrigida, a mudança entra."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-spec": "o texto que leva ao agente o objetivo, os limites, os exemplos e a prova, e que vira a régua da conferência",
+  "g-tarefa": "o recorte feito antes de escrever, que mantém cada pedido provável de conferir",
+  "g-prova": "a decisão de quanto examinar o que voltou, conforme o dano e a volta atrás"
+ },
+ "erros": [
+  "Pedir algo vago, como melhore os lembretes, e esperar que o agente adivinhe o objetivo.",
+  "Aceitar porque os testes passaram, sem ver se eles cobrem o que podia dar errado.",
+  "Tratar a mudança como problema do agente depois que você a aceitou."
+ ],
+ "comecar": "Escolha uma tarefa pequena que você saberia fazer. Antes de pedir, escreva em uma frase como vai saber que ficou pronta. Se não conseguir, a tarefa ainda não está pronta para delegar.",
+ "desafio": {
+  "pergunta": "A clínica agora quer que a resposta NÃO cancele a consulta e libere o horário. Isso entra no mesmo pedido do SIM, com a mesma conferência?",
+  "resposta": "Pedido separado, e conferência maior. Cancelar por engano libera o horário para outra pessoa, o que é difícil de desfazer. Especifique respostas ambíguas, ensaie numa cópia e, no começo, peça confirmação ao paciente antes de cancelar."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
- },
- "frase": "Delegar a um agente de código é entregar a ele uma tarefa escrita, com contexto e critério de pronto, e conferir o resultado antes de aceitar.",
- "explicacao": [
-  "Um agente de código lê o pedido e o que consegue ver do projeto, e então escreve as mudanças. Ele não sabe o que ficou só na cabeça de quem pediu. Tudo que importa precisa estar escrito no pedido.",
-  "Tarefa pequena e clara costuma sair bem. Tarefa grande, vaga ou que mexe em muitas partes ao mesmo tempo tende a sair com erros espalhados. Divida antes de pedir.",
-  "O último passo é a conferência. Quem delegou roda os testes, lê a mudança e confere se ela faz o que o pedido dizia. Sem esse passo, a delegação só empurra o problema para frente."
- ],
- "exemplo": "Pedido ruim: arrume o cadastro. Pedido bom: na tela de cadastro, o campo de telefone aceita só números e mostra erro quando passa de onze dígitos. Ao terminar, rode os testes de cadastro. Antes de aceitar, quem pediu lê a mudança.",
- "erros": [
-  "Pedir algo vago, como melhore o sistema, e esperar uma solução boa.",
-  "Não informar as regras do projeto, e o agente cria um padrão próprio.",
-  "Aceitar o resultado sem rodar os testes nem ler a mudança."
- ],
- "padrao": true,
- "figuras": [
-  {
-   "tipo": "fluxo",
-   "titulo": "Da tarefa à aceitação",
-   "passos": [
-    [
-     "passo",
-     "Escreve o pedido",
-     "contexto e critério de pronto"
-    ],
-    [
-     "passo",
-     "Agente escreve a mudança",
-     "só com o que está no pedido"
-    ],
-    [
-     "decisao",
-     "Os testes passam?",
-     "roda os testes do projeto"
-    ],
-    [
-     "passo",
-     "Lê a mudança",
-     "confere se faz o que foi pedido"
-    ],
-    [
-     "fim",
-     "Aceita",
-     "só depois da conferência"
-    ]
-   ],
-   "volta": "Se os testes falham, volta ao pedido com o erro descrito."
-  }
- ]
+ }
 }

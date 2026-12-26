@@ -1,0 +1,55 @@
+{
+ "id": "g-tarefa",
+ "nome": "Tamanho da tarefa delegada",
+ "pai": "g-delega",
+ "ordem": 2,
+ "lugar": "É a primeira escolha de quem delega: que pedaço do trabalho vai em cada pedido.",
+ "patente": 8,
+ "motivo": "O recorte decide se a mudança cabe na leitura de uma pessoa e se um erro aparece antes de contaminar o resto.",
+ "frase": "Tamanho da tarefa delegada é o recorte do trabalho em um pedaço com começo, fim e uma prova que mostre se ele foi feito.",
+ "exemplo": "Pedir cupom de desconto inteiro muda banco, cálculo e tela de uma vez. Em três pedidos, o primeiro só calcula: 100 reais com cupom de 10% viram 90, e um teste prova.",
+ "explicacao": [
+  "O agente avança em voltas, e cada uma se apoia na anterior. Uma suposição errada no começo se repete nos arquivos seguintes. Em tarefa longa, o contexto também enche, e instruções do início pesam menos.",
+  "Um bom recorte entrega algo que funciona e se confere sozinho: um teste, um comando, uma tela. Cortar por camada, primeiro todo o banco e depois toda a tela, adia a prova para o fim.",
+  "Há um mínimo. Se descrever e conferir custa mais que fazer, faça você mesmo. Também não delegue a decisão que você não saberia avaliar, como o desenho das permissões num sistema que ninguém entendeu. Aí peça investigação e opções."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Dois cortes do cupom",
+   "colunas": [
+    [
+     "Por camada",
+     [
+      "1. todas as tabelas",
+      "2. todas as regras",
+      "3. todas as telas",
+      "prova só no fim"
+     ]
+    ],
+    [
+     "Por fatia",
+     [
+      "1. calcular o desconto",
+      "2. aplicar no fechamento",
+      "3. recusar cupom vencido",
+      "prova em cada passo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Juntar tudo numa conversa longa e só conferir no fim, quando o erro do começo já se espalhou.",
+  "Delegar sem saber como será conferido."
+ ],
+ "desafio": {
+  "pergunta": "Falta trocar o texto de um botão do fechamento, e você já está com o arquivo aberto. Delega ou faz?",
+  "resposta": "Faz. Explicar qual botão e conferir a mudança custa mais que editar uma linha. Delegar compensaria se fossem dezenas de textos espalhados, com uma busca que prove que nenhum sobrou."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

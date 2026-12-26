@@ -1,0 +1,139 @@
+{
+ "id": "l-codag",
+ "nome": "Agentes de código",
+ "pai": "l-agente",
+ "ordem": 7,
+ "lugar": "É o agente cujo ambiente é o repositório: ele age lendo arquivos, editando e executando comandos.",
+ "patente": 8,
+ "motivo": "Boa parte da programação com IA passa por ele, e quem aceita a mudança precisa saber onde esse laço costuma falhar.",
+ "frase": "Agente de código é um agente que lê um repositório, edita arquivos, executa comandos e usa o resultado para decidir o próximo passo.",
+ "problema": "O carrinho cobra errado quando há cupom. Colando um trecho num chat, a resposta parece boa, mas o modelo não viu quem chama a função nem rodou nada. O erro continua em produção.",
+ "exemplo": {
+  "cena": "O mesmo defeito vai para um agente de código: uma compra de 100 reais com cupom de 10% e frete de 20 deveria dar 110, e o sistema mostra 108.",
+  "passos": [
+   "Ele lê o arquivo de instruções e aprende o comando de teste do projeto.",
+   "Busca por cupom, abre o cálculo do total e quem o chama.",
+   "Escreve um teste com os números do defeito. Ele falha: deu 108, porque o desconto caiu sobre o frete.",
+   "Muda o cálculo, roda de novo e vê outro teste falhar, o do cupom de valor fixo.",
+   "Corrige, os testes passam, e ele mostra a mudança e a saída. Uma pessoa lê antes de aceitar."
+  ]
+ },
+ "explicacao": [
+  "A diferença para o chat é o retorno. O modelo pede uma busca, uma edição ou um comando, o programa em volta executa, e o resultado volta. O teste que falha corrige o rumo sem ninguém no meio.",
+  "Esse laço é tão bom quanto o que ele observa. Sem comando que diga se deu certo, o agente para quando parece pronto. Com teste fraco, ele fica confiante no erro.",
+  "As falhas seguem as etapas: não acha o arquivo certo, ignora uma convenção, muda mais que o pedido ou ajusta o teste em vez do defeito. Cada uma tem um remédio nas partes abaixo.",
+  "Como ele executa comandos de verdade, o acesso importa. Trabalhe numa branch, limite o que roda sem aprovação e deixe segredos e produção fora do alcance."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O laço no defeito do cupom",
+   "nos": [
+    [
+     "pessoa",
+     "pessoa",
+     "Pessoa",
+     "Descreve o defeito e lê a mudança."
+    ],
+    [
+     "modelo",
+     "decisao",
+     "Modelo",
+     "Escolhe o próximo passo."
+    ],
+    [
+     "programa",
+     "passo",
+     "Programa",
+     "Executa o que o modelo pede."
+    ],
+    [
+     "repo",
+     "dado",
+     "Repositório",
+     "Arquivos do carrinho."
+    ],
+    [
+     "testes",
+     "passo",
+     "Testes",
+     "Dizem se o total está certo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "pessoa"
+    ],
+    [
+     "modelo",
+     "programa"
+    ],
+    [
+     "repo",
+     "testes"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "pessoa",
+     "programa",
+     "O total deveria ser 110 e mostra 108."
+    ],
+    [
+     "programa",
+     "modelo",
+     "Defeito, instruções e resultados."
+    ],
+    [
+     "modelo",
+     "programa",
+     "Pede busca, edição ou teste."
+    ],
+    [
+     "repo",
+     "programa",
+     "Cálculo do total.",
+     "dado"
+    ],
+    [
+     "programa",
+     "testes",
+     "Roda os testes."
+    ],
+    [
+     "testes",
+     "programa",
+     "Falha: o total deu 108, e não 110.",
+     "dado"
+    ],
+    [
+     "programa",
+     "pessoa",
+     "Mostra a mudança e a saída."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-cintr": "o que o agente lê em toda sessão: comandos, decisões e armadilhas que o código não conta",
+  "l-cctx": "os arquivos que ele acha e abre antes de mudar, sem os quais duplica ou esquece",
+  "l-cver": "as provas que alimentam o laço e sustentam a aceitação da mudança",
+  "l-cpar": "como rodar várias sessões sem que uma estrague o trabalho da outra",
+  "l-chab": "procedimentos da equipe guardados para entrar só quando a tarefa pede"
+ },
+ "erros": [
+  "Achar que o agente conhece o projeto inteiro e lembra da sessão anterior.",
+  "Aceitar o resumo dele como prova, sem ver a mudança e a saída dos comandos.",
+  "Dar acesso a produção para que ele teste."
+ ],
+ "comecar": "Escolha um defeito pequeno que você consiga reproduzir. Peça primeiro um teste que falhe, depois a correção. Leia a mudança inteira antes de aceitar.",
+ "desafio": {
+  "pergunta": "No defeito do cupom, o agente propõe mudar o valor esperado do teste para 108, e tudo passa. Você aceita?",
+  "resposta": "Só se a regra for mesmo descontar também sobre o frete, e isso quem decide é o negócio, não o teste. Pelo defeito descrito, o certo é 110: recuse a troca e peça a correção no cálculo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

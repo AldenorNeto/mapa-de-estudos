@@ -1,0 +1,96 @@
+{
+ "id": "l-cpar",
+ "nome": "Agentes em paralelo no repositório",
+ "pai": "l-codag",
+ "ordem": 4,
+ "lugar": "É um modo de usar o agente de código: várias sessões no mesmo repositório ao mesmo tempo.",
+ "patente": 5,
+ "motivo": "Separar pastas evita que um agente sobrescreva o outro, mas não que as mudanças se contradigam na junção.",
+ "frase": "Agentes em paralelo no repositório são várias sessões trabalhando ao mesmo tempo, cada uma numa cópia de trabalho e numa tarefa própria.",
+ "exemplo": "Um agente renomeia calcularTotal para somarPedido. Outro cria um relatório que chama calcularTotal. Cada um passa nos próprios testes, o git junta sem conflito, e o sistema quebra.",
+ "explicacao": [
+  "Na mesma pasta, um agente testa arquivos que o outro deixou pela metade. O git worktree cria pastas extras ligadas ao mesmo repositório, cada uma em sua própria branch, com histórico compartilhado.",
+  "Uma pasta nova traz só os arquivos versionados. O que o git ignora, como configuração local, não vem junto. E banco de dados e portas continuam disputados.",
+  "O git só acusa conflito quando as mudanças se chocam no texto. Contradição entre arquivos diferentes passa calada. Divida por áreas que não se chamam, junte uma por vez e rode a verificação completa depois de cada junção.",
+  "O limite costuma ser a sua conferência. Três agentes entregam três mudanças para a mesma pessoa ler."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Duas cópias, uma junção",
+   "nos": [
+    [
+     "repo",
+     "dado",
+     "Repositório",
+     "Histórico comum às duas pastas."
+    ],
+    [
+     "a",
+     "passo",
+     "Agente A",
+     "Renomeia a função."
+    ],
+    [
+     "b",
+     "passo",
+     "Agente B",
+     "Cria o relatório."
+    ],
+    [
+     "teste",
+     "decisao",
+     "Junção testada",
+     "Verifica tudo junto."
+    ]
+   ],
+   "fileiras": [
+    [
+     "repo"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "teste"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "repo",
+     "a",
+     "Cópia na branch A."
+    ],
+    [
+     "repo",
+     "b",
+     "Cópia na branch B."
+    ],
+    [
+     "a",
+     "teste",
+     "Nome novo da função."
+    ],
+    [
+     "b",
+     "teste",
+     "Chamada com o nome antigo."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que junção sem conflito é junção correta.",
+  "Paralelizar tarefas em que uma depende do resultado da outra."
+ ],
+ "desafio": {
+  "pergunta": "Os dois agentes precisam mexer no mesmo arquivo de rotas. Você ainda roda os dois juntos?",
+  "resposta": "Só se as mudanças forem pequenas e separadas. O mais seguro é deixar as rotas com um deles, ou fazer em sequência: o segundo começa depois que o primeiro foi conferido e juntado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
