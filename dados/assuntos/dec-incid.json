@@ -11,8 +11,9 @@
  "problema": "Um sistema começa a cobrar clientes duas vezes no mesmo pedido. O time demora a perceber e, enquanto investiga a causa, a cobrança duplicada continua saindo para cada pedido novo.",
  "explicacao": [
   "A primeira reação costuma ser procurar a causa. Mas enquanto a causa não aparece, o sistema continua errando. Quem responde a um incidente segura o estrago primeiro e só depois investiga.",
-  "Parar o estrago tem nome: mitigação. Pode ser desligar uma função, pausar um agente ou devolver a fila para trás. Essa ação é rápida e reversível, e por isso vem antes do diagnóstico.",
-  "Depois que o sistema está parado, vem o postmortem. Ele analisa o que aconteceu no sistema e nas decisões, sem procurar quem errou. Quando se procura culpado, as pessoas tendem a esconder o que sabem, e a causa real some."
+  "Parar o estrago tem nome: mitigação. Pode ser desligar uma função, pausar um agente ou voltar uma versão. O motivo da pressa é que o dano cresce com o tempo: com 8 cobranças erradas por minuto, parar aos 10 minutos deixa 80, e esperar 60 pela causa deixa 480. Mas desligar também custa, porque segura cobranças legítimas. Prefira cortar o menor pedaço que contém o erro. Depois confira se o contador de duplicadas parou de subir. Se não parou, o pedaço cortado não era o que causava o erro.",
+  "Mitigar não desfaz o que já saiu: os 80 clientes ainda precisam de estorno e de aviso. Com o estrago contido, o time investiga, corrige e religa aos poucos. Depois vem o postmortem, que analisa o sistema e as decisões sem procurar quem errou. Quando se procura culpado, as pessoas escondem o que sabem, e a causa real some.",
+  "O que dá para fazer antes decide a velocidade no dia: um alerta que avise, um botão que desligue só a parte com defeito e o nome de quem pode apertar. Com pouco tempo, comece pelo botão e pelo nome."
  ],
  "exemplo": {
   "cena": "Numa terça de manhã, o alerta de cobranças duplicadas dispara. Dez minutos depois, o time ainda discute se a falha está no pagamento ou na fila de pedidos, e cada minuto gera mais cobranças erradas.",
@@ -54,6 +55,22 @@
      "sem culpado, com ações de correção"
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Cobranças erradas conforme a hora de parar",
+   "max": 480,
+   "itens": [
+    [
+     "Desliga a rota aos 10 minutos",
+     80
+    ],
+    [
+     "Espera a causa até os 60",
+     480
+    ]
+   ],
+   "nota": "Números inventados: 8 por minuto. 8 x 10 = 80 e 8 x 60 = 480."
   }
  ],
  "partes": {

@@ -12,7 +12,8 @@
  "explicacao": [
   "A história mostra três decisões. O pedido precisa entrar inteiro ou não entrar, e isso é o papel da transação. O painel precisa de números sem travar a compra, então lê de um repositório analítico separado. E o banco que guarda o pedido precisa ser escolhido pela carga que recebe.",
   "Cada uma dessas decisões vira um assunto dentro desta página. O armazenamento decide como os dados são gravados e lidos. Quando os dados ficam em máquinas diferentes, juntá-los custa rede e tempo. A governança diz quem pode ler cada dado, e a migração diz como mudar a estrutura sem parar o sistema.",
-  "Por isso a ordem importa. Primeiro se decide o que é guardado e como. Depois se decide como as operações se misturam. Só então vale pensar em consultar volumes grandes e em mudar a estrutura com o sistema no ar."
+  "Entrar inteiro no banco não basta. Gravar o pedido e avisar a fila são duas escritas: se o programa cai entre elas, o estoque nunca fica sabendo. A saída é gravar o aviso no próprio banco, na mesma transação, e um processo enviá-lo depois. Isso se chama outbox, e o estoque precisa ignorar aviso repetido. Já a reserva da peça não pode esperar a fila, senão o último par é vendido duas vezes: ela entra na transação do pedido.",
+  "Com pouco tempo, cuide de transação, índices e backup testado. Cópia para análise vem quando o relatório atrapalha a venda, e dividir em várias máquinas só quando uma não der conta. O sinal está nas medidas: consultas lentas, conexões no limite e atraso da cópia."
  ],
  "exemplo": {
   "cena": "Um pedido de compra grava dados em um banco, enfileira um evento para o setor de estoque e aparece em um painel de acompanhamento. Caso inventado para ilustrar.",
@@ -125,6 +126,44 @@
      [
       "poucas consultas grandes",
       "lê milhões de linhas para somar"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "De onde ler um número?",
+   "linhas": [
+    "Pode atrasar",
+    "Precisa ser de agora"
+   ],
+   "colunas": [
+    "Lê poucas linhas",
+    "Lê muitas linhas"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Banco ou réplica",
+      "a lista de um cliente"
+     ],
+     [
+      "certo",
+      "Cópia analítica",
+      "o painel do mês"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Banco de pedidos",
+      "o estoque na compra"
+     ],
+     [
+      "erro",
+      "Rever a exigência",
+      "pesa na hora da venda"
      ]
     ]
    ]

@@ -10,10 +10,10 @@
  "frase": "Atributos de qualidade são as garantias que o sistema precisa ter além de funcionar, como crescer, continuar no ar, responder rápido e custar pouco.",
  "problema": "Um time entrega uma busca que funciona no teste, mas em um dia normal ela demora oito segundos. Ninguém tinha definido quanto tempo era aceitável, então ninguém sabia que estava errado.",
  "explicacao": [
-  "Atributos de qualidade são o que o sistema precisa garantir além de fazer o que foi pedido. A tela pode estar certa e ainda assim o sistema não servir, se cair na hora errada ou responder devagar.",
-  "Cada atributo precisa de um número, senão vira opinião. Rápido para quem? Uma meta como responder em até 300 milissegundos em 95 por cento dos pedidos pode ser testada e decidida.",
-  "Os atributos puxam a arquitetura. Escalabilidade pede partes que cresçam separadamente. Disponibilidade pede cópias e falha isolada. Latência pede menos saltos entre partes. Custo pede o que pode ser desligado quando não há uso. Quem escolhe um, empurra os outros.",
-  "Por isso o atributo vem antes da divisão. A lista de atributos define o que vale a pena sacrificar, e essa escolha precisa ser de quem responde pelo sistema, não só do código gerado."
+  "Atributos de qualidade são o que o sistema precisa garantir além de fazer o que foi pedido. A tela pode estar certa e ainda assim o sistema não servir, se cair na hora errada ou responder devagar. Cada atributo precisa de um número, senão vira opinião. Rápido para quem? Uma meta como responder em até 300 milissegundos em 95 por cento dos pedidos pode ser testada e decidida.",
+  "Por isso o atributo vem antes da divisão, porque cada um pede um desenho. Escalabilidade pede partes que cresçam separadamente, e disponibilidade pede cópias e falha isolada. Latência pede menos saltos entre partes, e custo pede o que dá para desligar.",
+  "Um atributo também puxa o outro. Cópias ajudam a disponibilidade e aumentam o custo. Folga protege a latência no pico e fica parada no resto do dia. Escolha dois ou três que o usuário sente ou que são caros de mudar depois, e escreva o que se aceita perder. Essa escolha é de quem responde pelo sistema, não do código gerado.",
+  "Cuidado com a média, que esconde quem sofre. Depois da correção, suponha 900 pedidos em 200 milissegundos e 100 em 3.000. A média é 480, mas um em cada dez espera três segundos, e o percentil 95 é 3.000: esse é o tempo dentro do qual ficam 95 em cada 100. Meça na carga do almoço, não de madrugada."
  ],
  "exemplo": {
   "cena": "Um app de entregas de comida funciona bem com cem pedidos por hora. No almoço de sexta, chegam mil. Os pedidos continuam sendo aceitos, mas o app leva quase um minuto para mostrar o status. Números inventados para o exemplo.",
@@ -48,6 +48,27 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "A média esconde quem espera",
+   "unidade": " ms",
+   "max": 3000,
+   "itens": [
+    [
+     "Meta para 95 em cada 100",
+     300
+    ],
+    [
+     "Média medida",
+     480
+    ],
+    [
+     "Percentil 95 medido",
+     3000
+    ]
+   ],
+   "nota": "Números inventados. (900 x 200 + 100 x 3.000) / 1.000 = 480."
   }
  ],
  "partes": {

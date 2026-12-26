@@ -9,8 +9,9 @@
  "frase": "Erros que aparecem quando duas transações rodam ao mesmo tempo e se atrapalham.",
  "explicacao": [
   "Anomalias são os problemas que aparecem quando duas transações rodam ao mesmo tempo sem isolamento suficiente. Elas se dividem em anomalias de leitura, em que uma transação enxerga dados alterados por outra, e anomalias de escrita, em que atualizações se atropelam. O caso do preço é de escrita: B gravou com base em uma leitura antiga e apagou a alteração de A.",
-  "Na leitura estão três casos. O dirty read é ler dado não confirmado. O non-repeatable read é a mesma linha mudar entre duas leituras. O phantom read é a mesma consulta devolver linhas novas. Na escrita estão o lost update (uma gravação sobrescreve outra sem ser vista) e o write skew (escritas em linhas diferentes quebram uma regra global).",
-  "Eliminar as anomalias de leitura não basta. Uma transação pode ler apenas dados confirmados e mesmo assim decidir errado, como no write skew, em que duas decisões corretas isoladamente quebram uma regra global. Por isso a classificação separa o que é lido do que é escrito."
+  "Na leitura estão três casos. O dirty read é ler dado não confirmado. O non-repeatable read é a mesma linha mudar entre duas leituras. O phantom read é a mesma consulta devolver linhas novas. Na escrita estão o lost update (uma gravação sobrescreve outra sem ser vista) e o write skew (escritas em linhas diferentes quebram uma regra global). Eliminar as de leitura não basta: no write skew, duas decisões corretas sobre dados confirmados quebram juntas a regra.",
+  "Para escolher a defesa, veja onde se grava. Se as duas transações gravam a mesma linha e a conta cabe num UPDATE, deixe o banco calcular. Se não cabe, trave a linha com SELECT FOR UPDATE ou confira a versão ao gravar. Em linhas diferentes, como no write skew, isso não basta: use SERIALIZABLE ou trave algo que as duas transações precisem pegar.",
+  "Subir o nível de isolamento tem efeito diferente em cada banco. No PostgreSQL, REPEATABLE READ aborta a segunda gravação na mesma linha, mas deixa passar o write skew. No MySQL, esse nível não aborta, e gravar o que se calculou de uma leitura sem trava apaga o outro. Nesses dois bancos, SERIALIZABLE cobre os dois casos, e a transação abortada se repete. Teste com duas sessões."
  ],
  "exemplo": {
   "cena": "Dois funcionários de uma loja alteram o preço de uma sandália ao mesmo tempo. O preço atual é 80. Números inventados para o exemplo.",
@@ -53,6 +54,44 @@
      "fim",
      "Preço fica 75",
      "o 90 some sem erro"
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Subir para REPEATABLE READ resolve? (PostgreSQL)",
+   "linhas": [
+    "Grava a mesma linha",
+    "Grava linhas diferentes"
+   ],
+   "colunas": [
+    "READ COMMITTED",
+    "REPEATABLE READ"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Perde calado",
+      "ler, calcular no código, gravar"
+     ],
+     [
+      "certo",
+      "Aborta a segunda",
+      "é preciso repetir"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Passa o write skew",
+      "a regra quebra"
+     ],
+     [
+      "erro",
+      "Passa o write skew",
+      "a regra quebra"
+     ]
     ]
    ]
   }

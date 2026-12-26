@@ -11,9 +11,8 @@
  "problema": "Um time precisa trocar a biblioteca de pagamentos antes de uma data fixa. Ninguém sabe ao certo se a nova funciona com todos os cartões. Esperar certeza perde o prazo, mas avançar sem cuidado pode parar as compras de todos.",
  "explicacao": [
   "A história mostrou que a certeza não chega a tempo. O time não testou tudo, mas também não ficou parado. Decidiu com a informação que tinha e escolheu o tamanho do passo pelo estrago possível.",
-  "Essa escolha tem duas partes. A primeira é a reversibilidade, que diz quanto custa voltar atrás. Quanto mais caro for voltar, mais cuidado a decisão pede. Esse ponto é tratado em \"Reversibilidade\".",
-  "A segunda é o risco, que junta a chance de dar errado com o tamanho do estrago. Um erro improvável e pequeno pode ser aceito. Um erro provável e grande pede passos pequenos. Isso está em \"Risco de uma decisão\".",
-  "Os dois juntos definem o tamanho do passo. Com volta fácil e risco baixo, avança-se rápido. Com volta cara e risco alto, avança-se devagar e com um plano para recuar."
+  "Essa escolha olha duas coisas. A \"Reversibilidade\" diz quanto custa voltar atrás. O \"Risco de uma decisão\" junta a chance de dar errado com o tamanho do estrago. Com volta fácil e risco baixo, avança-se rápido. Com volta cara ou risco alto, avança-se em passos pequenos e com um plano para recuar. Antes do primeiro passo, escreva o sinal que manda voltar, como recusas de cartão acima do normal, e quem olha esse número. Sem isso, cada um lê o resultado como quer.",
+  "Liberar para poucos tem um limite: só revela problemas que aparecem vezes suficientes nesse grupo. Suponha 2.000 compras por dia. Cinco por cento são 100 por dia, ou 700 em uma semana. Um banco que responde por 1 em cada 200 compras aparece em média 3,5 vezes nessa semana. Se ele falhar sempre, a taxa geral quase não se mexe. Por isso olhe o resultado separado por grupo, e não só o total. Os números são inventados."
  ],
  "exemplo": {
   "cena": "A equipe troca a biblioteca de pagamentos. O prazo é o fim do mês e faltam testes com alguns bancos. Alguém precisa decidir quanto testar antes de liberar.",
@@ -56,6 +55,27 @@
     ]
    ],
    "volta": "Se algum erro aparecer, volta ao passo anterior."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Compras vistas na semana de 5% dos clientes",
+   "unidade": " compras",
+   "max": 700,
+   "itens": [
+    [
+     "Todos os bancos",
+     700
+    ],
+    [
+     "Banco com metade das compras",
+     350
+    ],
+    [
+     "Banco com 1 em cada 200",
+     3.5
+    ]
+   ],
+   "nota": "Números inventados. 2.000 x 5% x 7 = 700; 700 / 2 = 350; 700 / 200 = 3,5 em média."
   }
  ],
  "partes": {

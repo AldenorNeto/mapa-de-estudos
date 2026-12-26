@@ -10,10 +10,10 @@
  "frase": "Responsabilidade por sistemas autônomos é definir quem responde quando um sistema age sozinho e erra.",
  "problema": "Uma loja online põe um agente de IA para aprovar pedidos de troca. Num dia ele aceita em lote trocas fora da política. Ninguém decidiu quem podia aprovar aquilo, e ninguém sabe dizer quem permitiu o agente agir assim.",
  "explicacao": [
-  "Um sistema autônomo escolhe e age sem que uma pessoa aprove cada passo. Isso tira o trabalho de quem opera, mas não tira a responsabilidade. Quando ele erra, a pergunta continua sendo quem responde por aquilo.",
-  "Responsável aqui quer dizer dono claro. Antes de liberar o agente, alguém precisa escrever o que ele pode decidir sozinho, o que exige aprovação e o que nunca faz. Esse limite tem nome: alçada de decisão.",
-  "Sem alçada, o agente decide tudo com a mesma confiança, e um erro pequeno pode virar um erro grande sem ninguém perceber. Por isso o limite vem antes do agente, e não depois do estrago.",
-  "Mesmo com limites escritos, algo vai escapar. Então também é preciso guardar o rastro: o que foi decidido, por quem e com qual informação. Sem ele, depois de um erro, ninguém consegue reconstruir o caso para aprender com ele."
+  "Um sistema autônomo escolhe e age sem que uma pessoa aprove cada passo. Isso tira trabalho de quem opera, mas não a responsabilidade. Responsável quer dizer dono claro. Antes de liberar o agente, alguém escreve o que ele decide sozinho, o que exige aprovação e o que nunca faz. Esse limite é a alçada de decisão.",
+  "Um teto por pedido não basta, porque o agente repete o mesmo raciocínio. Com teto de 200 reais, 40 trocas de 150 passam uma a uma e somam 6.000, o orçamento do mês. Um segundo teto, de 1.500 por hora, faria o agente parar depois da décima troca. Os valores são inventados.",
+  "O teto precisa estar no sistema que paga, não só na instrução do agente, que ele pode interpretar errado. O dono precisa poder pausá-lo e olhar um sinal: aprovações por hora acima do comum e uma amostra conferida toda semana.",
+  "Mesmo com limites, algo vai escapar. Então guarde o rastro: o que foi decidido, por quem, com qual informação e sob qual regra. Sem ele, ninguém reconstrói o caso para aprender. Com pouco tempo, faça primeiro o teto somado, o nome do dono e o registro."
  ],
  "exemplo": {
   "cena": "Uma loja online deixa um agente de IA resolver pedidos de troca. Numa sexta à noite, ele aceita trocas que a política não permite e gasta o orçamento do mês em uma hora.",
@@ -50,6 +50,23 @@
      "e responde pelo caso"
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Quanto o agente gasta na primeira hora",
+   "unidade": " reais",
+   "max": 6000,
+   "itens": [
+    [
+     "Só teto de 200 por pedido",
+     6000
+    ],
+    [
+     "Mais teto de 1.500 por hora",
+     1500
+    ]
+   ],
+   "nota": "Números inventados: 40 x 150 = 6.000 e 10 x 150 = 1.500 na primeira hora."
   }
  ],
  "partes": {

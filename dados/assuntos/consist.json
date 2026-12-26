@@ -11,9 +11,9 @@
  "problema": "Um cliente faz um pedido pelo celular. O caixa marca o pedido como pronto. O cliente abre o app e vê 'na fila', porque a leitura veio de uma cópia que ainda não recebeu a mudança. Ninguém sabe se é erro ou atraso, e o cliente liga para a loja.",
  "explicacao": [
   "Consistência descreve o que uma leitura pode devolver quando há várias cópias do dado. Na consistência forte, toda leitura vê a última escrita confirmada. Na eventual, leituras podem ver valores antigos por um tempo, e todas as cópias convergem depois. Entre as duas há níveis intermediários, como a causal, que garante que o efeito não aparece antes da causa.",
-  "No pedido da padaria, a leitura aceitou a cópia atrasada. Isso é consistência eventual, e serve para uma tela de acompanhamento. Se a loja liberasse a retirada com base nesse status, o atraso já seria um erro de entrega.",
-  "O teorema CAP explica o limite: quando a rede se divide, é preciso escolher entre consistência e disponibilidade. A forma de replicar, com líder e seguidores, multi-líder ou quorum, define qual garantia é possível.",
-  "Quando a consistência forte custa caro, o desenho muda. A saga organiza operações longas entre serviços, com compensação em vez de rollback. O CRDT deixa réplicas convergirem sem coordenar, mas não garante sozinho regras como saldo não negativo."
+  "A tela de acompanhamento da padaria pode ser eventual. Liberar a retirada por esse status, não. Entre os extremos há um meio barato: garantir que cada um leia o que acabou de escrever, mandando só essa leitura para a principal. O caixa marca, confere e vê pronto, enquanto os outros seguem na réplica. Ler tudo na principal é simples, mas concentra a carga nela e, se ela cair, essas leituras param.",
+  "Os 3 segundos do exemplo não são garantidos: o atraso cresce quando há muita escrita ou rede lenta. Meça o atraso da réplica, que no PostgreSQL aparece como replay_lag, e olhe os piores momentos, não a média. Defina quanto é aceitável e, passando disso, mande para a principal as leituras que não toleram esse atraso.",
+  "O CAP explica o limite: com a rede dividida, é preciso escolher entre consistência e disponibilidade. A forma de replicar, com um líder, vários ou por quorum, define o que é possível. Quando a consistência forte custa caro, o desenho muda. A saga organiza operações longas entre serviços, com compensação em vez de rollback. O CRDT deixa réplicas convergirem sem coordenar, mas não garante sozinho regras como saldo não negativo."
  ],
  "exemplo": {
   "cena": "Uma padaria tem um app de pedidos com duas cópias do status: a principal, onde o caixa marca o pedido como pronto, e uma réplica, que leva 3 segundos para atualizar. Números inventados para o exemplo.",
@@ -78,6 +78,44 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "De qual cópia ler o status?",
+   "linhas": [
+    "Atraso causa dano",
+    "Atraso só incomoda"
+   ],
+   "colunas": [
+    "Quem lê escreveu",
+    "Quem lê é outro"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Principal",
+      "confere o que marcou"
+     ],
+     [
+      "certo",
+      "Principal",
+      "liberar a retirada"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Principal só para ele",
+      "lê o que escreveu"
+     ],
+     [
+      "certo",
+      "Réplica basta",
+      "tela de acompanhamento"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {
@@ -92,8 +130,8 @@
  ],
  "comecar": "Liste os dados do sistema e, para cada um, escreva o que acontece se a leitura vier de uma cópia atrasada por alguns segundos, e quem aceita esse risco.",
  "desafio": {
-  "pergunta": "Na padaria, o app também libera a retirada quando o status é 'pronto'. Qual nível de consistência esse status precisa?",
-  "resposta": "Forte, ou ao menos uma leitura na cópia principal, porque liberar retirada com status antigo causa erro de entrega. Para a tela de acompanhamento, a eventual basta."
+  "pergunta": "A padaria põe uma segunda réplica, e cada leitura do app cai em uma delas. Um cliente vê 'pronto', atualiza a tela e volta a ver 'na fila'. Por quê, e o que fazer?",
+  "resposta": "A primeira leitura caiu numa réplica em dia, e a segunda, numa atrasada. Faça o mesmo cliente ler sempre da mesma réplica, para o status não voltar atrás. Se ela falhar, a troca precisa ir para uma cópia tão atualizada quanto ela, ou para a principal."
  },
  "origem": {
   "tipo": "anotacao",

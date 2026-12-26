@@ -8,10 +8,10 @@
  "motivo": "Reúne quase tudo o que sustenta o trabalho com IA. Só não chega a 10 por ser ampla demais para virar um alvo de estudo.",
  "frase": "Computação é o estudo de como máquinas e programas guardam, processam e trocam informação.",
  "explicacao": [
-  "Um clique simples atravessou várias áreas da computação. Cada uma esconde a complexidade da que está embaixo: a tela não sabe como a rede entrega, e o servidor não sabe como o banco procura. Esse esconder se chama abstração.",
-  "A abstração deixa cada pessoa trabalhar numa camada só. O preço aparece quando algo falha, porque o sintoma surge longe da causa. A lentidão aparecia na tela, e a causa estava no banco.",
-  "Por isso há dois tipos de área aqui. Umas explicam como as coisas funcionam, como hardware, redes e algoritmos. Outras juntam várias delas para um fim, como web, jogos e inteligência artificial. Segurança e engenharia atravessam todas.",
-  "Ninguém domina tudo. O que ajuda a decidir é conhecer o papel de cada camada, saber medir onde o tempo ou o erro está e ir fundo só ali."
+  "Um clique simples atravessou várias áreas da computação. Cada uma esconde a complexidade da que está embaixo: a tela não sabe como a rede entrega, e o servidor não sabe como o banco procura. Esse esconder se chama abstração. A abstração deixa cada pessoa trabalhar numa camada só. O preço aparece quando algo falha, porque o sintoma surge longe da causa. A lentidão aparecia na tela, e a causa estava no banco.",
+  "Há dois tipos de área aqui. Umas explicam como as coisas funcionam, como hardware, redes e algoritmos. Outras juntam várias delas para um fim, como web, jogos e inteligência artificial. Segurança e engenharia atravessam todas. Ninguém domina tudo: conheça o papel de cada camada e vá fundo onde a medida apontar.",
+  "O ganho de melhorar uma parte é limitado ao tempo que ela ocupa. O banco levava 1.700 de 2.000, ou 85 por cento. Zerar a rede pouparia só 150. Uma medida com um usuário também engana: com muitos, os pedidos fazem fila por uma peça no limite. Meça com carga e olhe os pedidos mais lentos.",
+  "Com pouco tempo, estude programação, depois bancos e redes, onde mora boa parte da espera de um site. Algoritmos ajudam quando os dados crescem. Sistemas distribuídos podem ficar para quando o sistema tiver várias máquinas."
  ],
  "exemplo": {
   "cena": "Uma pessoa mede o caminho inteiro de um clique na página do produto. A resposta leva 2.000 milissegundos. Os números são inventados.",
@@ -77,6 +77,44 @@
     ]
    ],
    "nota": "Desenho simplificado. Segurança e engenharia de software atravessam todas as camadas."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Onde procurar a lentidão?",
+   "linhas": [
+    "Lento com um usuário",
+    "Lento só com muitos"
+   ],
+   "colunas": [
+    "Uma parte domina",
+    "Tempo espalhado"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Atacar essa parte",
+      "o índice no banco"
+     ],
+     [
+      "certo",
+      "Cortar etapas",
+      "menos idas e dados"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Achar a fila",
+      "peça que chegou ao limite"
+     ],
+     [
+      "certo",
+      "Ver a máquina",
+      "processador e memória"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {
