@@ -1,0 +1,29 @@
+{
+ "id": "vi-invent",
+ "nome": "Inventário do que roda",
+ "pai": "vida",
+ "ordem": 3,
+ "lugar": "Fica em Vida do sistema em uso porque só dá para cuidar, atualizar ou desligar aquilo que se sabe que existe.",
+ "patente": 7,
+ "motivo": "Com agentes criando rotinas depressa, o que ninguém listou fica sem correção e sem dono até quebrar.",
+ "frase": "Inventário do que roda é a lista viva de sistemas, scripts, rotinas e agentes, com o lugar, a versão, os acessos e o dono de cada um.",
+ "explicacao": [
+  "A lista de memória deixa de fora justamente o que ninguém vigia. Descubra por rastros: agendadores das máquinas, serviços em execução, contas e chaves usadas por programas, registros de acesso ao banco e faturas mensais.",
+  "Planilha preenchida à mão envelhece na primeira semana. Prefira coletar de forma automática, só com permissão de leitura, o que a máquina sabe dizer: versões e tarefas. A pessoa completa o que só ela sabe: para que serve e quem responde.",
+  "Guarde quando cada item foi visto pela última vez. O que some pede conferência."
+ ],
+ "exemplo": "Uma transportadora lista 7 sistemas. Ao ler agendadores e acessos ao banco, acha mais 4 rotinas, uma delas num computador da expedição que envia a relação de carga dos caminhões. Total: 11.",
+ "erros": [
+  "Listar só servidores e esquecer o computador de mesa que roda uma tarefa agendada.",
+  "Copiar senhas e chaves para o inventário em vez de anotar onde ficam guardadas."
+ ],
+ "desafio": {
+  "pergunta": "Na transportadora, a coleta deixa de ver a rotina de carga há dez dias. Você a apaga do inventário?",
+  "resposta": "Não. Confira na expedição: o computador pode ter mudado de rede, a coleta pode ter falhado ou a rotina parou. Só retire depois de saber o que aconteceu, e registre o motivo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

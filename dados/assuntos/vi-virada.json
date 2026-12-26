@@ -1,0 +1,62 @@
+{
+ "id": "vi-virada",
+ "nome": "Troca de sistema",
+ "pai": "vida",
+ "ordem": 6,
+ "lugar": "Fica em Vida do sistema em uso porque trocar de sistema é uma fase da vida: os dados e o trabalho mudam de casa.",
+ "patente": 7,
+ "motivo": "Uma virada mal preparada mistura dados errados com registros novos, e depois de certo ponto não há como separar.",
+ "frase": "Troca de sistema é passar dados e trabalho do antigo para o novo, com prova de que nada se perdeu e critério para seguir ou voltar.",
+ "explicacao": [
+  "Copiar sem erro na tela não prova nada. Compare contagens e somas que o negócio reconhece: clientes, contratos abertos, saldo total. Depois confira alguns casos inteiros, de ponta a ponta.",
+  "Rodar em paralelo é alimentar os dois e comparar os resultados. Dá confiança, mas cobra trabalho em dobro, então tem prazo. Só um deles manda em cada dado; o outro não cobra nem envia nada ao cliente.",
+  "Escreva antes quem decide, o que precisa estar certo para virar e o que faz voltar. Ache o ponto sem volta: o momento em que o novo guarda registros que o antigo não consegue receber. Passar uma função por vez, como no strangler pattern, reduz o risco."
+ ],
+ "exemplo": "Numa locadora de equipamentos, os 4.200 contratos conferem, mas a soma a receber difere em R$ 1.350. A cópia ignorou multas. A virada espera a correção.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A virada na locadora",
+   "passos": [
+    [
+     "passo",
+     "Copiar e bater totais",
+     "contratos e valor a receber"
+    ],
+    [
+     "passo",
+     "Rodar em paralelo",
+     "só o antigo cobra"
+    ],
+    [
+     "decisao",
+     "Critérios cumpridos?",
+     "se não, corrige e repete"
+    ],
+    [
+     "passo",
+     "Virar",
+     "o novo passa a mandar"
+    ],
+    [
+     "fim",
+     "Ponto sem volta",
+     "primeira cobrança só no novo"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Conferir só a quantidade de registros, que pode bater com valores errados.",
+  "Decidir o critério de volta no meio da crise."
+ ],
+ "desafio": {
+  "pergunta": "A locadora virou de manhã. Às 10h, há erro num relatório, e 30 contratos já foram abertos no novo. Voltar?",
+  "resposta": "Pelo critério escrito. Erro de relatório que não afeta contrato nem cobrança se conserta para a frente. Voltar exigiria levar os 30 contratos ao antigo: só vale se o dano for maior."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

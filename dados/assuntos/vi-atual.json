@@ -1,0 +1,69 @@
+{
+ "id": "vi-atual",
+ "nome": "Manter atualizado",
+ "pai": "vida",
+ "ordem": 4,
+ "lugar": "Fica em Vida do sistema em uso porque o sistema envelhece mesmo sem mudança: o que está por baixo dele continua mudando.",
+ "patente": 7,
+ "motivo": "Pular várias versões de uma vez sai caro, e sistema sem suporte fica com falha conhecida sem correção.",
+ "frase": "Manter atualizado é trocar, com método, as versões de sistema operacional, linguagem e bibliotecas antes que o atraso se acumule.",
+ "explicacao": [
+  "No fim de suporte, o fornecedor deixa de corrigir a versão, inclusive falhas de segurança. O programa continua rodando, e o aviso passa despercebido. Anote a data de cada peça no inventário.",
+  "Passos pequenos mudam pouca coisa por vez, e a causa de uma quebra é fácil de achar. O que permite andar é um teste das tarefas que não podem falhar, rodado antes e depois.",
+  "Adiar é certo às vezes: sistema que sai de uso em poucos meses, ou véspera do período de pico. Adiamento bom tem motivo, data de revisão e proteção, como restringir o acesso."
+ ],
+ "exemplo": "Numa escola de idiomas, o sistema de matrícula roda numa linguagem sem suporte, três versões atrás. A matrícula abre em uma semana. A equipe restringe o acesso e marca três passos para depois, um por vez.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Quando atualizar",
+   "linhas": [
+    "Com teste das tarefas",
+    "Sem teste"
+   ],
+   "colunas": [
+    "Falha de segurança aberta",
+    "Sem urgência"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Atualize já",
+      "um passo, testa e publica"
+     ],
+     [
+      "certo",
+      "Siga o calendário",
+      "passos pequenos"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Proteja e teste",
+      "restringe o acesso e escreve o teste"
+     ],
+     [
+      "erro",
+      "Adiar sem data",
+      "o atraso só cresce"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Atualizar tudo de uma vez, na véspera do período de maior movimento.",
+  "Aceitar o número de versão que a IA sugeriu sem conferir a página do fornecedor."
+ ],
+ "desafio": {
+  "pergunta": "Na escola, surge uma falha explorada na versão atual, no meio da semana de matrícula, e não há teste. O que fazer?",
+  "resposta": "Reduza já a exposição, limitando quem alcança o sistema. Escreva o teste mínimo de matricular e cobrar. Sem suporte não há correção: se um passo pequeno, com volta, fechar a falha, aplique fora do atendimento."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

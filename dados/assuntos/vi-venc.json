@@ -1,0 +1,93 @@
+{
+ "id": "vi-venc",
+ "nome": "Vencimentos",
+ "pai": "vida",
+ "ordem": 5,
+ "lugar": "Fica em Vida do sistema em uso porque são prazos que correm sozinhos e param um sistema em que ninguém mexeu.",
+ "patente": 6,
+ "motivo": "O conserto é simples e conhecido, mas um esquecimento derruba tudo de uma vez, em data que dava para saber antes.",
+ "frase": "Vencimentos são os prazos de certificado, chave, token, domínio e licença que, quando estouram, param o sistema sem que ninguém tenha mudado nada.",
+ "explicacao": [
+  "Faça uma lista com o item, a data, o que para se vencer, quem renova e como. O aviso sai com folga para a renovação mais demorada e vai para um grupo, não para uma pessoa.",
+  "Automatizar ajuda e cria outro risco: a renovação falha calada, ou renova o arquivo e o serviço continua usando o antigo. Por isso, confira de fora, lendo a data do que está sendo entregue a quem usa.",
+  "A regra do setor está encurtando os certificados públicos de site, até o máximo de 47 dias em 2029."
+ ],
+ "exemplo": "O site de pedidos de um mercado renova o certificado sozinho, mas o servidor web não recarrega o arquivo. O registro diz sucesso, e semanas depois o navegador do cliente recusa o site.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde conferir a validade no site do mercado",
+   "nos": [
+    [
+     "renova",
+     "passo",
+     "Renovador",
+     "Grava o certificado novo no disco e registra sucesso."
+    ],
+    [
+     "web",
+     "passo",
+     "Servidor web",
+     "Entrega ao cliente o certificado que tem carregado."
+    ],
+    [
+     "vigia",
+     "passo",
+     "Vigia",
+     "Acessa o site de fora e lê a data."
+    ],
+    [
+     "time",
+     "pessoa",
+     "Equipe",
+     "Recebe o aviso e age."
+    ]
+   ],
+   "fileiras": [
+    [
+     "renova"
+    ],
+    [
+     "web"
+    ],
+    [
+     "vigia"
+    ],
+    [
+     "time"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "renova",
+     "web",
+     "Grava o arquivo novo, sem recarregar o servidor."
+    ],
+    [
+     "web",
+     "vigia",
+     "Mostra o certificado antigo, com poucos dias.",
+     "dado"
+    ],
+    [
+     "vigia",
+     "time",
+     "Avisa que o prazo entregue está acabando."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar no aviso do emissor, que pode ir para quem já saiu ou deixar de ser enviado.",
+  "Trocar a chave e esquecer um dos programas que usavam a antiga."
+ ],
+ "desafio": {
+  "pergunta": "No mercado, o vigia passa a ler a data do arquivo no disco, que é mais simples. Serve?",
+  "resposta": "Não. No disco está o certificado novo, mesmo com o servidor entregando o antigo. O vigia precisa acessar o site como um cliente e ler a validade do que recebeu."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

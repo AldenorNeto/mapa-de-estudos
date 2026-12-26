@@ -1,0 +1,105 @@
+{
+ "id": "vida",
+ "nome": "Vida do sistema em uso",
+ "pai": "eng",
+ "ordem": 17,
+ "lugar": "Fica em Engenharia de software porque é o trecho mais longo do trabalho: tudo o que acontece depois que a entrega vai ao ar.",
+ "patente": 8,
+ "motivo": "Com a IA, criar ficou barato e manter não, então cresce o que ninguém usa, conhece ou atualiza.",
+ "frase": "Vida do sistema em uso é o período depois da entrega: alguém precisa adotar, assumir, manter, trocar e um dia desligar o que foi criado.",
+ "problema": "Com um agente, uma rotina nova sai em uma tarde. Um ano depois, há várias que ninguém sabe quem cuida, uma parou calada e outra roda sem que ninguém leia o resultado.",
+ "explicacao": [
+  "A história mostra que entregar abre uma despesa que volta todo mês. Primeiro vem a adoção: se quem atende continua no papel, o resto do cuidado é gasto à toa. O que é usado precisa de um dono, com substituto, e de um lugar no inventário.",
+  "Com a lista na mão aparecem os trabalhos que ninguém pede e que param tudo quando faltam: atualizar o que está por baixo e renovar o que vence. Quando o sistema deixa de servir, a saída é trocar por outro ou aposentar, e os dois exigem cuidado com quem depende dele e com o histórico.",
+  "A decisão que a IA não toma por você é quanto cabe manter. Antes de aceitar mais uma rotina, pergunte quem vai usar, quem responde por ela, quantas horas por mês vai pedir e quando será reavaliada. Sem essas respostas, o certo pode ser um script descartável, rodado uma vez, ou não fazer."
+ ],
+ "exemplo": {
+  "cena": "Numa clínica, uma pessoa de tecnologia criou com IA 9 pequenos sistemas e rotinas em um ano. Ela tem 20 horas por mês para mantê-los, e cada um pede em média 4. Números inventados.",
+  "passos": [
+   "Ela levanta o que roda e descobre uma rotina esquecida no computador da recepção.",
+   "A conta fecha mal: 9 vezes 4 são 36 horas por mês, e há 20.",
+   "Para cada item, pergunta à clínica quem usa e quem decide. Quatro não têm uso que justifique o cuidado.",
+   "Antes de desligá-los, confere os registros de acesso, avisa e para sem apagar.",
+   "Os 5 que ficam ganham dono, substituto, lista de vencimentos e data para atualizar."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O que a clínica pede e o que há para manter",
+   "unidade": " h",
+   "max": 40,
+   "itens": [
+    [
+     "Pedido por 9 sistemas",
+     36
+    ],
+    [
+     "Disponível no mês",
+     20
+    ],
+    [
+     "Pedido pelos 5 que ficam",
+     20
+    ]
+   ],
+   "nota": "9 × 4 = 36 e 5 × 4 = 20 horas por mês. Números inventados para o exemplo."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "A vida de uma rotina depois de pronta",
+   "passos": [
+    [
+     "passo",
+     "Entrar em uso",
+     "piloto e adoção"
+    ],
+    [
+     "passo",
+     "Ganhar dono",
+     "e um lugar no inventário"
+    ],
+    [
+     "passo",
+     "Manter",
+     "atualizar e renovar"
+    ],
+    [
+     "decisao",
+     "Ainda compensa?",
+     "rever em data marcada"
+    ],
+    [
+     "fim",
+     "Trocar ou aposentar",
+     "sem perder uso nem histórico"
+    ]
+   ],
+   "volta": "Se compensa, continua sendo mantida até a próxima revisão."
+  }
+ ],
+ "partes": {
+  "vi-adoc": "a passagem do jeito antigo para o novo, sem a qual o resto cuida de algo que ninguém usa",
+  "vi-dono": "quem atende, decide e paga, para que cada item tenha a quem recorrer",
+  "vi-invent": "a lista do que existe, de onde partem a manutenção e o desligamento",
+  "vi-atual": "o trabalho contínuo de trocar versões antes que o suporte acabe",
+  "vi-venc": "o controle dos prazos que param o sistema sem que ninguém mexa nele",
+  "vi-virada": "o caminho para levar dados e trabalho a outro sistema, com volta planejada",
+  "vi-fim": "a saída segura do que não compensa mais, que libera horas para o resto"
+ },
+ "erros": [
+  "Considerar o trabalho encerrado no dia da entrega.",
+  "Manter tudo porque custou pouco para criar.",
+  "Apagar o que parece parado sem olhar quem ainda consulta."
+ ],
+ "comecar": "Na próxima vez que pedirem uma rotina nova, anote antes quatro linhas: quem usa, quem responde, quanto custa por mês e em que data rever. Depois faça o mesmo com a que mais faria falta hoje.",
+ "desafio": {
+  "pergunta": "Um agente se oferece para criar numa tarde a décima rotina da clínica. Os 5 itens mantidos já ocupam as 20 horas. Você aceita?",
+  "resposta": "Não como item permanente: faltam horas. Ou algum dos 5 sai, ou a clínica dá mais tempo, ou isso vira uma consulta rodada uma vez e descartada. Quem prioriza decide, sabendo o custo mensal."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

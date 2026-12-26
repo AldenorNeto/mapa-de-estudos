@@ -1,0 +1,29 @@
+{
+ "id": "vi-adoc",
+ "nome": "Adoção por quem usa",
+ "pai": "vida",
+ "ordem": 1,
+ "lugar": "Fica em Vida do sistema em uso porque é o primeiro período depois da entrega, quando as pessoas decidem se vão usar ou contornar.",
+ "patente": 8,
+ "motivo": "Um sistema que o balcão contorna não muda nada, por melhor que seja o código, e a IA não convence ninguém a trocar de hábito.",
+ "frase": "Adoção é o trabalho de fazer quem atende, vende ou registra passar de fato a usar o sistema novo no lugar do jeito antigo.",
+ "explicacao": [
+  "Instalar não é adotar. Comece por um piloto, um grupo pequeno e real. Treine no lugar de uso, com as tarefas do dia.",
+  "Resistência costuma trazer informação. Se alguém volta ao papel, observe a tarefa: pode haver um caso que o sistema não atende. Dê um canal fácil para avisar, e responda o que foi feito.",
+  "O jeito antigo pode conviver um tempo, com data para acabar e critério para essa data. Sem isso, a equipe mantém dois registros para sempre. Meça o uso real no dado."
+ ],
+ "exemplo": "Uma biblioteca troca o caderno por um sistema de empréstimo. No piloto, o balcão registra só 40 de cada 100 devoluções: devolver uma pilha exige abrir livro por livro. Criada a devolução em lote, passa a 95.",
+ "erros": [
+  "Dar o treino semanas antes, numa sala, e esperar que alguém lembre no balcão.",
+  "Contar logins como prova de que o trabalho passou para o sistema."
+ ],
+ "desafio": {
+  "pergunta": "A devolução em lote já existe, mas um turno da biblioteca segue no caderno. A data para recolhê-lo é segunda. Você recolhe?",
+  "resposta": "Antes, vá ao turno e veja uma devolução. Se falta caso atendido ou treino, resolva e marque nova data curta. Se nada impede e é hábito, combine com quem chefia o turno e recolha."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "vi-dono",
+ "nome": "Dono do sistema",
+ "pai": "vida",
+ "ordem": 2,
+ "lugar": "Fica em Vida do sistema em uso porque manter, trocar ou desligar qualquer coisa começa por saber quem responde por ela.",
+ "patente": 8,
+ "motivo": "Script feito em uma tarde com IA vira parte da rotina sem ninguém assumir, e o problema aparece quando o autor falta.",
+ "frase": "Dono do sistema é quem responde por ele depois de pronto: garante que alguém atenda, que haja quem decida e que o custo seja pago.",
+ "explicacao": [
+  "São três perguntas. Quem atende quando para? Quem decide o que muda e o que sai? Quem paga servidor, licença e horas? Cada resposta precisa de um nome ou cargo, e de um substituto.",
+  "Se só uma pessoa sabe rodar, férias viram parada. A passagem se prova fazendo. O substituto executa sozinho, com acessos próprios, a tarefa e o conserto mais comum, e completa o passo a passo onde travou.",
+  "Quem escreveu com IA ainda precisa entender o que o script faz. Se ninguém aceita ser dono, ou a coisa não vale o custo, ou a chefia designa alguém."
+ ],
+ "exemplo": "Numa padaria, um script no computador do gerente envia o pedido de farinha toda quinta. Ele sai de férias, desliga a máquina e na sexta falta farinha. Ninguém mais sabia que o script existia.",
+ "erros": [
+  "Escrever o nome da equipe inteira como dono, de modo que cada um espera o outro agir.",
+  "Passar o sistema com um documento que o substituto nunca testou."
+ ],
+ "desafio": {
+  "pergunta": "Na padaria, o gerente deixa um passo a passo do script e o nome de uma substituta. A passagem está feita?",
+  "resposta": "Ainda não. Numa quinta, ela envia o pedido sozinha, com o próprio acesso e sem a máquina dele ligada, e conserta uma falha simples. Onde travar, o passo a passo é completado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

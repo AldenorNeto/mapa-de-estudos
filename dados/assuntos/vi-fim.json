@@ -1,0 +1,68 @@
+{
+ "id": "vi-fim",
+ "nome": "Aposentar um sistema",
+ "pai": "vida",
+ "ordem": 7,
+ "lugar": "Fica em Vida do sistema em uso porque é a última fase: tirar de cena o que já não compensa manter.",
+ "patente": 7,
+ "motivo": "Sistema esquecido ligado segue custando e exposto, e apagado às pressas leva junto um uso ou um histórico que ninguém via.",
+ "frase": "Aposentar um sistema é desligá-lo sem quebrar quem ainda depende dele, guardar o que precisa ficar e encerrar acessos e custos.",
+ "explicacao": [
+  "Perguntar quem usa não basta, porque quem usa sem saber não responde. Olhe os registros de acesso por um período que inclua o fechamento do mês e, se houver, o do ano. Procure também outros sistemas que leem o banco, recebem arquivos ou chamam o serviço.",
+  "Avise com data e diga o que usar no lugar. Depois desligue de forma reversível: pare o serviço ou bloqueie o acesso, sem apagar. Quem foi esquecido reclama, e religar leva minutos.",
+  "Antes de apagar, defina o histórico que precisa ficar, por quanto tempo e como será lido; prazo legal se confirma com o jurídico. Por fim, retire contas, chaves, tarefas agendadas, cópias de segurança vencidas e contratos."
+ ],
+ "exemplo": "Uma cooperativa vai desligar o cadastro antigo de associados. Ninguém abre a tela há meses, mas o registro mostra o programa de cobrança consultando todo dia 1.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A ordem para desligar o cadastro",
+   "passos": [
+    [
+     "passo",
+     "Achar quem usa",
+     "acessos, inclusive de programas"
+    ],
+    [
+     "passo",
+     "Avisar com data",
+     "e mostrar o substituto"
+    ],
+    [
+     "passo",
+     "Desligar sem apagar",
+     "dá para religar"
+    ],
+    [
+     "decisao",
+     "Alguém reclamou?",
+     "espere um ciclo completo"
+    ],
+    [
+     "passo",
+     "Guardar o histórico",
+     "e testar a leitura"
+    ],
+    [
+     "fim",
+     "Apagar e cortar",
+     "acessos e custo"
+    ]
+   ],
+   "volta": "Se reclamarem, religue, resolva o uso e repita o desligamento."
+  }
+ ],
+ "erros": [
+  "Apagar no mesmo dia em que desliga.",
+  "Encerrar o servidor e deixar ativas as chaves dele."
+ ],
+ "desafio": {
+  "pergunta": "Na cooperativa, a cobrança já usa o cadastro novo, e o antigo está parado há uma semana sem queixa. Apaga?",
+  "resposta": "Não. Uma semana pode não incluir o dia 1. Espere o ciclo passar, considere o fechamento anual, guarde o histórico exigido e teste se dá para consultá-lo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
