@@ -59,7 +59,8 @@
  "partes": {
   "g-ubiq": "fixa as palavras que o balcão e o código usam, como reserva e venda",
   "g-ctxlim": "separa a loja da oficina, onde pedido quer dizer outra coisa",
-  "g-agreg": "mantém juntos os objetos que precisam mudar de uma vez para a regra valer"
+  "g-agreg": "mantém juntos os objetos que precisam mudar de uma vez para a regra valer",
+  "g-regra": "levanta e confirma as regras da loja, como quanto vale a reserva e o que a cancela"
  },
  "erros": [
   "Dar a uma mesma coisa um nome diferente no código e na conversa.",

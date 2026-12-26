@@ -1,0 +1,161 @@
+{
+ "id": "integ",
+ "nome": "Integração com sistemas existentes",
+ "pai": "comunic",
+ "ordem": 6,
+ "lugar": "Fica em Comunicação entre serviços porque é a conversa com um sistema que não vai mudar o jeito dele para facilitar a sua.",
+ "patente": 7,
+ "motivo": "Em empresa que não vende software, muito do trabalho é ligar sistemas comprados, e um atalho no banco alheio fura regras que ninguém vê.",
+ "frase": "Integração com sistemas existentes é fazer o seu programa trocar dados com um sistema comprado ou antigo que você não pode mudar.",
+ "problema": "Uma biblioteca quer reservas pelo site. O acervo está num programa comprado, e o agente propõe gravar direto no banco dele. No teste funciona. Na semana seguinte, um leitor bloqueado por multa consegue reservar.",
+ "explicacao": [
+  "Há quatro caminhos usuais. A API é a porta que o dono do sistema promete manter, e por ela costumam passar as regras dele. Sem API, a saída comum é o arquivo, que é mais lento e precisa de controle.",
+  "Ler o banco alheio resolve consultas, mas você passa a depender de tabelas que o fornecedor pode mudar na próxima versão. Peça acesso só de leitura e confira o que o contrato permite.",
+  "A tabela intermediária é um terreno combinado: um lado deixa os registros e o outro os busca, se foi feito para isso. Escrever direto nas tabelas dele pula validação, histórico e cálculos que vivem no programa, e o erro aparece longe de você.",
+  "Qualquer caminho pede a mesma conversa: quem é o oficial, o que acontece se o envio falhar, se repetir é seguro e quem percebe a diferença."
+ ],
+ "exemplo": {
+  "cena": "A mesma biblioteca, agora com calma. O fornecedor oferece uma API só de consulta e uma importação automática de arquivos de reserva.",
+  "passos": [
+   "A equipe define o oficial de cada dado: o acervo manda na situação do livro, e o site só guarda o pedido do leitor.",
+   "O site pergunta pela API se o livro está livre, na hora em que o leitor abre a página.",
+   "A cada 15 minutos, os pedidos vão em arquivo para a importação, que aplica as regras de multa e limite.",
+   "O site mostra \"pedido enviado\" e só diz \"reservado\" depois que o acervo confirma.",
+   "Todo dia, uma conferência compara os pedidos enviados com as reservas criadas e lista os recusados."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde o site chega ao acervo",
+   "nos": [
+    [
+     "site",
+     "passo",
+     "Site",
+     "Mostra o livro e guarda o pedido do leitor."
+    ],
+    [
+     "api",
+     "passo",
+     "API",
+     "Responde se o livro está livre."
+    ],
+    [
+     "arq",
+     "dado",
+     "Arquivo",
+     "Leva os pedidos de reserva."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Tabelas do fornecedor, que o site não toca."
+    ],
+    [
+     "acervo",
+     "passo",
+     "Acervo",
+     "Aplica multa e limite e cria a reserva."
+    ]
+   ],
+   "fileiras": [
+    [
+     "site"
+    ],
+    [
+     "api",
+     "arq",
+     "banco"
+    ],
+    [
+     "acervo"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "site",
+     "api",
+     "Pergunta se o livro está livre."
+    ],
+    [
+     "api",
+     "acervo",
+     "Consulta a situação no sistema oficial."
+    ],
+    [
+     "site",
+     "arq",
+     "Grava os pedidos a cada 15 minutos."
+    ],
+    [
+     "arq",
+     "acervo",
+     "É lido pela importação do fornecedor."
+    ],
+    [
+     "acervo",
+     "banco",
+     "Grava a reserva já conferida."
+    ],
+    [
+     "site",
+     "banco",
+     "Gravar direto pularia o bloqueio por multa.",
+     "barrada"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada caminho cobra de você",
+   "colunas": [
+    [
+     "API",
+     [
+      "regras do dono valem",
+      "os dois precisam estar no ar",
+      "só faz o que ela oferece"
+     ]
+    ],
+    [
+     "Arquivo",
+     [
+      "funciona com sistema antigo",
+      "o dado chega depois",
+      "exige controle de falta e repetição"
+     ]
+    ],
+    [
+     "Ler o banco",
+     [
+      "bom para consultar",
+      "quebra se a tabela mudar",
+      "não serve para gravar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "in-arq": "é o cuidado com o arquivo de pedidos, para o acervo não importar metade nem repetir",
+  "in-lote": "é o que deixa o envio dos pedidos cair no meio e rodar de novo sem criar reserva dobrada",
+  "in-recon": "é a conferência diária que acha o pedido que saiu do site e não virou reserva"
+ },
+ "erros": [
+  "Gravar no banco do fornecedor porque no teste a tela mostrou o registro.",
+  "Deixar os dois sistemas editarem o mesmo dado, sem dizer qual vence.",
+  "Dar a integração por pronta sem um jeito de saber que ela parou."
+ ],
+ "comecar": "Pergunte ao fornecedor ou a quem cuida do sistema quais portas oficiais existem. Depois escreva, para cada dado trocado, quem é o oficial e como você vai perceber uma falha.",
+ "desafio": {
+  "pergunta": "A biblioteca não consegue API nem importação, só a senha do banco do acervo. O site ainda deve reservar sozinho?",
+  "resposta": "Não grave no banco. Se o contrato permitir, leia a situação do livro com um usuário só de leitura e mande o pedido para uma fila que a bibliotecária lança no programa. Leve ao fornecedor o pedido de importação, com o custo do trabalho manual."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

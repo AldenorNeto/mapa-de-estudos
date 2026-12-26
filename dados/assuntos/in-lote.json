@@ -1,0 +1,57 @@
+{
+ "id": "in-lote",
+ "nome": "Processamento em lote repetível",
+ "pai": "integ",
+ "ordem": 2,
+ "lugar": "Fica em Integração com sistemas existentes porque levar muitos registros de um sistema a outro costuma ser um lote, que pode parar no meio.",
+ "patente": 7,
+ "motivo": "Rodar de novo é a reação natural a um lote que caiu, e sem preparo isso cobra duas vezes ou deixa gente de fora.",
+ "frase": "Processamento em lote repetível é tratar muitos registros de um período de um jeito que permite rodar de novo sem repetir nem pular nenhum.",
+ "explicacao": [
+  "Um lote pode cair em qualquer linha. Se não sabe o que já fez, resta repetir tudo ou adivinhar onde parou.",
+  "A defesa é uma chave única no banco, como aluno e mês. O efeito e a marca de feito são gravados na mesma transação. Quando o efeito está em outro sistema, envie a chave junto, se ele aceitar.",
+  "Grave em blocos pequenos. Passe o período como parâmetro, para refazer março em abril. Ao receber um lote da IA, interrompa um ensaio no meio e rode outra vez."
+ ],
+ "exemplo": "Uma escola de idiomas gera 600 mensalidades e o lote cai depois de criar 350. Rodando de novo, as 350 já têm a chave e são puladas. As 250 restantes são criadas.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Cada aluno na segunda execução",
+   "passos": [
+    [
+     "dado",
+     "Aluno e mês",
+     "chave da mensalidade"
+    ],
+    [
+     "decisao",
+     "Chave já existe?",
+     "sim: pula e conta"
+    ],
+    [
+     "passo",
+     "Cria e marca",
+     "na mesma transação"
+    ],
+    [
+     "fim",
+     "Relatório",
+     "350 puladas + 250 criadas = 600"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar o progresso como número da linha numa lista que muda de ordem.",
+  "Apagar o período para rodar de novo, levando junto o que já foi pago."
+ ],
+ "desafio": {
+  "pergunta": "A escola descobre que as 600 mensalidades saíram com o preço antigo. Basta corrigir o preço e rodar o lote de novo?",
+  "resposta": "Não, o lote pula as chaves que existem. Faça uma correção própria no que não foi pago, guarde o valor antigo e trate os pagos à parte."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

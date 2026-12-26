@@ -1,0 +1,56 @@
+{
+ "id": "dec-proc",
+ "nome": "Mapa do processo",
+ "pai": "dec-prob",
+ "ordem": 10,
+ "lugar": "Fica em Definição do problema porque mostra em que trecho do caminho a dor nasce, antes de alguém escolher o que construir.",
+ "patente": 8,
+ "motivo": "Evita que se automatize um passo de dez minutos num caminho de quatro dias, onde o que pesa é a espera entre as pessoas.",
+ "frase": "Mapa do processo é o desenho de tudo o que acontece do pedido até a entrega: passos, esperas, desvios e onde cada dado nasce.",
+ "explicacao": [
+  "Siga um caso real do começo ao fim, com quem faz e com os horários registrados. O procedimento escrito diz como deveria ser; o mapa mostra como é.",
+  "Anote em cada passo quem faz, quanto tempo leva o trabalho e quanto tempo o caso fica parado antes dele. Marque as exceções, como documento que volta, e onde um dado é digitado pela primeira vez.",
+  "Só então escolha onde mexer. Antes de automatizar um passo, pergunte o que aconteceria se ele sumisse: conferência repetida ou cópia entre sistemas podem sair. Na próxima vez que pedirem para automatizar uma tela, siga três casos antes."
+ ],
+ "exemplo": "Numa clínica, um exame leva 96 horas do pedido ao resultado. A equipe queria automatizar a digitação do laudo, que leva 10 minutos. O resto é quase todo espera.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Para onde vão as 96 horas do exame",
+   "unidade": " h",
+   "max": 96,
+   "itens": [
+    [
+     "Esperando o convênio autorizar",
+     48
+    ],
+    [
+     "Esperando a vaga de coleta",
+     24
+    ],
+    [
+     "Análise no laboratório",
+     4
+    ],
+    [
+     "Esperando o médico liberar",
+     20
+    ]
+   ],
+   "nota": "Números inventados. 48 + 24 + 4 + 20 = 96 horas. A digitação, de 10 minutos, está dentro da análise."
+  }
+ ],
+ "erros": [
+  "Desenhar só o caminho feliz, sem o caso que volta por falta de documento.",
+  "Fazer o mapa numa sala, sem quem executa cada passo."
+ ],
+ "desafio": {
+  "pergunta": "Na clínica, o convênio passa a autorizar na hora e nada mais muda. O prazo cai para quanto, e onde você olha agora?",
+  "resposta": "De 96 para 48 horas: 24 + 4 + 20. O maior trecho passa a ser a vaga de coleta. Olhe a agenda e por que há um dia de fila, antes de pensar na digitação."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

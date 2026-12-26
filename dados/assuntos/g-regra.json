@@ -1,0 +1,69 @@
+{
+ "id": "g-regra",
+ "nome": "Regras de negócio",
+ "pai": "g-modelo",
+ "ordem": 4,
+ "lugar": "Fica em Modelagem de domínio porque nomes dizem o que as coisas são, e as regras dizem o que pode acontecer com elas.",
+ "patente": 8,
+ "motivo": "O agente completa a regra que faltou com um valor plausível, o teste dele confirma, e a cobrança sai errada sem nenhum erro na tela.",
+ "frase": "Regras de negócio são as decisões que a empresa tomou sobre o que pode, quanto custa e o que acontece em cada caso, e que o código precisa cumprir.",
+ "explicacao": [
+  "A regra está no cartaz, na cabeça do caixa e no código antigo. No código, procure condições, números soltos e nomes de cliente, e pergunte por que existem.",
+  "Confirme com quem decide, nem sempre quem opera. Escreva exemplos nos limites, porque a frase \"os primeiros 15 minutos são grátis\" não diz o que ocorre no minuto 15.",
+  "Quando o pedido não diz, o agente escolhe o que é comum em outros sistemas. Peça que ele liste o que supôs antes de codificar. Na próxima tarefa com valor, prazo ou permissão, leve essa lista a quem decide e transforme as respostas em testes."
+ ],
+ "exemplo": "Num estacionamento, quem sai às 14h15 tendo entrado às 14h00 não paga. Às 14h16 paga R$ 8. O agente, sem saber, tinha posto 10 minutos de tolerância.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que fazer com cada regra encontrada",
+   "linhas": [
+    "Está no código antigo",
+    "Não está no código antigo"
+   ],
+   "colunas": [
+    "Quem decide confirma",
+    "Quem decide não reconhece"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Regra viva",
+      "escrever com exemplo"
+     ],
+     [
+      "erro",
+      "Suspeita",
+      "defeito ou acordo antigo"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Falta fazer",
+      "só alguém sabia"
+     ],
+     [
+      "erro",
+      "Inventada",
+      "ninguém pediu"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aceitar o valor do agente porque o teste que ele escreveu passou.",
+  "Copiar o código antigo como verdade, com os defeitos junto."
+ ],
+ "desafio": {
+  "pergunta": "O código antigo dá 30 minutos grátis a uma placa específica, e o caixa não sabe o motivo. O sistema novo copia a exceção?",
+  "resposta": "Não copie nem apague por conta própria. Pergunte a quem decide preços. Se for um acordo vigente, vira cadastro com dono e validade, não placa fixa no código. Se ninguém reconhecer, registre a decisão de tirar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

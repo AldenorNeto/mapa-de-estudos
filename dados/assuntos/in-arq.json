@@ -1,0 +1,57 @@
+{
+ "id": "in-arq",
+ "nome": "Troca de arquivos",
+ "pai": "integ",
+ "ordem": 1,
+ "lugar": "Fica em Integração com sistemas existentes porque o arquivo é muitas vezes a única porta que um sistema antigo ou comprado oferece.",
+ "patente": 7,
+ "motivo": "Um arquivo lido pela metade ou duas vezes não dá erro: os dados entram faltando ou dobrados, e quem descobre é o usuário.",
+ "frase": "Troca de arquivos é um sistema gravar dados num arquivo para outro ler depois, com regras para saber se ele chegou inteiro e na hora certa.",
+ "explicacao": [
+  "O arquivo existe antes de estar pronto: quem lê pode pegar a primeira metade. Por isso grave com um nome provisório e troque o nome no final. No mesmo sistema de arquivos, o padrão POSIX troca o nome de uma vez.",
+  "Nome trocado não prova conteúdo completo. Uma última linha de controle traz a contagem, e o leitor recusa o arquivo se ela não bater. Um número de sequência no nome revela repetido, atrasado e faltando.",
+  "O contrato define colunas, separador, codificação, formato de data e o que fazer com linha ruim. Linha rejeitada vai, com o motivo, para um relatório que alguém lê. Escreva o contrato antes do código."
+ ],
+ "exemplo": "A matriz de um mercado envia 3.000 preços às lojas. Uma loja lê durante a cópia e atualiza só 1.800. Com nome provisório e a linha FIM;3000, ela espera ou recusa.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que a loja faz antes de usar o arquivo 42",
+   "passos": [
+    [
+     "dado",
+     "Arquivo 42",
+     "só aparece com o nome final"
+    ],
+    [
+     "decisao",
+     "O 42 já foi aplicado?",
+     "sim: ignorar e avisar"
+    ],
+    [
+     "decisao",
+     "Contagem bate?",
+     "FIM;3000 e 3.000 linhas"
+    ],
+    [
+     "fim",
+     "Aplica e guarda o 42",
+     "não aplica de novo"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ler qualquer arquivo que apareça na pasta, sem saber se a gravação terminou.",
+  "Pular linha ruim em silêncio e informar sucesso."
+ ],
+ "desafio": {
+  "pergunta": "O último arquivo aplicado foi o 40 e chega o 42. A loja aplica?",
+  "resposta": "Depende do contrato. Se cada arquivo traz só mudanças, não: peça o 41 e aplique em ordem. Se traz a lista completa, aplique o 42, registre a falta e descarte o 41 se chegar depois."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

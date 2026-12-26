@@ -1,0 +1,53 @@
+{
+ "id": "in-recon",
+ "nome": "Reconciliação entre sistemas",
+ "pai": "integ",
+ "ordem": 3,
+ "lugar": "Fica em Integração com sistemas existentes porque toda ligação entre dois sistemas pode perder ou dobrar registros sem avisar.",
+ "patente": 7,
+ "motivo": "É o que descobre a entrega feita e nunca cobrada antes do fechamento, quando as duas telas parecem certas separadamente.",
+ "frase": "Reconciliação entre sistemas é comparar, de tempos em tempos, o que um lado registrou com o que o outro recebeu, e tratar cada diferença.",
+ "explicacao": [
+  "Testar mostra que a ligação funcionava naquele dia. Depois vêm queda de rede, linha rejeitada e correção feita à mão. Por isso a comparação é uma rotina, com dono.",
+  "Compare contagem e soma por período fechado, usando a mesma data nos dois lados. Se não baterem, cruze registro por registro pela chave. Totais iguais ainda escondem um que falta compensado por outro dobrado.",
+  "Separe atraso de erro: dê um prazo para o que está a caminho e trate o que passar dele. Combine a tolerância antes. Corrija onde o erro nasceu, em geral na origem oficial, e reenvie: remendar só o total do destino esconde a causa."
+ ],
+ "exemplo": "Numa transportadora, o aplicativo dos motoristas tem 412 entregas no dia e o faturamento, 405. Das 7 que faltam, 4 sincronizaram depois do corte e 3 foram recusadas por CEP inválido.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As 7 entregas que faltam no faturamento",
+   "colunas": [
+    [
+     "4 por atraso",
+     [
+      "chegaram depois do corte",
+      "entram na próxima rodada",
+      "conferir se entraram mesmo"
+     ]
+    ],
+    [
+     "3 por erro",
+     [
+      "CEP inválido",
+      "não entram sozinhas",
+      "corrigir na origem e reenviar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ajustar o total do destino na mão para o relatório fechar.",
+  "Gerar a lista de diferenças todo dia sem ninguém encarregado de resolvê-la."
+ ],
+ "desafio": {
+  "pergunta": "No dia seguinte, os dois sistemas da transportadora mostram 412 entregas, mas o faturamento soma R$ 90 a menos que o aplicativo. Está reconciliado?",
+  "resposta": "Não. A contagem igual não prova que são as mesmas entregas com os mesmos valores. Cruze pela chave da entrega e procure valor divergente, ou uma falta junto de uma repetida."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
