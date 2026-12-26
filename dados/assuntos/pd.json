@@ -88,7 +88,9 @@
   "pd-confere": "testa o resultado por um caminho que não repete a suposição da consulta",
   "pd-entrega": "leva o número a quem decide junto com horário, cobertura e margem",
   "pd-rotina": "trata a pergunta que volta, com registro, aviso de falha e dono",
-  "pd-var": "lê o número ao longo do tempo para agir só quando algo mudou"
+  "pd-var": "lê o número ao longo do tempo para agir só quando algo mudou",
+  "pd-regua": "separa a mudança no fato da mudança no jeito de contar, antes de explicar um salto",
+  "pd-amostra": "diz quantos casos sortear e olhar quando não dá para conferir todos"
  },
  "erros": [
   "Começar pela consulta, sem saber que decisão ela serve.",

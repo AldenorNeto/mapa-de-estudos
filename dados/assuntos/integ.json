@@ -141,7 +141,9 @@
  "partes": {
   "in-arq": "é o cuidado com o arquivo de pedidos, para o acervo não importar metade nem repetir",
   "in-lote": "é o que deixa o envio dos pedidos cair no meio e rodar de novo sem criar reserva dobrada",
-  "in-recon": "é a conferência diária que acha o pedido que saiu do site e não virou reserva"
+  "in-recon": "é a conferência diária que acha o pedido que saiu do site e não virou reserva",
+  "in-pronto": "é o que impede a conferência e os relatórios de lerem uma carga de reservas pela metade",
+  "in-par": "é o que liga o leitor do site ao cadastro do acervo quando não há um código comum"
  },
  "erros": [
   "Gravar no banco do fornecedor porque no teste a tela mostrou o registro.",

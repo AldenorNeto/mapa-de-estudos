@@ -1,0 +1,63 @@
+{
+ "id": "g-tconc",
+ "nome": "Testar concorrência",
+ "pai": "g-teste",
+ "ordem": 14,
+ "lugar": "Fica em Testes automatizados porque é um teste que controla a ordem entre duas execuções para conferir uma regra.",
+ "patente": 6,
+ "motivo": "Os testes de uma operação por vez passam, e o cupom de uso único ainda vale duas vezes quando dois pedidos chegam juntos.",
+ "frase": "Testar concorrência é fazer duas ou mais operações disputarem o mesmo dado de propósito e conferir se a regra continua valendo no fim.",
+ "exemplo": "Numa padaria online, um cupom vale uma vez. O código lê se foi usado, marca e dá o desconto. O teste com um pedido passa. Dois pedidos juntos leem não usado e ganham desconto.",
+ "explicacao": [
+  "Com uma transação por vez, a segunda começa depois de a primeira terminar, e a janela entre ler e gravar não é disputada. Duas sem controle também costumam passar.",
+  "Force o encontro: cada sessão, na própria conexão, lê e só segue quando a outra também leu, com prazo. Grave de verdade, sem transação de teste desfeita no fim. Depois, confira a regra.",
+  "A correção pode travar a linha na leitura, ou marcar com um UPDATE só o cupom não usado. Aí ponha o encontro antes do comando disputado e repita muitas vezes.",
+  "Use o banco e o isolamento da produção, porque bloqueios mudam. Peça esse teste quando o código da IA ler para depois gravar."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O teste que força a corrida do cupom",
+   "passos": [
+    [
+     "passo",
+     "Sessões A e B leem",
+     "as duas veem não usado"
+    ],
+    [
+     "passo",
+     "Ponto de encontro",
+     "ninguém grava antes das duas lerem"
+    ],
+    [
+     "passo",
+     "As duas seguem",
+     "marcam e tentam o desconto"
+    ],
+    [
+     "decisao",
+     "Quantos descontos?",
+     "a regra permite um"
+    ],
+    [
+     "fim",
+     "Com 2, reprova",
+     "o defeito apareceu"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Chamar as operações uma depois da outra e dizer que testou concorrência.",
+  "Repetir até passar quando a falha é intermitente."
+ ],
+ "desafio": {
+  "pergunta": "O teste do cupom passa 200 vezes num banco em memória, sem ponto de encontro. A produção usa outro. Aceita?",
+  "resposta": "Não. As sessões podem nunca ter se cruzado, e outro banco bloqueia de outro jeito. Force a ordem no banco e no isolamento da produção."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

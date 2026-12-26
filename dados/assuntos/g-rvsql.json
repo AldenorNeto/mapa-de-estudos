@@ -1,0 +1,49 @@
+{
+ "id": "g-rvsql",
+ "nome": "Revisar SQL que altera dados",
+ "pai": "g-rvia",
+ "ordem": 6,
+ "lugar": "Fica em Revisão de código gerado por IA porque é a revisão de um código cujo erro não fica no programa: fica nos dados.",
+ "patente": 8,
+ "motivo": "Quem aprova um comando que parece filtrar pode liberar a alteração de 600 mensalidades quando o pedido eram 40.",
+ "frase": "Revisar SQL que altera dados é decidir se um comando escrito pela IA muda exatamente o que foi pedido, nada além, e se há volta.",
+ "exemplo": "Uma academia quer cancelar as mensalidades de dezembro de 40 alunos com plano congelado. O UPDATE da IA testa se há algum congelamento, sem ligar ao aluno, e pega as 600 em aberto.",
+ "explicacao": [
+  "Anote o que o negócio diz: os 40 pedidos, nenhuma paga. Veja no SET que colunas mudam e para que valor, e se há outro comando.",
+  "Um SELECT com o mesmo filtro pode enganar: no PostgreSQL, repetir no FROM a tabela alterada, sem ligá-la ao alvo, pode mudar a tabela toda. Peça o comando rodado numa cópia e compare chaves e valores.",
+  "Junção, subconsulta ou CTE (bloco nomeado com WITH) podem parecer filtro e não amarrar nada. Um WITH pode até apagar num comando que termina em SELECT.",
+  "A contagem pode omitir cascatas e gatilhos: pergunte quais existem. Só aprove com volta, como os valores antigos guardados. A execução fica em Correção de dados em produção."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Linhas que o comando da academia toca",
+   "unidade": " linhas",
+   "max": 600,
+   "itens": [
+    [
+     "Esperado pelo negócio",
+     40
+    ],
+    [
+     "Com o filtro da IA",
+     600
+    ]
+   ],
+   "nota": "Números inventados. As 600 são todas as mensalidades em aberto de dezembro."
+  }
+ ],
+ "erros": [
+  "Aprovar porque há um WHERE, sem contar o que ele seleciona.",
+  "Parar na contagem, sem ver as linhas nem o que o SET grava."
+ ],
+ "desafio": {
+  "pergunta": "Corrigido, o comando afeta na cópia exatamente 40 linhas, nenhuma paga. Aprova?",
+  "resposta": "Ainda não. Podem ser 40 erradas: compare as chaves com os pedidos. Leia o SET, porque a linha certa pode receber valor errado. Se tudo bater e houver volta, aprove."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

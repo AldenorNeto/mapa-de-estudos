@@ -1,0 +1,52 @@
+{
+ "id": "pd-regua",
+ "nome": "Número que muda porque a régua mudou",
+ "pai": "pd",
+ "ordem": 9,
+ "lugar": "Fica em Responder perguntas com dados porque, antes de explicar por que um número mudou, é preciso saber se ele ainda conta a mesma coisa.",
+ "patente": 7,
+ "motivo": "Um filtro, cadastro ou sistema novo pode fazer os cancelamentos caírem no painel sem um único cliente a menos desistindo.",
+ "frase": "Número que muda porque a régua mudou é a queda ou alta criada pelo jeito de contar, sem que o fato contado tenha mudado.",
+ "exemplo": "Em fevereiro, um mercado online teve 80 cancelamentos em 1.000 pedidos, 8%. Em março, 50, ou 5%. O sistema novo deixou de contar quem desiste antes de pagar; em fevereiro eram 30. Números inventados.",
+ "explicacao": [
+  "Todo número passa por uma régua: regra de contagem, filtro, cadastro e sistema que registra. Trocar um muda o resultado. Reclassificar um produto muda até o passado, se o relatório usa o cadastro de hoje.",
+  "Diante de um salto, pergunte o que mudou na conta naquela data. Degrau num dia exato é suspeito, embora preço ou campanha também o produzam. A IA pode acrescentar um filtro sem destacar.",
+  "Compare com a mesma régua. Sem os 30, fevereiro teria 50 em 1.000, igual a março: no que as duas réguas contam, nada mudou. Sem como recalcular, marque a quebra no gráfico, com data e motivo."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Cancelamentos com a régua antiga e a nova",
+   "unidade": "%",
+   "max": 10,
+   "itens": [
+    [
+     "Fevereiro, régua antiga",
+     8
+    ],
+    [
+     "Fevereiro, régua nova",
+     5
+    ],
+    [
+     "Março, régua nova",
+     5
+    ]
+   ],
+   "nota": "Números inventados. 80 / 1.000 = 8%. (80 - 30) / 1.000 = 5%."
+  }
+ ],
+ "erros": [
+  "Comemorar a queda sem perguntar se a contagem mudou.",
+  "Recalcular o passado sem guardar o número antigo nem avisar."
+ ],
+ "desafio": {
+  "pergunta": "E se o sistema antigo não guardasse quem tinha pago? Como mostrar o ano ao gerente?",
+  "resposta": "Com a quebra marcada em março e o motivo, sem comparar 8% com 5%. Se outro registro, como o do pagamento, separar os antigos, recalcule e declare o estimado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

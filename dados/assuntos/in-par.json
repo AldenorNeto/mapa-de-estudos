@@ -1,0 +1,70 @@
+{
+ "id": "in-par",
+ "nome": "Parear registros sem chave comum",
+ "pai": "integ",
+ "ordem": 5,
+ "lugar": "Fica em Integração com sistemas existentes porque sistemas comprados em épocas diferentes guardam a mesma pessoa ou empresa cada um do seu jeito.",
+ "patente": 7,
+ "motivo": "Juntar dois clientes errados pode cobrar um pela dívida do outro, e não juntar o mesmo parte o histórico dele em dois.",
+ "frase": "Parear registros sem chave comum é descobrir que linhas de duas bases falam do mesmo cliente ou fornecedor quando não há um código compartilhado.",
+ "exemplo": "Uma distribuidora cruza 1.000 clientes de vendas, quase todos bares, com o financeiro. O documento resolve 820, nome com telefone e cidade resolve 110, 50 ficam em dúvida e 20 sem par. Números inventados.",
+ "explicacao": [
+  "Primeiro normalize: mesma caixa, sem acento, sem pontuação em documento e telefone. Use o sinal mais forte, o documento, descartando os de preenchimento, como só zeros, que juntam estranhos. Onde ele falta, combine campos, porque nome sozinho repete.",
+  "Separe por certeza: junta sozinho, vai para uma pessoa ou fica separado. A IA sugere pares; uma regra escrita ou uma pessoa confirma.",
+  "Os erros não custam igual. Se o falso par bloqueia um bar pela dívida de outro, o corte para juntar é alto.",
+  "Guarde uma tabela de correspondência com os dois códigos, a regra, quem confirmou e quando. Sem apagar os originais, um par errado se desfaz."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Os dois jeitos de errar um par",
+   "linhas": [
+    "É o mesmo cliente",
+    "São clientes diferentes"
+   ],
+   "colunas": [
+    "Juntou",
+    "Não juntou"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Par certo",
+      "um histórico só"
+     ],
+     [
+      "erro",
+      "Faltou o par",
+      "cliente em dobro"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Falso par",
+      "dívida no cliente errado"
+     ],
+     [
+      "certo",
+      "Seguem separados",
+      ""
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Juntar por nome parecido e sobrescrever um registro com o outro.",
+  "Medir só a porcentagem pareada, sem conferir pares sorteados."
+ ],
+ "desafio": {
+  "pergunta": "Dois registros têm o mesmo nome e telefone, mas documentos diferentes. A IA diz que são o mesmo bar. Junta?",
+  "resposta": "Não automaticamente. Documentos diferentes pesam contra: podem ser matriz e filial, ou um dono com dois negócios. Vai para revisão, e a decisão fica registrada."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

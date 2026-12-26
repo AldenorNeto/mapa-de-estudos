@@ -1,0 +1,61 @@
+{
+ "id": "vi-paral",
+ "nome": "Planilha que virou sistema",
+ "pai": "vida",
+ "ordem": 8,
+ "lugar": "Fica em Vida do sistema em uso porque a planilha passa a ter usuários, regras e riscos de um sistema sem ninguém ter decidido criar um.",
+ "patente": 8,
+ "motivo": "Com a IA, uma ferramenta de uma tarde nasce pronta para uso e vira fonte de verdade sem dono, cópia de segurança nem controle de acesso.",
+ "frase": "Planilha que virou sistema é a ferramenta improvisada ou paralela da qual o trabalho passou a depender como se fosse o registro oficial.",
+ "exemplo": "Numa escola de música, o sistema oficial não mostra sala livre. A secretária montou com IA uma planilha. Um ano depois, ninguém marca aula sem ela, e uma fórmula impede marcar bateria na sala 3.",
+ "explicacao": [
+  "Ela nasce de uma falta real: o oficial é lento ou não atende o caso. O protótipo feito por um agente numa tarde é o caso novo.",
+  "Virou sistema quando outros decidem por ela, quando vence o oficial ou quando o trabalho para sem ela. Aí há regras escondidas em fórmulas e, às vezes, dados pessoais num link aberto. Conta que se refaz em minutos não é sistema.",
+  "Quem responde pelo trabalho escolhe: adotar, com dono, cópia de segurança testada e acesso por pessoa; levar função e regras ao oficial; ou resolver a causa, como um cadastro errado ou uma função do oficial que ninguém sabia usar. Ao achar uma, escreva primeiro o que ela decide e quem usa."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três saídas para a planilha das salas",
+   "colunas": [
+    [
+     "Adotar",
+     [
+      "dono e substituto",
+      "cópia testada",
+      "acesso por pessoa"
+     ]
+    ],
+    [
+     "Levar ao oficial",
+     [
+      "listar as regras",
+      "migrar as aulas marcadas",
+      "desligar a planilha"
+     ]
+    ],
+    [
+     "Resolver a causa",
+     [
+      "achar por que o oficial não serviu",
+      "corrigir cadastro ou treinar",
+      "desligar a planilha"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Proibir a planilha sem oferecer onde fazer o mesmo trabalho.",
+  "Migrar as colunas e esquecer as regras das fórmulas."
+ ],
+ "desafio": {
+  "pergunta": "A escola ganha um sistema que mostra sala livre. Já dá para apagar a planilha?",
+  "resposta": "Ainda não. Confira se ele impede bateria na sala 3, leve as aulas marcadas e veja quem ainda abre a planilha. Depois pare a edição e guarde o histórico."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

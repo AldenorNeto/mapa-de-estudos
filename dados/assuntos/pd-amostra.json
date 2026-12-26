@@ -1,0 +1,53 @@
+{
+ "id": "pd-amostra",
+ "nome": "Quantos casos conferir",
+ "pai": "pd",
+ "ordem": 10,
+ "lugar": "Fica em Responder perguntas com dados porque diz quanto conferir antes de afirmar que um conjunto grande está certo.",
+ "patente": 7,
+ "motivo": "A IA altera milhares de registros em minutos, e aprovar olhando os 20 primeiros deixa passar uma taxa de erro que ninguém mediu.",
+ "frase": "Quantos casos conferir é escolher quais e quantos itens olhar para dizer, com uma margem conhecida, o quanto um conjunto grande pode estar errado.",
+ "exemplo": "Uma biblioteca pede à IA que padronize 5.000 endereços. A atendente sorteia 20 e não acha erro. Isso ainda é compatível com cerca de 15% de erro, uns 750 endereços. Números inventados.",
+ "explicacao": [
+  "Sorteie da lista inteira. Os primeiros costumam ser os mais antigos ou de uma só origem.",
+  "Pela regra dos três, sem erro em n casos sorteados, a taxa real pode chegar a cerca de 3 dividido por n, com 95% de confiança. É boa acima de 30 casos. Para sustentar 1%, uns 300 sem erro.",
+  "Casos raros e difíceis, como endereço com bloco e fundos, formam um estrato: grupo sorteado à parte, com margem calculada só pelos casos dele.",
+  "Decida antes quanto erro aceita. Achou erro, a regra não vale: ache o padrão, corrija o grupo e sorteie de novo. Se um só erro causa dano grave, confira tudo. A conta supõe que quem confere enxerga o erro."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Erro ainda possível quando a amostra não acha nenhum",
+   "unidade": "%",
+   "max": 20,
+   "itens": [
+    [
+     "20 sorteados",
+     15
+    ],
+    [
+     "100 sorteados",
+     3
+    ],
+    [
+     "300 sorteados",
+     1
+    ]
+   ],
+   "nota": "Regra dos três: 3/20, 3/100 e 3/300. Aproximada, e um pouco alta para poucos casos."
+  }
+ ],
+ "erros": [
+  "Ler zero erros em 20 como prova de que não há erro.",
+  "Trocar um caso sorteado trabalhoso por um fácil."
+ ],
+ "desafio": {
+  "pergunta": "A biblioteca aceita até 1% de erro e achou zero em 100 sorteados. Libera os 5.000?",
+  "resposta": "Ainda não. Zero em 100 permite cerca de 3%, ou 150 endereços. Sorteie mais 200. Com zero nos 300, a margem chega a cerca de 1%."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

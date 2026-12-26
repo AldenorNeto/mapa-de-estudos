@@ -1,0 +1,54 @@
+{
+ "id": "in-pronto",
+ "nome": "Dado pronto para ler",
+ "pai": "integ",
+ "ordem": 4,
+ "lugar": "Fica em Integração com sistemas existentes porque quem lê depende de uma carga que outro sistema faz, no tempo dele.",
+ "patente": 7,
+ "motivo": "Um relatório que roda antes de a carga acabar mostra um total menor, sem erro nenhum, e alguém decide em cima dele.",
+ "frase": "Dado pronto para ler é saber que a carga de que se depende terminou, e terminou inteira, antes de usar o resultado.",
+ "exemplo": "Uma rede de material de construção soma às 6h as vendas de 8 lojas. Numa terça, duas ainda enviavam: saíram 90 mil reais em vez de 120 mil. Números inventados.",
+ "explicacao": [
+  "Carga às 5h e leitura às 6h supõem que uma hora basta. Quando atrasa, a leitura roda igual e soma o que encontra.",
+  "Faça a carga gravar uma marca de término, com a data do movimento, só depois de confirmar os dados. O relatório começa quando as 8 marcas existem, não quando o relógio chega.",
+  "Compare também o recebido com a contagem que a origem tira dos próprios registros, não do que enviou, e mostre até que hora os dados vão.",
+  "Defina um prazo. Se faltar loja, avise o responsável e publique como parcial, ou não publique. Ao pedir o relatório à IA, pergunte o que ele faz se a carga atrasar."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O relatório espera a carga, não o relógio",
+   "passos": [
+    [
+     "decisao",
+     "8 marcas de término?",
+     "uma por loja, do dia certo"
+    ],
+    [
+     "decisao",
+     "Quantidades batem?",
+     "recebido igual ao da origem"
+    ],
+    [
+     "fim",
+     "Publica o total",
+     "com o dia e a hora dos dados"
+    ]
+   ],
+   "volta": "Se algo falta, espera. No prazo, avisa e marca como parcial."
+  }
+ ],
+ "erros": [
+  "Aumentar a folga entre horários e dar o problema por resolvido.",
+  "Mostrar o total parcial com a mesma cara do completo."
+ ],
+ "desafio": {
+  "pergunta": "A loja 3 gravou a marca, e a contagem enviada junto bate: 40 vendas. Numa terça comum são 400. Publica?",
+  "resposta": "Ainda não como completo. Contagem tirada do próprio envio sempre bate. Confira nos caixas da loja e, até lá, segure ou marque como parcial. Se faltar, carregue o resto sem duplicar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
