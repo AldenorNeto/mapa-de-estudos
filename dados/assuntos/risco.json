@@ -10,9 +10,10 @@
  "frase": "Análise de risco é descobrir o que pode dar errado, estimar o quanto isso importa e decidir o que tratar primeiro.",
  "problema": "Um time de uma loja virtual gasta duas semanas protegendo a página de notícias. Enquanto isso, a tela de pagamento aceita um preço alterado pelo próprio comprador.",
  "explicacao": [
-  "Não dá para se defender de tudo. Cada risco junta duas perguntas: qual a chance de acontecer e qual o estrago se acontecer. Multiplicar as notas é um jeito simples de ordenar, não uma medida exata.",
+  "Não dá para se defender de tudo. Cada risco junta duas perguntas: qual a chance de acontecer e qual o estrago se acontecer. Multiplicar as notas é um jeito simples de ordenar, não uma medida exata. A multiplicação tem limite: chance 1 e dano 5 dão 5, como chance 5 e dano 1. Um dano que a loja não suporta merece atenção mesmo com nota baixa. Um incidente fora da lista, ou num item de nota baixa, é sinal para rever as notas.",
   "Para achar os riscos, combine duas fontes. Uma lista pronta, como o OWASP Top 10, lembra os problemas comuns. O modelo de ameaça olha o seu sistema, onde o preço vem do navegador.",
-  "Para cada risco há quatro saídas: reduzir com uma defesa, evitar tirando a função, transferir parte, por exemplo com seguro, ou aceitar. Aceitar é uma decisão com dono e data de revisão, não um esquecimento."
+  "Para cada risco há quatro saídas: reduzir com uma defesa, evitar tirando a função, transferir parte, por exemplo com seguro, ou aceitar. Aceitar é uma decisão com dono e data de revisão, não um esquecimento.",
+  "Depois da defesa, dê as notas de novo. O que sobra é o risco residual, e a ordem pode mudar. Com o preço calculado no servidor, a chance do preço alterado cai de 4 para 1, e a nota de 20 para 5. O cadastro, com 10, passa à frente. Guardar menos dados do cliente mexe no outro fator: reduz o dano do cadastro sem mudar a chance."
  ],
  "exemplo": {
   "cena": "A equipe tem duas semanas. Ela lista três riscos e dá notas de 1 a 5 para a chance e para o dano.",
@@ -44,6 +45,27 @@
     ]
    ],
    "nota": "Notas inventadas. Chance vezes dano: 4x5=20, 2x5=10, 3x2=6."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Depois de corrigir o preço",
+   "max": 25,
+   "unidade": "",
+   "itens": [
+    [
+     "Cadastro vaza",
+     10
+    ],
+    [
+     "Notícia adulterada",
+     6
+    ],
+    [
+     "Preço alterado",
+     5
+    ]
+   ],
+   "nota": "Notas inventadas. A chance do preço cai de 4 para 1: 1x5=5."
   }
  ],
  "partes": {
@@ -57,7 +79,7 @@
  ],
  "comecar": "Junte quem conhece o sistema por uma hora. Listem o que não pode acontecer, deem nota de chance e dano e escolham um dono para os três primeiros.",
  "desafio": {
-  "pergunta": "A página de notícias passa a usar a mesma conta de administrador do pagamento. O dano dela sobe de 2 para 5. A ordem muda?",
+  "pergunta": "Antes de corrigir o preço, a página de notícias passa a usar a mesma conta de administrador do pagamento. O dano dela sobe de 2 para 5. A ordem muda?",
   "resposta": "Sim. A nota vai a 3x5=15 e passa o cadastro, que tem 10. O pagamento segue primeiro, com 20. Separar as contas também reduz o dano."
  },
  "origem": {

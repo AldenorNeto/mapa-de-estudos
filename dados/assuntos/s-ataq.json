@@ -11,8 +11,9 @@
  "problema": "Uma escola protege o sistema de matrículas com HTTPS e se considera segura. Um dia as notas de uma turma mudam. O canal estava cifrado: a entrada foi pela pessoa que tinha a senha.",
  "explicacao": [
   "A história encadeia três passos: a pessoa é enganada, a conta é tomada e uma checagem ausente amplia o acesso. Um elo corrigido já teria mudado o resultado, por isso a defesa é em camadas.",
-  "Os ataques podem começar no usuário, na aplicação, no canal ou na disponibilidade. Outras cadeias existem: phishing pode preparar um CSRF, e uma injeção pode chegar à execução de código no servidor, a RCE.",
-  "Há também o SSRF, que faz o servidor buscar endereços internos, a fixação de sessão e a desserialização insegura. Somam-se a extração de dados por API, o DDoS e os ataques à cadeia de fornecimento de software. Cada um tem impacto, sinais e correção próprios."
+  "Conferir o papel não basta. O professor é professor, mas não daquela turma. Entregar ou alterar um registro pelo número, sem conferir de quem é, chama-se IDOR. O filtro fica no servidor: esta nota, desta turma, deste professor.",
+  "Para escolher o que corrigir primeiro, pergunte quem consegue explorar, com que esforço e o que ganha. Depois olhe os sinais: muitas senhas erradas, login de lugar novo, um usuário percorrendo números em sequência ou pedidos que demoram demais. Sem registro, o ataque passa sem ser visto. A lista de ataques nunca está completa.",
+  "Os ataques começam no usuário, na aplicação, no canal ou na disponibilidade, e um pode preparar o outro. Phishing pode preparar um CSRF, um pedido forjado pelo navegador. O SSRF faz o servidor buscar endereços internos. Uma injeção pode chegar à execução de código no servidor. Há ainda fixação de sessão, desserialização insegura, extração de dados por API, DDoS e ataques à cadeia de fornecimento de software."
  ],
  "exemplo": {
   "cena": "Na escola fictícia, a secretaria recebe um e-mail que imita o suporte e pede para confirmar a senha numa página falsa. Tudo começa aí.",
@@ -20,7 +21,8 @@
    "A funcionária digita a senha na página falsa. É engenharia social, sem falha de código.",
    "Como o sistema não pede segundo fator, a senha basta para entrar. A conta foi tomada.",
    "A conta é da secretaria, mas o servidor não confere o papel na rota de notas. Ela altera notas, função de professor.",
-   "A escola passa a exigir segundo fator, confere a permissão no servidor e registra cada alteração de nota."
+   "Corrigido o papel, sobra outra brecha: um professor troca o número da turma no pedido e mexe em notas alheias.",
+   "A escola exige segundo fator, confere no servidor o papel e a turma, e registra cada alteração de nota."
   ]
  },
  "figuras": [
@@ -42,7 +44,8 @@
       "injeção",
       "requisição forjada",
       "path traversal",
-      "escalonamento de privilégio"
+      "escalonamento de privilégio",
+      "IDOR"
      ]
     ],
     [
@@ -80,6 +83,44 @@
      "fim",
      "Notas alteradas",
      "dano na turma"
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Quem pode alterar uma nota",
+   "linhas": [
+    "É professor",
+    "Não é professor"
+   ],
+   "colunas": [
+    "Turma dele",
+    "Outra turma"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Permite",
+      "e registra a alteração"
+     ],
+     [
+      "certo",
+      "Nega",
+      "se passar, é IDOR"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Nega",
+      "se passar, ganhou privilégio"
+     ],
+     [
+      "certo",
+      "Nega",
+      "falham as duas conferências"
+     ]
     ]
    ]
   }

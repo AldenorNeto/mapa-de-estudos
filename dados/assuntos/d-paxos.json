@@ -8,11 +8,11 @@
  "motivo": "É a referência clássica de consenso por maioria. Sem entendê-la, fica difícil ver o que outros algoritmos de consenso simplificam ou trocam.",
  "frase": "Paxos é um método para várias máquinas concordarem num mesmo valor, mesmo que algumas caiam ou demorem a responder.",
  "explicacao": [
-  "Uma máquina propõe um valor com um número, sempre maior que os números usados antes. As outras, chamadas aceitadores, prometem ignorar propostas com número menor e dizem se já aceitaram algum valor antes. Se já aceitaram, quem propõe precisa repetir esse valor, e não o seu.",
+  "Uma máquina propõe com um número maior que os anteriores. As outras, os aceitadores, prometem ignorar números menores e dizem se já aceitaram um valor. Se já aceitaram, quem propõe precisa repetir esse valor, e não o seu.",
   "Quando a maioria dos aceitadores aceita a proposta, o valor fica decidido. Duas maiorias sempre têm pelo menos uma máquina em comum, e é isso que impede duas propostas de decidirem valores diferentes.",
-  "Com cinco máquinas, três bastam para decidir, e o sistema segue mesmo com duas fora do ar. Paxos é difícil de entender e de implementar, e por isso Raft foi desenhado com o mesmo objetivo, mas com regras mais simples."
+  "Com cinco máquinas, três bastam. Paxos é difícil de implementar, e Raft foi desenhado para ser mais simples."
  ],
- "exemplo": "Cinco servidores guardam o mesmo saldo de uma conta. O servidor 1 propõe o valor 100 com o número 7. Três servidores aceitam. O valor 100 fica decidido, mesmo que dois servidores estejam fora do ar. Números inventados para o exemplo.",
+ "exemplo": "Cinco servidores guardam o mesmo saldo de uma conta. O servidor 1 propõe o valor 100 com o número 7. Três servidores aceitam. O valor 100 fica decidido, mesmo que dois servidores estejam fora do ar. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -57,5 +57,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Depois de o 100 ser decidido, o servidor 5 propõe 200 com o número 9 e recebe três promessas. Que valor ele pede?",
+  "resposta": "Pede 100. Entre os três que prometeram há pelo menos um que aceitou o 100, e a regra manda repeti-lo. O número maior não troca o valor decidido."
+ }
 }

@@ -8,11 +8,11 @@
  "motivo": "Mostra por que escalar consumidores depende do número de partições, e não só de adicionar máquinas.",
  "frase": "Grupo de consumidores é um conjunto de leitores que dividem o trabalho de um mesmo log, de modo que cada parte é lida por um só membro por vez.",
  "explicacao": [
-  "Um log guarda registros por um tempo, e vários consumidores podem lê-lo sem apagar nada. Um grupo de consumidores serve para dividir esse trabalho: cada parte do log é entregue a um só membro do grupo de cada vez.",
+  "Ler o log não apaga nada. O grupo só divide o trabalho entre os membros.",
   "No Kafka, a unidade de divisão é a partição. Se um tópico tem seis partições e o grupo tem três membros, cada membro fica com duas. Se um membro cai, as partições dele passam para os outros.",
-  "Ter mais membros que partições não ajuda: os extras ficam parados esperando. Escalar só aumenta a capacidade enquanto há trabalho paralelizável e o que vem depois aguenta a carga. Muitas vezes o banco ou a API externa é o limite."
+  "Membros além do número de partições ficam parados. E escalar só ajuda se o banco ou a API que vem depois aguentar."
  ],
- "exemplo": "Um tópico de pedidos tem seis partições. O grupo de processamento tem três membros, cada um com duas partições. Um membro cai, e os seus pedidos passam para os outros dois, que ficam com três cada. Se o grupo tivesse nove membros, três ficariam parados. Números inventados para o exemplo.",
+ "exemplo": "Um tópico de pedidos tem seis partições. O grupo de processamento tem três membros, cada um com duas partições. Um membro cai, e os seus pedidos passam para os outros dois, que ficam com três cada. Se o grupo tivesse nove membros, três ficariam parados. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,9 @@
  "erros": [
   "Achar que mais membros sempre aumentam a velocidade. Além do número de partições, os membros extras não consomem nada.",
   "Confundir grupo com cópia. Num grupo, cada registro é lido por um só membro; outro grupo, com outro nome, lê tudo de novo."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Uma partição recebe quase todos os pedidos, de um só cliente, e atrasa. Subir de três para seis membros resolve?",
+  "resposta": "Não. Essa partição continua com um único membro. É preciso espalhar os pedidos desse cliente entre partições ou acelerar o processamento de cada um."
+ }
 }

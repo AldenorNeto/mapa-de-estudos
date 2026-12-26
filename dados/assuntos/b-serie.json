@@ -8,9 +8,9 @@
  "motivo": "Mostra por que medição com hora precisa de banco ordenado por tempo, comprimido e com retenção.",
  "frase": "Banco de séries temporais é um banco feito para guardar medições com data e hora, como a temperatura a cada segundo, e consultar intervalos de tempo com rapidez.",
  "explicacao": [
-  "Uma série temporal é uma sequência de medições ligadas ao tempo. Os dados chegam em ordem de hora, quase nunca mudam depois e são consultados por intervalo, como a última hora. Um banco pensado para registros que mudam o tempo todo não é o ideal para isso.",
+  "Medições chegam em ordem de hora, quase nunca mudam e são consultadas por intervalo.",
   "Por isso esses bancos guardam os dados ordenados por tempo, comprimem os antigos e aplicam uma retenção. Por exemplo: 30 dias em detalhe e, depois, só médias por hora. Assim o custo fica sob controle.",
-  "Exemplos comuns são o InfluxDB e o TimescaleDB, este último uma extensão do PostgreSQL. Serviços de IoT, como o AWS IoT SiteWise, lidam com o mesmo tipo de dado."
+  "Exemplos são o InfluxDB e o TimescaleDB, uma extensão do PostgreSQL."
  ],
  "exemplo": "Um sensor de temperatura de uma câmara fria envia uma medição por segundo, durante um ano: cerca de 31,5 milhões de pontos. A consulta da média entre 14h e 15h de ontem lê só as 3.600 medições desse intervalo, e não o ano inteiro.",
  "erros": [
@@ -43,5 +43,9 @@
    ],
    "nota": "Conta: 30 x 86.400 = 2.592.000 medições, mais 335 x 24 = 8.040 médias, cerca de 2,6 milhões."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Uma auditoria passa a exigir a temperatura de cada segundo dos últimos 12 meses. A retenção de 30 dias com médias serve?",
+  "resposta": "Não. A média por hora esconde o pico e não devolve os segundos. Guarde o bruto pelos 12 meses, comprimido ou em camada barata, e apague depois."
+ }
 }

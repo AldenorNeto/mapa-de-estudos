@@ -12,7 +12,8 @@
  "explicacao": [
   "São duas perguntas, nesta ordem. Autenticação: quem é você? Autorização: você pode fazer isto, com este item? Acertar a primeira não responde a segunda.",
   "A autorização combina o papel (RBAC) com atributos como região e área (ABAC). Esses dados podem viajar no token como claims, informações sobre a pessoa que o servidor confere antes de usar.",
-  "A tela costuma usar sessão, e as APIs costumam usar token. Quem age por outra pessoa, como um aplicativo ou um agente, não deve receber a senha nem mais poder que o necessário."
+  "As defesas cobrem falhas diferentes. O segundo fator protege a entrada, mas não impede Clara, já logada, de trocar o número de um relatório. Isso só a conferência no servidor barra, a cada pedido; sem ela, há IDOR. O papel diz a ação, e os atributos dizem sobre quais itens ela vale.",
+  "A tela costuma usar sessão, e as APIs, token. Quem age por outra pessoa não recebe a senha nem mais poder que o necessário. Permissão no token vale até ele vencer. Se Clara muda de área, prazo curto encurta a janela, e o caso sensível consulta a permissão atual. Teste com o usuário errado, exija a negativa e revise contas paradas."
  ],
  "exemplo": {
   "cena": "Clara, analista de finanças do Sudeste, usa o portal de relatórios. Ela pode ler apenas relatórios do Sudeste, das áreas de finanças ou vendas.",
@@ -50,6 +51,85 @@
     ]
    ],
    "volta": "Se uma resposta for não, o portal nega."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "Quem decide o quê no pedido de Clara",
+   "nos": [
+    [
+     "clara",
+     "pessoa",
+     "Clara",
+     "Entra no portal e delega um resumo ao agente."
+    ],
+    [
+     "idp",
+     "passo",
+     "Login",
+     "Confirma que é Clara e emite o token."
+    ],
+    [
+     "agente",
+     "passo",
+     "Agente",
+     "Age por Clara, com token só de leitura."
+    ],
+    [
+     "portal",
+     "decisao",
+     "Portal",
+     "Decide cada relatório por papel, região e área."
+    ],
+    [
+     "dados",
+     "dado",
+     "Relatórios",
+     "Guarda os relatórios de todas as regiões."
+    ]
+   ],
+   "fileiras": [
+    [
+     "clara"
+    ],
+    [
+     "idp",
+     "agente"
+    ],
+    [
+     "portal"
+    ],
+    [
+     "dados"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "clara",
+     "idp",
+     "Entra com senha e segundo fator."
+    ],
+    [
+     "idp",
+     "portal",
+     "O portal confere o token: analista, Sudeste, finanças ou vendas."
+    ],
+    [
+     "clara",
+     "agente",
+     "Pede o resumo dos relatórios."
+    ],
+    [
+     "agente",
+     "portal",
+     "Pede relatórios com o token só de leitura."
+    ],
+    [
+     "portal",
+     "dados",
+     "Busca só os relatórios que a regra permite.",
+     "dado"
+    ]
+   ]
   }
  ],
  "partes": {

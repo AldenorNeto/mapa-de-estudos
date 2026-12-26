@@ -8,11 +8,11 @@
  "motivo": "Sem checkpoint, uma queda no meio do cálculo zera o total de cada janela e obriga o stream a recomeçar do início.",
  "frase": "Checkpoint de stream é uma foto periódica do estado e da posição de leitura do fluxo, usada para retomar o cálculo depois de uma falha.",
  "explicacao": [
-  "Um job de stream guarda estado, como o total parcial de cada janela, e lê o fluxo em certa posição. Se o processo cai, esse estado some, a não ser que tenha sido salvo. O checkpoint grava estado e posição, em intervalos, num armazenamento durável.",
-  "Na retomada, o sistema volta à última foto e lê de novo a partir da posição salva. Os eventos que entraram entre a foto e a queda são refeitos. Por isso a fonte precisa permitir voltar atrás, como um log que guarda as mensagens.",
-  "Checkpoint sozinho não garante efeito único. Se o resultado já foi gravado num banco antes da queda, a volta pode gravar de novo. Para que cada resultado conte uma vez, o destino precisa ser idempotente ou transacional."
+  "Um job de stream guarda estado, como o total parcial de cada janela. O checkpoint grava estado e posição, em intervalos, num armazenamento durável.",
+  "Na retomada, o sistema volta à última foto e lê de novo a partir da posição salva. Os eventos posteriores à foto são refeitos, então a fonte precisa permitir voltar, como um log.",
+  "Ele não garante efeito único. Se o resultado já foi gravado num banco antes da queda, a volta pode gravar de novo. Para que cada resultado conte uma vez, o destino precisa ser idempotente ou transacional."
  ],
- "exemplo": "Um job de vendas por minuto grava uma foto a cada 60 segundos, com o total parcial de 10h00 e a posição 4812 do log. O processo cai às 10h03. Ao voltar, lê de novo a partir da posição 4812 e refaz só o que caiu depois dela.",
+ "exemplo": "Um job de vendas fotografa a cada 60 segundos. A foto das 10h02 guarda o total parcial e a posição 4812. O processo cai antes da próxima; ao voltar, relê a partir da 4812.",
  "figuras": [
   {
    "tipo": "fluxo",
@@ -48,5 +48,9 @@
    53
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Para o banco não receber vendas repetidas na retomada, alguém propõe fotografar a cada 5 segundos em vez de 60. Resolve?",
+  "resposta": "Não. Repete menos, mas o que foi gravado depois da última foto volta a ser gravado. O banco precisa reconhecer a repetição, com escrita idempotente ou transacional."
  }
 }

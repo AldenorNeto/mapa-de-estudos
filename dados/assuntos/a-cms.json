@@ -8,11 +8,11 @@
  "motivo": "Responde quantas vezes um item apareceu, sem nunca subestimar.",
  "frase": "Count-Min Sketch estima quantas vezes um item apareceu, usando uma tabela fixa de contadores, e nunca responde menos que o real.",
  "explicacao": [
-  "A tabela tem algumas linhas, cada uma com um hash diferente. Para contar um item, soma-se 1 numa célula de cada linha, escolhida pelo hash daquela linha. Itens diferentes podem cair na mesma célula.",
-  "Para consultar, pega-se o menor valor entre as células do item. Como outros itens podem ter somado nas mesmas células, cada célula tem valor igual ou maior que o real. O menor deles é o mais próximo do real. Por isso o erro é só para mais.",
+  "Cada linha da tabela usa um hash diferente. Contar um item soma 1 numa célula de cada linha. Itens diferentes podem cair na mesma célula.",
+  "A consulta pega o menor valor entre as células do item. Outros itens só podem ter somado ali, então o erro é só para mais.",
   "O tamanho da tabela controla o erro: mais colunas dão menos colisões. A estimativa é boa para os itens mais frequentes, os chamados heavy hitters, mas a tabela não diz quais são. Para listá-los, usa-se uma estrutura auxiliar."
  ],
- "exemplo": "Um servidor quer saber quantas vezes cada endereço fez requisições na última hora, para barrar quem passa de 1000. A tabela tem 4 linhas e 1024 colunas. Um endereço que fez 1200 requisições aparece com 1200 ou mais. Números inventados para o exemplo.",
+ "exemplo": "Um servidor quer saber quantas vezes cada endereço fez requisições na última hora, para barrar quem passa de 1000. A tabela tem 4 linhas e 1024 colunas. Um endereço que fez 1200 requisições aparece com 1200 ou mais. Números inventados.",
  "padrao": true,
  "figuras": [
   {
@@ -51,5 +51,9 @@
  "erros": [
   "Achar que o valor estimado nunca passa do real. Ele pode passar por colisão, mas nunca fica abaixo.",
   "Usar o Count-Min Sketch para listar itens. Ele responde só sobre um item dado."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O limite é 1000 e um endereço novo aparece com 1010. Dá para afirmar que ele passou do limite?",
+  "resposta": "Não. A estimativa só erra para mais, e o real pode ser 990. Conte esse suspeito à parte, ou aceite bloquear alguns inocentes."
+ }
 }

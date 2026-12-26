@@ -8,8 +8,8 @@
  "motivo": "Decide quanto se paga por dado que quase ninguém lê, e onde fica o histórico de anos que a empresa precisa guardar.",
  "frase": "Separar os dados em camadas pela frequência de acesso, para pagar caro só pelo que precisa de resposta rápida.",
  "explicacao": [
-  "Dados quentes são lidos o tempo todo e precisam de resposta rápida, por isso ficam em SSD ou em memória. Dados frios são lidos de vez em quando e podem ficar em HDD. Dados de arquivo quase nunca são lidos, como registros guardados por exigência de guarda.",
-  "Quanto mais frio o dado, menor o custo por GB e maior o tempo para recuperá-lo. Essa escolha é uma troca entre custo e velocidade, não uma regra fixa. Uma política de retenção define também quando o dado pode ser apagado com segurança.",
+  "Dados quentes são lidos o tempo todo e ficam em SSD ou memória. Frios, de vez em quando, em HDD. De arquivo quase nunca são lidos.",
+  "Quanto mais frio, menor o custo por GB e maior o tempo de recuperação. A retenção define quando apagar.",
   "A mudança de camada costuma ser automática, por idade ou por último acesso. O erro comum é mandar um dado para o arquivo e descobrir depois que um relatório semanal precisa dele."
  ],
  "exemplo": "Uma loja guarda as vendas dos últimos 90 dias em SSD, porque o painel consulta a cada minuto. As vendas de 90 dias até 5 anos ficam em HDD, para relatórios mensais. As mais antigas vão para o arquivo, por regra de guarda.",
@@ -44,5 +44,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O painel some, e as vendas dos últimos 90 dias passam a ser lidas só no relatório mensal. Manter em SSD?",
+  "resposta": "Não. Sem consulta frequente, a resposta rápida não paga o custo, e o HDD já atende relatório mensal. Para o arquivo também não: a leitura é certa e a espera pode ser de horas."
+ }
 }

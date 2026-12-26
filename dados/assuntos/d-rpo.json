@@ -8,8 +8,8 @@
  "motivo": "Diz quanto dado e quanto tempo o negócio aceita perder, e é isso que escolhe a frequência do backup.",
  "frase": "RPO e RTO são duas metas que dizem quanto dado a empresa aceita perder e quanto tempo aceita ficar fora do ar depois de um desastre.",
  "explicacao": [
-  "RPO, de Recovery Point Objective, mede a perda de dados em tempo. Se o RPO é de quatro horas, a volta precisa usar um ponto de restauração de no máximo quatro horas atrás. Esse número define a frequência dos backups ou da replicação.",
-  "RTO, de Recovery Time Objective, mede quanto tempo o serviço pode ficar parado. Se o RTO é de duas horas, a restauração e o religamento precisam caber nesse prazo. Um RTO curto costuma custar mais, porque exige infraestrutura pronta para assumir.",
+  "RPO, de Recovery Point Objective, mede a perda de dados em tempo e define a frequência de backup ou replicação.",
+  "RTO, de Recovery Time Objective, é quanto o serviço pode ficar parado, contando restaurar e religar. Um RTO curto costuma custar mais.",
   "As duas metas são independentes. Um backup de hora em hora dá RPO de uma hora, mas a restauração pode levar um dia. Só uma restauração testada mostra se as metas são reais."
  ],
  "exemplo": "Um sistema de pedidos faz backup às 0h, às 4h, às 8h e às 12h. Às 15h10 o banco quebra. O backup mais recente é o das 12h, então o dado perdido é de 3h10, abaixo do RPO de 4h. A restauração leva 1h40 e o religamento, 15 minutos, dentro do RTO de 2h.",
@@ -52,5 +52,9 @@
    19
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "No mesmo desastre, o backup das 12h está corrompido e só o das 8h restaura, no mesmo tempo. Quais metas foram cumpridas?",
+  "resposta": "Só o RTO. Das 8h às 15h10 são 7h10 perdidas, acima do RPO de 4h. A parada segue em 1h55. Backup sem teste de restauração não garante a meta."
  }
 }

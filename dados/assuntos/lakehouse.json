@@ -45,5 +45,9 @@
    53
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Um script novo grava arquivos de pedidos direto na pasta da tabela, sem passar pelo Delta Lake. Os analistas vão ver esses pedidos?",
+  "resposta": "Não. A tabela lê só os arquivos anotados no seu registro de transações, e uma limpeza posterior pode apagar os outros. O script precisa gravar pela tabela."
  }
 }

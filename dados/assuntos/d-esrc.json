@@ -8,11 +8,11 @@
  "motivo": "Explica por que alguns sistemas guardam o histórico completo em vez de só o estado atual, e o que esse histórico custa.",
  "frase": "Event sourcing é guardar cada mudança como um evento numa sequência, e calcular o estado atual somando esses eventos.",
  "explicacao": [
-  "Em vez de guardar só o saldo atual, o sistema guarda cada fato que aconteceu: depósito de 100, saque de 30, taxa de 2. O estado é uma consequência desses eventos, e pode ser recalculado a qualquer momento.",
+  "Em vez de só o saldo, o sistema guarda cada fato. O estado é consequência deles e pode ser recalculado.",
   "Para ler o estado, o sistema faz replay, aplicando os eventos em ordem. Quanto mais eventos, mais demora o replay. Por isso se guardam fotografias do estado em certos pontos, e o replay começa dali.",
-  "A vantagem é ter histórico completo, útil para auditoria e para corrigir um cálculo errado, refazendo a conta sobre os mesmos eventos. O custo é mais complexidade e o cuidado de manter os eventos antigos legíveis, mesmo quando o formato muda."
+  "Ganha-se histórico para auditar e refazer cálculos. Paga-se em complexidade e em manter eventos antigos legíveis quando o formato muda."
  ],
- "exemplo": "Uma conta começa com saldo zero. Os eventos são depósito de 100, saque de 30 e taxa de 2. O saldo calculado é 68. Se a regra da taxa estava errada, o time corrige a regra e refaz a conta sobre os mesmos eventos, sem perder histórico. Valores inventados para o exemplo.",
+ "exemplo": "Uma conta começa com saldo zero. Os eventos são depósito de 100, saque de 30 e taxa de 2. O saldo calculado é 68. Se o programa que soma tinha um defeito, o time o corrige e refaz a conta sobre os mesmos eventos, sem perder histórico. Valores inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -25,5 +25,9 @@
  "erros": [
   "Achar que usar eventos obriga a fazer event sourcing. Uma fila de mensagens pode existir sem que a sequência de eventos seja a fonte da verdade.",
   "Esquecer as fotografias do estado. Sem elas, o replay de anos de eventos fica lento."
- ]
+ ],
+ "desafio": {
+  "pergunta": "A taxa de 2 foi lançada por engano e o cliente já viu o saldo 68. Apagar o evento resolve do jeito certo?",
+  "resposta": "Não. O evento aconteceu e o cliente viu o efeito. Grave um novo evento de estorno de 2: o saldo vai a 70 e o histórico explica a mudança."
+ }
 }

@@ -8,8 +8,8 @@
  "motivo": "Explica como um cluster sem coordenador espalha informação sem que cada nó precise falar com todos.",
  "frase": "Gossip é o jeito de os nós de um sistema distribuído espalharem novidades trocando informação com alguns vizinhos, até todos ficarem sabendo.",
  "explicacao": [
-  "Num cluster grande, nenhum nó fala com todos. A cada rodada, cada um escolhe alguns vizinhos e troca com eles o que sabe, como a versão de um dado. A notícia se espalha em ondas, como um boato que passa de boca em boca.",
-  "Como não há central, o protocolo aguenta falhas: se um nó cai, os outros seguem trocando. Em geral a informação chega a todos em poucas rodadas. No Cassandra, por exemplo, o gossip serve para os nós saberem quem está vivo e em que estado está.",
+  "A cada rodada, cada nó troca o que sabe com poucos vizinhos, como a versão de um dado. A notícia se espalha como um boato.",
+  "Sem central, se um nó cai os outros seguem trocando. No Cassandra, por exemplo, o gossip serve para os nós saberem quem está vivo e em que estado está.",
   "Gossip espalha informação, mas não corrige sozinho uma divergência entre réplicas. Esse conserto é feito por um reparo de anti-entropia, que compara os dados e corrige o que difere."
  ],
  "exemplo": "Um cluster de nove nós. Na rodada 1, o nó A conta ao nó B que um dado está na versão 42. Na rodada 2, A conta a C e B conta a D. Em poucas rodadas, os nove nós sabem da versão 42.",
@@ -55,5 +55,9 @@
    15
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Alguém propõe que o nó A avise sozinho os outros oito, para todos saberem numa rodada só. O que se perde?",
+  "resposta": "A tolerância à queda: se A cair no meio dos avisos, ninguém repassa aos que faltam. E o trabalho de A cresce com o tamanho do cluster."
  }
 }

@@ -8,9 +8,9 @@
  "motivo": "Mostra que o mesmo nome pode prometer coisas diferentes em cada banco, o que pesa na hora de escolher o nível.",
  "frase": "Nível de isolamento em que tudo o que a transação leu continua igual até o fim dela, mesmo com outras transações gravando.",
  "explicacao": [
-  "Read committed só garante que não se lê dado não confirmado. Se a transação lê o mesmo saldo duas vezes, pode ver valores diferentes, porque outra transação confirmou no meio. Repeatable read elimina essa leitura não repetível: o que foi lido precisa voltar igual.",
-  "O padrão clássico ainda deixa uma brecha, que é a linha nova. Se a consulta pega pedidos com total acima de 1000, uma transação concorrente pode inserir um pedido de 2000, e ele aparece na segunda leitura. Isso é o phantom read, e no modelo clássico só o serializable impede esse caso.",
-  "Mas os bancos variam. No PostgreSQL, o repeatable read usa snapshot: a transação inteira vê uma foto fixa, e nas leituras comuns o phantom read não aparece. Por isso, vale ler a documentação do banco em uso."
+  "Read committed só barra dado não confirmado: duas leituras do mesmo saldo podem diferir. No repeatable read, o que foi lido volta igual.",
+  "O padrão clássico deixa passar a linha nova: um pedido inserido por outra transação aparece na segunda busca. É o phantom read, que ali só o serializable impede.",
+  "Já o repeatable read do PostgreSQL usa snapshot: a transação vê uma foto fixa, e nas leituras comuns não há phantom read."
  ],
  "exemplo": "A transação T1 lê o saldo da conta: 100. Outra transação deposita 50 e confirma. Se T1 ler de novo no repeatable read, continua vendo 100. No read committed, pode ver 150.",
  "padrao": true,
@@ -65,5 +65,9 @@
    ],
    "nota": "Cobre só leituras comuns, não gravações."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "No PostgreSQL, um relatório soma vendas por loja e depois o total geral, com vendas entrando no meio. Read committed basta?",
+  "resposta": "Não. Cada consulta veria um momento diferente, e a soma das lojas pode não bater com o total. Com repeatable read, as duas leem a mesma foto."
+ }
 }

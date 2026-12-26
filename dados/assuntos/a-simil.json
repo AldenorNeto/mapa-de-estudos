@@ -8,8 +8,8 @@
  "motivo": "Mostra que letras parecidas não querem dizer sentido parecido.",
  "frase": "Similaridade de texto mede o quanto duas strings se parecem nas letras, com contas como a distância de Levenshtein e Jaro-Winkler.",
  "explicacao": [
-  "A distância de Levenshtein conta o mínimo de operações para transformar uma palavra em outra. As operações são inserir, apagar ou trocar uma letra. De gato para gatos basta uma inserção, então a distância é 1. De kitten para sitting são 3 operações.",
-  "Jaro-Winkler dá uma nota entre 0 e 1, em que 1 é igual. Ela considera letras em comum em posições próximas e dá mais peso a um começo igual. Por isso serve bem para nomes com pequenas variações de grafia.",
+  "A distância de Levenshtein conta o mínimo de inserções, remoções ou trocas de letra para uma palavra virar outra. De gato para gatos basta uma inserção, então a distância é 1. De kitten para sitting são 3 operações.",
+  "Jaro-Winkler dá uma nota entre 0 e 1, em que 1 é igual. Ela considera letras em comum em posições próximas e dá mais peso a um começo igual. Serve bem para nomes.",
   "Essas medidas comparam letras, e não sentido. Caro e carro são parecidas e têm sentidos diferentes. Carro e automóvel têm sentido igual, mas pouca semelhança de letras. Para sentido, usam-se outras técnicas."
  ],
  "exemplo": "A busca 'Extrusora' encontra o cadastro 'Extrusor' com distância 1, porque falta uma letra. Essa conta acha o erro de digitação que uma busca exata deixaria passar.",
@@ -64,5 +64,9 @@
  "erros": [
   "Achar que letras parecidas significam o mesmo sentido. Manga, a fruta, e manga, a peça de roupa, têm a mesma escrita.",
   "Esperar a mesma nota de textos de tamanhos diferentes. A nota depende do tamanho e de como o texto foi normalizado."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O cadastro tem 'Bomba 10' e chega 'Bomba 16', com distância 1. O sistema deve juntar os dois sozinho?",
+  "resposta": "Não. A distância só conta letras, e aqui o único caractere diferente muda o produto. Sugira a uma pessoa, ou exija que os números sejam iguais."
+ }
 }

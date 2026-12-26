@@ -8,9 +8,9 @@
  "motivo": "Decide se foto e PDF entram no banco ou ficam fora, e isso muda o custo e o backup do sistema inteiro.",
  "frase": "Guardar fotos, PDFs e vídeos num sistema de arquivos à parte e deixar no banco só o endereço de cada um.",
  "explicacao": [
-  "Um BLOB (Binary Large Object) é uma coluna que guarda um arquivo binário dentro da própria tabela. A maioria dos bancos relacionais tem esse tipo. No PostgreSQL ele se chama BYTEA, e no SQL Server, VARBINARY(MAX).",
+  "Um BLOB (Binary Large Object) é um arquivo binário guardado na própria tabela, como BYTEA no PostgreSQL ou VARBINARY(MAX) no SQL Server.",
   "A alternativa é guardar o arquivo num object storage, como o S3 ou o Azure Blob, e deixar no banco só o nome e o endereço. O banco fica mais leve, e guardar muito arquivo custa menos por GB.",
-  "O preço dessa separação é a consistência. Se o arquivo é gravado e o registro falha, sobra um arquivo sem dono. Se o registro é apagado e o arquivo não, ele vira lixo. Dentro do banco, a transação garante tudo junto, mas cada leitura e cada backup passam a pesar no banco."
+  "O preço é a consistência: uma falha no meio deixa arquivo sem dono. Dentro do banco, a transação garante tudo junto, mas leitura e backup pesam nele."
  ],
  "exemplo": "Imagine 50 mil usuários, cada um com foto de perfil de 2 MB. Com as fotos no banco, o backup passa de 100 GB. Com as fotos no S3 e só o endereço na tabela, o banco fica com alguns MB de dados.",
  "padrao": true,
@@ -46,5 +46,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Agora são assinaturas de 4 KB, poucas centenas, que nunca podem existir sem o contrato. Banco ou object storage?",
+  "resposta": "No banco. São cerca de 1 ou 2 MB, que quase não pesam no backup, e a transação grava assinatura e contrato juntos. Fora dele, poderia sobrar um sem o outro."
+ }
 }

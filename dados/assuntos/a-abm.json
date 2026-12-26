@@ -8,8 +8,8 @@
  "motivo": "Mostra como regras simples em cada indivíduo produzem um padrão coletivo que nenhuma regra escreveu.",
  "frase": "Simulação baseada em agentes roda muitos indivíduos com regras simples, um por um, e observa que padrão coletivo aparece no fim.",
  "explicacao": [
-  "Em vez de escrever a regra do grupo, o modelo escreve a regra de cada indivíduo. Cada um tem estado próprio, olha os vizinhos e muda a cada passo de tempo. O comportamento do grupo não é programado: ele surge da soma dessas escolhas.",
-  "Serve para testar ideias sobre trânsito, epidemias ou práticas sociais. O modelo roda muitas vezes com parâmetros diferentes. Um padrão que aparece em quase todas as rodadas é candidato a explicação, não prova.",
+  "O modelo escreve só a regra de cada indivíduo, que tem estado próprio, olha os vizinhos e muda a cada passo. O comportamento do grupo surge da soma dessas escolhas.",
+  "Serve para testar ideias sobre trânsito, epidemias ou práticas sociais. Roda-se muitas vezes, variando parâmetros. Um padrão que aparece em quase todas as rodadas é candidato a explicação, não prova.",
   "O custo cresce com o número de agentes e de vizinhos. A ordem em que os agentes são atualizados também muda o resultado, por isso o modelo precisa dizer qual ordem usou."
  ],
  "exemplo": "Mil carros numa pista circular. Cada motorista freia se o carro da frente está a menos de 10 metros. Sem nenhuma regra de congestionamento, depois de 200 passos surge uma onda de parada que anda para trás.",
@@ -24,5 +24,9 @@
    25
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Numa única rodada com a freada a 20 metros, a onda de parada não apareceu. Já dá para recomendar essa distância?",
+  "resposta": "Não. Uma rodada pode ter saído assim por sorteio ou pela ordem de atualização. Rode muitas vezes e compare com a de 10 metros, na mesma ordem."
  }
 }

@@ -8,9 +8,9 @@
  "motivo": "Mostra que uma operação longa entre serviços não volta atrás de uma vez só, e o que isso muda no desenho.",
  "frase": "Saga é uma transação longa dividida em passos, em que cada passo tem uma ação de desfazer chamada compensação.",
  "explicacao": [
-  "Em sistemas distribuídos, uma operação pode passar por vários serviços, como reservar um hotel, cobrar um cartão e emitir uma nota. Não existe um único banco que desfaça tudo de uma vez. A saga organiza a sequência passo a passo.",
+  "Uma operação que passa por vários serviços não tem um banco único que desfaça tudo de uma vez.",
   "Se um passo falha, a saga executa as compensações dos passos anteriores, em ordem inversa. Compensar não é rollback: o cartão cobrado é estornado, mas a cobrança e o estorno ficam registrados, e o cliente pode ter visto os dois.",
-  "Por isso uma saga leva a um estado final coerente, mas não a um estado como se nada tivesse acontecido. Ela pode ser coordenada por um orquestrador central, que dita os passos, ou por eventos trocados entre os próprios serviços."
+  "O fim é coerente, mas não é como se nada tivesse acontecido. Quem coordena é um orquestrador ou eventos entre os serviços."
  ],
  "exemplo": "Um pedido de viagem reserva um voo, depois um hotel e por último cobra o cartão. O hotel recusa. A saga cancela o voo, que é a compensação do primeiro passo. A cobrança nem chegou a acontecer. Se o cartão já tivesse sido cobrado, a compensação seria um estorno.",
  "padrao": true,
@@ -48,5 +48,9 @@
    27
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "O voo e o hotel foram reservados, e agora o cartão é recusado. O que a saga desfaz, em que ordem, e há estorno?",
+  "resposta": "Cancela primeiro o hotel e depois o voo, na ordem inversa. Não há estorno, porque a cobrança recusada não aconteceu e não há o que compensar."
  }
 }

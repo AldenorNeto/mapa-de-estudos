@@ -8,9 +8,9 @@
  "motivo": "Decide quem vê quem em jogos de stealth e de tiro, e um teste mal feito deixa o inimigo cego ou vendo através da parede.",
  "frase": "Linha de visão é o teste que responde se um ponto enxerga outro, ou seja, se o segmento entre eles não bate em nenhum obstáculo.",
  "explicacao": [
-  "O teste mais simples lança um raio do olho do personagem até o alvo. Se algum obstáculo for atingido antes do alvo, a visão está bloqueada. Essa resposta sim ou não serve para stealth, detecção e mira.",
-  "Testar contra toda a geometria é caro. O jogo descarta antes o que não importa: alvos fora do cone de visão, distantes demais ou que não se moveram. Estruturas como BVH e grades reduzem os obstáculos testados.",
-  "Há trade-off. Testar com frequência dá reação rápida, mas gasta processador. Testar pouco economiza, mas o inimigo pode perder um movimento rápido. Muitos jogos testam perto do jogador com frequência alta e longe com frequência baixa."
+  "O teste mais simples lança um raio do olho do personagem até o alvo. Se algum obstáculo for atingido antes, a visão está bloqueada.",
+  "Testar contra toda a geometria é caro. O jogo descarta antes alvos fora do cone de visão, longe demais ou parados. Estruturas como BVH e grades reduzem os obstáculos testados.",
+  "Testar com frequência dá reação rápida, mas gasta processador. Testar pouco economiza, mas o inimigo pode perder um movimento rápido. Muitos jogos testam menos o que está longe."
  ],
  "exemplo": "Um guarda a 20 metros do jogador, com uma parede de 3 metros entre eles. O raio bate na parede e o guarda não vê. Quando o jogador anda 2 metros para o lado, o raio passa e o guarda vê.",
  "erros": [
@@ -24,5 +24,9 @@
    29
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Sem parede nenhuma, o jogador passa a 2 metros, mas atrás do guarda. O raio chega limpo. O guarda deve vê-lo?",
+  "resposta": "Não. O raio só diz que não há obstáculo. O alvo está fora do cone de visão, e por isso deve ser descartado antes de qualquer raio."
  }
 }

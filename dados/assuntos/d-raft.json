@@ -8,9 +8,9 @@
  "motivo": "Foi desenhado para ser mais fácil de entender e implementar que Paxos, e por isso muitos sistemas de configuração e bancos o usam.",
  "frase": "Raft é um algoritmo de consenso que escolhe um líder por mandato e faz todas as mudanças passarem por ele, copiadas para a maioria.",
  "explicacao": [
-  "No Raft, cada nó é seguidor, candidato ou líder. Se o líder some, um seguidor espera um tempo aleatório sem notícias, vira candidato e pede votos. Quem recebe a maioria vira líder. Cada eleição abre um mandato com número maior.",
-  "O líder grava os pedidos como entradas de um registro, numa ordem fixa, e envia cada entrada aos seguidores. Quando a maioria confirma, a entrada fica comprometida e pode ser aplicada. Todos aplicam o registro na mesma ordem.",
-  "O custo é a espera. Sem líder ou sem maioria, o sistema não avança. Quando o líder cai, há uma pausa até a nova eleição. O tempo aleatório serve para evitar que dois candidatos disputem para sempre."
+  "No Raft, se o líder some, um seguidor espera um tempo aleatório, vira candidato e pede votos. Quem recebe a maioria lidera um mandato de número maior.",
+  "O líder grava os pedidos num registro ordenado e os envia aos seguidores. Confirmada pela maioria, a entrada fica comprometida, e todos a aplicam na mesma ordem.",
+  "Sem líder ou sem maioria, o sistema não avança. O tempo aleatório evita disputas sem fim."
  ],
  "exemplo": "Três servidores, com A como líder. O cliente pede saldo menos 50, e A grava como entrada 7. B confirma e C está lento. Com A e B a maioria é de dois de três, então a entrada 7 fica comprometida. Quando C voltar, copia a entrada 7.",
  "erros": [
@@ -90,5 +90,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Agora são cinco servidores, e só A e B gravaram a entrada 7. A já pode aplicar o saque e confirmar ao cliente?",
+  "resposta": "Não. A maioria de cinco é três, e dois não bastam. A espera mais uma confirmação, porque os outros três poderiam formar maioria sem a entrada."
+ }
 }

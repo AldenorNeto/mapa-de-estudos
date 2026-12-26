@@ -11,15 +11,18 @@
  "problema": "Um time lança um sistema de pagamentos que funciona bem. Uma biblioteca de terceiros nele tem uma falha conhecida havia meses, e ninguém conferiu. Um atacante encontra a falha e acessa dados de clientes. Ninguém tinha olhado para o que o sistema depende.",
  "explicacao": [
   "Segurança de software é o conjunto de práticas que impede que um sistema seja usado de forma indevida, tenha seus dados revelados ou pare de funcionar. Ela cobre o código escrito pela equipe, as bibliotecas de terceiros, a infraestrutura e a forma como as pessoas usam o produto.",
-  "A área se organiza em blocos: criptografia, controle de acesso, análise de risco, ataques, cadeia de suprimentos, gestão de vulnerabilidades, testes e segurança de agentes de IA, entre outros. Cada bloco responde a uma pergunta diferente, como proteger dados, saber quem é quem ou confiar no que foi instalado.",
-  "Na prática, o objetivo é reduzir o dano possível, porque nenhum sistema é perfeitamente seguro. Por isso a defesa combina prevenção, detecção e resposta."
+  "Nenhum sistema é perfeitamente seguro. Por isso a defesa combina prevenção, detecção e resposta.",
+  "Os controles se somam porque cada um falha de um jeito. O segundo fator não impede que um cliente logado peça a compra de outro, e a conferência no servidor não impede o roubo da senha. No navegador, a separação entre sites barra outra página de ler a compra. Na rede, um computador interno infectado continua sem identidade válida.",
+  "Com pouco tempo, feche primeiro o que um estranho alcança sem esforço e o que dá maior dano. Depois confira se funciona: um cliente de teste pede a compra de outro e recebe não, e um acesso estranho simulado gera alerta. Camada demais atrapalha o cliente e quem mantém, então corte a que não muda o risco."
  ],
  "exemplo": {
-  "cena": "Um sistema de pagamentos combina senhas fortes, criptografia do tráfego, conferência de pacotes e alertas para acessos estranhos. Cada controle cobre um caminho diferente.",
+  "cena": "Um sistema de pagamentos combina segundo fator, criptografia do tráfego, controle das bibliotecas, conferência em cada pedido e alertas. Cada controle cobre um caminho diferente.",
   "passos": [
-   "Senhas fortes e autenticação impedem que alguém entre com uma conta qualquer.",
+   "Senhas fortes e segundo fator dificultam que alguém entre com a conta de outra pessoa.",
    "A criptografia do tráfego protege os dados enquanto trafegam pela rede.",
-   "A conferência de pacotes garante que a biblioteca instalada é a que foi publicada.",
+   "A lista de bibliotecas é comparada com falhas conhecidas, e o pacote instalado é conferido com o publicado.",
+   "O servidor confere em cada pedido se a compra é daquele cliente, mesmo quando o pedido vem da rede interna.",
+   "A loja guarda só os dados que a compra exige, para um vazamento expor menos.",
    "Os alertas avisam quando alguém acessa o sistema de um jeito fora do normal."
   ]
  },
@@ -30,7 +33,7 @@
    "camadas": [
     [
      "Prevenção",
-     "senhas, criptografia do tráfego e conferência de pacotes"
+     "segundo fator, criptografia e controle de bibliotecas"
     ],
     [
      "Detecção",
@@ -39,6 +42,93 @@
     [
      "Resposta",
      "bloquear o acesso suspeito e investigar o que aconteceu"
+    ]
+   ]
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "O que cada pedido atravessa",
+   "nos": [
+    [
+     "cliente",
+     "pessoa",
+     "Cliente",
+     "Entra com senha e segundo fator e consulta a compra."
+    ],
+    [
+     "navegador",
+     "passo",
+     "Navegador",
+     "Separa os sites, para outra página não ler a compra."
+    ],
+    [
+     "interno",
+     "passo",
+     "PC infectado",
+     "Está na rede interna, mas isso não lhe dá acesso."
+    ],
+    [
+     "servidor",
+     "decisao",
+     "Servidor",
+     "Confere identidade e dono em cada pedido."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda só os dados que a compra exige."
+    ],
+    [
+     "alerta",
+     "fim",
+     "Alerta",
+     "Avisa a equipe sobre o que foge do normal."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cliente"
+    ],
+    [
+     "navegador",
+     "interno"
+    ],
+    [
+     "servidor"
+    ],
+    [
+     "banco",
+     "alerta"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cliente",
+     "navegador",
+     "Abre a tela e faz login com o segundo fator."
+    ],
+    [
+     "navegador",
+     "servidor",
+     "Pede a compra por canal cifrado, com a sessão."
+    ],
+    [
+     "servidor",
+     "banco",
+     "Busca a compra somente do cliente da sessão.",
+     "dado"
+    ],
+    [
+     "servidor",
+     "alerta",
+     "Registra a negativa repetida e avisa a equipe."
+    ],
+    [
+     "interno",
+     "servidor",
+     "Sem identidade válida, o pedido é negado.",
+     "barrada"
     ]
    ]
   }
@@ -63,10 +153,10 @@
   "Confundir login correto com ação permitida.",
   "Tratar a segurança como etapa final, quando ela precisa estar em todo o ciclo."
  ],
- "comecar": "Liste os ativos do sistema, quem deve acessá-los e de onde vem cada peça de software. Com isso, escolha as defesas pelo risco, começando pelo que causaria o maior dano.",
+ "comecar": "Liste os ativos, quem deve acessá-los e de onde vem cada peça de software. Ordene pelo dano e pela facilidade do ataque. Para o primeiro item, escreva um teste que tenta a ação proibida e precisa receber não.",
  "desafio": {
-  "pergunta": "O sistema de pagamentos já tem senhas fortes e criptografia. Por que ainda precisa de alertas e de um plano de resposta?",
-  "resposta": "Porque nenhuma barreira é perfeita. Alertas detectam o que passou, e o plano de resposta limita o dano. Por isso as defesas devem ser camadas que não dependem da mesma falha."
+  "pergunta": "Um alerta mostra uma conta de cliente, com senha e segundo fator corretos, pedindo 300 compras alheias em um minuto. O servidor negou todas. Dá para ignorar?",
+  "resposta": "Não. A conferência funcionou, mas a conta pode ter sido tomada. Limite ou bloqueie a conta, avise o dono e procure nos registros algum pedido aceito e outras contas fazendo o mesmo."
  },
  "origem": {
   "tipo": "anotacao",
