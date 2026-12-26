@@ -1,0 +1,54 @@
+{
+ "id": "l-instr",
+ "nome": "Instruções claras",
+ "pai": "l-prompt",
+ "ordem": 1,
+ "lugar": "Fica dentro de Engenharia de prompt porque a instrução é a parte do pedido que diz o que fazer e como.",
+ "patente": 7,
+ "motivo": "É o conserto mais barato de resposta ruim: muitas falhas vêm de um pedido que deixou o modelo adivinhar.",
+ "frase": "Instrução clara diz o que fazer, para quem, em que formato e por quê, sem deixar o modelo adivinhar.",
+ "explicacao": [
+  "O modelo não conhece a sua tela nem o seu cliente. Um teste útil: entregue o pedido a um colega sem contexto. Se ele fizesse perguntas, o modelo também está adivinhando.",
+  "Diga o que fazer em vez de só proibir. A ordem não seja prolixo não diz o tamanho desejado. Pedir duas frases diz.",
+  "O motivo ajuda no caso que a regra não previu. Sabendo que é uma notificação, o modelo tem razão para evitar tabela e saudação longa.",
+  "Peça o que o programa precisa: idioma, campos, o que responder quando faltar dado. Ordem em maiúsculas não substitui isso, e nada disso garante obediência: confira a saída."
+ ],
+ "exemplo": "O aviso de atraso de uma entrega sai longo. A instrução era: não seja prolixo. Passa a ser: escreva até duas frases, pois o aviso aparece numa notificação de celular.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo aviso, dois pedidos",
+   "colunas": [
+    [
+     "Vago",
+     [
+      "não seja prolixo",
+      "não invente",
+      "tom adequado"
+     ]
+    ],
+    [
+     "Claro",
+     [
+      "até duas frases, para notificação",
+      "sem prazo no sistema, diga que não há",
+      "tom cordial, sem desculpas longas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Listar proibições sem dizer o que é uma boa resposta.",
+  "Supor que o modelo sabe o que é óbvio para a equipe."
+ ],
+ "desafio": {
+  "pergunta": "O aviso de atraso passa a ir também por e-mail, e o cliente precisa do número do pedido. O que você muda na instrução?",
+  "resposta": "Dizer que o texto é um e-mail, rever o limite de duas frases, que vinha da notificação, e pedir o número do pedido, enviado como dado. O código confere se o número aparece."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

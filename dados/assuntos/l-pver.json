@@ -1,0 +1,58 @@
+{
+ "id": "l-pver",
+ "nome": "Versionamento de prompt",
+ "pai": "l-prompt",
+ "ordem": 3,
+ "lugar": "Fica dentro de Engenharia de prompt porque trata das mudanças no prompt ao longo do tempo.",
+ "patente": 6,
+ "motivo": "Uma frase mudada altera o produto inteiro, e sem histórico ninguém sabe o que quebrou nem como voltar.",
+ "frase": "Versionamento de prompt é tratar o prompt como código: com histórico, teste antes de publicar e caminho de volta.",
+ "explicacao": [
+  "O prompt decide o comportamento tanto quanto uma função. Guarde o texto no repositório, com cada mudança revisada e um motivo escrito.",
+  "A versão não é só o texto. Modelo, parâmetros, ferramentas e exemplos mudam o resultado, então registre o conjunto. Fixe o identificador do modelo quando o provedor permitir, e acompanhe o aviso de aposentadoria: depois dela, a chamada falha.",
+  "Antes de publicar, rode os mesmos casos na versão antiga e na nova, e compare o que piorou. Em produção, grave em cada resposta o número da versão. Assim uma queixa leva ao texto exato, e voltar é publicar a anterior."
+ ],
+ "exemplo": "Para atender uma reclamação, alguém edita direto em produção o prompt de um assistente e pede respostas mais curtas. Dias depois, o prazo de troca sumiu das respostas, e ninguém lembra o texto anterior.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Caminho de uma mudança no prompt",
+   "passos": [
+    [
+     "dado",
+     "Nova versão",
+     "com o motivo"
+    ],
+    [
+     "passo",
+     "Roda os casos",
+     "antiga e nova"
+    ],
+    [
+     "decisao",
+     "Algo piorou?",
+     "leia caso a caso"
+    ],
+    [
+     "fim",
+     "Publica com número",
+     "a anterior fica pronta"
+    ]
+   ],
+   "volta": "Se piorou, ajusta e roda de novo."
+  }
+ ],
+ "erros": [
+  "Editar o prompt em produção sem rodar os casos antigos.",
+  "Versionar o texto e esquecer que o modelo também mudou."
+ ],
+ "desafio": {
+  "pergunta": "O time passou a guardar as versões, e o assistente voltou a omitir o prazo de troca. Você acrescenta uma frase no prompt atual ou volta a versão?",
+  "resposta": "Volta à versão anterior, que era conhecida, para parar o dano. Depois acrescenta aos casos um que exige o prazo de troca e só então refaz o pedido de respostas curtas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

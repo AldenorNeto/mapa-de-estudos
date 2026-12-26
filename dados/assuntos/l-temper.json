@@ -9,7 +9,7 @@
  "frase": "Temperatura é um número que controla o quanto o modelo sorteia entre as próximas palavras possíveis, em vez de sempre pegar a mais provável.",
  "explicacao": [
   "A cada passo, o modelo calcula uma probabilidade para cada token possível. A temperatura reescala essas probabilidades antes do sorteio. Temperatura baixa concentra a escolha nas opções mais prováveis, e temperatura alta espalha a escolha para opções menos prováveis.",
-  "Baixar a temperatura deixa a saída mais previsível e repetível, o que ajuda em extração de dados e geração de SQL. Mas temperatura zero não garante verdade: o modelo pode repetir com firmeza um erro. Alguns serviços ainda variam um pouco mesmo com temperatura zero."
+  "Baixar a temperatura deixa a saída mais previsível e repetível, o que ajuda em extração de dados e geração de SQL. Mas temperatura zero não garante verdade: o modelo pode repetir com firmeza um erro. Alguns serviços ainda variam um pouco mesmo com temperatura zero. E há APIs que, em modelos novos, recusam esse ajuste com erro: confira antes de contar com ele."
  ],
  "exemplo": "Uma ferramenta gera 10 vezes a frase de status de um pedido. Com temperatura 0,1, quase todas as respostas saem iguais. Com temperatura 1,2, aparecem variações como “A encomenda entrou no centro de distribuição”. Exemplo ilustrativo.",
  "erros": [

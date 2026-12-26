@@ -1,0 +1,53 @@
+{
+ "id": "l-emctx",
+ "nome": "Aprendizado em contexto",
+ "pai": "l-func",
+ "ordem": 4,
+ "lugar": "Fica dentro de Como um LLM funciona porque mostra que o comportamento muda pelo que entra no pedido, sem treino novo.",
+ "patente": 5,
+ "motivo": "Permite ensinar um formato ou regra com poucos exemplos, antes de pagar por um ajuste do modelo.",
+ "frase": "Aprendizado em contexto é o modelo seguir um padrão mostrado no próprio pedido, sem que seus pesos mudem.",
+ "explicacao": [
+  "Os exemplos são apenas mais texto na janela. O modelo, que prevê a continuação, encontra um padrão e o segue. Nada é gravado: na próxima chamada sem os exemplos, o padrão some, e cada chamada paga por eles.",
+  "Ele imita mais do que você pretendia. Se os três exemplos forem curtos e de cobrança, pode puxar os chamados novos para esse rótulo. Exemplos variados, com os casos de fronteira, reduzem esse viés.",
+  "Há um teto: exemplos mostram forma e critério, mas não dão acesso a dados que não estão no pedido. Se o erro continua depois de bons exemplos, o que falta pode ser informação, ou um ajuste do modelo."
+ ],
+ "exemplo": "Um time quer classificar chamados como cobrança, erro ou dúvida. Só pedir dá rótulos variados, como Financeiro. Com três chamados já classificados no pedido, a resposta passa a usar os três nomes.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde fica o que foi ensinado",
+   "colunas": [
+    [
+     "Exemplos no pedido",
+     [
+      "vale só naquela chamada",
+      "pago em tokens toda vez",
+      "muda editando o texto"
+     ]
+    ],
+    [
+     "Ajuste do modelo",
+     [
+      "fica gravado nos pesos",
+      "exige dados e treino",
+      "muda treinando de novo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o modelo aprendeu de vez porque acertou depois dos exemplos.",
+  "Pôr só exemplos parecidos e estranhar que o caso diferente saia errado."
+ ],
+ "desafio": {
+  "pergunta": "Os três exemplos dos chamados são todos de cobrança, e um pedido de senha sai como cobrança. O que fazer?",
+  "resposta": "Trocar por exemplos que cubram os três rótulos, incluindo um caso de fronteira, e rodar de novo num conjunto de chamados já classificados. Só dizer que há outros rótulos ajuda menos que mostrar."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

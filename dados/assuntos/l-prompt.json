@@ -1,0 +1,102 @@
+{
+ "id": "l-prompt",
+ "nome": "Engenharia de prompt",
+ "pai": "llm",
+ "ordem": 7,
+ "lugar": "Fica dentro de Sistemas com LLM porque é o meio direto de dizer ao modelo o que o sistema quer dele.",
+ "patente": 7,
+ "motivo": "É a mudança mais barata e mais frequente num sistema com modelo, e sem medir ela vira tentativa e erro.",
+ "frase": "Engenharia de prompt é escrever o que o modelo recebe, com tarefa, contexto, formato e critério, e medir o efeito de cada mudança.",
+ "explicacao": [
+  "O modelo só tem o que recebe. Quatro itens fecham as lacunas mais comuns: a tarefa, o contexto com os dados e o público, o formato da resposta e o critério do que é bom.",
+  "Cada mudança é uma hipótese. Uma resposta boa não prova nada, porque a saída varia e o caso seguinte pode ser outro. Por isso os mesmos casos rodam antes e depois, e você lê as falhas.",
+  "O prompt tem limite. Ele não cria um dado que não foi enviado nem impede com certeza uma ação. Se o erro é de informação, busque o dado. Se é de regra que não admite falha, ponha no código."
+ ],
+ "exemplo": {
+  "cena": "A equipe precisa de descrições para o catálogo e trata o pedido como algo que se testa. Os números são inventados.",
+  "passos": [
+   "Junta 20 fichas de produto e escreve o que uma descrição aceitável não pode errar: material, medidas e garantia.",
+   "O pedido curto acerta 9 das 20. As falhas são materiais inventados e textos longos demais.",
+   "A nova versão dá a ficha, pede três frases, manda omitir o que a ficha não traz e diz que o texto vai para o celular. Acerta 17.",
+   "Lê as 3 falhas: nas três a ficha não tem medidas. Acrescenta o que fazer nesse caso e roda as 20 de novo.",
+   "Guarda o texto aprovado com um número de versão, junto do modelo usado."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma loja de móveis pede ao modelo: descreva esta cadeira. O texto sai bonito e diz que ela é de madeira maciça. A ficha diz aglomerado, e ninguém tinha mandado usar só a ficha.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Ciclo de uma mudança no pedido",
+   "passos": [
+    [
+     "dado",
+     "Casos de teste",
+     "20 fichas e o critério"
+    ],
+    [
+     "passo",
+     "Roda o pedido",
+     "uma resposta por ficha"
+    ],
+    [
+     "passo",
+     "Lê as falhas",
+     "o que elas têm em comum?"
+    ],
+    [
+     "decisao",
+     "Atende a meta?",
+     "compare com a versão antiga"
+    ],
+    [
+     "fim",
+     "Guarda a versão",
+     "com o modelo usado"
+    ]
+   ],
+   "volta": "Se não atende, muda uma coisa e roda de novo."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que o pedido da cadeira passou a dizer",
+   "colunas": [
+    [
+     "Tarefa e contexto",
+     [
+      "descrever o produto",
+      "usar só a ficha",
+      "lido no celular"
+     ]
+    ],
+    [
+     "Formato e critério",
+     [
+      "três frases",
+      "material e medidas corretos",
+      "omitir o que faltar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-instr": "diz o que fazer, em que formato e por quê, para o modelo não adivinhar o que a ficha não mostra",
+  "l-psis": "guarda o papel e as regras que valem sempre, sem servir de barreira de segurança",
+  "l-pver": "mantém o histórico de cada texto, testa a mudança e permite voltar"
+ },
+ "erros": [
+  "Ajustar o pedido olhando uma única resposta.",
+  "Colecionar frases mágicas em vez de dar os dados que faltam.",
+  "Mudar várias coisas de uma vez e não saber qual ajudou."
+ ],
+ "comecar": "Escolha um pedido que você já usa, junte dez entradas reais, escreva o que torna a resposta aceitável e conte quantas passam hoje.",
+ "desafio": {
+  "pergunta": "A versão nova das descrições acerta 19 das 20, mas a falha inventa uma garantia de cinco anos. Você publica?",
+  "resposta": "Não assim. Garantia inventada é promessa ao cliente, pior que um texto longo. Tire a garantia do texto do modelo e insira por código a que está na ficha. Depois rode os casos de novo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

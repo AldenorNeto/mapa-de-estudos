@@ -1,0 +1,62 @@
+{
+ "id": "l-escolha",
+ "nome": "Escolha do modelo",
+ "pai": "llm",
+ "ordem": 8,
+ "lugar": "Fica dentro de Sistemas com LLM porque o modelo é uma peça trocável do sistema, escolhida para uma tarefa.",
+ "patente": 8,
+ "motivo": "Define ao mesmo tempo qualidade, custo, espera e para onde seus dados vão, e a troca mexe no produto inteiro.",
+ "frase": "Escolher o modelo é comparar opções na sua própria tarefa, pesando qualidade, custo, espera e tratamento dos dados.",
+ "explicacao": [
+  "Uma tabela pública mede outras tarefas. Ela serve para montar a lista de candidatos, e os seus casos decidem.",
+  "Fixe antes o que é inaceitável: aqui, perder cancelamento. Entre os que passam, compare o custo por tarefa resolvida, contando repetições, e a espera nos pedidos lentos, não só a média.",
+  "Confira também onde os dados são processados, por quanto tempo ficam guardados e se o contrato permite. Isso pode eliminar um candidato antes do teste.",
+  "Modelos são aposentados. Guarde os casos e o critério para testar o substituto, porque o mesmo pedido pode se comportar de outro jeito nele. Um sistema pode ainda usar um modelo menor nos casos simples."
+ ],
+ "exemplo": "Um time separa e-mails e não pode perder pedidos de cancelamento. Testa três modelos em 100 e-mails reais anonimizados, com 20 cancelamentos. Números inventados.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três candidatos nos 100 e-mails",
+   "colunas": [
+    [
+     "Modelo A",
+     [
+      "97 acertos",
+      "20 de 20 cancelamentos",
+      "custo 10, lento"
+     ]
+    ],
+    [
+     "Modelo B",
+     [
+      "94 acertos",
+      "20 de 20 cancelamentos",
+      "custo 2, rápido"
+     ]
+    ],
+    [
+     "Modelo C",
+     [
+      "95 acertos",
+      "17 de 20 cancelamentos",
+      "custo 1, rápido"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escolher pelo maior modelo ou pela tabela pública, sem testar o seu caso.",
+  "Trocar de versão em produção sem rodar os casos de novo."
+ ],
+ "desafio": {
+  "pergunta": "O modelo C acerta mais que o B no total e custa a metade. Por que não usá-lo?",
+  "resposta": "Porque perde 3 dos 20 cancelamentos, justamente o que não pode. Fica o B, que passa no grupo crítico e custa menos que o A. C só volta se uma mudança o fizer passar, testada de novo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

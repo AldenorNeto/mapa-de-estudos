@@ -1,0 +1,57 @@
+{
+ "id": "l-naodet",
+ "nome": "Não determinismo",
+ "pai": "l-func",
+ "ordem": 5,
+ "lugar": "Fica dentro de Como um LLM funciona porque é uma propriedade do modo como o modelo gera e é servido.",
+ "patente": 6,
+ "motivo": "Muda o jeito de testar: comparar texto exato falha, e uma execução certa não prova que a próxima também será.",
+ "frase": "Não determinismo é a mesma entrada poder gerar saídas diferentes, o que torna o comportamento do modelo estatístico.",
+ "explicacao": [
+  "Parte da variação é de propósito, porque o próximo token pode ser sorteado. Baixar a temperatura reduz o sorteio, mas mesmo em zero alguns serviços variam. Uma causa estudada: o servidor processa pedidos em lotes, e o tamanho do lote muda as contas.",
+  "Em alguns modelos novos, a API nem aceita ajustar a temperatura. Então não construa o teste supondo saída fixa.",
+  "Confira propriedades: o número do pedido aparece, o status é o certo, o formato é válido. Rode cada caso várias vezes e olhe a proporção de acertos. Onde a saída precisa ser idêntica, guarde a primeira resposta e reutilize, ou gere o texto por código."
+ ],
+ "exemplo": "Um teste confere se o resumo de um pedido é igual, letra por letra, ao esperado. Passa de manhã e falha à tarde: Pedido enviado virou O pedido foi enviado.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Um teste que aceita variação",
+   "passos": [
+    [
+     "dado",
+     "Mesmo pedido",
+     "rodado várias vezes"
+    ],
+    [
+     "passo",
+     "Confere propriedades",
+     "número, status, formato"
+    ],
+    [
+     "decisao",
+     "Todas passaram?",
+     "olhe cada falha"
+    ],
+    [
+     "fim",
+     "Taxa de acerto",
+     "comparada com a meta"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que temperatura zero garante saída idêntica.",
+  "Declarar um erro resolvido porque uma única tentativa deu certo."
+ ],
+ "desafio": {
+  "pergunta": "O teste do resumo passa em 19 de 20 rodadas, e na falha o status saiu errado. Você aumenta as tentativas até passar?",
+  "resposta": "Não. Status errado é defeito, não variação de estilo. Uma falha em 20 já mostra que acontece. Tire o status do texto livre: busque no banco e insira por código."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

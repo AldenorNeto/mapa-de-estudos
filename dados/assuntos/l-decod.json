@@ -60,7 +60,7 @@
   "Ajustar temperatura ou beam search para resolver um problema de conteúdo que vem da pergunta ou dos dados.",
   "Usar a mesma configuração para tudo, de SQL a texto criativo."
  ],
- "comecar": "Abra a configuração do modelo, fixe a temperatura em valor baixo numa tarefa factual e rode a mesma pergunta cinco vezes para ver se a resposta muda.",
+ "comecar": "Abra a configuração do modelo, fixe a temperatura em valor baixo, se a sua API aceitar esse ajuste numa tarefa factual e rode a mesma pergunta cinco vezes para ver se a resposta muda.",
  "desafio": {
   "pergunta": "O resumo precisa ser igual toda vez para virar relatório de auditoria. Qual ajuste da decodificação você escolhe primeiro?",
   "resposta": "Temperatura baixa, porque reduz o sorteio e deixa a saída mais estável. Se o texto não pode mudar nunca, guarde o resumo pronto em vez de gerar de novo."

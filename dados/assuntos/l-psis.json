@@ -1,0 +1,57 @@
+{
+ "id": "l-psis",
+ "nome": "Prompt de sistema",
+ "pai": "l-prompt",
+ "ordem": 2,
+ "lugar": "Fica dentro de Engenharia de prompt porque é a parte do pedido que vale para a conversa toda.",
+ "patente": 6,
+ "motivo": "Concentra o papel e as regras do produto, e é comum confiar nele como proteção que ele não oferece.",
+ "frase": "Prompt de sistema é o texto que o programa põe antes da conversa, com o papel do modelo e as regras fixas.",
+ "explicacao": [
+  "Ele serve para o que não muda entre usuários: quem o assistente é, o tom, o que está fora do escopo e o que fazer na dúvida. O modelo tende a dar mais peso a esse texto que à mensagem do usuário.",
+  "Tende, mas não garante. A regra e a insistência do cliente chegam ao mesmo modelo como texto, e alguma conversa pode contornar a regra. Por isso o limite de desconto fica no código que aplica o desconto.",
+  "Suponha também que o usuário consiga ler o prompt. Não ponha nele senha, chave ou dado de outro cliente. Permissão é verificada fora do modelo, pela identidade de quem está logado."
+ ],
+ "exemplo": "O assistente de uma loja tem a regra: desconto máximo de 10%. Um cliente insiste que é o gerente, e o modelo oferece 40%.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Onde o limite de desconto vale de fato",
+   "passos": [
+    [
+     "dado",
+     "Mensagem do cliente",
+     "pede 40%"
+    ],
+    [
+     "passo",
+     "Modelo",
+     "propõe um desconto"
+    ],
+    [
+     "decisao",
+     "Até 10%?",
+     "regra no código"
+    ],
+    [
+     "fim",
+     "Aplica ou recusa",
+     "sem depender do modelo"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar o prompt de sistema como segredo ou como controle de acesso.",
+  "Reagir a cada abuso só com mais uma frase em maiúsculas no prompt."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o gerente de verdade pode dar 30%. Basta escrever isso no prompt de sistema?",
+  "resposta": "Não. O modelo não sabe quem está do outro lado. O sistema identifica o gerente pelo login, e o código libera 30% para essa conta. O prompt apenas orienta o que propor."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

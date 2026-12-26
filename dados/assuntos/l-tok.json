@@ -1,0 +1,58 @@
+{
+ "id": "l-tok",
+ "nome": "Tokenização",
+ "pai": "l-func",
+ "ordem": 1,
+ "lugar": "Fica dentro de Como um LLM funciona porque o token é a unidade que o modelo lê, prevê e conta.",
+ "patente": 5,
+ "motivo": "Explica a conta por token, o limite de tamanho e os tropeços ao contar letras ou cortar texto.",
+ "frase": "Tokenização é o corte do texto em tokens, pedaços que podem ser uma palavra, parte dela ou um sinal, antes de o modelo processá-lo.",
+ "explicacao": [
+  "O modelo não recebe letras. Um programa chamado tokenizador troca o texto por uma lista de números, um para cada pedaço. Palavras comuns costumam ser um pedaço só, e palavras raras se quebram em vários.",
+  "Por isso token não é caractere nem palavra. O mesmo conteúdo pode render mais tokens em português que em inglês, e cada família de modelos corta do seu jeito. Para estimar custo, use o contador do próprio provedor, com textos reais seus.",
+  "Contar letras ou inverter uma palavra é difícil pelo mesmo motivo: o modelo vê os pedaços, não o que há dentro deles. Quando a conta precisa ser exata, peça ao código."
+ ],
+ "exemplo": "Um formulário aceita uma biografia de 200 caracteres. A programadora pede ao modelo uma resposta de no máximo 200 tokens, e o texto estoura o campo.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do texto ao que o modelo lê",
+   "passos": [
+    [
+     "dado",
+     "Texto",
+     "biografia"
+    ],
+    [
+     "passo",
+     "Tokenizador",
+     "corta em pedaços"
+    ],
+    [
+     "dado",
+     "Números",
+     "um por pedaço"
+    ],
+    [
+     "fim",
+     "Modelo",
+     "lê e prevê números"
+    ]
+   ],
+   "nota": "O corte varia de um modelo para outro."
+  }
+ ],
+ "erros": [
+  "Converter tokens em caracteres por uma regra fixa e confiar nela como limite.",
+  "Contar o texto com o tokenizador de um modelo e usar outro em produção."
+ ],
+ "desafio": {
+  "pergunta": "No formulário, a biografia precisa caber em 200 caracteres. Basta baixar o limite para 50 tokens?",
+  "resposta": "Não. O limite em tokens pode cortar a frase no meio e não garante o número de caracteres. Peça um texto curto e confira o tamanho no código. Se passar, peça outra versão."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "id": "l-func",
+ "nome": "Como um LLM funciona",
+ "pai": "llm",
+ "ordem": 6,
+ "lugar": "Fica dentro de Sistemas com LLM porque é a peça central do sistema, e os limites dela definem o que construir em volta.",
+ "patente": 7,
+ "motivo": "Sem saber como ele gera texto, você confia onde deveria conferir e conserta o erro no lugar errado.",
+ "frase": "Um LLM é um modelo que prevê o próximo pedaço de um texto, repetindo isso até formar a resposta inteira.",
+ "explicacao": [
+  "O texto vira tokens, e o modelo calcula a probabilidade de cada próximo token. Um é escolhido, entra no texto e o cálculo recomeça. Não há uma consulta a fatos no meio: plausível e verdadeiro podem se separar.",
+  "O que ele sabe está nos pesos, fixados no treino, que começa prevendo texto e depois o ajusta para seguir pedidos. Por isso há uma data de corte e nenhum conhecimento dos seus dados.",
+  "O que você pode mudar a cada chamada é o contexto: instruções, exemplos e documentos na janela. Ele é limitado e não fica gravado para a próxima.",
+  "Daí a regra prática: forneça o que falta, faça o código calcular o que é exato e confira o resultado antes de usar."
+ ],
+ "exemplo": {
+  "cena": "Ela volta aos três casos e pergunta de onde vem cada um, para saber o que dá para pedir ao modelo e o que precisa conferir.",
+  "passos": [
+   "Contagem de letras: o modelo vê pedaços de palavra, não letras. Ela passa a contar no código.",
+   "Função removida: a biblioteca mudou depois do treino. Ela cola no pedido a documentação da versão que usa.",
+   "Respostas diferentes: o próximo pedaço pode ser sorteado, e o serviço também varia. Ela troca o teste de texto exato por checagens.",
+   "Mais tarde, uma regra é esquecida numa conversa longa: havia texto demais. Ela corta os registros que não importam."
+  ]
+ },
+ "padrao": true,
+ "problema": "Uma programadora trata o modelo como um colega que sabe das coisas. Num mesmo dia, ele erra a contagem de letras de um nome, usa uma função que já não existe e responde diferente à mesma pergunta.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a resposta é formada",
+   "passos": [
+    [
+     "dado",
+     "Texto em tokens",
+     "pedido e o já gerado"
+    ],
+    [
+     "passo",
+     "Prevê o próximo",
+     "probabilidade para cada token"
+    ],
+    [
+     "passo",
+     "Escolhe um",
+     "com ou sem sorteio"
+    ],
+    [
+     "fim",
+     "Junta ao texto",
+     "vira parte da resposta"
+    ]
+   ],
+   "volta": "Repete até decidir parar ou atingir o limite."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Onde está o que o modelo usa",
+   "colunas": [
+    [
+     "Nos pesos",
+     [
+      "aprendido no treino",
+      "para na data de corte",
+      "igual para todo pedido"
+     ]
+    ],
+    [
+     "Na janela",
+     [
+      "enviado a cada chamada",
+      "seus dados e documentos",
+      "some se não for reenviado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-tok": "corta o texto nos pedaços que o modelo lê, o que explica a conta por token e o erro ao contar letras",
+  "l-janela": "limita quanto texto entra em cada chamada, e encher tudo não garante que ele seja bem usado",
+  "l-pretr": "é o treino de onde vem o conhecimento, ao prever o próximo token em muito texto",
+  "l-emctx": "deixa ensinar um padrão com exemplos no pedido, sem treinar nada",
+  "l-naodet": "faz a mesma entrada dar saídas diferentes, e isso muda o jeito de testar",
+  "l-corte": "marca até onde o modelo sabe, e o resto precisa vir de uma fonte"
+ },
+ "erros": [
+  "Achar que o modelo procura a resposta num banco de fatos.",
+  "Achar que ele aprende com a conversa e vai lembrar amanhã.",
+  "Tratar firmeza no tom como sinal de que a informação está certa."
+ ],
+ "comecar": "Pegue três respostas erradas que você já viu e pergunte, para cada uma: faltou informação, era conta exata, havia texto demais ou foi variação? Cada causa pede um conserto diferente.",
+ "desafio": {
+  "pergunta": "A programadora pede ao modelo o total de um arquivo com milhares de vendas colado na conversa. O que ela faz?",
+  "resposta": "Pede o código que soma e roda sobre o arquivo. Somar pelo modelo depende de prever cada dígito e de usar bem muito texto. Ela confere o código numa amostra pequena de total conhecido."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "l-pretr",
+ "nome": "Pré-treinamento",
+ "pai": "l-func",
+ "ordem": 3,
+ "lugar": "Fica dentro de Como um LLM funciona porque é a etapa de treino de onde vem quase tudo o que o modelo sabe.",
+ "patente": 5,
+ "motivo": "Explica de onde vêm o conhecimento e os vícios do modelo, e por que ele continua texto em vez de obedecer.",
+ "frase": "Pré-treinamento é o primeiro e maior treino do modelo: prever o próximo token em uma quantidade enorme de texto.",
+ "explicacao": [
+  "No treino, o modelo vê um trecho, chuta o token seguinte e é corrigido pelo texto real. Repetindo isso, ajusta os pesos, os números internos que guardam o que aprendeu. Ninguém precisa rotular nada, porque a resposta é o próprio texto.",
+  "Para prever bem, ele acaba captando gramática, fatos e jeitos de programar. Também capta erros e preconceitos presentes no material, porque o alvo é o texto provável, não o texto verdadeiro.",
+  "O resultado é o modelo base, que só continua documentos. Para virar assistente, passa por um ajuste posterior, com exemplos de boas respostas e avaliações de pessoas. Esse ajuste muda o comportamento, mas parte do mesmo conhecimento."
+ ],
+ "exemplo": "Um estudante baixa um modelo base, sem ajuste, e escreve: Como ordeno uma lista? Em vez de responder, o modelo continua com outras perguntas, como num fórum.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma pergunta, duas fases",
+   "colunas": [
+    [
+     "Modelo base",
+     [
+      "continua o texto",
+      "pode listar mais perguntas",
+      "precisa de um começo que induza"
+     ]
+    ],
+    [
+     "Modelo ajustado",
+     [
+      "trata como pedido",
+      "explica como ordenar",
+      "segue instruções com mais chance"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esperar que um modelo base obedeça a instruções como um assistente.",
+  "Achar que o modelo consulta os textos do treino ao responder."
+ ],
+ "desafio": {
+  "pergunta": "O estudante não pode ajustar o modelo base. Como consegue a explicação sobre ordenar a lista?",
+  "resposta": "Montando um texto cuja continuação natural seja a resposta, como um tutorial com título e a frase inicial da explicação. Ou pegando a versão ajustada do mesmo modelo, se houver."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

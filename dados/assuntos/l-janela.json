@@ -1,0 +1,56 @@
+{
+ "id": "l-janela",
+ "nome": "Janela de contexto",
+ "pai": "l-func",
+ "ordem": 2,
+ "lugar": "Fica dentro de Como um LLM funciona porque é o limite de quanto texto o modelo consegue considerar de uma vez.",
+ "patente": 7,
+ "motivo": "Decide o que cabe em cada pedido, quanto ele custa e por que uma conversa longa começa a falhar.",
+ "frase": "Janela de contexto é o total de tokens que o modelo consegue considerar numa chamada, somando o que você envia e o que ele responde.",
+ "explicacao": [
+  "O modelo não lembra da chamada anterior. O programa reenvia instruções, ferramentas, histórico e documentos, e tudo disputa a mesma janela. A resposta também precisa de espaço nela.",
+  "A cada mensagem você paga de novo pelo que veio antes, salvo descontos de cache. Se passar do limite, a API pode recusar o pedido ou cortar a resposta, e há programas que descartam o começo.",
+  "Caber não é usar bem. Quanto mais texto, mais fácil o modelo deixar passar o que importa. Por isso vale cortar, resumir ou buscar só o trecho ligado à pergunta, antes de trocar por uma janela maior."
+ ],
+ "exemplo": "Um assistente de suporte funciona bem nas primeiras mensagens. Após uma hora e três arquivos de registro colados, fica lento, caro e ignora uma regra dita no começo.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O que ocupa a janela no suporte",
+   "unidade": " tokens",
+   "max": 60000,
+   "itens": [
+    [
+     "Instruções e ferramentas",
+     5000
+    ],
+    [
+     "Histórico da conversa",
+     30000
+    ],
+    [
+     "Arquivos de registro",
+     60000
+    ],
+    [
+     "Reservado à resposta",
+     4000
+    ]
+   ],
+   "nota": "Números inventados. Os arquivos são a maior fatia e o primeiro lugar para cortar."
+  }
+ ],
+ "erros": [
+  "Achar que o modelo guarda a conversa: quem guarda e reenvia é o seu programa.",
+  "Encher a janela só porque há espaço, sem medir se a resposta melhora."
+ ],
+ "desafio": {
+  "pergunta": "No suporte, os registros ocupam 60.000 tokens e só 40 linhas tratam do erro. O que você muda primeiro?",
+  "resposta": "Filtrar os registros no código e enviar só as linhas do erro, com algumas ao redor. A regra do começo passa a disputar com menos texto, e cada mensagem seguinte fica mais barata."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

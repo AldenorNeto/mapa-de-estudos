@@ -1,0 +1,29 @@
+{
+ "id": "l-corte",
+ "nome": "Data de corte",
+ "pai": "l-func",
+ "ordem": 6,
+ "lugar": "Fica dentro de Como um LLM funciona porque vem do treino: o modelo só viu texto até certo momento.",
+ "patente": 5,
+ "motivo": "Explica respostas desatualizadas ditas com firmeza e quando é preciso entregar a fonte ao modelo.",
+ "frase": "Data de corte é o ponto até onde vão os dados de treino do modelo, e depois dele ele não sabe o que aconteceu.",
+ "explicacao": [
+  "Os pesos são fixados no treino, mas o modelo continua em uso por muito tempo. O que mudou depois fica de fora, e ele responde com o que era comum antes. Temas recentes também podem ter pouco texto, mesmo antes do corte.",
+  "Ele nem sempre sabe a própria data de corte nem o dia de hoje. Se a data importa, informe no pedido.",
+  "Para o que muda, como versões, preços, leis e documentação, entregue a fonte: cole o trecho, ligue uma busca ou deixe um agente ler os arquivos do projeto. Depois, rode o código e confira. Pedir que o modelo garanta estar atualizado não resolve."
+ ],
+ "exemplo": "Uma programadora pede código para uma biblioteca que ganhou versão nova mês passado. O modelo usa uma função que foi removida, sem avisar, e o código quebra ao rodar.",
+ "padrao": true,
+ "erros": [
+  "Confiar no nome de uma função só porque o código parece correto.",
+  "Perguntar ao modelo se há versão mais nova e aceitar a resposta como fato."
+ ],
+ "desafio": {
+  "pergunta": "A programadora já tem a documentação nova da biblioteca, mas ela é enorme. O que enviar ao modelo?",
+  "resposta": "A versão usada no projeto e o trecho das funções que o código chama, com as notas de mudança delas. Depois, rodar os testes. A documentação inteira gasta a janela e pode esconder o ponto."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
