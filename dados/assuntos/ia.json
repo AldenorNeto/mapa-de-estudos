@@ -10,7 +10,7 @@
  "explicacao": [
   "As três soluções são IA, mas a origem do acerto é diferente. A previsão acerta porque há exemplos do passado. A ordem dos fornos melhora porque dá para dar nota a cada tentativa. A leitura das mensagens funciona porque alguém já treinou um modelo com muito texto.",
   "Isso vira a pergunta que escolhe o caminho: o que eu tenho em mãos? Exemplos com resposta levam ao aprendizado de máquina. Uma nota fácil de calcular permite a computação evolutiva. Texto livre leva a um modelo de linguagem pronto.",
-  "Nenhuma das três garante a resposta certa. Prever 240 pães é uma estimativa, e um feriado pode derrubá-la. Quem usa IA precisa medir o erro e decidir quanto dele aceita.",
+  "Nenhuma das três garante a resposta certa, e um feriado pode furar a previsão de 240 pães. O sinal de que valeu é ganhar do jeito simples, como assar o mesmo da semana passada, em dias que o modelo não viu. Os erros também não custam igual: faltar pão perde venda, sobrar joga comida fora. Isso decide se vale assar um pouco acima ou abaixo da previsão.",
   "Por isso a regra exata vem primeiro. Se uma conta resolve, como no preço, ela é mais barata, explicável e não erra de um dia para o outro."
  ],
  "exemplo": {
@@ -80,6 +80,22 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "O modelo ganha do jeito simples?",
+   "unidade": " pães",
+   "itens": [
+    [
+     "Repetir a semana passada",
+     30
+    ],
+    [
+     "Modelo de previsão",
+     18
+    ]
+   ],
+   "nota": "Erro médio por dia em dias fora do treino. Números inventados."
   }
  ],
  "partes": {

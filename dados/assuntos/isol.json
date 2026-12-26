@@ -10,7 +10,8 @@
  "explicacao": [
   "Nível de isolamento é uma política: define quanto uma transação deve ser protegida das outras. Os quatro níveis clássicos são READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ e SERIALIZABLE, do menos para o mais isolado. Cada um elimina um conjunto de anomalias e aceita o restante.",
   "Na prática, cada nível tem sua implementação. Read uncommitted aceita dirty reads e, no SQL Server, aparece como NOLOCK. Read committed evita dirty reads e tem variações como RCSI. Snapshot dá uma visão consistente da transação inteira, e serializable é o mais forte. Esses nomes podem mudar de sentido entre bancos, então vale checar a documentação de cada um.",
-  "Mais isolamento costuma custar mais bloqueio, mais versões antigas ou transações abortadas que precisam ser repetidas. Por isso a escolha depende do caso: um relatório que aceita um número aproximado não precisa do mesmo nível que uma regra de estoque."
+  "Mais isolamento costuma custar mais bloqueio, mais versões antigas ou transações abortadas que precisam ser repetidas. Por isso a escolha depende do caso: um relatório que aceita um número aproximado não precisa do mesmo nível que uma regra de estoque.",
+  "O relatório só lê. Quando a transação lê para depois decidir, como ao reservar um quarto, o perigo está no intervalo entre ler e agir. Travar a linha lida resolve quando ela existe. Quando a regra fala de uma soma ou de algo que ainda não existe, não há uma linha única para travar. Aí entram uma restrição no banco ou o SERIALIZABLE. Os erros de serialização (código 40001 no PostgreSQL) são o sinal a contar: se sobem, há disputa demais."
  ],
  "exemplo": {
   "cena": "Um relatório de reservas conta os quartos livres de um hotel, e a contagem roda dentro de uma única transação. Números inventados para o exemplo.",
@@ -57,6 +58,45 @@
     ]
    ],
    "nota": "READ UNCOMMITTED não entra: aceita os três."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Que proteção usar",
+   "linhas": [
+    "A regra é de uma linha",
+    "A regra é de várias"
+   ],
+   "colunas": [
+    "Cabe no banco",
+    "Precisa do código"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Update com condição",
+      "READ COMMITTED basta"
+     ],
+     [
+      "certo",
+      "Trava na leitura",
+      "SELECT FOR UPDATE"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Restrição",
+      "uma reserva por quarto e data"
+     ],
+     [
+      "certo",
+      "SERIALIZABLE",
+      "e repetir se abortar"
+     ]
+    ]
+   ],
+   "nota": "Cabe no banco: a regra se escreve num comando ou numa restrição."
   }
  ],
  "partes": {
@@ -68,12 +108,12 @@
  },
  "erros": [
   "Achar que todo banco usa o mesmo nível com o mesmo nome. REPEATABLE READ, por exemplo, tem garantias diferentes no PostgreSQL e no padrão clássico.",
-  "Deixar o padrão do banco decidir sem checar. O padrão costuma ser READ COMMITTED, que não protege uma leitura repetida."
+  "Deixar o padrão decidir sem checar. PostgreSQL e SQL Server usam READ COMMITTED, que não protege leitura repetida. MySQL InnoDB usa REPEATABLE READ."
  ],
  "comecar": "Liste as transações que leem o mesmo dado mais de uma vez. Para cada uma, anote o nível que o banco usa de fato e o que ele garante nesse banco.",
  "desafio": {
-  "pergunta": "Um relatório de reservas só precisa de um número aproximado, mas a regra de overbooking não pode falhar. Qual nível você usaria em cada caso?",
-  "resposta": "Para o relatório, READ COMMITTED pode bastar. Para a regra de overbooking, use um nível mais forte, como SERIALIZABLE, ou um bloqueio explícito, e aceite repetir a transação se ela falhar."
+  "pergunta": "O hotel muda o desenho: cada quarto e data já é uma linha, e reservar é marcar essa linha como ocupada. A regra contra overbooking ainda precisa de SERIALIZABLE?",
+  "resposta": "Não. Basta marcar com a condição de estar livre, num único comando, mesmo em READ COMMITTED. A segunda reserva espera a primeira, confere de novo e altera zero linhas. O código precisa checar esse número e recusar o pedido."
  },
  "padrao": true
 }

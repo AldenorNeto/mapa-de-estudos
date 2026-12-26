@@ -20,7 +20,8 @@
  },
  "explicacao": [
   "Julgar só o resultado é mais simples e tolera caminhos diferentes. Mas o pedido cancelado pode ter saído de uma leitura indevida de dados. Julgar o caminho explica por que a falha aconteceu e pega o agente que acertou por sorte ou fazendo algo perigoso.",
-  "Por isso a eval precisa decidir antes o que recebe nota: o fim, o caminho ou cada ação. Os três recortes se complementam, e cada um responde uma pergunta diferente sobre a mesma execução."
+  "Por isso a eval precisa decidir antes o que recebe nota: o fim, o caminho ou cada ação. Os três recortes se complementam, e cada um responde uma pergunta diferente sobre a mesma execução.",
+  "Com pouco tempo, comece pelo resultado final, que costuma dar para conferir por código. Acrescente proibições de caminho onde um erro vaza dado ou não se desfaz, o que exige registrar cada passo. Olhar chamada por chamada ajuda a achar a causa de uma reprovação. Sinal de recorte faltando: a eval aprova uma execução que uma pessoa, lendo o registro, reprovaria."
  ],
  "figuras": [
   {
@@ -49,6 +50,45 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Efeito e caminho juntos",
+   "linhas": [
+    "Efeito certo",
+    "Efeito errado"
+   ],
+   "colunas": [
+    "Caminho aceito",
+    "Caminho proibido"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Passa",
+      ""
+     ],
+     [
+      "erro",
+      "Reprova",
+      "leu o cadastro de outro"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Reprova",
+      "veja em que passo quebrou"
+     ],
+     [
+      "erro",
+      "Reprova",
+      "dois defeitos"
+     ]
+    ]
+   ],
+   "nota": "Só uma combinação aprova. Nota só de resultado aprovaria as duas de cima."
   }
  ],
  "partes": {

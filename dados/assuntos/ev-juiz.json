@@ -21,7 +21,8 @@
  "explicacao": [
   "O juiz recebe três coisas: a resposta do agente, a fonte que ela deveria seguir e a rubrica. Com isso, devolve passou ou falhou e o motivo.",
   "Ele serve para o que o código não mede, como clareza ou fidelidade a uma fonte. Costuma funcionar melhor julgando um critério por vez, com passou ou falhou, do que dando nota de 1 a 10.",
-  "Ele tem vícios: tende a preferir respostas longas, a primeira opção apresentada e textos parecidos com os dele. Por isso precisa de rubrica para dizer o que conta e de calibração para medir se concorda com pessoas."
+  "Ele tem vícios conhecidos: ao comparar duas respostas, pode favorecer a posição de uma delas. Também pode premiar a mais longa e o texto parecido com o dele. Por isso precisa de rubrica para dizer o que conta e de calibração para medir se concorda com pessoas, refeita quando mudar o modelo juiz ou a rubrica.",
+  "O limite está no que o juiz recebe. Se a ficha estiver errada, ele aprova o erro junto. E o texto julgado também é entrada do modelo: um pedido escondido nele pode puxar o veredito."
  ],
  "figuras": [
   {
@@ -77,7 +78,7 @@
   "ev-calib": "a medida de quanto o juiz concorda com pessoas, feita antes de confiar nele"
  },
  "erros": [
-  "Achar que o juiz é neutro, quando ele tende a preferir respostas longas e a primeira opção.",
+  "Achar que o juiz é neutro, quando ele pode premiar o texto longo ou favorecer uma posição na comparação.",
   "Pedir nota de 1 a 10 em vez de passou ou falhou por critério.",
   "Confiar no juiz sem rubrica escrita nem calibração contra pessoas."
  ],

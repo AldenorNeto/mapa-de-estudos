@@ -21,7 +21,8 @@
  "explicacao": [
   "Há três tipos de avaliador: código, outro modelo e pessoas. A regra prática é usar o mais simples que consegue julgar aquilo. O que dá para conferir por código não precisa de juiz.",
   "A história mostrou cada um no que faz bem. O código não julga clareza. A pessoa não lê todos os casos. O juiz LLM cobre o que é aberto, como fidelidade a uma fonte, mas só presta depois de calibrado.",
-  "Numa mesma eval os três convivem, cada um no que faz bem. A figura mostra o papel de cada um, da pessoa ao código."
+  "Numa mesma eval os três convivem, e a primeira figura mostra quanto usar de cada um.",
+  "A ordem também economiza. O código roda primeiro, e o que ele reprova não precisa de juiz. A pessoa amostra os dois lados: entre os aprovados aparece o que o juiz deixou passar, e entre os reprovados, o que ele barrou sem razão. Há um limite: se um critério vira discussão a cada caso, trocar de avaliador não resolve. Falta definir o que é acerto."
  ],
  "figuras": [
   {
@@ -117,6 +118,44 @@
      "O resumo é fiel: passou ou falhou, com o motivo."
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Qual avaliador usar",
+   "linhas": [
+    "Há regra exata",
+    "Não há regra"
+   ],
+   "colunas": [
+    "Erro custa pouco",
+    "Erro custa caro"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Código",
+      "em todos os casos"
+     ],
+     [
+      "certo",
+      "Código que barra",
+      "falhou, não publica"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Juiz LLM",
+      "com amostra humana"
+     ],
+     [
+      "certo",
+      "Pessoa confere",
+      "antes de a saída valer"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {
@@ -132,7 +171,7 @@
  "comecar": "Liste o que vai ser avaliado e, para cada item, pergunte se uma regra exata resolve. Só o que sobra vai para o juiz LLM, e uma amostra fica com uma pessoa.",
  "desafio": {
   "pergunta": "Um resumo está salvo no lugar certo e bem escrito, mas inventa uma decisão que não foi tomada na reunião. Qual avaliador pega essa falha?",
-  "resposta": "O juiz LLM, com uma rubrica sobre fidelidade à transcrição. O código só confere o arquivo, e a pessoa pega a falha só se o caso cair na amostra."
+  "resposta": "O juiz LLM, com uma rubrica sobre fidelidade à transcrição. O código só confere o arquivo, e a amostra pode não incluir o caso. Se a decisão inventada puder causar dano, uma pessoa também confere cada resumo antes de ele valer."
  },
  "origem": {
   "tipo": "criado",

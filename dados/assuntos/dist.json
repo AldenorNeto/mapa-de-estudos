@@ -12,7 +12,8 @@
  "explicacao": [
   "A história mostra três decisões que aparecem em qualquer sistema distribuído. A primeira é como os serviços conversam. Se a loja pedisse a cobrança e esperasse a resposta, o pedido ficaria preso até ela terminar. Com um aviso pela fila, o pedido é salvo na hora e a cobrança acontece depois.",
   "A segunda é quantas cópias existem e como elas se atualizam. O pedido fica em mais de um nó, para que a queda de um servidor não apague a compra. Se a cópia for assíncrona, a réplica fica um pouco atrás. Aí uma leitura logo após a compra pode não mostrar o pedido, e uma queda nessa hora pode perdê-lo. Por isso, o quanto as cópias devem concordar é uma escolha que depende do produto.",
-  "A terceira é o que fazer quando uma parte cai ou fica lenta. Se a cobrança demora, a loja não deve esperar por ela para sempre. Um prazo de espera e um circuit breaker, que para de chamar a dependência com falha, ajudam a impedir que a lentidão se espalhe para o resto do sistema."
+  "A terceira é o que fazer quando uma parte cai ou fica lenta. Se a cobrança demora, a loja não deve esperar por ela para sempre. Um prazo de espera e um circuit breaker, que para de chamar a dependência com falha, ajudam a impedir que a lentidão se espalhe para o resto do sistema. Há um limite: sem resposta, quem chamou não sabe se a chamada se perdeu, se a resposta sumiu ou se o outro lado só está lento. Por isso repetir só é seguro se a segunda vez não muda nada.",
+  "Distribuir também custa. Se uma máquina dá conta e a loja aguenta esperar a volta de um backup, fique nela. Se distribuir, meça o atraso da réplica e a idade do aviso mais antigo na fila. Se crescem sem parar, o sistema não está acompanhando."
  ],
  "exemplo": {
   "cena": "Uma loja guarda usuários e pedidos em três servidores. Cada usuário cai sempre no mesmo servidor, escolhido pelo user_id. Assim, consultar os pedidos de uma pessoa não exige falar com os outros dois.",
@@ -55,6 +56,45 @@
     ]
    ],
    "volta": "Se a cobrança falhar, o aviso continua na fila."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "A cobrança não respondeu",
+   "linhas": [
+    "Ela cobrou",
+    "Ela não cobrou"
+   ],
+   "colunas": [
+    "Repetir",
+    "Desistir"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Cobra de novo",
+      "sem chave, Ana paga duas vezes"
+     ],
+     [
+      "erro",
+      "Fica em aberto",
+      "Ana pagou e a loja não sabe"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Cobra uma vez",
+      ""
+     ],
+     [
+      "erro",
+      "Nunca cobra",
+      "a loja perde a venda"
+     ]
+    ]
+   ],
+   "nota": "Quem chamou não sabe em qual linha está. Com o número do pedido como chave, repetir fica certo nas duas."
   }
  ],
  "partes": {
@@ -72,10 +112,10 @@
   "Tratar a falha como caso raro, quando ela é uma condição normal do dia a dia.",
   "Esperar que uma cópia atrasada já mostre a última escrita confirmada."
  ],
- "comecar": "Desenhe o que acontece quando cada serviço cai. Para cada queda, anote se a compra continua salva, se a cobrança pode repetir e quanto tempo o usuário espera. Só depois escolha a fila, a réplica ou o prazo.",
+ "comecar": "Para cada serviço que cai, anote se a compra continua salva, se a cobrança pode repetir e quanto o usuário espera. Com pouco tempo, estude comunicação, replicação, consistência e resiliência, nessa ordem. Consenso e sharding, quando o problema pedir.",
  "desafio": {
-  "pergunta": "A cobrança de Ana rodou, mas o serviço caiu antes de avisar a fila que terminou. O aviso volta e a cobrança roda de novo. Como evitar que Ana pague duas vezes?",
-  "resposta": "Com um consumidor idempotente. Ele guarda o número do pedido já cobrado e, quando o mesmo aviso volta, reconhece o número e não cobra de novo. A fila sozinha não resolve, porque ela prefere repetir o aviso a perdê-lo."
+  "pergunta": "O servidor 2 grava o pedido de Ana e cai antes de enviar o aviso à fila. A réplica assume já com o pedido. O que acontece com a cobrança, e como evitar?",
+  "resposta": "O pedido existe, mas ninguém será cobrado, porque gravar e avisar eram dois passos separados. Grave o aviso no banco junto do pedido, na mesma transação (padrão outbox), e deixe um processo enviá-lo até conseguir. Como ele pode repetir, a cobrança reconhece o número do pedido."
  },
  "origem": {
   "tipo": "anotacao",

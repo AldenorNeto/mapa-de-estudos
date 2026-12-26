@@ -21,8 +21,9 @@
  },
  "explicacao": [
   "Testes automatizados são programas que executam o sistema e conferem se o resultado é o esperado. Rodam a cada mudança, dentro do pipeline de integração, e avisam logo quando algo quebra. Isso dá segurança para refatorar e entregar com frequência.",
-  "Os testes se organizam em níveis, geralmente desenhados como uma pirâmide. Na base ficam muitos testes de unidade, rápidos e isolados. No meio, os testes de integração verificam a comunicação entre partes. No topo, poucos testes ponta a ponta cobrem os fluxos críticos, porque são lentos e mais frágeis.",
-  "Vale testar o comportamento visível, e não os detalhes internos. Um teste que depende de como o cálculo foi escrito quebra a cada refatoração, mesmo sem erro. Um teste que confere só o resultado continua valendo quando o código muda por dentro."
+  "Os testes se organizam em níveis, geralmente desenhados como uma pirâmide. Na base ficam muitos testes de unidade, rápidos e isolados. No meio, os testes de integração verificam a comunicação entre partes. No topo, poucos testes ponta a ponta cobrem os fluxos críticos, porque são lentos e mais frágeis. Na dúvida, escreva o teste no nível mais baixo que ainda pega a falha. Quanto mais partes ele liga, mais lento fica e mais motivos tem para falhar sem defeito.",
+  "Vale testar o comportamento visível, e não os detalhes internos. Um teste que depende de como o cálculo foi escrito quebra a cada refatoração, mesmo sem erro. Um teste que confere só o resultado continua valendo quando o código muda por dentro.",
+  "O limite é que o teste só confere o que alguém pensou em escrever. Por isso cada erro que escapa para a produção vira um teste, visto falhar antes da correção. Acompanhe também o tempo da suíte, o conjunto de testes, e as falhas à toa."
  ],
  "figuras": [
   {
@@ -67,6 +68,45 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Quanto testar cada regra",
+   "linhas": [
+    "Falhar custa caro",
+    "Falhar custa pouco"
+   ],
+   "colunas": [
+    "Muda pouco",
+    "Muda toda semana"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Teste completo",
+      "em todo nível que pega"
+     ],
+     [
+      "certo",
+      "Teste o resultado",
+      "não o jeito de calcular"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Unidade barata",
+      "escreva e esqueça"
+     ],
+     [
+      "certo",
+      "Pode ficar sem",
+      "confira à mão"
+     ]
+    ]
+   ],
+   "nota": "Uma orientação inicial, não uma regra fixa."
   }
  ],
  "partes": {

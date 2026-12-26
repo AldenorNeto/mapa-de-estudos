@@ -10,7 +10,8 @@
  "explicacao": [
   "Na loja, a nota subiu porque o conjunto não tinha nenhum cancelamento. A nota só mede o que está no conjunto, e não o que o agente faz no uso real.",
   "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo. Quando o agente amadurece, o conjunto precisa crescer, porque as melhorias ficam menores e mais difíceis de notar.",
-  "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito."
+  "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito.",
+  "Há um limite: quem ajusta o prompt olhando os casos acaba moldando o agente a eles. Guarde uma parte que ninguém abre durante o ajuste e compare as duas notas. Se só a dos casos conhecidos sobe, o ganho não se confirma. Casos também vencem: quando a regra da loja muda, um critério antigo passa a reprovar o agente certo."
  ],
  "exemplo": {
   "cena": "Um agente cancela pedidos de uma loja. O conjunto tem quarenta perguntas sobre prazo de entrega e nenhum caso de cancelamento. O número quarenta é inventado para o exemplo.",
@@ -89,6 +90,22 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "A nota vale fora dos casos vistos?",
+   "unidade": "%",
+   "itens": [
+    [
+     "Casos vistos no ajuste",
+     90
+    ],
+    [
+     "Casos guardados",
+     65
+    ]
+   ],
+   "nota": "Números inventados. A distância entre as duas notas sugere um prompt moldado aos casos vistos."
   }
  ],
  "padrao": true,

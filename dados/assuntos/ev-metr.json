@@ -10,7 +10,8 @@
  "explicacao": [
   "Uma nota única esconde troca. A versão nova pode acertar mais e custar muito mais. Para decidir, acompanhe três números lado a lado: a taxa de sucesso, a consistência entre tentativas e o custo com a latência.",
   "Separe também os resultados por tipo de caso. Um ganho médio pode esconder que os casos fáceis melhoraram e os difíceis pioraram.",
-  "Cada métrica responde uma pergunta. A taxa diz quanto acerta, a consistência diz se o acerto se repete, e o custo diz quanto cada acerto sai. Sem as três, a versão fica sem critério para ser publicada ou desfeita."
+  "Cada métrica responde uma pergunta. A taxa diz quanto acerta, a consistência diz se o acerto se repete, e o custo diz quanto cada acerto sai. Sem as três, a versão fica sem critério para ser publicada ou desfeita.",
+  "A ordem de decidir importa. Primeiro os vetos: a nota geral e cada grupo crítico precisam bater a meta. No exemplo, a versão 1 fica abaixo da meta geral, e a 2 erra demais nos reembolsos. Só entre versões que passam o custo e o tempo escolhem a melhor."
  ],
  "exemplo": {
   "cena": "Um agente de suporte passa de 30 para 34 acertos em 40 casos, ou de 75% para 85%. O tempo médio por caso passa de 8 s para 20 s. Números inventados para o exemplo.",
