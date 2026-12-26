@@ -43,5 +43,13 @@
    21
   ],
   "completado": true
- }
+ },
+ "desafio": {
+  "pergunta": "A nota passa a ser só o número de moedas apanhadas, sem contar o avanço. Dá para esperar que o personagem termine a fase?",
+  "resposta": "Não. A seleção mantém o que dá nota, então sobrevivem as redes que juntam moedas, mesmo que fiquem no começo da fase. Para terminar, o avanço precisa voltar a pesar na nota."
+ },
+ "erros": [
+  "Começar com uma rede enorme achando que isso ajuda o NEAT. Ele começa mínimo e cresce aos poucos.",
+  "Descartar toda rede que piorou ao ganhar um neurônio, sem tempo para os pesos se ajustarem."
+ ]
 }

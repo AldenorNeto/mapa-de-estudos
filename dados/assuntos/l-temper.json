@@ -8,8 +8,8 @@
  "motivo": "Mostra por que a mesma pergunta pode voltar com respostas diferentes e o que baixar a temperatura muda de fato.",
  "frase": "Temperatura é um número que controla o quanto o modelo sorteia entre as próximas palavras possíveis, em vez de sempre pegar a mais provável.",
  "explicacao": [
-  "A cada passo, o modelo calcula uma probabilidade para cada token possível. A temperatura reescala essas probabilidades antes do sorteio. Temperatura baixa concentra a escolha nas opções mais prováveis, e temperatura alta espalha a escolha para opções menos prováveis.",
-  "Baixar a temperatura deixa a saída mais previsível e repetível, o que ajuda em extração de dados e geração de SQL. Mas temperatura zero não garante verdade: o modelo pode repetir com firmeza um erro. Alguns serviços ainda variam um pouco mesmo com temperatura zero. E há APIs que, em modelos novos, recusam esse ajuste com erro: confira antes de contar com ele."
+  "A cada passo, o modelo calcula uma probabilidade para cada token possível. A temperatura reescala essas probabilidades antes do sorteio: baixa concentra nas mais prováveis, alta espalha para as outras.",
+  "Baixa deixa a saída mais previsível, o que ajuda em extração de dados e SQL. Mas zero não garante verdade, e alguns serviços ainda variam. Há APIs que, em modelos novos, recusam o ajuste com erro."
  ],
  "exemplo": "Uma ferramenta gera 10 vezes a frase de status de um pedido. Com temperatura 0,1, quase todas as respostas saem iguais. Com temperatura 1,2, aparecem variações como “A encomenda entrou no centro de distribuição”. Exemplo ilustrativo.",
  "erros": [
@@ -23,5 +23,9 @@
    43
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "A ferramenta agora sugere três frases de status para o atendente escolher, e com 0,1 elas saem iguais. Você passa todas as chamadas para 1,2, inclusive a que lê o número do pedido?",
+  "resposta": "Não. Subo só na chamada das sugestões, onde quero variar, e confiro que número e status não mudem. A leitura do número continua baixa. Se a API recusar o ajuste, peço três frases diferentes numa só resposta."
  }
 }

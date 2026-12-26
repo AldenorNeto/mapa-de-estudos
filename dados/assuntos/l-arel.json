@@ -51,5 +51,9 @@
   "issues": [
    51
   ]
+ },
+ "desafio": {
+  "pergunta": "Agora a resposta trata de como a LSTM funciona, mas afirma que ela não tem portas. A nota tende a subir ou cair? Ela basta para liberar a resposta?",
+  "resposta": "Tende a subir, porque as perguntas criadas ficam perto da original. Não basta: a afirmação é falsa e a métrica não olha isso. Para pegar o erro, confiro a fidelidade ao contexto ou comparo com uma resposta de referência."
  }
 }

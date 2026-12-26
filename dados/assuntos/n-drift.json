@@ -8,9 +8,9 @@
  "motivo": "É o motivo de um modelo bom no lançamento piorar meses depois, sem ninguém mexer nele.",
  "frase": "Quando o mundo muda e um modelo treinado no passado passa a errar, mesmo sem nenhuma linha de código ter mudado.",
  "explicacao": [
-  "Drift é a mudança, com o tempo, de algo de que o modelo depende. Se mudam os dados de entrada, é drift de dados: a distribuição das variáveis se desloca. Se muda a relação entre entrada e resposta, é drift de conceito: a mesma entrada agora pede outra resposta.",
-  "O drift de dados costuma ser visto antes, porque basta comparar a distribuição atual com a do treino. O drift de conceito exige a resposta correta, que chega depois, por isso é mais lento para perceber.",
-  "Para perceber, acompanha-se a média e a faixa das entradas, mede-se o erro quando os rótulos chegam e compara-se com o treino. Não há um sinal único, e um alarme de drift nem sempre quer dizer que o modelo está errado."
+  "Drift é a mudança, com o tempo, de algo de que o modelo depende. No drift de dados, mudam as entradas. No drift de conceito, a mesma entrada agora pede outra resposta.",
+  "O de dados costuma aparecer antes, comparando a distribuição atual com a do treino. O de conceito exige a resposta correta, que chega depois.",
+  "Por isso se acompanham as entradas e, quando os rótulos chegam, o erro. Um alarme de drift nem sempre quer dizer que o modelo está errado."
  ],
  "exemplo": "Um classificador de chamados foi treinado com chamados de 2024, quando 5% falavam de login. Em 2026, com um app novo, 30% falam de login e o erro sobe de 8% para 19%. Números inventados para o exemplo.",
  "padrao": true,
@@ -25,5 +25,9 @@
  "erros": [
   "Achar que drift é só mudança de dados. O drift de conceito acontece mesmo com entradas parecidas.",
   "Trocar o modelo a cada alarme sem conferir se o erro subiu de fato."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Agora o login segue em 5% e os textos não mudam, mas a empresa passa a tratar senha bloqueada como chamado de segurança. O erro sobe. Juntar mais chamados de 2024 resolve?",
+  "resposta": "Não. É drift de conceito: o mesmo texto agora pede outra resposta, e os chamados antigos ensinam a antiga. Treino com chamados rotulados pela regra nova. Comparar só a distribuição das entradas não teria avisado."
+ }
 }

@@ -8,11 +8,11 @@
  "motivo": "Mostra como treinar uma rede sem derivadas, útil quando a nota só existe no fim de cada episódio.",
  "frase": "Família de métodos de otimização que muda os valores de um agente com pequenas variações aleatórias e mantém as versões que dão mais nota.",
  "explicacao": [
-  "Uma estratégia evolutiva parte de um conjunto atual de parâmetros, como os pesos de uma rede. Ela cria muitas cópias com pequenas perturbações aleatórias, avalia cada uma pela função de fitness e usa as melhores para formar a próxima geração. Em geral, o foco é ajustar números reais, sem trocar partes de indivíduos como no cruzamento genético.",
-  "Em aprendizado por reforço, esse método pode treinar uma rede sem calcular gradiente. Cada cópia joga alguns episódios, e a média das notas indica para onde mover os pesos. Como as avaliações são independentes, o trabalho se divide bem entre muitos computadores.",
-  "O CMA-ES é uma versão mais esperta: aprende também a forma da região de busca, guardando as direções que deram certo. Ajuda quando os parâmetros têm escalas diferentes, mas custa caro com muitos parâmetros."
+  "Uma estratégia evolutiva cria cópias dos parâmetros atuais, como os pesos de uma rede, com pequenas perturbações aleatórias. As de maior fitness formam a próxima geração.",
+  "Em aprendizado por reforço, isso treina uma rede sem gradiente. As notas indicam para onde mover os pesos: na direção das cópias melhores. As avaliações são independentes e se dividem entre muitos computadores.",
+  "O CMA-ES aprende também a forma da região de busca, guardando as direções que deram certo. Ajuda quando os parâmetros têm escalas diferentes, mas custa caro com muitos deles."
  ],
- "exemplo": "Uma rede tem 1.000 pesos. A população tem 50 cópias. Cada cópia recebe um ruído pequeno, joga 10 episódios e recebe uma nota. As 10 melhores definem a nova média, e o ciclo se repete por 300 gerações. Números inventados para o exemplo.",
+ "exemplo": "Uma rede tem 1.000 pesos. A população tem 50 cópias. Cada cópia recebe um ruído pequeno, joga 10 episódios e recebe uma nota. As 10 melhores definem a nova média, e o ciclo se repete por 300 gerações. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Tratar ES como algoritmo genético. ES costuma mutar números reais e não depende de cruzamento entre indivíduos.",
+  "Tratar ES como algoritmo genético. ES costuma mutar números reais, sem depender de cruzamento.",
   "Achar que CMA-ES é sempre melhor. Com muitos parâmetros, o custo dele cresce rápido."
- ]
+ ],
+ "desafio": {
+  "pergunta": "A mesma cópia agora tira 20 numa partida e 80 na outra. Para ir mais rápido, alguém propõe 1 episódio por cópia em vez de 10. Você aceita?",
+  "resposta": "Não. Com uma partida só, as 10 escolhidas seriam em boa parte as sortudas. Mantenho várias partidas e ganho velocidade com mais computadores."
+ }
 }

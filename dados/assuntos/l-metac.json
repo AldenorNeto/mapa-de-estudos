@@ -8,9 +8,9 @@
  "motivo": "Separa avaliar o próprio raciocínio por dentro de conferir com uma fonte de fora, que é o que pega o erro repetido.",
  "frase": "Metacognição é o modelo avaliar o próprio processo de pensar: checar se o raciocínio é consistente, estimar o quanto confia e apontar alternativas.",
  "explicacao": [
-  "Um modelo pode dizer que tem certeza sem ter base para isso. Metacognição é a tentativa de dar a ele um olhar sobre o próprio raciocínio: procurar contradições internas, estimar a incerteza e admitir que outra hipótese também serve.",
-  "Há dois jeitos. A introspecção olha só para dentro: o modelo revisa a própria resposta sem buscar nada fora. É um circuito fechado, e por isso tende a repetir os mesmos vieses. A extrospecção usa algo de fora, como uma ferramenta de cálculo, outro modelo, uma busca ou um simulador. Essa fonte independente pode pegar um erro que o próprio modelo não vê.",
-  "Metacognição não é consciência. É um mecanismo que classifica o risco da resposta. Ela custa tokens e tempo, e cada rodada de autoavaliação rende menos que a anterior."
+  "Um modelo pode dizer que tem certeza sem base. Metacognição tenta dar a ele um olhar sobre o próprio raciocínio: procurar contradições, estimar a incerteza e admitir outra hipótese.",
+  "A introspecção revisa a própria resposta sem buscar nada fora, e tende a repetir os mesmos vieses. A extrospecção usa algo de fora, como calculadora, busca ou outro modelo.",
+  "Não é consciência: classifica o risco da resposta. Custa tokens e tempo, e cada rodada rende menos."
  ],
  "exemplo": "Um modelo soma três pedidos, de 120, 85 e 40 reais, e responde 235. Na autoavaliação, ele repete a conta do mesmo jeito e confirma o resultado. Uma calculadora mostra 245. Só a fonte de fora pegou o erro.",
  "padrao": true,
@@ -48,5 +48,9 @@
  "erros": [
   "Achar que a autoavaliação basta para pegar erro de conta.",
   "Dizer que o modelo sabe que não sabe. Isso é só um sinal de risco, não uma certeza."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O pedido de 40 reais tinha sido cancelado, e o modelo não sabe disso. Passar a soma pela calculadora resolve?",
+  "resposta": "Não. Ela confere a conta, não os dados: somaria certo uma lista errada e daria 245. Preciso consultar o sistema de pedidos, outra fonte de fora, que mostra o cancelamento e o total de 205."
+ }
 }

@@ -9,8 +9,8 @@
  "frase": "Penalidade exponencial é uma multa por erro que cresce cada vez mais rápido conforme o agente ganha experiência.",
  "explicacao": [
   "O fator é E = beta elevado a d, em que d é a experiência acumulada do agente e beta é uma base maior que 1. O iniciante tem d = 0 e fator 1.",
-  "Cada unidade de experiência multiplica o fator por beta, então o salto aumenta a cada passo. A ideia é exigir mais de quem já deveria saber.",
-  "Sem limite, a multa engole o resto da nota. Por isso se usa um teto: E é o menor valor entre beta elevado a d e o máximo escolhido."
+  "Cada unidade de experiência multiplica o fator por beta, então o salto aumenta. Cobra mais de quem já sabe.",
+  "Para limitar a multa, usa-se um teto: E é o menor valor entre beta elevado a d e o máximo escolhido."
  ],
  "exemplo": "Num treino simulado, bater numa parede custa 10 pontos vezes E, com beta = 1,8. Com d = 5, E vale cerca de 18,9 e a batida custa 189 pontos. Com teto 10, custa 100.",
  "padrao": true,
@@ -50,5 +50,13 @@
   "issues": [
    18
   ]
- }
+ },
+ "desafio": {
+  "pergunta": "Você quer que a batida de um agente com d = 8 custe o dobro da de um com d = 5. Com o mesmo beta, que teto usa?",
+  "resposta": "Teto de cerca de 37,8. Com d = 5, E vale 18,9, abaixo do teto, e a batida custa 189 pontos. Com d = 8, E seria 110, então para no teto e custa 378, o dobro de 189."
+ },
+ "erros": [
+  "Escolher beta sem olhar o maior d que o treino alcança, e descobrir tarde que a multa engoliu o resto da nota.",
+  "Pôr um teto baixo e esperar que os muito experientes paguem mais: acima dele, todos pagam igual."
+ ]
 }

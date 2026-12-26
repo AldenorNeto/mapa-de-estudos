@@ -8,9 +8,9 @@
  "motivo": "Mostra que a mesma tarefa pede supervisão diferente, conforme roda por conversa ou sem ninguém olhando.",
  "frase": "Modo de execução é a forma como um agente é disparado e roda: por conversa, por evento, agendado ou em segundo plano. Cada modo muda quem acompanha e quando.",
  "explicacao": [
-  "No modo por conversa, uma pessoa envia uma mensagem e espera a resposta enquanto o agente roda. No modo por evento, algo acontece, como um arquivo chegar, e isso dispara a execução sem que ninguém peça.",
-  "No modo agendado, o agente roda em horário fixo, por exemplo toda segunda às 8h. No segundo plano, ele pode ficar dias parado esperando algo. Esse último pede checkpoints para retomar do ponto certo e um jeito de avisar uma pessoa quando precisar de decisão.",
-  "Quanto menos gente olhando, mais cuidado é preciso com permissões e com o que acontece quando o agente trava. Um agente em conversa erra e a pessoa percebe na hora. Um agente de madrugada pode repetir o erro muitas vezes antes de alguém notar."
+  "Por conversa, uma pessoa envia a mensagem e espera. Por evento, algo acontece, como um arquivo chegar, e dispara a execução sem pedido.",
+  "Agendado, roda em horário fixo. Em segundo plano, pode ficar dias parado esperando: pede checkpoints para retomar e um jeito de chamar uma pessoa.",
+  "Quanto menos gente olhando, mais cuidado com permissões e travamentos. De madrugada, o mesmo erro pode se repetir antes de alguém notar."
  ],
  "exemplo": "Um agente confere notas fiscais que chegam numa pasta. Se ele roda a cada arquivo novo, o modo é por evento. Se roda toda segunda às 8h, é agendado. Se fica dias esperando a resposta de um fornecedor, é segundo plano e precisa guardar o ponto em que parou.",
  "padrao": true,
@@ -55,5 +55,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O agente passa a também pagar a nota que aprova, rodando por evento de madrugada. Você deixa que ele pague sozinho?",
+  "resposta": "Não. Ninguém vê na hora, e um erro se repete a cada arquivo, agora com dinheiro. Ele só prepara o pagamento e espera uma pessoa aprovar, guardando o ponto em que parou, com aviso quando algo falha."
+ }
 }

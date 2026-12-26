@@ -8,11 +8,11 @@
  "motivo": "Leilão entre agentes ainda é raro em produto real. O que se aproveita hoje é o teto de gasto por agente.",
  "frase": "Economia entre agentes é dividir tarefas entre agentes como num mercado: eles fazem ofertas, disputam leilões ou negociam, e cada um tem um orçamento.",
  "explicacao": [
-  "Em vez de um coordenador decidir quem faz o quê, os agentes podem disputar a tarefa. Cada um estima quanto custa fazê-la, em tempo ou em tokens, e oferece um preço. A tarefa vai para quem oferece a melhor combinação de custo e capacidade.",
-  "Dá para usar leilão, negociação ou orçamento. O orçamento é o mais simples: ele limita quanto cada agente pode gastar em chamadas de modelo, o que impede um agente de consumir tudo.",
-  "O ponto frágil é que um agente pode estimar o custo de forma otimista e entregar mal depois. Sem checagem do resultado, o mercado premia quem promete mais e não quem entrega melhor."
+  "Sem um coordenador que distribua o trabalho, cada agente estima seu custo em tempo ou tokens e faz uma oferta. Vence a melhor combinação de custo e capacidade.",
+  "O mecanismo mais simples é o orçamento, que limita o gasto de cada agente em chamadas de modelo.",
+  "O ponto frágil: um agente pode prometer um custo otimista e entregar mal. Sem checar o resultado, o mercado premia quem promete mais."
  ],
- "exemplo": "Três agentes disputam a tarefa de resumir cem relatórios. O primeiro oferece 40 mil tokens e 10 minutos, o segundo 25 mil tokens e 20 minutos, o terceiro 30 mil tokens e 15 minutos. O orçamento total é de 60 mil tokens. A equipe não tem pressa e aceita o segundo, que gasta menos tokens, e sobram 35 mil tokens para a revisão.",
+ "exemplo": "Três agentes disputam o resumo de cem relatórios, com orçamento de 60 mil tokens. Ofertas: 40 mil tokens em 10 minutos, 25 mil em 20 e 30 mil em 15. Sem pressa, a equipe aceita a segunda, e sobram 35 mil para a revisão.",
  "figuras": [
   {
    "tipo": "barras",
@@ -47,5 +47,9 @@
    64
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Agora os resumos precisam sair em 12 minutos. Qual oferta a equipe aceita, e quanto sobra para a revisão?",
+  "resposta": "A primeira, única dentro do prazo, com 10 minutos. Sobram 60 - 40 = 20 mil tokens para a revisão, e não 35. A oferta mais barata em tokens não serve se chega tarde."
  }
 }

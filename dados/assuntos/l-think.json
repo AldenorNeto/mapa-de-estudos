@@ -9,10 +9,10 @@
  "padrao": true,
  "frase": "Um agente pensa e decide, outro escreve a resposta: thinker é quem raciocina, talker é quem fala com o usuário.",
  "explicacao": [
-  "O thinker recebe a pergunta, consulta as regras e chega a uma decisão. O talker recebe só essa decisão e a transforma numa mensagem clara. O raciocínio não faz parte da resposta.",
-  "O ponto delicado é a passagem entre os dois, chamada de contrato: quais campos o thinker entrega e o que o talker pode dizer com eles. Se a decisão chega sem o motivo, o talker pode inventar um.",
-  "Separar facilita conferir a decisão antes de falar e usar um modelo diferente em cada papel. Mas não elimina erros: uma decisão errada vira uma resposta bem escrita e errada. E são duas chamadas de modelo, o que costuma aumentar a espera.",
-  "O mesmo nome aparece em modelos de voz, como o Qwen2.5-Omni. Lá, thinker e talker são partes de um modelo só: a primeira gera o texto e a segunda gera a fala."
+  "O thinker consulta as regras e chega a uma decisão. O talker recebe só essa decisão e a transforma numa mensagem clara, sem o raciocínio.",
+  "A passagem entre os dois é o contrato: que campos o thinker entrega e o que o talker pode dizer com eles.",
+  "Separar facilita conferir a decisão antes de falar. Mas decisão errada vira resposta bem escrita e errada, e duas chamadas costumam aumentar a espera.",
+  "Em modelos de voz, como o Qwen2.5-Omni, thinker e talker são partes de um modelo só: uma gera texto, outra fala."
  ],
  "exemplo": "A cafeteira caiu no chão e a cliente pergunta se a garantia cobre. O thinker entrega: não cobre, motivo queda, opção conserto pago. O talker escreve: \"A garantia não cobre queda, mas podemos consertar. Quer um orçamento?\"",
  "figuras": [
@@ -95,5 +95,13 @@
    27
   ],
   "completado": true
- }
+ },
+ "desafio": {
+  "pergunta": "A cliente responde: \"E quanto custa o conserto?\". O thinker não entregou preço. O talker deve informar o valor usual de uma cafeteira?",
+  "resposta": "Não. O preço não está no contrato, e um valor usual seria inventado. O talker oferece o orçamento. Para informar o preço, o thinker precisa consultar a tabela e entregar esse campo na decisão."
+ },
+ "erros": [
+  "Mandar o raciocínio inteiro ao talker e esperar que ele escolha sozinho o que dizer.",
+  "Reescrever o talker quando o erro já veio na decisão do thinker."
+ ]
 }

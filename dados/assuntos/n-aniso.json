@@ -8,9 +8,9 @@
  "motivo": "Mostra por que uma similaridade alta não significa, sozinha, que dois itens são parecidos.",
  "frase": "Colapso de embeddings é quando os vetores de um modelo se concentram em poucas direções, e quase tudo parece parecido.",
  "explicacao": [
-  "Um embedding transforma um texto ou uma imagem em um vetor com muitos números, por exemplo 768. A distância entre vetores mede se dois itens são parecidos. Quando o modelo colapsa, os vetores se espremem numa faixa estreita do espaço. Então a similaridade do cosseno fica alta até para itens sem relação.",
-  "Esse fenômeno se chama anisotropia. Algumas direções concentram quase toda a variância, e os dados ocupam uma dimensão intrínseca bem menor que a nominal. Olhar os autovalores da matriz de covariância ajuda a ver isso: se poucos autovalores dominam, o espaço está colapsado.",
-  "Na prática, a busca por vizinhos perde utilidade, porque tudo fica parecido com tudo. Antes de mudar o índice de busca, vale olhar a distribuição dos vetores."
+  "Um embedding transforma um texto ou uma imagem num vetor de muitos números. No colapso, os vetores se espremem numa faixa estreita do espaço, e o cosseno fica alto até para itens sem relação.",
+  "Esse fenômeno se chama anisotropia: poucas direções concentram quase toda a variância. Autovalores da matriz de covariância muito dominados por poucos deles mostram isso.",
+  "Antes de mudar o índice de busca, vale olhar a distribuição dos vetores."
  ],
  "exemplo": "Um modelo gera vetores de 768 números para frases. Ao comparar pares de frases sem relação, a similaridade do cosseno sai perto de 0,85 quase sempre. Um sistema de busca então recomenda qualquer coisa. Número inventado para ilustrar.",
  "padrao": true,
@@ -23,6 +23,10 @@
  },
  "erros": [
   "Achar que similaridade alta de 0,85 é sempre boa. Se ela aparece para qualquer par, o espaço pode estar colapsado.",
-  "Confundir com a maldição da dimensionalidade. Essa é a dificuldade geral de alta dimensão; o colapso é um problema de distribuição dos vetores."
- ]
+  "Confundir com a maldição da dimensionalidade, que é geral. O colapso é um problema de distribuição dos vetores."
+ ],
+ "desafio": {
+  "pergunta": "O modelo A dá 0,20 a pares sem relação e 0,60 a pares do mesmo assunto. O modelo B dá 0,85 e 0,87. Qual você põe na busca?",
+  "resposta": "O A. A busca depende de separar o que serve do que não serve: a folga é de 0,40 no A e de 0,02 no B. O 0,87 parece melhor, mas quase empata com frases sem relação. Confirmo medindo a busca com perguntas reais."
+ }
 }

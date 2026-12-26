@@ -8,9 +8,9 @@
  "motivo": "Ensina a trocar um modelo caro por um barato sem começar do zero. Lembra que o aluno aprende com as respostas do professor, e não só com os dados originais.",
  "frase": "Destilação é treinar um modelo pequeno para imitar as respostas de um modelo grande que já sabe fazer a tarefa.",
  "explicacao": [
-  "Um modelo grande acerta mais, mas custa caro para rodar. Na destilação, ele vira professor: produz as respostas, e um modelo menor, o aluno, aprende a reproduzi-las. O aluno não vê só o rótulo certo. Ele vê a distribuição de probabilidade que o professor devolve, porque ela mostra quais respostas erradas ficaram perto da certa.",
-  "Em busca, um reordenador lento e preciso (cross-encoder) pode ensinar um buscador rápido (bi-encoder) a ordenar resultados de forma parecida. Assim, o custo do reordenador não se repete em cada consulta.",
-  "Em geral, o aluno fica um pouco atrás do professor, e depende de dados suficientes para imitá-lo. A destilação não substitui a poda, que remove pesos, nem a quantização."
+  "Um modelo grande é caro. Na destilação, ele vira professor, e o aluno, menor, aprende a reproduzir suas respostas. O aluno vê as probabilidades do professor, que mostram quais respostas erradas ficaram perto da certa.",
+  "Em busca, um cross-encoder lento e preciso pode ensinar um bi-encoder rápido, e o custo do professor não se repete em cada consulta.",
+  "O aluno costuma ficar um pouco atrás e precisa de dados suficientes. Destilar não é podar pesos nem quantizar."
  ],
  "exemplo": "Um reordenador grande avalia 100 documentos por pergunta e leva 2 segundos. Um buscador pequeno, treinado com as notas dele, responde em 20 milissegundos e acerta a ordem de topo em 9 de cada 10 casos. Números inventados para o exemplo.",
  "padrao": true,
@@ -93,6 +93,10 @@
  },
  "erros": [
   "Achar que o aluno aprende só o rótulo certo. Sem as probabilidades do professor, ele perde o que é parecido com a resposta.",
-  "Confundir destilação com quantização. A destilação treina outro modelo; a quantização mantém o modelo e guarda os números com menos bits."
- ]
+  "Confundir com quantização, que mantém o modelo e só guarda os números com menos bits."
+ ],
+ "desafio": {
+  "pergunta": "O reordenador grande erra muito em perguntas sobre preço. A equipe propõe gerar mais notas dele para essas perguntas e treinar o aluno de novo. Vai resolver?",
+  "resposta": "Não. O aluno aprende a imitar o professor, então mais notas dele reforçam o mesmo erro. Para preço preciso de rótulos de outra fonte, como pessoas que conferem, ou corrigir o professor antes de destilar."
+ }
 }

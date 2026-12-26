@@ -8,11 +8,11 @@
  "motivo": "Mostra por que uma busca pode precisar de soluções diferentes entre si, e não apenas da melhor nota.",
  "frase": "Busca que guarda, em cada tipo de solução, a melhor que encontrou, em vez de guardar só a melhor do conjunto inteiro.",
  "explicacao": [
-  "Em uma busca comum, só a nota importa, e a população tende a se concentrar numa única família de soluções. Quality diversity pede duas coisas ao mesmo tempo: soluções boas e soluções diferentes entre si.",
-  "O MAP-Elites divide o espaço em nichos, definidos por características do comportamento, como velocidade e altura de um robô. Em cada nicho fica só a melhor solução encontrada. Assim a busca mantém variedade e evita parar cedo numa única ideia.",
-  "O custo está na definição dos nichos, que o projetista escolhe. Uma divisão ruim deixa nichos vazios ou junta comportamentos muito diferentes."
+  "Numa busca comum, só a nota importa, e a população tende a virar uma única família de soluções. Quality diversity pede soluções boas e também diferentes entre si.",
+  "O MAP-Elites divide o espaço em nichos, definidos por características do comportamento, e guarda só a melhor solução de cada um. Assim evita parar cedo numa única ideia.",
+  "Quem escolhe os nichos é o projetista. Uma divisão ruim deixa nichos vazios ou junta comportamentos muito diferentes."
  ],
- "exemplo": "Um robô andarilho tem uma grade de 10 por 10: 10 faixas de velocidade e 10 de altura dos pés. Cada uma das 100 células guarda o agente de maior nota que caiu nela. Ao fim, a grade mostra caminhos variados, e não só o mais rápido. Números inventados.",
+ "exemplo": "Um robô andarilho tem uma grade de 10 por 10: 10 faixas de velocidade e 10 de altura dos pés. Cada uma das 100 células guarda o agente de maior nota que caiu nela. Ao fim, a grade mostra jeitos de andar variados, e não só o mais rápido. Números inventados.",
  "padrao": true,
  "erros": [
   "Achar que quality diversity é só guardar notas altas. Sem nichos bem definidos, ela vira uma busca comum.",
@@ -52,5 +52,9 @@
    5
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Uma perna do robô se danifica e ele só consegue dar passos baixos. O que ajuda mais: a grade ou só o agente mais rápido?",
+  "resposta": "A grade. Ela guarda agentes de várias alturas de pé, então testo os das células de passo baixo e fico com o que ainda anda bem. Se o campeão único levantava muito o pé, não sobra alternativa pronta."
  }
 }

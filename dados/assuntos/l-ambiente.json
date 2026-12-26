@@ -8,11 +8,11 @@
  "motivo": "Explica por que um agente de código e um agente de navegador precisam de regras de risco diferentes.",
  "frase": "Ambiente é o lugar onde o agente age: o código, o navegador, o computador ou um corpo físico. Ele define o que o agente percebe, o que pode fazer e quais riscos corre.",
  "explicacao": [
-  "Um agente só age dentro de um ambiente. Num repositório ele lê arquivos e roda testes. Num navegador ele lê páginas e clica em botões. Num computador ele vê a tela e controla o mouse. Num robô ele usa sensores e atuadores.",
-  "Cada ambiente muda duas coisas: o que chega ao agente, como texto, imagem ou sinal, e o que sai dele. Por isso o mesmo modelo se comporta de forma diferente em cada lugar. Um erro no código do repositório costuma se desfazer voltando à versão anterior. Um clique errado num site de compra pode gastar dinheiro.",
-  "Ao escolher o ambiente, pergunte o que o agente vê, o que ele pode mudar e como voltar atrás. Essas três respostas dizem onde colocar permissões e supervisão humana."
+  "Num repositório o agente lê arquivos e roda testes; no navegador, lê páginas e clica; no computador, vê a tela e usa o mouse; no robô, usa sensores e atuadores.",
+  "O ambiente muda o que chega ao agente e o que sai dele. Um erro no código costuma se desfazer voltando à versão anterior. Um clique errado numa compra pode gastar dinheiro.",
+  "Pergunte o que o agente vê, o que pode mudar e como voltar atrás. Daí saem as permissões."
  ],
- "exemplo": "Um agente recebe o pedido de trocar o endereço de um cliente. Se ele usa a API do sistema, chama uma função com o identificador do cliente. Se usa o navegador, precisa ler a tela do painel, achar o campo certo e clicar em salvar. O mesmo pedido tem riscos diferentes.",
+ "exemplo": "Um agente precisa trocar o endereço de um cliente. Pela API do sistema, chama uma função com o identificador do cliente. Pelo navegador, lê a tela do painel, acha o campo e clica em salvar. Os riscos diferem.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,9 @@
  "erros": [
   "Achar que um modelo bom basta, sem olhar o que o ambiente deixa o agente fazer.",
   "Dar acesso ao computador inteiro quando só o repositório era necessário."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O sistema não tem API de endereço, só o painel no navegador, e há 200 clientes para atualizar. Você deixa o agente salvar tudo sozinho?",
+  "resposta": "Não de início. Um clique no cliente errado grava endereço falso, sem volta automática. Guardo o endereço antigo, limito o acesso à tela de cadastro e confiro os primeiros casos com uma pessoa antes do lote todo."
+ }
 }

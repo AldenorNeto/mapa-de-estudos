@@ -8,11 +8,11 @@
  "motivo": "Mostra que, em dados ordenados no tempo, a ordem entra no treino e no teste. Sem isso a nota fica enganosa.",
  "frase": "Dados medidos em ordem no tempo, em que o valor de hoje depende dos anteriores, como vendas por dia ou temperatura por hora.",
  "explicacao": [
-  "Uma série temporal tem tendência, como o crescimento das vendas ao longo dos anos, e sazonalidade, como o pico de vendas em dezembro. Esses padrões se repetem no tempo, e o modelo precisa usá-los para prever o que vem depois.",
-  "Por isso a ordem importa. Embaralhar os dados mistura o futuro com o passado e dá uma nota de teste enganosa. O correto é treinar com o período mais antigo e testar com o mais recente.",
-  "Modelos clássicos, como ARIMA e Holt-Winters, funcionam bem quando o padrão é claro. Também se usam árvores com atrasos e janelas móveis. Nada disso dispensa conferir se o padrão de ontem ainda vale hoje, e é aí que entra o drift."
+  "Uma série temporal tem tendência, como o crescimento das vendas ao longo dos anos, e sazonalidade, como o pico de dezembro.",
+  "Por isso a ordem importa. Embaralhar mistura futuro com passado e dá nota enganosa. Treina-se com o período antigo e testa-se com o recente.",
+  "ARIMA e Holt-Winters servem bem quando o padrão é claro, e também se usam árvores com atrasos e janelas móveis. O padrão de ontem pode deixar de valer: é o drift."
  ],
- "exemplo": "Uma padaria tem vendas diárias de três anos. Treina-se com os dados até setembro do último ano e testa-se com outubro e novembro, sem misturar. Aprovado no teste, o modelo prevê dezembro e acompanha o pico de fim de ano, que já apareceu nos anos anteriores. Números inventados.",
+ "exemplo": "Uma padaria tem vendas diárias de três anos. Treina-se até setembro do último ano e testa-se em outubro e novembro. Aprovado, o modelo prevê dezembro e acompanha o pico de fim de ano, visto nos anos anteriores. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -25,5 +25,9 @@
  "erros": [
   "Embaralhar treino e teste como se os dados não tivessem ordem.",
   "Usar a média de todo o histórico quando a tendência já mudou."
- ]
+ ],
+ "desafio": {
+  "pergunta": "A padaria tem só as vendas de janeiro a agosto. Treinado até junho, o modelo vai bem no teste de julho e agosto. Dá para confiar nele para dezembro?",
+  "resposta": "Não. Os dados nunca viram um dezembro, então o modelo não tem como aprender o pico de fim de ano, e a nota de julho e agosto não mede isso. Trato dezembro com outra fonte, como o que o dono sabe de anos passados."
+ }
 }

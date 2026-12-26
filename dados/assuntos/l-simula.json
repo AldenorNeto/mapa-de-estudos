@@ -8,11 +8,11 @@
  "motivo": "Mostra como testar um agente em casos raros e perigosos antes de qualquer pessoa real encontrá-los.",
  "frase": "Simulação com usuários sintéticos é testar um agente num mundo de mentira, com clientes e cenários falsos, antes de liberá-lo para pessoas reais.",
  "explicacao": [
-  "Antes de soltar um agente com pessoas reais, cria-se um ambiente de teste. Nele, outros modelos fazem o papel de clientes, com pedidos, reclamações e mudanças de assunto. O agente conversa com eles e a equipe vê o que acontece.",
-  "A vantagem é cobrir muitos casos em pouco tempo, incluindo os raros e os perigosos, como um cliente que tenta enganar o agente para ganhar um reembolso. Dá para repetir o cenário após mudar o prompt.",
-  "O limite é que o usuário sintético só é tão bom quanto o roteiro que recebe. Se ele age de um jeito que um cliente real nunca age, o teste passa sem mostrar o problema. A simulação reduz o risco de surpresa, mas não prova como o agente vai se sair com pessoas de verdade."
+  "Antes de soltar o agente, outros modelos fazem o papel de clientes, com pedidos, reclamações e mudanças de assunto, e a equipe vê o que acontece.",
+  "Cobre muitos casos em pouco tempo, inclusive raros e perigosos, como alguém tentando um reembolso indevido, e permite repetir o cenário.",
+  "O limite: o cliente falso só é tão bom quanto o roteiro. Se não age como uma pessoa real, o teste passa sem mostrar o problema."
  ],
- "exemplo": "Uma equipe cria cem clientes falsos para um agente de trocas. Vinte pedem troca fora do prazo, cinco pedem a troca de um produto que não existe, e um pede o reembolso duas vezes. O agente erra em três dos cinco casos de produto inexistente. A equipe ajusta o prompt e roda o mesmo lote de novo.",
+ "exemplo": "Uma equipe cria cem clientes falsos para um agente de trocas. Vinte pedem fora do prazo, cinco pedem troca de produto que não existe. O agente erra três desses cinco, a equipe ajusta o prompt e roda o lote de novo.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -90,5 +90,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O agente passa nos cem casos, mas uma cliente real pede duas trocas na mesma mensagem e ele trata só uma. O que você muda primeiro, o prompt ou o roteiro?",
+  "resposta": "O roteiro. Acrescento casos com dois pedidos na mesma mensagem, escritos de vários jeitos, e confirmo que o agente falha neles. Depois ajusto o prompt e rodo esses casos junto com os cem, para ver se nada piorou."
+ }
 }

@@ -8,8 +8,8 @@
  "motivo": "Dá a régua para decidir quando vale pagar o custo do raciocínio lento, que muda o preço e a espera de cada pedido.",
  "frase": "Sistema 1 é a parte rápida, que responde quase sem pensar, e Sistema 2 é a parte lenta, que planeja e raciocina em etapas antes de responder.",
  "explicacao": [
-  "Sistema 1 responde de forma direta e gasta pouco tempo e poucos tokens. Serve para tarefas simples, como classificar uma mensagem curta ou completar uma frase conhecida. Sistema 2 escreve etapas intermediárias antes da resposta, o que custa mais tokens e mais espera, mas ajuda em contas e planejamento.",
-  "A divisão importa porque cada raciocínio extra rende menos que o anterior. Passar de uma etapa para dez pode melhorar pouco a resposta e multiplicar a latência. A boa prática é acionar o raciocínio lento só quando a tarefa pede, como em pergunta ambígua ou decisão com várias condições."
+  "Sistema 1 responde direto, com pouco tempo e poucos tokens, como ao classificar uma mensagem curta. Sistema 2 escreve etapas antes da resposta: custa mais, mas ajuda em contas e planejamento.",
+  "Cada raciocínio extra rende menos que o anterior, e a latência cresce. Acione o lento só quando a tarefa pede, como numa decisão com várias condições."
  ],
  "exemplo": "Um agente de suporte recebe a pergunta “Qual o prazo para Curitiba?”. O Sistema 1 responde na hora com o prazo padrão de 5 dias. Se a pergunta traz um pedido atrasado e um feriado, o Sistema 2 conta os dias úteis antes de responder. Números inventados para o exemplo.",
  "figuras": [
@@ -47,5 +47,9 @@
    27
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Chega a mensagem \"meu pedido atrasou, chega sexta?\", sem número do pedido. Você a manda direto para o Sistema 2?",
+  "resposta": "Não ainda. Pensar mais não cria o dado que falta, e o modelo poderia calcular em cima de uma data suposta. Primeiro peço o número ou consulto o pedido. Com a data e os feriados em mãos, vale o raciocínio lento."
  }
 }

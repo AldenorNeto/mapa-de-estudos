@@ -9,8 +9,8 @@
  "frase": "Fitness relativo é ajustar a penalidade de um agente conforme a posição dele em relação à média da população.",
  "explicacao": [
   "Numa forma por partes, compara-se a experiência d do agente com a média do grupo. Acima da média, o fator é 1 + alfa vezes a diferença. Na média ou abaixo, é um valor fixo rho, menor que 1.",
-  "Isso concentra a pressão nos experientes e poupa os novatos. Como a média muda a cada geração, a régua se move sozinha.",
-  "Outra fórmula, diferente, divide uma métrica do agente, como erros, pela média da população. Com média de 2 erros, quem fez 4 recebe fator 2. As duas não dão o mesmo número: escolha uma e registre qual."
+  "Isso concentra a pressão nos experientes e poupa os novatos. A média muda a cada geração.",
+  "Outra fórmula divide uma métrica do agente, como erros, pela média da população. Média de 2 e agente com 4 dão fator 2. Escolha uma e registre qual."
  ],
  "exemplo": "A média de d é 4, alfa = 0,5, rho = 0,5 e cada erro custa 10 pontos vezes o fator. Quem tem d = 6 recebe fator 2 e paga 20. Quem tem d = 2 paga 5.",
  "padrao": true,
@@ -52,5 +52,9 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "desafio": {
+  "pergunta": "A população ganha experiência e a média de d sobe de 4 para 6. Um agente continua em d = 6. Quanto ele paga por erro, e dá para dizer que melhorou?",
+  "resposta": "Paga 5 pontos, e não 20, porque agora está na média e recebe rho. Não dá para dizer que melhorou: ele não mudou, foi a régua que andou. Por isso não comparo essa multa com a de antes."
  }
 }
