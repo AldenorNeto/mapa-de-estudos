@@ -20,7 +20,7 @@
  ],
  "desafio": {
   "pergunta": "Depois de chamar toRefs, o composable passa a criar estado.filtro. Quem desestrutura filtro do retorno recebe o quê?",
-  "resposta": "Recebe undefined, porque filtro não existia na chamada. Declare filtro já no objeto inicial, ou retorne toRef(estado, \"filtro\")."
+  "resposta": "Recebe um valor vazio, porque filtro não existia na chamada. Declare filtro já no objeto inicial, ou retorne toRef(estado, \"filtro\")."
  },
  "origem": {
   "tipo": "anotacao",
