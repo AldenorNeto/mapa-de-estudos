@@ -8,10 +8,11 @@
  "motivo": "Qualidade que custa demais não se sustenta em um produto.",
  "frase": "Custo e latência medem quanto o agente gasta em dinheiro e em tempo para resolver uma tarefa.",
  "explicacao": [
-  "O custo conta tokens, chamadas de ferramenta e número de passos. A latência conta a duração total, do pedido até a resposta final. Os dois sobem juntos quando o agente dá muitas voltas.",
-  "Vale medir o custo por tarefa resolvida, e não por tentativa. Um modelo barato que falha muito pode sair mais caro no fim, porque cada acerto carrega as falhas que vieram antes."
+  "O custo conta tokens, chamadas de ferramenta e passos. A latência vai do pedido até a resposta final. Os dois sobem quando o agente dá muitas voltas.",
+  "Meça o custo por tarefa resolvida, e não por tentativa: cada acerto carrega as falhas anteriores.",
+  "Esta conta é só a do agente. Revisão e retrabalho humanos entram na conta completa, em \"Custo de uma tarefa feita com IA\"."
  ],
- "exemplo": "O modelo A custa R$ 0,02 por tentativa e acerta 40% das vezes: R$ 0,05 por acerto. O modelo B custa R$ 0,04 e acerta 90%: cerca de R$ 0,044 por acerto. O mais caro por tentativa sai mais barato por acerto. Números inventados para o exemplo.",
+ "exemplo": "O modelo A custa R$ 0,02 por tentativa e acerta 40%: R$ 0,05 por acerto. O B custa R$ 0,04 e acerta 90%: cerca de R$ 0,044. O mais caro por tentativa sai mais barato por acerto. Números inventados.",
  "erros": [
   "Comparar só o preço por tentativa e ignorar quantas vezes o agente erra.",
   "Medir a latência só da primeira resposta, sem contar até a resposta final."
@@ -51,6 +52,6 @@
  },
  "desafio": {
   "pergunta": "Em tarefas difíceis, o B acerta só 60% e o A segue com 40%, pelos mesmos preços. Qual você usa nelas, olhando o custo?",
-  "resposta": "O A: 2 / 0,4 = 5 centavos por acerto, contra 4 / 0,6, cerca de 6,7 no B. A escolha se inverteu, por isso meço o custo por acerto em cada tipo de tarefa, e não uma vez só."
+  "resposta": "O A: 2 / 0,4 = 5 centavos por acerto, contra 4 / 0,6, cerca de 6,7 no B. A escolha se inverteu: meça por tipo de tarefa."
  }
 }

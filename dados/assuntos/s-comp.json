@@ -8,10 +8,10 @@
  "motivo": "A IA sugere pacotes com facilidade, então conferir o que entra continua necessário.",
  "frase": "Dependências são os pacotes de terceiros que o projeto usa, tanto os que você declara quanto os que vêm junto com eles.",
  "explicacao": [
-  "Um package é a unidade distribuída. O registry o hospeda, como o npm registry, o Maven Central ou o PyPI. O package manager baixa e instala, como npm, pnpm, Maven ou pip.",
-  "A dependência direta é a que você declara. A transitiva vem dentro dela. No exemplo, uma escolha virou 15 pacotes, e 14 ninguém pediu. A transitiva só entra no inventário se a ferramenta resolver a árvore inteira.",
-  "Cada passo é uma porta de ataque: um pacote malicioso no registry, um gerenciador apontado para o servidor errado ou um pipeline comprometido. Por isso a conferência vem antes de instalar, quando ainda é barato recusar.",
-  "O que entra precisa ficar fixado. O lockfile guarda a versão e o hash, um resumo que muda se o arquivo mudar. Assim o build não pega outra versão sozinho."
+  "Um package é a unidade distribuída. O registry o hospeda, como o npm registry, o Maven Central ou o PyPI, e o package manager baixa e instala. A dependência direta é a que você declara; a transitiva vem dentro dela. O inventário precisa da árvore inteira.",
+  "Cada passo é uma porta de ataque: pacote malicioso no registry, gerenciador apontado para o servidor errado ou pipeline comprometido. Recusar antes de instalar é barato. O que entra fica fixado no lockfile, com versão e hash, um resumo que muda se o arquivo mudar. Assim o build não pega outra versão sozinho.",
+  "Há também o pacote abandonado, sem quem corrija a próxima falha. Os sinais juntos são última versão antiga, correções sem resposta e um só mantenedor. Um pacote pequeno e estável pode ficar parado sem problema. A IA aprendeu com o passado e pode sugerir o que já foi largado.",
+  "Se ele já está dentro, fixar a versão evita mudança surpresa, mas não conserta falha. Trocar é a saída quando há substituto mantido. Sem substituto, o time pode assumir uma cópia, chamada fork, e passa a ser responsável por corrigi-la."
  ],
  "exemplo": {
   "cena": "Numa loja virtual, o assistente sugere o pacote pdf-facil para gerar notas. Antes de aceitar, a desenvolvedora resolve conferir o que vai entrar. Nomes e números inventados.",
@@ -19,6 +19,7 @@
    "Ela procura o nome no registry, o servidor que hospeda os pacotes, e confere quem publica, desde quando e onde está o código.",
    "O gerenciador, como npm ou pnpm, instala o pacote. O lockfile, arquivo com as versões exatas, ganha 15 entradas: o pdf-facil e 14 que vieram com ele.",
    "Ela lê as 15 entradas na revisão do código. Um pacote pode trazer um script que roda já na instalação, por isso vale instalar primeiro com os scripts desligados.",
+   "Uma das 14 não tem versão nova há anos, tem correções sem resposta e um só mantenedor. Como não a escolheu, ela procura outro pacote de PDF que não a traga, antes de o código depender desse.",
    "O pipeline instala a partir do lockfile e gera o artifact, a saída versionada do build, como uma imagem de container."
   ]
  },
@@ -113,9 +114,10 @@
  "erros": [
   "Instalar o nome sugerido sem conferir se é o pacote certo e quem o publica.",
   "Contar como dependência só o que aparece na lista declarada.",
-  "Deixar o lockfile fora do repositório, e cada build pegar versões diferentes."
+  "Deixar o lockfile fora do repositório, e cada build pegar versões diferentes.",
+  "Achar que fixar a versão de um pacote abandonado resolve: a falha fica fixada junto."
  ],
- "comecar": "Coloque o lockfile no repositório e faça o pipeline instalar a partir dele. Na revisão, trate cada entrada nova do lockfile como código que entra no projeto.",
+ "comecar": "Ponha o lockfile no repositório e faça o pipeline instalar dele. Trate cada entrada nova como código do projeto, e veja quando saiu a última versão e se as correções têm resposta.",
  "desafio": {
   "pergunta": "O registry mostra que o pdf-facil foi criado ontem, por uma conta sem outros pacotes e sem repositório. O código de exemplo funciona. Você instala?",
   "resposta": "Não. Funcionar não prova que é seguro, e o pacote não tem histórico. Procure uma biblioteca conhecida para o mesmo fim e confira o nome na documentação dela."
