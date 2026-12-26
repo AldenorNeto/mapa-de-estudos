@@ -1,0 +1,59 @@
+{
+ "id": "a-hasht",
+ "nome": "Tabela hash",
+ "pai": "a-estr",
+ "ordem": 1,
+ "lugar": "É uma das formas de guardar dados, a que acha um valor direto pela chave.",
+ "patente": 5,
+ "motivo": "Está por trás dos dicionários, conjuntos e caches que o código usa o tempo todo para achar pela chave.",
+ "padrao": true,
+ "frase": "Tabela hash guarda pares de chave e valor e calcula, a partir da própria chave, onde procurar.",
+ "exemplo": "O caixa lê um código de barras. O programa não percorre os 30 000 produtos: uma conta sobre o código indica onde o preço está.",
+ "explicacao": [
+  "A função de hash transforma a chave em um número, e o resto da divisão pelo tamanho da tabela dá a posição.",
+  "Duas chaves podem cair na mesma posição, a colisão. A tabela guarda as duas em uma listinha ou procura outra vaga, e compara a chave inteira para não trocar preços.",
+  "Quanto mais cheia, mais colisões. Por isso ela cresce antes de lotar e redistribui tudo. Essa inserção é cara, mas rara: na média, buscar e inserir não dependem do número de itens.",
+  "O preço é a ordem: listar os produtos entre 5 e 10 reais obriga a olhar todos. E chaves escolhidas por um atacante para colidir podem deixar tudo lento; o Python, por isso, embaralha o hash de textos a cada execução."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do código de barras ao preço",
+   "passos": [
+    [
+     "dado",
+     "Código lido",
+     "a chave"
+    ],
+    [
+     "passo",
+     "Função de hash",
+     "vira um número e uma posição"
+    ],
+    [
+     "decisao",
+     "É a mesma chave?",
+     "confere a chave inteira"
+    ],
+    [
+     "fim",
+     "Preço na tela",
+     ""
+    ]
+   ],
+   "volta": "Se a posição tem outra chave, olha a próxima candidata."
+  }
+ ],
+ "erros": [
+  "Contar com a ordem das chaves sem a linguagem prometer.",
+  "Mudar o objeto usado como chave depois de guardado."
+ ],
+ "desafio": {
+  "pergunta": "O gerente quer os produtos entre 5 e 10 reais, várias vezes por minuto. A tabela por código resolve?",
+  "resposta": "Não bem: olharia os 30 000 a cada pedido. Mantenho a tabela para o caixa e acrescento uma estrutura ordenada por preço."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

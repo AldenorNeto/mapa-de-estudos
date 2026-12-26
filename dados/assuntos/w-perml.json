@@ -1,0 +1,58 @@
+{
+ "id": "w-perml",
+ "nome": "Permissões no Linux",
+ "pai": "w-linux",
+ "ordem": 2,
+ "lugar": "É parte do Linux: a regra com que ele decide quem pode ler, alterar e executar cada arquivo.",
+ "patente": 5,
+ "motivo": "Erro de permissão é comum em servidor, e o atalho de liberar tudo, muitas vezes sugerido, abre uma brecha.",
+ "padrao": true,
+ "frase": "Permissões no Linux dizem o que o dono, o grupo e os outros usuários podem fazer com cada arquivo ou pasta.",
+ "exemplo": "A loja roda como o usuário web e não consegue gravar fotos na pasta uploads, criada por root. Alguém sugere chmod -R 777.",
+ "explicacao": [
+  "São três ações: ler (4), escrever (2) e executar (1). Somadas para dono, grupo e outros, formam o número. Em pasta, executar quer dizer atravessar.",
+  "777 deixa qualquer conta da máquina alterar e criar arquivos ali. Um invasor com acesso mínimo ganha onde escrever. O conserto é dar a pasta ao usuário certo, com chown web uploads, e usar 750: o dono faz tudo, o grupo lê e atravessa, os outros nada.",
+  "O sistema escolhe só uma classe: se você é o dono, valem os bits do dono, mesmo que os do grupo sejam maiores. O root ignora quase tudo isso. O comando sudo roda algo como root, por isso use no comando que precisa, não no serviço inteiro."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A pasta uploads com 750",
+   "colunas": [
+    [
+     "Dono: web",
+     [
+      "7 = 4 + 2 + 1",
+      "lê, grava e atravessa"
+     ]
+    ],
+    [
+     "Grupo",
+     [
+      "5 = 4 + 1",
+      "lê e atravessa"
+     ]
+    ],
+    [
+     "Outros",
+     [
+      "0 = nada",
+      "não entra na pasta"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Rodar o serviço como root para sumir o erro de permissão.",
+  "Aplicar 755 ou 777 em tudo com -R, inclusive em arquivos com senha."
+ ],
+ "desafio": {
+  "pergunta": "Um programa de backup, em outra conta, precisa só ler as fotos da pasta com 750. O que fazer?",
+  "resposta": "Criar um grupo para as fotos, passar a pasta a ele com chgrp e incluir a conta do backup. As fotos, inclusive as novas, precisam ser desse grupo, com 640."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

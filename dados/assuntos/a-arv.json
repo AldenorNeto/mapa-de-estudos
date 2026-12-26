@@ -1,0 +1,53 @@
+{
+ "id": "a-arv",
+ "nome": "Árvores balanceadas",
+ "pai": "a-estr",
+ "ordem": 3,
+ "lugar": "É uma das formas de guardar dados, a que mantém as chaves em ordem enquanto elas mudam.",
+ "patente": 4,
+ "motivo": "Atende o pedido por faixa e por vizinho que a tabela hash não responde sem olhar tudo.",
+ "padrao": true,
+ "frase": "Árvore balanceada guarda chaves em ordem e se reorganiza para que nenhum caminho fique comprido demais.",
+ "exemplo": "Um leilão recebe lances o tempo todo e precisa responder qual é o primeiro lance acima de R$ 500, entre um milhão de lances.",
+ "explicacao": [
+  "Numa árvore de busca, menores ficam à esquerda de cada valor e maiores à direita. Procurar 500 é descer, descartando um lado a cada passo.",
+  "Isso só é rápido se a árvore for baixa. Na árvore simples, lances que chegam em ordem crescente vão sempre para a direita. Ela vira uma fila de até um milhão de passos.",
+  "A balanceada faz rotações, pequenas trocas de pai e filho, ao inserir ou remover. A altura fica proporcional a log n: cerca de 20 níveis no ideal, até 40 na rubro-negra.",
+  "Achar, inserir e remover custam O(log n), e a faixa sai em ordem. Você quase nunca escreve uma: o TreeMap do Java é rubro-negro, e os índices de banco usam uma parente, a B-tree. O Python padrão não traz uma."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Passos no pior caso, com um milhão de lances em ordem",
+   "unidade": "",
+   "max": 1000000,
+   "itens": [
+    [
+     "Árvore sem balanceio",
+     1000000
+    ],
+    [
+     "Rubro-negra",
+     40
+    ],
+    [
+     "Ideal",
+     20
+    ]
+   ],
+   "nota": "2 elevado a 20 passa de um milhão. A rubro-negra garante no máximo cerca do dobro disso."
+  }
+ ],
+ "erros": [
+  "Testar só com dados embaralhados e não ver a árvore simples degenerar.",
+  "Usar árvore quando só se busca pela chave exata."
+ ],
+ "desafio": {
+  "pergunta": "O leilão encerrou. Os lances não mudam mais, e continuam os pedidos do primeiro acima de um valor. Precisa de árvore?",
+  "resposta": "Não. Ordeno um array uma vez e uso busca binária: os mesmos cerca de 20 passos, menos memória e código mais simples."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

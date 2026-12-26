@@ -72,7 +72,9 @@
  ],
  "partes": {
   "w-linux": "o sistema do exemplo, de onde vêm os processos, os namespaces e os cgroups",
-  "w-cont": "o jeito de empacotar o relatório e rodá-lo cercado, com o seu próprio limite"
+  "w-cont": "o jeito de empacotar o relatório e rodá-lo cercado, com o seu próprio limite",
+  "w-proc": "define o que roda separado, como a API e o relatório, e o que divide memória",
+  "w-virt": "dá a cada processo o seu mapa de memória e recorre ao disco quando a RAM aperta"
  },
  "erros": [
   "Achar que um processo não pode atrapalhar outro porque a memória deles é separada.",

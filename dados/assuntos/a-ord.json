@@ -1,0 +1,52 @@
+{
+ "id": "a-ord",
+ "nome": "Ordenação",
+ "pai": "alg",
+ "ordem": 10,
+ "lugar": "É um dos problemas clássicos resolvidos por algoritmos, já pronto em toda linguagem.",
+ "patente": 3,
+ "motivo": "Quase sempre se usa a função pronta; o que importa é conhecer as armadilhas do critério de comparação.",
+ "padrao": true,
+ "frase": "Ordenar é rearranjar itens segundo um critério, como preço, data ou nome.",
+ "exemplo": "Um ranking em JavaScript chama sort() nas pontuações 100, 9 e 80 e mostra 100, 80, 9. Sem critério, sort() compara os números como texto.",
+ "explicacao": [
+  "A correção é dizer como comparar: sort((a, b) => a - b) para crescente. O erro passa no teste quando todas as pontuações têm a mesma quantidade de algarismos.",
+  "Os bons métodos gerais, que comparam itens dois a dois, custam O(n log n): para um milhão de itens, da ordem de 20 milhões de comparações. Use o da linguagem, já testado, em vez de um escrito na hora.",
+  "Ordenação estável mantém a ordem anterior entre empatados. Assim dá para ordenar por nome e depois por pontos: quem empata em pontos continua em ordem alfabética. Python garante isso, e JavaScript também desde o padrão de 2019. Nem toda rotina de outras linguagens garante.",
+  "Se os dados estão no banco, costuma ser melhor pedir a ordem a ele, que pode aproveitar um índice."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As pontuações 100, 9 e 80",
+   "colunas": [
+    [
+     "sort()",
+     [
+      "compara como texto",
+      "resultado: 100, 80, 9"
+     ]
+    ],
+    [
+     "sort((a, b) => a - b)",
+     [
+      "compara como número",
+      "resultado: 9, 80, 100"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ordenar só a página atual e achar que é o ranking geral.",
+  "Escrever a própria ordenação quando a linguagem já traz uma."
+ ],
+ "desafio": {
+  "pergunta": "O ranking deve mostrar mais pontos primeiro e, no empate, o nome em ordem alfabética. Como pedir?",
+  "resposta": "Uma comparação só: primeiro a diferença de pontos, b menos a; se der zero, compara os nomes com localeCompare. Testo com dois empatados."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "id": "a-heap",
+ "nome": "Heap",
+ "pai": "a-estr",
+ "ordem": 4,
+ "lugar": "É uma das formas de guardar dados, a que deixa só o extremo sempre à mão.",
+ "patente": 3,
+ "motivo": "Resolve fila de prioridade, um caso frequente em agendadores, mas quase sempre vem pronta na biblioteca.",
+ "padrao": true,
+ "frase": "Heap é uma árvore em que cada nó tem prioridade sobre os de baixo, e por isso o topo é sempre o extremo.",
+ "exemplo": "Um pronto-socorro chama primeiro o caso mais urgente; 1 é o mais grave. Chegam pacientes o tempo todo, e a fila muda a cada minuto.",
+ "explicacao": [
+  "Só há uma regra: cada nó vem antes dos que estão logo abaixo. Entre irmãos não há ordem, então manter a regra é bem mais barato que ordenar a fila inteira.",
+  "Ver o próximo é olhar o topo. A árvore é preenchida nível a nível, sem buracos, e por isso fica baixa. Entrar, ou chamar o próximo, mexe só em um caminho dela: com 10 000 pacientes, cerca de 14 níveis.",
+  "Empate engana: o heap não promete respeitar a chegada. Guarde o par gravidade e número de chegada, para o desempate ser explícito.",
+  "No Python, o módulo heapq faz isso sobre uma list comum, e com heappush e heappop o menor fica em primeiro. A lista não fica ordenada: só a posição 0 tem garantia."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Um heap de cinco pacientes",
+   "nos": [
+    [
+     "a",
+     "passo",
+     "Grau 1",
+     "É o topo, o próximo chamado."
+    ],
+    [
+     "b",
+     "passo",
+     "Grau 3",
+     "Fica logo abaixo do topo."
+    ],
+    [
+     "c",
+     "passo",
+     "Grau 2",
+     "Irmão do grau 3, sem ordem entre eles."
+    ],
+    [
+     "d",
+     "passo",
+     "Grau 5",
+     "Fica abaixo do grau 3."
+    ],
+    [
+     "e",
+     "passo",
+     "Grau 4",
+     "Fica abaixo do grau 3, ao lado do 5."
+    ]
+   ],
+   "fileiras": [
+    [
+     "a"
+    ],
+    [
+     "b",
+     "c"
+    ],
+    [
+     "d",
+     "e"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "a",
+     "b",
+     "Grau 1 vem antes de grau 3."
+    ],
+    [
+     "a",
+     "c",
+     "Grau 1 vem antes de grau 2."
+    ],
+    [
+     "b",
+     "d",
+     "Grau 3 vem antes de grau 5."
+    ],
+    [
+     "b",
+     "e",
+     "Grau 3 vem antes de grau 4."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Percorrer a lista do heap achando que ela está em ordem.",
+  "Supor que empatados saem na ordem de chegada."
+ ],
+ "desafio": {
+  "pergunta": "O painel agora precisa listar todos os pacientes em ordem de chamada, uma vez por hora. O heap entrega isso pronto?",
+  "resposta": "Não. Ordeno uma cópia na hora, o que basta uma vez por hora. Retirar um a um do original esvaziaria a fila."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

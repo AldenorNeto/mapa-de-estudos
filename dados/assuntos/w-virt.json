@@ -1,0 +1,95 @@
+{
+ "id": "w-virt",
+ "nome": "Memória virtual",
+ "pai": "so",
+ "ordem": 4,
+ "lugar": "É o mecanismo com que o sistema operacional reparte a memória física entre os processos.",
+ "patente": 5,
+ "motivo": "Explica lentidão por swap e processos mortos por falta de memória, mesmo quando o código parece certo.",
+ "padrao": true,
+ "frase": "Memória virtual dá a cada processo o seu próprio mapa de endereços, que o sistema traduz para a memória real.",
+ "exemplo": "Em um servidor de 8 GB, a loja e o relatório usam o mesmo endereço, 1000, e cada um lê o seu dado. Número inventado.",
+ "explicacao": [
+  "A memória é dividida em blocos chamados páginas, muitas vezes de 4 KB. Uma tabela por processo diz onde cada página está, e o processador faz a tradução. Um não alcança a página do outro sem permissão.",
+  "Pedir memória não é usá-la. O Linux pode prometer mais do que tem e só entrega a página no primeiro acesso. Por isso o erro pode surgir longe do pedido.",
+  "Quando a RAM aperta, páginas sem uso recente podem ir para o swap, uma área em disco. O disco é muito mais lento: se o relatório precisa delas o tempo todo, a máquina passa o tempo trocando páginas. Sem onde liberar, o kernel encerra um processo."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O mesmo endereço, lugares diferentes",
+   "nos": [
+    [
+     "loja",
+     "passo",
+     "Loja",
+     "Processo que atende os clientes."
+    ],
+    [
+     "rel",
+     "passo",
+     "Relatório",
+     "Processo que carrega muitos dados."
+    ],
+    [
+     "sw",
+     "dado",
+     "Swap",
+     "Área em disco para páginas tiradas da RAM."
+    ],
+    [
+     "q1",
+     "dado",
+     "Quadro A",
+     "Um pedaço da memória RAM."
+    ],
+    [
+     "q2",
+     "dado",
+     "Quadro B",
+     "Outro pedaço da memória RAM."
+    ]
+   ],
+   "fileiras": [
+    [
+     "loja",
+     "rel"
+    ],
+    [
+     "sw",
+     "q1",
+     "q2"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "loja",
+     "q1",
+     "O endereço 1000 da loja está no quadro A."
+    ],
+    [
+     "rel",
+     "q2",
+     "O endereço 1000 do relatório está no quadro B."
+    ],
+    [
+     "loja",
+     "sw",
+     "Uma página parada da loja foi para o disco."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ler o tamanho virtual de um processo como RAM ocupada.",
+  "Achar que swap aumenta a memória sem custo."
+ ],
+ "desafio": {
+  "pergunta": "O relatório agora deixa o servidor muito lento, com o disco sempre ocupado, mas nenhum processo morre. O que conferir?",
+  "resposta": "A atividade de swap, por exemplo nas colunas si e so do vmstat. Se páginas vão e voltam, falta RAM para o que está em uso: processo o relatório em partes ou dou mais memória."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

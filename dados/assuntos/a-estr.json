@@ -1,0 +1,76 @@
+{
+ "id": "a-estr",
+ "nome": "Estruturas de dados",
+ "pai": "alg",
+ "ordem": 9,
+ "lugar": "É a parte dos algoritmos que cuida de como os dados são guardados para serem usados.",
+ "patente": 6,
+ "motivo": "A estrutura escolhida decide se uma operação frequente continua rápida quando os dados crescem.",
+ "padrao": true,
+ "frase": "Estrutura de dados é a forma de organizar dados na memória, e ela decide o que fica rápido e o que fica caro.",
+ "problema": "Uma central de suporte guarda os chamados em uma lista simples. Com 100 000 deles, abrir um pelo número, listar os da semana e pegar o mais urgente obrigam a olhar tudo, a cada clique.",
+ "exemplo": {
+  "cena": "A central precisa responder três perguntas o dia todo: onde está o chamado 4812, quais chegaram entre segunda e quarta, e qual é o próximo mais urgente.",
+  "passos": [
+   "Para o número, a equipe usa uma tabela hash: a chave leva direto ao chamado.",
+   "Para o período, mantém uma árvore balanceada por data de abertura: acha a segunda e segue em ordem até quarta.",
+   "Para a urgência, usa um heap: o mais urgente fica no topo.",
+   "Os três apontam para os mesmos chamados. Ao fechar um, o código precisa atualizar os três, e um teste confere isso."
+  ]
+ },
+ "explicacao": [
+  "Nenhuma estrutura é a mais rápida em tudo. Cada uma organiza os dados para favorecer certas perguntas, e por isso a escolha começa pela lista do que o sistema faz com mais frequência.",
+  "As vantagens vêm da organização, e organizar custa. Guardar o mesmo chamado em três lugares acelera a leitura, mas gasta memória, torna cada mudança mais cara e cria a chance de um deles ficar desatualizado.",
+  "Para poucos itens, um array simples costuma bastar e é fácil de ler. A troca se justifica quando a quantidade é grande, a operação é frequente e a medição mostra o gargalo.",
+  "Na prática, a maioria já vem pronta na linguagem ou no banco de dados. Revisar código, inclusive o gerado por IA, é perguntar quais operações ele repete e se a estrutura combina com elas."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três perguntas da central, três estruturas",
+   "colunas": [
+    [
+     "Tabela hash",
+     [
+      "acha o 4812 direto",
+      "não lista por período"
+     ]
+    ],
+    [
+     "Árvore balanceada",
+     [
+      "lista de segunda a quarta",
+      "acha o 4812 só se ordenada por número"
+     ]
+    ],
+    [
+     "Heap",
+     [
+      "mostra o mais urgente",
+      "não lista o resto em ordem"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "a-hasht": "acha o chamado pelo número, sem percorrer os outros",
+  "a-lista": "é a sequência simples de onde a central partiu; o array é bom por posição, e ambos são fracos para procurar",
+  "a-arv": "mantém os chamados por data e responde os de um período",
+  "a-heap": "deixa o chamado mais urgente sempre no topo"
+ },
+ "erros": [
+  "Escolher a estrutura pelo nome, sem listar o que o sistema vai perguntar a ela.",
+  "Criar várias cópias organizadas e atualizar só algumas.",
+  "Otimizar 50 itens que nunca vão crescer."
+ ],
+ "comecar": "Liste as operações do seu trecho de código, quantas vezes cada uma roda e sobre quantos itens. Procure um laço que varre uma lista para achar um item.",
+ "desafio": {
+  "pergunta": "A central agora só abre chamados pelo número, nunca lista por período nem por urgência. Mantém as três estruturas?",
+  "resposta": "Não. Fico só com a tabela hash. As outras duas gastariam memória e trabalho a cada mudança sem responder pergunta alguma."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

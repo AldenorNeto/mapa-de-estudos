@@ -57,7 +57,12 @@
   "m-aleat": "fornece números com cara de sorteio que dá para repetir a partir da semente",
   "a-prob": "troca resposta exata por pouca memória quando os dados não param de chegar",
   "a-simil": "mede o quanto dois textos diferem nas letras, para achar erro de digitação",
-  "a-abm": "repete regras simples em muitos indivíduos para ver o padrão que o grupo forma"
+  "a-abm": "repete regras simples em muitos indivíduos para ver o padrão que o grupo forma",
+  "a-bigo": "é a régua para prever se um método aguenta a entrada crescer",
+  "a-estr": "organiza os dados de modo que os passos frequentes custem pouco",
+  "a-ord": "põe os dados na ordem de que buscas e relatórios dependem",
+  "a-dp": "guarda respostas de partes menores para não calcular de novo",
+  "a-recur": "resolve um problema chamando a mesma função em um pedaço menor dele"
  },
  "erros": [
   "Testar só com poucos dados e concluir que o código é rápido.",

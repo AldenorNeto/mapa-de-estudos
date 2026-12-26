@@ -52,7 +52,8 @@
   }
  ],
  "partes": {
-  "w-epoll": "o recurso do kernel que deixa um único processo atender muitas conexões abertas"
+  "w-epoll": "o recurso do kernel que deixa um único processo atender muitas conexões abertas",
+  "w-perml": "decide o que o usuário de cada processo pode ler, gravar e executar"
  },
  "erros": [
   "Olhar a memória livre do servidor e concluir que o container tinha memória de sobra.",

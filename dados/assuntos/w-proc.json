@@ -1,0 +1,54 @@
+{
+ "id": "w-proc",
+ "nome": "Processos e threads",
+ "pai": "so",
+ "ordem": 3,
+ "lugar": "São as unidades de execução que o sistema operacional cria e põe para rodar no processador.",
+ "patente": 6,
+ "motivo": "Decide se uma falha derruba uma tarefa ou todas, e se tarefas em paralelo dividem os mesmos dados.",
+ "padrao": true,
+ "frase": "Processo é um programa em execução com memória própria; thread é uma linha de execução dentro dele.",
+ "exemplo": "Um serviço gera miniaturas de fotos em 4 frentes. Uma foto corrompida faz a biblioteca de imagem falhar e encerrar o processo que a lia.",
+ "explicacao": [
+  "Com 4 threads em um processo, todas caem juntas. Com 4 processos, cai um, os outros 3 seguem, e um supervisor abre outro.",
+  "A diferença é o que se divide. Threads veem a mesma memória e os mesmos arquivos abertos, trocam dados sem copiar, mas exigem sincronização. Processos ficam isolados e conversam por canais, como filas e sockets, o que custa mais.",
+  "Com mais tarefas que núcleos, o sistema alterna entre elas, salvando e carregando o estado de cada uma. Milhares de threads pesam em memória e tempo.",
+  "Threads nem sempre somam núcleos. No Python com o GIL, uma trava do interpretador, só uma executa código Python por vez, embora esperas de rede e disco andem juntas. Desde a 3.13 há uma versão opcional sem GIL."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A foto corrompida em cada desenho",
+   "colunas": [
+    [
+     "4 threads",
+     [
+      "dividem a memória",
+      "a falha derruba as 4",
+      "trocar dados é barato"
+     ]
+    ],
+    [
+     "4 processos",
+     [
+      "memória separada",
+      "a falha derruba 1",
+      "trocar dados custa mais"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que mais threads sempre deixam mais rápido.",
+  "Supor que uma falha grave, como um acesso inválido à memória, fica contida na thread."
+ ],
+ "desafio": {
+  "pergunta": "O serviço agora só baixa fotos da rede, sem processar, e usa uma biblioteca estável. Threads ou processos?",
+  "resposta": "Threads, ou código assíncrono: o tempo é gasto esperando a rede, e isolar cada download em um processo custaria memória sem ganho claro."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "a-bigo",
+ "nome": "Notação Big O",
+ "pai": "alg",
+ "ordem": 8,
+ "lugar": "É a régua com que se comparam algoritmos, antes de rodar e sem depender da máquina.",
+ "patente": 6,
+ "motivo": "Mostra se um código que passou no teste com poucos dados vai parar quando a entrada crescer.",
+ "padrao": true,
+ "frase": "Notação Big O descreve como o custo de um algoritmo cresce quando a entrada cresce, sem contar segundos.",
+ "exemplo": "Um código feito por IA importa uma planilha e compara cada e-mail com todos os anteriores. Com 1 000 linhas são 499 500 comparações; com 100 000, quase 5 bilhões.",
+ "explicacao": [
+  "A entrada cresceu 100 vezes e o trabalho, cerca de 10 000. Isso é O(n²): o custo acompanha o quadrado do número de itens, n. Guardando os e-mails já vistos em um conjunto baseado em hash, cada linha consulta uma vez: O(n) em média.",
+  "A notação joga fora constantes e termos menores. Por isso O(n) pode perder de O(n²) em entradas pequenas, e dois O(n) podem diferir muito no relógio. Entre opções parecidas, meça.",
+  "Diga sempre de qual caso se fala. A consulta por hash é O(1), tempo que não cresce, em média, e O(n) no pior, quando muitas chaves caem no mesmo lugar. Memória também tem Big O: aqui, o conjunto gasta O(n)."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Comparações ao procurar repetidos, par a par",
+   "unidade": "",
+   "max": 4999950000,
+   "itens": [
+    [
+     "1 000 linhas",
+     499500
+    ],
+    [
+     "10 000 linhas",
+     49995000
+    ],
+    [
+     "100 000 linhas",
+     4999950000
+    ]
+   ],
+   "nota": "Conta para uma planilha sem repetidos: n vezes (n menos 1), dividido por 2. Dez vezes mais linhas, cerca de 100 vezes mais comparações."
+  }
+ ],
+ "erros": [
+  "Testar com 10 linhas e concluir que o código é rápido.",
+  "Esquecer o laço escondido, como procurar em uma lista dentro de outro laço."
+ ],
+ "desafio": {
+  "pergunta": "A planilha nunca passa de 50 linhas, e o código par a par é mais fácil de ler. Vale trocar pelo conjunto?",
+  "resposta": "Não por desempenho: são no máximo 1 225 comparações. Fico com o mais claro e registro o limite. Se o limite não for garantido, o conjunto é a escolha segura."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

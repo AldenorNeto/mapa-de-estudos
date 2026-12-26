@@ -1,0 +1,54 @@
+{
+ "id": "a-lista",
+ "nome": "Arrays e listas ligadas",
+ "pai": "a-estr",
+ "ordem": 2,
+ "lugar": "São as duas formas básicas de guardar itens em sequência, das quais outras estruturas partem.",
+ "patente": 4,
+ "motivo": "Explica por que tirar o primeiro item de uma lista pode sair caro e quando trocar de estrutura.",
+ "padrao": true,
+ "frase": "Array guarda os itens lado a lado na memória; lista ligada guarda cada item com o endereço do próximo.",
+ "exemplo": "Uma fila de 50 000 e-mails a enviar está em uma list do Python, que é um array. O código tira sempre o primeiro, com pop(0).",
+ "explicacao": [
+  "No array, o item da posição 30 000 se acha com uma conta. Já tirar o primeiro empurra os seguintes uma casa: esvaziar a fila custa 1 249 975 000 deslocamentos.",
+  "Na lista ligada, tirar a ponta só muda um endereço. Chegar à posição 30 000 exige seguir um por um, e inserir no meio só é barato para quem já está no lugar.",
+  "O processador lê a memória em blocos, e vizinhos chegam juntos. Nós espalhados desperdiçam isso, e o array costuma ganhar mesmo onde a teoria empata.",
+  "Para uma fila, o Python oferece a deque, que põe e tira nas duas pontas em tempo constante, mas fica lenta para ler posições do meio. Acrescentar no fim da list continua barato, porque ela reserva espaço sobrando."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A fila de 50 000 e-mails",
+   "colunas": [
+    [
+     "Array",
+     [
+      "acha a posição direto",
+      "tirar o primeiro move os demais",
+      "itens vizinhos na memória"
+     ]
+    ],
+    [
+     "Lista ligada",
+     [
+      "segue um por um até a posição",
+      "tirar o primeiro muda um endereço",
+      "gasta memória com os endereços"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escolher lista ligada porque inserir é barato e esquecer o custo de achar o lugar.",
+  "Usar pop(0) em uma list grande como se fosse de graça."
+ ],
+ "desafio": {
+  "pergunta": "A fila agora precisa mostrar o e-mail de qualquer posição, a cada clique, e ninguém é removido. O que usar?",
+  "resposta": "A list, um array: a posição se acha direto. Sem remoção na frente, o motivo para trocar sumiu."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

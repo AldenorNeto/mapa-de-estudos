@@ -1,0 +1,60 @@
+{
+ "id": "a-dp",
+ "nome": "Programação dinâmica",
+ "pai": "alg",
+ "ordem": 11,
+ "lugar": "É uma técnica geral de construir algoritmos, que reaproveita respostas de partes menores.",
+ "patente": 3,
+ "motivo": "Aparece pouco no dia a dia, mas ajuda a desconfiar de um atalho guloso que parece certo.",
+ "padrao": true,
+ "frase": "Programação dinâmica resolve um problema a partir de versões menores dele, guardando cada resposta para não refazê-la.",
+ "exemplo": "Um caixa precisa dar 6 de troco com moedas de 1, 3 e 4, usando o mínimo. Pegar sempre a maior dá 4, 1 e 1: três moedas. O certo são duas, 3 e 3.",
+ "explicacao": [
+  "A regra de pegar a maior, chamada gulosa, decide sem olhar adiante. A programação dinâmica testa cada última moeda possível: o melhor para 6 é 1 mais o melhor entre 5, 3 e 2.",
+  "Esses valores menores se repetem muito. Calculando cada um uma vez, de 0 a 6, a tabela dá 0, 1, 2, 1, 1, 2, 2. São 7 respostas guardadas em vez de uma árvore de tentativas que cresce exponencialmente com o valor.",
+  "Serve quando as duas coisas valem: a solução se monta de soluções menores, e os mesmos subproblemas voltam. Guardar durante a recursão chama-se memoização; preencher de baixo para cima, tabulação."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Mínimo de moedas para cada troco",
+   "unidade": "",
+   "max": 2,
+   "itens": [
+    [
+     "Troco 2",
+     2
+    ],
+    [
+     "Troco 3",
+     1
+    ],
+    [
+     "Troco 4",
+     1
+    ],
+    [
+     "Troco 5",
+     2
+    ],
+    [
+     "Troco 6",
+     2
+    ]
+   ],
+   "nota": "Moedas de 1, 3 e 4. O troco 6 usa o troco 3 mais uma moeda de 3."
+  }
+ ],
+ "erros": [
+  "Aceitar a solução gulosa porque acertou nos primeiros testes.",
+  "Guardar respostas por uma chave que esquece parte do estado."
+ ],
+ "desafio": {
+  "pergunta": "As moedas viram 1, 5 e 10, e o troco é 16. Precisa da tabela?",
+  "resposta": "Nesse conjunto, pegar a maior funciona: 10, 5 e 1. Mas a garantia depende das moedas. Se elas puderem mudar, fico com a tabela."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

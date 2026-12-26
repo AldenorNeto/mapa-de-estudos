@@ -1,0 +1,50 @@
+{
+ "id": "a-recur",
+ "nome": "Recursão",
+ "pai": "alg",
+ "ordem": 12,
+ "lugar": "É uma forma de escrever algoritmos: a função resolve um pedaço e chama a si mesma no resto.",
+ "patente": 4,
+ "motivo": "Lê-se muito em código que percorre pastas e respostas aninhadas, e falha quando os dados são mais fundos que o previsto.",
+ "padrao": true,
+ "frase": "Recursão é quando uma função chama a si mesma para resolver uma parte menor do mesmo problema.",
+ "exemplo": "Um fórum conta as respostas de um comentário: para cada filha, soma 1 mais as respostas dela. Um comentário sem filhas devolve zero.",
+ "explicacao": [
+  "Esse ponto em que a função para de se chamar é o caso base. Toda chamada precisa andar em direção a ele.",
+  "Cada chamada aberta fica guardada na pilha até a de dentro terminar. Uma conversa com 5 000 respostas em cadeia abre mais de 5 000 chamadas. No Python, o limite padrão é 1 000, e surge o erro RecursionError.",
+  "Aumentar o limite só adia e arrisca derrubar o processo. Quando a profundidade depende de quem usa, troque por um laço com a sua própria pilha, uma lista do que falta visitar, que cresce na memória comum.",
+  "Em estruturas rasas e ramificadas, como pastas, a versão recursiva costuma ser a mais clara. Se os dados puderem formar um ciclo, anote o que já foi visitado."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "A pilha ao contar uma cadeia de respostas",
+   "camadas": [
+    [
+     "Comentário 3",
+     "sem filhas: caso base, devolve 0"
+    ],
+    [
+     "Comentário 2",
+     "espera o 3 e devolve 1"
+    ],
+    [
+     "Comentário 1",
+     "espera o 2 e devolve 2"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esquecer o caso base, ou não se aproximar dele.",
+  "Testar só com três níveis de resposta."
+ ],
+ "desafio": {
+  "pergunta": "O fórum passa a limitar cada conversa a 20 níveis, conferidos ao gravar. Precisa trocar a recursão por laço?",
+  "resposta": "Não: 20 níveis ficam longe do limite. Mantenho o código claro e testo que o limite e os dados antigos são respeitados."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
