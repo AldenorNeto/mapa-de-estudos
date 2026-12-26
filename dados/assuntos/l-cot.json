@@ -6,17 +6,78 @@
  "lugar": "Fica dentro de raciocínio porque é a técnica básica de pedir passos intermediários, da qual derivam as variantes seguintes.",
  "patente": 4,
  "motivo": "É a técnica básica, já incorporada por muitos modelos.",
- "frase": "Chain-of-thought faz o modelo escrever os passos intermediários antes da resposta final.",
+ "frase": "Chain-of-thought, ou CoT, é o modelo escrever os passos intermediários do raciocínio antes de dar a resposta final.",
  "explicacao": [
-  "Chain-of-thought, ou CoT, é uma sequência estruturada de passos intermediários que o modelo gera antes de dar a resposta. Ela pode ser explícita, quando aparece como texto observável, ou implícita, quando o cálculo acontece internamente sem ser relatado. Só a forma explícita serve para inspeção e controle.",
-  "Esse comportamento surge com prompts como pense passo a passo, com instruction tuning feito com raciocínios de boa qualidade ou com exemplos few-shot. A consequência prática é que tarefas compostas, como aritmética e planejamento, costumam melhorar; mas o texto gerado pode ser uma racionalização, criada depois da resposta, e não o caminho real."
+  "A conta das camisetas tem etapas que dependem umas das outras. Quando o modelo escreve cada uma, a seguinte parte de um valor já calculado. Por isso tarefas compostas, como aritmética e planejamento, costumam melhorar.",
+  "O raciocínio pode ser explícito, escrito e visível, ou implícito, feito por dentro sem ser relatado. Só o explícito pode ser inspecionado e controlado.",
+  "Há várias formas de obter os passos: pedir sem exemplo, mostrar exemplos resolvidos, abrir vários caminhos ou gerar várias cadeias e votar. Muitos modelos já fazem isso sozinhos, por causa do treino com bons raciocínios.",
+  "Passos escritos não são prova. O texto pode ser uma justificativa montada depois da resposta, diferente do caminho que o modelo de fato seguiu."
  ],
- "exemplo": "Para um problema de três etapas, o modelo escreve o cálculo de cada etapa e só então informa o número final.",
+ "exemplo": {
+  "cena": "Três camisetas de 40 reais, desconto de 10% nas peças e frete de 15 reais, sem desconto. Números inventados para o exemplo.",
+  "passos": [
+   "Pedindo só o total, o assistente responde 121,50. O número não diz de onde veio.",
+   "Pedindo os passos, ele escreve primeiro o valor das peças: 3 vezes 40 são 120 reais.",
+   "Depois aplica o desconto só nas peças: 10% de 120 são 12, e sobram 108.",
+   "Por fim soma o frete: 108 mais 15 são 123 reais. Comparando, o erro anterior foi descontar também o frete."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    27
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "Um cliente pergunta quanto vai pagar por três camisetas com desconto e frete. O assistente solta um número só, errado, e ninguém consegue ver em que ponto a conta se perdeu.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A conta das três camisetas, passo a passo",
+   "passos": [
+    [
+     "dado",
+     "Pedido",
+     "3 peças de 40, 10% nas peças, frete 15"
+    ],
+    [
+     "passo",
+     "Soma as peças",
+     "3 x 40 = 120"
+    ],
+    [
+     "passo",
+     "Aplica o desconto",
+     "120 - 12 = 108"
+    ],
+    [
+     "passo",
+     "Soma o frete",
+     "108 + 15 = 123"
+    ],
+    [
+     "fim",
+     "123 reais",
+     "com cada etapa visível"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "l-shot": "obtém os passos com uma simples instrução, o caminho mais barato para tentar primeiro",
+  "fewshot": "mostra contas resolvidas para fixar quais etapas escrever e em que ordem",
+  "l-tree": "abre mais de um caminho e poda os fracos, para problemas em que uma linha só não basta",
+  "l-selfc": "gera várias cadeias para a mesma pergunta e fica com o resultado mais repetido"
+ },
+ "erros": [
+  "Tratar os passos escritos como registro fiel do que o modelo calculou.",
+  "Aceitar o total porque a explicação parece organizada, sem refazer as contas."
+ ],
+ "comecar": "Pegue perguntas reais de mais de uma etapa, rode com e sem o pedido de passos e compare os acertos. Onde o valor importa, confira a conta por código.",
+ "desafio": {
+  "pergunta": "No pedido das camisetas, o assistente escreve passos bem organizados, mas termina em 123 num dia em que o frete subiu para 25. O que você verifica?",
+  "resposta": "O passo do frete. Com 25, o total é 108 mais 25, ou 133. O assistente usou o valor antigo: busque o frete numa fonte atual e refaça a soma por código."
  }
 }

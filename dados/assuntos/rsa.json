@@ -3,15 +3,25 @@
  "nome": "RSA",
  "pai": "s-assim",
  "ordem": 4,
- "lugar": "É um algoritmo assimétrico, o mais antigo dos três das suas anotações.",
+ "lugar": "É um algoritmo assimétrico, um dos mais antigos ainda em uso comum, que serve para cifrar e para assinar.",
  "patente": 3,
  "motivo": "Ainda aparece em sistemas antigos. Vale saber o tamanho mínimo da chave e que há opção mais leve.",
- "frase": "Algoritmo assimétrico baseado na dificuldade de fatorar números grandes.",
+ "padrao": true,
+ "frase": "RSA é um algoritmo de par de chaves cuja segurança vem da dificuldade de fatorar números muito grandes.",
+ "exemplo": "Um parceiro só aceita RSA. A equipe gera uma chave de 3072 bits e usa OAEP com SHA-256, que cifra no máximo 318 bytes: serve para uma chave simétrica de 32 bytes, não para o arquivo.",
  "explicacao": [
-  "RSA se baseia na dificuldade de fatorar números grandes. Continua útil por ser compatível com sistemas antigos, mas pesa mais que as alternativas de curva elíptica.",
-  "Deve ter pelo menos 2048 bits, preferindo 3072 quando o dado precisa ficar protegido por muitos anos."
+  "Faz cifragem e assinatura, e segue útil por compatibilidade. Para projeto novo, curvas elípticas são mais leves.",
+  "Use pelo menos 2048 bits, força de 112 bits, e 3072, força de 128, para proteção longa. Um rascunho do NIST prevê descontinuar os 112 bits depois de 2030 e proibir todo RSA depois de 2035.",
+  "O preenchimento, que prepara a entrada antes do cálculo, faz parte da segurança: OAEP para cifrar e PSS para assinar."
  ],
- "exemplo": "Um sistema antigo que só aceita RSA usa uma chave de 3072 bits para dados de longo prazo.",
+ "erros": [
+  "Usar o RSA sem preenchimento, ou com o antigo PKCS#1 v1.5 para cifrar.",
+  "Tentar cifrar um arquivo grande partindo-o em pedaços de RSA."
+ ],
+ "desafio": {
+  "pergunta": "O parceiro quer usar a chave antiga de 2048 bits em contratos que precisam de sigilo por 20 anos. Você aceita?",
+  "resposta": "Não. Peça ao menos 3072 bits agora. E avise que 20 anos passam de 2035: um computador quântico capaz quebraria o RSA, então planeje a troca por um esquema pós-quântico."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

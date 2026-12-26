@@ -3,20 +3,30 @@
  "nome": "Self-refine",
  "pai": "l-refl",
  "ordem": 1,
- "lugar": "Fica sob reflexão porque é a forma iterativa dela, a mais usada na prática.",
+ "lugar": "Fica sob reflexão porque é a forma iterativa dela.",
  "patente": 3,
  "motivo": "É uma versão repetida da reflexão, com ganho incerto.",
- "frase": "Self-refine repete o ciclo de gerar, criticar e refinar até a resposta convergir.",
+ "frase": "Self-refine é o modelo gerar uma resposta, criticá-la, corrigi-la e repetir esse ciclo até parar de melhorar ou bater um limite.",
  "explicacao": [
-  "Self-refine é o laço concreto da reflexão. O modelo gera uma resposta preliminar, produz uma crítica sobre ela, refina a resposta com base na crítica e repete o ciclo até convergir ou atingir um número máximo de iterações. Quando o laço se repete, a arquitetura funciona como uma recorrência, parecida com redes recorrentes, em que cada volta acumula correções.",
-  "Para ser mais confiável, o ciclo pode incluir verificadores externos, como validação de formato, executores de código ou modelos especializados em matemática ou fatos. O modelo passa a ser gerador, e a ferramenta vira juiz. Heurísticas cortam o laço quando o ganho cai, quando há repetição de n-gramas ou quando o tempo acaba."
+  "São três papéis em voltas: rascunho, crítica e refino. Cada volta parte do que a anterior corrigiu, e o mesmo modelo pode fazer os três.",
+  "Criticar a si mesmo tem pontos cegos. Por isso o ciclo fica mais confiável com um juiz de fora: um validador de formato, a execução do código ou um modelo especializado em matemática ou fatos.",
+  "É preciso cortar o laço: num máximo de voltas, quando o ganho cai, quando trechos começam a se repetir ou quando o tempo acaba."
  ],
- "exemplo": "Um trecho de código gerado é executado; se o teste falha, a mensagem de erro volta ao modelo, que corrige e roda de novo.",
+ "exemplo": "O modelo escreve a função que soma um carrinho. O teste do carrinho vazio falha, pois esperava 0. A mensagem de erro volta, ele corrige, o teste passa e o laço para.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    27
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "erros": [
+  "Deixar o laço sem limite, esperando que mais voltas sempre melhorem a resposta.",
+  "Aceitar o aprovado do próprio modelo quando havia um teste que podia ser rodado."
+ ],
+ "desafio": {
+  "pergunta": "Na função do carrinho, o teste falha com a mesma mensagem por duas voltas seguidas, e o limite é cinco. Continua?",
+  "resposta": "Pare. A repetição mostra que o ganho acabou. Entregue o caso a uma pessoa com o código e o erro, que confere também se o teste espera o valor certo."
  }
 }

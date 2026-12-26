@@ -6,14 +6,22 @@
  "lugar": "Fica dentro de hash porque é a aplicação de hash mais sensível: transforma a função genérica em proteção específica para credenciais.",
  "patente": 4,
  "motivo": "Errar aqui é grave, mas a regra é simples: usar um algoritmo lento já pronto.",
- "frase": "Senhas são guardadas com hash lento e salt único, nunca cifradas ou em texto puro.",
+ "padrao": true,
+ "frase": "Senhas são guardadas como um resumo lento de calcular, com um valor aleatório próprio para cada uma, nunca cifradas nem em texto puro.",
+ "exemplo": "Ana e Rui usam a mesma senha. Com salt, a tabela mostra resumos diferentes, e quem a roubar precisa testar os palpites separadamente para cada um.",
  "explicacao": [
-  "Senha não precisa ser recuperada, só verificada. Por isso ela é guardada como hash, que não tem volta, e não cifrada, que poderia ser revertida se a chave vazasse. Cada senha recebe um salt único, um valor aleatório somado antes do hash, para que senhas iguais não produzam o mesmo resultado.",
-  "Recomenda-se usar algoritmos feitos para senha, como bcrypt e Argon2, que são lentos de propósito para dificultar a força bruta. A senha deve trafegar por HTTPS, e as tentativas repetidas devem ser limitadas por rate limiting.",
-  "Fazer um hash no cliente antes de enviar não substitui isso, porque o valor enviado passa a valer como a própria senha. Em qualquer caso, o servidor precisa aplicar o próprio hash e comparar o resultado com o que está guardado."
+  "O sistema só precisa conferir a senha, não recuperá-la. Cifrar permite voltar ao original se a chave vazar. O hash não tem volta.",
+  "O salt é um valor aleatório, diferente por usuário e guardado junto, que dá a senhas iguais resumos diferentes. A lentidão encarece cada tentativa de quem roubar a tabela.",
+  "Use Argon2id, por exemplo com 19 MiB de memória, 2 iterações e paralelismo 1, uma das configurações mínimas da OWASP. O bcrypt fica para sistemas antigos, com fator 10 ou mais, e considera só 72 bytes. Envie a senha sempre por HTTPS e limite as tentativas de login."
  ],
- "exemplo": "Código que cifra a senha com uma chave secreta é inseguro, porque quem obtiver a chave revela todas as senhas. O correto é guardar somente o hash com salt, por exemplo com bcrypt.",
- "valeConferir": "Hash no cliente é sugerido como camada extra, mas o valor enviado passa a valer como a própria senha, então vazá-lo basta para entrar; o SHA-256 também não é o indicado para senhas.",
+ "erros": [
+  "Usar SHA-256 puro: é rápido demais para senha.",
+  "Fazer o hash só no navegador: o resumo enviado passa a valer como senha."
+ ],
+ "desafio": {
+  "pergunta": "O login do app de Ana e Rui ficou lento, e propõem trocar o Argon2id por SHA-256 com salt. Aceita?",
+  "resposta": "Não. Quem roubar a tabela testaria palpites muito mais depressa. Meça o servidor, escolha outra combinação de memória e iterações recomendada pela OWASP e limite tentativas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

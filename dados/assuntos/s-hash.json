@@ -5,14 +5,78 @@
  "ordem": 3,
  "lugar": "Não cifra nada, mas é uma das ferramentas básicas da criptografia, usada para conferir se algo mudou.",
  "patente": 4,
- "motivo": "Aparece em senha, integridade e cache. O conceito é curto.",
- "frase": "Função hash transforma dados de qualquer tamanho em um resumo fixo, difícil de reverter.",
+ "motivo": "Aparece em senha, integridade, assinatura e cache, e é preciso saber o que ele não prova.",
+ "padrao": true,
+ "frase": "Função hash criptográfica transforma dados de qualquer tamanho em um resumo de tamanho fixo, do qual não se volta ao original.",
+ "problema": "Um programa de 2 GB é baixado de um servidor espelho. O arquivo chega corrompido ou adulterado, e a pessoa o instala sem ter como notar a diferença olhando para ele.",
+ "exemplo": {
+  "cena": "O projeto publica, no site oficial, o SHA-256 do instalador. Os arquivos ficam em servidores espelho mantidos por terceiros.",
+  "passos": [
+   "Você baixa o instalador de 2 GB de um espelho.",
+   "Seu computador calcula o SHA-256 e obtém um resumo de 256 bits, escrito como 64 caracteres.",
+   "Você compara com o resumo do site oficial, que não passou pelo espelho.",
+   "O espelho tinha trocado o arquivo, o resumo sai completamente diferente e você não instala."
+  ]
+ },
  "explicacao": [
-  "Uma função hash criptográfica gera um resumo de tamanho fixo a partir de qualquer entrada. O mesmo dado sempre produz o mesmo resumo, mas é impraticável achar o dado a partir do resumo, e também é difícil achar dois dados diferentes com o mesmo resumo.",
-  "As três propriedades são chamadas resistência à pré-imagem, à segunda pré-imagem e à colisão. Elas importam porque o resumo funciona como selo: se um arquivo mudar um único bit, o hash muda por completo.",
-  "Os usos típicos são checar a integridade de downloads, compor assinaturas digitais, derivar chaves e gerar desafios em protocolos. Os algoritmos recomendados são a família SHA-2 e o SHA-3; SHA-1 e MD5 não devem ser usados em situações críticas."
+  "A mesma entrada dá sempre o mesmo resumo, e mudar um único bit muda o resumo por completo. Por isso comparar 64 caracteres equivale, na prática, a comparar os 2 GB.",
+  "Três propriedades sustentam isso. Do resumo não se acha a entrada (pré-imagem). Dado um arquivo, não se acha outro com o mesmo resumo (segunda pré-imagem). E não se acha nenhum par com resumo igual (colisão).",
+  "Para uso novo, escolha SHA-256, SHA-384, SHA-512 ou SHA-3. MD5 e SHA-1 já tiveram colisões produzidas de verdade e não servem contra um adversário.",
+  "O hash não tem chave, então não diz quem criou o resumo. Quem consegue trocar o arquivo e o resumo publicado engana a conferência. Aí é preciso assinatura, ou HMAC quando os dois lados dividem um segredo. O mesmo resumo serve em assinaturas, na derivação de chaves e como chave de cache. Senha é caso à parte, porque pede uma função lenta."
  ],
- "exemplo": "Um gerenciador de pacotes calcula o hash do pacote baixado e compara com o valor publicado antes de instalar.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "A troca é percebida?",
+   "linhas": [
+    "Trocaram só o arquivo",
+    "Trocaram arquivo e resumo"
+   ],
+   "colunas": [
+    "Resumo no espelho",
+    "Resumo assinado"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Percebe",
+      "o resumo não bate"
+     ],
+     [
+      "certo",
+      "Percebe",
+      "o resumo não bate"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Não percebe",
+      "o par falso combina"
+     ],
+     [
+      "certo",
+      "Percebe",
+      "a assinatura não confere"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-senha": "o caso em que a velocidade do hash vira defeito, e se usa uma função lenta com um valor aleatório por usuário"
+ },
+ "erros": [
+  "Chamar hash de criptografia que se pode desfazer. Ele não tem chave nem volta.",
+  "Confiar no resumo baixado do mesmo lugar que o arquivo, sem assinatura.",
+  "Guardar senha com um hash rápido como SHA-256."
+ ],
+ "comecar": "Para conferir um download, calcule o SHA-256 com uma ferramenta do sistema, como sha256sum no Linux ou Get-FileHash no PowerShell, e compare com o valor publicado na fonte oficial.",
+ "desafio": {
+  "pergunta": "Agora o projeto publica o resumo na mesma pasta do espelho, sem assinatura. O resumo bate. Você pode instalar tranquilo?",
+  "resposta": "Não. O espelho pode ter trocado os dois. O valor só mostra que o download não se corrompeu. Busque o resumo no site oficial ou confira uma assinatura do projeto."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

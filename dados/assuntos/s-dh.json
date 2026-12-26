@@ -5,14 +5,78 @@
  "ordem": 3,
  "lugar": "Também usa um par de valores, um público e um privado, em cada lado. É a técnica assimétrica para combinar uma chave.",
  "patente": 3,
- "motivo": "É elegante e explica a troca de chaves, sem uso direto no trabalho.",
- "frase": "Diffie-Hellman permite que duas partes criem a mesma chave secreta pelo canal público, sem enviá-la.",
+ "motivo": "Explica como duas pontas combinam uma chave sem enviá-la. A biblioteca faz a conta, e a você cabe saber que falta provar quem respondeu.",
+ "padrao": true,
+ "frase": "Diffie-Hellman permite que duas partes cheguem à mesma chave secreta conversando por um canal público, sem nunca enviar a chave.",
+ "exemplo": "Com p = 23 e g = 5, Alice sorteia 6 e envia 8. Bob sorteia 15 e envia 19. Alice calcula 19 elevado a 6, Bob calcula 8 elevado a 15, ambos módulo 23, e obtêm 2. Números minúsculos, só para a conta.",
  "explicacao": [
-  "Cada parte escolhe um segredo privado, calcula um valor público a partir de um primo p e de uma base g, e envia esse valor. Com o valor recebido e o próprio segredo, cada lado calcula a mesma chave final, que é g elevado a ab, módulo p.",
-  "Quem observa a troca vê os valores públicos, mas para achar os segredos precisaria resolver o logaritmo discreto, considerado inviável com parâmetros grandes. Porém o DH sozinho não prova a identidade de quem trocou os valores, e um intermediário pode fazer duas trocas separadas, o ataque man-in-the-middle.",
-  "Por isso o DH costuma aparecer combinado com certificados e assinaturas, como no TLS. A variante em curvas elípticas, o ECDH, é a mais usada hoje."
+  "Com um primo p e uma base g públicos, cada lado sorteia um segredo e envia g elevado a ele, módulo p. Elevando o valor recebido ao próprio segredo, os dois obtêm o mesmo número.",
+  "Quem escuta precisaria resolver o logaritmo discreto. Mas a troca não prova quem está do outro lado: um intermediário pode fazer uma com cada um. Por isso o TLS a combina com assinatura e certificado.",
+  "Hoje usa-se mais a versão em curvas, como X25519. Sem curvas, um grupo publicado de pelo menos 2048 bits, como o ffdhe2048."
  ],
- "exemplo": "Com p igual a 23 e g igual a 5, Alice envia 8 e Bob envia 19, e os dois chegam à chave 2 sem trocar os segredos.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Sem assinatura, alguém fica no meio",
+   "nos": [
+    [
+     "alice",
+     "pessoa",
+     "Alice",
+     "Tem o segredo 6 e acha que fala com Bob."
+    ],
+    [
+     "meio",
+     "pessoa",
+     "Intermediário",
+     "Usa o segredo 3 e troca os valores que passam por ele."
+    ],
+    [
+     "bob",
+     "pessoa",
+     "Bob",
+     "Tem o segredo 15 e acha que fala com Alice."
+    ]
+   ],
+   "fileiras": [
+    [
+     "alice"
+    ],
+    [
+     "meio"
+    ],
+    [
+     "bob"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "alice",
+     "meio",
+     "Alice envia 8, que não chega a Bob."
+    ],
+    [
+     "meio",
+     "alice",
+     "Entrega 10 no lugar do 19. A chave deles vira 6."
+    ],
+    [
+     "bob",
+     "meio",
+     "Bob envia 19, que não chega a Alice."
+    ],
+    [
+     "meio",
+     "bob",
+     "Entrega 10 no lugar do 8. A chave deles vira 5."
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "Alice recebe o valor de Bob sem assinatura, mas o canal parece privado. Ela pode confiar na chave?",
+  "resposta": "Não. Um intermediário pode ter trocado os valores. Bob precisa assinar o que envia, e Alice conferir com uma chave pública confiável."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

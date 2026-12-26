@@ -6,16 +6,80 @@
  "lugar": "Fica dentro de dados porque é o ponto em que a pergunta é ligada ao esquema, antes de a consulta ser gerada.",
  "patente": 3,
  "motivo": "É uma etapa de transformar pergunta em SQL, relevante em bancos grandes.",
- "frase": "Schema linking associa o termo da pergunta à tabela ou coluna certa do banco.",
+ "frase": "Schema linking é descobrir a qual tabela e coluna do banco corresponde cada termo que a pessoa usou na pergunta.",
  "explicacao": [
-  "Schema linking é o mapeamento entre o termo usado pelo usuário e a tabela ou coluna exata do banco. O SQL costuma sair sem grande erro sintático, mas o mapeamento é onde o sistema geralmente quebra, principalmente em bases com milhares de colunas, em que não cabe jogar o esquema inteiro no prompt.",
-  "A solução é em camadas: busca vetorial sobre descrições ricas de tabelas e colunas; alinhamento léxico com fuzzy matching e BM25 para nomes parecidos; expansão por ontologia ou grafo de conhecimento, que traz relações como pertencer a um mesmo grupo; reranking que poda a lista para cinco ou dez itens; e, se a ambiguidade persistir, uma pergunta de esclarecimento, em vez de chutar."
+  "O SQL da bomba pode sair sem erro de escrita e ainda responder outra coisa. É na ligação entre termo e coluna que esses sistemas costumam quebrar, sobretudo quando o esquema inteiro não cabe no prompt.",
+  "Por isso a escolha é feita em camadas. A busca por sentido e a busca léxica, por letras e palavras, com técnicas como fuzzy matching e BM25, juntam candidatos. Elas só funcionam bem se tabelas e colunas tiverem descrições ricas.",
+  "Uma ontologia ou grafo de conhecimento acrescenta relações, como qual medidor pertence a qual bomba. O reranking reordena os candidatos e corta a lista para cinco ou dez.",
+  "Se ainda houver ambiguidade, perguntar sai mais barato que entregar um número certo sobre o equipamento errado."
  ],
- "exemplo": "Se o usuário diz a bomba de água e existem duas, o agente pergunta qual delas é a certa, em vez de escolher uma.",
+ "exemplo": {
+  "cena": "Pergunta: quanto a bomba de água gastou de energia este mês? Há a bomba do poço e a da caixa, num banco com 3000 colunas. Nomes e números inventados.",
+  "passos": [
+   "Uma busca vetorial, por semelhança de sentido, nas descrições de tabelas e colunas separa as que falam de bomba e de energia.",
+   "Uma busca por palavras parecidas acha também a coluna kwh, cuja descrição fala em energia, e o cadastro escrito como bba agua.",
+   "O mapa do negócio liga cada bomba ao seu medidor de energia.",
+   "Uma nova ordenação deixa só cinco itens para o modelo, em vez das 3000 colunas.",
+   "Sobram duas bombas plausíveis. O assistente pergunta qual, a pessoa responde a do poço, e só então gera a consulta."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    43
   ]
+ },
+ "padrao": true,
+ "problema": "Alguém pergunta quanto a bomba de água gastou de energia no mês. O banco tem milhares de colunas e duas bombas. A consulta roda sem erro, mas soma o equipamento errado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da bomba de água até a coluna certa",
+   "passos": [
+    [
+     "dado",
+     "Pergunta",
+     "energia da bomba de água no mês"
+    ],
+    [
+     "passo",
+     "Junta candidatos",
+     "por sentido e por palavras parecidas"
+    ],
+    [
+     "passo",
+     "Expande pelas relações",
+     "qual medidor é de qual bomba"
+    ],
+    [
+     "passo",
+     "Reordena e corta",
+     "de 3000 colunas para 5 itens"
+    ],
+    [
+     "decisao",
+     "Sobrou uma só bomba?",
+     "se não, pergunta qual"
+    ],
+    [
+     "fim",
+     "Gera a consulta",
+     "com a bomba do poço"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "l-onto": "informa relações do negócio, como o medidor de cada bomba, que o nome da coluna não conta"
+ },
+ "erros": [
+  "Colocar o esquema inteiro no prompt e esperar que o modelo ache a coluna.",
+  "Escolher a primeira bomba da lista quando há duas possíveis."
+ ],
+ "comecar": "Descreva em uma frase cada tabela e coluna mais consultada, com unidade e apelidos. Separe perguntas reais e meça quantas vezes a coluna certa aparece entre os candidatos.",
+ "desafio": {
+  "pergunta": "A pessoa agora pergunta só pela bomba do poço, mas há duas colunas de energia: leitura acumulada e consumo do dia. O que o assistente faz?",
+  "resposta": "Olha as descrições: o gasto do mês é a soma do consumo diário. Somar a leitura acumulada infla o valor. Se as descrições não distinguirem as duas, pergunta e depois registra a diferença."
  }
 }

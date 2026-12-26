@@ -6,17 +6,107 @@
  "lugar": "Fica dentro de raciocínio porque é a família de técnicas que revisa o resultado, em vez de só planejar antes dele.",
  "patente": 4,
  "motivo": "Ajuda um pouco, mas o modelo revisando a si mesmo falha nos mesmos pontos.",
- "frase": "Reflexão faz o modelo revisar a própria saída e corrigi-la antes de finalizar.",
+ "frase": "Reflexão é o modelo revisar e avaliar o que ele mesmo escreveu, ou está escrevendo, e corrigir antes de entregar.",
  "explicacao": [
-  "Reflexão é o processo em que o modelo revisa, avalia ou reinterpreta a própria saída, parcial ou final, para melhorar qualidade, consistência ou factualidade. A forma mais comum é a retrospectiva, que verifica e corrige uma resposta já produzida, e é isso que a separa do CoT. Há também a prospectiva, que antecipa problemas antes de responder.",
-  "O ciclo básico é gerar uma resposta, gerar uma crítica, refinar a resposta com base na crítica e repetir até convergir ou atingir um limite. Assim o modelo pode corrigir erros sistemáticos pela via iterativa. Mas a autoavaliação tem limites: o modelo tende a se justificar e a repetir os mesmos erros quando não há uma fonte externa."
+  "A revisão achou o bloco esquecido porque as anotações estavam à vista. O ciclo é gerar, criticar, refinar e repetir até não haver mais mudança útil ou até um limite.",
+  "Essa forma, que olha uma resposta já feita, é a retrospectiva, a mais comum, e é o que a separa do chain-of-thought, que raciocina antes de responder. A prospectiva antecipa problemas antes de responder, como perguntar qual bloco antes de escrever.",
+  "O horário errado mostra o limite. O modelo tende a se justificar e a repetir os próprios erros quando nada de fora contradiz. Revisar melhora qualidade e consistência, mas não cria a informação que falta."
  ],
- "exemplo": "O modelo escreve um resumo, lista três afirmações de que não tem certeza e reescreve o resumo sem elas.",
+ "exemplo": {
+  "cena": "As anotações dizem: terça, das 9h às 12h, só o bloco B, limpeza da caixa d'água. O assistente vai escrever o aviso aos moradores.",
+  "passos": [
+   "No primeiro rascunho ele informa o dia e o horário, mas esquece o bloco.",
+   "Pedem que ele compare o rascunho com as anotações e liste o que falta ou não bate. A crítica aponta o bloco B.",
+   "Ele reescreve o aviso com o bloco, revisa outra vez, não acha mais nada e para.",
+   "Só que o técnico tinha adiado o fim para as 14h e ninguém anotou. A revisão aprovou as 12h."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
    27
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "problema": "Um assistente escreve um aviso de falta de água a partir das anotações do síndico. O texto sai bonito, mas não diz qual bloco fica sem água, e é enviado assim.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A volta de revisão do aviso",
+   "nos": [
+    [
+     "n",
+     "dado",
+     "Anotações",
+     "Dia, horário, bloco e motivo, como o síndico registrou."
+    ],
+    [
+     "g",
+     "passo",
+     "Escreve",
+     "O modelo redige ou reescreve o aviso."
+    ],
+    [
+     "c",
+     "passo",
+     "Revisa",
+     "O mesmo modelo compara o rascunho com as anotações."
+    ],
+    [
+     "f",
+     "fim",
+     "Aviso",
+     "O texto que vai aos moradores."
+    ]
+   ],
+   "fileiras": [
+    [
+     "n"
+    ],
+    [
+     "g",
+     "c"
+    ],
+    [
+     "f"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "n",
+     "g",
+     "Terça, das 9h às 12h, bloco B.",
+     "dado"
+    ],
+    [
+     "g",
+     "c",
+     "Entrega o rascunho sem o bloco."
+    ],
+    [
+     "c",
+     "g",
+     "Aponta: falta dizer que é o bloco B."
+    ],
+    [
+     "c",
+     "f",
+     "Sem mais falhas, libera o aviso."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "l-selfr": "faz a crítica e a correção do aviso se repetirem em voltas, com regra para parar"
+ },
+ "erros": [
+  "Perguntar só se está certo, sem dizer contra o que comparar.",
+  "Tomar a segunda versão como conferida: o horário velho passa em qualquer número de revisões."
+ ],
+ "comecar": "Escreva a lista do que a revisão deve checar, como dia, horário e local, e entregue junto a fonte. Meça em casos reais quantos erros a volta extra pega.",
+ "desafio": {
+  "pergunta": "No aviso da água, cada nova revisão só troca palavras, como limpeza por higienização, e nunca se declara pronta. Você continua pedindo revisões?",
+  "resposta": "Não. O ciclo para quando não há mudança útil ou num limite. Fixe um máximo de voltas e mande conferir só fatos, como dia, horário e bloco. Troca de palavra não corrige nada."
  }
 }

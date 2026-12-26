@@ -6,12 +6,60 @@
  "lugar": "É uma família de algoritmos assimétricos, baseada em curvas elípticas.",
  "patente": 2,
  "motivo": "Dá a mesma força do RSA com chaves bem menores. Basta saber que é a escolha para projeto novo.",
- "frase": "Algoritmos assimétricos sobre curvas elípticas, com chaves bem menores que as do RSA.",
+ "padrao": true,
+ "frase": "Criptografia de curvas elípticas é uma família de algoritmos de par de chaves que alcança a força do RSA com chaves muito menores.",
+ "problema": "Sensores de uma fazenda enviam medidas por um rádio lento e assinam cada uma. Com RSA, a assinatura fica bem maior que a própria medida e gasta bateria e tempo de transmissão.",
+ "exemplo": {
+  "cena": "A equipe compara as opções para sensores que mandam 10 mil medidas assinadas por mês, todas com força de cerca de 128 bits.",
+  "passos": [
+   "Com RSA de 3072 bits, cada assinatura tem 384 bytes. São 10.000 vezes 384, ou 3.840.000 bytes por mês.",
+   "Com Ed25519, cada assinatura tem 64 bytes. São 640.000 bytes por mês, seis vezes menos.",
+   "ECDSA na curva P-256 também dá 64 bytes, no formato compacto, e é a saída quando o equipamento só aceita curvas do NIST.",
+   "A equipe escolhe Ed25519 e confirma antes que o sensor e o servidor têm biblioteca que o suporta."
+  ]
+ },
  "explicacao": [
-  "ECC se baseia no logaritmo discreto em curvas elípticas. Resolve o mesmo problema de chave pública que o RSA, com chaves menores: uma de 256 bits tem força aproximada à de uma RSA de 3072 bits.",
-  "Para projetos novos, a recomendação é ECC ou Ed25519, por desempenho e por serem mais fáceis de usar corretamente."
+  "As curvas fazem os mesmos serviços de par de chaves: assinar e combinar uma chave secreta. A segurança vem do logaritmo discreto na curva: conhecido o ponto público, é inviável descobrir o número secreto que o gerou.",
+  "Como não se conhece ataque tão eficiente quanto os que existem contra o RSA, as chaves podem ser menores. Pela tabela do NIST SP 800-57, uma curva de 256 bits equivale a uma RSA de 3072 bits.",
+  "A curva tem de ser uma conhecida, nunca inventada. Para assinar, usam-se Ed25519 ou ECDSA com P-256. Para combinar chaves, X25519 ou ECDH com P-256.",
+  "Nenhuma delas resiste a um computador quântico grande o bastante. O NIST publicou em 2024 um rascunho que prevê proibir RSA e curvas elípticas depois de 2035."
  ],
- "exemplo": "Uma chave ECC de 256 bits protege mais ou menos como uma chave RSA de 3072 bits.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tamanho de cada assinatura, força perto de 128 bits",
+   "unidade": " bytes",
+   "max": 384,
+   "itens": [
+    [
+     "RSA 3072",
+     384
+    ],
+    [
+     "ECDSA P-256",
+     64
+    ],
+    [
+     "Ed25519",
+     64
+    ]
+   ],
+   "nota": "ECDSA no formato compacto. Em formato DER ela fica alguns bytes maior."
+  }
+ ],
+ "partes": {
+  "ed": "o algoritmo de assinatura sobre curva que os sensores adotam, pela assinatura de 64 bytes e pelo uso simples"
+ },
+ "erros": [
+  "Comparar o número de bits de uma curva com o do RSA e achar 256 fraco.",
+  "Criar ou ajustar uma curva própria em vez de usar uma publicada e revisada.",
+  "Trocar RSA por curva achando que isso protege contra computador quântico."
+ ],
+ "comecar": "Em projeto novo, use Ed25519 para assinar e X25519 para combinar chaves, por uma biblioteca mantida. Se uma norma ou um equipamento exigir curvas do NIST, use P-256.",
+ "desafio": {
+  "pergunta": "As medidas vão ser conferidas também depois de 2035, e um fornecedor propõe voltar ao RSA, com 4096 bits, por segurança. A equipe aceita?",
+  "resposta": "Não. RSA e curvas caem diante de um computador quântico grande, e chave maior não resolve. Cada assinatura iria de 64 para 512 bytes. Mantenha Ed25519 agora e planeje a troca por um esquema pós-quântico."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

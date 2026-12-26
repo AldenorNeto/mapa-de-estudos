@@ -8,11 +8,31 @@
  "motivo": "Sem certificado, a chave pública de um site pode ser trocada por uma falsa sem que o visitante perceba.",
  "frase": "Certificado é um documento digital que liga uma chave pública a uma identidade, e a PKI é o sistema que emite e confere esses documentos.",
  "explicacao": [
-  "Uma chave pública sozinha não diz de quem é. Quem recebe a chave precisa saber que ela pertence ao servidor certo. O certificado traz o nome do dono, a chave pública e a assinatura de uma autoridade certificadora (CA).",
-  "A confiança forma uma cadeia. O certificado do site é assinado por uma CA intermediária, e essa por uma CA raiz. O navegador já traz uma lista de raízes em que confia. Se a cadeia fecha nelas e o prazo é válido, o certificado é aceito.",
-  "PKI é o conjunto: as CAs, as regras de emissão e revogação e os sistemas de checagem. O ponto frágil é a revogação: um certificado roubado vale até ela chegar ao cliente, e nem todo cliente checa."
+  "Uma chave pública sozinha não diz de quem é. Quem a recebe precisa saber que ela pertence ao servidor certo. O certificado traz o nome do dono, a chave pública e a assinatura de uma autoridade certificadora (CA).",
+  "A confiança forma uma cadeia. O certificado do site é assinado por uma CA intermediária, e essa por uma CA raiz. O navegador já traz uma lista de raízes em que confia. Se a cadeia fecha nelas, o prazo vale e o nome confere, o certificado é aceito.",
+  "PKI é o conjunto: as CAs, as regras de emissão e revogação e os sistemas de checagem. O ponto frágil é a revogação: com a chave roubada, o certificado vale até a revogação chegar, e nem todo cliente checa."
  ],
- "exemplo": "A loja exemplo.com apresenta um certificado com o nome do site, a chave pública da loja e a assinatura de uma CA que o navegador conhece. Um site falso com certificado de CA desconhecida é recusado.",
+ "exemplo": "A loja exemplo.com apresenta um certificado com o nome do site, a chave pública da loja e a assinatura de uma CA ligada a uma raiz conhecida. Um site falso com certificado de CA desconhecida é recusado.",
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Em que se apoia o certificado da loja",
+   "camadas": [
+    [
+     "Certificado de exemplo.com",
+     "nome e chave pública da loja"
+    ],
+    [
+     "CA intermediária",
+     "assina o certificado da loja"
+    ],
+    [
+     "CA raiz",
+     "assina a intermediária e já está no navegador"
+    ]
+   ]
+  }
+ ],
  "padrao": true,
  "origem": {
   "tipo": "anotacao",

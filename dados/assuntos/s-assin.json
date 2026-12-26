@@ -6,13 +6,67 @@
  "lugar": "Fica dentro de criptografia assimétrica porque usa o par de chaves para uma finalidade própria, a autenticidade, e não o sigilo.",
  "patente": 3,
  "motivo": "Prova origem de código e documentos, com ferramenta pronta.",
- "frase": "Assinatura digital prova quem escreveu e que a mensagem não mudou, usando a chave privada.",
+ "padrao": true,
+ "frase": "Assinatura digital é um código calculado com a chave privada que mostra quem assinou uma mensagem e que ela não mudou depois.",
+ "problema": "Um fabricante publica atualizações para suas câmeras num site. Alguém invade o site e troca o arquivo por outro com um programa espião. As câmeras instalam sem perceber.",
+ "exemplo": {
+  "cena": "O fabricante passa a assinar cada atualização. A chave privada fica num equipamento fechado, fora do site, e a chave pública vai gravada na câmera de fábrica.",
+  "passos": [
+   "O fabricante calcula o hash do arquivo, um resumo curto e de tamanho fixo.",
+   "Ele assina esse resumo com a chave privada e publica no site o arquivo e a assinatura.",
+   "A câmera baixa os dois, calcula o hash do que recebeu e confere a assinatura com a chave pública gravada.",
+   "O invasor troca o arquivo no site, mas não tem a chave privada para assinar a troca.",
+   "A conferência falha, e a câmera recusa a atualização e continua na versão anterior."
+  ]
+ },
  "explicacao": [
-  "A assinatura é feita sobre o hash da mensagem, não sobre o texto inteiro. O remetente calcula o hash, assina esse resumo com a chave privada e envia a mensagem junto com a assinatura. O receptor recalcula o hash e confere a assinatura com a chave pública do remetente.",
-  "Se as duas coisas batem, a mensagem veio de quem tem a chave privada correspondente e não foi alterada no caminho. Assim a assinatura entrega autenticidade e integridade ao mesmo tempo, algo que a cifragem sozinha não garante.",
-  "Assinar o hash é mais eficiente, porque a mensagem inteira não precisa passar pela operação assimétrica. A validade depende de confiar na chave pública, que deve vir de um certificado ou de outro mecanismo de confiança."
+  "Assina-se o resumo, e não o arquivo inteiro, porque a operação com chave privada trabalha sobre uma entrada curta. Como o hash muda quando o arquivo muda, a assinatura cobre o arquivo todo.",
+  "A conferência entrega duas garantias juntas. Integridade: o arquivo é o mesmo que foi assinado. Autenticidade: quem assinou tem a chave privada que faz par com aquela pública. Ela não esconde nada: o arquivo segue legível.",
+  "Tudo depende de a chave pública ser a certa. Na câmera ela veio de fábrica. Entre desconhecidos, costuma vir num certificado. Se a câmera baixasse a chave do mesmo site, o invasor trocaria as duas.",
+  "Os algoritmos comuns são RSA com o esquema PSS, ECDSA e Ed25519. Para conferir à mão, o OpenSSL tem o comando dgst, com -sign para assinar e -verify para verificar com RSA ou ECDSA."
  ],
- "exemplo": "Com OpenSSL, o comando dgst com a opção de assinatura gera a assinatura de um arquivo, e o mesmo comando com verificação confere o resultado com a chave pública.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que a câmera faz antes de instalar",
+   "passos": [
+    [
+     "dado",
+     "Arquivo e assinatura",
+     "baixados do site"
+    ],
+    [
+     "passo",
+     "Calcula o hash",
+     "do arquivo recebido"
+    ],
+    [
+     "decisao",
+     "A assinatura confere?",
+     "com a chave pública de fábrica"
+    ],
+    [
+     "fim",
+     "Instala ou recusa",
+     "se não confere, nada muda"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-nrep": "o que a assinatura permite cobrar de quem assinou, desde que só ele tenha tido acesso à chave privada"
+ },
+ "erros": [
+  "Achar que assinar cifra o conteúdo. Qualquer um continua lendo o arquivo.",
+  "Baixar a chave pública do mesmo lugar que o arquivo e confiar nela.",
+  "Instalar mesmo quando a conferência falha, registrando só um aviso.",
+  "Deixar a chave privada de assinatura no servidor que publica os arquivos."
+ ],
+ "comecar": "Escolha o que precisa de origem garantida, como um pacote ou uma atualização. Assine com uma ferramenta pronta, guarde a chave privada fora do servidor de publicação e faça o destino recusar o que não conferir.",
+ "desafio": {
+  "pergunta": "O fabricante quer guardar a chave privada no próprio site, para assinar automaticamente a cada envio de arquivo. O que o invasor do site passa a conseguir?",
+  "resposta": "Ele passa a assinar o arquivo espião, ou manda o site assinar, e a câmera aceita. A chave precisa ficar fora do site, num HSM ou serviço de assinatura que só a etapa de publicação autorizada acione."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

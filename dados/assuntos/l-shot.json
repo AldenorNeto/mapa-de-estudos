@@ -6,17 +6,27 @@
  "lugar": "É a forma de pedir chain-of-thought sem dar exemplos.",
  "patente": 3,
  "motivo": "É o famoso \"pense passo a passo\". Nos modelos que já raciocinam por conta própria, o pedido ajuda pouco.",
- "frase": "Pedir o raciocínio passo a passo sem mostrar nenhum exemplo.",
+ "frase": "Zero-shot CoT é pedir ao modelo que raciocine passo a passo sem mostrar nenhum exemplo resolvido, só com uma instrução.",
  "explicacao": [
-  "Zero-shot CoT é a capacidade de produzir cadeias de raciocínio sem nenhum exemplo, só com instruções como pense passo a passo. O desempenho costuma ser inferior ao few-shot, mas cresce com a escala do modelo.",
-  "O instruction tuning consolida a habilidade no próprio modelo, de modo que a instrução simples passa a bastar."
+  "A instrução típica é curta, como pense passo a passo. O modelo passa a escrever as etapas antes da resposta, mesmo sem ter visto um modelo de solução no prompt.",
+  "Sem exemplo, não há formato para imitar. Por isso o resultado costuma ficar abaixo do few-shot, que mostra problemas resolvidos. A diferença tende a diminuir em modelos maiores.",
+  "Muitos modelos passaram por instruction tuning, um treino para seguir instruções, e neles a frase simples já basta. Nos que raciocinam por conta própria, o pedido ajuda pouco."
  ],
- "exemplo": "Acrescentar a frase pense passo a passo ao fim de um problema de matemática.",
+ "exemplo": "Há 3 fileiras de 8 cadeiras e 5 estão quebradas. Com pense passo a passo no fim, o modelo escreve: 3 vezes 8 são 24; 24 menos 5 são 19 cadeiras boas.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    27
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "erros": [
+  "Achar que a frase garante acerto. Ela só pede as etapas, e uma delas pode estar errada.",
+  "Acrescentar a frase em todo pedido, inclusive em perguntas de um passo só, e pagar por texto a mais."
+ ],
+ "desafio": {
+  "pergunta": "A conta das cadeiras agora vai para um modelo que já raciocina sozinho. Vale manter o pense passo a passo?",
+  "resposta": "Não por hábito. Compare as respostas com e sem a frase em alguns problemas parecidos. Se o acerto for igual, tire: o ganho esperado nesse tipo de modelo é pequeno."
  }
 }

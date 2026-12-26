@@ -6,13 +6,104 @@
  "lugar": "Fica dentro de criptografia porque é uma das duas formas básicas de cifrar, e sua fraqueza, a distribuição de chaves, é o motivo de existir a assimétrica.",
  "patente": 4,
  "motivo": "É a que protege os dados na prática, sempre por biblioteca pronta.",
- "frase": "Criptografia simétrica usa a mesma chave para cifrar e decifrar, sendo rápida para grandes volumes.",
+ "padrao": true,
+ "frase": "Criptografia simétrica usa a mesma chave para cifrar e decifrar, e por ser rápida é a que protege grandes volumes de dados.",
+ "problema": "Uma loja envia toda noite o backup do banco de pedidos para a nuvem, sem cifrar. Alguém descobre a senha do armazenamento, baixa o arquivo e lê nome e endereço de cada cliente.",
+ "exemplo": {
+  "cena": "A loja passa a cifrar o backup com AES-256-GCM antes de enviar. A chave de 256 bits fica num cofre de chaves, separado do armazenamento.",
+  "passos": [
+   "O programa de backup pede a chave ao cofre, com um acesso que só ele tem.",
+   "Ele sorteia um nonce de 96 bits, um valor que não pode se repetir com essa chave, e cifra o arquivo.",
+   "Vão para a nuvem o arquivo cifrado, o nonce e a etiqueta de autenticação, que denuncia qualquer alteração.",
+   "Um intruso baixa o arquivo, mas sem a chave vê apenas bytes embaralhados.",
+   "Na restauração, o programa pega a chave no cofre. Se alguém mudou um único byte, o GCM recusa o arquivo inteiro."
+  ]
+ },
  "explicacao": [
-  "Na criptografia simétrica, emissor e receptor compartilham uma única chave secreta. Os algoritmos trabalham em blocos fixos, como o AES, ou em fluxo contínuo, como o ChaCha20, e costumam ser muito mais rápidos que a criptografia assimétrica.",
-  "O modo de operação define como os blocos são encadeados. O ECB é inseguro porque blocos iguais geram saídas iguais; o CBC e o CTR são muito usados, e o GCM acrescenta autenticação, verificando que o conteúdo não foi alterado. DES e 3DES são antigos, e hoje o AES é o padrão.",
-  "O grande desafio é a distribuição segura da chave, pois quem cifra e quem decifra precisa receber a mesma chave por um canal confiável. Por isso a simétrica costuma ser combinada com a assimétrica nos esquemas híbridos."
+  "Há uma só chave secreta, e quem a tem cifra e decifra. Por isso o que protege o backup não é o algoritmo, que é público, e sim onde a chave fica e quem consegue lê-la.",
+  "O algoritmo comum é o AES, que cifra blocos de 128 bits com chave de 128, 192 ou 256 bits. A alternativa é o ChaCha20, uma cifra de fluxo com chave de 256 bits. DES e 3DES são antigos e não servem para uso novo.",
+  "O modo de operação diz como a cifra trata um arquivo maior que um bloco. ECB deixa padrões à vista. CBC e CTR escondem, mas não percebem alteração. GCM e ChaCha20-Poly1305 cifram e autenticam, e são a escolha para projeto novo.",
+  "A dificuldade que sobra é entregar a chave a quem precisa decifrar. Entre um programa e o seu cofre isso é simples. Entre desconhecidos, usa-se a assimétrica para combinar ou proteger a chave, no chamado esquema híbrido."
  ],
- "exemplo": "Um arquivo é cifrado com AES-GCM usando uma chave que só o dono e o destinatário conhecem.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde estão a chave e o backup",
+   "nos": [
+    [
+     "cofre",
+     "dado",
+     "Cofre de chaves",
+     "Guarda a chave de 256 bits e controla quem pode lê-la."
+    ],
+    [
+     "prog",
+     "passo",
+     "Programa de backup",
+     "Cifra antes de enviar e decifra na restauração."
+    ],
+    [
+     "nuvem",
+     "dado",
+     "Nuvem",
+     "Guarda o arquivo cifrado, o nonce e a etiqueta. Nunca a chave."
+    ],
+    [
+     "intruso",
+     "pessoa",
+     "Intruso",
+     "Descobriu a senha do armazenamento, mas não tem acesso ao cofre."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cofre"
+    ],
+    [
+     "prog"
+    ],
+    [
+     "nuvem"
+    ],
+    [
+     "intruso"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cofre",
+     "prog",
+     "Entrega a chave só ao programa de backup.",
+     "dado"
+    ],
+    [
+     "prog",
+     "nuvem",
+     "Envia o arquivo cifrado, o nonce e a etiqueta."
+    ],
+    [
+     "nuvem",
+     "intruso",
+     "Ele copia o arquivo, mas sem a chave só vê bytes embaralhados."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-nonce": "o valor único de cada cifragem, que impede a mesma chave de repetir saídas entre um backup e outro",
+  "s-bloco": "as duas formas de a chave percorrer o arquivo, em blocos como o AES ou em fluxo como o ChaCha20"
+ },
+ "erros": [
+  "Guardar a chave junto do arquivo cifrado, o que entrega os dois a quem invadir.",
+  "Cifrar sem autenticar e aceitar como válido um arquivo que alguém alterou.",
+  "Escrever a própria cifra ou o próprio modo, em vez de usar uma biblioteca mantida.",
+  "Usar uma senha digitada como chave, sem passar por uma função própria para derivar chaves."
+ ],
+ "comecar": "Use a cifra autenticada de uma biblioteca conhecida, AES-GCM ou ChaCha20-Poly1305. Antes de escrever código, decida onde a chave fica, quem a lê e como ela será trocada.",
+ "desafio": {
+  "pergunta": "Para não perder a chave, alguém da loja propõe salvá-la num arquivo na mesma pasta da nuvem onde ficam os backups. O que muda?",
+  "resposta": "A cifra deixa de proteger contra o intruso: quem copia a pasta leva o backup e a chave. A cópia de segurança da chave deve ficar em outro lugar, com acesso próprio, como um segundo cofre."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

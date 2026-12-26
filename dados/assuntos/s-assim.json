@@ -6,13 +6,67 @@
  "lugar": "É um dos dois grandes tipos de criptografia, o que usa um par de chaves.",
  "patente": 4,
  "motivo": "Sustenta HTTPS e assinaturas. Basta entender o papel das chaves.",
- "frase": "Criptografia assimétrica usa um par de chaves, uma pública e uma privada, sem compartilhar segredo.",
+ "padrao": true,
+ "frase": "Criptografia assimétrica usa um par de chaves ligadas, uma pública que se divulga e uma privada que só o dono guarda.",
+ "problema": "Um laboratório precisa enviar exames a uma clínica nova. Cifrar com uma senha exige mandar a senha antes, e quem intercepta a mensagem com a senha abre todos os exames.",
+ "exemplo": {
+  "cena": "Laboratório e clínica geram cada um o seu par de chaves e trocam apenas as públicas, conferidas por certificado.",
+  "passos": [
+   "O laboratório assina o exame com a própria chave privada.",
+   "Ele sorteia uma chave simétrica, cifra o exame com ela e protege essa chave com a pública da clínica.",
+   "Quem intercepta o envio vê dados cifrados e não tem a privada da clínica.",
+   "A clínica usa a própria privada para recuperar a chave e abrir o exame.",
+   "Depois confere a assinatura com a pública do laboratório e sabe de quem veio e que nada mudou."
+  ]
+ },
  "explicacao": [
-  "Cada pessoa tem duas chaves matematicamente relacionadas. A chave pública pode ser distribuída livremente e serve para cifrar mensagens ou verificar assinaturas. A chave privada fica somente com o dono e serve para decifrar ou assinar.",
-  "Com isso, o problema de distribuir a chave simétrica deixa de existir: basta publicar a chave pública. Um remetente cifra com a pública do destinatário, e o destinatário decifra com a própria privada. Nas assinaturas, o processo se inverte.",
-  "A contrapartida é o custo computacional: operações assimétricas são bem mais pesadas, por isso são usadas para trocar chaves e assinar, e não para cifrar grandes volumes de dados diretamente."
+  "O par de chaves é ligado por matemática, mas a pública não permite calcular a privada em tempo viável. Por isso ela pode ser divulgada, e nenhum segredo precisa viajar antes da conversa.",
+  "Há dois usos opostos. Para esconder, cifra-se com a pública de quem vai ler. Para provar autoria, assina-se com a privada de quem escreve. Para combinar uma chave ao vivo, existe o Diffie-Hellman.",
+  "Ela é muito mais lenta que a simétrica e cifra pouco de cada vez. Por isso protege uma chave curta, e a simétrica cifra o exame. Essa combinação é o esquema híbrido.",
+  "Sobra uma pergunta: a chave pública é mesmo da clínica? Se um impostor entregar a dele, o laboratório cifra para o impostor. O certificado responde, ligando a chave ao nome por uma autoridade em que os dois confiam."
  ],
- "exemplo": "Bob cifra uma mensagem com a chave pública de Alice, e somente a chave privada dela consegue abrir o conteúdo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual chave o laboratório e a clínica usam",
+   "colunas": [
+    [
+     "Esconder o exame",
+     [
+      "O laboratório cifra com a pública da clínica",
+      "A clínica abre com a própria privada",
+      "Só a clínica consegue ler"
+     ]
+    ],
+    [
+     "Provar quem enviou",
+     [
+      "O laboratório assina com a própria privada",
+      "A clínica confere com a pública dele",
+      "Qualquer um com a pública pode conferir"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-conf": "o uso que esconde o exame: cifra-se com a pública da clínica para só ela abrir",
+  "s-assin": "o uso que prova que o exame saiu do laboratório e chegou sem alteração",
+  "s-dh": "a troca que cria uma chave comum ao vivo, usada quando os dois lados estão conectados",
+  "rsa": "um dos algoritmos mais antigos, que um parceiro com sistema legado ainda pode exigir",
+  "s-curvas": "a família de chaves curtas, escolha para o par de chaves de um sistema novo",
+  "s-pki": "a resposta para saber se a chave pública recebida é mesmo da clínica"
+ },
+ "erros": [
+  "Dizer que se cifra com a chave privada para esconder. Para sigilo, usa-se a pública do destinatário.",
+  "Confiar numa chave pública só porque chegou por e-mail.",
+  "Mandar a chave privada ao parceiro para ele testar."
+ ],
+ "comecar": "Não monte o esquema na mão. Use um protocolo ou ferramenta pronta, como TLS, e cuide de duas coisas: onde fica a sua chave privada e como você confere a pública do outro.",
+ "desafio": {
+  "pergunta": "A clínica envia sua chave pública num e-mail comum, e o laboratório quer usá-la já. Qual o risco e o que fazer?",
+  "resposta": "Alguém pode ter trocado a chave no caminho, e o exame seria cifrado para o impostor. Confira a chave por certificado ou compare a impressão digital dela por outro canal, como um telefonema a um número já conhecido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

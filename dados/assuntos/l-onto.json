@@ -8,7 +8,7 @@
  "motivo": "Mostra por que o nome da coluna não basta quando o usuário fala de outro jeito, e quando uma ligação de significado evita juntar tabelas sem relação.",
  "frase": "Ontologia no schema linking é usar um mapa dos conceitos do negócio e suas relações para ligar cada termo da pergunta às colunas certas do banco.",
  "explicacao": [
-  "Uma busca só pelo nome da coluna falha quando o usuário fala de outro jeito. Ele pergunta pela “Linha 4”, mas a coluna se chama id_setor. Esse mapa costuma virar um grafo de conhecimento. O grafo registra que a Linha 4 agrupa certas máquinas, e assim a busca traz só as colunas desses equipamentos.",
+  "Uma busca só pelo nome da coluna falha quando o usuário fala de outro jeito. Ele pergunta pela “Linha 4”, mas a coluna se chama id_setor. Um mapa do negócio resolve isso e costuma virar um grafo de conhecimento. O grafo registra que a Linha 4 agrupa certas máquinas, e assim a busca traz só as colunas desses equipamentos.",
   "O mapa também evita juntar tabelas que não têm relação lógica. O custo é manter o grafo atualizado: se uma máquina troca de linha, a ligação fica errada até alguém corrigir. Por isso vale guardar metadados ricos, como unidade e localização, e não só o nome da coluna."
  ],
  "exemplo": "Pergunta: “Qual a pressão média da Linha 4 no turno da noite?” O grafo indica que a Linha 4 tem as máquinas M01 e M02. A busca então filtra a coluna de pressão só desses equipamentos. Nomes e valores inventados para o exemplo.",
@@ -23,5 +23,86 @@
    43
   ],
   "exemploDaIA": true
- }
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como a Linha 4 chega às colunas certas",
+   "nos": [
+    [
+     "q",
+     "pessoa",
+     "Pergunta",
+     "Pressão média da Linha 4 no turno da noite."
+    ],
+    [
+     "l",
+     "dado",
+     "Linha 4",
+     "O nome que a pessoa usa; no mapa, um agrupamento de máquinas."
+    ],
+    [
+     "a",
+     "dado",
+     "M01",
+     "Máquina que o mapa coloca na Linha 4."
+    ],
+    [
+     "b",
+     "dado",
+     "M02",
+     "Outra máquina da Linha 4."
+    ],
+    [
+     "p",
+     "passo",
+     "Busca",
+     "Filtra a coluna de pressão pelas máquinas do mapa."
+    ]
+   ],
+   "fileiras": [
+    [
+     "q"
+    ],
+    [
+     "l"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "p"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "q",
+     "l",
+     "Cita a Linha 4."
+    ],
+    [
+     "l",
+     "a",
+     "Agrupa a máquina M01."
+    ],
+    [
+     "l",
+     "b",
+     "Agrupa a máquina M02."
+    ],
+    [
+     "a",
+     "p",
+     "Pede a pressão da M01."
+    ],
+    [
+     "b",
+     "p",
+     "Pede a pressão da M02."
+    ]
+   ],
+   "nota": "Nomes inventados para o exemplo."
+  }
+ ]
 }

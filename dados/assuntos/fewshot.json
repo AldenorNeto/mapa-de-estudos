@@ -6,17 +6,27 @@
  "lugar": "É a forma de pedir chain-of-thought dando exemplos.",
  "patente": 3,
  "motivo": "Exemplos ajudam a fixar formato, técnica rápida de aprender.",
- "frase": "Mostrar no prompt exemplos resolvidos passo a passo.",
+ "frase": "Few-shot CoT é colocar no prompt alguns problemas já resolvidos passo a passo, para o modelo seguir o mesmo caminho no próximo.",
  "explicacao": [
-  "Few-shot CoT inclui exemplos corretos de raciocínio no prompt, e o modelo imita o padrão. Dá mais controle sobre granularidade, estilo e decomposição das etapas, e tende a deixar o raciocínio mais consistente.",
-  "O custo é o tamanho do prompt, que cresce com cada exemplo."
+  "O modelo imita o que vê. Se cada exemplo separa as etapas do mesmo jeito, a resposta nova tende a sair com essas etapas, nessa ordem.",
+  "Isso dá mais controle que só pedir passo a passo: você escolhe o tamanho de cada etapa, o estilo e como o problema é dividido. O raciocínio tende a ficar mais consistente.",
+  "O preço é o prompt, que cresce com cada exemplo e é pago em toda chamada."
  ],
- "exemplo": "Um prompt com dois problemas resolvidos, cada um com os passos escritos, ensina o modelo a seguir o mesmo formato no terceiro problema.",
+ "exemplo": "Frete: 2 reais por kg mais taxa de 5. O prompt traz 3 kg (6, mais 5, são 11) e 4 kg (8, mais 5, são 13). Para 7 kg, o modelo escreve: 14, mais 5, são 19.",
  "origem": {
   "tipo": "separado",
   "issues": [
    27
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "erros": [
+  "Deixar uma conta errada num exemplo: o modelo pode copiar o erro junto com o formato.",
+  "Usar só exemplos fáceis e esperar que o modelo adivinhe a etapa de um caso diferente."
+ ],
+ "desafio": {
+  "pergunta": "No frete, o pedido de 7 kg agora é expresso, com 8 reais a mais, e nenhum exemplo mostra isso. O que muda no prompt?",
+  "resposta": "Acrescente a regra e um exemplo expresso resolvido, com a etapa do adicional. Para 7 kg, o esperado é 14 mais 5 mais 8, ou 27 reais."
  }
 }

@@ -6,13 +6,22 @@
  "lugar": "É um dos usos do par de chaves: cifrar com a pública para só a privada abrir.",
  "patente": 3,
  "motivo": "Só o dono da chave privada lê o que foi cifrado. A biblioteca cifra, e a você cabe guardar essa chave.",
- "frase": "Cifrar com a chave pública do destinatário, para só ele conseguir ler.",
+ "padrao": true,
+ "frase": "Cifrar com a chave pública do destinatário faz com que só o dono da chave privada correspondente consiga ler.",
+ "exemplo": "Um canal de denúncias cifra cada relato no navegador para o comitê de ética. O servidor guarda só o texto cifrado: quem copiar o banco não lê nada sem a chave privada do comitê.",
  "explicacao": [
-  "Confidencialidade significa que o conteúdo fica protegido contra leitura por quem não tem a chave. Na criptografia assimétrica, isso se obtém cifrando com a chave pública do destinatário, já que só a chave privada correspondente consegue decifrar.",
-  "A propriedade vale apenas para quem tem a chave privada. Quem tem somente a pública consegue cifrar para o dono, mas não consegue ler mensagens que o dono enviou. Isso separa claramente quem escreve de quem lê.",
-  "Na prática, a confidencialidade depende de proteger a chave privada, porque, se ela vazar, todo o conteúdo cifrado com a chave pública fica exposto. Por isso o recomendado é guardá-la em HSM, TPM ou cofre de chaves."
+  "Qualquer pessoa pode ter a chave pública e cifrar. Decifrar exige a privada. Quem cifrou nem consegue reabrir a própria mensagem com a pública.",
+  "Isso não diz quem escreveu, porque qualquer um pode usar a chave pública. A autoria exige assinatura.",
+  "O RSA cifra só entradas curtas. Na prática, cifra-se o conteúdo com uma chave simétrica nova e protege-se essa chave para o destinatário."
  ],
- "exemplo": "Bob envia a Alice uma mensagem cifrada com a chave pública dela, e apenas Alice consegue lê-la.",
+ "erros": [
+  "Deixar a chave privada no mesmo servidor que guarda os relatos.",
+  "Receber a chave pública sem conferir a origem, o que permite a um impostor entregar a dele."
+ ],
+ "desafio": {
+  "pergunta": "O comitê quer guardar a chave privada no banco, ao lado dos relatos, para abrir de qualquer computador. Aceita?",
+  "resposta": "Não. Quem copiar o banco leva a chave junto. Ela deve ficar num cofre de chaves ou HSM, com acesso restrito ao comitê e uma cópia de recuperação protegida."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

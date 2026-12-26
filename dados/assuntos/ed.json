@@ -6,12 +6,21 @@
  "lugar": "É um algoritmo de assinatura que usa curva elíptica.",
  "patente": 2,
  "motivo": "É boa escolha para chave SSH, e saber isso já basta.",
- "frase": "Assinatura moderna sobre curva elíptica, pequena e rápida.",
+ "padrao": true,
+ "frase": "Ed25519 é um algoritmo de assinatura digital sobre curva elíptica, com chaves e assinaturas pequenas e cálculo rápido.",
+ "exemplo": "Para criar uma chave SSH: ssh-keygen -t ed25519. Cada assinatura tem 64 bytes, contra 384 bytes de uma RSA de 3072 bits, de força parecida: 6 vezes mais.",
  "explicacao": [
-  "O Ed25519 é uma assinatura moderna sobre a curva Curve25519. A chave pública tem 32 bytes e a assinatura tem 64 bytes.",
-  "É recomendado para projetos novos, por desempenho e por ser mais fácil de usar corretamente. Serve para assinar, não para cifrar."
+  "Ele usa a curva Edwards25519, parente da Curve25519. A chave pública tem 32 bytes, a assinatura tem 64 bytes e a força fica em torno de 128 bits. Está descrito na RFC 8032 e no padrão americano FIPS 186-5.",
+  "A assinatura não depende de um número sorteado na hora, o que elimina uma falha conhecida do ECDSA com gerador aleatório ruim. Serve para assinar, não para cifrar. Também não resiste a um futuro computador quântico capaz."
  ],
- "exemplo": "Uma assinatura Ed25519 ocupa 64 bytes, enquanto uma assinatura RSA de força equivalente costuma ser bem maior.",
+ "erros": [
+  "Copiar o arquivo da chave privada para o servidor. Lá vai só a chave pública.",
+  "Deixar a chave privada sem senha num notebook que sai do escritório."
+ ],
+ "desafio": {
+  "pergunta": "Um equipamento antigo recusa a chave Ed25519 e só aceita RSA. O que você faz?",
+  "resposta": "Crie uma chave RSA de 3072 bits só para ele e mantenha Ed25519 no restante. Verifique também se uma atualização do equipamento traz suporte, para aposentar a RSA."
+ },
  "origem": {
   "tipo": "separado",
   "issues": [

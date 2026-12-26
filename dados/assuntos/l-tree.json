@@ -5,18 +5,115 @@
  "ordem": 3,
  "lugar": "Fica sob chain-of-thought porque é uma extensão dele, em que a linha de passos vira uma estrutura de busca.",
  "patente": 3,
- "motivo": "É caro e mais comum em pesquisa.",
- "frase": "CoT estruturado organiza o raciocínio em árvore ou grafo, com ramos e poda.",
+ "motivo": "Abrir, comparar e podar ramos de raciocínio custa várias gerações por problema, e isso é mais comum em pesquisa que no uso diário.",
+ "frase": "CoT estruturado é fazer o raciocínio se abrir em vários caminhos, em árvore ou grafo, avaliar cada um e cortar os piores.",
  "explicacao": [
-  "No CoT estruturado, o raciocínio deixa de ser uma linha e vira uma árvore: o modelo gera vários caminhos, avalia cada um e poda os piores. Tree-of-Thought faz isso com busca e poda heurística. Graph-of-Thought vai além, porque permite reutilizar nós intermediários, em vez de seguir ramos isolados.",
-  "Também existe o CoT hierárquico, que separa o raciocínio de alto nível, com metas e planos, do raciocínio de baixo nível, com detalhes operacionais. A vantagem é explorar mais alternativas em problemas complexos. A desvantagem é o custo, que cresce com o número de ramos, e a necessidade de um critério de poda confiável."
+  "No chain-of-thought comum, os passos formam uma linha só. Aqui o modelo propõe caminhos, dá uma nota a cada um, poda os fracos e continua pelos que restaram. Tree-of-Thought é o nome dessa busca em árvore.",
+  "Graph-of-Thought usa um grafo: um resultado intermediário pode ser reaproveitado ou juntado a outro, em vez de cada ramo seguir isolado.",
+  "Há também o CoT hierárquico, que separa metas e planos dos detalhes de execução.",
+  "Explorar alternativas ajuda em problemas complexos, mas o custo cresce com os ramos, e a poda só presta se o critério for confiável."
  ],
- "exemplo": "Para um plano de projeto, o modelo gera três abordagens, avalia o prazo de cada uma e descarta as duas com maior risco.",
+ "exemplo": "Para trocar um sistema de estoque, o modelo propõe três planos. Poda a troca num fim de semana e a operação em dobro, pelo risco, e detalha a troca por módulos.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    27
   ],
   "exemploDaIA": true
+ },
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A árvore do plano de troca do estoque",
+   "nos": [
+    [
+     "p",
+     "pessoa",
+     "Pedido",
+     "Trocar o sistema de estoque sem parar as vendas."
+    ],
+    [
+     "a",
+     "passo",
+     "De uma vez",
+     "Trocar tudo num fim de semana. Podado: se falhar, não há vendas."
+    ],
+    [
+     "b",
+     "passo",
+     "Por módulo",
+     "Trocar uma parte por vez. Foi o ramo que sobrou."
+    ],
+    [
+     "c",
+     "passo",
+     "Em dobro",
+     "Manter os dois sistemas inteiros. Podado: risco de estoques diferentes."
+    ],
+    [
+     "e",
+     "dado",
+     "Entrada",
+     "Primeiro módulo: registrar o que chega."
+    ],
+    [
+     "s",
+     "dado",
+     "Saída",
+     "Segundo módulo: registrar o que é vendido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "p"
+    ],
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "e",
+     null,
+     "s"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "p",
+     "a",
+     "Abre o primeiro caminho."
+    ],
+    [
+     "p",
+     "b",
+     "Abre o segundo caminho."
+    ],
+    [
+     "p",
+     "c",
+     "Abre o terceiro caminho."
+    ],
+    [
+     "b",
+     "e",
+     "Detalha o primeiro módulo."
+    ],
+    [
+     "b",
+     "s",
+     "Detalha o segundo módulo."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Podar com uma nota que o próprio modelo chuta, sem critério claro, e cortar o melhor caminho.",
+  "Abrir ramos num problema de um passo só, pagando várias gerações sem ganho."
+ ],
+ "desafio": {
+  "pergunta": "No plano do estoque, a equipe descobre que os módulos não funcionam separados. O que fazer com a árvore?",
+  "resposta": "Voltar aos ramos podados e avaliar de novo com essa restrição. A operação em dobro pode valer o cuidado de conferir os dois estoques. O ramo por módulo sai."
  }
 }
