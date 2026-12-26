@@ -1,0 +1,53 @@
+{
+ "id": "dep-quem",
+ "nome": "Quem usa este dado",
+ "pai": "dep",
+ "ordem": 1,
+ "lugar": "Fica em Mudar sem quebrar quem depende porque é o primeiro levantamento: sem saber quem usa, não há quem avisar nem o que comparar.",
+ "patente": 8,
+ "motivo": "Quando o sentido de um campo muda e um leitor fica esquecido, costuma não haver erro: a planilha ou o relatório passa a mostrar outro número.",
+ "frase": "Saber quem usa um dado é levantar tudo o que lê um campo, uma tabela, um arquivo ou uma tela antes de mudar.",
+ "explicacao": [
+  "A busca só alcança o código que está no repositório. Planilha ligada ao banco, relatório, rotina agendada em outra máquina e arquivo enviado para fora ficam de fora.",
+  "Junte rastros: registros de acesso, contas que consultam a tabela, agendas de tarefas e envios. E pergunte às áreas o que fazem com o número.",
+  "O período observado precisa cobrir o uso mais raro. Trinta dias pegam o fechamento do mês e perdem o do ano. Se o registro não vai tão longe, diga isso a quem decide.",
+  "Depois avise cada dono com data e um exemplo do antes e depois, e peça resposta."
+ ],
+ "exemplo": "Uma transportadora quer contar o campo prazo em dias úteis, e não corridos. A busca no repositório acha 2 usos. Os acessos ao banco mostram mais 3: planilha da contabilidade, fechamento mensal e arquivo enviado a um cliente.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde aparece cada uso do prazo",
+   "colunas": [
+    [
+     "Busca no repositório",
+     [
+      "tela de rastreio",
+      "aviso ao destinatário"
+     ]
+    ],
+    [
+     "Só nos rastros",
+     [
+      "planilha da contabilidade",
+      "fechamento mensal",
+      "arquivo enviado a um cliente"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Concluir que ninguém usa porque a busca no código não achou.",
+  "Avisar num canal geral e não confirmar com cada dono."
+ ],
+ "desafio": {
+  "pergunta": "Na transportadora, o registro de acessos guarda 45 dias, e há um balanço anual em janeiro. A lista de 5 usos está completa?",
+  "resposta": "Não dá para afirmar. Pergunte a quem faz o balanço de onde tira o número. Sem resposta, crie um campo novo e mantenha o antigo até passar janeiro."
+ }
+}

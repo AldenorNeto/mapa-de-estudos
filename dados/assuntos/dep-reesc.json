@@ -1,0 +1,49 @@
+{
+ "id": "dep-reesc",
+ "nome": "Reescrever ou manter",
+ "pai": "dep",
+ "ordem": 4,
+ "lugar": "Fica em Mudar sem quebrar quem depende porque reescrever troca de uma vez tudo aquilo de que os usuários já dependem.",
+ "patente": 7,
+ "motivo": "Um agente gera o sistema novo em dias, e a parte cara, que é redescobrir regras e conviver com os dois, fica fora da conta.",
+ "frase": "Reescrever ou manter é decidir se um código em uso será refeito do zero, trocado por partes ou apenas ajustado.",
+ "explicacao": [
+  "Os 3 dias pagam só o código. O antigo guarda regras que ninguém escreveu, como o prazo maior para quem mora longe. É preciso redescobrir cada uma e cuidar de dois sistemas na troca.",
+  "Na conta inventada, são 15 dias redescobrindo e 10 convivendo: 28 dias com o código. Se cada ajuste cair para 1 dia, isso se paga em 28 ajustes, mais de dois anos.",
+  "Reescrever se justifica quando a base não tem mais suporte, quando o negócio precisa do que não cabe nela ou quando cada mudança quebra outra coisa. Feio e estável não é motivo.",
+  "No meio existe a troca por partes: refazer só o que dói, comparar e seguir ou parar."
+ ],
+ "exemplo": "Numa biblioteca, o sistema de empréstimos é feio e estável. Cada ajuste leva 2 dias, e são 12 por ano: 24 dias. O agente promete um novo em 3 dias.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O primeiro ano na biblioteca",
+   "unidade": " dias",
+   "max": 40,
+   "itens": [
+    [
+     "Manter",
+     24
+    ],
+    [
+     "Reescrever",
+     40
+    ]
+   ],
+   "nota": "Números inventados. Manter: 12 x 2 = 24. Reescrever: 3 + 15 + 10 + 12 x 1 = 40."
+  }
+ ],
+ "erros": [
+  "Comparar o tempo de gerar o código novo com o de manter o antigo.",
+  "Começar sem critério para desistir no meio."
+ ],
+ "desafio": {
+  "pergunta": "Na biblioteca, a linguagem do sistema perde o suporte no ano que vem. A conta dos ajustes ainda decide?",
+  "resposta": "Não sozinha. Há um risco que manter não resolve. Veja se atualizar a versão basta. Se não, troque por partes, começando pela mais exposta."
+ }
+}

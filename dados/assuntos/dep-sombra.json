@@ -1,0 +1,97 @@
+{
+ "id": "dep-sombra",
+ "nome": "Rodar em sombra e comparar",
+ "pai": "dep",
+ "ordem": 3,
+ "lugar": "Fica em Mudar sem quebrar quem depende porque é a prova de que o novo entrega o mesmo resultado antes de alguém depender dele.",
+ "patente": 8,
+ "motivo": "Quando um agente refaz um cálculo em minutos, comparar as saídas com dados reais é o que mostra a regra que se perdeu no caminho.",
+ "frase": "Rodar em sombra é fazer o novo calcular junto com o antigo, sem valer, e explicar cada diferença entre os dois.",
+ "explicacao": [
+  "Só o antigo vale. O novo grava o resultado à parte, e cada diferença recebe uma causa: erro novo, erro antigo corrigido ou regra que ninguém escreveu. Quem responde pelo negócio decide qual vale.",
+  "O novo não pode agir no mundo. Se ele também cobra, envia e-mail ou grava na tabela oficial, o efeito acontece duas vezes.",
+  "Meses fechados dão volume rápido, se os dados da época ainda existem. Na troca de uma biblioteca é igual: guarde a saída antes e compare depois.",
+  "Pare quando não sobrar diferença sem causa, num período que passe pelos casos raros."
+ ],
+ "exemplo": "Um mercado troca o cálculo de pontos de fidelidade. O novo refaz março, já fechado, e difere do antigo em 37 de 1.000 clientes: 30 por arredondamento, 6 por devoluções e 1 sem explicação.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Dois cálculos, só um vale",
+   "nos": [
+    [
+     "compras",
+     "dado",
+     "Compras",
+     "As mesmas compras alimentam os dois cálculos."
+    ],
+    [
+     "antigo",
+     "passo",
+     "Antigo",
+     "Calcula os pontos que o cliente recebe."
+    ],
+    [
+     "novo",
+     "passo",
+     "Novo",
+     "Calcula em sombra e só registra."
+    ],
+    [
+     "compara",
+     "decisao",
+     "Comparar",
+     "Separa os clientes com resultado diferente."
+    ]
+   ],
+   "fileiras": [
+    [
+     "compras"
+    ],
+    [
+     "antigo",
+     "novo"
+    ],
+    [
+     "compara"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "compras",
+     "antigo",
+     "Compras de março."
+    ],
+    [
+     "compras",
+     "novo",
+     "As mesmas compras de março.",
+     "dado"
+    ],
+    [
+     "antigo",
+     "compara",
+     "Pontos que valem."
+    ],
+    [
+     "novo",
+     "compara",
+     "Pontos só para conferir."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aceitar porque quase tudo bate, sem olhar o que não bate.",
+  "Deixar a sombra enviar avisos ou gravar onde o antigo grava."
+ ],
+ "desafio": {
+  "pergunta": "No mercado, 36 diferenças foram explicadas e aceitas. Sobra 1 cliente em 1.000. Você vira o cálculo?",
+  "resposta": "Não. Um caso sem causa pode atingir muita gente em outro mês. Ache a causa, decida qual resultado está certo e compare de novo."
+ }
+}

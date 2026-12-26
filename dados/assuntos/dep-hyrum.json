@@ -1,0 +1,63 @@
+{
+ "id": "dep-hyrum",
+ "nome": "Comportamento que virou contrato",
+ "pai": "dep",
+ "ordem": 2,
+ "lugar": "Fica em Mudar sem quebrar quem depende porque mostra uma dependência que nenhum documento lista: a do jeito como o sistema se comporta.",
+ "patente": 7,
+ "motivo": "Quem corrige um defeito antigo ou muda uma ordem sem promessa pode parar uma rotina que ninguém sabia que dependia daquilo.",
+ "frase": "Qualquer comportamento que se possa observar num sistema muito usado acaba virando algo de que alguém depende, mesmo sem promessa.",
+ "explicacao": [
+  "A lei de Hyrum diz: com usuários suficientes, não importa o que o contrato promete, todo comportamento observável vira dependência de alguém.",
+  "Vale para a ordem de uma lista, o formato de uma data, o texto de um erro e até o tempo de resposta. Um agente que limpa o código muda essas coisas, e os testes passam se ninguém as escreveu.",
+  "Antes de corrigir, pergunte quem vê a saída e o que faz com ela. Ofereça o caminho novo ao lado do velho, avise com data e só então retire o velho.",
+  "Falha de segurança não espera: corrija logo e avise quem vai sentir."
+ ],
+ "exemplo": "Numa padaria, o pedido cancelado continua na lista de entregas com quantidade zero. É um defeito. O entregador segue a rota fixa de todo dia e só pula quem aparece com zero.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Tirando o zero da lista da padaria",
+   "passos": [
+    [
+     "passo",
+     "Perguntar ao entregador",
+     "o que ele faz com o zero"
+    ],
+    [
+     "passo",
+     "Criar a marca cancelado",
+     "o zero continua por enquanto"
+    ],
+    [
+     "passo",
+     "Avisar com data",
+     "mostrar a lista nova"
+    ],
+    [
+     "decisao",
+     "Ele já usa a marca?",
+     "conferir na rota"
+    ],
+    [
+     "fim",
+     "Tirar o zero",
+     "fica só a marca"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o que nunca foi prometido pode mudar sem aviso.",
+  "Corrigir o defeito e juntar na mesma entrega outras mudanças de formato e ordem."
+ ],
+ "desafio": {
+  "pergunta": "Na padaria, o agente quer ordenar a lista por nome do cliente. Hoje ela sai na ordem dos pedidos, o que ninguém prometeu. Aprova?",
+  "resposta": "Ainda não. Pergunte se alguém usa a ordem, como a cozinha para assar primeiro quem pediu antes. Se usa, mantenha como padrão e ofereça a ordem por nome como opção."
+ }
+}

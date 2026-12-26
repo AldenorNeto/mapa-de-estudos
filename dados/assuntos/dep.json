@@ -1,0 +1,102 @@
+{
+ "id": "dep",
+ "nome": "Mudar sem quebrar quem depende",
+ "pai": "eng",
+ "ordem": 18,
+ "lugar": "Fica em Engenharia de software porque trata de mudar um sistema que já está em uso, onde outras pessoas e programas contam com ele.",
+ "patente": 8,
+ "motivo": "O agente muda muito e depressa, mas só enxerga o repositório. A planilha, a rotina e o hábito de quem usa ficam com quem aprova.",
+ "frase": "Mudar sem quebrar quem depende é descobrir quem conta com o que existe e provar que a troca não tira isso deles.",
+ "explicacao": [
+  "A primeira pergunta é se vale mexer. Deixar como está também é uma resposta, e refazer do zero raramente custa só o tempo de escrever o código. Se vale, o alcance vem antes da mudança. Quem usa não aparece todo no código: há planilhas, relatórios, exportações e pessoas. E dependem de coisas que nunca foram combinadas, como zeros, ordem e formato.",
+  "Depois vem a prova. Fazer o novo correr ao lado do antigo com dados reais mostra as diferenças enquanto elas ainda não atingem ninguém.",
+  "Ao delegar a um agente, entregue essa lista junto com o pedido: o que não pode mudar e como será comparado. Ele muda rápido o que vê; responder pelo que ele não vê continua sendo seu.",
+  "O tamanho do cuidado acompanha o alcance. Um nome interno que só o repositório usa pede testes. Um dado que sai para outras áreas pede o caminho inteiro."
+ ],
+ "exemplo": {
+  "cena": "Na clínica, a mudança do código dos exames volta para a mesa antes de ir ao ar. Desta vez, quem aprova faz as perguntas na ordem.",
+  "passos": [
+   "Pergunta o que se ganha. A resposta é que um sistema novo de laboratório só aceita o código sem zeros. Vale mexer.",
+   "Procura quem lê o código além do repositório e acha a planilha do faturamento e a carga noturna do laboratório.",
+   "Descobre que as duas comparam o código como texto, com os zeros, coisa que ninguém tinha prometido.",
+   "Cria o formato novo ao lado do antigo e refaz o faturamento de um mês fechado com os dois, comparando os totais.",
+   "Explica as diferenças, avisa os donos com data e só retira o formato antigo depois que todos trocaram."
+  ]
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "Uma clínica pede a um agente que padronize o código dos exames, de 0042 para 42. Os testes passam. No fim do mês, o faturamento não encontra metade dos exames, porque uma planilha procurava o código com os zeros.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Antes de mexer no que está em uso",
+   "passos": [
+    [
+     "decisao",
+     "Vale mexer?",
+     "ganho contra custo e risco"
+    ],
+    [
+     "passo",
+     "Achar quem usa",
+     "código e rastros"
+    ],
+    [
+     "passo",
+     "Listar o que esperam",
+     "inclusive o não prometido"
+    ],
+    [
+     "passo",
+     "Comparar lado a lado",
+     "novo sem valer"
+    ],
+    [
+     "fim",
+     "Trocar com volta",
+     "aviso, data e retorno"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que o agente alcança na clínica",
+   "colunas": [
+    [
+     "No repositório",
+     [
+      "código do sistema",
+      "testes existentes"
+     ]
+    ],
+    [
+     "Fora dele",
+     [
+      "planilha do faturamento",
+      "carga do laboratório",
+      "hábito de quem digita"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dep-quem": "o levantamento de tudo o que lê o dado, para saber quem avisar e o que comparar",
+  "dep-hyrum": "o aviso de que até defeito, ordem e formato podem ter alguém apoiado neles",
+  "dep-sombra": "a prova com dados reais de que o novo dá o mesmo resultado antes de valer",
+  "dep-reesc": "a decisão anterior a todas: ajustar, trocar por partes ou refazer"
+ },
+ "erros": [
+  "Tratar testes passando como prova de que ninguém foi afetado.",
+  "Pedir ao agente que ache os usos e aceitar a resposta como completa.",
+  "Retirar o antigo no mesmo dia em que o novo entra."
+ ],
+ "comecar": "Na próxima mudança num dado ou tela em uso, escreva antes três linhas: quem lê, o que espera receber e como você vai comparar o antes e o depois.",
+ "desafio": {
+  "pergunta": "Na clínica, o agente diz que procurou o código dos exames em todo o repositório e atualizou os 3 usos, com testes passando. Você aprova?",
+  "resposta": "Não ainda. Isso cobre só o repositório. Falta procurar fora dele, como na planilha e na carga do laboratório, e comparar um mês fechado nos dois formatos. Só então marque data e mantenha a volta possível."
+ }
+}
