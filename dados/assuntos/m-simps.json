@@ -1,0 +1,53 @@
+{
+ "id": "m-simps",
+ "nome": "Paradoxo de Simpson",
+ "pai": "m-estat",
+ "ordem": 10,
+ "lugar": "É uma armadilha da estatística ao juntar grupos diferentes num total.",
+ "patente": 5,
+ "motivo": "Pode inverter a conclusão de um painel ou de um teste. Pode acontecer quando os grupos se misturam em proporções diferentes.",
+ "frase": "No paradoxo de Simpson, uma opção vence dentro de cada grupo e perde no total, ou o contrário.",
+ "exemplo": "Um atendente antigo acerta 800 de 1.000 perguntas e o novo, 590 de 1.000. Parece pior, até separar por dificuldade. Números inventados.",
+ "explicacao": [
+  "O atendente novo acerta mais nas fáceis e nas difíceis. Perde no total porque recebeu muito mais difíceis: 800 de 1.000, contra 200 do antigo. O total mede também a mistura, não só o atendente.",
+  "Qual número usar depende de por que a mistura difere. Se a dificuldade já existia antes de o atendente responder, compare dentro dos grupos. Se é o atendente que a muda, separar pode esconder o efeito dele. A tabela sozinha não decide."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo teste, por grupo e no total",
+   "colunas": [
+    [
+     "Antigo",
+     [
+      "fáceis: 90% (720 de 800)",
+      "difíceis: 40% (80 de 200)",
+      "total: 80% (800 de 1.000)"
+     ]
+    ],
+    [
+     "Novo",
+     [
+      "fáceis: 95% (190 de 200)",
+      "difíceis: 50% (400 de 800)",
+      "total: 59% (590 de 1.000)"
+     ]
+    ]
+   ],
+   "nota": "Números inventados."
+  }
+ ],
+ "erros": [
+  "Fatiar até achar um grupo que dê a resposta desejada.",
+  "Decidir pelo total sem ver como os casos se dividem entre as opções."
+ ],
+ "desafio": {
+  "pergunta": "Se os dois atendentes recebessem 500 fáceis e 500 difíceis, com as mesmas taxas por grupo, qual teria o maior total?",
+  "resposta": "O novo: metade de 95% mais metade de 50% dá 72,5%, contra 65% do antigo. Com a mesma mistura, o total volta a concordar com os grupos. No próximo teste, sorteie quem recebe cada pergunta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

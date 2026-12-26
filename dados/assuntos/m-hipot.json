@@ -1,0 +1,52 @@
+{
+ "id": "m-hipot",
+ "nome": "Teste de hipótese",
+ "pai": "m-estat",
+ "ordem": 6,
+ "lugar": "É a parte da estatística que pergunta se uma diferença observada cabe no acaso.",
+ "patente": 6,
+ "motivo": "Teste A/B e comparação de versões passam por aqui, e ler o valor-p errado faz publicar ganho que não existe.",
+ "frase": "Teste de hipótese supõe que não há diferença e calcula quão estranho seria ver o resultado obtido se isso fosse verdade.",
+ "exemplo": "Numa loja, o botão A vende para 200 de 4.000 visitantes (5%) e o B para 236 de 4.000 (5,9%). Números inventados.",
+ "explicacao": [
+  "A chance de ver uma diferença assim quando não há efeito é o valor-p. Aqui é cerca de 0,08: sem efeito, diferença desse tamanho ou maior, para qualquer lado, surgiria em 8 de cada 100 testes. Não é a chance de B ser igual a A, nem mede o tamanho do ganho.",
+  "Não achar diferença não prova igualdade. Poder é a chance de o teste detectar um efeito que existe. Para ir de 5% a 6% com poder de 80%, seriam uns 8.200 visitantes por versão, não 4.000.",
+  "Cada teste extra dá nova chance ao acaso. Com 20 testes independentes sem efeito e corte 0,05, há 64% de ao menos um alarme falso."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chance de ao menos um alarme falso",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "1 teste",
+     5
+    ],
+    [
+     "5 testes",
+     23
+    ],
+    [
+     "20 testes",
+     64
+    ]
+   ],
+   "nota": "Sem efeito real, testes independentes: 1 menos 0,95 elevado ao número de testes."
+  }
+ ],
+ "erros": [
+  "Parar o teste no dia em que o valor-p fica abaixo de 0,05.",
+  "Ler valor-p alto como prova de que as versões são iguais."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o B não passou nas vendas, mas entre 20 métricas o tempo na página deu valor-p 0,03. Anuncia o ganho?",
+  "resposta": "Não. Com 20 tentativas, um achado assim pode muito bem ser sorte. Trate como pista e teste de novo, só essa métrica, com dados novos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

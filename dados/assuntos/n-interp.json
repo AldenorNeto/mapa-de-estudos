@@ -1,0 +1,55 @@
+{
+ "id": "n-interp",
+ "nome": "Explicabilidade",
+ "pai": "neu",
+ "ordem": 16,
+ "lugar": "Vale para qualquer modelo aprendido: é a pergunta sobre o que pesou na decisão dele.",
+ "patente": 6,
+ "motivo": "Alguém responde pela decisão do modelo. Sem entender o que pesou, não se acha coluna vazada, nem se contesta, nem se evita agir sobre a falsa causa.",
+ "frase": "Explicabilidade é o conjunto de técnicas para mostrar o que pesou nas previsões de um modelo, no geral ou num caso específico.",
+ "exemplo": "Num aplicativo pago, o número de chamados é o que mais pesa na previsão de cancelamento. Alguém propõe esconder o botão de ajuda. Números inventados.",
+ "explicacao": [
+  "Uma técnica comum embaralha uma coluna em dados separados e mede quanto o acerto cai. Queda grande diz que o modelo depende dela. Não diz que ela causa o resultado, e duas colunas parecidas podem ambas parecer pouco importantes, porque uma cobre a outra.",
+  "A explicação de um caso é outra pergunta: por que este cliente recebeu esta nota. Um método comum, o SHAP, reparte entre as colunas a diferença entre essa nota e a média. No Brasil, a LGPD permite pedir revisão de decisão só automatizada que afete a pessoa, e informações sobre os critérios."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto o acerto cai ao embaralhar cada coluna",
+   "unidade": " pontos",
+   "max": 10,
+   "itens": [
+    [
+     "Chamados abertos",
+     9
+    ],
+    [
+     "Dias sem usar",
+     6
+    ],
+    [
+     "Tipo de plano",
+     2
+    ],
+    [
+     "Cidade",
+     0
+    ]
+   ],
+   "nota": "Números inventados. A queda mede dependência do modelo, não causa."
+  }
+ ],
+ "erros": [
+  "Tratar coluna importante como alavanca para mudar o resultado.",
+  "Aceitar uma coluna que domina tudo sem checar se ela só existe depois do fato."
+ ],
+ "desafio": {
+  "pergunta": "No aplicativo, esconder o botão de ajuda zera os chamados. O cancelamento deve cair?",
+  "resposta": "Não há por que esperar isso. O chamado é sinal de um problema, e o problema continua. O modelo perde o sinal. Para saber a causa, investigue os chamados e teste uma correção num grupo sorteado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

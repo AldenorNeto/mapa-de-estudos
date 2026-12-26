@@ -1,0 +1,55 @@
+{
+ "id": "m-media",
+ "nome": "Média, mediana e percentis",
+ "pai": "m-estat",
+ "ordem": 9,
+ "lugar": "São os resumos que a estatística usa para descrever muitos valores com poucos números.",
+ "patente": 6,
+ "motivo": "Latência, custo e tempo de tarefa têm cauda longa, e escolher o resumo errado esconde justamente quem sofre.",
+ "frase": "Média é a soma dividida pela quantidade, mediana é o valor do meio e percentil 99 é o valor que 99% não ultrapassam.",
+ "exemplo": "Em 100 pedidos, 90 levam 100 ms, 8 levam 200 ms e 2 levam 5.000 ms. Média 206, mediana 100, p95 200, p99 5.000. Números inventados.",
+ "explicacao": [
+  "A média de 206 ms não descreve ninguém: quase todos esperam 100 e dois esperam 5 segundos. A mediana mostra o caso típico, e o percentil alto mostra a cauda, a minoria muito lenta. Olhe os dois.",
+  "A cauda pesa mais do que parece. Se uma tela faz 20 chamadas independentes e 2% são lentas, cerca de 1 tela em 3 pega ao menos uma. E não faça média de p99 de servidores: junte as contagens e calcule de novo."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Os mesmos 100 pedidos resumidos",
+   "unidade": " ms",
+   "max": 5000,
+   "itens": [
+    [
+     "Mediana",
+     100
+    ],
+    [
+     "Média",
+     206
+    ],
+    [
+     "p95",
+     200
+    ],
+    [
+     "p99",
+     5000
+    ]
+   ],
+   "nota": "Números inventados. Média: (90x100 + 8x200 + 2x5000) / 100 = 206."
+  }
+ ],
+ "erros": [
+  "Prometer tempo de resposta pela média.",
+  "Achar que o p95 bom garante que ninguém espera muito."
+ ],
+ "desafio": {
+  "pergunta": "Uma mudança nos 100 pedidos leva os 2 lentos a 500 ms e todos os outros a 180 ms. A média cai para menos de 190. Publica?",
+  "resposta": "Depende de quem importa. A cauda melhorou muito, mas o pedido típico foi de 100 para 180 ms. Compare mediana e p99 com a meta antes de decidir pela média."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

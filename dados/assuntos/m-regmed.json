@@ -1,0 +1,50 @@
+{
+ "id": "m-regmed",
+ "nome": "Regressão à média",
+ "pai": "m-estat",
+ "ordem": 11,
+ "lugar": "É um efeito estatístico de medir de novo quem foi escolhido por estar no extremo.",
+ "patente": 5,
+ "motivo": "Faz uma correção inútil parecer um sucesso sempre que se age sobre os piores, o que é o normal em equipe de software.",
+ "frase": "Regressão à média é a tendência de um resultado muito alto ou muito baixo vir mais perto do comum na medição seguinte.",
+ "exemplo": "As 20 telas com mais erros tiveram média de 50. Sorteiam-se 10 para corrigir: caem para 28. As outras 10, intocadas, caem para 33. Números inventados.",
+ "explicacao": [
+  "Cada medição junta uma parte estável e uma parte de sorte. Quem entra entre os piores costuma ter a parte ruim e também azar naquela semana. O azar não tende a se repetir, e o número melhora sozinho. Quanto mais a sorte pesa na medida, maior essa volta.",
+  "Para saber o que a correção fez, sorteie, entre os piores, quais recebem a mudança e quais ficam como estão. A diferença entre os dois grupos estima o efeito, e com poucos casos ainda tem sorte. Antes e depois, sozinho, mistura efeito com volta ao normal."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Erros por tela entre as 20 piores",
+   "max": 50,
+   "itens": [
+    [
+     "Semana da escolha",
+     50
+    ],
+    [
+     "Depois, com correção",
+     28
+    ],
+    [
+     "Depois, sem correção",
+     33
+    ]
+   ],
+   "nota": "Números inventados. O efeito da correção é 33 menos 28, ou 5, e não 22."
+  }
+ ],
+ "erros": [
+  "Creditar à mudança toda a melhora de quem foi escolhido por estar pior.",
+  "Concluir que elogio atrapalha porque o melhor do mês piorou depois."
+ ],
+ "desafio": {
+  "pergunta": "Na semana seguinte, a equipe corrige as 10 telas sem correção, que têm 33 erros, e elas vão a 30. Valeu 3 erros por tela?",
+  "resposta": "Não dá para saber só por isso. Uma queda de 3 pode ser oscilação da semana ou outra mudança. Sem um grupo sorteado para ficar de fora, não há com o que comparar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "n-arv",
+ "nome": "Modelos de árvore",
+ "pai": "neu",
+ "ordem": 15,
+ "lugar": "É uma família de modelos de aprendizado de máquina, ao lado da regressão e das redes neurais.",
+ "patente": 5,
+ "motivo": "Em problema de tabela, como cancelamento ou fraude, costuma ser o primeiro modelo forte a testar, antes de pensar em rede neural.",
+ "frase": "Um modelo de árvore decide fazendo perguntas em sequência sobre os dados, e a resposta de cada uma escolhe a próxima.",
+ "problema": "Uma academia quer ligar para quem está perto de cancelar. São 100 ligações por mês, e a equipe escolhe os nomes no palpite, olhando uma planilha com dezenas de colunas.",
+ "exemplo": {
+  "cena": "A equipe treina com 1.000 alunos antigos, dos quais 200 cancelaram. Os números são inventados.",
+  "passos": [
+   "A árvore acha a pergunta que melhor separa: faltou mais de 14 dias? Dos 300 que responderam sim, 150 cancelaram. Dos outros 700, só 50.",
+   "No grupo dos faltosos, pergunta o plano. No mensal, 130 de 200 cancelaram. No anual, 20 de 100.",
+   "Deixada crescer sem limite, ela cria ramos para um aluno só. Acerta todo o treino e piora em alunos novos.",
+   "Em 1.000 alunos que o treino não viu, ela olha os 100 de maior risco. Cancelaram de fato 64 com a árvore pequena, 70 com floresta e 74 com boosting.",
+   "Ela adota o boosting, mas guarda a árvore pequena para explicar ao gerente a lógica geral."
+  ]
+ },
+ "explicacao": [
+  "Cada pergunta divide os alunos em grupos menos misturados. No fim, a folha responde com a proporção do grupo: faltoso com plano mensal tem 65% de risco. Ninguém escolheu o corte de 14 dias, o treino achou.",
+  "Árvore se dá bem em tabela porque aceita cortes bruscos, não exige colunas na mesma escala e sofre menos com coluna inútil. Uma comparação de 2022, com tabelas por volta de 10 mil linhas, viu conjuntos de árvores à frente de redes neurais.",
+  "Uma árvore só é fácil de ler e instável: poucos alunos diferentes mudam as perguntas. Juntar centenas costuma melhorar o acerto e tira a leitura direta. A floresta vota; o boosting corrige em fila.",
+  "Há limite. Cada folha dá um valor fixo aprendido no treino, então a árvore não continua uma tendência além do que viu. Em imagem e texto, redes neurais costumam ir melhor."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A árvore pequena da academia",
+   "nos": [
+    [
+     "falta",
+     "decisao",
+     "Faltou mais de 14 dias?",
+     "A pergunta que melhor separa os 1.000 alunos."
+    ],
+    [
+     "plano",
+     "decisao",
+     "Plano mensal?",
+     "Só é feita para os 300 faltosos."
+    ],
+    [
+     "baixo",
+     "fim",
+     "Risco 7%",
+     "50 de 700 cancelaram."
+    ],
+    [
+     "alto",
+     "fim",
+     "Risco 65%",
+     "130 de 200 cancelaram."
+    ],
+    [
+     "medio",
+     "fim",
+     "Risco 20%",
+     "20 de 100 cancelaram."
+    ]
+   ],
+   "fileiras": [
+    [
+     "falta"
+    ],
+    [
+     "plano",
+     "baixo"
+    ],
+    [
+     "alto",
+     "medio"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "falta",
+     "plano",
+     "Sim: 300 alunos."
+    ],
+    [
+     "falta",
+     "baixo",
+     "Não: 700 alunos."
+    ],
+    [
+     "plano",
+     "alto",
+     "Sim: 200 alunos."
+    ],
+    [
+     "plano",
+     "medio",
+     "Não: 100 alunos."
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Cancelamentos reais entre os 100 de maior risco",
+   "max": 100,
+   "itens": [
+    [
+     "Uma árvore",
+     64
+    ],
+    [
+     "Random forest",
+     70
+    ],
+    [
+     "Gradient boosting",
+     74
+    ]
+   ],
+   "nota": "Números inventados, medidos em alunos que o treino não viu."
+  }
+ ],
+ "partes": {
+  "n-rf": "muitas árvores independentes votam, e a academia ganha um resultado mais estável que o de uma só",
+  "n-gbm": "árvores em fila corrigem o que falta, o que deu a melhor lista de ligações no exemplo"
+ },
+ "erros": [
+  "Deixar a árvore crescer até acertar todo o treino.",
+  "Comparar modelos só pelo acerto total: aqui, dizer que ninguém cancela já acertaria 80%.",
+  "Supor que a primeira pergunta da árvore é a causa do cancelamento."
+ ],
+ "comecar": "Monte a tabela só com o que se sabia antes do cancelamento, separe um teste e meça uma árvore pequena. Depois compare com floresta ou boosting.",
+ "desafio": {
+  "pergunta": "Na academia, o boosting passa a acertar 95 das 100 ligações depois que entrou a coluna data da multa de rescisão. Você publica?",
+  "resposta": "Não. A multa só existe depois que o aluno cancela, então a coluna entrega a resposta. Tire-a, treine de novo e compare com os 74 de antes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

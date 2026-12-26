@@ -1,0 +1,47 @@
+{
+ "id": "m-amostr",
+ "nome": "Amostragem",
+ "pai": "m-estat",
+ "ordem": 8,
+ "lugar": "É o passo da estatística que decide quais casos entram na conta, antes de qualquer cálculo.",
+ "patente": 6,
+ "motivo": "Dado que só mostra quem sobrou leva a decisões confiantes e erradas, e aumentar a quantidade não conserta.",
+ "frase": "Amostragem é escolher uma parte para concluir sobre o todo, de um jeito que não deixe um tipo de caso de fora.",
+ "exemplo": "De 1.000 clientes, 300 cancelaram. Uma pesquisa só com os 700 que ficaram acha 630 satisfeitos: 90%. Se só 60 dos 300 que saíram estavam, o total é 69%. Números inventados.",
+ "explicacao": [
+  "Quem cancelou ficou fora da pesquisa, e era quem tinha mais motivo para reclamar. Isso é viés de sobrevivência: olhar só o que passou por um filtro. O mesmo vale para logs que só gravam pedidos que terminaram.",
+  "O remédio é definir primeiro sobre quem se quer concluir e sortear dessa lista inteira. Se um grupo é pequeno e importante, sorteie dentro de cada grupo e, no total, devolva a cada um o peso real. Depois, conte quem não respondeu e pense se difere de quem respondeu."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Satisfação conforme quem foi ouvido",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Só quem ficou",
+     90
+    ],
+    [
+     "Todos os 1.000",
+     69
+    ]
+   ],
+   "nota": "Números inventados: 630 de 700 contra 690 de 1.000."
+  }
+ ],
+ "erros": [
+  "Achar que uma amostra grande compensa uma lista que já excluiu um grupo.",
+  "Usar só quem quis responder e chamar de clientes."
+ ],
+ "desafio": {
+  "pergunta": "A empresa dos 1.000 clientes decide ouvir todos os 700 que ficaram, sem sortear. O 90% passa a valer para todos?",
+  "resposta": "Não. Se todos responderem, descreve bem quem ficou, mas continua ignorando os 300 que saíram. É preciso ouvir ex-clientes, ou declarar que o número vale só para os atuais."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

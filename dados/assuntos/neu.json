@@ -145,7 +145,12 @@
   "n-compr": "encolhe o modelo para rodar mais barato, medindo a perda",
   "n-repres": "o modelo aprende sozinho como descrever cada dado antes de decidir",
   "n-aval": "mede o acerto em dados separados e apoia a decisão de publicar",
-  "n-serv": "coloca o modelo treinado para responder pedidos, com tempo e custo aceitáveis"
+  "n-serv": "coloca o modelo treinado para responder pedidos, com tempo e custo aceitáveis",
+  "n-dados": "os exemplos que o treino recebe, onde nascem vazamento, desequilíbrio e rótulo errado",
+  "n-arv": "o modelo de perguntas em sequência, forte em dados de tabela como o de vendas",
+  "n-interp": "mostra o que pesou no preço sugerido, sem provar que aquilo é a causa",
+  "n-justo": "mede se o erro é maior em um grupo, como um bairro, mesmo com bom total",
+  "n-recom": "escolhe o que mostrar a cada pessoa, como os imóveis de uma busca"
  },
  "erros": [
   "Achar que erro baixo no treino garante erro baixo em casos novos.",

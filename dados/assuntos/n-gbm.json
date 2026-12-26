@@ -1,0 +1,54 @@
+{
+ "id": "n-gbm",
+ "nome": "Gradient boosting",
+ "pai": "n-arv",
+ "ordem": 2,
+ "lugar": "É um dos modelos de árvore: monta as árvores em fila, cada uma sobre o que ainda falta acertar.",
+ "patente": 5,
+ "motivo": "XGBoost e LightGBM são escolhas muito usadas em tabelas. Quem os usa precisa saber parar, porque árvore demais passa a decorar o treino.",
+ "frase": "Gradient boosting é somar árvores pequenas em fila, cada uma treinada para corrigir o erro que as anteriores ainda cometem.",
+ "exemplo": "Um aluguel real é de 2.000 reais e o palpite inicial é 1.500. Com taxa 0,1, a sobra vai de 500 para 450 e depois 405.",
+ "explicacao": [
+  "O modelo começa com um palpite simples, como a média. A árvore seguinte aprende o que faltou e entra na soma com só uma fração, chamada taxa de aprendizado. A próxima olha o erro que sobrou. Fora desse caso do preço, cada árvore aprende para que lado mexer a previsão para errar menos: é o gradiente do nome.",
+  "Passo pequeno pede mais árvores e costuma errar menos em casos novos. Mas a fila persegue também o ruído, e o erro fora do treino volta a subir. Por isso se para quando dados separados deixam de melhorar. XGBoost e LightGBM são bibliotecas que fazem isso."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto ainda falta acertar no aluguel, em reais",
+   "max": 500,
+   "itens": [
+    [
+     "Palpite inicial",
+     500
+    ],
+    [
+     "1 árvore",
+     450
+    ],
+    [
+     "2 árvores",
+     405
+    ],
+    [
+     "10 árvores",
+     174
+    ]
+   ],
+   "nota": "Conta ideal, em que cada árvore acerta a sobra: 500 vezes 0,9 elevado ao número de árvores."
+  }
+ ],
+ "erros": [
+  "Escolher o número de árvores pelo erro no treino, que costuma continuar caindo.",
+  "Usar taxa alta com muitas árvores e não vigiar o erro em dados separados."
+ ],
+ "desafio": {
+  "pergunta": "No modelo de aluguel, o erro de treino cai até a árvore 2.000, mas o de dados separados sobe desde a 300. Quantas usar?",
+  "resposta": "Cerca de 300. Dali em diante o ganho no treino é memória de ruído. Depois, confira o modelo escolhido num teste que não serviu para decidir isso."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

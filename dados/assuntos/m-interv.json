@@ -1,0 +1,50 @@
+{
+ "id": "m-interv",
+ "nome": "Intervalo de confiança",
+ "pai": "m-estat",
+ "ordem": 7,
+ "lugar": "É o jeito da estatística de entregar uma estimativa junto com a incerteza dela.",
+ "patente": 6,
+ "motivo": "Uma nota de eval sem faixa engana, principalmente com poucos casos. A faixa diz se dá para decidir ou se falta amostra.",
+ "frase": "Intervalo de confiança é uma faixa de valores plausíveis para o que se quer medir, no lugar de um número só.",
+ "exemplo": "Um assistente acerta 45 de 50 perguntas sorteadas, 90%. Com 450 de 500, a taxa é a mesma e a faixa vai de 87% a 92%.",
+ "explicacao": [
+  "Com 50 casos, a faixa de 95% vai de cerca de 79% a 96%. Se a meta é 85%, ainda não dá para dizer que passou. Os 95% descrevem o método: repetindo o sorteio muitas vezes, perto de 95 em 100 faixas conteriam o valor real.",
+  "A faixa encolhe com a raiz da amostra: quatro vezes mais casos, cerca de metade da largura. Ela só cobre a sorte do sorteio. Se os casos foram mal escolhidos, a faixa estreita continua errada."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Largura da faixa com 90% de acerto, em pontos",
+   "max": 20,
+   "itens": [
+    [
+     "50 perguntas",
+     17
+    ],
+    [
+     "200 perguntas",
+     8.4
+    ],
+    [
+     "800 perguntas",
+     4.2
+    ]
+   ],
+   "nota": "Faixa de 95% pelo método de Wilson. Quatro vezes mais perguntas, cerca de metade da largura."
+  }
+ ],
+ "erros": [
+  "Ler zero falhas em 100 casos como falha impossível: a taxa real ainda pode chegar a cerca de 3%.",
+  "Dizer que há 95% de chance de o valor real estar nesta faixa específica."
+ ],
+ "desafio": {
+  "pergunta": "A meta do assistente é 85% e ele acertou 450 de 500 perguntas, todas tiradas do mesmo tipo de pedido. Aprovado?",
+  "resposta": "Só para aquele tipo. A faixa de 87% a 92% passa da meta, mas não diz nada dos pedidos que ficaram fora. Sorteie do uso real e meça de novo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

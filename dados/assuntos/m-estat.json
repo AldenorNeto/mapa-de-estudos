@@ -83,7 +83,13 @@
   "m-zscore": "põe métricas como acerto e tempo de resposta na mesma escala para compará-las",
   "m-monte": "estima a margem simulando muitos sorteios, quando não há fórmula simples",
   "m-causal": "cobra cuidado antes de dizer que a troca causou a melhora, se outra coisa mudou junto",
-  "m-kalman": "acompanha um valor que muda no tempo, como o acerto diário, separando tendência de oscilação"
+  "m-kalman": "acompanha um valor que muda no tempo, como o acerto diário, separando tendência de oscilação",
+  "m-hipot": "mede quão estranha seria a diferença de 80 para 84 se os atendentes fossem iguais",
+  "m-interv": "entrega o acerto como faixa, que mostra quando 100 perguntas são pouco",
+  "m-amostr": "decide quais perguntas entram no sorteio, para não deixar um tipo de cliente de fora",
+  "m-media": "resume o tempo de resposta sem esconder a minoria que espera muito",
+  "m-simps": "avisa que o total pode inverter o que cada tipo de pergunta mostra",
+  "m-regmed": "lembra que os piores dias tendem a melhorar sozinhos, mesmo sem a troca ter ajudado"
  },
  "erros": [
   "Anunciar vencedor por uma diferença menor que a margem.",

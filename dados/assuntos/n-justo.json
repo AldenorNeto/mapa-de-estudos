@@ -1,0 +1,51 @@
+{
+ "id": "n-justo",
+ "nome": "Viés e justiça em modelos",
+ "pai": "neu",
+ "ordem": 17,
+ "lugar": "É um risco de todo modelo aprendido: ele pode errar mais com um grupo do que com outro.",
+ "patente": 7,
+ "motivo": "Um modelo com bom acerto geral pode negar crédito ou vaga injustamente a um grupo, e quem o publicou responde por isso.",
+ "frase": "Um modelo é injusto quando erra ou decide de forma pior para um grupo de pessoas, mesmo com bom resultado no total.",
+ "exemplo": "Um modelo de crédito recusa 80 de 800 bons pagadores do grupo A e 30 de 100 do grupo B: 10% contra 30%. Números inventados.",
+ "explicacao": [
+  "O total é dominado pelo grupo maior, então meça cada erro por grupo. A causa costuma estar nos dados: pouco exemplo do grupo ou decisões antigas já tortas. Tirar a coluna do grupo não basta, porque outras, como o endereço, podem revelá-lo.",
+  "Há vários sentidos de justo: aprovar na mesma proporção, errar na mesma taxa, ou a mesma nota significar a mesma chance. Quando a proporção de bons pagadores difere e o modelo não é perfeito, não dá para ter os três. Escolher é decisão de pessoas."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Bons pagadores recusados pelo modelo",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Total",
+     12
+    ],
+    [
+     "Grupo A",
+     10
+    ],
+    [
+     "Grupo B",
+     30
+    ]
+   ],
+   "nota": "Números inventados. Total: 110 recusados de 900 bons pagadores."
+  }
+ ],
+ "erros": [
+  "Olhar só o acerto geral antes de publicar.",
+  "Apagar a coluna do grupo e perder o meio de medir o erro por grupo."
+ ],
+ "desafio": {
+  "pergunta": "No crédito, baixar o corte só do grupo B leva a recusa de bons pagadores a 10%, mas aprova mais maus. Resolve?",
+  "resposta": "Iguala um erro e piora outro, além de usar o grupo na decisão, o que pode ser vedado. Meça os dois erros, leve a escolha a quem responde por ela e ao jurídico, e tente melhorar os dados do grupo B."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "n-recom",
+ "nome": "Sistemas de recomendação",
+ "pai": "neu",
+ "ordem": 18,
+ "lugar": "É uma aplicação de aprendizado de máquina: prevê o que cada pessoa vai querer entre muitas opções.",
+ "patente": 4,
+ "motivo": "Quem faz produto com catálogo topa com isso, mas é um uso específico. O que pesa é reconhecer o novato sem dados e o ciclo que estreita a escolha.",
+ "frase": "Um sistema de recomendação escolhe, entre muitos itens, os poucos que mostrará a cada pessoa.",
+ "exemplo": "Ana ouve só samba num aplicativo de música. Uma faixa lançada hoje, sem nenhuma audição, não aparece pela comparação entre pessoas.",
+ "explicacao": [
+  "Há dois caminhos. Um olha pessoas parecidas: quem ouviu o mesmo que você também ouviu isto. O outro olha itens parecidos: mesmo ritmo, mesmo artista. O primeiro descobre gostos inesperados, mas não sabe nada de música ou pessoa nova.",
+  "Para o novato, usa-se o que há: as características do item, os mais ouvidos ou uma pergunta inicial. E o sistema só colhe cliques no que mostrou. Se treina com isso sem explorar, estreita cada vez mais."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a bolha se forma",
+   "passos": [
+    [
+     "passo",
+     "Mostra samba",
+     "o que Ana já ouve"
+    ],
+    [
+     "dado",
+     "Ana clica",
+     "só pode clicar no que viu"
+    ],
+    [
+     "passo",
+     "Treina de novo",
+     "com esses cliques"
+    ],
+    [
+     "fim",
+     "Mais samba",
+     "o resto nem aparece"
+    ]
+   ],
+   "volta": "Reservar espaço para outros ritmos quebra o ciclo."
+  }
+ ],
+ "erros": [
+  "Medir só cliques e concluir que a pessoa está satisfeita.",
+  "Lançar sem plano para usuário e item sem histórico."
+ ],
+ "desafio": {
+  "pergunta": "A faixa nova de samba continua sem audições, porque ninguém a vê. O que você muda no aplicativo de Ana?",
+  "resposta": "Use o ritmo e o artista para incluí-la e reserve algumas posições para faixas sem histórico. Compare com um grupo sem isso, medindo também quem volta a ouvir, não só o clique."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

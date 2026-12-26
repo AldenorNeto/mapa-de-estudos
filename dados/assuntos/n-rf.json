@@ -1,0 +1,28 @@
+{
+ "id": "n-rf",
+ "nome": "Random forest",
+ "pai": "n-arv",
+ "ordem": 1,
+ "lugar": "É um dos modelos de árvore: junta muitas árvores independentes numa votação.",
+ "patente": 5,
+ "motivo": "Serve de referência boa com pouco ajuste em dado de tabela. Saber por que ela estabiliza o resultado evita confiar numa árvore só.",
+ "frase": "Random forest é um conjunto de muitas árvores de decisão, cada uma treinada de um jeito um pouco diferente, que decidem juntas.",
+ "exemplo": "Uma loja quer saber se um pedido vai atrasar. De 500 árvores, 340 dizem que sim: a floresta estima 68% de chance. Números inventados.",
+ "explicacao": [
+  "Uma árvore sozinha muda muito se os exemplos mudam um pouco. A floresta sorteia, para cada árvore, uma amostra dos exemplos, com repetição. Em cada pergunta, a árvore só pode escolher entre algumas colunas sorteadas.",
+  "Assim as árvores erram de formas diferentes, e a média cancela parte dos erros. Se todas fossem iguais, a votação não ajudaria. Mais árvores estabilizam o resultado, mas não criam informação que as colunas não têm."
+ ],
+ "erros": [
+  "Achar que 68% de votos já é uma probabilidade confiável sem comparar com o que aconteceu de fato.",
+  "Ler a importância das colunas como se fosse a causa do atraso."
+ ],
+ "desafio": {
+  "pergunta": "Na loja dos pedidos atrasados, passar de 500 para 5.000 árvores quase não mudou o acerto. O que tentar?",
+  "resposta": "Parar de aumentar árvores, que já estabilizaram o resultado. Procurar colunas que tragam informação nova, como a transportadora ou a distância, e medir em pedidos separados."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
