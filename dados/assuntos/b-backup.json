@@ -1,0 +1,57 @@
+{
+ "id": "b-backup",
+ "nome": "Backup e restauração",
+ "pai": "dados",
+ "ordem": 10,
+ "lugar": "É o que permite ao banco voltar depois de dado apagado, corrompido ou perdido.",
+ "patente": 8,
+ "motivo": "Um backup que nunca foi restaurado pode falhar justo quando é a única cópia dos dados.",
+ "padrao": true,
+ "frase": "Backup é uma cópia guardada à parte, e restauração é transformar essa cópia de volta em um banco que funciona.",
+ "exemplo": "Às 14h20 um comando sem filtro apaga a tabela de matrículas de uma escola. A cópia completa é das 2h.",
+ "explicacao": [
+  "Só a cópia das 2h perderia 12 horas e 20 minutos. A recuperação no ponto do tempo parte dela e reaplica o registro de mudanças, o WAL no PostgreSQL, até 14h19. Para isso o registro precisa ser arquivado sem parar, e a cópia de partida tem que ser física, dos arquivos. Um dump lógico não serve.",
+  "Restaure em outro servidor, confira e devolva só o que sumiu. Voltar o banco inteiro apagaria o que entrou depois.",
+  "A regra 3-2-1 ajuda: três cópias, em dois tipos de mídia, uma fora do local. Guarde também alguma que a conta do sistema não consiga apagar. E teste a restauração com data marcada, cronometrando."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Voltar as matrículas sem perder o resto do dia",
+   "passos": [
+    [
+     "dado",
+     "Cópia das 2h",
+     "mais o registro de mudanças"
+    ],
+    [
+     "passo",
+     "Restaura à parte",
+     "até 14h19, em outro servidor"
+    ],
+    [
+     "decisao",
+     "Os dados conferem?",
+     "contagem e amostra"
+    ],
+    [
+     "fim",
+     "Devolve as matrículas",
+     "só o que foi apagado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que a réplica serve de backup, quando ela copia o apagamento.",
+  "Conferir só se o arquivo existe, sem nunca restaurar."
+ ],
+ "desafio": {
+  "pergunta": "A escola descobre o apagamento três semanas depois, e as cópias ficam guardadas por 7 dias. O que dá para fazer?",
+  "resposta": "Por essas cópias, nada: todas já são posteriores ao erro. Resta procurar outras fontes, como exportações e relatórios, e depois definir retenção pelo tempo que um erro leva para ser notado."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

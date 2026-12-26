@@ -1,0 +1,137 @@
+{
+ "id": "b-indice",
+ "nome": "Índices",
+ "pai": "dados",
+ "ordem": 8,
+ "lugar": "É a estrutura que o banco consulta para achar linhas sem ler a tabela inteira.",
+ "patente": 7,
+ "motivo": "Índice que falta é causa frequente de consulta lenta, e índice que sobra encarece cada gravação.",
+ "padrao": true,
+ "frase": "Índice é uma estrutura separada, mantida pelo banco, que aponta onde estão as linhas de cada valor, como o índice de um livro.",
+ "problema": "Uma loja tem 2 milhões de pedidos. A tela Meus pedidos procura os 30 de um cliente e, sem índice, o banco lê os 2 milhões. Com pouca gente passa; na promoção, a tela trava.",
+ "exemplo": {
+  "cena": "A equipe da loja tenta acelerar a tela e descobre que índice também tem preço. Números inventados.",
+  "passos": [
+   "O plano de execução mostra uma varredura da tabela inteira para achar 30 pedidos.",
+   "A equipe cria um índice pelo cliente. A mesma busca passa a tocar só as entradas daqueles 30 pedidos.",
+   "Animada, ela cria índices também por data e por situação do pedido.",
+   "Agora cada pedido novo grava na tabela e em 3 índices, 4 gravações, e a finalização da compra fica mais lenta.",
+   "A equipe olha quais índices as consultas usam e remove o de situação, que ninguém usava."
+  ]
+ },
+ "explicacao": [
+  "Um índice troca trabalho de leitura por trabalho de gravação. Ele guarda os valores organizados e a posição de cada linha, ocupa espaço e precisa ser atualizado quando a tabela muda.",
+  "O tipo mais comum é a B-tree, que mantém os valores em ordem. Com mais de uma coluna, a ordem delas decide quais buscas o índice atende. Se ele já traz tudo o que foi pedido, o banco pode nem abrir a tabela.",
+  "Criar não garante uso. O banco escolhe pelo custo estimado, e filtros pouco seletivos ou funções na coluna deixam o índice de lado. Por isso a ordem é olhar a consulta, criar o índice que ela pede e conferir o plano.",
+  "Em um banco em uso, criar o índice pode bloquear gravações enquanto ele é montado. O PostgreSQL tem a opção CONCURRENTLY, que demora mais e não bloqueia as gravações."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Linhas lidas para mostrar 30 pedidos",
+   "itens": [
+    [
+     "Sem índice",
+     2000000
+    ],
+    [
+     "Com índice por cliente",
+     30
+    ]
+   ],
+   "max": 2000000,
+   "nota": "Números inventados. Conta as linhas da tabela lidas, sem contar as páginas do próprio índice."
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "O que um pedido novo precisa gravar",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "Aplicação",
+     "Finaliza a compra e grava o pedido."
+    ],
+    [
+     "tab",
+     "dado",
+     "Pedidos",
+     "A tabela onde o pedido é guardado."
+    ],
+    [
+     "cli",
+     "dado",
+     "Cliente",
+     "Índice usado pela tela Meus pedidos."
+    ],
+    [
+     "dat",
+     "dado",
+     "Data",
+     "Índice usado nas buscas por período."
+    ],
+    [
+     "sit",
+     "dado",
+     "Situação",
+     "Índice que nenhuma consulta usava."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "tab"
+    ],
+    [
+     "cli",
+     "dat",
+     "sit"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "tab",
+     "Grava o pedido novo."
+    ],
+    [
+     "tab",
+     "cli",
+     "Acrescenta uma entrada no índice por cliente."
+    ],
+    [
+     "tab",
+     "dat",
+     "Acrescenta uma entrada no índice por data."
+    ],
+    [
+     "tab",
+     "sit",
+     "Atualiza um índice que só dá trabalho."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-btree": "a forma comum do índice, que atende a busca pelo cliente e também intervalos de data",
+  "b-icomp": "junta cliente e data numa chave só, e a ordem define quais telas ele atende",
+  "b-icobre": "leva junto o que a tela mostra, para nem precisar abrir a tabela de pedidos",
+  "b-inao": "mostra quando não criar, como no filtro que devolve quase todos os pedidos"
+ },
+ "erros": [
+  "Criar índice em toda coluna por precaução, sem olhar as consultas.",
+  "Achar que índice criado é índice usado, sem conferir o plano.",
+  "Criar índice em tabela grande em produção sem ver se bloqueia gravações."
+ ],
+ "comecar": "Pegue a consulta mais lenta ou mais repetida, rode o plano de execução e veja quantas linhas são lidas para quantas são devolvidas. Uma diferença grande é o primeiro candidato a índice.",
+ "desafio": {
+  "pergunta": "A loja passa a receber dez vezes mais pedidos por minuto, e alguém propõe um índice novo para um relatório mensal. Você cria?",
+  "resposta": "Não sem medir. O índice pesaria em cada compra para servir algo que roda uma vez por mês. Avalie rodar o relatório numa cópia ou fora do pico."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

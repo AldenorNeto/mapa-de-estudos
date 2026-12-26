@@ -1,0 +1,49 @@
+{
+ "id": "b-btree",
+ "nome": "Índice B-tree",
+ "pai": "b-indice",
+ "ordem": 1,
+ "lugar": "É o tipo de índice que o banco costuma criar quando não se pede outro.",
+ "patente": 5,
+ "motivo": "Saber que a árvore guarda os valores em ordem explica quais filtros e ordenações o índice comum atende.",
+ "padrao": true,
+ "frase": "Índice B-tree é uma árvore larga e baixa que guarda os valores em ordem e leva ao registro em poucos passos.",
+ "exemplo": "Uma clínica pede as consultas de 10 a 12 de março. A árvore desce até o dia 10 e lê as folhas vizinhas até passar do dia 12.",
+ "explicacao": [
+  "Cada página da árvore guarda muitos valores em ordem e aponta para páginas mais abaixo. Como cada passo descarta quase tudo, a altura cresce devagar. Com 300 caminhos por página, número inventado, três níveis alcançam 27 milhões de entradas.",
+  "As folhas, o último nível, apontam para as linhas e ficam ligadas às vizinhas. Por isso a mesma árvore atende igualdade, intervalo, maior, menor e ordenação pela coluna.",
+  "A ordem também é o limite. Procurar nomes que começam com Mar pode aproveitar a árvore, conforme a configuração de idioma do banco. Procurar nomes que terminam em ar não aproveita."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O caminho até a consulta do dia 10",
+   "camadas": [
+    [
+     "Raiz",
+     "escolhe a faixa de datas que contém março"
+    ],
+    [
+     "Nível do meio",
+     "escolhe a página que começa perto do dia 10"
+    ],
+    [
+     "Folhas",
+     "datas em ordem, ligadas, que apontam para as linhas"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esperar que o índice atenda um filtro pelo final ou pelo meio do texto.",
+  "Achar que a busca fica duas vezes mais lenta quando a tabela dobra."
+ ],
+ "desafio": {
+  "pergunta": "A clínica passa a listar as 20 próximas consultas em ordem de horário. O índice por data e hora ainda ajuda?",
+  "resposta": "Sim. As folhas já estão em ordem. O banco desce até o horário atual, lê 20 entradas e para, sem ordenar a tabela inteira."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

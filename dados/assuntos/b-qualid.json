@@ -1,0 +1,59 @@
+{
+ "id": "b-qualid",
+ "nome": "Qualidade de dados",
+ "pai": "dados",
+ "ordem": 13,
+ "lugar": "É o cuidado para que o que o banco guarda sirva para o que se quer fazer.",
+ "patente": 7,
+ "motivo": "Dado errado não gera erro na tela: ele vira relatório, cobrança e decisão errados.",
+ "padrao": true,
+ "frase": "Qualidade de dados é o quanto o que está guardado está completo, único, válido e atual.",
+ "exemplo": "Uma academia manda o aviso de mensalidade e a mesma aluna recebe duas vezes, enquanto outra não tem telefone.",
+ "explicacao": [
+  "São quatro perguntas. Falta algum campo necessário? A mesma pessoa aparece duas vezes? O valor é possível? Ele ainda vale hoje? As três primeiras cabem em regras; a última pede revisão com a pessoa ou a fonte.",
+  "Ponha a regra no banco, porque nem todo dado entra pela sua tela. NOT NULL exige valor, UNIQUE impede repetição, CHECK limita o valor e a chave estrangeira exige que a referência exista.",
+  "Há duas armadilhas. Um CHECK aceita valor vazio, e o UNIQUE, em geral, permite vários vazios. Junte NOT NULL quando precisar.",
+  "Antes de criar a regra numa tabela antiga, conte e corrija o que já a viola."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde cada cuidado atua",
+   "colunas": [
+    [
+     "Na entrada",
+     [
+      "explica o erro a quem digita",
+      "padroniza e-mail e telefone"
+     ]
+    ],
+    [
+     "No banco",
+     [
+      "vale para qualquer origem",
+      "recusa o que viola a regra"
+     ]
+    ],
+    [
+     "Depois",
+     [
+      "conta vazios e repetidos",
+      "confirma se ainda vale"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Validar só na tela e esquecer a importação de planilha.",
+  "Preencher o obrigatório com um valor falso, como 1 de janeiro de 1900."
+ ],
+ "desafio": {
+  "pergunta": "A academia põe UNIQUE no e-mail, mas há alunas cadastradas com Ana@ e ana@. A regra resolve?",
+  "resposta": "Nem sempre, pois a comparação pode diferenciar maiúsculas. Junte primeiro os cadastros repetidos. Depois padronize o e-mail antes de gravar, ou crie o índice único sobre o e-mail em minúsculas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

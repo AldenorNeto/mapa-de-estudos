@@ -1,0 +1,48 @@
+{
+ "id": "b-n1",
+ "nome": "Problema N+1",
+ "pai": "dados",
+ "ordem": 11,
+ "lugar": "É um jeito de usar o banco que multiplica consultas sem que o código deixe ver.",
+ "patente": 6,
+ "motivo": "Passa nos testes com poucos dados e só pesa quando a lista cresce.",
+ "padrao": true,
+ "frase": "Problema N+1 é fazer uma consulta para a lista e depois mais uma para cada item dela.",
+ "exemplo": "Um blog mostra 50 artigos com o nome do autor. São 1 consulta para os artigos e 50 para os autores.",
+ "explicacao": [
+  "Costuma vir de um ORM, a biblioteca que transforma tabelas em objetos, quando ele carrega o autor só no momento em que o código o pede. No laço, cada pedido vira uma ida ao banco.",
+  "Cada consulta é rápida, então nenhuma aparece como lenta. O peso está no número de idas. A 2 ms cada, número inventado, 51 consultas somam 102 ms.",
+  "A solução é pedir de uma vez: um JOIN, ou uma segunda consulta com todos os autores da lista. O ORM costuma ter uma opção para isso. Num JOIN com muitos itens por artigo, as linhas se repetem, e duas consultas tendem a ser melhores.",
+  "Para achar, ligue o registro de consultas e conte quantas uma única tela dispara."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Consultas para abrir a página de 50 artigos",
+   "itens": [
+    [
+     "Uma por autor",
+     51
+    ],
+    [
+     "Autores de uma vez",
+     2
+    ]
+   ],
+   "max": 51,
+   "nota": "Conta: 1 para a lista mais 50 autores dá 51. Com todos juntos, 1 mais 1 dá 2."
+  }
+ ],
+ "erros": [
+  "Guardar os autores em cache em vez de corrigir a consulta.",
+  "Testar com três artigos, quando o custo ainda não aparece."
+ ],
+ "desafio": {
+  "pergunta": "A página passa a mostrar também os comentários de cada um dos 50 artigos. Como buscar sem repetir o problema?",
+  "resposta": "Uma consulta traz os comentários dos 50 artigos de uma vez, filtrando pela lista de ids, e o código os separa por artigo. Ficam 3 consultas no total."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

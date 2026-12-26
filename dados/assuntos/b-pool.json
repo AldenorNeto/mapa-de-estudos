@@ -1,0 +1,52 @@
+{
+ "id": "b-pool",
+ "nome": "Pool de conexões",
+ "pai": "dados",
+ "ordem": 12,
+ "lugar": "É a peça entre a aplicação e o banco que empresta conexões já abertas.",
+ "patente": 6,
+ "motivo": "Um pool mal dimensionado faz pedidos falharem no pico, por falta de conexão ou por excesso delas no banco.",
+ "padrao": true,
+ "frase": "Pool de conexões é um conjunto de conexões abertas que a aplicação pega emprestadas e devolve.",
+ "exemplo": "Uma venda de ingressos roda em 4 cópias, cada uma com pool de 50, num PostgreSQL que aceita 100 conexões.",
+ "explicacao": [
+  "Abrir conexão custa: há rede, autenticação e, no PostgreSQL, um processo novo no servidor. Reaproveitar evita pagar isso a cada pedido.",
+  "O limite vale para a soma. São 4 vezes 50, ou 200, contra 100: no pico, parte é recusada. Com 20 por cópia, são 80 e sobra folga para manutenção. Mais cópias automáticas mudam a conta.",
+  "Aumentar o pool nem sempre acelera, porque o processador do banco é limitado. Um ponto de partida para o total, somando as cópias, é perto de duas vezes os núcleos do banco, ajustado com teste de carga.",
+  "O esgotamento também vem de consulta lenta ou de conexão que não volta, como num erro sem fechamento."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Conexões pedidas contra o limite do banco",
+   "itens": [
+    [
+     "4 cópias com 50",
+     200
+    ],
+    [
+     "Limite do banco",
+     100
+    ],
+    [
+     "4 cópias com 20",
+     80
+    ]
+   ],
+   "max": 200,
+   "nota": "O limite de 100 é o padrão comum do PostgreSQL. As cópias e os tamanhos são inventados."
+  }
+ ],
+ "erros": [
+  "Aumentar o limite do banco sem ver por que as conexões demoram a voltar.",
+  "Segurar a conexão enquanto espera um serviço externo responder."
+ ],
+ "desafio": {
+  "pergunta": "A venda passa de 4 para 10 cópias no dia do show, com pool de 20. O que acontece e o que você muda?",
+  "resposta": "São 200 conexões para um limite de 100, e parte falha. Reduza o pool por cópia, para até 8, ou use um agrupador de conexões entre as cópias e o banco."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

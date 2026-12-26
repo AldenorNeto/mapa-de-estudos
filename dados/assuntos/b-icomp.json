@@ -1,0 +1,69 @@
+{
+ "id": "b-icomp",
+ "nome": "Índice composto",
+ "pai": "b-indice",
+ "ordem": 2,
+ "lugar": "É o índice com mais de uma coluna na chave, onde a ordem delas muda o que ele atende.",
+ "patente": 6,
+ "motivo": "Trocar a ordem das colunas pode deixar o índice quase inútil para a consulta que ele deveria acelerar.",
+ "padrao": true,
+ "frase": "Índice composto é um índice sobre duas ou mais colunas, ordenado pela primeira e, dentro dela, pela seguinte.",
+ "exemplo": "Um hotel de rede busca reservas de Recife entre 1 e 5 de maio. O índice com cidade e depois data vai direto a esse trecho.",
+ "explicacao": [
+  "Pense numa lista telefônica: ordenada por sobrenome e depois por nome. Quem sabe o sobrenome acha rápido. Quem só sabe o nome precisa olhar quase tudo. Essa é a regra do prefixo mais à esquerda.",
+  "Ponha primeiro as colunas filtradas por igualdade e depois a filtrada por intervalo. Após um intervalo, as colunas seguintes costumam só descartar linhas, sem encurtar o trecho lido.",
+  "Alguns bancos conseguem saltar pela primeira coluna quando ela tem poucos valores distintos. Não conte com isso sem conferir o plano de execução."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Qual ordem atende cada consulta",
+   "linhas": [
+    "Recife, de 1 a 5 de maio",
+    "Só de 1 a 5 de maio"
+   ],
+   "colunas": [
+    "(cidade, data)",
+    "(data, cidade)"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Trecho curto",
+      "só Recife nesses dias"
+     ],
+     [
+      "erro",
+      "Trecho maior",
+      "lê todas as cidades nesses dias"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Sem a primeira",
+      "em geral varre muito"
+     ],
+     [
+      "certo",
+      "Trecho curto",
+      "a data vem primeiro"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Criar um índice para cada coluna e esperar o mesmo efeito de um composto.",
+  "Escolher a ordem das colunas pela ordem em que aparecem na tabela."
+ ],
+ "desafio": {
+  "pergunta": "A tela nova filtra só por cidade. O índice (cidade, data) serve ou é preciso outro só de cidade?",
+  "resposta": "Serve: cidade é a primeira coluna, então o banco acha o trecho daquela cidade. Um índice só de cidade repetiria o trabalho e pesaria em cada gravação."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

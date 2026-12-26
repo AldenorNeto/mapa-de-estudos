@@ -137,7 +137,13 @@
   "olap": "o padrão de uso que decide se o banco serve à operação ou à análise",
   "analise": "o lugar separado onde a análise lê sem pesar na operação",
   "s-gov": "quem pode ver cada dado e por quanto tempo ele fica guardado",
-  "d-migra": "como mudar a estrutura de um banco em uso sem parar o sistema"
+  "d-migra": "como mudar a estrutura de um banco em uso sem parar o sistema",
+  "b-indice": "faz a tela achar os pedidos de um cliente sem ler a tabela inteira",
+  "b-plano": "mostra por que uma consulta do painel está lenta, passo a passo",
+  "b-backup": "garante que os pedidos voltam depois de um apagamento ou perda",
+  "b-n1": "explica por que a lista de pedidos pode disparar dezenas de consultas sem ninguém notar",
+  "b-pool": "divide as conexões abertas entre os pedidos que chegam juntos",
+  "b-qualid": "cuida para o pedido e o estoque guardados estarem certos"
  },
  "erros": [
   "Usar o mesmo banco para a operação e para relatórios pesados, e travar as vendas na hora de pico.",

@@ -1,0 +1,53 @@
+{
+ "id": "b-icobre",
+ "nome": "Índice de cobertura",
+ "pai": "b-indice",
+ "ordem": 3,
+ "lugar": "É um jeito de montar o índice para a consulta não precisar abrir a tabela.",
+ "patente": 4,
+ "motivo": "Ajuda em poucas consultas muito repetidas, e errar a escolha apenas engorda o índice.",
+ "padrao": true,
+ "frase": "Índice de cobertura é um índice que já contém todas as colunas que a consulta pede.",
+ "exemplo": "A tela de entrada busca o nome pelo e-mail, milhares de vezes por hora. Com o nome dentro do índice, a resposta pode sair dele.",
+ "explicacao": [
+  "Numa busca comum, o índice acha a posição da linha e o banco vai à tabela buscar o resto. São duas leituras em lugares diferentes. Se o índice tem tudo que foi pedido, a segunda pode ser dispensada.",
+  "No PostgreSQL, a cláusula INCLUDE acrescenta uma coluna que só acompanha a chave, sem servir para buscar. Lá, a tabela ainda é visitada se a página mudou e o VACUUM, a faxina do banco, ainda não passou. O ganho é maior em tabelas que mudam pouco.",
+  "O preço é um índice maior e mais trabalho quando a coluna incluída muda."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Buscar o nome pelo e-mail",
+   "colunas": [
+    [
+     "Índice só com e-mail",
+     [
+      "acha o e-mail no índice",
+      "vai à tabela pegar o nome",
+      "índice pequeno"
+     ]
+    ],
+    [
+     "E-mail com o nome incluído",
+     [
+      "acha o e-mail no índice",
+      "responde ali, se a página permitir",
+      "índice maior"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Pedir todas as colunas com SELECT * e esperar que o índice cubra.",
+  "Incluir colunas largas ou que mudam a todo momento."
+ ],
+ "desafio": {
+  "pergunta": "A tela de entrada passa a mostrar também a foto em texto longo do usuário. Vale incluir a foto no índice?",
+  "resposta": "Não. A coluna é grande, deixaria o índice pesado e pode nem caber numa entrada. Deixe o nome no índice e busque a foto na tabela, numa segunda consulta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

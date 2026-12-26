@@ -1,0 +1,47 @@
+{
+ "id": "b-plano",
+ "nome": "Plano de execução",
+ "pai": "dados",
+ "ordem": 9,
+ "lugar": "É como o banco mostra o caminho que escolheu para responder uma consulta.",
+ "patente": 7,
+ "motivo": "Sem ler o plano, o ajuste de uma consulta lenta vira chute.",
+ "padrao": true,
+ "frase": "Plano de execução é o roteiro que o banco monta para uma consulta: que tabelas lê, por qual caminho e como as junta.",
+ "exemplo": "Um relatório de vendas leva 40 segundos. O plano esperava 10 pedidos de uma loja e encontrou 400 mil.",
+ "explicacao": [
+  "O comando EXPLAIN mostra o plano com custos e linhas estimados. EXPLAIN ANALYZE também executa e mostra o real. Leia de dentro para fora e compare, em cada passo, linhas estimadas e reais.",
+  "Diferença grande explica escolhas ruins. Esperando poucas linhas, o banco usa o nested loop, que repete uma busca para cada linha. Com 400 mil repetições, um hash join, que monta uma tabela em memória, costuma ser melhor. Estatísticas velhas são uma causa; o comando ANALYZE as atualiza.",
+  "O valor de loops importa: tempo e linhas aparecem por repetição, então multiplique. Varredura sequencial nem sempre é erro, pois pode ser o mais barato quando se lê quase tudo."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Linhas da loja: o que o banco esperava e o que veio",
+   "itens": [
+    [
+     "Estimado",
+     10
+    ],
+    [
+     "Real",
+     400000
+    ]
+   ],
+   "max": 400000,
+   "nota": "Números inventados. A estimativa errou 40 mil vezes: 400000 dividido por 10."
+  }
+ ],
+ "erros": [
+  "Rodar EXPLAIN ANALYZE num DELETE e esquecer que ele apaga de verdade.",
+  "Julgar o plano numa base de teste com poucas linhas."
+ ],
+ "desafio": {
+  "pergunta": "Você quer o plano real de um UPDATE que mexe em pedidos, sem alterar os dados. Como faz?",
+  "resposta": "Rode EXPLAIN ANALYZE dentro de uma transação e termine com ROLLBACK, de preferência numa cópia, porque o comando executa e segura travas enquanto a transação está aberta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

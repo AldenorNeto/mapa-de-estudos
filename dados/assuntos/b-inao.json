@@ -1,0 +1,52 @@
+{
+ "id": "b-inao",
+ "nome": "Quando o índice não ajuda",
+ "pai": "b-indice",
+ "ordem": 4,
+ "lugar": "São os casos em que o índice existe, ou existiria, e não paga o que custa.",
+ "patente": 5,
+ "motivo": "Evita criar índices que ninguém usa e que encarecem cada gravação.",
+ "padrao": true,
+ "frase": "Há filtros e tabelas em que o banco ignora o índice, ou em que mantê-lo custa mais do que ele devolve.",
+ "exemplo": "Numa loja, 95% dos produtos estão ativos. Um índice na coluna ativo não ajuda a listar os ativos: ler a tabela direto sai mais barato.",
+ "explicacao": [
+  "Seletividade é quanto o filtro reduz o resultado. Se ele devolve quase tudo, ir do índice à linha, uma por uma, custa mais que varrer a tabela. O mesmo vale para uma tabela minúscula.",
+  "Função na coluna também atrapalha. O índice guarda o e-mail, não o e-mail em minúsculas. Para filtrar assim, crie um índice sobre a própria expressão ou grave o dado já padronizado.",
+  "Há o caso oposto: se só 1% dos pedidos tem erro, um índice parcial, que guarda apenas essas linhas, pode ser pequeno e útil."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma pergunta escrita de dois jeitos",
+   "colunas": [
+    [
+     "Ano calculado na coluna",
+     [
+      "aplica a função ano em cada linha",
+      "o índice de data não serve"
+     ]
+    ],
+    [
+     "Intervalo de datas",
+     [
+      "data de 1 de janeiro em diante",
+      "e antes do 1 de janeiro seguinte",
+      "o índice de data serve"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Concluir que o banco está com defeito porque não usou o índice.",
+  "Testar numa tabela de dez linhas e tirar conclusão sobre milhões."
+ ],
+ "desafio": {
+  "pergunta": "A loja quer listar os 2% de produtos inativos. O índice na coluna ativo passa a valer a pena?",
+  "resposta": "Pode valer, porque o filtro agora é seletivo. Um índice parcial só com os inativos ocupa pouco. Confira com o plano de execução antes e depois."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
