@@ -6,12 +6,21 @@
  "lugar": "One e ones são palavras que substituem substantivos, um caso da gramática.",
  "patente": 1,
  "motivo": "Evita repetir o substantivo, como em the bigger one. Repetir a palavra também funciona.",
- "frase": "Palavra que substitui um substantivo já citado, como em a new one.",
+ "frase": "One e ones ocupam o lugar de um substantivo já citado, para não repetir a mesma palavra.",
  "explicacao": [
-  "One substitui um substantivo já mencionado, para evitar repetição. Em I need a new one, one retoma o nome que já apareceu, como cadeira ou carro, e a frase em português fica Eu preciso de uma nova. Com adjetivo, one vem depois dele, como em the blue one, que significa o azul. Também funciona com números e comparativos, como em the bigger one.",
-  "O plural ones funciona do mesmo jeito, como em Which ones do you want?, que significa quais você quer."
+  "One substitui um substantivo contável no singular que já apareceu. Em I need a new one (preciso de uma nova), one retoma chair, cadeira. O adjetivo vem antes: the white one é a branca.",
+  "O plural é ones. Which ones do you want? quer dizer quais você quer. Também vale com comparativos, como em the bigger one, a maior."
  ],
- "exemplo": "I need a new one. (Eu preciso de uma nova.)",
+ "exemplo": "My chair is broken, so I need a new one. (Minha cadeira quebrou, então preciso de uma nova.)",
+ "erros": [
+  "Dizer a one sem adjetivo no meio. O certo é só one, como em I need one (preciso de uma).",
+  "Usar one para palavra incontável, como water. Nesse caso, repita o nome ou deixe só o adjetivo quando ficar claro."
+ ],
+ "desafio": {
+  "pergunta": "Na loja há duas cadeiras pretas e uma branca. Você quer levar as duas pretas sem repetir chairs. Como diz?",
+  "resposta": "I'll take the black ones. (Vou levar as pretas.) São duas, por isso ones no plural, com o adjetivo black antes."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

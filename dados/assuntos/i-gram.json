@@ -6,11 +6,68 @@
  "lugar": "Gramática é uma das partes do estudo de inglês, junto com vocabulário e conversação.",
  "patente": 3,
  "motivo": "Corrige a forma, que a IA já revisa bem.",
- "frase": "Conjunto de regras que organizam palavras e frases em inglês.",
+ "frase": "Gramática é o conjunto de regras que decide a forma e a ordem das palavras, para uma frase em inglês dizer o que você quis dizer.",
  "explicacao": [
-  "A gramática explica como as palavras mudam de forma e se combinam para formar frases. Ela inclui as classes de palavras, como verbos, substantivos, adjetivos e preposições, e a ordem em que aparecem. Também trata dos tempos verbais, dos modais, das orações e das perguntas. Em inglês, a ordem sujeito, verbo e complemento costuma ser fixa, como em uma frase simples de três partes."
+  "A primeira peça é o verbo, que muda de forma para mostrar o tempo. Saw conta algo que já aconteceu, e I can see fala do que ainda pode acontecer.",
+  "O verbo forma com o sujeito uma oração, e a ordem costuma ser sujeito, verbo e complemento. Com if, uma oração vira condição da outra. Numa condição sobre o futuro como essa, o verbo depois do if costuma ficar no presente, mesmo falando do sábado.",
+  "Dentro das orações, palavras pequenas fixam o sentido. A preposição on apresenta o dia, one retoma a bicicleta e really diz quanto você quer.",
+  "Por último, um conectivo mostra a relação entre as frases. However avisa que vem um contraste: você quer a bicicleta, mas o preço pesa."
  ],
- "exemplo": "She works at night and sleeps in the morning. (Ela trabalha à noite e dorme de manhã.)",
+ "exemplo": {
+  "cena": "Um anúncio oferece duas bicicletas usadas, uma azul e uma vermelha. Você quer ver a azul no sábado e acha o preço um pouco alto.",
+  "passos": [
+   "Comece pelo que aconteceu: I saw your ad for two bikes. (Vi o seu anúncio de duas bicicletas.) Saw é o passado de see.",
+   "Diga qual quer e quanto: I'm really interested in the blue one. (Estou muito interessado na azul.) One evita repetir bike.",
+   "Ponha a condição e o dia: If it's still available, I can see it on Saturday. (Se ainda estiver disponível, posso vê-la no sábado.)",
+   "Ligue a ressalva: However, the price is a little high for me. (Porém, o preço está um pouco alto para mim.)"
+  ]
+ },
+ "problema": "Você quer comprar uma de duas bicicletas usadas de um anúncio. Sabe as palavras soltas, mas não como juntá-las. Sem isso, o vendedor não entende qual você quer, quando pode ir nem se o preço incomoda.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Uma troca pequena muda o recado",
+   "colunas": [
+    [
+     "Na mensagem",
+     [
+      "the blue one: a azul, uma só",
+      "on Saturday: no sábado",
+      "really interested: muito interessado",
+      "However: porém"
+     ]
+    ],
+    [
+     "Trocando",
+     [
+      "the blue ones: as azuis",
+      "on Saturdays: aos sábados",
+      "kind of interested: meio interessado",
+      "So: por isso"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-verbo": "Dá o tempo de cada frase: o anúncio que você viu e a visita que ainda pode fazer.",
+  "i-orac": "Monta cada frase com sujeito e verbo e prende a condição com if ao pedido de visita.",
+  "i-prep": "Encaixa o dia e o assunto, como on Saturday e interested in.",
+  "i-one": "Aponta a bicicleta azul sem repetir a palavra bike.",
+  "i-intens": "Regula a força do recado, do muito interessado ao meio interessado.",
+  "i-conec": "Mostra como uma frase se liga à anterior, como o contraste do preço."
+ },
+ "erros": [
+  "Usar will logo depois do if para falar do sábado. O usual é if it is, no presente.",
+  "Trocar on por in antes de um dia da semana. O certo é on Saturday.",
+  "Omitir o sujeito it, como se faz em português. Em inglês, a oração costuma pedir o sujeito escrito."
+ ],
+ "comecar": "Pegue uma mensagem curta que você precisa mandar. Em cada frase, ache o sujeito e o verbo. Depois confira o tempo do verbo, as preposições e a palavra que liga uma frase à outra.",
+ "desafio": {
+  "pergunta": "O vendedor avisa que a azul já foi vendida. Você agora quer ver a vermelha no domingo, se ela ainda estiver disponível. O que escreve?",
+  "resposta": "If the red one is still available, can I see it on Sunday? (Se a vermelha ainda estiver disponível, posso vê-la no domingo?) Presente depois do if, one no lugar de bike e on antes do dia."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

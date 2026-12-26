@@ -6,11 +6,69 @@
  "lugar": "Tempo verbal é uma característica dos verbos, e cada tempo é um caso desse grupo.",
  "patente": 3,
  "motivo": "Erros aqui raramente impedem o entendimento.",
- "frase": "Forma do verbo que mostra quando a ação acontece: passado, presente ou futuro.",
+ "padrao": true,
+ "frase": "Tempo verbal é a forma do verbo que mostra quando a ação acontece e como ela se liga ao momento da fala.",
+ "problema": "Numa apresentação à equipe, alguém diz I live here since last year. O grupo entende, mas a frase está errada: em inglês, o que começou antes e continua pede outra forma verbal.",
  "explicacao": [
-  "Tempo verbal indica o momento da ação e também se ela está concluída, em andamento ou sem data definida. Em inglês, cada tempo tem forma própria, e o mesmo verbo muda bastante de um para outro. Os mais usados são o presente simples, o passado simples, o presente perfeito e os contínuos. Cada um tem regras próprias, e o sentido depende do contexto."
+  "A primeira pergunta é em que momento a ação está. Se é agora ou sempre, fica no presente. Simples para o que se repete, contínuo para o que é temporário ou está em andamento.",
+  "Se é passado, vem a segunda pergunta: acabou num momento definido ou chega até hoje? Last year pede o passado simples. For a year, quando o período chega até hoje, pede o presente perfeito.",
+  "O futuro no passado aparece quando você está contando o passado e, de lá, olha para a frente. Por isso would surge depois de I thought."
  ],
- "exemplo": "It hasn't been long since you last caused trouble. (Não faz muito tempo desde que você arrumou confusão pela última vez.)",
+ "exemplo": {
+  "cena": "Uma pessoa nova na equipe se apresenta em inglês e precisa falar do trabalho, da mudança de cidade e do que esperava. A situação é inventada.",
+  "passos": [
+   "Diz o que é rotina: I work in the support team. (Trabalho na equipe de suporte.)",
+   "Diz o que é só desta semana: I'm working from home this week. (Esta semana estou trabalhando de casa.)",
+   "Conta a mudança, já encerrada: I moved here last year. (Mudei para cá no ano passado.)",
+   "Liga a mudança a hoje: I've lived here for a year. (Moro aqui há um ano.)",
+   "Lembra o que esperava na época: I thought it would be hard. (Achei que seria difícil.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual forma a apresentação pede",
+   "colunas": [
+    [
+     "Presente",
+     [
+      "I work in support. (sempre)",
+      "I'm working from home. (esta semana)"
+     ]
+    ],
+    [
+     "Passado fechado",
+     [
+      "I moved here last year.",
+      "I thought it would be hard."
+     ]
+    ],
+    [
+     "Até agora",
+     [
+      "I've lived here for a year."
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-pres": "diz o que é rotina ou fato, como o trabalho de quem se apresenta",
+  "i-pass": "conta o que já acabou num momento definido, como a mudança no ano passado",
+  "i-perf": "liga o passado a hoje, como o ano morando na cidade",
+  "i-cont": "mostra o que está em andamento ou é temporário, como a semana de trabalho em casa",
+  "i-futp": "conta o que se esperava do futuro a partir de um ponto do passado"
+ },
+ "erros": [
+  "Usar o presente com since ou for para algo que começou antes: I live here since last year.",
+  "Usar o presente perfeito com data fechada: I have moved here last year.",
+  "Escolher a forma só pela tradução em português, sem pensar no momento da ação."
+ ],
+ "comecar": "Antes de falar, pergunte se a ação é de agora, se já acabou ou se começou antes e continua. Treine com cinco frases sobre a própria rotina.",
+ "desafio": {
+  "pergunta": "Na mesma apresentação, a pessoa está na equipe desde março e continua nela. Ela diz I work in this team since March ou I've worked in this team since March?",
+  "resposta": "I've worked in this team since March. (Trabalho nesta equipe desde março.) Começou no passado e continua, então pede o presente perfeito."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

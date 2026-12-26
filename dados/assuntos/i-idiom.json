@@ -6,12 +6,72 @@
  "lugar": "Expressões idiomáticas são um tipo de vocabulário, porque cada uma tem um sentido próprio que precisa ser memorizado.",
  "patente": 3,
  "motivo": "Ajuda a entender nativos, sem ser necessário usar.",
- "frase": "Expressões que têm um sentido próprio, que não sai da soma das palavras.",
+ "frase": "Expressões idiomáticas são grupos de palavras com um sentido próprio, que você não descobre somando o sentido de cada uma.",
  "explicacao": [
-  "Expressões idiomáticas têm um sentido figurado que não se deduz da soma das palavras. Hands full significa estar ocupado, e out of the blue significa do nada. Por isso não se traduzem palavra por palavra: precisam ser aprendidas inteiras, com o contexto em que aparecem.",
-  "Entre as mais úteis estão it rings a bell (me soa familiar), this is getting old (isso já está enchendo), that's beside the point (isso não vem ao caso) e a matter of time (questão de tempo)."
+  "Cada uma dessas expressões perde o sentido se for lida palavra por palavra. A expressão funciona como um bloco, igual a uma palavra comprida: o significado é do conjunto.",
+  "O sinal de alerta é uma frase com palavras fáceis que não combina com a situação. Aí vale parar, procurar o bloco inteiro num dicionário e reler a mensagem.",
+  "Aprenda cada bloco com uma frase de exemplo, porque a forma quase não muda. Entender vem primeiro. Para usar, confira o tom, pois algumas soam secas ou irritadas."
  ],
- "exemplo": "I've got my hands full today. (Estou com as mãos cheias hoje.)",
+ "exemplo": {
+  "cena": "A festa é no sábado. Na quinta, chegam mensagens da vizinha em inglês, cheias de expressões que o dicionário, palavra por palavra, não resolve.",
+  "passos": [
+   "Ela escreve: The band cancelled out of the blue. (A banda cancelou do nada.) A palavra blue não fala de cor.",
+   "Depois: I've got my hands full. Can you find another one? (Estou atolada. Você consegue achar outra?) O pedido agora fica claro.",
+   "Você sugere um grupo, e ela responde: That name rings a bell. (Esse nome me soa familiar.) Falta confirmar quem são.",
+   "Você diz que eles são caros, e ela corta: That's beside the point. (Isso não vem ao caso.) O urgente é ter música."
+  ]
+ },
+ "problema": "Uma vizinha que organiza com você uma festa de rua escreve: I've got my hands full. Você traduz ao pé da letra, imagina que ela carrega algo e espera. Ela estava pedindo ajuda.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As mensagens da vizinha, de dois jeitos",
+   "colunas": [
+    [
+     "Palavra por palavra",
+     [
+      "fora do azul",
+      "mãos cheias",
+      "toca um sino",
+      "ao lado do ponto"
+     ]
+    ],
+    [
+     "O que ela quis dizer",
+     [
+      "out of the blue: do nada",
+      "hands full: atolada",
+      "rings a bell: soa familiar",
+      "beside the point: não vem ao caso"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-hands": "Explica a recusa ou o pedido de ajuda de quem está atolado.",
+  "i-matter": "Avisa que um desfecho é certo e só falta a hora.",
+  "i-blue": "Conta que algo chegou sem aviso, como o cancelamento da banda.",
+  "i-bell": "Responde quando um nome soa conhecido sem a memória completa.",
+  "i-old": "Reclama do que se repetiu demais, num tom de impaciência.",
+  "i-crash": "Pede ou oferece um aprendizado rápido do essencial.",
+  "i-peeve": "Nomeia a pequena irritação pessoal sem fazer dela uma acusação.",
+  "i-beside": "Afasta um detalhe e devolve a conversa ao que precisa ser decidido.",
+  "i-soso": "Fala de alguém sem dizer o nome, às vezes com irritação.",
+  "i-takein": "Pede tempo para absorver uma notícia ou uma cena.",
+  "i-gotb": "Promete apoio a quem vai enfrentar algo difícil."
+ },
+ "erros": [
+  "Traduzir cada palavra e aceitar um sentido estranho só porque as palavras são conhecidas.",
+  "Trocar uma palavra da expressão por outra parecida. O bloco deixa de ser reconhecido.",
+  "Encher a própria fala de expressões. Uma frase direta costuma bastar."
+ ],
+ "comecar": "Na próxima mensagem ou série, anote uma frase que ficou estranha mesmo com palavras conhecidas. Procure o bloco inteiro, escreva o sentido em português e guarde a frase de exemplo junto.",
+ "desafio": {
+  "pergunta": "A vizinha escreve I've got my hands full e não pede nada. Você tem a tarde livre. O que entende e o que responde?",
+  "resposta": "Ela está atolada. Ofereça ajuda: Do you need a hand? (Precisa de uma mão?) Não espere que ela largue algum objeto."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

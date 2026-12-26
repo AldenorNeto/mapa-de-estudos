@@ -6,12 +6,67 @@
  "lugar": "Verbos são uma parte da gramática, a classe de palavra que organiza a frase.",
  "patente": 3,
  "motivo": "O verbo carrega o tempo e a intenção da frase, por isso é o erro de gramática que mais se nota.",
- "frase": "Palavra que indica ação, estado ou acontecimento em uma frase.",
+ "frase": "Verbo é a palavra que indica ação, estado ou acontecimento, e em inglês a forma dele diz quando e como aquilo acontece.",
  "explicacao": [
-  "O verbo mostra o que o sujeito faz, sente ou é. Em inglês, ele muda de forma conforme o tempo e a pessoa, como em work, works e worked. Muitos verbos têm usos diferentes que mudam o sentido, como do, make, track e lack. Alguns funcionam como auxiliares, como do, have e be, e ajudam a montar negativas, perguntas e tempos compostos.",
-  "Os verbos também se combinam com preposições e com outros verbos, como em agree with, que significa concordar com, e stop smoking, que significa parar de fumar. Por isso, decorar só a tradução nem sempre basta; é preciso ver a palavra que vem depois."
+  "O verbo mostra o que o sujeito faz, sente ou é. Ele muda conforme o tempo e a pessoa: work, works, worked. Por isso o primeiro cuidado é saber quando a ação acontece.",
+  "Alguns verbos ajudam outros. Do, have e be montam negativas, perguntas e tempos compostos. Os modais, como can, acrescentam possibilidade ou permissão ao verbo que vem depois.",
+  "Também importa o que vem em seguida. Stop testing é parar de testar, e stop to test é parar para testar. Alguns pedem preposição, como agree with (concordar com).",
+  "Por isso decorar só a tradução não basta. Verbos como do, make, track e lack mudam de sentido com o uso: track the progress é acompanhar o andamento."
  ],
- "exemplo": "We need to track the progress of this task daily. (Precisamos acompanhar o progresso dessa tarefa diariamente.)",
+ "exemplo": {
+  "cena": "Duda, analista inventada para o exemplo, manda três frases em inglês sobre uma tela de exportação. As três saem com o verbo errado.",
+  "passos": [
+   "Ela escreve Yesterday I work on the export screen. Como foi ontem, o certo é worked (trabalhei).",
+   "Depois, I can to send it today. Modais como can pedem o verbo sem to: I can send it today (posso enviar hoje).",
+   "Por fim, I stopped to test because the server was down. Parar de testar é stopped testing, porque o servidor caiu.",
+   "O colega lê a versão corrigida e entende o que foi feito, o que dá para entregar e o que está parado."
+  ]
+ },
+ "problema": "Duda escreve a um colega estrangeiro I stopped to test, querendo dizer que parou de testar. Ele lê que ela parou outra coisa para testar, e espera um resultado que não vem.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As três frases de Duda",
+   "colunas": [
+    [
+     "Como saiu",
+     [
+      "Yesterday I work",
+      "I can to send it",
+      "I stopped to test (parei para testar)"
+     ]
+    ],
+    [
+     "Como fica",
+     [
+      "Yesterday I worked",
+      "I can send it",
+      "I stopped testing (parei de testar)"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-tempo": "escolhe a forma que situa a ação no tempo, como o worked que faltou na primeira frase de Duda",
+  "i-modal": "acrescentam possibilidade, permissão ou polidez ao verbo, como o can da segunda frase",
+  "i-ing": "a forma em -ing, que pode vir depois de outro verbo, como em stopped testing",
+  "i-part": "levam o verbo para o papel de adjetivo, separando quem causa de quem sente",
+  "i-getp": "contam com get que algo aconteceu com alguém, num tom informal",
+  "i-havegot": "mostra dois jeitos de montar o verbo de posse, com perguntas e negativas diferentes",
+  "i-let": "cobre pedir permissão com let e propor ação conjunta com let's"
+ },
+ "erros": [
+  "Deixar o verbo no presente ao falar de ontem, como em Yesterday I work.",
+  "Pôr to depois de um modal, como em I can to send.",
+  "Tratar stop to e stop -ing como iguais, quando o sentido é oposto."
+ ],
+ "comecar": "Antes de escrever, responda três perguntas sobre o verbo: quando acontece, se há possibilidade ou permissão envolvida e o que vem depois dele.",
+ "desafio": {
+  "pergunta": "O servidor voltou e Duda quer avisar que interrompeu o que fazia a fim de testar a tela. I stopped testing ou I stopped to test?",
+  "resposta": "I stopped to test (parei para testar). Stop to mostra o motivo da parada. I stopped testing diria o contrário, que ela deixou de testar."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "Tempos contínuos são uma família dos tempos verbais, formada com be e -ing.",
  "patente": 2,
  "motivo": "Mostra o que está acontecendo agora. Em português também existe, então sai quase de graça.",
- "frase": "Tempo formado com be e -ing para ações em andamento ou temporárias.",
+ "padrao": true,
+ "frase": "Os tempos contínuos usam be mais o verbo com -ing para mostrar ações em andamento ou situações temporárias.",
  "explicacao": [
-  "Os tempos contínuos usam o verbo be mais o verbo com -ing, como em is working ou were discussing. Eles mostram ação em andamento no momento da fala ou em um período em volta dele. Também servem para situações temporárias, por oposição ao presente simples: I work here é um fato, e I'm working here é uma situação atual. Com verbos de estado, como know e like, o uso costuma ser limitado.",
-  "Por isso, He's working at home today fala só de hoje, e não da rotina."
+  "O be indica quando: is working (está trabalhando) fala de agora, e were discussing (estavam discutindo) fala do passado. A ação pode estar acontecendo neste instante ou num período em volta dele.",
+  "O contraste com o presente simples é entre o permanente e o temporário: I work here é o fato de sempre, e I'm working here descreve a situação atual. Verbos de estado, como know (saber), costumam ficar no simples."
  ],
- "exemplo": "He's working at home today. (Ele está trabalhando em casa hoje.)",
+ "exemplo": "He usually works at the office, but he's working at home today. (Ele costuma trabalhar no escritório, mas hoje está trabalhando em casa.)",
+ "erros": [
+  "Esquecer o be: He working today. O certo é He is working today.",
+  "Usar -ing com verbo de estado: I'm knowing him. O certo é I know him."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo colega vai ficar em casa só esta semana. Você diz He works at home ou He's working at home this week?",
+  "resposta": "He's working at home this week. (Esta semana ele está trabalhando em casa.) É temporário, e He works at home soaria como a situação de sempre."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

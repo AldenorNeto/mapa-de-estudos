@@ -6,12 +6,65 @@
  "lugar": "O gerúndio é uma forma do verbo, por isso fica dentro do grupo de verbos.",
  "patente": 2,
  "motivo": "A mesma forma vira substantivo, adjetivo ou ação. O contexto quase sempre mostra qual é.",
- "frase": "Forma em -ing que pode virar substantivo, adjetivo ou parte de oração.",
+ "padrao": true,
+ "frase": "A forma em -ing de um verbo pode indicar ação em andamento, funcionar como nome ou descrever algo.",
+ "problema": "Quem lê Working from home is convenient e traduz working como trabalhando trava na frase. Ali a palavra é o nome de uma atividade, e é o sujeito.",
  "explicacao": [
-  "O sufixo -ing não define sozinho o tempo verbal. Ele indica a forma, e o papel da palavra depende do contexto. Depois de be, forma o tempo contínuo, como em is working. Quando funciona como nome, indica uma ação ou um conceito, como em Working from home is convenient, que significa trabalhar de casa é prático.",
-  "Também aparece depois de preposições, como em after meeting her, e como adjetivo que descreve uma característica, como em a boring movie. A pergunta útil é se a palavra está funcionando como verbo, substantivo, adjetivo ou como redução de oração."
+  "O sufixo sozinho não diz o tempo da frase. Em I'm working, quem marca o presente é o am. Sem olhar o que vem em volta, não se sabe que papel o -ing tem.",
+  "Há três perguntas que resolvem quase tudo. Tem be antes? Muitas vezes é ação em andamento, mas também pode ser nome ou descrição, como em the meeting was boring. Ocupa o lugar de um nome, ou vem depois de preposição? É atividade. Qualifica outra palavra? É descrição.",
+  "Em inglês, a palavra gerund costuma nomear só o uso como nome. Depois de certos verbos, a escolha entre -ing e to tem regras próprias."
  ],
- "exemplo": "Working from home is convenient. (Trabalhar de casa é prático.)",
+ "exemplo": {
+  "cena": "Um colega manda quatro frases no chat da equipe, todas com -ing, e cada uma usa a forma de um jeito. A situação é inventada.",
+  "passos": [
+   "I'm working from home today. (Hoje estou trabalhando de casa.) Depois de am, é tempo contínuo.",
+   "Working from home is convenient. (Trabalhar de casa é prático.) Aqui é o nome da atividade, o sujeito.",
+   "After finishing the report, I'll call you. (Depois de terminar o relatório, eu te ligo.) Depois de preposição, vem -ing.",
+   "It was a boring meeting. (Foi uma reunião chata.) Aqui descreve a reunião, como um adjetivo."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três papéis do -ing",
+   "colunas": [
+    [
+     "Ação em andamento",
+     [
+      "I'm working today.",
+      "vem depois de be"
+     ]
+    ],
+    [
+     "Nome de atividade",
+     [
+      "Working from home is convenient.",
+      "after finishing",
+      "ocupa lugar de nome"
+     ]
+    ],
+    [
+     "Descrição",
+     [
+      "a boring meeting",
+      "qualifica um nome"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-infin": "decide, depois de um verbo como enjoy ou stop, se vai -ing ou to"
+ },
+ "erros": [
+  "Traduzir todo -ing por gerúndio em português: Working is hard é Trabalhar é difícil.",
+  "Usar o verbo na base depois de preposição: after finish. O certo é after finishing."
+ ],
+ "comecar": "Ao achar um -ing num texto, olhe a palavra anterior e pergunte o que ele faz na frase. Só depois traduza.",
+ "desafio": {
+  "pergunta": "O mesmo colega escreve Working late is tiring. Qual é o papel de working e qual é o de tiring?",
+  "resposta": "Working late é o nome da atividade e sujeito da frase. Tiring descreve essa atividade, como adjetivo: trabalhar até tarde é cansativo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

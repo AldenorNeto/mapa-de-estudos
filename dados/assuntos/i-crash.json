@@ -6,12 +6,21 @@
  "lugar": "Crash course é uma expressão idiomática, com sentido figurado de aprendizado rápido e intensivo.",
  "patente": 1,
  "motivo": "Engana porque crash lembra queda, e é só um curso rápido. Desfeito o susto, está aprendido.",
- "frase": "Crash course é um curso rápido, intensivo e prático, sem nenhuma ideia de falha.",
+ "frase": "Crash course é um curso curto e intensivo, que ensina o essencial de um assunto em pouco tempo.",
  "explicacao": [
-  "Crash course é um curso curto e concentrado, que ensina o básico de um assunto em pouco tempo. A palavra crash aqui não tem o sentido de batida ou acidente, por isso a expressão não quer dizer curso ruim.",
-  "É muito usada em tecnologia, negócios e educação. Pode ser trocada por quick overview ou introductory course, e lembra um bootcamp, embora com nuances diferentes."
+  "Crash sozinho pode ser batida de carro ou travamento de programa, mas em crash course a ideia é de pressa e concentração. Não é um curso ruim nem um curso sobre falhas.",
+  "Vem com in ou on antes do assunto. She gave me a crash course in cooking quer dizer que ela me ensinou o básico de cozinha às pressas."
  ],
- "exemplo": "A crash course on Git and version control. (Um curso intensivo sobre Git e controle de versão.)",
+ "exemplo": "I need a crash course in Git before Monday. (Preciso de um curso intensivo de Git antes de segunda.)",
+ "erros": [
+  "Entender como curso sobre acidentes ou travamentos. O sentido é de aprendizado rápido.",
+  "Esperar domínio do assunto. Um crash course dá a base para começar."
+ ],
+ "desafio": {
+  "pergunta": "Há um curso de Git de seis meses e outro de uma tarde. Você começa a usar Git na segunda. Qual deles você procura quando pede um crash course?",
+  "resposta": "O de uma tarde. Is there a crash course this week? (Há um curso intensivo nesta semana?) É curto e cobre o essencial."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

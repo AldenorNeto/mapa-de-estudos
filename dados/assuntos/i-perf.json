@@ -6,12 +6,45 @@
  "lugar": "Presente perfeito é um dos tempos verbais, usado para ações ligadas ao presente.",
  "patente": 2,
  "motivo": "Confunde brasileiros, mas raramente atrapalha a comunicação.",
- "frase": "Tempo que liga uma ação passada ao presente, formado com have ou has.",
+ "padrao": true,
+ "frase": "O presente perfeito liga o passado ao presente e se forma com have ou has mais o particípio do verbo.",
  "explicacao": [
-  "O presente perfeito junta have ou has com o particípio do verbo, como em have worked ou has gone. Ele mostra uma ação que começou no passado e ainda tem efeito ou continuidade agora. Também aparece com since e for para indicar um período que vai até o presente. Por isso, não se usa com um momento passado específico, como yesterday.",
-  "Em perguntas, ever dá o sentido de alguma vez, como em Have you ever had that place?"
+  "Ele serve para experiências até agora e para o que começou antes e continua, como I have worked here for two years (trabalho aqui há dois anos). Também serve para o passado com efeito agora, como I've lost my keys (perdi as chaves). Since marca o ponto de início e for marca a duração.",
+  "Em perguntas, ever significa alguma vez. O momento exato não é dito. Se a frase traz um tempo já fechado, como yesterday (ontem), o inglês usa o passado simples."
  ],
- "exemplo": "Have you ever had that place? (Você já comeu naquele lugar?)",
+ "exemplo": "Have you ever eaten there? Yes, I've eaten there twice. (Você já comeu lá? Sim, já comi lá duas vezes.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Momento fechado ou até agora?",
+   "colunas": [
+    [
+     "Passado simples",
+     [
+      "I ate there yesterday.",
+      "a data está dita",
+      "o momento já acabou"
+     ]
+    ],
+    [
+     "Presente perfeito",
+     [
+      "I've eaten there twice.",
+      "sem data dita",
+      "vale até agora"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar com tempo fechado: I have seen it yesterday. O certo é I saw it yesterday.",
+  "Traduzir o há do português com o presente simples: I work here for two years. O certo é I have worked here for two years."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma conversa sobre o restaurante, você quer contar que comeu lá ontem. Qual frase usa?",
+  "resposta": "I ate there yesterday. (Comi lá ontem.) Yesterday fecha o momento, então vai o passado simples, e não I've eaten."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

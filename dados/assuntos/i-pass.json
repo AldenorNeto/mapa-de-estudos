@@ -6,12 +6,21 @@
  "lugar": "Passado simples é um dos tempos verbais, usado para ações já concluídas.",
  "patente": 2,
  "motivo": "Conta o que já terminou. O trabalho é decorar os verbos irregulares e usar did.",
- "frase": "Tempo que descreve ações concluídas em um momento específico do passado.",
+ "padrao": true,
+ "frase": "O passado simples é o tempo verbal inglês para ações que começaram e terminaram em um momento do passado.",
  "explicacao": [
-  "O passado simples fala de ações terminadas em um momento definido no passado. O verbo regular recebe -ed, como em worked, e os irregulares têm formas próprias, como went e made. Para negar, usa-se didn't seguido do verbo na forma base, como em didn't appear. Perguntas começam com did, como em Did you call him? (Você ligou para ele?)",
-  "Until combina bem com a negação: He didn't appear until midnight quer dizer que ele só apareceu à meia-noite."
+  "A ação está encerrada, e o momento costuma estar dito ou subentendido, como last night (ontem à noite). Os verbos regulares recebem -ed, como worked. Os irregulares têm forma própria, como went (de go) e made (de make), e precisam ser decorados.",
+  "Na negação e na pergunta, did carrega o passado e o verbo volta à forma base: He didn't call (ele não ligou), Did you call him? (você ligou para ele?). Com until (até), a negação indica que algo só aconteceu naquele momento."
  ],
- "exemplo": "He didn't appear until midnight. (Ele só apareceu à meia-noite.)",
+ "exemplo": "We waited all evening, but he didn't appear until midnight. (Esperamos a noite toda, mas ele só apareceu à meia-noite.)",
+ "erros": [
+  "Marcar o passado duas vezes: He didn't appeared. O certo é He didn't appear.",
+  "Pôr -ed em verbo irregular: He goed home. O certo é He went home."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma noite, um amigo chegou depois e quer saber a que horas ele apareceu. Como perguntar em inglês?",
+  "resposta": "What time did he appear? (A que horas ele apareceu?) O did já marca o passado, por isso appear não recebe -ed."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

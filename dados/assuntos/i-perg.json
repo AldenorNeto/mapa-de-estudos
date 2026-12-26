@@ -6,13 +6,78 @@
  "lugar": "Pergunta é um tipo de oração, por isso faz parte do estudo das orações.",
  "patente": 2,
  "motivo": "A pergunta pede um auxiliar, como do ou did, antes do sujeito. Se ele faltar, ainda dá para entender.",
- "frase": "Frases interrogativas que pedem informação ou confirmação, com do, does ou be.",
+ "frase": "Pergunta em inglês é a frase que pede informação ou confirmação, e quase sempre põe um verbo auxiliar ou be antes do sujeito.",
  "explicacao": [
-  "Perguntas em inglês costumam começar com uma palavra de pergunta, como what, where ou how, seguida de auxiliar e sujeito. Em perguntas simples, o auxiliar vem antes do sujeito, como em Do you ever get hit on by girls? Com o verbo be, a ordem é parecida, como em Where are you based?, que significa onde você está baseado.",
-  "Há padrões prontos por assunto, como What do you do? para profissão, What do you think? para opinião e What do you want to eat? para preferências. Também aparece Where do you live?, com respostas como I live in e And where do you live?."
+  "A ordem comum é palavra de pergunta, auxiliar, sujeito e verbo. What, where e how dizem o que se quer saber. Sem elas, a pergunta começa no auxiliar: Do you live there?",
+  "Com be, um modal como can ou outro auxiliar, como o have de I have seen, basta passá-lo para a frente do sujeito, sem do. Sem auxiliar, do, does ou did carrega o tempo, e o verbo principal fica na forma base.",
+  "Há uma exceção útil. Quando who é o sujeito, não entra do: Who called you? (quem te ligou?).",
+  "Alguns usos pedem atenção ao tom, porque a forma de pergunta pode carregar espanto ou acusação em vez de curiosidade."
  ],
- "exemplo": "What do you do? (O que você faz?)",
- "valeConferir": "A nota dá 'Where abouts are you?' como forma correta, mas a forma comum é 'Where are you?' ou 'Where are you based?'.",
+ "exemplo": {
+  "cena": "Nilo, personagem inventado, prepara as perguntas para a primeira conversa em inglês com a colega.",
+  "passos": [
+   "Para saber onde ela mora ou trabalha, ele usa be antes do sujeito: Where are you based? (Onde você fica?)",
+   "Para a profissão, o verbo não é be, então entra do: What do you do? (O que você faz?)",
+   "Para a opinião, repete a montagem: What do you think of the city? (O que você acha da cidade?)",
+   "Ela responde e devolve: I live in a small town. And where do you live?"
+  ]
+ },
+ "problema": "Nilo, num grupo de conversa, quer conhecer uma colega nova e diz Where you are based? A ordem é de afirmação, e a frase soa como tradução palavra por palavra.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "As perguntas de Nilo",
+   "linhas": [
+    "Verbo be",
+    "Outro verbo"
+   ],
+   "colunas": [
+    "Certo",
+    "Errado"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Where are you based?",
+      "be vai antes de you"
+     ],
+     [
+      "erro",
+      "Where you are based?",
+      "ordem de afirmação"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Where do you live?",
+      "do vai antes de you"
+     ],
+     [
+      "erro",
+      "Where you live?",
+      "falta o do"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-even": "mostra como uma palavra põe espanto ou irritação numa pergunta comum",
+  "i-confr": "mostra perguntas que acusam, para não confundir reprovação com pedido de informação"
+ },
+ "erros": [
+  "Manter a ordem de afirmação, como em Where you are based?",
+  "Pôr o passado duas vezes, como em Where did you lived?",
+  "Perguntar What do you do? querendo saber o que a pessoa faz agora. A frase pergunta a profissão."
+ ],
+ "comecar": "Para cada pergunta, veja primeiro o verbo. Se houver be, modal ou outro auxiliar, passe-o para a frente. Se não houver, ponha do, does ou did antes do sujeito.",
+ "desafio": {
+  "pergunta": "Nilo agora quer saber onde a colega morava antes. Where you lived before?, Where did you lived before? ou Where did you live before?",
+  "resposta": "Where did you live before? (Onde você morava antes?) Did carrega o passado, então live volta à forma base."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

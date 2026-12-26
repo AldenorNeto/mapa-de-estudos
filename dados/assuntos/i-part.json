@@ -6,12 +6,22 @@
  "lugar": "Particípio como adjetivo é um uso do particípio, que fica dentro de Verbos.",
  "patente": 2,
  "motivo": "Evita um erro comum, mas pontual.",
- "frase": "Forma em -ing ou -ed usada como adjetivo para descrever algo ou alguém.",
+ "frase": "Particípio como adjetivo é a palavra terminada em -ing ou -ed que descreve algo ou alguém, como confusing e confused.",
  "explicacao": [
-  "Particípios viram adjetivos quando descrevem algo ou alguém. A regra básica é que -ing descreve a causa, como em a confusing error message, e -ed descreve o efeito ou o estado de uma pessoa, como em confused users. Assim, a coisa é confusing, mas a pessoa fica confused. Uma confusão comum é dizer I'm boring quando se quer dizer I'm bored, que significa estou entediado.",
-  "Outros pares são interesting e interested, tiring e tired. Como regra prática, se o adjetivo aceita very, como em very boring, ele funciona como adjetivo."
+  "Nos adjetivos de sensação, a forma em -ing descreve o que a causa, como em a confusing message, uma mensagem confusa. A forma em -ed descreve quem sente, como em confused users, usuários confusos.",
+  "Por isso trocar a ponta muda o sentido. I'm bored quer dizer estou entediado. I'm boring quer dizer sou chato.",
+  "O mesmo vale para interesting e interested, tiring e tired. Todos aceitam very, como em very tired."
  ],
- "exemplo": "The message is confusing, so the users are confused. (A mensagem é confusa, então os usuários ficam confusos.)",
+ "exemplo": "The error message is confusing, so the users are confused. (A mensagem de erro é confusa, então os usuários ficam confusos.)",
+ "erros": [
+  "Dizer I'm boring para contar que está entediado. O certo é I'm bored.",
+  "Achar que -ed é só para pessoas e -ing só para coisas. Uma pessoa também pode ser boring."
+ ],
+ "desafio": {
+  "pergunta": "Um usuário releu a mensagem de erro dez vezes e se cansou. Onde vai tiring e onde vai tired: na mensagem ou nele?",
+  "resposta": "This message is very tiring, and I'm very tired. (Esta mensagem é muito cansativa, e eu estou muito cansado.) A mensagem causa o cansaço, então -ing; a pessoa sente, então -ed."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

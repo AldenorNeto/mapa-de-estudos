@@ -6,12 +6,61 @@
  "lugar": "Verbos modais são um grupo de verbos, por isso fazem parte do estudo dos verbos.",
  "patente": 3,
  "motivo": "São a base da polidez, que é onde pesam mais.",
- "frase": "Verbos auxiliares que mostram capacidade, permissão, possibilidade ou polidez.",
+ "padrao": true,
+ "frase": "Verbos modais são auxiliares como can, could e might, que acrescentam capacidade, permissão, chance ou polidez.",
+ "problema": "Alguém pede a um colega recém-conhecido: Review this today. A frase está correta, mas soa como ordem. Faltou um modal para transformar a ordem em pedido.",
  "explicacao": [
-  "Verbos modais, como can, could, may, might, would e should, modificam o sentido do verbo principal. Eles não recebem s na terceira pessoa e vêm sempre seguidos do verbo na forma base, sem to. Mostram o grau de certeza, a permissão ou o tom da frase. Por exemplo, can é direto, could é mais educado e might indica baixa chance.",
-  "A escolha entre eles também indica certeza: I can get there é mais seguro que I could get there, que é mais seguro que I might get there."
+  "O modal não é a ação. Ele vem antes do verbo principal e muda o sentido dele. Ele também não recebe s na terceira pessoa e é seguido do verbo na forma base, sem to: she can review.",
+  "O mesmo modal serve a dois usos, e o contexto separa. Em pedidos, ele ajusta o tom: can é direto, could é mais educado e may, com I, pede permissão com formalidade.",
+  "Em afirmações sobre o que vai acontecer, ele mostra a certeza. Numa regra prática, can é mais seguro que could, e could é mais seguro que might. Would e should também são modais, ligados a hipótese e a conselho."
  ],
- "exemplo": "Could you review this? (Você poderia revisar isso?)",
+ "exemplo": {
+  "cena": "Numa sexta de entrega, uma pessoa precisa de revisão, quer fazer uma pergunta e tem de avisar sobre o prazo. A situação é inventada.",
+  "passos": [
+   "Pede com cuidado: Could you review this today? (Você poderia revisar isso hoje?)",
+   "Pede licença em tom formal: May I ask a question? (Posso fazer uma pergunta?)",
+   "Garante o que está ao alcance: I can finish the tests by five. (Consigo terminar os testes até as cinco.)",
+   "Avisa de um risco pequeno: I might need one more day for the report. (Talvez eu precise de mais um dia para o relatório.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Pedido ou previsão?",
+   "colunas": [
+    [
+     "Para pedir",
+     [
+      "Can you help me? (direto)",
+      "Could you review this? (educado)",
+      "May I ask a question? (formal)"
+     ]
+    ],
+    [
+     "Para prever",
+     [
+      "I can finish it. (seguro)",
+      "I could finish it. (possível)",
+      "I might finish it. (chance fraca)"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-could": "gradua a certeza sobre o que se consegue fazer ou pode acontecer, como no aviso de prazo",
+  "i-may": "escolhe o tom de um pedido de permissão, informal ou formal"
+ },
+ "erros": [
+  "Pôr s no modal ou no verbo: She cans review, she can reviews.",
+  "Pôr to depois do modal: I can to finish it.",
+  "Pedir ajuda no imperativo e achar que o tom ficou neutro."
+ ],
+ "comecar": "Para pedir algo no trabalho, comece por Could you e o verbo na base. Ao falar de prazo, escolha can ou might conforme a certeza que você tem de verdade.",
+ "desafio": {
+  "pergunta": "Na mesma sexta, a chance de terminar o relatório hoje é pequena. Você diz I can finish it today ou I might finish it today?",
+  "resposta": "I might finish it today. (Talvez eu termine hoje.) Can soaria como garantia, e o colega contaria com o relatório."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

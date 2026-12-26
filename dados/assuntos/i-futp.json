@@ -6,12 +6,21 @@
  "lugar": "Futuro no passado é um dos tempos verbais, formado com would no lugar de will.",
  "patente": 1,
  "motivo": "É forma rara, que se entende pelo contexto.",
- "frase": "Forma com would para planos ou expectativas vistas a partir do passado.",
+ "padrao": true,
+ "frase": "O futuro no passado usa would para falar de algo que ainda era futuro num momento que já passou.",
  "explicacao": [
-  "O futuro no passado usa would, a forma passada de will, para falar de algo que era futuro em relação a um momento antigo. Pode indicar um plano feito no passado ou uma expectativa que não se confirmou. A forma completa é would mais o verbo na base, e a forma curta é 'd, como em we'd meet.",
-  "É comum em frases de surpresa, quando o que aconteceu não era o esperado, como em I didn't think we'd meet here."
+  "Would funciona aqui como o passado de will. I know we'll meet again (sei que vamos nos encontrar) vira I knew we would meet again quando o saber fica no passado. Na fala, would encurta para 'd.",
+  "A forma é would mais o verbo na base. Serve para planos e expectativas antigas, tenham se cumprido ou não; para planos, também é comum was going to. I didn't think we'd meet here (não achei que a gente fosse se encontrar aqui) mostra surpresa."
  ],
- "exemplo": "I knew we'd meet again one day. (Eu sabia que a gente se encontraria de novo um dia.)",
+ "exemplo": "Two old classmates run into each other. One says: I knew we'd meet again one day. (Dois antigos colegas se esbarram. Um diz: eu sabia que a gente se encontraria de novo um dia.)",
+ "erros": [
+  "Manter will depois de um verbo no passado: I knew we will meet. O certo é I knew we would meet.",
+  "Ler todo 'd como would: em we'd met, ele é had, porque vem seguido de particípio."
+ ],
+ "desafio": {
+  "pergunta": "No reencontro, um deles lembra uma promessa antiga: na despedida, disse que ia ligar. Como contar isso em inglês?",
+  "resposta": "I said I would call. (Eu disse que ia ligar.) A promessa foi feita no passado, então will vira would, e call fica na base."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

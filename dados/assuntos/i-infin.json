@@ -6,12 +6,45 @@
  "lugar": "Escolher entre -ing e to é um caso específico do gerúndio, que tem regras próprias.",
  "patente": 2,
  "motivo": "Em poucos verbos, como stop, trocar a forma muda o sentido. Nos outros, aprende-se qual forma cada um pede.",
- "frase": "Escolher -ing ou to depois de um verbo pode mudar o sentido.",
+ "padrao": true,
+ "frase": "Quando um verbo vem depois de outro, o inglês muitas vezes pede -ing ou to, e a escolha pode mudar o sentido.",
  "explicacao": [
-  "Alguns verbos pedem -ing depois deles, como enjoy, avoid e consider, e outros pedem to com verbo na base, como want e decide. Há verbos que mudam de sentido conforme a forma. Stop smoking quer dizer parar de fumar, mas stop to smoke quer dizer parar para fumar. Remember doing lembra algo do passado, e remember to do indica uma obrigação futura.",
-  "Try doing é testar uma abordagem, e try to do é fazer um esforço para conseguir algo. Em enjoy só se usa -ing, como em I enjoy reading. Já com start e continue, as duas formas quase não mudam o sentido."
+  "Cada verbo tem sua exigência. Enjoy, avoid e consider pedem -ing: I enjoy reading (gosto de ler). Want e decide pedem to mais o verbo na base. Com start e continue, as duas formas quase não mudam o sentido.",
+  "Alguns mudam. Remember e stop com -ing apontam para algo que já aconteceu ou já vinha acontecendo. Com to, apontam para o que vem depois. Try doing é testar um jeito, e try to do é fazer esforço para conseguir."
  ],
  "exemplo": "I remember configuring this server years ago. (Eu me lembro de ter configurado este servidor anos atrás.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo verbo com -ing ou to",
+   "colunas": [
+    [
+     "Com -ing",
+     [
+      "stop smoking: parar de fumar",
+      "remember locking: lembrar que trancou",
+      "try restarting: testar reiniciar"
+     ]
+    ],
+    [
+     "Com to",
+     [
+      "stop to smoke: parar para fumar",
+      "remember to lock: lembrar de trancar",
+      "try to restart: tentar reiniciar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar to depois de enjoy: I enjoy to read. O certo é I enjoy reading.",
+  "Ler stop to smoke como parar de fumar: quer dizer parar para fumar."
+ ],
+ "desafio": {
+  "pergunta": "Você quer que um colega não esqueça de fazer o backup do mesmo servidor amanhã. Remember backing up ou remember to back up?",
+  "resposta": "Remember to back up the server tomorrow. (Lembre de fazer o backup do servidor amanhã.) A tarefa ainda não foi feita, então vai to."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

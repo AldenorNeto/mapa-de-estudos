@@ -6,13 +6,21 @@
  "lugar": "Presente simples é um dos tempos verbais, usado para falar do que é habitual.",
  "patente": 2,
  "motivo": "Fala de rotina e de fatos. Os tropeços são o s do he, she e it, e o do e does ao perguntar ou negar.",
- "frase": "Tempo usado para hábitos, rotinas e fatos que são sempre verdadeiros.",
+ "padrao": true,
+ "frase": "O presente simples é o tempo verbal inglês para hábitos, rotinas e fatos que valem sempre.",
  "explicacao": [
-  "O presente simples fala de rotinas, hábitos e situações permanentes. Na terceira pessoa do singular, o verbo recebe s, como em he works e she sleeps. Para negar e perguntar, usa-se do ou does, como em I don't work here e Where do you live? Ele não serve para ação que acontece agora, porque nesse caso se usa o presente contínuo.",
-  "A diferença entre He works at home, que é uma situação permanente, e He's working at home today, que é temporária, mostra bem essa função. Já He does his work at home fala das tarefas que a pessoa executa em casa."
+  "Ele fala do que se repete ou é permanente: He works at home (ele trabalha em casa, é a situação normal dele). Para uma ação em andamento agora, o inglês usa o presente contínuo.",
+  "Com he, she e it, o verbo ganha s: she works, she sleeps. Na maioria dos verbos, para perguntar ou negar, entra do ou does: I don't work here (não trabalho aqui), Where do you live? (onde você mora?). Com does, o s fica nele e o verbo volta à forma base."
  ],
  "exemplo": "She works at night and sleeps in the morning. (Ela trabalha à noite e dorme de manhã.)",
- "valeConferir": "Os percentuais de frequência de 'works at home' (65%, 25% e 10%) não têm fonte citada, e não consigo confirmá-los.",
+ "erros": [
+  "Esquecer o s: She work at night. O certo é She works at night.",
+  "Repetir o s depois de does: Does she works? O certo é Does she work?"
+ ],
+ "desafio": {
+  "pergunta": "Sobre a mesma mulher, que trabalha à noite, como você pergunta se ela trabalha também nos fins de semana?",
+  "resposta": "Does she work on weekends too? (Ela também trabalha nos fins de semana?) O does leva o s, então work fica sem ele."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
