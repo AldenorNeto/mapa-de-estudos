@@ -1,0 +1,48 @@
+{
+ "id": "sql-junc",
+ "nome": "Junção que multiplica linhas",
+ "pai": "sql",
+ "ordem": 1,
+ "lugar": "É o jeito mais comum de uma consulta bem escrita devolver um total errado: acontece na junção, antes de qualquer soma.",
+ "patente": 8,
+ "motivo": "O total sai maior sem mensagem de erro, e uma junção a mais é algo que a IA acrescenta com facilidade para trazer só mais uma coluna.",
+ "padrao": true,
+ "frase": "Uma junção repete a linha de um lado para cada linha que combina do outro, e a soma feita depois conta o mesmo valor várias vezes.",
+ "explicacao": [
+  "Uma encomenda com três itens vira três linhas, e o valor total dela aparece em cada uma. Trazer itens e pagamentos de uma vez multiplica um pelo outro.",
+  "Para detectar, conte as linhas e os identificadores distintos antes e depois de juntar. Se as linhas crescem e os identificadores não, houve repetição. A correção é somar o lado de muitos antes de juntar, numa subconsulta, ou tirar a junção que não era necessária.",
+  "No sentido oposto, LEFT JOIN mantém a encomenda sem item, com as colunas do item vazias. Um filtro sobre o item no WHERE descarta essas linhas depois da junção. A condição que só escolhe itens vai no ON."
+ ],
+ "exemplo": "Uma padaria tem 3 encomendas, de 100, 60 e 40 reais, com 3, 1 e 2 itens. O certo é 200. Após juntar com itens há 6 linhas, e a soma dá 440.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Soma do valor das 3 encomendas",
+   "unidade": " reais",
+   "itens": [
+    [
+     "Antes da junção",
+     200
+    ],
+    [
+     "Depois da junção",
+     440
+    ]
+   ],
+   "max": 440,
+   "nota": "Números inventados. 100 vezes 3, mais 60 vezes 1, mais 40 vezes 2, dá 440."
+  }
+ ],
+ "erros": [
+  "Pôr DISTINCT na soma: encomendas de mesmo valor viram uma só.",
+  "Conferir com uma encomenda de um único item, em que nada se repete."
+ ],
+ "desafio": {
+  "pergunta": "A encomenda de 100 reais, com 3 itens, foi paga em 2 parcelas. Juntando itens e parcelas, quanto ela soma?",
+  "resposta": "São 3 vezes 2, ou 6 linhas, e ela soma 600. Totalize itens e parcelas em separado, uma linha por encomenda, e só então junte."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

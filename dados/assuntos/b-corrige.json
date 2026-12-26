@@ -1,0 +1,63 @@
+{
+ "id": "b-corrige",
+ "nome": "Correção de dados em produção",
+ "pai": "dados",
+ "ordem": 15,
+ "lugar": "Mexe no conteúdo guardado no banco, enquanto a migração mexe na estrutura das tabelas.",
+ "patente": 9,
+ "motivo": "Um UPDATE com filtro errado altera registros reais em segundos, e o que dependia deles pode já ter saído antes de alguém notar.",
+ "padrao": true,
+ "frase": "Corrigir dados em produção é mudar registros em uso, sabendo o que mudou e podendo voltar.",
+ "explicacao": [
+  "Conte antes, com o mesmo filtro, e olhe uma amostra. Guarde à parte a chave e o valor antigo de cada linha. Ensaie numa cópia.",
+  "Abra uma transação, mude só as chaves guardadas que ainda atendem ao filtro e compare as linhas afetadas com a contagem. Se diferir, faça ROLLBACK. Em autocommit, padrão no MySQL e no SQL Server, cada comando é definitivo. Transação aberta segura travas: decida logo.",
+  "Em volume grande, vá em lotes que peguem só o que ainda está errado, para poder repetir. Para voltar, restaure apenas linhas que ninguém mudou depois.",
+  "Voltar no banco não recolhe o que já saiu, como fatura ou mensagem. Antes, liste quem usa o dado, peça autorização a quem responde por ele e registre o comando."
+ ],
+ "exemplo": "Uma clínica gravou 150 reais em vez de 130 nas consultas de março de um convênio. São 412, mas 72 já foram faturadas e pedem acerto à parte. Restam 340.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A correção das consultas de março",
+   "passos": [
+    [
+     "passo",
+     "Contar e olhar",
+     "412 linhas; separar as 72 faturadas"
+    ],
+    [
+     "dado",
+     "Guardar o antigo",
+     "chave e 150 das 340"
+    ],
+    [
+     "passo",
+     "UPDATE em transação",
+     "só chaves guardadas, ainda 150 e não faturadas"
+    ],
+    [
+     "decisao",
+     "Afetou 340?",
+     "se não, ROLLBACK"
+    ],
+    [
+     "fim",
+     "COMMIT e avisar",
+     "faturamento trata as 72"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ir direto ao UPDATE, sem contar antes.",
+  "Contar com o backup geral para desfazer uma correção pequena."
+ ],
+ "desafio": {
+  "pergunta": "Depois, 20 das 340 se revelam de outro plano, que valia mesmo 150. Você restaura tudo o que guardou?",
+  "resposta": "Não. Volte só as 20, pela chave, se ainda estiverem em 130. Se alguma já foi faturada a 130, trate o acerto à parte."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

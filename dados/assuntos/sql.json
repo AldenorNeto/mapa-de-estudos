@@ -1,0 +1,101 @@
+{
+ "id": "sql",
+ "nome": "Consulta SQL",
+ "pai": "dados",
+ "ordem": 14,
+ "lugar": "É a linguagem com que se pergunta a um banco relacional, e o ponto onde uma pergunta vira número.",
+ "patente": 8,
+ "motivo": "A IA escreve a consulta em segundos, mas quem entrega o número precisa saber lê-la, porque o erro comum devolve resultado em vez de mensagem.",
+ "padrao": true,
+ "frase": "Consulta SQL é o pedido escrito ao banco que diz de quais tabelas partir, que linhas manter, como resumir e o que mostrar.",
+ "problema": "A gerente de uma transportadora pede o frete de maio das entregas fora da capital. A consulta gerada pela IA roda e responde 1.300 reais. Ninguém nota que há entregas contadas duas vezes e outras que ficaram de fora.",
+ "explicacao": [
+  "Leia a consulta na ordem em que o banco a entende, que não é a ordem escrita. Primeiro FROM e junções montam as linhas. Depois WHERE corta, GROUP BY resume, HAVING corta grupos, SELECT calcula as colunas e ORDER BY ordena. O banco pode executar de outro jeito, desde que o resultado seja o mesmo.",
+  "Essa ordem leva à pergunta central: o que é uma linha em cada etapa? Na história, devia ser uma entrega e virou uma tentativa. Saber isso, a chamada granularidade, permite julgar a soma sem conhecer toda a sintaxe.",
+  "Os erros silenciosos ficam nas passagens. A junção repete linhas, o filtro descarta as de valor vazio e o resumo pode misturar grupos de tamanhos diferentes. Quando a pergunta compara uma linha com outra, entram as funções de janela.",
+  "Peça à IA a consulta junto com uma frase dizendo o que é cada linha e o que ficou de fora. Depois confira as duas afirmações contando."
+ ],
+ "exemplo": {
+  "cena": "Maio teve 100 entregas de 20 reais: 40 na capital, 50 no interior e 10 sem cidade preenchida. Caso inventado.",
+  "passos": [
+   "A consulta junta entregas com tentativas, para mostrar a data da última visita, e filtra cidade diferente da capital.",
+   "Das 50 do interior, 15 precisaram de segunda tentativa. As 50 viram 65 linhas, e a soma do frete dá 1.300 reais.",
+   "Quem revisa conta as linhas e as entregas distintas, vê 65 contra 50 e tira a junção. O total cai para 1.000 reais.",
+   "As 10 sem cidade nunca passaram no filtro. São 200 reais que vão à parte, com a pergunta sobre onde foram entregues."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A ordem em que ler a consulta",
+   "passos": [
+    [
+     "dado",
+     "FROM e junções",
+     "montam as linhas; podem repetir"
+    ],
+    [
+     "passo",
+     "WHERE",
+     "corta linhas; o vazio pode sumir"
+    ],
+    [
+     "passo",
+     "GROUP BY e HAVING",
+     "resumem e cortam grupos"
+    ],
+    [
+     "passo",
+     "SELECT",
+     "calcula o que aparece"
+    ],
+    [
+     "fim",
+     "ORDER BY e LIMIT",
+     "ordenam e limitam"
+    ]
+   ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "O frete do interior, antes e depois da revisão",
+   "unidade": " reais",
+   "itens": [
+    [
+     "Primeira consulta",
+     1300
+    ],
+    [
+     "Uma linha por entrega",
+     1000
+    ],
+    [
+     "Sem cidade, à parte",
+     200
+    ]
+   ],
+   "max": 1300,
+   "nota": "Números inventados. 65 vezes 20, 50 vezes 20 e 10 vezes 20."
+  }
+ ],
+ "partes": {
+  "sql-junc": "evita que a entrega com duas tentativas some o frete duas vezes",
+  "sql-nulo": "explica por que as entregas sem cidade saíram do filtro sem aviso",
+  "sql-agreg": "decide o que cada linha do total representa, por cidade, dia ou motorista",
+  "sql-janela": "numera as tentativas de cada entrega, para ficar só com a última antes de juntar"
+ },
+ "erros": [
+  "Aceitar o número porque a consulta rodou sem erro.",
+  "Ler só o SELECT e não olhar como as linhas foram montadas.",
+  "Testar em poucas linhas sem repetição nem campo vazio, onde nada aparece."
+ ],
+ "comecar": "Na próxima consulta que a IA escrever, rode antes uma contagem de linhas e de identificadores distintos sobre o FROM e o WHERE dela. Se os dois números diferem, explique por quê antes de somar.",
+ "desafio": {
+  "pergunta": "A gerente agora quer o número de tentativas de entrega no interior em maio. A junção com tentativas continua errada?",
+  "resposta": "Não. Agora uma linha por tentativa é o que se quer contar, e as 50 entregas dão 65 tentativas. As sem cidade seguem à parte."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

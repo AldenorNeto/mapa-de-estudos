@@ -1,0 +1,54 @@
+{
+ "id": "b-dicio",
+ "nome": "Dicionário de dados",
+ "pai": "dados",
+ "ordem": 16,
+ "lugar": "Descreve o que está guardado nas tabelas do banco, coluna por coluna, para quem consulta ou altera.",
+ "patente": 7,
+ "motivo": "Sem ele, pessoa e agente deduzem o sentido pelo nome da coluna, e um palpite plausível vira relatório errado.",
+ "padrao": true,
+ "frase": "Dicionário de dados é a descrição de cada coluna: o que significa, em que unidade, que valores aceita, quais as exceções e quem responde por ela.",
+ "explicacao": [
+  "O banco informa nome e tipo, mas não o sentido. O agente completa o resto pelo nome, e a consulta roda mesmo assim.",
+  "Anote unidade, sentido de cada código e do vazio, desde quando a regra vale e quem tira dúvidas. Comece pelas colunas que entram em decisão ou cobrança.",
+  "Para não envelhecer, mude a descrição na mesma entrega que muda a coluna. No PostgreSQL, COMMENT ON COLUMN grava o texto no banco, visível a qualquer usuário conectado: não ponha ali nada sigiloso.",
+  "Ao perguntar, entregue as descrições ao agente e confirme com o dono toda coluna sem descrição."
+ ],
+ "exemplo": "Numa pousada, as reservas têm \"valor\", em centavos e com a limpeza, \"data\", o dia em que se reservou, e \"status\", em que 3 é cancelada. A IA somou \"valor\" por \"data\" de junho. Chamou isso de diárias do mês, em reais.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que o nome sugere e o que a coluna guarda",
+   "colunas": [
+    [
+     "Lido pelo nome",
+     [
+      "valor: diárias, em reais",
+      "data: dia da hospedagem",
+      "status 3: desconhecido"
+     ]
+    ],
+    [
+     "Pelo dicionário",
+     [
+      "valor: centavos, com limpeza",
+      "data: dia em que se reservou",
+      "status 3: cancelada"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Gerar o dicionário inteiro pela IA e publicar sem o dono confirmar.",
+  "Repetir o nome da coluna como descrição."
+ ],
+ "desafio": {
+  "pergunta": "A pousada passa a gravar a taxa de limpeza em outra coluna, só nas reservas novas. O que o dicionário precisa dizer?",
+  "resposta": "Que até a data da mudança o valor inclui a limpeza e depois não, para ninguém somar duas regras. E que a coluna nova vazia não quer dizer taxa zero."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

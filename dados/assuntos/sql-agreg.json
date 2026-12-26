@@ -1,0 +1,49 @@
+{
+ "id": "sql-agreg",
+ "nome": "Agrupamento e agregação",
+ "pai": "sql",
+ "ordem": 3,
+ "lugar": "É onde a consulta deixa de devolver registros e passa a devolver resumos, o número que alguém vai ler.",
+ "patente": 7,
+ "motivo": "Todo total e toda média de relatório passam por aqui, e escolher o nível errado muda o número sem quebrar nada.",
+ "padrao": true,
+ "frase": "Agrupar é juntar as linhas que têm o mesmo valor em certas colunas e calcular um resumo, como soma ou média, para cada grupo.",
+ "explicacao": [
+  "O GROUP BY define o que é uma linha do resultado. Agrupar por loja dá uma linha por loja; por loja e dia, uma por loja em cada dia. Antes de ler o número, diga o que cada linha representa.",
+  "WHERE escolhe quais registros entram, antes de agrupar. HAVING escolhe quais grupos ficam, depois de calculado o resumo.",
+  "Não tire média de médias, porque os grupos têm tamanhos diferentes. Divida a soma total pela contagem total.",
+  "DISTINCT pode esconder uma junção que multiplicou linhas. Se o número só bate com ele, ache a origem da repetição."
+ ],
+ "exemplo": "Um mercado tem a loja do centro, com 900 compras de média 20 reais, e a do shopping, com 100 compras de média 120. A média das médias dá 70. A real é 30.000 dividido por 1.000, ou 30.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Compra média do mercado",
+   "unidade": " reais",
+   "itens": [
+    [
+     "Média das duas médias",
+     70
+    ],
+    [
+     "Total dividido por compras",
+     30
+    ]
+   ],
+   "max": 70,
+   "nota": "Números inventados. 900 vezes 20 mais 100 vezes 120 dá 30.000."
+  }
+ ],
+ "erros": [
+  "Publicar média sem a contagem ao lado.",
+  "Usar WHERE para o que é condição sobre o grupo inteiro."
+ ],
+ "desafio": {
+  "pergunta": "O gerente quer só as lojas cuja compra média passa de 50 reais. Alguém filtrou compras acima de 50 no WHERE. Serve?",
+  "resposta": "Não. Isso tira as compras pequenas antes da conta, e toda loja com uma compra acima de 50 passa a ter média acima de 50. Use HAVING AVG(valor) > 50, e só a do shopping aparece."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

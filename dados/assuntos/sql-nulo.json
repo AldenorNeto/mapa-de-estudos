@@ -1,0 +1,54 @@
+{
+ "id": "sql-nulo",
+ "nome": "Valor nulo",
+ "pai": "sql",
+ "ordem": 2,
+ "lugar": "Muda o resultado de filtros, contagens e médias da consulta, sem que nada no texto dela pareça errado.",
+ "patente": 7,
+ "motivo": "Linhas somem de um filtro ou de uma média sem aviso, e a consulta gerada costuma supor que toda coluna está preenchida.",
+ "padrao": true,
+ "frase": "Nulo é a marca de que não há valor na coluna, e comparar qualquer coisa com ele não dá verdadeiro nem falso, dá desconhecido.",
+ "explicacao": [
+  "O WHERE só mantém o verdadeiro. Por isso a linha com multa vazia não passa em multa igual a 10, nem em multa diferente de 10. Use IS NULL.",
+  "As agregações ignoram o vazio. COUNT(*) conta linhas, COUNT(multa) conta multas preenchidas, e AVG divide só por elas. SUM de nenhum valor devolve nulo, e não zero.",
+  "NOT IN é a armadilha maior: se a lista da subconsulta tiver um único nulo, nenhuma linha passa. NOT EXISTS não sofre disso.",
+  "Antes de trocar nulo por zero com COALESCE, pergunte o que o vazio significa. Sem multa, multa não calculada e multa não anotada são diferentes, e só a primeira vale zero."
+ ],
+ "exemplo": "Uma biblioteca tem 4 empréstimos com multa 10, 0, vazio e vazio. A média das multas sai 5, porque é 10 dividido por 2, e não por 4.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As mesmas 4 linhas: multas 10, 0, vazio, vazio",
+   "colunas": [
+    [
+     "Ignorando o vazio",
+     [
+      "COUNT(multa) dá 2",
+      "AVG(multa) dá 5",
+      "multa <> 10 traz 1 linha"
+     ]
+    ],
+    [
+     "Vazio trocado por zero",
+     [
+      "COUNT dá 4",
+      "AVG dá 2,5",
+      "diferente de 10 traz 3 linhas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever coluna = NULL, que nunca é verdadeiro.",
+  "Trocar todo vazio por zero sem saber o que ele quer dizer."
+ ],
+ "desafio": {
+  "pergunta": "A lista de livros nunca emprestados usa NOT IN e volta vazia. Um empréstimo antigo está sem o código do livro. O que houve?",
+  "resposta": "Com um nulo na lista, o NOT IN não dá verdadeiro para livro nenhum. Use NOT EXISTS e leve o empréstimo sem código a quem cuida do cadastro."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

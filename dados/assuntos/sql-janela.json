@@ -1,0 +1,54 @@
+{
+ "id": "sql-janela",
+ "nome": "Funções de janela",
+ "pai": "sql",
+ "ordem": 4,
+ "lugar": "É um recurso da consulta que calcula sobre um grupo de linhas sem juntá-las numa só, ao contrário do agrupamento.",
+ "patente": 5,
+ "motivo": "Aparece em perguntas sobre último registro e variação, mas basta reconhecer e conferir a ordem: a escrita a IA faz bem.",
+ "padrao": true,
+ "frase": "Função de janela calcula, para cada linha, um valor a partir das linhas vizinhas, e mantém todas elas no resultado.",
+ "explicacao": [
+  "A cláusula OVER diz quais vizinhas olhar. PARTITION BY separa os grupos, e ORDER BY dá a sequência dentro de cada um. LAG traz o valor da linha anterior, ROW_NUMBER numera as linhas, e SUM com ORDER BY faz um acumulado.",
+  "Ela costuma substituir a subconsulta que procura o registro mais novo de cada item. Para filtrar o número 1, envolva a consulta em outra, porque o WHERE roda antes da janela.",
+  "O cuidado está no empate. Duas leituras no mesmo horário podem sair em qualquer ordem. Acrescente um segundo critério. No acumulado, o padrão soma juntas as linhas empatadas.",
+  "Confira a versão do banco: LAG existe no SQL Server desde o 2012, e as janelas chegaram no MySQL 8.0 e no SQLite 3.25."
+ ],
+ "exemplo": "Uma farmácia anota a temperatura da geladeira: 4 graus às 8h, 5 às 9h e 9 às 10h. Com LAG, a linha das 10h mostra a anterior, 5, e a diferença, 4.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três leituras da mesma geladeira",
+   "colunas": [
+    [
+     "GROUP BY geladeira",
+     [
+      "devolve 1 linha",
+      "mostra a máxima, 9",
+      "o horário de cada leitura some"
+     ]
+    ],
+    [
+     "Janela por geladeira",
+     [
+      "devolve as 3 linhas",
+      "cada uma com a anterior ao lado",
+      "ROW_NUMBER marca a de 10h"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ordenar do mais antigo para o novo e chamar a linha 1 de última.",
+  "Esquecer PARTITION BY e comparar uma geladeira com outra."
+ ],
+ "desafio": {
+  "pergunta": "A farmácia passa a ter duas geladeiras e quer a última leitura de cada uma. Como a janela fica?",
+  "resposta": "ROW_NUMBER com PARTITION BY geladeira e ORDER BY horário decrescente, mais um desempate. Numa consulta de fora, fique com o número 1."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
