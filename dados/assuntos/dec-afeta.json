@@ -1,0 +1,63 @@
+{
+ "id": "dec-afeta",
+ "nome": "Decisão automática que afeta pessoas",
+ "pai": "dec-resp",
+ "ordem": 4,
+ "lugar": "Fica dentro de Responsabilidade por sistemas autônomos porque aqui o erro do sistema cai sobre alguém de fora, que precisa de resposta.",
+ "patente": 8,
+ "motivo": "Recusar crédito, vaga ou benefício muda a vida de alguém, e a lei dá a essa pessoa o direito de contestar.",
+ "frase": "É a decisão tomada por sistema que muda o acesso de alguém a crédito, vaga ou benefício, e precisa ser contestável.",
+ "explicacao": [
+  "Quem é recusado não vê a regra nem os dados. Se um deles estiver errado, talvez só ele saiba, e só se o sistema disser o que pesou.",
+  "No Brasil, o artigo 20 da LGPD permite pedir revisão de decisão tomada só por tratamento automatizado, e saber os critérios usados, respeitado o segredo comercial.",
+  "A lei brasileira já não exige revisão feita por pessoa. A europeia prevê intervenção humana em certos casos. Confirme com o jurídico o que vale.",
+  "No código, guarde dados usados, versão da regra e motivos. Dê um canal de contestação e, como boa prática, um revisor com poder de mudar o resultado."
+ ],
+ "exemplo": "Um aplicativo recusa aumentar o limite de Ana. Ela pede revisão. O registro mostra que pesou uma dívida já paga, ainda marcada como aberta. A analista corrige o dado e refaz a decisão.",
+ "erros": [
+  "Responder só que o sistema não aprovou.",
+  "Usar um modelo cujos motivos ninguém consegue reconstruir depois."
+ ],
+ "desafio": {
+  "pergunta": "Para o limite de Ana, a equipe propõe: na contestação, rodar o mesmo modelo de novo e enviar o resultado. Basta como revisão?",
+  "resposta": "Como desenho, não. Com o mesmo dado errado, sai a mesma recusa. A revisão precisa conferir o que Ana contesta e poder mudar a decisão."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da recusa à nova decisão",
+   "passos": [
+    [
+     "dado",
+     "Pedido de limite",
+     "renda, histórico e dívidas"
+    ],
+    [
+     "passo",
+     "Sistema recusa",
+     "guarda dados, regra e motivos"
+    ],
+    [
+     "passo",
+     "Ana contesta",
+     "diz que a dívida foi paga"
+    ],
+    [
+     "decisao",
+     "O dado estava errado?",
+     "a analista confere o comprovante"
+    ],
+    [
+     "fim",
+     "Decisão refeita",
+     "com o dado corrigido"
+    ]
+   ]
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

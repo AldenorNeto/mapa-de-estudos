@@ -1,0 +1,54 @@
+{
+ "id": "dec-compl",
+ "nome": "Complacência com a automação",
+ "pai": "dec-resp",
+ "ordem": 3,
+ "lugar": "Fica dentro de Responsabilidade por sistemas autônomos porque é como o responsável continua assinando sem de fato responder pelo que aprovou.",
+ "patente": 9,
+ "motivo": "Quanto mais o agente acerta, menos se olha, e a aprovação humana que deveria barrar o erro raro deixa de barrar.",
+ "frase": "Complacência com a automação é conferir cada vez menos o que a máquina faz, porque ela costuma acertar.",
+ "explicacao": [
+  "Depois de muitos acertos, a tela de aprovação deixa de pedir atenção, ainda mais com outras tarefas disputando o tempo. Acontece com novatos e especialistas, e prática sozinha não resolve.",
+  "O erro parente é o viés de automação: seguir a máquina contra outros sinais, ou não agir porque ela não avisou.",
+  "Pedir mais cuidado rende pouco. Mude o desenho: peça aprovação só do que tem risco, mostre o que foge do normal e bloqueie por regra o que nunca pode passar.",
+  "Depois meça. Se quase tudo é aprovado em segundos, a etapa virou carimbo. Plantar um erro conhecido, sem efeito real, mostra se alguém o pega."
+ ],
+ "exemplo": "Um agente propõe mudanças no código, e uma pessoa aprova. Depois de 40 aprovações sem problema, a 41ª remove o filtro por cliente de uma consulta. Passa em segundos, e uma loja vê pedidos de outra.",
+ "erros": [
+  "Contar o clique de aprovar como revisão feita.",
+  "Confiar que um aviso para ter atenção mantém a atenção."
+ ],
+ "desafio": {
+  "pergunta": "A equipe quer que a pessoa marque uma caixa \"revisei com cuidado\" antes de aprovar cada mudança do agente. Isso resolve o caso do filtro?",
+  "resposta": "Não. A caixa vira mais um clique. Destaque o filtro removido nas mudanças que tocam acesso a dados e tenha um teste que reprove consulta sem ele."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas telas para a mesma mudança",
+   "colunas": [
+    [
+     "Convida ao carimbo",
+     [
+      "pede aprovação de tudo",
+      "mostra só o resumo do agente",
+      "botão aprovar já destacado"
+     ]
+    ],
+    [
+     "Faz olhar",
+     [
+      "pede só o que tem risco",
+      "mostra o filtro removido",
+      "teste barra consulta sem filtro"
+     ]
+    ]
+   ]
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

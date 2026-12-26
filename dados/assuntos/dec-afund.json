@@ -1,0 +1,30 @@
+{
+ "id": "dec-afund",
+ "nome": "Custo afundado e de oportunidade",
+ "pai": "dec-inc",
+ "ordem": 4,
+ "lugar": "Fica dentro de Decisão sob incerteza porque decidir se um trabalho continua, sem saber se vai dar certo, exige separar passado e futuro.",
+ "patente": 6,
+ "motivo": "Insistir no que já foi pago e esquecer o que fica na fila faz um projeto ruim consumir meses de um time.",
+ "frase": "Custo afundado é o que já foi gasto e não volta; custo de oportunidade é o melhor que se deixa de fazer.",
+ "explicacao": [
+  "O gasto passado é igual em qualquer caminho escolhido agora, então não ajuda a escolher. Contam o que falta gastar, o que cada caminho entrega e o que fica parado.",
+  "Ele pesa mesmo assim porque parar parece admitir desperdício. Pergunte: se começássemos hoje, com o que está pronto, escolheríamos este caminho?",
+  "O que está pronto conta se encurta o que falta. O esforço que custou não conta.",
+  "O custo de oportunidade quase nunca aparece, porque ninguém paga por ele. Ao lado de cada opção, escreva o que a equipe deixa de fazer. Código feito depressa por IA também pode ser descartado sem culpa."
+ ],
+ "exemplo": "Uma equipe gastou três meses num sistema próprio de notificações. Faltam dois. Um serviço pronto entra em duas semanas e libera o resto para refazer a tela de pagamento, que perde vendas.",
+ "erros": [
+  "Continuar porque já se investiu muito.",
+  "Comparar só o custo de cada opção, sem dizer o que ficará por fazer."
+ ],
+ "desafio": {
+  "pergunta": "Agora faltam só três dias para terminar o sistema próprio, e o serviço pronto continua levando duas semanas. Os três meses passados mudam a resposta?",
+  "resposta": "Os três meses, não. Mudou o que falta: três dias contra duas semanas favorece terminar, se manter o sistema próprio não sair muito mais caro."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

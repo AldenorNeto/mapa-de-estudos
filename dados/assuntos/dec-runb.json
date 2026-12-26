@@ -1,0 +1,30 @@
+{
+ "id": "dec-runb",
+ "nome": "Runbook",
+ "pai": "dec-incid",
+ "ordem": 4,
+ "lugar": "Fica dentro de Resposta a incidentes porque é a parte da resposta que se prepara com calma, antes de o alerta tocar.",
+ "patente": 6,
+ "motivo": "De madrugada, quem atende o alerta pode não conhecer o sistema, e um roteiro velho leva a agir errado.",
+ "frase": "Runbook é o roteiro curto que diz o que conferir e o que fazer quando um alerta conhecido dispara.",
+ "explicacao": [
+  "Ele tira da memória de uma pessoa o que outra vai precisar sob pressão: o que o alerta significa, quem é afetado, como confirmar, parar o estrago, desfazer e pedir ajuda.",
+  "Envelhece na velocidade em que o sistema muda. Atualize quando for usado, e peça a quem não o escreveu que siga os passos num ambiente seguro. Onde a pessoa parar, falta texto.",
+  "Não cabem nele a investigação de problema novo nem senha. Sequência fixa de comandos, sem julgamento, é melhor automatizar.",
+  "A IA ajuda no rascunho, mas confira cada comando: um nome plausível e errado só aparece na hora ruim."
+ ],
+ "exemplo": "Alerta: fila de e-mails parada há 15 minutos. O roteiro manda ver o tamanho da fila, pausar o envio em massa, reiniciar o consumidor e conferir se a fila baixa. Se não baixar em 10 minutos, chamar a dona do serviço.",
+ "erros": [
+  "Escrever um manual longo que ninguém lê durante o alerta.",
+  "Listar comandos sem dizer como saber se funcionaram."
+ ],
+ "desafio": {
+  "pergunta": "Você reiniciou o consumidor como diz o roteiro, a fila de e-mails não baixou em 10 minutos e apareceu um erro que ele não cita. O que faz?",
+  "resposta": "Para de repetir o passo e chama a dona do serviço, com o que já fez e o erro visto. Depois, o roteiro ganha esse sinal."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

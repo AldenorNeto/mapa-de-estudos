@@ -1,0 +1,30 @@
+{
+ "id": "dec-vies",
+ "nome": "Vieses de decisão",
+ "pai": "dec-inc",
+ "ordem": 3,
+ "lugar": "Fica dentro de Decisão sob incerteza porque é quando falta informação que o atalho mental preenche o vazio sem avisar.",
+ "patente": 7,
+ "motivo": "Confirmação, âncora e otimismo entram em diagnósticos, prazos e escolhas todo dia, e quem os tem não percebe.",
+ "frase": "Vieses de decisão são desvios previsíveis do julgamento, que empurram a escolha para um lado sem a pessoa notar.",
+ "explicacao": [
+  "Confirmação é procurar o que apoia o palpite e ler o resto como exceção. Ancoragem é ficar preso ao primeiro número ouvido. Excesso de otimismo é planejar como se nada fosse atrasar.",
+  "Saber o nome deles protege pouco, porque por dentro cada um parece bom senso. A proteção está no processo, antes de ver a resposta.",
+  "Contra a confirmação, diga o que derrubaria o palpite e olhe isso primeiro. Contra a âncora, cada um anota sua estimativa antes de ouvir os outros. Contra o otimismo, compare com trabalhos parecidos.",
+  "Perguntar à IA \"o problema é o banco, certo?\" entrega o palpite e tende a trazer argumentos a favor dele."
+ ],
+ "exemplo": "A página de compra ficou lenta. Alguém diz que é o banco, e a equipe passa dois dias olhando consultas. Uma medição do tempo por etapa, feita no começo, mostraria que a demora estava no cálculo do frete.",
+ "erros": [
+  "Achar que experiência imuniza contra viés.",
+  "Pedir à IA que confirme a ideia, em vez de pedir o que a derrubaria."
+ ],
+ "desafio": {
+  "pergunta": "O gestor abre a reunião dizendo que a correção da lentidão deve levar uns dois dias. Em seguida pede a estimativa de cada um. O que você muda?",
+  "resposta": "Os dois dias viraram âncora. Peça que cada um estime sozinho, olhando quanto levaram correções parecidas, e só então compare."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

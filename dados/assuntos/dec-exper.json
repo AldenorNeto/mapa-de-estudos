@@ -1,0 +1,30 @@
+{
+ "id": "dec-exper",
+ "nome": "Experimento antes de construir",
+ "pai": "dec-inc",
+ "ordem": 5,
+ "lugar": "Fica dentro de Decisão sob incerteza porque é o jeito de comprar informação antes de pagar o preço inteiro da decisão.",
+ "patente": 7,
+ "motivo": "Uma hipótese errada descoberta em uma semana custa uma semana; descoberta depois do lançamento, custa o projeto.",
+ "frase": "Experimento antes de construir é um teste barato da suposição que, se for falsa, derruba a ideia inteira.",
+ "explicacao": [
+  "Toda ideia se apoia em suposições: que as pessoas querem, que a técnica aguenta, que a conta fecha. Teste primeiro a mais arriscada, a que é ao mesmo tempo incerta e decisiva. Testar a parte fácil só dá confiança falsa.",
+  "O teste não precisa ser o produto. Pode ser um botão que mede o interesse, um atendimento feito à mão ou um código descartável contra o pior caso.",
+  "Antes de rodar, escreva qual resultado faz a equipe desistir. Sem esse corte, qualquer número vira boa notícia.",
+  "O teste tem limite: um clique mostra interesse, não mostra que a pessoa pagaria. E, mesmo com a IA construindo rápido, o que se constrói precisa ser mantido."
+ ],
+ "exemplo": "Antes de criar a entrega com hora marcada, a loja mostra a opção e avisa, ao clique, que ainda não existe. O corte escrito é 50 cliques em 1.000 visitas. Vieram 12, e a equipe não constrói.",
+ "erros": [
+  "Escolher o corte depois de ver o resultado.",
+  "Deixar o código descartável do teste virar o produto."
+ ],
+ "desafio": {
+  "pergunta": "No teste da entrega com hora marcada vieram 90 cliques em 1.000 visitas. O gestor manda construir tudo. Que suposição ainda não foi testada?",
+  "resposta": "Que dá para cumprir o horário e que alguém paga por isso. Um teste seguinte pode oferecer poucas janelas em um bairro, com a entrega combinada à mão."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

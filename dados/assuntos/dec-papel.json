@@ -1,0 +1,91 @@
+{
+ "id": "dec-papel",
+ "nome": "Papéis num incidente",
+ "pai": "dec-incid",
+ "ordem": 3,
+ "lugar": "Fica dentro de Resposta a incidentes porque, antes de parar o estrago, é preciso saber quem decide, quem mexe e quem avisa.",
+ "patente": 6,
+ "motivo": "Sem papéis, duas pessoas mudam o sistema ao mesmo tempo e ninguém avisa os clientes, justo na hora de maior pressa.",
+ "frase": "Papéis num incidente separam quem coordena a resposta, quem altera o sistema e quem informa os demais.",
+ "explicacao": [
+  "Na pressa, um reinicia o servidor enquanto outro volta a versão, e ninguém sabe o que teve efeito.",
+  "O comando mantém a visão do todo, decide a prioridade e distribui tarefas. A operação é a única que altera o sistema. A comunicação dá notícias em intervalos combinados.",
+  "São funções, não cargos. Em equipe pequena, uma pessoa acumula, e o que o comando não delegou continua com ele. Quando o incidente cresce, separe, porque quem está no terminal deixa de ver o todo.",
+  "A troca de comando é dita em voz alta e confirmada por quem assume. Um agente de IA pode investigar, mas mudanças passam pela operação."
+ ],
+ "exemplo": "A venda de ingressos cai às 10h. Bia assume o comando, Caio é o único que mexe no servidor e Duda publica um aviso a cada quinze minutos. Ninguém precisa interromper Caio para saber como está.",
+ "erros": [
+  "Dar o comando automaticamente ao cargo mais alto presente.",
+  "Trocar de comandante sem avisar a equipe."
+ ],
+ "desafio": {
+  "pergunta": "No incidente dos ingressos, um quarto colega vê um erro no log e quer voltar a versão do servidor por conta própria. O que ele faz?",
+  "resposta": "Leva o achado a Bia, que decide. Se for voltar a versão, Caio executa. Mudança por fora confunde o que teve efeito."
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem fala com quem",
+   "nos": [
+    [
+     "bia",
+     "pessoa",
+     "Comando",
+     "Bia decide a prioridade e distribui tarefas."
+    ],
+    [
+     "caio",
+     "pessoa",
+     "Operação",
+     "Caio é o único que altera o servidor."
+    ],
+    [
+     "duda",
+     "pessoa",
+     "Aviso",
+     "Duda informa quem está esperando."
+    ],
+    [
+     "sis",
+     "dado",
+     "Servidor",
+     "O sistema de venda de ingressos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "duda",
+     "bia",
+     "caio"
+    ],
+    [
+     null,
+     null,
+     "sis"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "bia",
+     "caio",
+     "Pede a volta da versão."
+    ],
+    [
+     "caio",
+     "sis",
+     "Volta a versão."
+    ],
+    [
+     "bia",
+     "duda",
+     "Passa o estado atual para o próximo aviso."
+    ]
+   ]
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
