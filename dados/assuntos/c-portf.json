@@ -1,0 +1,30 @@
+{
+ "id": "c-portf",
+ "nome": "Portfólio",
+ "pai": "carr",
+ "ordem": 5,
+ "lugar": "Fica em Carreira porque mostra seu trabalho a quem ainda não trabalhou com você.",
+ "patente": 4,
+ "motivo": "Ajuda quando há pouca experiência para contar, mas pesa pouco se o currículo e a conversa já mostram decisões.",
+ "frase": "Portfólio é uma seleção pequena de projetos seus em que dá para ver o que você decidiu e por quê.",
+ "explicacao": [
+  "Quem avalia tem pouco tempo e costuma abrir poucos. Doze cópias de tutorial mostram que você segue instruções; dois projetos explicados mostram escolhas.",
+  "Na página inicial de cada um, escreva o problema, uma decisão, a opção descartada e o que faria diferente. Na lista de compras: o banco recusa item repetido, porque conferir só na tela falha quando duas pessoas clicam juntas.",
+  "Ponha também como rodar e um teste da regra principal. Se usou IA, diga para quê e saiba defender cada parte.",
+  "Código ou dado de um empregador não entra sem autorização. Se o problema veio do trabalho, recrie-o com dados inventados."
+ ],
+ "exemplo": "Há doze repositórios copiados de cursos. Você troca por dois: uma lista de compras compartilhada e um conversor de planilhas. Caso inventado.",
+ "erros": [
+  "Publicar muitos projetos pela metade, sem dizer o que cada um resolve.",
+  "Deixar senha ou chave no histórico do repositório."
+ ],
+ "desafio": {
+  "pergunta": "Você tem só um fim de semana. Cria um terceiro projeto ou melhora a página da lista de compras, que não explica nada?",
+  "resposta": "Melhoro a lista: problema, decisão, como rodar e um teste do item repetido. Um terceiro sem explicação repetiria o problema."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

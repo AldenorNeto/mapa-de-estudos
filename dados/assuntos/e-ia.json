@@ -1,0 +1,59 @@
+{
+ "id": "e-ia",
+ "nome": "Entrevista com uso de IA",
+ "pai": "e-tec",
+ "ordem": 6,
+ "lugar": "É um tipo de pergunta técnica em que a IA é permitida, e o avaliado é o que você faz com ela.",
+ "patente": 6,
+ "motivo": "É parecida com o trabalho com agentes: quem aceita a saída sem conferir se mostra na hora.",
+ "frase": "Na entrevista com IA permitida, mostre julgamento: pedir com contexto, conferir a resposta e explicar.",
+ "explicacao": [
+  "Antes de tudo, pergunte o que é permitido. Regras variam, e usar ferramenta escondida pode eliminar você.",
+  "Fale a regra antes de pedir: uma reserva que termina às 11h não choca com outra que começa às 11h. Ponha isso no pedido.",
+  "Leia o código em voz alta e rode os casos que você escolheu, sobretudo o da borda. Aqui o resultado sai errado porque a comparação usa menor ou igual onde devia usar menor.",
+  "Corrija, explique por que e diga o que ainda não testou, como fusos diferentes. O entrevistador vê que a decisão foi sua."
+ ],
+ "exemplo": "Pedem uma função que diga se duas reservas de sala se chocam. A IA trata 10h às 11h e 11h às 12h como choque. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Mostrando julgamento",
+   "passos": [
+    [
+     "passo",
+     "Combinar a regra",
+     "11h e 11h não chocam"
+    ],
+    [
+     "passo",
+     "Pedir com contexto",
+     "regra e exemplo"
+    ],
+    [
+     "decisao",
+     "Caso de borda passa?",
+     "teste escolhido por você"
+    ],
+    [
+     "fim",
+     "Explicar",
+     "o que mudou e o que falta"
+    ]
+   ],
+   "volta": "Se falhar, corrija e teste de novo."
+  }
+ ],
+ "erros": [
+  "Colar a resposta sem ler.",
+  "Deixar a IA escolher os casos de teste que confirmam o próprio código."
+ ],
+ "desafio": {
+  "pergunta": "O entrevistador pergunta se uma reserva das 10h às 12h choca com outra das 11h às 11h30. O que você espera e como confere?",
+  "resposta": "Choca: uma está dentro da outra. Acrescento esse caso ao teste, porque uma função que só vê se o começo ou o fim da primeira cai dentro da segunda o deixa passar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "e-cod",
+ "nome": "Entrevista de código",
+ "pai": "e-tec",
+ "ordem": 5,
+ "lugar": "É um tipo de pergunta técnica: resolver um problema pequeno escrevendo código diante de alguém.",
+ "patente": 5,
+ "motivo": "Mostra como você raciocina e testa, mas é só uma das etapas e se treina com problemas pequenos.",
+ "frase": "Na entrevista de código, vale mostrar o raciocínio: perguntar, dar um exemplo, resolver o simples e testar.",
+ "explicacao": [
+  "Antes de digitar, pergunte o que muda o código: maiúscula conta como outra letra? E se todas se repetem?",
+  "Dê um exemplo e confirme a saída: em swiss, o s aparece três vezes, e w é a primeira letra única.",
+  "Diga a ideia em voz alta e comece pela simples: contar cada letra numa passada e, na segunda, devolver a primeira com contagem 1. O tempo cresce junto com o tamanho da palavra.",
+  "Por fim, rode de cabeça com casos difíceis: texto vazio e aabb, que não têm letra única. Se travar, diga onde; a dica do entrevistador faz parte da conversa."
+ ],
+ "exemplo": "Pedem a primeira letra que não se repete numa palavra. Em swiss, a resposta é w. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A ordem na entrevista",
+   "passos": [
+    [
+     "passo",
+     "Perguntar",
+     "maiúsculas? sem resposta?"
+    ],
+    [
+     "dado",
+     "Exemplo",
+     "swiss devolve w"
+    ],
+    [
+     "passo",
+     "Solução simples",
+     "contar e depois procurar"
+    ],
+    [
+     "fim",
+     "Testar",
+     "vazio e aabb"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ficar em silêncio por vários minutos.",
+  "Buscar a solução mais esperta antes de ter uma que funciona."
+ ],
+ "desafio": {
+  "pergunta": "Agora pedem que funcione com um fluxo de letras, respondendo a cada letra nova. Contar tudo de novo a cada vez serve?",
+  "resposta": "Funciona, mas refaz trabalho. Guardo a contagem e uma fila das letras na ordem em que surgiram. A cada letra, tiro da frente as repetidas; a primeira que sobrar é a resposta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

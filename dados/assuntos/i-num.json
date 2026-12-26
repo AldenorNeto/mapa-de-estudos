@@ -1,0 +1,54 @@
+{
+ "id": "i-num",
+ "nome": "Números, datas e horas",
+ "pai": "i-vocab",
+ "ordem": 6,
+ "lugar": "Números, datas e horas fazem parte de Vocabulário: o jeito de ler e escrever quantidades e momentos em inglês.",
+ "patente": 3,
+ "motivo": "Um ponto lido como vírgula ou uma data invertida muda um prazo ou um valor sem ninguém perceber.",
+ "frase": "Em inglês o ponto separa decimais, a ordem da data varia entre países e a hora depende do fuso.",
+ "explicacao": [
+  "1,500 é mil e quinhentos, e 2.5 é dois e meio, lido two point five. A vírgula agrupa milhares, ao contrário do português.",
+  "03/04 é 4 de março nos Estados Unidos e 3 de abril no Reino Unido. Escreva 4 March ou o formato ISO, ano, mês e dia: 2027-03-04.",
+  "At 3 não diz se é manhã ou tarde, nem de onde. Peça 3 p.m. UTC, que é meio-dia em Brasília. Para as 12h, noon (meio-dia) e midnight (meia-noite) evitam dúvida.",
+  "Em porcentagem, errors rose from 2% to 3% (os erros subiram de 2% para 3%) é um ponto percentual, ou 50% de aumento. Diga qual dos dois."
+ ],
+ "exemplo": "Um colega escreve: Deploy on 03/04 at 3. We expect 1,500 users and 2.5 GB of data. Você precisa saber quando e quanto. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Como escrever sem dúvida",
+   "colunas": [
+    [
+     "Ambíguo",
+     [
+      "03/04",
+      "at 3",
+      "up 1%"
+     ]
+    ],
+    [
+     "Claro",
+     [
+      "4 March 2027",
+      "at 3 p.m. UTC",
+      "up one percentage point"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Ler 1,500 como um e meio.",
+  "Marcar reunião sem dizer o fuso."
+ ],
+ "desafio": {
+  "pergunta": "O colega está nos Estados Unidos e confirma que 03/04 é a data dele, às 9 a.m. UTC. Que dia e hora de Brasília?",
+  "resposta": "4 de março às 6h. A ordem americana é mês e dia, e Brasília fica três horas atrás de UTC."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

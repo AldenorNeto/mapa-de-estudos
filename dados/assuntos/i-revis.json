@@ -1,0 +1,58 @@
+{
+ "id": "i-revis",
+ "nome": "Inglês na revisão de código",
+ "pai": "i-escr",
+ "ordem": 2,
+ "lugar": "Inglês na revisão de código é um caso de Escrita técnica: comentar a mudança de outra pessoa por escrito.",
+ "patente": 5,
+ "motivo": "O tom do comentário decide se o autor corrige o defeito ou passa a se defender dele.",
+ "frase": "São formas em inglês de sugerir, perguntar o motivo e bloquear uma mudança sem atacar quem escreveu.",
+ "explicacao": [
+  "O nome é detalhe, e o rótulo nit (ninharia) avisa isso: nit: maybe rename this to totalInCents? (que tal renomear para totalInCents, total em centavos?).",
+  "Sobre as tentativas, falta informação, então pergunte: Could you help me understand why we retry five times here? (pode me ajudar a entender por que tentamos cinco vezes?). Why did you do this? (por que você fez isso?) pode soar como cobrança.",
+  "O risco bloqueia, e o texto diz a consequência e a saída: Blocking: if this request is retried, the customer could be charged twice. Could we add an idempotency key? (bloqueio: repetido o pedido, o cliente pode pagar duas vezes; que tal uma chave contra repetição?). A frase fala do código e do efeito, não de quem escreveu."
+ ],
+ "exemplo": "Você revisa uma mudança de cobrança e vê um nome confuso, cinco tentativas sem explicação e um risco de cobrar duas vezes. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três pesos de comentário",
+   "colunas": [
+    [
+     "Detalhe",
+     [
+      "nit: maybe rename this",
+      "o autor pode ignorar"
+     ]
+    ],
+    [
+     "Pergunta",
+     [
+      "Could you help me understand",
+      "falta saber o motivo"
+     ]
+    ],
+    [
+     "Bloqueio",
+     [
+      "Blocking: possible double charge",
+      "precisa resolver antes"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Suavizar tanto um defeito grave que o autor o lê como opcional.",
+  "Marcar gosto pessoal como bloqueio."
+ ],
+ "desafio": {
+  "pergunta": "O autor responde: It only happens if the network fails (só acontece se a rede falhar). O comentário continua bloqueio?",
+  "resposta": "Sim. Networks do fail, and the retry could charge the customer again. I’d still fix it before merging. (A rede falha, e a repetição poderia cobrar de novo; eu corrigiria antes de juntar.)"
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "i-reun",
+ "nome": "Reuniões",
+ "pai": "i-uso",
+ "ordem": 9,
+ "lugar": "Reuniões é um uso de Comunicação: falar ao vivo, em grupo, sem tempo de reescrever.",
+ "patente": 5,
+ "motivo": "É onde se decidem prazos e riscos: quem não consegue entrar na conversa aceita o que os outros decidiram.",
+ "frase": "Em reuniões em inglês, poucas frases prontas servem para entrar na conversa, passar a palavra, resumir e encerrar.",
+ "explicacao": [
+  "Para entrar, avise antes de argumentar: Sorry to jump in, but can I add something? (desculpe interromper, posso acrescentar algo?). Ganhada a vez, diga o fato e o efeito: The payment tests are still failing, so Thursday looks risky (os testes de pagamento ainda falham, então quinta parece arriscado).",
+  "Depois devolva a palavra a quem decide: What do you think? (o que você acha?). Quando houver acordo, resuma com dono e data: Just to recap, we ship on Monday, and I will update the ticket today (só para recapitular, entregamos na segunda, e eu atualizo o chamado hoje).",
+  "Para encerrar: Anything else before we wrap up? (algo mais antes de encerrarmos?). O resumo é a parte que pega mal-entendido enquanto todos ainda estão presentes."
+ ],
+ "exemplo": "O time vai marcar a entrega para quinta. Você sabe que os testes de pagamento ainda falham e precisa falar antes de fecharem. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da sua entrada ao encerramento",
+   "passos": [
+    [
+     "passo",
+     "Entrar",
+     "Sorry to jump in"
+    ],
+    [
+     "passo",
+     "Passar a palavra",
+     "What do you think?"
+    ],
+    [
+     "passo",
+     "Resumir",
+     "Just to recap"
+    ],
+    [
+     "fim",
+     "Encerrar",
+     "Anything else?"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esperar o silêncio perfeito para falar e descobrir que a decisão já foi fechada.",
+  "Encerrar sem dizer quem faz o quê e até quando."
+ ],
+ "desafio": {
+  "pergunta": "Ninguém responde ao seu alerta, e alguém diz Let’s move on (vamos seguir). O que você diz?",
+  "resposta": "Before we move on, can we agree on who checks the payment tests? (antes de seguir, podemos combinar quem verifica os testes?). Pede uma ação com dono, sem repetir o alerta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

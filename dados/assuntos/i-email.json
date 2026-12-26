@@ -1,0 +1,53 @@
+{
+ "id": "i-email",
+ "nome": "E-mail e mensagem",
+ "pai": "i-uso",
+ "ordem": 10,
+ "lugar": "E-mail e mensagem é um uso de Comunicação: o recado escrito que o outro lê quando puder.",
+ "patente": 5,
+ "motivo": "O leitor decide pelo assunto e pela primeira linha se age agora; um pedido escondido no fim vira atraso.",
+ "frase": "Um bom e-mail em inglês diz no começo o que se pede e até quando, e só depois explica o motivo.",
+ "explicacao": [
+  "O assunto já traz pedido e prazo: Approval needed by Wednesday: new index on the orders table (preciso de aprovação até quarta: índice novo na tabela de pedidos).",
+  "A primeira linha faz a pergunta: Could you approve the change below by Wednesday, 3 p.m. UTC? (pode aprovar a mudança abaixo até quarta, 15h UTC?). O contexto vem depois: Without it, the sales report times out (sem ela, o relatório de vendas estoura o tempo).",
+  "O fecho prevê o não: If you can’t review it, could you point me to someone who can? (se não puder revisar, pode indicar quem possa?). No chat vale a mesma ordem, em menos linhas. Mandar só Hi (oi) e esperar resposta adia o pedido."
+ ],
+ "exemplo": "Você precisa que um colega de outro fuso aprove um índice novo no banco até quarta. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo e-mail, antes e depois",
+   "colunas": [
+    [
+     "Vago",
+     [
+      "Assunto: Question",
+      "Longa história antes do pedido",
+      "Let me know when you can"
+     ]
+    ],
+    [
+     "Claro",
+     [
+      "Assunto: Approval needed by Wednesday",
+      "Pedido na primeira linha",
+      "Prazo com dia, hora e fuso"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever as soon as possible no lugar de um dia e uma hora.",
+  "Juntar três pedidos num e-mail e receber resposta só para um."
+ ],
+ "desafio": {
+  "pergunta": "Quarta passou sem resposta, e o relatório ainda falha. Como você cobra sem acusar?",
+  "resposta": "Following up on the index approval. Could you take a look by noon UTC tomorrow? (retomando a aprovação do índice: pode olhar até amanhã ao meio-dia UTC?). Repete o pedido e dá prazo novo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

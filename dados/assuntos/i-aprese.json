@@ -1,0 +1,46 @@
+{
+ "id": "i-aprese",
+ "nome": "Apresentar um trabalho",
+ "pai": "i-uso",
+ "ordem": 12,
+ "lugar": "Apresentar um trabalho é um uso de Comunicação: falar por alguns minutos e depois responder perguntas.",
+ "patente": 5,
+ "motivo": "É quando quem decide julga o seu trabalho, e uma leitura errada do gráfico ou um chute na resposta custa confiança.",
+ "frase": "Apresentar em inglês é abrir dizendo o objetivo, guiar o olhar pelo gráfico e responder com honestidade.",
+ "explicacao": [
+  "Abra com o assunto: Today I’d like to show what changed after we launched the new signup form (hoje quero mostrar o que mudou depois que lançamos o novo cadastro).",
+  "No gráfico, diga o que se mede antes da conclusão: This chart shows support requests per week (este gráfico mostra os pedidos de ajuda por semana). As you can see, they dropped from 40 to 25 (como podem ver, caíram de 40 para 25).",
+  "Não vá além dos dados: We can’t say the form was the only reason (não dá para dizer que o cadastro foi o único motivo). Se não souber: I don’t know yet. Let me check and get back to you by Friday (ainda não sei; vou verificar e respondo até sexta)."
+ ],
+ "exemplo": "Você mostra que os pedidos de ajuda sobre um cadastro caíram de 40 para 25 por semana depois de uma mudança. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pedidos de ajuda por semana",
+   "itens": [
+    [
+     "Antes",
+     40
+    ],
+    [
+     "Depois",
+     25
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Ler o slide em voz alta em vez de dizer o que ele mostra.",
+  "Inventar uma resposta para não dizer que não sabe."
+ ],
+ "desafio": {
+  "pergunta": "Perguntam: Did the number of new users change too? (o número de usuários novos também mudou?). Você não olhou. O que diz?",
+  "resposta": "I haven’t checked that. Fewer new users could explain part of the drop. I’ll reply by Friday. (Não verifiquei; menos usuários poderia explicar parte da queda. Respondo até sexta.)"
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

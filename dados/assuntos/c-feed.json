@@ -1,0 +1,58 @@
+{
+ "id": "c-feed",
+ "nome": "Receber e dar feedback",
+ "pai": "carr",
+ "ordem": 4,
+ "lugar": "Fica em Carreira porque trabalhar com outras pessoas e melhorar dependem de conversas sobre o que cada um fez.",
+ "patente": 5,
+ "motivo": "Sem ele o mesmo problema se repete, e reagir na defensiva faz as pessoas pararem de avisar.",
+ "frase": "Feedback é dizer a alguém o efeito do que ele fez, para manter ou mudar, e saber ouvir o mesmo sobre você.",
+ "explicacao": [
+  "Ao dar, separe três coisas. Fato: na terça você começou a falar duas vezes enquanto eu explicava. Efeito: não consegui contar o risco. Pedido: pode anotar a dúvida e perguntar no fim?",
+  "O fato é o que uma câmera veria. Você não se importa é uma leitura sua, e a pessoa vai discutir a leitura em vez do ato. Fale a sós e perto do acontecido.",
+  "Ao receber, não responda se defendendo. Peça um exemplo, repita o que entendeu e agradeça. Você pode discordar depois, com calma: ouvir não é aceitar tudo.",
+  "Elogio também é feedback e pede fato: seu resumo no fim evitou que marcássemos a data errada."
+ ],
+ "exemplo": "Na reunião de terça, um colega interrompeu você duas vezes, e um risco ficou sem explicar. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Dar um retorno",
+   "passos": [
+    [
+     "dado",
+     "Fato",
+     "o que se viu, com data"
+    ],
+    [
+     "passo",
+     "Efeito",
+     "o que isso causou"
+    ],
+    [
+     "passo",
+     "Pedido",
+     "o que mudar da próxima vez"
+    ],
+    [
+     "fim",
+     "Ouvir",
+     "o lado da outra pessoa"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dizer você sempre, que vira discussão sobre a palavra sempre.",
+  "Guardar tudo para uma avaliação meses depois."
+ ],
+ "desafio": {
+  "pergunta": "O colega diz que interrompeu porque você estava passando do tempo. O que responde?",
+  "resposta": "Entendi, não tinha percebido o tempo. Da próxima vez me avise com um sinal e me deixe fechar a frase. Levo o ponto dele e mantenho o pedido."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

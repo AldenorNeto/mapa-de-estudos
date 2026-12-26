@@ -1,0 +1,29 @@
+{
+ "id": "i-entend",
+ "nome": "Pedir para repetir",
+ "pai": "i-uso",
+ "ordem": 11,
+ "lugar": "Pedir para repetir é um uso de Comunicação: o que fazer quando a conversa passa e você não acompanhou.",
+ "patente": 5,
+ "motivo": "Fingir que entendeu leva a fazer a tarefa errada; uma pergunta de poucos segundos evita isso.",
+ "frase": "São frases em inglês para pedir repetição, pedir ritmo mais lento e confirmar o que você entendeu.",
+ "explicacao": [
+  "Diga o que falhou, para o outro saber o que mudar. Sorry, I didn’t catch that. Could you say that again? (desculpe, não peguei; pode repetir?) pede repetição. Could you speak a bit more slowly, please? (pode falar um pouco mais devagar?) pede ritmo.",
+  "Se o problema é uma palavra, pergunte por ela: What do you mean by drain? (o que você quer dizer com drain?). Repetir a frase inteira não explicaria o termo.",
+  "Antes de agir, devolva com as suas palavras: So, just to make sure, you want me to restart the second server, not the first one, right? (só para garantir: é para reiniciar o segundo, e não o primeiro, certo?). Se a ação é arriscada, confirme também por escrito no chat."
+ ],
+ "exemplo": "Numa chamada com áudio ruim, um colega pede para reiniciar um dos dois servidores, e você não ouviu qual. Caso inventado.",
+ "erros": [
+  "Responder yes, yes para não interromper, sem ter entendido.",
+  "Dizer só What?, que pode soar ríspido. Sorry? é curto e educado."
+ ],
+ "desafio": {
+  "pergunta": "Você já pediu para repetir duas vezes, e o áudio continua ruim no nome do servidor. O que faz antes de reiniciar?",
+  "resposta": "Could you type the server name in the chat? (pode digitar o nome do servidor no chat?). O texto contorna o áudio, e nada é reiniciado por palpite."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "c-aprend",
+ "nome": "Aprender com IA sem perder a habilidade",
+ "pai": "carr",
+ "ordem": 3,
+ "lugar": "Fica em Carreira porque é o que mantém seu valor: saber decidir e conferir quando a IA escreve o código.",
+ "patente": 8,
+ "motivo": "Quem só aceita o código da IA não acha o erro dela, e a habilidade perdida não aparece até fazer falta.",
+ "frase": "É usar a IA de um jeito em que você continua pensando: tentar antes, explicar de volta e treinar sem ajuda.",
+ "explicacao": [
+  "Tente primeiro, mesmo mal: escreva o que acha que acontece. O erro mostra a lacuna, e a pergunta à IA fica específica. Peça uma dica ou o porquê antes de pedir a solução pronta.",
+  "Depois explique de volta, sem olhar: por que há espera entre as tentativas? Se travar, não aprendeu. No dia seguinte, refaça o trecho sem ajuda. Puxar da memória costuma fixar mais que reler.",
+  "Um estudo preliminar e pequeno com programadores aprendendo uma biblioteca nova achou notas menores logo depois em quem teve IA. Quem pedia explicações se saiu melhor que quem delegou tudo.",
+  "Nem tudo pede esse esforço. Em tarefa descartável ou que você já domina, delegue e confira."
+ ],
+ "exemplo": "Você precisa repetir chamadas que falham, numa biblioteca que não conhece. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Aprender um trecho novo",
+   "passos": [
+    [
+     "passo",
+     "Tentar",
+     "escreva o seu palpite"
+    ],
+    [
+     "passo",
+     "Perguntar",
+     "dica e porquê"
+    ],
+    [
+     "decisao",
+     "Sabe explicar?",
+     "sem olhar o código"
+    ],
+    [
+     "fim",
+     "Refazer depois",
+     "sem ajuda"
+    ]
+   ],
+   "volta": "Se não sabe explicar, volta a perguntar."
+  }
+ ],
+ "erros": [
+  "Achar que entendeu porque o código rodou.",
+  "Ler a explicação da IA e nunca testar se lembra dela."
+ ],
+ "desafio": {
+  "pergunta": "O trecho de repetição precisa ir ao ar hoje, e é a primeira vez que você o vê. O que faz?",
+  "resposta": "Entrego com IA, mas leio, testo o caso de falha e sei explicar. Anoto a lacuna e refaço sem ajuda depois. O prazo adia o treino, não a conferência."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": "e-sysd",
+ "nome": "Entrevista de projeto de sistema",
+ "pai": "e-tec",
+ "ordem": 4,
+ "lugar": "É um tipo de pergunta técnica: desenhar um sistema em conversa, sem resposta única.",
+ "patente": 7,
+ "motivo": "Mostra se você decide antes de construir, e é o julgamento que a IA não assume por você.",
+ "frase": "É a entrevista em que você desenha um sistema em voz alta: requisitos, conta, desenho, gargalo e troca.",
+ "explicacao": [
+  "Comece pelos requisitos e combine o volume: 10 milhões de links novos por mês e 100 acessos para cada um.",
+  "A conta: um mês tem cerca de 2,6 milhões de segundos, logo são uns 4 links criados e 400 acessos por segundo. No pico de 3 vezes, 1.200 acessos por segundo.",
+  "Desenhe o mínimo que funciona: aplicação e banco. Só então aponte o gargalo: se o banco não aguenta as leituras, um cache guarda os destinos mais pedidos.",
+  "Diga a troca: se o link puder ser alterado, o cache pode entregar o destino antigo. Dê um prazo de validade ou apague a cópia na alteração. Feche dizendo o que mediria."
+ ],
+ "exemplo": "Pedem um encurtador de links. Você pergunta o que ele faz: criar o link curto e redirecionar. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O caminho de um acesso",
+   "nos": [
+    [
+     "nav",
+     "pessoa",
+     "Navegador",
+     "Abre o link curto."
+    ],
+    [
+     "app",
+     "passo",
+     "Aplicação",
+     "Acha o destino e redireciona."
+    ],
+    [
+     "cache",
+     "dado",
+     "Cache",
+     "Guarda os destinos mais pedidos."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Guarda todos os links."
+    ]
+   ],
+   "fileiras": [
+    [
+     "nav"
+    ],
+    [
+     "app"
+    ],
+    [
+     "cache",
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "nav",
+     "app",
+     "Pede o link curto."
+    ],
+    [
+     "cache",
+     "app",
+     "Devolve o destino, se o tiver.",
+     "dado"
+    ],
+    [
+     "banco",
+     "app",
+     "Se faltar no cache, informa o destino.",
+     "dado"
+    ],
+    [
+     "app",
+     "nav",
+     "Redireciona para o endereço longo."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Desenhar dez componentes antes de perguntar o volume.",
+  "Citar cache sem dizer o que ele pode entregar errado."
+ ],
+ "desafio": {
+  "pergunta": "O entrevistador diz que cada link é aberto, em média, uma vez só. O cache ainda ajuda?",
+  "resposta": "Quase não. São uns 4 acessos por segundo, o que um banco simples costuma atender sem cache. Eu tiraria o cache e mediria."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

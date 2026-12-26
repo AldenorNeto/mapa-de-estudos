@@ -1,0 +1,55 @@
+{
+ "id": "i-falso",
+ "nome": "Falsos cognatos",
+ "pai": "i-conf",
+ "ordem": 9,
+ "lugar": "Falsos cognatos são um caso de palavras fáceis de confundir: a parecida em português tem outro sentido.",
+ "patente": 4,
+ "motivo": "A frase sai correta e o recado sai trocado, então quase ninguém corrige você.",
+ "frase": "Falso cognato é uma palavra em inglês parecida com uma do português, mas com outro sentido.",
+ "explicacao": [
+  "O certo é I intend to finish the migration today (pretendo terminar a migração hoje), porque pretend é fingir. No trabalho, a mesma armadilha aparece em outras palavras.",
+  "Actually é na verdade; atualmente é currently. Assume costuma ser supor, mas vale também para assumir cargo ou responsabilidade; pegar uma tarefa é take on. Realize costuma ser perceber: realizar testes é run tests. Library é biblioteca, inclusive a de código; livraria é bookstore.",
+  "O risco cresce quando as duas leituras fazem sentido. I assume the service is down quer dizer suponho que o serviço caiu, e não que você assumiu o problema. Na dúvida, leia a definição num dicionário só em inglês e compare com o que quer dizer."
+ ],
+ "exemplo": "Você quer dizer que pretende terminar a migração hoje e escreve I pretend to finish the migration today. O colega lê que você vai fingir.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que você quer dizer e como dizer",
+   "colunas": [
+    [
+     "Em português",
+     [
+      "pretendo",
+      "atualmente",
+      "assumo a tarefa",
+      "realizar testes"
+     ]
+    ],
+    [
+     "Em inglês",
+     [
+      "I intend to",
+      "currently",
+      "I’ll take on the task",
+      "run tests"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Traduzir pela aparência sem conferir a frase de exemplo no dicionário.",
+  "Ler actually como atualmente e datar errado um comportamento do sistema."
+ ],
+ "desafio": {
+  "pergunta": "O colega escreve: I realized the tests. Actually, two are failing. Ele quis dizer que fez os testes. O que a frase diz de fato, e como corrigir?",
+  "resposta": "Realized é percebi, então a frase fica sem sentido. O certo é I ran the tests (rodei os testes). Actually está bom se quer dizer na verdade; para agora, currently."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
