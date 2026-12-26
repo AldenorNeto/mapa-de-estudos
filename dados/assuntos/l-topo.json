@@ -9,8 +9,8 @@
  "padrao": true,
  "frase": "Topologia é a forma como os agentes se conectam, e cada forma muda segurança, velocidade e resiliência.",
  "explicacao": [
-  "Estruturas centralizadas, como estrela ou mestre e escravo, são eficientes, mas frágeis: uma falha ou ataque no centro leva ao colapso. Estruturas descentralizadas, como hierárquica, federada ou líder e seguidor, equilibram controle e robustez.",
-  "Distribuídas, como ponto a ponto, anel ou mercado, são as mais resilientes, mas cada salto a mais custa latência. Nas cadeias e nos anéis, um ataque se propaga menos. Já a estrela perdeu 29,7% de desempenho sob ataque nos testes do estudo NetSafe."
+  "Estruturas centralizadas, como estrela ou mestre e escravo, são eficientes, mas frágeis: uma falha ou ataque no centro leva ao colapso. Hierárquica e federada ficam no meio: cada grupo tem seu coordenador, então a falha de um não derruba todos.",
+  "Distribuídas, como ponto a ponto, anel ou mercado, não dependem de um centro e aguentam melhor a queda de um agente, mas cada salto a mais custa latência. Nas cadeias e nos anéis, um ataque se propaga menos. Já a estrela perdeu 29,7% de desempenho sob ataque num teste com desinformação do estudo NetSafe."
  ],
  "exemplo": "Cinco agentes ligados a um coordenador. Quando ele cai, nenhuma mensagem chega a ninguém, e o sistema inteiro para.",
  "erros": [
@@ -21,7 +21,6 @@
   "pergunta": "Os mesmos cinco agentes passam a se ligar em anel, cada um falando só com dois vizinhos. Se um deles cai, o que acontece com os outros?",
   "resposta": "Os que restaram continuam se falando, porque o anel vira uma linha que ainda liga todos. Só o agente caído fica de fora. Não depender de um centro dá resiliência, mas cada salto a mais soma latência."
  },
- "valeConferir": "A hierarquia aparece como descentralizada, mas em muitos textos ela é tratada como centralizada em cada nível, então essa classificação é discutível.",
  "figuras": [
   {
    "tipo": "comparar",
@@ -57,5 +56,13 @@
    5
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
+  "marca": "1d8e286faf",
+  "fontes": [
+   "https://arxiv.org/abs/2410.15686"
+  ]
  }
 }

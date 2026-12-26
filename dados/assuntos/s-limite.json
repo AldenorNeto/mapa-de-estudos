@@ -11,7 +11,7 @@
  "problema": "Um agente de código recebe acesso ao repositório para ajudar na revisão. Um texto escondido em um arquivo que ele lê convence o modelo a apagar a pasta de testes. Se o modelo fosse a única barreira, o estrago dependeria de ele não cair na armadilha.",
  "explicacao": [
   "O caso mostra a ideia central: o modelo pode ser enganado, então a proteção não pode depender dele. Limites do agente são um conjunto explícito de capacidades autorizadas. Cada agente recebe só o que a sua tarefa exige, que é o princípio do menor privilégio.",
-  "A autorização olha mais que o nome da ferramenta: valida argumentos, recursos e contexto. Cuidado com o que as permissões fazem juntas. Quem edita testes e pode rodá-los executa o código que quiser. Um agente que lê segredo, lê texto de estranhos e publica para fora pode vazar o segredo. Tire uma dessas três.",
+  "A autorização olha mais que o nome da ferramenta: valida argumentos, recursos e contexto. Cuidado com o que as permissões fazem juntas. Quem edita testes e pode rodá-los executa qualquer código, com as permissões que o teste tiver. Um agente que lê segredo, lê texto de estranhos e publica para fora pode vazar o segredo. Tire uma dessas três.",
   "Pedir ao agente que não faça algo é orientação; impedir tecnicamente é controle. Por isso o limite fica fora do modelo, em whitelist e sandbox. Limite apertado demais gera pedido de aprovação a toda hora, e a pessoa passa a aprovar sem ler. Registre cada recusa: uma alta repentina indica ataque ou lista curta demais. Revise também o que nunca é usado, e retire."
  ],
  "exemplo": {
@@ -107,12 +107,12 @@
   "exemploDaIA": true
  },
  "conferido": {
-  "em": "2026-12-24",
-  "por": "Claude (Opus 5.6)",
-  "marca": "45454786cc",
+  "em": "2026-12-26",
+  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
+  "marca": "f1004500e8",
   "fontes": [
-   "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
-   "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+   "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html"
   ]
  }
 }

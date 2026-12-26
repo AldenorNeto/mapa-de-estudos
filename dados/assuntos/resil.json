@@ -117,14 +117,14 @@
   ]
  },
  "conferido": {
-  "em": "2026-12-25",
-  "por": "Claude (Opus 5.6)",
-  "marca": "9c9a232a2b",
+  "em": "2026-12-26",
+  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
+  "marca": "2fe7a9ea89",
   "fontes": [
    "https://sre.google/sre-book/addressing-cascading-failures/",
-   "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
-   "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
-   "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead"
+   "https://martinfowler.com/bliki/CircuitBreaker.html",
+   "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+   "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
   ]
  }
 }

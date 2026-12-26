@@ -21,7 +21,7 @@
  },
  "explicacao": [
   "A história mostra por que um agente que trabalha sozinho precisa de memória. Sem checkpoint, o reinício apaga o progresso, e o agente ou refaz tudo ou deixa pedidos pela metade. Com um checkpoint depois de cada etapa, a execução retoma do último ponto concluído. Esse é o papel da execução durável, a base de um agente que roda em segundo plano.",
-  "Retomar só é seguro se repetir uma etapa não causar dano. Banco e checkpoint são dois sistemas, então o servidor pode cair entre pagar e registrar. Por isso o pagamento leva uma chave tirada do número do pedido, igual em toda tentativa. Há provedor que pode apagar a chave depois de 24 horas, então confira o prazo. Essa propriedade de repetir sem efeito extra se chama idempotência.",
+  "Retomar só é seguro se repetir uma etapa não causar dano. Banco e checkpoint são dois sistemas, então o servidor pode cair entre pagar e registrar. Por isso o pagamento leva uma chave tirada do número do pedido, igual em toda tentativa. Há provedor que pode apagar a chave passadas 24 horas ou mais, então confira o prazo. Essa propriedade de repetir sem efeito extra se chama idempotência.",
   "Nem todo pedido deve ser resolvido sozinho. Se um texto lido pelo agente traz uma ordem falsa, ele pode obedecer, e isso é mais perigoso quando ele tem poder demais. Por isso cada ferramenta recebe só o acesso necessário, e uma pessoa aprova as ações de risco, como um pagamento fora da regra. Permissões e supervisão humana cuidam do que a execução durável não impede.",
   "Por fim, a avaliação diz se cada versão está melhor, com casos guardados e cada falha real virando caso novo. No ar, vigie pagamentos repetidos, o tempo de espera na fila de revisão e o custo por pedido. Com pouco tempo, feche primeiro o que não tem volta: chave e acesso mínimo. Filas, limitação de taxa e orçamento completam o serviço. Libere primeiro com aprovação em tudo e solte aos poucos."
  ],
@@ -142,14 +142,11 @@
   "completado": true
  },
  "conferido": {
-  "em": "2026-12-24",
-  "por": "Claude (Opus 5.6)",
-  "marca": "c823e39b98",
+  "em": "2026-12-26",
+  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
+  "marca": "dc1d098793",
   "fontes": [
-   "https://www.anthropic.com/engineering/building-effective-agents",
-   "https://docs.langchain.com/oss/python/langgraph/persistence",
-   "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
-   "https://docs.temporal.io/temporal"
+   "https://docs.stripe.com/api/idempotent_requests"
   ]
  }
 }
