@@ -58,7 +58,9 @@
  "partes": {
   "w-blue": "a opção de trocar todo mundo de uma vez, com a versão anterior pronta ao lado",
   "w-canary": "a opção de testar com uma fatia real antes de entregar a todos",
-  "w-roll": "a opção econômica que troca as cópias em lotes, muito usada como padrão"
+  "w-roll": "a opção econômica que troca as cópias em lotes, muito usada como padrão",
+  "w-volta": "o limite da volta: até quando repor o código anterior funciona com o dado já gravado",
+  "w-frota": "a opção em ondas para máquinas distantes, conferindo em cada uma o que foi instalado"
  },
  "erros": [
   "Escolher canary sem ter como medir a versão nova em separado.",

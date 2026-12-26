@@ -1,0 +1,70 @@
+{
+ "id": "dec-sever",
+ "nome": "Severidade do incidente",
+ "pai": "dec-incid",
+ "ordem": 6,
+ "lugar": "Fica dentro de Resposta a incidentes porque o nível escolhido define quem é chamado e com que pressa.",
+ "patente": 6,
+ "motivo": "Errar o nível custa dos dois lados: ou um problema grave espera o horário comercial, ou a equipe é acordada à toa.",
+ "frase": "Severidade é o nível de gravidade de um incidente, decidido pelo estrago em quem usa, para saber quem chamar e com que urgência.",
+ "explicacao": [
+  "A causa costuma ser desconhecida no começo, e um erro de uma linha pode parar tudo. Classifique pelo que se vê: quantos são afetados, o que não conseguem fazer, se há contorno e se há prazo, dinheiro ou dado exposto.",
+  "Escreva poucos níveis, com exemplos da própria empresa, e o que cada um aciona. Na dúvida entre dois, use o mais grave, como orienta o guia de incidentes da PagerDuty.",
+  "O nível muda quando os fatos mudam. Subir ou descer é rotina, e vale dizer em voz alta e anotar a hora."
+ ],
+ "exemplo": "No portal de uma escola, o boleto não abre. São 3 famílias pela manhã, que usam a segunda via enviada por e-mail: nível 3. Às 14h são 200, o e-mail também parou e a matrícula fecha hoje: sobe para o nível 1, mesmo sem saber a causa.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O nível no portal da escola",
+   "linhas": [
+    "Muitas famílias",
+    "Poucas famílias"
+   ],
+   "colunas": [
+    "Sem contorno",
+    "Com contorno"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Nível 1",
+      "chama agora"
+     ],
+     [
+      "certo",
+      "Nível 2",
+      "no mesmo dia"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Nível 2",
+      "no mesmo dia"
+     ],
+     [
+      "certo",
+      "Nível 3",
+      "entra na fila"
+     ]
+    ]
+   ],
+   "nota": "Vale para falha de acesso. Dado exposto pesa mais que o número de famílias."
+  }
+ ],
+ "erros": [
+  "Esperar ter certeza do tamanho do problema antes de chamar mais gente.",
+  "Classificar como leve porque o conserto parece simples."
+ ],
+ "desafio": {
+  "pergunta": "O portal da escola mostra a nota de um aluno para outra família. Só um caso foi visto. É nível baixo?",
+  "resposta": "Não. Dado pessoal exposto pesa mais que o número de casos, e não se sabe quantos houve. Trate como o nível mais alto, avise quem cuida de privacidade e reduza se a apuração mostrar outra coisa."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

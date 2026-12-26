@@ -65,7 +65,8 @@
   "w-deploy": "define quem encontra a versão nova primeiro e como voltar",
   "w-flag": "deixa o código ir para produção antes de a funcionalidade ser liberada",
   "w-dora": "mede a vazão e a instabilidade do caminho inteiro",
-  "w-fatia": "reduz cada mudança a um tamanho fácil de revisar, testar e desfazer"
+  "w-fatia": "reduz cada mudança a um tamanho fácil de revisar, testar e desfazer",
+  "w-mud": "prepara toda alteração no que está em uso, também a de configuração e dado, com conferência e volta"
  },
  "erros": [
   "Automatizar o caminho e continuar publicando um mês de mudanças de cada vez.",

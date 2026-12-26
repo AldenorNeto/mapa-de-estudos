@@ -1,0 +1,62 @@
+{
+ "id": "d-offline",
+ "nome": "Funcionar sem rede",
+ "pai": "resil",
+ "ordem": 5,
+ "lugar": "Fica dentro de Resiliência porque é continuar trabalhando quando a dependência que falha é a própria rede.",
+ "patente": 7,
+ "motivo": "Quem trabalha na rua ou em galpão perde sinal todo dia, e um envio mal desenhado some ou duplica registros sem avisar.",
+ "frase": "Funcionar sem rede é guardar o que foi feito no próprio aparelho e enviar depois, sem perder nem duplicar, e dizendo à pessoa o que ainda não subiu.",
+ "explicacao": [
+  "Cada registro recebe no aparelho um identificador único, como um UUID, que não depende do servidor. No reenvio, o servidor reconhece o repetido.",
+  "Guarde duas horas: a do fato e a do envio. O relógio do aparelho pode estar errado, então o servidor anota quando recebeu.",
+  "Alguém pode ter mudado o mesmo pedido no escritório. Decida antes quem vence ou quem resolve. O que depende de um saldo único, como gastar um crédito, não deve ser confirmado sem rede."
+ ],
+ "exemplo": "Uma entregadora de transportadora dá baixa na encomenda 88 às 10h, num subsolo sem sinal. O app mostra \"guardado, falta enviar\". Às 10h40 a rede volta, o envio sobe, e a resposta se perde. O reenvio não cria outra baixa.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A baixa da encomenda 88",
+   "passos": [
+    [
+     "dado",
+     "Baixa no aparelho",
+     "com identificador e hora do fato"
+    ],
+    [
+     "passo",
+     "Mostra \"falta enviar\"",
+     "a pessoa sabe o que não subiu"
+    ],
+    [
+     "decisao",
+     "Há rede para enviar?",
+     "se não, tenta mais tarde"
+    ],
+    [
+     "passo",
+     "Servidor confere o identificador",
+     "repetido não entra de novo"
+    ],
+    [
+     "fim",
+     "Marca como enviado",
+     "sem confirmação, reenvia"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Apagar do aparelho ao enviar, antes de o servidor confirmar.",
+  "Mostrar \"salvo\" do mesmo jeito para o que subiu e para o que só está no aparelho."
+ ],
+ "desafio": {
+  "pergunta": "Enquanto a entregadora estava sem sinal, o escritório cancelou a encomenda 88. A baixa das 10h deve ser descartada?",
+  "resposta": "Não. A entrega pode ter acontecido, e apagar esconde o fato. O servidor guarda a baixa, marca o conflito com o cancelamento e avisa quem decide, com a hora de cada ação."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

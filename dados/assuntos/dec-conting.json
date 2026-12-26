@@ -1,0 +1,29 @@
+{
+ "id": "dec-conting",
+ "nome": "Operar sem o sistema",
+ "pai": "dec-incid",
+ "ordem": 5,
+ "lugar": "Fica dentro de Resposta a incidentes porque, enquanto a equipe técnica trabalha, o atendimento precisa continuar de algum jeito.",
+ "patente": 8,
+ "motivo": "Balcão e telefone não esperam o sistema voltar, e o que se anota sem combinar costuma se perder ou entrar em dobro.",
+ "frase": "Operar sem o sistema é seguir um plano manual combinado antes, para atender durante a queda e depois registrar tudo sem perder nem duplicar.",
+ "explicacao": [
+  "Mitigar cuida do sistema; este plano cuida do trabalho. Prepare antes, porque a lista necessária está dentro do que caiu.",
+  "Defina quem declara o modo manual, depois de quanto tempo, e o mínimo a anotar. Folhas numeradas mostram se alguma sumiu. Diga também o que fica suspenso, por ser arriscado fazer de memória.",
+  "Na volta, uma pessoa relança com a hora em que o fato ocorreu, risca cada linha e compara totais. Ensaie num dia calmo."
+ ],
+ "exemplo": "O sistema de uma clínica cai às 9h. A recepção usa a agenda do dia, impressa às 6h, e anota nome, hora, telefone e o que foi feito. Ao fim, há 23 linhas no papel e 22 relançadas no sistema: falta uma, achada antes de fechar o dia.",
+ "erros": [
+  "Deixar o plano e os telefones guardados apenas no sistema que pode cair.",
+  "Relançar com a hora da digitação e estragar a agenda e os relatórios do dia."
+ ],
+ "desafio": {
+  "pergunta": "Na clínica, o sistema cai e um paciente pede a repetição de uma receita que só está no prontuário. O plano manual deve cobrir isso?",
+  "resposta": "Deve dizer que fica suspenso. Repetir de memória arrisca dose ou remédio errado. A recepção anota o pedido, avisa o prazo ao paciente e encaminha a um profissional; urgência segue outro caminho combinado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "w-mud",
+ "nome": "Mudança em produção",
+ "pai": "w-entrega",
+ "ordem": 8,
+ "lugar": "Fica dentro de Entrega de software porque nem tudo que chega à produção passa pelo pipeline: configuração, regra e correção de dado também mudam o sistema.",
+ "patente": 8,
+ "motivo": "A equipe de SRE do Google relata que, na experiência dela, cerca de 70% das quedas vêm de mudanças no que está no ar. Não é lei geral, mas diz onde olhar.",
+ "frase": "Mudança em produção é qualquer alteração no que está em uso, seja código, configuração, regra ou dado, e pede um plano para conferir e para voltar.",
+ "explicacao": [
+  "Antes de mexer, responda por escrito: o que muda, quem é afetado, qual a hora, quem avisar, como saber que deu certo e como voltar.",
+  "Configuração costuma escapar da revisão por parecer só um número. Mas o sistema pode aplicá-lo de imediato a tudo o que já existe, e voltar o número não recolhe o que já saiu.",
+  "O preparo cresce com o alcance e com a dificuldade de desfazer. Trocar o texto de um aviso pede pouco. Recalcular dívidas pede ensaio, uma segunda pessoa e hora marcada."
+ ],
+ "exemplo": "Uma biblioteca vai baixar o prazo de empréstimo de 14 para 7 dias. A pergunta \"quem é afetado?\" revela que os livros já emprestados seriam recalculados, e os que passaram de 7 dias ganhariam multa na hora. A regra passa a valer só para empréstimos novos.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quanto preparo cada mudança pede",
+   "colunas": [
+    [
+     "Texto de um aviso",
+     [
+      "uma pessoa confere na tela",
+      "volta trocando o texto",
+      "a qualquer hora"
+     ]
+    ],
+    [
+     "Prazo de empréstimo",
+     [
+      "ensaio com uma cópia dos dados",
+      "segunda pessoa revisa",
+      "de manhã, com aviso e folga até a rotina noturna"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar configuração como ajuste que não precisa de revisão nem de registro.",
+  "Definir \"deu certo\" como \"não apareceu erro\", sem conferir um caso real."
+ ],
+ "desafio": {
+  "pergunta": "A rotina de multas da biblioteca roda à meia-noite, e alguém quer mudar o valor da multa às 23h50. Você aprova?",
+  "resposta": "Não nessa hora. Sobram dez minutos para conferir e voltar antes de a multa nova ser cobrada. Faça pela manhã, teste num empréstimo atrasado de exemplo e deixe o valor antigo anotado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

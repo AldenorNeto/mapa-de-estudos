@@ -1,0 +1,57 @@
+{
+ "id": "w-volta",
+ "nome": "Volta da versão",
+ "pai": "w-deploy",
+ "ordem": 4,
+ "lugar": "Fica dentro de Estratégias de deploy porque toda estratégia promete um caminho de volta, e esta página diz até onde ele vale.",
+ "patente": 8,
+ "motivo": "A versão antiga reinstalada pode ler errado o que a nova gravou, e isso só se descobre no meio da pressa.",
+ "frase": "Volta da versão é repor o código anterior depois de uma publicação ruim, sabendo que os dados gravados nesse intervalo continuam como estão.",
+ "explicacao": [
+  "O programa antigo tem de entender tudo o que o novo gravou. Se não entende, a volta quebra mais do que a falha.",
+  "Por isso a mudança de formato vai em duas publicações. A primeira aprende a ler o formato novo e segue gravando o antigo. O formato novo vai em campo à parte. Dias depois, a segunda passa a gravá-lo. De cada uma dá para voltar um passo, não dois.",
+  "Ensaie: publique, grave com a nova e volte. Na hora, volte se a anterior lê os dados; senão, conserte para frente. Combine antes quem decide."
+ ],
+ "exemplo": "Um mercado passa a gravar preços em centavos: 450 em vez de 4,50. Horas depois, volta a versão. O caixa antigo lê 450 como R$ 450,00. A volta seria segura se ele já lesse centavos.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Até onde o mercado consegue voltar",
+   "passos": [
+    [
+     "passo",
+     "Publica a que lê centavos",
+     "mas ainda grava em reais"
+    ],
+    [
+     "passo",
+     "Espera e confere os caixas",
+     "todos já leem os dois formatos"
+    ],
+    [
+     "decisao",
+     "Ativa a gravação em centavos?",
+     "só se todos os caixas leem"
+    ],
+    [
+     "fim",
+     "Ativada, volta só um passo",
+     "a mais antiga não lê centavos"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Contar com a volta sem nunca ter testado a versão antiga sobre dados gravados pela nova.",
+  "Voltar por reflexo quando o erro está no dado, que a volta não corrige."
+ ],
+ "desafio": {
+  "pergunta": "O mercado publicou as duas etapas e achou um erro na tela de troco, criado na segunda. Dá para voltar uma versão?",
+  "resposta": "Sim. A versão da primeira etapa já lê centavos, então entende o que foi gravado. Voltar duas é que não dá, porque o caixa original mostraria os preços cem vezes maiores."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

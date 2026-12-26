@@ -1,0 +1,62 @@
+{
+ "id": "w-frota",
+ "nome": "Atualização de muitas máquinas distantes",
+ "pai": "w-deploy",
+ "ordem": 5,
+ "lugar": "Fica dentro de Estratégias de deploy porque é a publicação gradual quando o destino são centenas de máquinas físicas, e não cópias num servidor.",
+ "patente": 8,
+ "motivo": "Uma versão ruim espalhada por máquinas distantes pode exigir visita a cada uma, sem ninguém técnico no local.",
+ "frase": "Atualizar muitas máquinas distantes, como caixas, totens e quiosques, é levar a versão em ondas, sabendo o que cada uma de fato instalou.",
+ "explicacao": [
+  "Comece por poucas máquinas variadas: a de rede pior, a mais antiga, a mais usada, e todas com alguém por perto. Só então aumente.",
+  "Rede ruim pede download retomável, que continua de onde parou, e instalação só depois de conferir o arquivo inteiro. Máquina desligada recebe quando voltar, e até lá conta como pendente.",
+  "Cada máquina guarda a versão anterior e volta sozinha, sem rede, se a nova não abrir. A lista central mostra o que foi mandado; a versão real se lê na máquina."
+ ],
+ "exemplo": "Uma rede de padarias tem 200 quiosques de pedido. A versão vai a 2, depois a 20, depois aos 178 restantes. Critério escrito antes: se um quiosque não abrir, a distribuição para. Na segunda onda, 1 não abre, e os 178 ficam como estavam.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "As ondas nos 200 quiosques",
+   "passos": [
+    [
+     "passo",
+     "Onda 1: 2 quiosques",
+     "rede pior e mais antigo, com ajuda"
+    ],
+    [
+     "decisao",
+     "Os 2 abrem e vendem?",
+     "versão lida no próprio quiosque"
+    ],
+    [
+     "passo",
+     "Onda 2: 20 quiosques",
+     "inclui o mais usado"
+    ],
+    [
+     "decisao",
+     "Algum não abriu?",
+     "se sim, para a distribuição"
+    ],
+    [
+     "fim",
+     "Onda 3: os 178 restantes",
+     "2 + 20 + 178 = 200"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dar a onda por concluída só porque o comando foi enviado.",
+  "Escolher para a primeira onda apenas as máquinas novas e bem conectadas."
+ ],
+ "desafio": {
+  "pergunta": "Na segunda onda, 18 quiosques confirmam a versão nova e 2 estão desligados. Você solta os 178?",
+  "resposta": "Ainda não. Dois não foram testados, e desligado não é sucesso. Confira se algum deles era o único com certa condição, como a rede pior. Se era, ligue-o ou teste outro parecido antes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
