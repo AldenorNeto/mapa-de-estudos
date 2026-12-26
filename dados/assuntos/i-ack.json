@@ -6,7 +6,6 @@
  "lugar": "É uma família de palavras: todas terminam no mesmo som.",
  "patente": 2,
  "motivo": "Junta stack, track, hack e lack, que aparecem muito em tecnologia. Cada uma se aprende no uso.",
- "padrao": true,
  "frase": "A família -ack junta palavras curtas que terminam no mesmo som, como lack, track e stack.",
  "explicacao": [
   "O final -ack soa /æk/, com o a aberto. Aprendido o som uma vez, ele serve para toda a família.",
@@ -18,6 +17,11 @@
   "Achar que o sentido de uma palavra da família explica o das outras. O que elas dividem é o som final.",
   "Traduzir sacked sempre como ensacado. Falando de emprego, quer dizer demitido."
  ],
+ "desafio": {
+  "pergunta": "O gerente avisa: There's no slack in the schedule. Um colega confunde slack com lack e entende que nada falta no cronograma. O que a frase diz?",
+  "resposta": "Diz que não há folga: qualquer atraso estoura o prazo. (Não há folga no cronograma.) Slack é folga, e lack é falta. As duas rimam, mas o sentido de uma não explica o da outra."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

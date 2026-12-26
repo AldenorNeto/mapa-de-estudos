@@ -12,6 +12,14 @@
   "What gives you the right to... questiona de onde vem a autoridade de quem fala. What gives you the right to decide this? quer dizer com que direito você decide isso? A frase é muito agressiva e pode encerrar a conversa."
  ],
  "exemplo": "Durante uma reunião, Carla diz: 'How can you let this happen again?' Tradução: 'Como você pode deixar isso acontecer de novo?'",
+ "erros": [
+  "Ler How can you let como pergunta neutra. Ela soa como reprovação, não como pedido de ajuda.",
+  "Usar what gives you the right to numa conversa leve. A frase é agressiva e pode parecer um ataque."
+ ],
+ "desafio": {
+  "pergunta": "Carla quer descobrir a causa do problema sem acusar ninguém. Como reescreve How can you let this happen again?",
+  "resposta": "Why did this happen again? (Por que isso aconteceu de novo?) Saem o you, que aponta um culpado, e o let, que diz que essa pessoa deixou acontecer. A pergunta passa a ser sobre o problema."
+ },
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -19,9 +27,5 @@
    16
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Ler How can you let como pergunta neutra. Ela soa como reprovação, não como pedido de ajuda.",
-  "Usar what gives you the right to numa conversa leve. A frase é agressiva e pode parecer um ataque."
- ]
+ }
 }

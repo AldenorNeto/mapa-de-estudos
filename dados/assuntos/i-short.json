@@ -8,11 +8,19 @@
  "motivo": "Escolhe a palavra certa de falta em relatório, sem trocar escassez por ausência.",
  "frase": "Shortage e missing são palavras de falta. Shortage fala de pouca quantidade de um recurso, e missing fala de algo que sumiu ou não aparece.",
  "explicacao": [
-  "Shortage of significa escassez, falta de algo que existe, mas em quantidade pequena. A shortage of GPUs during peak quer dizer falta de GPUs no horário de pico. Pense em algo que acaba ou não dá para todos.",
-  "Missing significa que algo está ausente ou não foi encontrado. The report is missing the budget section quer dizer falta a seção do orçamento no relatório. Aqui o foco é a peça que não está lá, não a quantidade.",
-  "Os irmãos são lack of, que fala de falta em geral, como lack of governance, e insufficient, que fala de algo abaixo do mínimo, como insufficient memory. Trocar um pelo outro muda o sentido do relatório."
+  "Shortage of é escassez: existe, mas não dá para todos. A shortage of GPUs during peak hours (falta de GPUs no horário de pico).",
+  "Missing é ausente ou não encontrado. The report is missing the budget section (falta a seção do orçamento no relatório). O foco é a peça que não está lá.",
+  "Lack of é falta em geral, como lack of governance. Insufficient é abaixo do mínimo, como insufficient memory."
  ],
- "exemplo": "Relatório de TI: 'We face a shortage of disk space, and the backup file is missing from the archive.' Tradução: 'Enfrentamos escassez de espaço em disco, e o arquivo de backup não está no acervo.'",
+ "exemplo": "We face a shortage of disk space, and the backup file is missing from the archive. (Enfrentamos escassez de espaço em disco, e o arquivo de backup não está no acervo.)",
+ "erros": [
+  "Usar missing para escassez. Para pouco espaço em disco, use shortage.",
+  "Usar lack of para recurso que está acabando. Para quantidade, shortage of é mais natural."
+ ],
+ "desafio": {
+  "pergunta": "Um dos dois discos sumiu da lista do servidor, e sobrou pouco espaço. Como diz o problema em inglês usando missing e shortage?",
+  "resposta": "A disk is missing, so we have a shortage of disk space. (Um disco sumiu, então temos pouco espaço em disco.) Missing aponta a peça que não está lá. Shortage fala da quantidade que ficou insuficiente."
+ },
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -20,9 +28,5 @@
    16
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Usar missing para falar de escassez. Missing não fala de quantidade: para espaço em disco, use shortage.",
-  "Usar lack of para falar de recurso que acabou. Quando a falta é de quantidade, shortage of é mais natural."
- ]
+ }
 }

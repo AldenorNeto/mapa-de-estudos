@@ -6,7 +6,6 @@
  "lugar": "Capability e capacity são um par que se confunde, porque ambos se traduzem por capacidade em português.",
  "patente": 2,
  "motivo": "Uma é saber fazer, a outra é ter espaço ou tempo. A troca muda o sentido em texto de infraestrutura.",
- "padrao": true,
  "frase": "Capability é saber fazer uma coisa; capacity é o quanto se consegue aguentar ou comportar.",
  "explicacao": [
   "Capability fala de habilidade ou função. A pergunta é: o sistema ou o time consegue fazer isso?",
@@ -18,6 +17,11 @@
   "Dizer the room has a capability of 50 people. Lotação é capacity: a capacity of 50 people.",
   "Traduzir as duas por capacidade sem perguntar se falta saber fazer ou falta espaço."
  ],
+ "desafio": {
+  "pergunta": "O sistema gera PDF, mas trava com mil pedidos, e não exporta planilhas. O chefe propõe comprar servidores. O que isso resolve?",
+  "resposta": "Só o travamento, se o limite for mesmo dos servidores. More servers add capacity, not the capability to export spreadsheets. (Mais servidores aumentam a capacidade, mas não criam a função de exportar planilhas.) A função precisa ser construída."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

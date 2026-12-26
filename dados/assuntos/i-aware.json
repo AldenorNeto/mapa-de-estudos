@@ -6,7 +6,6 @@
  "lugar": "Be aware e pay attention são um par que se confunde, porque ambos tratam de atenção, mas com foco diferente.",
  "patente": 2,
  "motivo": "Uma é saber de algo, a outra é se concentrar nele. Trocar muda um aviso de risco.",
- "padrao": true,
  "frase": "Be aware é saber que algo existe; pay attention é concentrar o foco em algo.",
  "explicacao": [
   "Be aware descreve um estado: a pessoa tem a informação e a leva em conta. Be aware of the risks quer dizer esteja ciente dos riscos.",
@@ -18,6 +17,11 @@
   "Dizer pay attention in the instructions. A preposição é to.",
   "Dizer I am aware about the risk. O usual é aware of the risk."
  ],
+ "desafio": {
+  "pergunta": "Depois do teste da máquina, o operador diz: I was aware of the red light, but I wasn't paying attention to it. Ele se contradisse?",
+  "resposta": "Não. Ele sabia que a luz existia, mas não estava olhando para ela. (Eu sabia da luz vermelha, mas não estava prestando atenção nela.) Por isso pode ter perdido o momento em que ela acendeu."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,17 +6,62 @@
  "lugar": "Fica dentro de Decisão e responsabilidade porque escolher o que fazer é decidir com recursos limitados.",
  "patente": 8,
  "motivo": "O tempo do time é curto, e cada escolha de prioridade muda o resultado inteiro.",
- "padrao": true,
  "frase": "Priorização do que construir é escolher o que vale fazer agora e o que fica de fora.",
  "explicacao": [
-  "Sempre há mais pedidos do que tempo para atendê-los. Quem prioriza compara cada item com o valor que ele entrega e com o custo de fazê-lo. Um item barato que resolve uma dor grande sobe na lista.",
-  "Com IA escrevendo código, construir fica rápido, e a tentação é fazer tudo. A fila cresce sem parar. Priorizar passa a ser dizer não ao que não merece lugar, e isso também é uma decisão."
+  "Sempre há mais pedidos do que tempo. Quem prioriza compara cada item pelo valor que entrega e pelo custo de fazê-lo. Um item barato que resolve uma dor grande sobe na lista.",
+  "Valor é quem sofre e quanto perde enquanto espera. Custo é o tempo de construir mais o de manter depois: cada tela nova precisa ser corrigida e explicada.",
+  "Com IA escrevendo código, construir fica rápido, e dá vontade de fazer tudo. A manutenção não some, e a fila cresce. Priorizar é dizer não e avisar quem pediu."
  ],
- "exemplo": "Um time tem duas semanas e recebe seis pedidos. Um pede um relatório que ninguém abre há meses. Outro corrige um erro que faz clientes desistirem da compra. O time faz o segundo e deixa o relatório para depois.",
+ "exemplo": "Um time tem 10 dias de trabalho e seis pedidos. Corrigir o erro que faz clientes desistirem da compra leva 3 dias. Um relatório que ninguém abre há meses levaria 5. O erro vem primeiro.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Valor e custo de cada pedido",
+   "linhas": [
+    "Dor grande",
+    "Dor pequena"
+   ],
+   "colunas": [
+    "Custa pouco",
+    "Custa muito"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Faça agora",
+      "o erro na compra"
+     ],
+     [
+      "certo",
+      "Corte em fatias",
+      "entregue a parte que mais dói"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Cuidado",
+      "barato ainda custa manter"
+     ],
+     [
+      "erro",
+      "Deixe fora",
+      "o relatório sem leitor"
+     ]
+    ]
+   ]
+  }
+ ],
  "erros": [
   "Medir a prioridade pela facilidade de fazer, e não pelo valor que entrega.",
   "Deixar a fila crescer só porque construir ficou barato."
  ],
+ "desafio": {
+  "pergunta": "O erro na compra agora atinge um cliente por mês, que compra por telefone. Outro pedido, também de 3 dias, poupa meia hora diária de cada atendente. O erro ainda vem primeiro?",
+  "resposta": "Não. O custo é o mesmo, e o valor mudou: quase ninguém sofre com o erro, enquanto o atendimento perde tempo todo dia. Faça o outro pedido e avise quem esperava o conserto."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []

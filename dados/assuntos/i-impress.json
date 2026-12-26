@@ -8,11 +8,19 @@
  "motivo": "Sem essas frases, qualquer desencontro vira acusação direta, e a conversa em inglês fica mais dura do que a intenção de quem fala.",
  "frase": "Frases para explicar que a intenção foi outra ou que você entendeu algo de um jeito, sem acusar a outra pessoa.",
  "explicacao": [
-  "Quando alguém se sente ofendido, use I didn't mean to para dizer que não foi sua intenção. I didn't mean to sound rude quer dizer não quis soar grosseiro. Mean to vem sempre antes de um verbo.",
-  "Para dizer que tinha uma expectativa que pode estar errada, use I was under the impression that, que quer dizer eu tinha a impressão de que. Ela mostra que você acreditava em algo, sem culpar ninguém, e por isso serve para justificar uma surpresa.",
-  "Kind of é outra coisa: ela suaviza uma afirmação, como meio que, e não explica uma intenção ou uma impressão. Não troque uma pela outra."
+  "I didn't mean to diz que não foi sua intenção: I didn't mean to sound rude (não quis soar grosseiro). Depois de to vem o verbo na forma base.",
+  "I was under the impression that é eu tinha a impressão de que. Mostra que você acreditava em algo, sem culpar ninguém.",
+  "Kind of é outra coisa: suaviza uma afirmação, como meio que."
  ],
- "exemplo": "Ana marcou a reunião para terça sem confirmar, e Bruno reclamou porque não podia nesse dia. Ana respondeu: 'I didn't mean to cause trouble. I was under the impression that Tuesday was fine.' Tradução: 'Não foi minha intenção causar problema. Eu tinha a impressão de que terça estava bom.'",
+ "exemplo": "Ana marcou a reunião sem confirmar, e Bruno não podia. Ela disse: I didn't mean to cause trouble. I was under the impression that Tuesday was fine. (Não quis causar problema. Achei que terça estava bom.)",
+ "erros": [
+  "Escrever I didn't mean be rude. A forma certa é I didn't mean to be rude.",
+  "Dizer I was in the impression, calque de estava com a impressão. A forma certa é I was under the impression."
+ ],
+ "desafio": {
+  "pergunta": "Bruno reclamou em tom duro porque achava que Ana sabia que ele não podia na terça. Como ele se explica depois, sem acusar Ana?",
+  "resposta": "I didn't mean to sound harsh. I was under the impression that you knew I was busy on Tuesday. (Não quis soar duro. Achei que você sabia que eu estava ocupado na terça.) A primeira frase cuida do tom, e a segunda explica a crença."
+ },
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -20,9 +28,5 @@
    16
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Escrever I didn't mean be rude. A forma certa é I didn't mean to be rude.",
-  "Dizer I was in the impression, calque de estava com a impressão. A forma certa é I was under the impression."
- ]
+ }
 }

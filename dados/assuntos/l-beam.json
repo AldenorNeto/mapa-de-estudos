@@ -8,14 +8,18 @@
  "motivo": "Mostra quando comparar frases inteiras ajuda, em tarefas com alvo claro, e quando deixa o texto repetitivo.",
  "frase": "Beam search é uma forma de gerar texto que mantém vários caminhos possíveis ao mesmo tempo e escolhe, no fim, o de maior pontuação total.",
  "explicacao": [
-  "A geração gulosa escolhe o token mais provável em cada passo e segue em frente, sem voltar. Ela pode perder uma frase melhor que só aparece depois de uma escolha menos provável. O beam search guarda, por exemplo, três caminhos parciais, expande cada um e mantém sempre os três melhores.",
-  "No fim, o caminho de maior pontuação total vira a resposta. Isso costuma funcionar bem quando há um alvo claro, como tradução ou resumo curto. Em conversa aberta, o método tende a produzir frases genéricas e repetidas, porque prefere o que é previsível."
+  "A geração gulosa pega o token mais provável em cada passo e nunca volta. Pode perder uma frase melhor que começa com uma escolha menos provável. O beam search com feixe três expande cada caminho parcial e mantém os três melhores.",
+  "No fim, o de maior pontuação total vira a resposta. Funciona bem com alvo claro, como tradução ou resumo curto. Em conversa aberta, tende ao genérico e repetido, porque prefere o previsível."
  ],
- "exemplo": "Para traduzir “banco de dados”, o modelo guarda três caminhos: “database”, “bank data” e “data bank”. Ao final, “database” tem a maior pontuação total e vira a saída. Exemplo inventado para ilustrar.",
+ "exemplo": "Ao traduzir “banco de dados”, o modelo guarda “database”, “bank data” e “data bank”. “database” tem a maior pontuação total e vira a saída. Exemplo inventado.",
  "erros": [
-  "Achar que beam search dá a resposta mais verdadeira: ele só acha o caminho de maior pontuação, que pode estar errado.",
+  "Achar que beam search dá a resposta verdadeira ou a melhor de todas: ele poda caminhos, e o que sobra pode estar errado.",
   "Usar um feixe muito largo em conversa: custa mais e tende a deixar o texto mais repetitivo."
  ],
+ "desafio": {
+  "pergunta": "O mesmo modelo agora precisa sugerir dez nomes diferentes para uma campanha. Você continua com o beam search, com um feixe de dez caminhos, ou muda o método?",
+  "resposta": "Mude para a geração com sorteio. Não há um alvo único, e os caminhos mais pontuados tendem a ser previsíveis e parecidos. O feixe largo ainda custa mais."
+ },
  "padrao": true,
  "origem": {
   "tipo": "anotacao",

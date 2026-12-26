@@ -6,21 +6,25 @@
  "lugar": "Fica em Decisão e responsabilidade porque é de onde sai a informação para decidir o que construir.",
  "patente": 7,
  "motivo": "A conversa com quem usa revela o problema que nenhum pedido escrito traz, e isso não dá para delegar a um gerador de código.",
+ "frase": "Entrevista de descoberta é uma conversa com quem usa o sistema para entender o problema real, antes de qualquer solução ser escrita.",
+ "explicacao": [
+  "Quem pede costuma descrever a solução que imagina. A entrevista procura o problema: que tarefas faz, onde trava e o que faz quando algo não funciona.",
+  "Pergunte sobre fatos passados, não sobre o futuro. Em vez de perguntar se usaria um botão, pergunte como fez da última vez.",
+  "Anote as palavras da pessoa: ajudam a dar nome certo às coisas do sistema."
+ ],
+ "exemplo": "Um funcionário pede um relatório de vendas semanal. Na conversa, descobre-se que ele copia à mão, toda sexta, números de três planilhas. Precisa juntar os dados.",
+ "erros": [
+  "Aceitar como prova o sim a uma solução proposta.",
+  "Conduzir a conversa para a solução já escolhida.",
+  "Ouvir só quem pediu, e não quem usa o sistema."
+ ],
+ "desafio": {
+  "pergunta": "O funcionário conta que junta as três planilhas para a gerente, que decide com o total. Já dá para construir a junção só com o que ele disse?",
+  "resposta": "Ainda não. Quem usa o resultado é a gerente. Pergunte o que ela fez com o último total e quais números olhou. Talvez ela não use uma das planilhas, ou precise de algo que não está em nenhuma."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
- },
- "frase": "Entrevista de descoberta é uma conversa com quem usa o sistema para entender o problema real, antes de qualquer solução ser escrita.",
- "explicacao": [
-  "Quem pede uma funcionalidade costuma descrever a solução que imagina. A entrevista procura o problema por trás dela: quais tarefas a pessoa faz, onde ela trava e o que faz hoje quando algo não funciona.",
-  "A boa entrevista pergunta sobre fatos passados, e não sobre opiniões futuras. Em vez de perguntar se a pessoa usaria um botão, pergunta como ela fez a última vez que precisou disso.",
-  "Anote as palavras que a pessoa usa. Essas palavras ajudam a dar nome certo às coisas do sistema e evitam que a equipe construa o que não foi pedido."
- ],
- "exemplo": "Um funcionário pede um relatório de vendas toda semana. Na conversa, descobre-se que o problema é outro: ele copia números de três planilhas à mão toda sexta. O que ele precisa é juntar os dados, e não um relatório novo.",
- "erros": [
-  "Perguntar se a pessoa gostaria de uma solução e aceitar o sim como prova.",
-  "Conduzir a conversa para a solução que a equipe já escolheu.",
-  "Fazer a entrevista só com quem pediu, sem ouvir quem usa o sistema de verdade."
- ],
- "padrao": true
+ }
 }

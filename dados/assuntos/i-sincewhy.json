@@ -12,6 +12,14 @@
   "Juntas, as duas partes formam um convite com lógica. Dependendo do tom e da situação, a mesma frase pode soar como convite gentil ou como pressão. O contexto decide."
  ],
  "exemplo": "Since it's raining, why not stay for dinner? Tradução: Já que está chovendo, por que você não fica para jantar?",
+ "erros": [
+  "Achar que why not pede um motivo. Aqui why not sugere uma ação e não pergunta por que algo aconteceu.",
+  "Usar a estrutura sem um fato que a outra pessoa aceite. Sem o fato, a frase perde a lógica do convite."
+ ],
+ "desafio": {
+  "pergunta": "A chuva parou, mas você sabe que o último ônibus já passou. Como convida seu amigo para ficar, usando um fato que ele aceita?",
+  "resposta": "Since the last bus has left, why not stay over? (Já que o último ônibus já passou, por que você não dorme aqui?) A chuva deixou de ser verdade, e um fato falso derruba a lógica do convite. O ônibus é um fato que ele reconhece."
+ },
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -19,9 +27,5 @@
    16
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Achar que why not pede um motivo. Aqui why not sugere uma ação e não pergunta por que algo aconteceu.",
-  "Usar a estrutura sem um fato que a outra pessoa aceite. Sem o fato, a frase perde a lógica do convite."
- ]
+ }
 }

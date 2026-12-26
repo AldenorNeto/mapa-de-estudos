@@ -6,21 +6,25 @@
  "lugar": "Fica em Decisão e responsabilidade porque é com o resultado medido que se decide continuar, mudar ou abandonar.",
  "patente": 7,
  "motivo": "Construir ficou rápido, então o que falta saber é se o que foi construído mudou algo para quem usa.",
+ "frase": "Métricas de resultado do produto medem se o que foi construído mudou algo para quem usa, e não só se o trabalho foi feito.",
+ "explicacao": [
+  "Entregar é uma medida de saída: algo foi feito. Não diz se a pessoa conseguiu o que precisava.",
+  "Resultado é a mudança no comportamento de quem usa: mais pedidos concluídos, menos desistência no cadastro ou menos chamados sobre o mesmo assunto.",
+  "Antes de construir, escolha a medida e o que espera ver. Depois, compare. Se ela não mexeu, revise a decisão."
+ ],
+ "exemplo": "Um time cria um atalho para repetir o último pedido. Saída: o atalho está no ar. Resultado: a parcela das repetições de pedido que chegam ao fim, comparada com a de antes.",
+ "erros": [
+  "Comemorar a entrega sem ver se alguém passou a agir diferente.",
+  "Escolher uma medida que sobe por qualquer motivo.",
+  "Medir só depois, sem um antes para comparar."
+ ],
+ "desafio": {
+  "pergunta": "O atalho é muito tocado, mas a parcela das repetições que chegam ao fim ficou igual à de antes. O time quer anunciar que deu certo. Você concorda?",
+  "resposta": "Não. Toque mostra uso, e a medida combinada não mexeu: quem antes desistia continua sem concluir. Descubra onde a repetição trava e reveja a decisão antes de comemorar."
+ },
+ "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
- },
- "frase": "Métricas de resultado do produto medem se o que foi construído mudou algo para quem usa, e não só se o trabalho foi feito.",
- "explicacao": [
-  "Entregar uma funcionalidade é uma medida de saída. Ela diz que algo foi feito, mas não diz se a pessoa conseguiu o que precisava. Um botão novo pode existir e não ajudar ninguém.",
-  "Resultado é a mudança no comportamento de quem usa. Por exemplo, mais pedidos concluídos, menos gente desistindo no meio do cadastro ou menos chamados de suporte sobre o mesmo assunto.",
-  "Antes de construir, escolha uma medida e diga o que espera ver. Depois de entregar, compare. Se a medida não mexeu, a decisão de construir precisa ser revista, mesmo com o trabalho pronto."
- ],
- "exemplo": "Um time cria um atalho para repetir o último pedido. A medida de saída é o atalho estar no ar. A medida de resultado é a parcela de pedidos que usam o atalho e chegam ao fim. Se ninguém usa, o atalho não ajudou.",
- "erros": [
-  "Comemorar a entrega sem olhar se alguém passou a fazer algo diferente.",
-  "Escolher uma medida que sobe por qualquer motivo, e não por causa da mudança.",
-  "Medir só depois de construir, quando já não há como comparar com o antes."
- ],
- "padrao": true
+ }
 }
