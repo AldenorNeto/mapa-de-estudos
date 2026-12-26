@@ -10,20 +10,20 @@
  "frase": "Aprendizado de máquina é fazer um programa aprender com exemplos ou recompensas, em vez de receber todas as regras escritas.",
  "problema": "Uma imobiliária calcula o preço dos apartamentos com regras escritas à mão: tanto por metro, mais um valor por vaga. Surgem exceções a cada bairro, as regras se contradizem e ninguém sabe dizer quanto elas erram.",
  "exemplo": {
-  "cena": "A equipe troca as regras por um modelo treinado com vendas passadas, com área, vagas, bairro e preço fechado. Os números são inventados.",
+  "cena": "A equipe troca as regras por um modelo treinado com vendas passadas, com área, vagas, bairro e preço fechado. O combinado é errar em média até 15 mil reais. Os números são inventados.",
   "passos": [
-   "Antes do treino, ela separa parte das vendas e não mostra essas ao modelo.",
-   "O treino ajusta os números internos do modelo até o preço previsto ficar perto do preço fechado. O erro médio fica em 10 mil reais.",
-   "Nas vendas separadas, o erro é de 12 mil. A diferença é pequena, e o modelo entra no ar como sugestão para o corretor.",
+   "Antes do treino, ela tira a comissão paga, que só existe depois da venda e entregaria a resposta ao modelo, um vazamento. Também separa dois grupos de vendas: um para comparar modelos e outro só para a prova final.",
+   "Primeiro testa uma reta, que erra 18 mil reais no grupo de comparação. Passa do combinado.",
+   "Um modelo de árvores erra 10 mil no treino e 12 mil na comparação. Na prova final, repete os 12 mil e entra no ar como sugestão para o corretor.",
    "Meses depois, a imobiliária passa a vender num bairro novo. Lá o erro médio chega a 40 mil.",
    "A equipe junta vendas do bairro novo, treina outra vez e só publica depois de medir em vendas separadas."
   ]
  },
  "explicacao": [
-  "Na história, ninguém escreveu a regra do preço. O programa ajustou parâmetros, números internos, para reduzir o erro nos exemplos. Esse é o aprendizado com resposta conhecida, ou supervisionado.",
+  "Na história, ninguém escreveu a regra do preço. O programa ajustou parâmetros, números internos, para reduzir o erro nos exemplos. Esse é o aprendizado com resposta conhecida, ou supervisionado. Se a regra já é conhecida e estável, como um imposto por tabela, escreva a regra e não treine nada.",
   "Há outros dois jeitos de aprender. Sem resposta conhecida, o algoritmo procura grupos e casos estranhos. No aprendizado por reforço, um agente age, recebe recompensas e descobre por tentativa o que compensa.",
-  "O modelo pode ser simples, como uma reta, ou uma rede neural com muitas camadas. Mais complexo não garante melhor. O que importa é a generalização: acertar em dados que ele não viu.",
-  "Por isso o trabalho não termina no treino. É preciso avaliar em dados separados, servir as respostas com tempo e custo aceitáveis e vigiar se o mundo mudou, como no bairro novo."
+  "O modelo pode ser simples, como uma reta, ou uma rede neural com muitas camadas. Mais complexo não garante melhor. O que importa é a generalização: acertar em dados que ele não viu. Aqui o modelo maior se pagou porque a reta não cumpria o combinado.",
+  "Por isso o trabalho não termina no treino. É preciso avaliar em dados separados, servir as respostas com tempo e custo aceitáveis e vigiar se o mundo mudou, como no bairro novo. Meça por bairro, e não só no total, que pode esconder um grupo mal atendido."
  ],
  "figuras": [
   {
@@ -103,6 +103,27 @@
      "Com erro aceitável, o modelo vai ao ar."
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Erro médio em vendas não vistas, em reais",
+   "unidade": " mil",
+   "max": 40,
+   "itens": [
+    [
+     "Reta",
+     18
+    ],
+    [
+     "Árvores",
+     12
+    ],
+    [
+     "Árvores, bairro novo",
+     40
+    ]
+   ],
+   "nota": "Números inventados. O combinado é até 15 mil: só o modelo de árvores, nos bairros conhecidos, cumpre."
   },
   {
    "tipo": "comparar",

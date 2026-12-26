@@ -9,9 +9,9 @@
  "frase": "Estatística é tirar conclusões sobre um todo a partir de uma amostra de dados, dizendo o quanto se pode errar.",
  "explicacao": [
   "A probabilidade parte de um modelo e calcula a chance dos resultados. A estatística faz o caminho contrário: parte do que se observou e tenta descobrir o que está por trás.",
-  "A amostra precisa ser sorteada e representar o uso real. A média resume o centro e o desvio padrão resume o espalhamento. Da amostra sai uma estimativa, e não o valor exato do todo.",
-  "A margem diz quanto a estimativa pode variar por sorte. Para acertos independentes, a da diferença é 1,96 vezes a raiz de 0,8 x 0,2/n mais 0,84 x 0,16/n. Ela encolhe com a raiz de n.",
-  "Passar da margem indica diferença que o acaso dificilmente explica. Não diz por si só que a troca foi a causa, nem que o ganho vale o custo."
+  "A amostra precisa ser sorteada e representar o uso real. A média resume o centro e o desvio padrão resume o espalhamento. Da amostra sai uma estimativa, e não o valor exato do todo. Se puder, faça as duas versões responderem as mesmas perguntas e compare uma a uma.",
+  "A margem diz quanto a estimativa pode variar por sorte. Para acertos independentes, a da diferença é 1,96 vezes a raiz de 0,8 x 0,2/n mais 0,84 x 0,16/n. Ela encolhe com a raiz de n. Para detectar 4 pontos reais em 8 de cada 10 testes, são cerca de 1.450 perguntas por versão. Fixe esse tamanho antes, porque parar quando o número agrada aumenta os alarmes falsos.",
+  "Passar da margem indica diferença que o acaso dificilmente explica. Não diz por si só que a troca foi a causa, nem que o ganho vale o custo. Antes de trocar, abra por tipo de pergunta, porque o total pode subir enquanto as perguntas de cobrança pioram."
  ],
  "exemplo": {
   "cena": "O time quer saber se o atendente novo é melhor no uso real, e não só nas perguntas sorteadas. Números inventados para o exemplo.",

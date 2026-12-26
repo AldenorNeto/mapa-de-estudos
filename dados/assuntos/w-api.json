@@ -11,9 +11,9 @@
  "problema": "Um app cobra a matrícula de um curso. A rede cai antes da resposta, o app tenta de novo, e o aluno paga duas vezes. O servidor não tinha como saber que os dois pedidos eram o mesmo.",
  "explicacao": [
   "A API é uma promessa a quem você não controla. Por isso o contrato precisa dizer campos, tipos e erros, e o servidor valida tudo o que entra, mesmo vindo do próprio app.",
-  "O estilo segue a troca. REST usa URLs e verbos HTTP. GraphQL deixa o cliente escolher os campos. gRPC usa mensagens binárias, comum entre serviços. SSE manda avisos do servidor ao cliente, e WebSocket conversa nos dois sentidos.",
+  "O estilo segue a troca. REST usa URLs e verbos HTTP. GraphQL deixa o cliente escolher os campos. gRPC usa mensagens binárias, comum entre serviços. SSE manda avisos do servidor ao cliente, e WebSocket conversa nos dois sentidos. Sem motivo claro para outro, REST com JSON é um começo simples.",
   "Como a rede falha, o cliente repete pedidos. Idempotência é a repetição não ter efeito novo. Em POST, a chave resolve; o nome Idempotency-Key é muito usado, mas seguia como rascunho no IETF em dezembro de 2026.",
-  "Com o uso vêm outros cuidados: código de status que diga o que houve, limite de pedidos por cliente, listas em páginas e versões para mudar sem quebrar."
+  "Com o uso vêm outros cuidados: código de status que diga o que houve, limite de pedidos por cliente, listas em páginas e versões para mudar sem quebrar. Comece por contrato, erros e idempotência, que custam caro para mudar depois. Com a API no ar, acompanhe os erros por código e quem ainda chama as versões antigas."
  ],
  "exemplo": {
   "cena": "O app envia POST /matriculas para cobrar 200 reais, com uma chave única no cabeçalho Idempotency-Key. Valores inventados.",
@@ -118,6 +118,57 @@
      "Os dois falam",
      [
       "WebSocket"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "O pedido falhou: o app repete?",
+   "linhas": [
+    "Sem resposta ou erro 5xx",
+    "Erro 400, pedido errado",
+    "Erro 429, pedidos demais"
+   ],
+   "colunas": [
+    "POST com chave",
+    "POST sem chave"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Repetir",
+      "mesma chave, com espera"
+     ],
+     [
+      "erro",
+      "Conferir antes",
+      "pode cobrar duas vezes"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Corrigir antes",
+      "repetir dá o mesmo"
+     ],
+     [
+      "erro",
+      "Corrigir antes",
+      "repetir dá o mesmo"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Esperar e repetir",
+      ""
+     ],
+     [
+      "certo",
+      "Esperar e repetir",
+      "o limite barrou o pedido"
      ]
     ]
    ]

@@ -9,8 +9,8 @@
  "frase": "Programação é descrever para a máquina o que fazer, usando bem o processador, a memória e o tempo que ela tem.",
  "explicacao": [
   "A linguagem diz como escrever, mas não decide o que é repetido, o que roda junto e o que é compartilhado. Essas escolhas valem em Java, Python ou JavaScript.",
-  "Começar pela medição evita trabalho perdido. No álbum, guardar o resultado pronto, que é o cache, resolveu o que trocar de linguagem talvez não resolvesse.",
-  "Depois vêm os cuidados de quem atende várias pessoas: coordenar o que é alterado ao mesmo tempo e decidir quantas cópias de cada objeto existem. Quanto mais gente divide um objeto, maior o risco.",
+  "Começar pela medição evita trabalho perdido. No álbum, guardar o resultado pronto, que é o cache, resolveu o que trocar de linguagem talvez não resolvesse. A ordem é cortar o trabalho inútil, guardar o que se repete e só então dividir o que sobrou. O ganho tem teto: mesmo que as miniaturas não custassem nada, buscar e desenhar levariam 600 milissegundos.",
+  "Depois vêm os cuidados de quem faz várias coisas ao mesmo tempo: coordenar o que é alterado e decidir quantas cópias de cada objeto existem. Paralelismo só ajuda se há núcleos livres, e traz de volta o risco de um atropelar o outro. Quanto mais tarefas dividem um objeto, maior o risco.",
   "A GPU entra só quando a mesma operação se repete sobre muitos dados. As decisões sobre equipe, entrega e qualidade ficam em Engenharia de software."
  ],
  "exemplo": {
@@ -18,8 +18,9 @@
   "passos": [
    "O time mede antes de mexer e vê que gerar miniaturas é a maior parte do tempo.",
    "Cada miniatura passa a ser gerada uma vez e guardada. Ler as prontas leva 100 milissegundos, e o álbum abre em 700.",
+   "Na primeira abertura não há nada guardado. Gerar quatro miniaturas ao mesmo tempo baixaria a geração de 1800 para 450 milissegundos, no melhor caso.",
    "Duas pessoas enviam fotos juntas, e o programa precisa garantir que uma não sobrescreva a lista da outra.",
-   "O gerador guardava a foto atual num objeto único do app inteiro. Passa a haver um objeto por pedido.",
+   "O gerador guardava a foto atual num objeto único do app, que as tarefas paralelas dividiriam. Cada tarefa passa a ter o seu.",
    "Um filtro novo faz a mesma conta em milhões de pontos da imagem, e o time avalia levá-lo para a GPU."
   ]
  },
@@ -51,6 +52,27 @@
     ]
    ],
    "nota": "Números inventados. 400 mais 1800 mais 200 dá 2400 ms. Com as miniaturas prontas, 400 mais 100 mais 200 dá 700 ms."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Tempo para abrir o álbum em cada opção",
+   "unidade": " ms",
+   "max": 2400,
+   "itens": [
+    [
+     "Como está",
+     2400
+    ],
+    [
+     "Primeira vez, quatro juntas",
+     1050
+    ],
+    [
+     "Miniaturas já guardadas",
+     700
+    ]
+   ],
+   "nota": "Números inventados. 400 mais 450 mais 200 dá 1050, supondo quatro núcleos livres e sem custo de coordenar."
   }
  ],
  "partes": {
@@ -67,6 +89,6 @@
  "comecar": "Escolha uma operação lenta do seu programa, meça o tempo de cada etapa e ataque primeiro a maior.",
  "desafio": {
   "pergunta": "Com as miniaturas guardadas, uma pessoa gira uma foto e o álbum continua mostrando a miniatura antiga. O time propõe desligar o cache. O que você faria?",
-  "resposta": "Manter o cache e invalidar a miniatura quando a foto muda, apagando ou gerando de novo ao salvar. Desligar traria de volta os 2,4 segundos."
+  "resposta": "Manter o cache e invalidar a miniatura quando a foto muda, apagando ou gerando de novo ao salvar. Desligar faria o álbum gerar todas as miniaturas de novo a cada abertura."
  }
 }

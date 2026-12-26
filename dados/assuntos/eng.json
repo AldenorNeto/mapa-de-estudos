@@ -8,15 +8,16 @@
  "motivo": "Com a IA escrevendo código, pesa mais saber projetar, revisar e manter o sistema.",
  "frase": "Engenharia de software é o conjunto de práticas para projetar, construir, entregar e manter software em equipe ao longo do tempo.",
  "explicacao": [
-  "A história mostra um caminho só. Antes de escrever código, a equipe precisa dos nomes e das regras do negócio e de um jeito de saber quando o trabalho está pronto. Por isso a engenharia começa pela modelagem de domínio e pelos critérios de aceitação.",
-  "Depois vem a estrutura. A regra de frete sai das três telas e vai para um só lugar, com a divisão entre regra e detalhe técnico. A arquitetura em camadas e a organização por domínio tratam dessa divisão, e a refatoração de legado faz a mudança sem parar o sistema.",
-  "A mudança não vai ao ar sem passar por portões. Testes e revisão decidem se ela segue, e a entrega contínua faz isso em ciclos curtos. A troca de versão acontece por etapas, sem derrubar o sistema.",
+  "A história mostra o caminho inteiro, que num script usado uma vez custaria mais do que protege. Num sistema que vai durar, antes de escrever código, a equipe precisa dos nomes e das regras do negócio e de um jeito de saber quando o trabalho está pronto. Por isso a engenharia começa pela modelagem de domínio e pelos critérios de aceitação.",
+  "Depois vem a estrutura. A regra de frete sai das três telas e vai para um só lugar, com a divisão entre regra e detalhe técnico. A arquitetura em camadas e a organização por domínio tratam dessa divisão, e a refatoração de legado faz a mudança sem parar o sistema. Essa cópia é uma dívida técnica que vale pagar já, porque cada mudança de frete cobra de novo.",
+  "A mudança só vai ao ar depois dos portões de testes e revisão, inclusive quando um agente a escreveu. A entrega contínua faz isso em ciclos curtos, com troca de versão por etapas. O motivo da regra fica escrito junto do código, para ninguém recriar a cópia.",
   "Quando algo falha no ar, a observabilidade mostra onde. A depuração por hipóteses confirma a causa antes de qualquer mudança. Tudo isso só funciona se o código for fácil de mudar, o que a qualidade de software garante."
  ],
  "exemplo": {
   "cena": "Uma equipe pequena mantém um sistema de vendas há cinco anos. Mostrar o frete no carrinho parece simples, mas a regra de cálculo está copiada em três telas, e uma das cópias está velha.",
   "passos": [
    "A equipe escreve o critério: o frete aparece no carrinho com o mesmo valor que será cobrado.",
+   "Como ninguém lembra do código, a equipe segue o caminho do frete da tela até a cobrança e cria uma branch, uma linha de trabalho separada.",
    "Antes de mexer, testa a regra atual e descobre que as três cópias dão resultados diferentes.",
    "A regra vai para um só módulo de entregas, com uma função pública que as telas chamam.",
    "A mudança passa por testes e sobe por etapas, com a versão nova trocada sem derrubar o sistema.",

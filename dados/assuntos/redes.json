@@ -8,10 +8,10 @@
  "motivo": "Latência e queda de conexão explicam muitos problemas de sistemas distribuídos.",
  "frase": "Rede é o que liga computadores, com regras chamadas protocolos para abrir conexão, dividir mensagens e confirmar a entrega.",
  "explicacao": [
-  "A distância cobra por ida e volta. Quantas delas o pedido precisa pesa tanto quanto o tamanho dos dados, e por isso reaproveitar a conexão ajuda muito.",
+  "A distância cobra por ida e volta. Quantas delas o pedido precisa pesa tanto quanto o tamanho dos dados, e por isso reaproveitar a conexão ajuda muito. Isso vale para respostas pequenas. Numa foto de prato de 2 megabytes, a 8 megabits por segundo, só a transferência leva 2 segundos, e aí encolher o arquivo rende mais. Para decidir onde mexer, separe o tempo de rede do tempo do servidor.",
   "O TCP garante que os dados chegam em ordem. O HTTP, que leva o pedido do cardápio, anda sobre ele nas versões 1.1 e 2. No HTTP/3, o QUIC junta transporte e criptografia numa ida e volta só.",
-  "Entre o celular e o servidor há intermediários, como o balanceador, que distribui pedidos. Eles protegem e repartem a carga, mas cada um é mais um lugar onde algo pode falhar ou atrasar.",
-  "Para decidir onde mexer, separe o tempo de rede do tempo do servidor."
+  "Entre o celular e o servidor há intermediários, como o balanceador, que distribui pedidos. Eles protegem e repartem a carga, mas cada um é mais um lugar onde algo pode falhar ou atrasar. O HTTP/3 usa UDP. Se um firewall o bloqueia, o navegador volta ao HTTP sobre TCP, e o ganho some.",
+  "Se o cardápio nem abre, siga a ordem em que a conexão nasce: nome, porta, certificado e resposta. Recusa imediata sugere porta sem ninguém ouvindo. Silêncio até estourar o prazo sugere filtro ou rota errada."
  ],
  "exemplo": {
   "cena": "Um celular pede o cardápio. Cada ida e volta até o restaurante leva 100 milissegundos, e o servidor gasta 50 para montar a resposta. O endereço já é conhecido. Números inventados para o exemplo.",
@@ -119,6 +119,38 @@
     ]
    ],
    "nota": "Números inventados. 100 mais 100 mais 100 mais 50 dá 350; no QUIC, 100 mais 100 mais 50; reaproveitada, 100 mais 50."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "O cardápio não abre: onde olhar, em ordem",
+   "passos": [
+    [
+     "decisao",
+     "O nome vira endereço?",
+     "DNS; a resposta antiga fica guardada"
+    ],
+    [
+     "decisao",
+     "A porta aceita a conexão?",
+     "firewall, rota e TCP"
+    ],
+    [
+     "decisao",
+     "O certificado é aceito?",
+     "nome e prazo no TLS"
+    ],
+    [
+     "decisao",
+     "Que código HTTP voltou?",
+     "500 aponta o servidor"
+    ],
+    [
+     "fim",
+     "Só então medir a demora",
+     "aba de rede do navegador"
+    ]
+   ],
+   "volta": "Falhou um passo? Conserte ali antes de seguir."
   }
  ],
  "partes": {

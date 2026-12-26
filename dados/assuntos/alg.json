@@ -12,6 +12,7 @@
  "explicacao": [
   "O mesmo problema admite vários algoritmos, e o custo deles cresce em ritmos diferentes. Ler tudo cresce junto com a lista. Cortar ao meio cresce bem devagar: dobrar a lista acrescenta só uma comparação.",
   "Por isso a pergunta não é se o código funciona, e sim como o custo cresce quando a entrada cresce. Um método mais rápido costuma pedir algo em troca, como dados ordenados, memória extra ou uma resposta aproximada.",
+  "A pergunta também muda a escolha. Uma tabela hash acha o nome exato em um passo na média, mas não acha quem começa com as mesmas letras. Para isso, a lista ordenada serve melhor.",
   "Aqui ficam os algoritmos gerais, que servem a várias áreas. Os que pertencem a um único assunto ficam junto dele, como o algoritmo genético em Computação evolutiva."
  ],
  "exemplo": {

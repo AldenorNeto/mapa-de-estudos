@@ -11,14 +11,16 @@
  "problema": "Uma loja roda num único servidor, configurado à mão. Numa sexta ele queima. Ninguém sabe o que estava instalado, e a loja fica horas fora do ar enquanto se monta outro.",
  "explicacao": [
   "O backend responde o que a aplicação faz. A infraestrutura responde onde ela roda, como recebe tráfego, onde guarda dados e o que acontece quando algo falha.",
-  "A história começa pela descrição: o que está em arquivo pode ser recriado. Com isso, cópias em máquinas separadas viram rotina, e um orquestrador as mantém vivas. Tarefas esporádicas podem usar serverless, que só cria o ambiente quando há chamada.",
-  "Cada peça tem custo e alguém para cuidar. O caminho do código até produção, com testes e construção da imagem, também faz parte. Um time de plataforma pode oferecer isso pronto aos demais."
+  "A história começa pela descrição: o que está em arquivo pode ser recriado. Com isso, cópias em máquinas separadas viram rotina, e um orquestrador as mantém vivas. Cópia a mais só protege se as que sobram aguentam o pico. Antes de confiar, desligue uma máquina num ambiente de teste e olhe o que acontece. Tarefas esporádicas podem usar serverless, que só cria o ambiente quando há chamada.",
+  "Cada peça tem custo e alguém para cuidar. O caminho do código até produção, com testes e construção da imagem, também faz parte. Um time de plataforma pode oferecer isso pronto aos demais.",
+  "Comece pelo que não se refaz: uma cópia de segurança dos dados, com a volta testada. Depois vêm a descrição em arquivo, os segredos no cofre e as máquinas a mais."
  ],
  "exemplo": {
   "cena": "A equipe refaz a loja para que a perda de uma máquina do backend não derrube a loja. O código do backend é o mesmo.",
   "passos": [
    "O ambiente passa a ser descrito em arquivos versionados, e não em comandos lembrados de cabeça.",
    "Duas cópias do backend, chamadas de pods no Kubernetes, rodam em máquinas diferentes.",
+   "A equipe mede o pico, 100 pedidos por segundo, e confirma que cada cópia sozinha aguenta 120.",
    "Um balanceador de carga recebe os pedidos e só manda para a cópia que responde.",
    "A senha do banco sai do código e vai para um cofre de segredos.",
    "Quando uma máquina cai, a outra cópia atende, e o orquestrador cria uma nova em outro lugar."
@@ -102,6 +104,26 @@
      "Grava o pedido."
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Uma cópia cai: o que sobra aguenta o pico?",
+   "max": 120,
+   "itens": [
+    [
+     "Pico de pedidos por segundo",
+     100
+    ],
+    [
+     "Nesta loja, sobra uma de 120",
+     120
+    ],
+    [
+     "Se cada cópia aguentasse só 60",
+     60
+    ]
+   ],
+   "nota": "Números inventados. Com cópias de 60, seriam precisas três: caindo uma, sobram 2 vezes 60, ou 120."
   }
  ],
  "partes": {
