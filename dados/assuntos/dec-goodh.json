@@ -1,0 +1,53 @@
+{
+ "id": "dec-goodh",
+ "nome": "Métrica que vira meta",
+ "pai": "dec-medir",
+ "ordem": 1,
+ "lugar": "Fica em Métricas de resultado do produto porque é o que acontece com uma dessas medidas quando alguém passa a ser cobrado por ela.",
+ "patente": 7,
+ "motivo": "Um número cobrado pode subir enquanto o serviço piora, e o painel segue verde para quem decide.",
+ "frase": "Métrica que vira meta é a medida que perde o sentido quando as pessoas passam a ser cobradas para ela subir.",
+ "explicacao": [
+  "Charles Goodhart escreveu em 1975, sobre política monetária, que uma regularidade estatística tende a se desfazer quando usada para controlar. A versão popular, sobre a medida que vira meta, é atribuída a Marilyn Strathern, em 1997.",
+  "A medida é só um sinal do que se quer. A cobrança faz as pessoas acharem o caminho mais curto para mexer no sinal, mesmo sem má-fé.",
+  "Por isso vigie em par: prazo junto de queixas de não recebimento. Desconfie de salto sem mudança no trabalho e de valores amontoados logo acima da meta.",
+  "Na próxima meta pedida para um painel, pergunte como cumpri-la sem ajudar ninguém, e mostre ao lado o que denuncia o atalho."
+ ],
+ "exemplo": "Uma transportadora cobra 95% de entregas no prazo. O número chega lá, mas triplicam as queixas de \"não recebi\": a baixa é dada antes de tocar a campainha. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Trocar a meta por outra única, contornada do mesmo jeito.",
+  "Punir quem achou o atalho e manter a cobrança que o premiou."
+ ],
+ "desafio": {
+  "pergunta": "Com foto obrigatória do pacote na porta, as queixas caem. A direção quer parar de acompanhá-las. Você concorda?",
+  "resposta": "Não. A foto fecha um atalho, mas outro pode surgir, como fotografar e levar o pacote. A queixa vem de quem não é cobrado pela meta."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que o painel vê e o que o cliente vive",
+   "colunas": [
+    [
+     "No painel",
+     [
+      "95% no prazo",
+      "meta cumprida"
+     ]
+    ],
+    [
+     "Na rua",
+     [
+      "baixa antes de entregar",
+      "o triplo de \"não recebi\""
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

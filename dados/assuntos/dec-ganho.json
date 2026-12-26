@@ -1,0 +1,57 @@
+{
+ "id": "dec-ganho",
+ "nome": "Conta do ganho",
+ "pai": "dec",
+ "ordem": 12,
+ "lugar": "Fica em Decisão e responsabilidade porque é a conta que sustenta a escolha de fazer, testar ou deixar como está.",
+ "patente": 7,
+ "motivo": "Como a IA faz quase tudo parecer barato, falta somar o que se paga todo mês e o que a hora poupada vira de fato.",
+ "frase": "Conta do ganho é estimar, numa faixa, o que uma mudança traz e o que ela custa todo mês, comparado com não fazer.",
+ "explicacao": [
+  "O ganho tem duas fontes: de 10 a 20 horas da secretária por mês, a R$ 30, e de 4 a 10 faltas evitadas, a R$ 80. Conte só o que muda em relação a não fazer.",
+  "Hora poupada só vale se virar algo, como atender a fila de espera ou cortar hora extra. Se ela se dilui no dia, vale zero em dinheiro.",
+  "Pior caso: zero das horas, mais 320, menos 450, dá R$ 130 de prejuízo. Melhor: 600 mais 800 menos 450 dá R$ 950. A montagem sai desse saldo: no melhor caso volta no terceiro mês; no pior, nunca.",
+  "Na próxima ideia, escreva as duas pontas. Se o sinal muda dentro da faixa, meça a parte mais incerta num teste curto antes."
+ ],
+ "exemplo": "Uma clínica pensa em automatizar a confirmação de consultas: R$ 2.400 para montar e R$ 450 por mês para enviar, pagar a IA e manter. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Contar como dinheiro hora que não vira nada.",
+  "Esquecer montagem e manutenção."
+ ],
+ "desafio": {
+  "pergunta": "A secretária passa a usar as horas na fila de espera, mas o custo mensal sobe para R$ 750. O pior caso fica positivo?",
+  "resposta": "Não. 300 das horas, mais 320 das faltas, menos 750: faltam R$ 130. O melhor dá 650. Vale testar um mês e medir as faltas."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Um mês, nas duas pontas",
+   "colunas": [
+    [
+     "Pior caso",
+     [
+      "horas viram nada: 0",
+      "faltas evitadas: 320",
+      "custo: 450",
+      "saldo: menos 130"
+     ]
+    ],
+    [
+     "Melhor caso",
+     [
+      "horas aproveitadas: 600",
+      "faltas evitadas: 800",
+      "custo: 450",
+      "saldo: mais 950"
+     ]
+    ]
+   ],
+   "nota": "Números inventados, em reais. A montagem de 2.400 fica fora do mês."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

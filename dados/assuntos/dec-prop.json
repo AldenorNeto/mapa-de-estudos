@@ -1,0 +1,59 @@
+{
+ "id": "dec-prop",
+ "nome": "Proposta para pedir uma decisão",
+ "pai": "dec",
+ "ordem": 13,
+ "lugar": "Fica em Decisão e responsabilidade porque é o meio de levar uma escolha a quem pode aprovar o gasto ou a mudança.",
+ "patente": 7,
+ "motivo": "Uma boa ideia sem pedido claro, custo e prazo fica semanas circulando sem que ninguém diga sim ou não.",
+ "frase": "Proposta para pedir uma decisão é uma página que diz o problema, as opções, o que você recomenda e o que precisa ser aprovado, até quando.",
+ "explicacao": [
+  "A página segue a ordem de quem decide: o problema com um número, duas ou três opções, incluindo não mudar, e a recomendação. Depois, custo de fazer e manter, risco, pedido exato e data.",
+  "Antes de enviar, converse com quem perde. Lara ouve o balcão e idosos que reservam pessoalmente. A proposta passa a manter a reserva no balcão, no mesmo sistema. Descoberta na reunião, a objeção derrubaria tudo.",
+  "Ela não é aviso de risco nem registro do porquê: existe para obter um sim, um não ou uma condição. Mudança pequena, reversível e na sua alçada dispensa a página: faça e avise. Se depende de outra pessoa, escreva primeiro o pedido."
+ ],
+ "exemplo": "Na biblioteca, salas são reservadas num caderno e há choque de horário toda semana. Lara propõe um formulário e pede à diretora resposta até dia 10.",
+ "padrao": true,
+ "erros": [
+  "Pedir uma opinião, e não uma decisão com data.",
+  "Pôr só a opção preferida e esconder o que ela custa a alguém."
+ ],
+ "desafio": {
+  "pergunta": "A diretora gosta, mas só responderá depois do dia 10, quando começa a maior procura. O que Lara faz?",
+  "resposta": "Diz antes o que a data protege: depois, a troca cairia no período cheio. Oferece testar em uma sala ou adiar com nova data. Não começa por conta própria."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As opções que a diretora recebe",
+   "colunas": [
+    [
+     "Manter o caderno",
+     [
+      "sem custo novo",
+      "choques continuam"
+     ]
+    ],
+    [
+     "Só formulário",
+     [
+      "uma agenda só",
+      "deixa idosos de fora"
+     ]
+    ],
+    [
+     "Formulário e balcão",
+     [
+      "uma agenda só",
+      "balcão lança os pedidos",
+      "recomendada"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

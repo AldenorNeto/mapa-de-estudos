@@ -1,0 +1,52 @@
+{
+ "id": "dec-util",
+ "nome": "Medir a própria utilidade",
+ "pai": "dec-medir",
+ "ordem": 2,
+ "lugar": "Fica em Métricas de resultado do produto porque aplica a mesma pergunta ao próprio trabalho: o que foi entregue mudou algo para alguém?",
+ "patente": 7,
+ "motivo": "Quando a IA multiplica o que um programador entrega, o volume deixa de mostrar se ele ajudou a empresa em alguma coisa.",
+ "frase": "Medir a própria utilidade é conferir se o que você entregou mudou uma decisão, continua em uso ou precisou ser refeito.",
+ "explicacao": [
+  "Linhas de código e mudanças aceitas contam produção. Com IA, as duas podem subir sem que o trabalho de ninguém na loja melhore.",
+  "Olhe para quem recebeu. Que decisões mudaram? O que segue em uso após 30 e 90 dias? Quantos números você corrigiu? Que pedidos voltaram porque a primeira resposta não serviu?",
+  "Uma vez por mês, liste as entregas, confira o uso no registro de acesso ou pergunte a quem pediu, e escolha uma mudança. Se relatórios morrem cedo, antes do próximo pergunte que decisão ele apoia.",
+  "São poucos casos: leia como pista, não como nota. Cobrada como meta, essa conta também será enfeitada."
+ ],
+ "exemplo": "Davi cuida dos sistemas de um mercado. Das 10 entregas de março, 7 seguiam em uso depois de 30 dias e 4 depois de 90. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Contar como útil o que nunca foi conferido com quem pediu.",
+  "Esconder os números corrigidos, que mostram onde falta conferência."
+ ],
+ "desafio": {
+  "pergunta": "Uma entrega sem uso aos 90 dias foi uma consulta única que fez o gerente cancelar uma compra. Foi trabalho perdido?",
+  "resposta": "Não. Era pergunta de uma vez só, e mudou uma decisão. Uso aos 90 dias cobra o que nasceu para ser rotina."
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O que restou das entregas de março",
+   "max": 10,
+   "itens": [
+    [
+     "Entregues",
+     10
+    ],
+    [
+     "Em uso aos 30 dias",
+     7
+    ],
+    [
+     "Em uso aos 90 dias",
+     4
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

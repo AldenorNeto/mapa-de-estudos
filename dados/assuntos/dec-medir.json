@@ -8,21 +8,97 @@
  "motivo": "Construir ficou rápido, então o que falta saber é se o que foi construído mudou algo para quem usa.",
  "frase": "Métricas de resultado do produto medem se o que foi construído mudou algo para quem usa, e não só se o trabalho foi feito.",
  "explicacao": [
-  "Entregar é uma medida de saída: algo foi feito. Não diz se a pessoa conseguiu o que precisava.",
-  "Resultado é a mudança no comportamento de quem usa: mais pedidos concluídos, menos desistência no cadastro ou menos chamados sobre o mesmo assunto.",
-  "Antes de construir, escolha a medida e o que espera ver. Depois, compare. Se ela não mexeu, revise a decisão."
+  "Entregar é uma medida de saída: o atalho está no ar. Não diz se a pessoa conseguiu o que precisava. Resultado é a mudança no que acontece com quem usa, como mais encomendas concluídas ou menos ligações ao balcão.",
+  "Por isso a medida é escolhida antes, com o valor de partida e o que se espera ver. Escolhida depois, há sempre algum número que subiu. Toques e acessos mostram que alguém passou por ali, não que se resolveu.",
+  "Comparar antes e depois ainda não prova a causa. Uma festa na cidade ou uma promoção mexem no número sozinhas. Quando a escolha for cara, libere a mudança para parte das pessoas e compare os dois grupos no mesmo período.",
+  "Uma medida só também engana quando vira cobrança, e a mesma pergunta vale para o seu trabalho: o que você entregou mudou algo? Se a medida não mexeu, a resposta certa é rever a decisão, e não procurar outro número."
  ],
- "exemplo": "Um time cria um atalho para repetir o último pedido. Saída: o atalho está no ar. Resultado: a parcela das repetições de pedido que chegam ao fim, comparada com a de antes.",
+ "exemplo": {
+  "cena": "Nina cuida do app da padaria. O atalho foi criado porque muita gente começava a repetir uma encomenda e desistia no meio. Os números são inventados.",
+  "passos": [
+   "Antes de construir, Nina anota a medida: de cada 200 repetições começadas, 120 chegavam ao fim, ou 60%.",
+   "Com o atalho no ar, são 300 começadas e 183 concluídas, ou 61%. Os toques subiram, a conclusão quase não mexeu.",
+   "Ela acompanha alguns casos e vê onde param: um item do pedido anterior acabou, e o app só mostra um aviso.",
+   "O time passa a oferecer um item parecido. No mês seguinte, 225 de 300 repetições chegam ao fim, ou 75%.",
+   "Nina confere se trocas reclamadas não aumentaram, para a conclusão não subir à custa de encomenda errada."
+  ]
+ },
  "erros": [
   "Comemorar a entrega sem ver se alguém passou a agir diferente.",
-  "Escolher uma medida que sobe por qualquer motivo.",
+  "Escolher uma medida que sobe por qualquer motivo, como o número de toques.",
   "Medir só depois, sem um antes para comparar."
  ],
  "desafio": {
-  "pergunta": "O atalho é muito tocado, mas a parcela das repetições que chegam ao fim ficou igual à de antes. O time quer anunciar que deu certo. Você concorda?",
-  "resposta": "Não. Toque mostra uso, e a medida combinada não mexeu: quem antes desistia continua sem concluir. Descubra onde a repetição trava e reveja a decisão antes de comemorar."
+  "pergunta": "A conclusão das repetições sobe de 60% para 75% no mesmo mês em que a padaria deixa de cobrar a entrega. Foi a troca de item que funcionou?",
+  "resposta": "Não dá para saber: duas coisas mudaram juntas. Ver quantas conclusões passaram pela troca é só uma pista. Para separar, Nina desliga a oferta para parte dos clientes e compara no mesmo período."
  },
  "padrao": true,
+ "problema": "O app de encomendas de uma padaria ganha o botão \"repetir último pedido\". Ele é muito tocado e o time comemora. Um mês depois, o balcão recebe as mesmas ligações de quem não conseguiu encomendar.",
+ "partes": {
+  "dec-goodh": "é o aviso de que a medida cobrada pode subir enquanto o serviço piora, e por isso precisa de um par",
+  "dec-util": "é a mesma conferência voltada para o próprio trabalho, sobre o que continua em uso e o que mudou uma decisão"
+ },
+ "comecar": "No próximo pedido de funcionalidade, escreva uma linha antes de abrir o agente: que número de quem usa deve mudar, quanto vale hoje, o que não pode piorar e em que dia você vai olhar.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Repetições que chegam ao fim",
+   "unidade": "%",
+   "itens": [
+    [
+     "Antes do atalho",
+     60
+    ],
+    [
+     "Só com o atalho",
+     61
+    ],
+    [
+     "Com troca de item",
+     75
+    ]
+   ],
+   "nota": "Números inventados: 120 de 200, 183 de 300 e 225 de 300."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "O que fazer depois de medir",
+   "linhas": [
+    "A medida melhorou",
+    "A medida não mexeu"
+   ],
+   "colunas": [
+    "Nada mais piorou",
+    "Algo piorou"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Mantém",
+      "e confere de novo depois"
+     ],
+     [
+      "erro",
+      "Ganho falso",
+      "veja quem pagou a melhora"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Procure onde trava",
+      "e reveja a decisão"
+     ],
+     [
+      "certo",
+      "Desfaça",
+      "custou e não ajudou"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": []
