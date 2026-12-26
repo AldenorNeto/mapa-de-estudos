@@ -9,8 +9,9 @@
  "frase": "Observabilidade é a capacidade de entender o que acontece dentro de um sistema a partir dos dados que ele emite.",
  "explicacao": [
   "Telemetria é o dado bruto que o sistema produz. Observabilidade é a capacidade de usar esses dados para responder perguntas que ninguém previu antes. Um painel pronto só responde as perguntas que alguém imaginou.",
-  "O sistema emite três sinais principais: logs, métricas e traces. Cada um responde uma pergunta diferente, como mostra a figura de comparação.",
-  "Um serviço de telemetria deve ficar atrás de uma abstração. Assim o código de negócio não depende de um fornecedor, e trocar a ferramenta não obriga a mexer em todo o sistema. A instrumentação também precisa ser barata, segura e tolerante a falhas, porque uma coleta que derruba o sistema piora o problema."
+  "O sistema emite três sinais principais: logs, métricas e traces, cada um para uma pergunta. Eles se ligam pelo identificador do trace, gravado no log e em algumas amostras da métrica, e assim do alerta se chega ao log certo. Olhe também a cauda, não só a média. Com 99 compras de 1 segundo e uma de 30, a média é 1,29 e esconde a que travou.",
+  "Um serviço de telemetria deve ficar atrás de uma abstração. Assim o código de negócio não depende de um fornecedor, e trocar a ferramenta não obriga a mexer em todo o sistema. A instrumentação também precisa ser barata, segura e tolerante a falhas, porque uma coleta que derruba o sistema piora o problema.",
+  "Guardar todos os traces custa caro, então se guarda uma amostra. Sortear no começo é simples, mas pode jogar fora justo o trace que falhou. Decidir no fim permite manter os erros e os lentos, ao custo de guardar tudo por um tempo. Comece pela métrica do que o usuário sente, depois ligue os logs e os traces. O sinal de que funciona é achar a causa sem publicar código novo."
  ],
  "exemplo": {
   "cena": "Numa sexta à tarde, a taxa de erro do checkout sobe. Um alerta dispara, e a equipe abre o trace de uma compra que demorou demais. O trace aponta o serviço de pagamento como o gargalo.",
@@ -83,6 +84,27 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Chance de guardar algum trace de 10 falhas",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Sorteia 1%",
+     10
+    ],
+    [
+     "Sorteia 10%",
+     65
+    ],
+    [
+     "Guarda todos",
+     100
+    ]
+   ],
+   "nota": "Sorteio independente no começo de cada trace. Para 1%, a conta é 1 menos 0,99 elevado a 10."
   }
  ],
  "partes": {
@@ -98,7 +120,7 @@
  ],
  "comecar": "Escolha uma tela ou operação importante e liste o que hoje sai dela: log, métrica ou trace. Depois veja qual pergunta do time não tem resposta.",
  "desafio": {
-  "pergunta": "A taxa de erro do checkout subiu, mas o log só mostra a recusa do cartão. Qual sinal descobre em qual serviço a espera começa?",
+  "pergunta": "A taxa de erro do checkout subiu, e o log do checkout só mostra que a compra expirou. Qual sinal descobre em qual serviço a espera começa?",
   "resposta": "O trace. Ele segue a compra pelos serviços e mostra qual salto leva o tempo. A métrica confirma que o problema é recorrente, mas não aponta o serviço."
  },
  "padrao": true

@@ -11,7 +11,8 @@
  "problema": "Um agente falha e a equipe não sabe onde. Pode ter sido o modelo que escolheu mal, a ferramenta que devolveu erro, a memória que não guardou o dado ou um contexto cheio de texto inútil. Sem separar as peças, todos culpam o modelo e o conserto não vem.",
  "explicacao": [
   "A anatomia de um agente separa o cérebro do chassi. O cérebro é o LLM, que escolhe o próximo passo. O chassi é o harness, ou scaffolding, um contêiner que cria o ambiente, injeta contexto no prompt, captura a saída do modelo, executa as ferramentas e devolve o estado. O harness é quem dá ao modelo um lugar para agir.",
-  "Cada peça resolve uma parte do problema. As ferramentas são o que o agente pode fazer. A memória guarda o que sobrevive além da janela. O contexto decide o que o modelo lê a cada passo, e o laço decide quando parar. Quando algo falha, a pergunta é qual peça não cumpriu o seu papel.",
+  "Cada peça resolve uma parte do problema. As ferramentas são o que o agente faz. A memória guarda o que sobrevive além da janela. O contexto decide o que o modelo lê, e o laço decide quando parar. Para achar a peça que falhou, grave cada volta: o que o modelo recebeu, o que pediu e o que a ferramenta devolveu.",
+  "O modelo não guarda nada entre uma chamada e outra, então o harness reenvia o histórico a cada volta. Se cada volta junta 2 mil tokens ao texto, dez voltas leem 110 mil no total, e não 20 mil. Por isso o contexto pesa no custo e na atenção do modelo. Comece por ferramentas claras e resultados curtos, e junte memória só quando a tarefa passar de uma conversa.",
   "Há alternativas com menos liberdade para o modelo. Máquinas de estado e grafos, como os montados no LangGraph, deixam no código os caminhos possíveis, mesmo quando o grafo tem laços. Roteadores semânticos chamam o LLM uma vez para classificar a intenção e disparam um script fixo. Pipelines zero-shot geram a resposta e o processo termina, sem laço, memória ou contêiner."
  ],
  "exemplo": {
@@ -90,6 +91,44 @@
      "ferramenta",
      "harness",
      "Devolve o resultado."
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "A resposta saiu errada: onde está o defeito?",
+   "linhas": [
+    "A ferramenta devolveu certo",
+    "A ferramenta devolveu errado"
+   ],
+   "colunas": [
+    "O dado chegou ao modelo",
+    "Não chegou"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Modelo ou instrução",
+      "leu o certo e respondeu errado"
+     ],
+     [
+      "certo",
+      "Harness ou contexto",
+      "cortou ou perdeu o dado"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Ferramenta",
+      "o erro já veio de fora"
+     ],
+     [
+      "certo",
+      "Os dois",
+      "conserte e rode de novo"
+     ]
     ]
    ]
   }

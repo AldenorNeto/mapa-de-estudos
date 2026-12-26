@@ -11,7 +11,7 @@
  "problema": "Um agente de suporte decide reembolsos e a loja só descobre o erro quando o cliente reclama, semanas depois. Cada mudança no prompt pode acertar uns pedidos e errar outros, e ninguém vê a diferença antes de publicar.",
  "explicacao": [
   "O avaliador não aceita a palavra do agente: ele compara o banco com uma regra exata, o que se chama verificação por código. Mesmo assim, uma rodada só prova pouco. O agente pode acertar um caso agora e errar o mesmo daqui a um minuto. Por isso cada caso roda várias vezes, e a regularidade conta junto com a nota.",
-  "Com a nota em mãos, dá para comparar versões. A versão 1 acerta 14 de 20. A versão 2 sobe para 17 e bate a meta geral, mas paga um pedido fora do prazo que a versão 1 recusava. Pagar errado é mais grave do que demorar a pagar, então esse grupo tem meta própria. Por isso a versão 2 é reprovada, e só a 3 passa.",
+  "Com a nota em mãos, dá para comparar versões. A versão 1 acerta 14 de 20. A versão 2 sobe para 17 e bate a meta geral, mas paga um pedido fora do prazo que a versão 1 recusava. Pagar errado é grave, então esse grupo tem meta própria, e só a versão 3 passa. Mas cinco acertos em cinco provam pouco. Quem erra 1 em cada 10 ainda passa nos cinco em 59% das vezes. Aumente o grupo que custa dinheiro.",
   "Repare que a prova mede o sistema inteiro: modelo, prompt, ferramentas e banco. Testar só o modelo, com perguntas soltas, não basta. Ele pode saber a regra dos 30 dias e o agente ainda pagar errado, porque a ferramenta devolveu a data em outro formato.",
   "Essa prova só vale enquanto não vira gabarito. Se o prompt for ajustado olhando sempre os mesmos casos, a nota sobe e o agente continua errando os que nunca viu. Por isso uma parte dos casos fica guardada, só para a conferência final. E cada falha que aparece em produção vira caso novo."
  ],
@@ -97,6 +97,27 @@
     ]
    ],
    "volta": "Se não passou, ajusta o agente e roda a prova inteira de novo."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Chance de passar sem erro, errando 1 em cada 10",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "5 casos",
+     59
+    ],
+    [
+     "10 casos",
+     35
+    ],
+    [
+     "30 casos",
+     4
+    ]
+   ],
+   "nota": "Conta para casos independentes: 0,9 elevado a 5, a 10 e a 30. Repetir o mesmo caso não vale como caso novo."
   }
  ],
  "partes": {

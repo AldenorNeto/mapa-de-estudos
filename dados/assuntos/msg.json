@@ -11,9 +11,9 @@
  "problema": "Uma loja online confirma o pedido e chama o serviço de estoque direto, esperando a resposta. Naquele minuto o estoque está lento, então a confirmação trava. Se o serviço de e-mail cair, a venda também não deveria falhar por causa disso.",
  "explicacao": [
   "Mensageria é a troca assíncrona de mensagens entre produtores e consumidores, por um broker. O produtor publica e segue. Ele não espera o consumidor responder, então a lentidão de um serviço não atrasa o outro. Isso reduz a dependência de tempo, mas não a de contrato: o formato da mensagem ainda precisa ser combinado.",
-  "No pedido 318, a loja não precisa saber quem vai ler o evento, nem quando. Por isso o estoque lento não trava a confirmação, e a falha do e-mail não desfaz a venda. A figura mostra o caminho: um produtor, um broker e três consumidores.",
+  "No pedido 318, a loja não precisa saber quem vai ler o evento, nem quando. Por isso o estoque lento não trava a confirmação, e a falha do e-mail não desfaz a venda. Um risco sobra: salvar o pedido e publicar são duas ações, e a loja pode cair entre elas. O padrão outbox grava o evento junto com o pedido, na mesma transação, e publica depois.",
   "Três decisões aparecem aqui. O broker escolhe entre fila, que entrega e remove, e log, que retém e permite releitura. A entrega define se uma mensagem pode se perder ou se repetir. Os workers definem quantos consumidores rodam e quanto cada um processa. Escolher a ferramenta só pela velocidade anunciada deixa essas três decisões de fora.",
-  "Na prática, a escolha costuma ser entrega pelo menos uma vez, com consumidor idempotente. Perder um pedido costuma ser pior do que processá-lo duas vezes, desde que o efeito não se repita."
+  "Costuma-se entregar pelo menos uma vez, com consumidor idempotente, porque perder um pedido é pior que repetir. A fila também não cria capacidade. Se chegam 3 pedidos por segundo e a cobrança conclui 2, sobram 3600 em uma hora. Vigie a idade da mensagem mais antiga e a fila de erro. Se a loja precisa da resposta para continuar, como o valor do frete antes de fechar o pedido, chame direto, com prazo."
  ],
  "exemplo": {
   "cena": "Uma loja online confirma o pedido 318. Em vez de chamar cada serviço e esperar, ela publica um evento no broker, e três serviços o consomem cada um no seu ritmo. Números inventados para o exemplo.",
@@ -96,6 +96,44 @@
      "Entrega o evento."
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Chamar direto ou publicar?",
+   "linhas": [
+    "Precisa da resposta agora",
+    "Pode seguir sem a resposta"
+   ],
+   "colunas": [
+    "Um só interessado",
+    "Vários interessados"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Chamada direta",
+      "com prazo"
+     ],
+     [
+      "certo",
+      "Chamadas diretas",
+      "cada uma com prazo"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Fila",
+      "um consumidor executa"
+     ],
+     [
+      "certo",
+      "Evento no log",
+      "cada grupo lê o seu"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {
@@ -113,7 +151,7 @@
  "comecar": "Liste cada evento que o sistema publica e quem o consome. Para cada par, decida se o consumidor é idempotente e o que acontece se a mensagem chegar duas vezes.",
  "desafio": {
   "pergunta": "No pedido 318, o e-mail sai duas vezes porque o consumidor recebe o evento de novo depois de uma queda. O que muda para evitar isso?",
-  "resposta": "O consumidor precisa ser idempotente: guardar o número do pedido já processado e ignorar a repetição. Trocar a ferramenta não resolve, porque a entrega continua pelo menos uma vez."
+  "resposta": "O consumidor precisa ser idempotente: guardar o número do pedido já processado e ignorar a repetição. Uma queda entre o envio e esse registro ainda pode repetir, então isso reduz o problema, mas não zera. Trocar a ferramenta não resolve, porque a entrega continua pelo menos uma vez."
  },
  "origem": {
   "tipo": "anotacao",

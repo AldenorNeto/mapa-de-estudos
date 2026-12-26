@@ -11,9 +11,9 @@
  "problema": "Um serviço de pedidos chama um serviço de pagamento. Um dia o pagamento fica lento, e cada pedido espera por ele. Sem nenhum limite, os pedidos novos também esperam e ocupam memória e conexões. Em pouco tempo o serviço de pedidos trava, por causa de uma dependência que nem chegou a cair.",
  "explicacao": [
   "A lentidão de um único banco não ficou presa em C, porque cada chamada que espera ocupa recursos de quem chama. É o risco da dependência no tempo: se C está lento, B espera, guarda conexões e também fica lento.",
-  "Esse efeito é a falha em cascata, e as tentativas repetidas pioram tudo. Quando a espera passa do prazo do cliente, o cliente tenta de novo e aumenta a carga exatamente quando a dependência precisa se recuperar. Esse aumento de tentativas simultâneas é o retry storm.",
+  "Esse efeito é a falha em cascata, e as tentativas repetidas pioram tudo. Se o cliente, A e B tentam três vezes cada, um só pedido vira 27 chamadas em C. A carga sobe justo quando C precisa se recuperar, e isso se chama retry storm. Por isso, repita numa só camada, poucas vezes, com espera que cresce e varia.",
   "A saída não é esperar a dependência voltar sozinha. A contenção reúne as defesas que limitam o estrago. O controle de admissão recusa trabalho na entrada. O circuit breaker para de chamar uma dependência que falha. O timeout budget divide o prazo total entre as etapas. O bulkhead separa os recursos.",
-  "A consequência é que a falha deve ser tratada como condição normal, e não como caso raro. O sistema perde uma parcela das requisições de forma controlada, em vez de falhar por completo."
+  "Cada defesa cobra algo: o bulkhead deixa recurso parado, e um breaker sensível demais corta um serviço são. Com pouco tempo, ponha primeiro o prazo, depois limite as repetições, e só então o resto. Vigie a demora dos pedidos mais lentos, as repetições e a taxa de recusa. Falha é condição normal: a meta é perder uma parcela de forma controlada, e não tudo."
  ],
  "exemplo": {
   "cena": "Um cliente chama o serviço A, que chama B, que chama C, que usa um banco. Cada um espera a resposta do seguinte.",
@@ -53,6 +53,44 @@
     ]
    ],
    "volta": "Sem limite de espera, a lentidão sobe a cadeia até o topo."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Que parte da resiliência age?",
+   "linhas": [
+    "Uma dependência fica lenta",
+    "O local inteiro se perde"
+   ],
+   "colunas": [
+    "Na hora da falha",
+    "Antes, para testar"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Contenção",
+      "prazo, breaker e cota"
+     ],
+     [
+      "certo",
+      "Engenharia do caos",
+      "atrasar o banco de propósito"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Recuperação de desastres",
+      "voltar pelas cópias"
+     ],
+     [
+      "certo",
+      "Teste de restauração",
+      "restaurar antes de precisar"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {

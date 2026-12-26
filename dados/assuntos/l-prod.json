@@ -21,9 +21,9 @@
  },
  "explicacao": [
   "A história mostra por que um agente que trabalha sozinho precisa de memória. Sem checkpoint, o reinício apaga o progresso, e o agente ou refaz tudo ou deixa pedidos pela metade. Com um checkpoint depois de cada etapa, a execução retoma do último ponto concluído. Esse é o papel da execução durável, a base de um agente que roda em segundo plano.",
-  "Retomar só é seguro se repetir uma etapa não causar dano. Um pagamento feito logo antes do checkpoint não fica registrado, e o agente o repetiria. Por isso o pagamento leva uma chave que faz o banco reconhecer o mesmo pedido, e cada passo é escrito para poder rodar duas vezes sem efeito extra. Essa propriedade se chama idempotência.",
+  "Retomar só é seguro se repetir uma etapa não causar dano. Banco e checkpoint são dois sistemas, então o servidor pode cair entre pagar e registrar. Por isso o pagamento leva uma chave tirada do número do pedido, igual em toda tentativa. Há provedor que pode apagar a chave depois de 24 horas, então confira o prazo. Essa propriedade de repetir sem efeito extra se chama idempotência.",
   "Nem todo pedido deve ser resolvido sozinho. Se um texto lido pelo agente traz uma ordem falsa, ele pode obedecer, e isso é mais perigoso quando ele tem poder demais. Por isso cada ferramenta recebe só o acesso necessário, e uma pessoa aprova as ações de risco, como um pagamento fora da regra. Permissões e supervisão humana cuidam do que a execução durável não impede.",
-  "Por fim, a avaliação diz se cada versão está melhor que a anterior. Uma nota só vale se o agente não decorou os casos, então parte deles fica guardada para a conferência final. Cada falha que aparece em produção vira caso novo. Filas, limitação de taxa e controle de orçamento completam o serviço, porque o agente é caro e seu comportamento muda de uma execução para outra."
+  "Por fim, a avaliação diz se cada versão está melhor, com casos guardados e cada falha real virando caso novo. No ar, vigie pagamentos repetidos, o tempo de espera na fila de revisão e o custo por pedido. Com pouco tempo, feche primeiro o que não tem volta: chave e acesso mínimo. Filas, limitação de taxa e orçamento completam o serviço. Libere primeiro com aprovação em tudo e solte aos poucos."
  ],
  "figuras": [
   {
@@ -74,6 +74,44 @@
     ]
    ],
    "volta": "Cada etapa concluída ganha um checkpoint antes da próxima."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Caiu e retomou: o pedido é pago duas vezes?",
+   "linhas": [
+    "Com chave estável",
+    "Sem chave"
+   ],
+   "colunas": [
+    "Caiu depois do checkpoint",
+    "Pagou e caiu antes dele"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Não",
+      "a etapa não se repete"
+     ],
+     [
+      "certo",
+      "Não",
+      "o banco reconhece a chave"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Não",
+      "a etapa não se repete"
+     ],
+     [
+      "erro",
+      "Sim",
+      "paga em dobro"
+     ]
+    ]
+   ]
   }
  ],
  "partes": {
@@ -90,7 +128,7 @@
   "Dar ao agente todas as permissões, para não precisar mexer nelas depois.",
   "Tratar texto de uma página ou mensagem como se fosse ordem de quem usa o agente."
  ],
- "comecar": "Antes de liberar o agente, monte um conjunto de avaliação com casos reais e guarde parte deles só para a conferência final.",
+ "comecar": "Antes de liberar o agente, ponha chave no pagamento e corte o acesso que sobra. Depois monte a avaliação com casos reais e guarde parte deles para o final.",
  "desafio": {
   "pergunta": "Se o agente pagasse o pedido e o servidor caísse antes de gravar o checkpoint, o que aconteceria ao retomar?",
   "resposta": "O agente não sabe que pagou e tentaria pagar de novo. Sem chave de idempotência, o pagamento se repetiria. Com a chave, o banco reconhece o pedido e não cobra duas vezes."

@@ -19,8 +19,9 @@
  },
  "explicacao": [
   "O modelo é um componente não determinístico: sua saída depende de probabilidade e de contexto. Por isso as proteções ficam fora dele, em checagens na entrada, na saída e em limites sobre o que o agente pode executar. O objetivo não é eliminar toda falha, e sim reduzir os comportamentos perigosos a um espaço controlável.",
-  "As checagens cobrem três níveis. O sintático confere formato, tamanho e tipos, com regras simples. O semântico confere intenção, tema e tentativas de desviar as regras, com classificadores. O epistêmico confere se uma afirmação tem fonte. Nenhum nível basta sozinho, e cada um tem falsos positivos e falsos negativos.",
-  "Quando uma checagem reprova, a ação precisa estar definida: bloquear, pedir aprovação humana ou tentar de novo com outra instrução. Esses controles não substituem os limites de permissão do agente, que restringem o que ele pode executar mesmo quando o modelo erra."
+  "As checagens cobrem três níveis. O sintático confere formato, tamanho e tipos. O semântico usa classificadores para ver intenção e tentativas de desvio. O epistêmico confere se há fonte. No pedido 4471, o decisivo é código: o dono do pedido é a conta que fez login? O que a mensagem afirma sobre si não serve de prova.",
+  "Classificador erra para os dois lados. Em 1.000 mensagens boas e 10 ataques, um que pega 90% e barra 5% das boas segura 9 ataques e 50 inocentes. Apertar o corte troca um erro pelo outro, e cada checagem com modelo soma tempo. Revise amostras do que foi barrado e rode ataques de teste. Se a checagem cair ou demorar, a ação não roda.",
+  "Quando uma checagem reprova, a ação precisa estar definida: bloquear, pedir aprovação humana ou tentar de novo. Comece pela regra em código sobre a ação mais perigosa, que é barata e exata. Esses controles não substituem os limites de permissão do agente, que valem mesmo quando o modelo erra."
  ],
  "figuras": [
   {
@@ -42,6 +43,44 @@
     [
      "Ação",
      "roda só se passar nas checagens"
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Que checagem, e o que fazer ao reprovar",
+   "linhas": [
+    "Regra exata",
+    "Precisa interpretar"
+   ],
+   "colunas": [
+    "Erro se conserta",
+    "Erro sem volta"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Código e corrige",
+      "como tirar um CPF do texto"
+     ],
+     [
+      "certo",
+      "Código e bloqueia",
+      "pedido de outra pessoa"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Classificador",
+      "pede outra resposta"
+     ],
+     [
+      "certo",
+      "Classificador e pessoa",
+      "alguém aprova antes"
+     ]
     ]
    ]
   }

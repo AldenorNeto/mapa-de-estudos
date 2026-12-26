@@ -10,8 +10,8 @@
  "explicacao": [
   "O que separa a segunda versão da primeira é o laço. O modelo recebe o contexto, escolhe uma ação, vê o resultado e decide outra vez, até uma condição de parada. Foi ver o extravio que o fez trocar a resposta pelo reenvio.",
   "O modelo só pede. Quem executa é o código em volta dele, chamado de harness: monta o contexto, roda as ferramentas e guarda o estado. Por isso o limite de 200 reais mora no código, onde um texto enganoso no chamado não consegue mudá-lo.",
-  "Essa liberdade tem preço. Cada volta custa dinheiro e tempo, e um erro numa volta contamina as seguintes. Se a consulta trouxesse o pedido errado, o reenvio também sairia errado.",
-  "Então agente não é o ponto de partida. Se os passos são sempre os mesmos, um caminho fixo no código, chamado de workflow, é mais barato e mais fácil de testar. O agente vale quando o próximo passo depende do que se descobre."
+  "Essa liberdade tem preço. Cada volta custa dinheiro e tempo, e um erro contamina as seguintes. Se cada volta acerta 95 em 100, dez voltas seguidas sem erro acontecem em só 60 de cada 100. Por isso, limite as voltas e confira cada resultado no código. Meça quantas voltas cada chamado leva e quanto ele custa.",
+  "Então agente não é o ponto de partida. Se os passos são sempre os mesmos, um caminho fixo no código, chamado de workflow, é mais barato e mais fácil de testar. O agente vale quando o próximo passo depende do que se descobre. Comece só com consultas e solte uma ação de cada vez. Se a pessoa aprova tudo sem ler, a aprovação já não protege nada."
  ],
  "exemplo": {
   "cena": "A loja refaz o atendimento como agente. Ele pode consultar pedidos e pedir reenvio. O reenvio acima de 200 reais precisa da aprovação de uma pessoa.",
@@ -140,6 +140,27 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Chamados sem nenhum erro, pelo número de voltas",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "1 volta",
+     95
+    ],
+    [
+     "5 voltas",
+     77
+    ],
+    [
+     "10 voltas",
+     60
+    ]
+   ],
+   "nota": "Números inventados: 95% por volta, voltas independentes. 0,95 elevado a 10 é 0,60. Conferir cada resultado muda a conta."
   }
  ],
  "partes": {

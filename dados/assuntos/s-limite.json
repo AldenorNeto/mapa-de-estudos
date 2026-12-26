@@ -11,8 +11,8 @@
  "problema": "Um agente de código recebe acesso ao repositório para ajudar na revisão. Um texto escondido em um arquivo que ele lê convence o modelo a apagar a pasta de testes. Se o modelo fosse a única barreira, o estrago dependeria de ele não cair na armadilha.",
  "explicacao": [
   "O caso mostra a ideia central: o modelo pode ser enganado, então a proteção não pode depender dele. Limites do agente são um conjunto explícito de capacidades autorizadas. Cada agente recebe só o que a sua tarefa exige, que é o princípio do menor privilégio.",
-  "A autorização olha mais que o nome da ferramenta. Ela valida argumentos, recursos acessados e o contexto da solicitação. Um agente pode consultar arquivos de um projeto sem poder excluí-los, e outro pode criar arquivos sem executar comandos no terminal.",
-  "Pedir ao agente que não faça algo é orientação de comportamento; impedir tecnicamente é controle de segurança. Por isso o controle fica fora do modelo. Whitelist e sandbox são duas formas de fazer isso, e cada uma tem a sua página."
+  "A autorização olha mais que o nome da ferramenta: valida argumentos, recursos e contexto. Cuidado com o que as permissões fazem juntas. Quem edita testes e pode rodá-los executa o código que quiser. Um agente que lê segredo, lê texto de estranhos e publica para fora pode vazar o segredo. Tire uma dessas três.",
+  "Pedir ao agente que não faça algo é orientação; impedir tecnicamente é controle. Por isso o limite fica fora do modelo, em whitelist e sandbox. Limite apertado demais gera pedido de aprovação a toda hora, e a pessoa passa a aprovar sem ler. Registre cada recusa: uma alta repentina indica ataque ou lista curta demais. Revise também o que nunca é usado, e retire."
  ],
  "exemplo": {
   "cena": "Um agente de revisão de código lê o repositório e escreve comentários. Num arquivo, um texto escondido manda ele apagar a pasta de testes. O modelo se deixa convencer, mas o ambiente recusa a ação.",
@@ -42,6 +42,44 @@
       "roda sem acesso ao resto do sistema",
       "limita CPU, memória e rede",
       "contém o erro se a lista falhar"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Liberar, pedir aprovação ou negar?",
+   "linhas": [
+    "A tarefa precisa",
+    "A tarefa não precisa"
+   ],
+   "colunas": [
+    "Dá para desfazer",
+    "Não dá para desfazer"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Libera",
+      "e registra o uso"
+     ],
+     [
+      "certo",
+      "Pede aprovação",
+      "uma pessoa confere"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Nega",
+      "fica fora da lista"
+     ],
+     [
+      "certo",
+      "Nega",
+      "nem com aprovação"
      ]
     ]
    ]

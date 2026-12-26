@@ -20,7 +20,9 @@
  },
  "explicacao": [
   "Um agente não responde de uma vez: ele repete um ciclo até terminar a tarefa. A cada volta, o laço decide se busca mais um dado, age ou responde. O laço de controle define como esse ciclo funciona e quando parar.",
-  "Como o ciclo é montado muda o custo e o comportamento. ReAct decide um passo de cada vez, o que é bom para tarefas curtas. Plan-and-execute escreve um plano antes, o que ajuda em tarefas longas. Cada escolha tem uma contrapartida: o primeiro se perde em tarefa longa, e o segundo erra em cadeia se o plano for ruim."
+  "Como o ciclo é montado muda o custo e o comportamento. ReAct decide um passo de cada vez, o que é bom para tarefas curtas. Plan-and-execute escreve um plano antes, o que ajuda em tarefas longas. Cada escolha tem uma contrapartida: o primeiro se perde em tarefa longa, e o segundo erra em cadeia se o plano for ruim.",
+  "Parar precisa de mais de uma condição. Há o sucesso conferido pelo código, como a data do envio presente. Há o máximo de voltas, o gasto máximo e a falta de avanço, como a mesma chamada repetida. O modelo dizer que terminou é só um palpite. Ao bater num limite, o agente entrega o que já sabe e chama uma pessoa.",
+  "Para escolher o limite, olhe quantas voltas as tarefas reais levam. Se quase todas acabam em quatro, oito dá folga. Muitas batendo no limite apontam defeito na ferramenta ou na instrução, não falta de voltas. No plano, permita refazê-lo quando um resultado o contradiz, também com limite."
  ],
  "figuras": [
   {
@@ -76,6 +78,30 @@
     ]
    ],
    "volta": "Se não terminou, volta a pensar com o novo resultado."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Voltas que 100 tarefas levaram",
+   "max": 100,
+   "itens": [
+    [
+     "1 ou 2 voltas",
+     60
+    ],
+    [
+     "3 ou 4 voltas",
+     30
+    ],
+    [
+     "5 a 8 voltas",
+     7
+    ],
+    [
+     "Bateu no limite de 8",
+     3
+    ]
+   ],
+   "nota": "Números inventados. Somam 100 tarefas."
   }
  ],
  "partes": {
