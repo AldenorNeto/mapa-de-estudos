@@ -6,12 +6,67 @@
  "lugar": "Conectivos são um grupo de palavras da gramática, usadas para ligar ideias.",
  "patente": 2,
  "motivo": "Deixam o texto fluido, e a IA já corrige bem.",
- "frase": "Expressões que ligam ideias, mostrando contraste, tempo, ênfase ou sequência.",
+ "padrao": true,
+ "frase": "Conectivos são expressões que ligam uma ideia à outra e avisam se vem contraste, tempo, ênfase ou resumo.",
+ "problema": "Alguém compara dois apartamentos num e-mail em inglês e empilha frases soltas. Quem lê não sabe se a segunda frase apoia a primeira ou vai contra ela.",
  "explicacao": [
-  "Conectivos ligam ideias entre frases e ajudam o texto a fluir. Há expressões de contraste, como on the other hand, que significa por outro lado, e regardless of, que significa independentemente de. Há as de tempo, como in the meantime, que quer dizer enquanto isso, e as de ênfase, como as a matter of fact, que significa na verdade.",
-  "Também há expressões de resumo e esclarecimento, como in other words, que significa em outras palavras, e to sum up, que significa para resumir. O uso fica mais natural com a prática."
+  "Cada conectivo avisa o leitor do que vem. On the other hand mostra o outro lado de uma comparação, e regardless of, seguido de um substantivo, diz que aquilo não muda a decisão.",
+  "In the meantime cobre o intervalo até algo acontecer. As a matter of fact reforça ou corrige o que foi dito. In other words reformula, e to sum up junta tudo no fim.",
+  "O conectivo não cria a lógica, só a mostra. Se as duas frases não têm a relação anunciada, o texto fica confuso. O uso fica natural lendo e repetindo poucas expressões."
  ],
- "exemplo": "On the other hand, it's cheaper. (Por outro lado, é mais barato.)",
+ "exemplo": {
+  "cena": "Uma pessoa conta por mensagem, em inglês, que está escolhendo um apartamento.",
+  "passos": [
+   "Ela descreve o primeiro: It's small. On the other hand, it's cheaper. (É pequeno. Por outro lado, é mais barato.)",
+   "Reforça com um fato: As a matter of fact, it's the cheapest one I saw. (Na verdade, é o mais barato que vi.)",
+   "Fala da espera: The owner will answer on Friday. In the meantime, I'll see another one. (O dono responde sexta. Enquanto isso, vejo outro.)",
+   "Firma a posição: I'll move in March regardless of the price. (Vou me mudar em março independentemente do preço.)",
+   "Explica melhor: In other words, I can't stay here. (Em outras palavras, não posso ficar aqui.)",
+   "Fecha: To sum up, I'm leaning toward the small one. (Para resumir, estou pendendo para o pequeno.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que você quer fazer agora",
+   "colunas": [
+    [
+     "Contrastar",
+     [
+      "on the other hand: por outro lado",
+      "regardless of: independentemente de"
+     ]
+    ],
+    [
+     "Situar ou reforçar",
+     [
+      "in the meantime: enquanto isso",
+      "as a matter of fact: na verdade"
+     ]
+    ],
+    [
+     "Explicar e fechar",
+     [
+      "in other words: em outras palavras",
+      "to sum up: para resumir"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-conclu": "fecha o raciocínio ou olha para trás, para dizer no fim o que ficou da escolha",
+  "i-sincewhy": "parte de um fato já sabido para fazer uma sugestão leve, com since e why not"
+ },
+ "erros": [
+  "Usar on the other hand para somar um segundo ponto a favor. Ele anuncia o outro lado, não mais do mesmo.",
+  "Escrever regardless the price. Falta o of: regardless of the price (independentemente do preço)."
+ ],
+ "comecar": "Pegue duas frases suas sobre a mesma escolha, diga qual é a relação entre elas e só então ponha o conectivo.",
+ "desafio": {
+  "pergunta": "O apartamento pequeno também fica longe, e isso pesa contra o preço baixo. Como ligar: It's cheaper e it's far from work?",
+  "resposta": "It's cheaper. On the other hand, it's far from work. (É mais barato. Por outro lado, fica longe do trabalho.) Há contraste entre vantagem e desvantagem."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

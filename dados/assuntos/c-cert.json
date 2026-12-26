@@ -6,12 +6,22 @@
  "lugar": "Certificações é uma seção de Currículo, a parte que comprova estudos extras feitos com certificado.",
  "patente": 2,
  "motivo": "Ajudam um pouco, menos que projeto e resultado.",
- "frase": "Cursos com certificado que comprovam estudos específicos em uma tecnologia.",
+ "padrao": true,
+ "frase": "Certificações são cursos ou exames com certificado que registram um estudo específico em uma tecnologia, além da graduação e do trabalho.",
  "explicacao": [
-  "Certificações mostram estudos específicos, feitos além da graduação e do trabalho. Vale listar as que têm relação com a vaga, com o nome do curso, a plataforma e o ano. Certificado de curso rápido não substitui experiência, então ele funciona melhor como complemento de projetos e empregos.",
-  "O seu currículo lista três certificações: uma de testes automatizados com Cypress, uma cobrindo Node.js, Vue.js, React e React Native, e uma de TypeScript, todas com plataforma e ano. Elas aparecem como apoio à experiência principal."
+  "Liste o nome, quem emitiu e o ano. Escolha pela vaga: três certificados ligados a ela dizem mais que quinze soltos, que ainda escondem os úteis.",
+  "Há dois tipos com peso diferente. O de curso mostra que você concluiu as aulas. O de exame com prova mostra que você passou por uma avaliação, e alguns vencem, então confira a validade.",
+  "Nenhum dos dois substitui uso no trabalho. Eles rendem mais quando um projeto ou um emprego mostra o mesmo assunto aplicado."
  ],
- "exemplo": "Curso de TypeScript, concluído em 2023 em uma plataforma de cursos online.",
+ "exemplo": "Caso inventado: Testes de API, curso em uma plataforma on-line, 2025. Listado por quem busca vaga em qualidade de software.",
+ "erros": [
+  "Chamar de certificação profissional um certificado de presença.",
+  "Manter na lista um certificado vencido sem avisar que venceu."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa do exemplo tem também um curso curto de edição de vídeo. A vaga é de qualidade de software e a página está cheia. O que sai?",
+  "resposta": "O curso de vídeo, porque não ajuda a decidir sobre essa vaga. O de testes de API fica, de preferência junto de um projeto em que ela testou uma API."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

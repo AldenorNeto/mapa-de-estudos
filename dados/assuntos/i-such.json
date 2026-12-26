@@ -6,12 +6,48 @@
  "lugar": "Such é um intensificador, por isso faz parte dos intensificadores.",
  "patente": 1,
  "motivo": "Reforça um substantivo, como em such a good friend. Dá para trocar por a very good friend.",
- "frase": "Palavra que reforça qualidades, como em such beauty ou such a good friend.",
+ "padrao": true,
+ "frase": "Such reforça um substantivo, com ou sem adjetivo, como em such a good friend, um amigo tão bom.",
  "explicacao": [
-  "Such intensifica um substantivo ou uma qualidade, e costuma ter tom elogioso, poético ou crítico. A forma mais comum é such a mais adjetivo mais substantivo, como em such a good friend, que significa um amigo tão bom. Também se usa such mais substantivo direto, como em such beauty, que significa beleza assim, em tom mais formal e poético.",
-  "Such pode vir com algo negativo, como em such nonsense, que significa um absurdo desses. Há ainda a estrutura such was ... that, mais formal, como em such was his confidence, que significa tanta era sua confiança."
+  "A forma mais comum é such a, adjetivo e substantivo: such a good friend. No plural e com o que não se conta, o a some: such good friends, such good advice (conselhos tão bons).",
+  "Sem adjetivo, o substantivo carrega a qualidade: such nonsense (um absurdo desses), em tom de crítica, ou such beauty (tanta beleza), mais poético. Such a thing é uma coisa dessas.",
+  "Em estilo formal existe such was his confidence that he refused help (tanta era a confiança dele que recusou ajuda)."
  ],
- "exemplo": "Why would you do such a thing? (Por que faria uma coisa dessas?)",
+ "exemplo": "Depois de um amigo passar o sábado ajudando na mudança: You're such a good friend. (Você é um amigo tão bom.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Such ou so",
+   "colunas": [
+    [
+     "such (há substantivo)",
+     [
+      "such a good friend",
+      "um amigo tão bom",
+      "such heavy boxes",
+      "caixas tão pesadas"
+     ]
+    ],
+    [
+     "so (sem substantivo)",
+     [
+      "You're so kind.",
+      "Você é tão gentil.",
+      "The boxes are so heavy.",
+      "As caixas são tão pesadas."
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dizer such good friend no singular. Falta o artigo: such a good friend (um amigo tão bom).",
+  "Dizer so a good friend. Antes de artigo e substantivo, o usual é such."
+ ],
+ "desafio": {
+  "pergunta": "Na mudança, agora são dois amigos ajudando. Como fica a frase: vocês são amigos tão bons?",
+  "resposta": "You're such good friends. No plural o artigo a sai, e friend ganha s."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

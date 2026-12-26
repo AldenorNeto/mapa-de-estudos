@@ -5,13 +5,47 @@
  "ordem": 5,
  "lugar": "That, if e whether são conectivos que introduzem orações, por isso fazem parte de Orações.",
  "patente": 2,
- "motivo": "A escolha entre if e whether só pesa em texto formal, e that muitas vezes pode sumir.",
- "frase": "Palavras que introduzem orações de afirmação ou dúvida, como that, if e whether.",
+ "motivo": "Na conversa, if costuma servir, mas antes de to e depois de preposição entra whether. Já that muitas vezes pode sumir.",
+ "padrao": true,
+ "frase": "That, if e whether abrem uma oração dentro de outra, para dizer o que se pensa, se sabe ou se quer descobrir.",
  "explicacao": [
-  "That pode ser omitido depois de verbos como believe e assume sem perda de sentido, como em I believe this approach works. Em frases longas ou formais, é melhor mantê-lo para evitar ambiguidade. If e whether introduzem perguntas indiretas ou alternativas: if é mais informal, e whether é mais formal e aceita alternativas explícitas, como em We need to determine whether the system can scale.",
-  "Por isso, em textos técnicos, whether costuma ser a escolha mais clara. Em conversas, if aparece com mais frequência, como em I don't know if he's coming, que significa não sei se ele está vindo."
+  "That apresenta uma afirmação e pode sumir depois de verbos como believe e assume: I believe this approach works (Acredito que essa abordagem funciona). Em frase longa ou formal, mantê-lo evita confusão.",
+  "Quando há dúvida entre sim e não, entra if ou whether. If é comum na conversa: I don't know if he's coming (Não sei se ele vem). Whether soa mais formal, deixa claro que há alternativas e por isso aparece muito em texto técnico."
  ],
- "exemplo": "We need to determine whether the system can scale. (Precisamos determinar se o sistema consegue escalar.)",
+ "exemplo": "Numa reunião sobre um sistema que vai receber mais usuários, alguém diz: We need to determine whether the system can scale. (Precisamos determinar se o sistema consegue escalar, isto é, aguentar o crescimento.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde if cabe e onde não cabe",
+   "colunas": [
+    [
+     "if ou whether",
+     [
+      "I don't know if it can scale.",
+      "I don't know whether it can scale.",
+      "Não sei se ele consegue escalar."
+     ]
+    ],
+    [
+     "só whether",
+     [
+      "antes de to: whether to upgrade",
+      "depois de preposição: on whether",
+      "It depends on whether it scales.",
+      "Depende de ele escalar ou não."
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever It depends on if it works. Depois de preposição, o padrão é whether: It depends on whether it works (Depende de funcionar ou não).",
+  "Usar if onde a frase admite duas leituras: Tell me if it fails pode ser avise caso falhe ou diga se falha."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma reunião, como escrever em tom formal: temos que decidir se vamos atualizar o sistema ou não?",
+  "resposta": "We have to decide whether to upgrade the system or not. Antes de to só cabe whether, que também é o mais formal."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -3,15 +3,25 @@
  "nome": "Experiência profissional",
  "pai": "curr",
  "ordem": 3,
- "lugar": "Experiência profissional é uma seção de Currículo, a parte que mostra a trajetória em ordem cronológica.",
+ "lugar": "Experiência profissional é uma seção de Currículo, a parte que mostra a trajetória do emprego mais recente ao mais antigo.",
  "patente": 4,
  "motivo": "É a parte com mais peso no currículo, porque mostra resultado.",
- "frase": "Histórico de empregos, com cargo, período e entregas de cada um.",
+ "padrao": true,
+ "frase": "Experiência profissional é o histórico de empregos, do mais recente ao mais antigo, com cargo, período e o que você entregou em cada um.",
  "explicacao": [
-  "Esta seção lista os empregos do mais recente para o mais antigo. Cada um traz o cargo, o período e de três a cinco tópicos que mostram ações e resultados, começando por verbos fortes como implementei, reduzi ou liderei. Empregos muito antigos podem ser resumidos para dar espaço ao que é mais recente.",
-  "O seu currículo apresenta quatro cargos em sequência, de estagiário a analista de front-end, em uma trajetória de cerca de seis anos. Nos cargos mais recentes aparecem um boilerplate para web e mobile, SPAs em Vue 3, uma biblioteca interna de componentes com Storybook, monitoramento de uso e um chat com RAG usando a API da OpenAI."
+  "Comece pelo emprego atual, porque é o que mais diz sobre o que você faz hoje. Em cada um, ponha cargo, período e alguns tópicos curtos, em geral de três a cinco.",
+  "Cada tópico junta ação e efeito. Comece com um verbo como implementei, reduzi ou automatizei, diga em que e conte o que mudou. Responsável por telas descreve uma obrigação e não mostra o que você fez com ela.",
+  "Use número só quando souber explicar como foi medido. Sem número, diga quem passou a fazer o quê. Empregos antigos podem encolher para uma linha e abrir espaço aos recentes."
  ],
- "exemplo": "Desenvolvedor front-end: criou uma biblioteca de componentes que passou a ser usada por várias equipes.",
+ "exemplo": "Caso inventado: Reduzi de 4 para 1,5 segundo a abertura da tela de pedidos de um aplicativo, carregando as fotos só quando aparecem.",
+ "erros": [
+  "Copiar a descrição do cargo no lugar do que você entregou.",
+  "Escrever fizemos sem dizer qual foi a sua parte no trabalho do time."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa não mediu o tempo antes da mudança na tela de pedidos. Só sabe que as reclamações de lentidão pararam. Como fica o tópico?",
+  "resposta": "Sem inventar número: Passei a carregar as fotos da tela de pedidos só quando aparecem, e as reclamações de lentidão pararam."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

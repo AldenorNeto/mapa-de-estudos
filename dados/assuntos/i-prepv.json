@@ -6,12 +6,73 @@
  "lugar": "Verbo com preposição é um caso do estudo de preposições, porque a preposição muda o sentido.",
  "patente": 2,
  "motivo": "Agree with e agree on dizem coisas diferentes. Aprende-se um par por vez, lendo.",
- "frase": "Verbo com preposição que muda o sentido, como think about e think of.",
+ "padrao": true,
+ "frase": "Alguns verbos pedem uma preposição, e trocar a preposição pode mudar o que a frase quer dizer.",
+ "problema": "Num grupo que planeja uma viagem, alguém escreve I depend of the dates e depois I agree of the hotel. Os amigos entendem com esforço, e as duas frases soam erradas.",
  "explicacao": [
-  "Muitos verbos ganham sentido diferente conforme a preposição que vem depois. Think about significa refletir sobre algo, como em I'm thinking about changing jobs, e think of significa lembrar ou criar uma ideia, como em I can't think of a better solution. Work on indica desenvolver algo, enquanto work with indica colaborar com alguém ou com uma ferramenta.",
-  "Também há verbos que pedem preposição fixa: agree with indica concordar com uma pessoa, enquanto agree on indica consenso sobre algo. Depend on e rely on indicam dependência, e o significado precisa ser decorado junto com o verbo."
+  "Na conversa, think about é refletir sobre algo, e think of é lembrar ou ter uma ideia. Em alguns usos os dois se aproximam, mas em I can't think of a good place o natural é of.",
+  "Agree with vai com a pessoa ou a opinião. Agree on vai com aquilo que o grupo decidiu junto. Depend on e rely on, que falam de dependência, pedem on.",
+  "Work on é trabalhar em alguma coisa. Work with é trabalhar com alguém ou com uma ferramenta. Como a preposição raramente se deduz do português, guarde o verbo e ela juntos, como uma expressão só."
  ],
- "exemplo": "I can't think of a better solution. (Não consigo pensar em uma solução melhor.)",
+ "exemplo": {
+  "cena": "Três amigos combinam uma viagem de fim de ano por mensagens em inglês.",
+  "passos": [
+   "Uma abre a conversa: I'm thinking about traveling in January. (Estou pensando em viajar em janeiro.)",
+   "Falta um destino, e outro admite: I can't think of a good place. (Não consigo lembrar de um bom lugar.)",
+   "O terceiro responde: It depends on the price. (Depende do preço.)",
+   "A primeira concorda: I agree with you. (Concordo com você.)",
+   "Eles fecham a data: We agreed on January 10. (Combinamos o dia 10 de janeiro.)",
+   "Ela assume a tarefa: I'll work on the plan. (Vou montar o plano.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo verbo, outra preposição",
+   "colunas": [
+    [
+     "think",
+     [
+      "about: refletir sobre",
+      "I'm thinking about January.",
+      "of: lembrar, ter ideia",
+      "I can't think of a place."
+     ]
+    ],
+    [
+     "agree",
+     [
+      "with: pessoa ou opinião",
+      "I agree with you.",
+      "on: decisão conjunta",
+      "We agreed on a date."
+     ]
+    ],
+    [
+     "work",
+     [
+      "on: aquilo que se faz",
+      "I'll work on the plan.",
+      "with: companhia ou ferramenta",
+      "I'll work with Sam."
+     ]
+    ]
+   ],
+   "nota": "Sam é um nome inventado."
+  }
+ ],
+ "partes": {
+  "i-takeas": "mostra com take e as como se interpreta uma fala ou um gesto, inclusive um não dentro do grupo"
+ },
+ "erros": [
+  "Dizer depend of por causa de depende de. O certo é depend on: It depends on the price (Depende do preço).",
+  "Dizer agree the date em inglês americano. Ali o usual é agree on the date (combinar a data), embora o britânico aceite sem on."
+ ],
+ "comecar": "Ao anotar um verbo novo, anote a frase inteira com a preposição, como depend on the price, e não só depend.",
+ "desafio": {
+  "pergunta": "Na viagem, os três finalmente escolheram o mesmo hotel juntos. Como dizer em inglês: nós concordamos sobre o hotel?",
+  "resposta": "We agreed on the hotel. É uma decisão conjunta, então on. Com with, o complemento seria uma pessoa ou uma opinião."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

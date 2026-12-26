@@ -6,12 +6,70 @@
  "lugar": "Currículo é uma parte de Carreira, a parte que apresenta a trajetória por escrito.",
  "patente": 4,
  "motivo": "Abre a porta da entrevista. Precisa ser bom, não estudado a fundo.",
- "frase": "Documento que apresenta sua trajetória profissional para recrutadores e processos seletivos.",
+ "padrao": true,
+ "frase": "Currículo é o documento curto que mostra o que você sabe e já fez, para um recrutador decidir se chama você para conversar.",
+ "problema": "Uma pessoa que testa software envia o mesmo currículo de três páginas para toda vaga. O trabalho que interessa à vaga está no meio da segunda. Quem faz a triagem lê rápido, não encontra e passa para o próximo.",
+ "exemplo": {
+  "cena": "A vaga pede automação de testes. A pessoa trabalha com testes e automatizou uma verificação que levava 2 dias e hoje leva 3 horas. Caso e números inventados.",
+  "passos": [
+   "Ela lê o anúncio e marca o que ele pede: automação de testes, testes de API e inglês para leitura.",
+   "Reescreve o resumo no topo, dizendo que atua com testes e que automatiza verificações repetidas.",
+   "Na experiência, põe primeiro o resultado: automatizei a verificação dos pedidos, de 2 dias para 3 horas.",
+   "Sobe nas competências o que a vaga pede e que ela usa de fato, e detalha o projeto da verificação.",
+   "Corta cursos sem relação, deixa formação e idiomas em poucas linhas e reduz o texto a uma página."
+  ]
+ },
  "explicacao": [
-  "Currículo é o documento que resume a formação, a experiência e as competências de quem procura vaga. Quem lê, em geral um recrutador, costuma passar poucos minutos em cada candidatura, então o texto precisa ser claro, curto e fácil de percorrer, com as informações mais importantes logo no começo.",
-  "As seções mais comuns são resumo, competências, experiência, projeto em destaque, formação, certificações e idiomas."
+  "Ela não inventou nada: escolheu e reordenou. O currículo é lido em pouco tempo, então o que responde à vaga precisa aparecer no começo.",
+  "As seções se apoiam umas nas outras. O resumo promete, a experiência e o projeto provam, e as competências ajudam a achar as palavras do anúncio. Formação, certificações e idiomas completam o quadro.",
+  "Cada vaga pede um ajuste. Vale guardar uma versão completa com tudo o que você fez e tirar dela uma versão curta para cada candidatura."
  ],
- "exemplo": "Um currículo com cerca de dez anos de carreira cabe em uma página, com as experiências mais recentes em destaque.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo histórico, antes e depois do ajuste",
+   "colunas": [
+    [
+     "Genérico",
+     [
+      "três páginas",
+      "cursos logo no começo",
+      "responsável por testes",
+      "o mesmo texto para toda vaga"
+     ]
+    ],
+    [
+     "Para a vaga",
+     [
+      "uma página",
+      "resumo sobre automação no topo",
+      "verificação: de 2 dias para 3 horas",
+      "ordem guiada pelo anúncio"
+     ]
+    ]
+   ],
+   "nota": "Caso e números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "c-resumo": "abre o documento com a promessa que o resto precisa provar",
+  "c-comp": "deixa o leitor achar rápido as tecnologias pedidas no anúncio",
+  "c-exp": "prova com entregas, emprego por emprego, o que o resumo prometeu",
+  "c-proj": "abre um caso escolhido para mostrar o raciocínio por trás do resultado",
+  "c-form": "informa o que foi estudado e se o curso foi concluído",
+  "c-cert": "acrescenta estudos específicos que tenham relação com a vaga",
+  "c-idio": "diz se dá para trabalhar em outra língua, e até onde"
+ },
+ "erros": [
+  "Enviar o mesmo texto para vagas que pedem coisas diferentes.",
+  "Listar obrigações do cargo sem dizer o que você fez e o que mudou.",
+  "Pôr no papel algo que você não consegue explicar numa entrevista."
+ ],
+ "comecar": "Junte em um arquivo só tudo o que você fez, com datas e resultados. Depois escolha um anúncio real, marque o que ele pede e monte a primeira versão curta a partir desse arquivo.",
+ "desafio": {
+  "pergunta": "A mesma vaga passa a pedir também liderança de equipe. A pessoa só orientou uma estagiária por três meses. O que ela escreve?",
+  "resposta": "Exatamente isso, na experiência: orientei uma estagiária por três meses, com o que ela aprendeu a fazer. Não se apresenta como líder de equipe, porque a entrevista pediria histórias que ela não tem."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

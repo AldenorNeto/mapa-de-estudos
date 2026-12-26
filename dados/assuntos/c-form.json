@@ -6,12 +6,22 @@
  "lugar": "Formação acadêmica é uma seção de Currículo, a parte que registra os estudos formais da pessoa.",
  "patente": 2,
  "motivo": "É informação fixa, preenchida uma vez.",
- "frase": "Cursos de graduação ou técnicos concluídos, com instituição, ano e situação.",
+ "padrao": true,
+ "frase": "Formação acadêmica é a seção do currículo com os cursos técnicos e superiores, com instituição, ano e situação de cada um.",
  "explicacao": [
-  "A formação acadêmica mostra a base de estudo da pessoa. Para quem tem muita experiência, essa seção pode ficar curta, com o curso, a instituição e o ano de conclusão. Se o curso ainda estiver em andamento, convém indicar a previsão de conclusão, para não parecer que já foi concluído.",
-  "O seu currículo traz uma única linha, um bacharelado em Engenharia de Software concluído em 2025. A seção é simples e não precisa de detalhes sobre disciplinas ou trabalho de conclusão."
+  "Ela responde a duas perguntas de quem lê: o que você estudou e se terminou. Uma linha por curso costuma bastar, com nome, instituição e ano.",
+  "A situação precisa ficar clara. Curso em andamento leva a previsão de conclusão, e curso interrompido é apresentado como incompleto. Sem isso, o leitor pode supor que há um diploma.",
+  "O espaço depende do momento. Quem está começando pode citar um trabalho final ligado à vaga. Quem já tem experiência deixa só a linha e gasta o espaço com entregas."
  ],
- "exemplo": "Técnico em Informática, concluído em 2015.",
+ "exemplo": "Caso inventado: Técnico em Redes de Computadores, escola técnica estadual, concluído em 2014.",
+ "erros": [
+  "Omitir que o curso não terminou e deixar o ano parecer o da conclusão.",
+  "Listar disciplinas quando a experiência já mostra o mesmo conhecimento."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa começou uma faculdade de Sistemas de Informação em 2016 e parou depois de concluir o quarto semestre. A vaga não exige diploma. Como escrever?",
+  "resposta": "Sistemas de Informação, incompleto, quatro semestres cursados a partir de 2016. Assim o estudo aparece sem sugerir diploma. O técnico concluído continua listado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

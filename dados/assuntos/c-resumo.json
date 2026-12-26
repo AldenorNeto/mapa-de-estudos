@@ -6,13 +6,22 @@
  "lugar": "O resumo é uma das seções de Currículo, a que dá o tom de todo o documento.",
  "patente": 4,
  "motivo": "É lido primeiro, e se resolve em poucas revisões.",
- "frase": "Parágrafo inicial que apresenta quem você é e o que oferece.",
+ "padrao": true,
+ "frase": "Resumo profissional é o parágrafo no alto do currículo que diz quem você é, há quanto tempo atua e que problema resolve.",
  "explicacao": [
-  "O resumo profissional fica no topo e deve dizer o cargo, o tempo de experiência, a área de atuação e o tipo de problema que a pessoa resolve. Como a leitura é rápida, vale usar frases curtas e trocar adjetivos vagos por fatos e tecnologias.",
-  "O seu fala de cerca de seis anos de experiência em aplicações web e mobile, com Vue, React e TypeScript. Cita padronização de projetos, design system, qualidade de código e pipelines de CI/CD, além de análise de como as pessoas usam as telas. É um texto de poucas linhas, sem resultados medidos."
+  "Por ficar no topo, ele é lido antes do resto e decide com que olhos o resto será lido. Em duas a quatro linhas, diga o cargo, o tempo de experiência, a área e o tipo de problema que você resolve.",
+  "Troque adjetivo por fato. Dedicado e proativo servem para qualquer pessoa. Já o nome de uma ferramenta e de um trabalho feito só serve para quem os fez. Se houver um resultado medido, ele cabe aqui.",
+  "Calcule o tempo de experiência pelas datas do próprio currículo e revise a cada atualização, porque ele envelhece sozinho."
  ],
- "exemplo": "Desenvolvedor front-end com experiência em React e Vue, focado em interfaces rápidas e fáceis de manter.",
- "valeConferir": "O resumo fala em cerca de seis anos, mas as datas da experiência começam em março de 2020, o que dá quase sete anos até hoje; vale conferir e atualizar.",
+ "exemplo": "Caso inventado: Analista de dados com quatro anos no varejo. Monto em SQL os painéis que a equipe de compras usa para decidir a reposição de estoque.",
+ "erros": [
+  "Encher o parágrafo de adjetivos que ninguém consegue conferir.",
+  "Declarar um tempo de experiência que não bate com as datas listadas abaixo."
+ ],
+ "desafio": {
+  "pergunta": "A mesma pessoa agora quer uma vaga de engenharia de dados, e já montou uma carga diária de vendas. O que muda no resumo?",
+  "resposta": "A carga diária passa para a frente e os painéis viram apoio. O cargo continua o verdadeiro, analista de dados, e o texto diz que a busca é por engenharia de dados."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,54 @@
  "lugar": "Orações de tempo são um tipo de oração, por isso ficam no grupo de Orações.",
  "patente": 2,
  "motivo": "O tropeço principal é usar will depois de when ou as soon as. O resto é decorar as expressões.",
- "frase": "Oração que mostra quando algo acontece, com when, once ou as soon as.",
+ "padrao": true,
+ "frase": "Oração de tempo diz quando algo acontece, ligada ao resto da frase por palavras como when, once ou as soon as.",
  "explicacao": [
-  "Orações de tempo indicam o momento de uma ação em relação a outra, com conectivos como when, while, once, until e as soon as. Por exemplo, Once deployed, the service becomes immutable mostra que o serviço fica fixo depois do deploy. Também aparece By the time we arrive, it'll be too late, que significa quando finalmente chegarmos, já vai ser tarde demais.",
-  "Também há expressões de tempo com while, como for a while, in a while e a while ago, e com since, como It hasn't been long since. Além disso, as long as pode indicar condição ou duração, e so long pode ser uma despedida."
+  "Ela situa uma ação em relação a outra, com when, while, once, until, by the time ou as soon as. Mesmo falando do futuro, o verbo depois dessas palavras costuma ficar no presente, e o will vai na outra parte.",
+  "A palavra também muda o sentido: as long as quer dizer enquanto ou desde que, como em as long as you like (o tempo que você quiser). Já so long, sozinho, é um jeito de dizer até mais.",
+  "Com since se conta o tempo passado: It hasn't been long since we left (Não faz muito tempo que saímos)."
  ],
- "exemplo": "By the time we arrive, it'll be too late. (Quando finalmente chegarmos, já vai ser tarde demais.)",
+ "exemplo": "Dois amigos presos no trânsito a caminho de um show: By the time we get there, the show will be over. (Quando a gente chegar, o show já vai ter acabado.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três expressões com while",
+   "colunas": [
+    [
+     "for a while",
+     [
+      "por um tempo",
+      "Let's wait for a while.",
+      "Vamos esperar um pouco."
+     ]
+    ],
+    [
+     "in a while",
+     [
+      "daqui a pouco",
+      "I'll call in a while.",
+      "Ligo daqui a pouco."
+     ]
+    ],
+    [
+     "a while ago",
+     [
+      "um tempo atrás",
+      "He left a while ago.",
+      "Ele saiu faz um tempo."
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dizer When we will get there. O usual é When we get there (Quando a gente chegar).",
+  "Trocar until por by the time. Until é até quando algo continua: Wait until I arrive (Espere até eu chegar)."
+ ],
+ "desafio": {
+  "pergunta": "Os amigos querem prometer: assim que a gente chegar, eu te mando mensagem. Como fica em inglês?",
+  "resposta": "As soon as we get there, I'll text you. Presente depois de as soon as, e will na outra parte."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

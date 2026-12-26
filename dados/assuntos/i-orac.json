@@ -5,13 +5,140 @@
  "ordem": 2,
  "lugar": "Oração é uma parte central da gramática, por isso fica dentro desse assunto.",
  "patente": 3,
- "motivo": "Ajuda a escrever frases claras, com apoio fácil de ferramenta.",
- "frase": "Estrutura com sujeito e verbo, simples ou ligada a outra oração.",
+ "motivo": "Quem monta sujeito, verbo e complemento na ordem certa já é entendido. Pergunta, negação e condição partem dessa ordem.",
+ "padrao": true,
+ "frase": "Oração é um trecho com verbo e, em geral, sujeito, que pode andar sozinho ou se ligar a outro.",
+ "problema": "Alguém quer avisar um vizinho sobre uma encomenda e só sabe afirmar. Na hora de perguntar, sai The package arrived? e na hora de negar, The package not arrived.",
  "explicacao": [
-  "A oração é a unidade que tem sujeito e verbo. Ela pode ser simples, como He does his work at home, com uma única ação, ou composta, quando junta outra oração com when, if, since ou because. Em inglês, a ordem costuma ser sujeito, verbo e complementos. Orações também podem ser reduzidas, quando parte delas some e fica só o essencial.",
-  "Perguntas, negativas, condicionais e orações de tempo têm, cada uma, a própria estrutura. Por isso a oração é a base para entender quase todos os outros assuntos."
+  "A oração simples segue a ordem sujeito, verbo e complemento, como em He does his work at home (Ele faz o trabalho dele em casa). Quase tudo que o vizinho escreveu parte dessa ordem.",
+  "Com a maioria dos verbos, para perguntar ou negar entra um auxiliar como did, e o verbo principal volta à forma base. Por isso é Did it arrive e It didn't arrive, sem passado em arrive.",
+  "Para ligar ideias, uma oração se junta a outra com if, when, since, because ou that. Quando o sujeito é o mesmo e fica claro, ela ainda pode ser encurtada."
  ],
- "exemplo": "If she finds out about it, I'm doomed. (Se ela descobrir, tô ferrado.)",
+ "exemplo": {
+  "cena": "Uma pessoa espera uma encomenda e troca mensagens em inglês com o vizinho, que passa o dia em casa.",
+  "passos": [
+   "Ela parte da afirmação The package arrived (A encomenda chegou) e pergunta: Did the package arrive? (A encomenda chegou?)",
+   "O vizinho nega: No, it didn't arrive. (Não, ela não chegou.)",
+   "Ele põe uma condição: If it arrives today, I'll keep it for you. (Se chegar hoje, eu guardo para você.)",
+   "E diz quando vai avisar: When it arrives, I'll text you. (Quando chegar, eu te mando mensagem.)",
+   "Depois dá um palpite: I think that the driver missed our street. (Acho que o entregador passou direto pela nossa rua.)",
+   "Por fim, resume o combinado: Once delivered, the package will stay with me. (Depois de entregue, a encomenda fica comigo.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Uma afirmação, seis formas",
+   "nos": [
+    [
+     "perg",
+     "passo",
+     "Pergunta",
+     "Pede uma informação. O auxiliar vem antes do sujeito."
+    ],
+    [
+     "neg",
+     "passo",
+     "Negação",
+     "Diz que não aconteceu, com not depois do auxiliar."
+    ],
+    [
+     "cond",
+     "passo",
+     "Condição",
+     "Diz o que acontece se algo se cumprir."
+    ],
+    [
+     "base",
+     "dado",
+     "The package arrived",
+     "A afirmação de partida: a encomenda chegou."
+    ],
+    [
+     "tempo",
+     "passo",
+     "Tempo",
+     "Diz quando algo acontece."
+    ],
+    [
+     "that",
+     "passo",
+     "Com that",
+     "Encaixa uma afirmação dentro de outra."
+    ],
+    [
+     "red",
+     "passo",
+     "Reduzida",
+     "Tira o que já está claro."
+    ]
+   ],
+   "fileiras": [
+    [
+     "perg",
+     "neg",
+     "cond"
+    ],
+    [
+     "base"
+    ],
+    [
+     "tempo",
+     "that",
+     "red"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "base",
+     "perg",
+     "Did the package arrive? (A encomenda chegou?)"
+    ],
+    [
+     "base",
+     "neg",
+     "It didn't arrive. (Ela não chegou.)"
+    ],
+    [
+     "base",
+     "cond",
+     "If it arrives, I'll keep it. (Se chegar, eu guardo.)"
+    ],
+    [
+     "base",
+     "tempo",
+     "When it arrives, I'll text you. (Quando chegar, eu aviso.)"
+    ],
+    [
+     "base",
+     "that",
+     "I think that it arrived. (Acho que chegou.)"
+    ],
+    [
+     "base",
+     "red",
+     "Once delivered, it stays with me. (Depois de entregue, fica comigo.)"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-perg": "transforma a afirmação em pedido de informação, como perguntar ao vizinho se chegou",
+  "i-neg": "permite responder que algo não aconteceu, sem negar duas vezes",
+  "i-cond": "combina o que fazer caso a encomenda chegue, com if",
+  "i-tempor": "marca o momento do aviso em relação à chegada",
+  "i-that": "encaixa o palpite ou a dúvida dentro de outra frase",
+  "i-reduz": "encurta o recado quando quem faz ou recebe a ação está claro"
+ },
+ "erros": [
+  "Perguntar só mudando a entonação num texto formal. O padrão é Did it arrive? (Chegou?)",
+  "Largar o sujeito como em português. Em vez de Arrived, escreva It arrived (Chegou)."
+ ],
+ "comecar": "Pegue uma frase sua com sujeito e verbo. Passe para pergunta, negação e condição, e confira em cada uma se apareceu o auxiliar e onde ficou o verbo.",
+ "desafio": {
+  "pergunta": "O vizinho quer escrever que a encomenda não chegou ontem. Ele pensa em It didn't arrived yesterday. O que mudar?",
+  "resposta": "It didn't arrive yesterday (Ela não chegou ontem). Did já marca o passado, então arrive fica na forma base."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

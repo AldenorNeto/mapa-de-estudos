@@ -6,12 +6,143 @@
  "lugar": "Preposição é uma classe de palavra da gramática, por isso fica dentro de Gramática.",
  "patente": 2,
  "motivo": "In, at e on não seguem o português. O erro incomoda pouco e some com a leitura.",
- "frase": "Palavras como in, at e for que ligam termos a lugar e tempo.",
+ "padrao": true,
+ "frase": "Preposições são palavras curtas, como in, at, on e for, que ligam um termo a lugar, tempo, função ou pessoa.",
+ "problema": "Uma enfermeira escreve seu perfil em inglês traduzindo do português e põe I work like nurse in the night. Cada preposição precisa ser escolhida pelo uso inglês, não pela palavra portuguesa.",
  "explicacao": [
-  "Preposições ligam um termo a outro e indicam lugar, tempo, função ou destinatário. Em inglês, a escolha entre in, at e on segue regras de uso, e não de lógica. Por exemplo, at home indica o lar como ponto, enquanto in the house indica o interior de uma construção. Também se diz at night, in the morning e in marketing, para áreas de trabalho.",
-  "O verbo work mostra bem a diferença. Work in indica área ou local geral, work at indica um ponto específico, work as indica função e work for indica o empregador."
+  "A escolha segue o uso. Há uma tendência que ajuda: at marca um ponto, on um dia ou uma superfície, e in um período mais longo ou um interior.",
+  "A tendência não cobre tudo. Diz-se at night, mas in the morning. Também muda o sentido: at home é estar em casa como lugar de referência, e in the house é estar dentro da construção.",
+  "O verbo work mostra como a preposição carrega informação: as, for, at e in respondem a perguntas diferentes sobre o mesmo emprego. Por isso vale aprender a preposição junto com o verbo ou a expressão."
  ],
- "exemplo": "She works as a nurse for a hospital. (Ela trabalha como enfermeira em um hospital.)",
+ "exemplo": {
+  "cena": "Uma enfermeira de um perfil inventado escreve em inglês sobre onde e quando trabalha.",
+  "passos": [
+   "A função vem com as: I work as a nurse. (Trabalho como enfermeira.)",
+   "O empregador vem com for: I work for a hospital. (Trabalho para um hospital.)",
+   "O ponto específico vem com at: I work at the city clinic. (Trabalho na clínica da cidade.)",
+   "A área vem com in: I work in emergency care. (Trabalho na área de emergência.)",
+   "O horário pede at: I work at night. (Trabalho à noite.)",
+   "E o descanso pede in: I sleep in the morning. (Durmo de manhã.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "At, on e in",
+   "colunas": [
+    [
+     "at (ponto)",
+     [
+      "at 7 o'clock",
+      "at night",
+      "at home",
+      "at the clinic"
+     ]
+    ],
+    [
+     "on (dia, superfície)",
+     [
+      "on Monday",
+      "on May 5",
+      "on the wall",
+      "on the table"
+     ]
+    ],
+    [
+     "in (período, interior)",
+     [
+      "in the morning",
+      "in March",
+      "in the house",
+      "in marketing"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "O que cada preposição responde sobre o emprego",
+   "nos": [
+    [
+     "as",
+     "dado",
+     "as a nurse",
+     "A função: como enfermeira."
+    ],
+    [
+     "for",
+     "dado",
+     "for a hospital",
+     "O empregador: para um hospital."
+    ],
+    [
+     "eu",
+     "pessoa",
+     "I work",
+     "O começo de todas as frases: eu trabalho."
+    ],
+    [
+     "at",
+     "dado",
+     "at the clinic",
+     "O ponto específico: na clínica."
+    ],
+    [
+     "in",
+     "dado",
+     "in emergency care",
+     "A área: atendimento de emergência."
+    ]
+   ],
+   "fileiras": [
+    [
+     "as",
+     "for"
+    ],
+    [
+     "eu"
+    ],
+    [
+     "at",
+     "in"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "eu",
+     "as",
+     "Como o quê? as a nurse"
+    ],
+    [
+     "eu",
+     "for",
+     "Para quem? for a hospital"
+    ],
+    [
+     "eu",
+     "at",
+     "Em que ponto? at the clinic"
+    ],
+    [
+     "eu",
+     "in",
+     "Em que área? in emergency care"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-prepv": "cuida dos verbos em que a preposição muda o sentido ou já vem fixa, como depend on"
+ },
+ "erros": [
+  "Usar like para função. I work like a nurse diz que trabalha de modo parecido; a função é as a nurse (como enfermeira).",
+  "Dizer I work in the night por causa de in the morning. Para o turno, o usual é at night (à noite)."
+ ],
+ "comecar": "Escreva três frases sobre seu trabalho ou estudo com as, for e at. Depois três sobre horários, e confira cada preposição num dicionário.",
+ "desafio": {
+  "pergunta": "A enfermeira ganhou um plantão fixo na segunda-feira. Como escrever: eu trabalho toda segunda à noite?",
+  "resposta": "I work on Monday nights (Trabalho às segundas à noite). Com o dia nomeado entra on no lugar de at, e o s indica que é toda semana."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

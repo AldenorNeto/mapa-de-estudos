@@ -6,12 +6,21 @@
  "lugar": "Negação é uma parte da estrutura da oração, ao lado de perguntas e afirmações.",
  "patente": 2,
  "motivo": "É pôr don't, doesn't ou didn't antes do verbo, ou not depois do be. O erro comum é negar duas vezes.",
- "frase": "Forma de negar uma ação ou afirmação, geralmente com not, n't ou no.",
+ "padrao": true,
+ "frase": "Negar é dizer que algo não acontece ou não é verdade, quase sempre com not ou a forma curta n't.",
  "explicacao": [
-  "A negação em inglês acontece com not ou com a forma contraída n't. No passado simples, usa-se did not com verbo base, como em He didn't appear. Com o presente, usa-se do ou does, como em I don't have any money. Na negação com have got, a forma muda conforme o registro: you haven't got any money ou you don't have any money.",
-  "Também aparecem negações fixas, como I'm not really into that, que quer dizer não curto muito isso, e It doesn't make much sense, que significa não faz muito sentido. Em frase imperativa, a negação usa don't, como em Don't forget, que significa não esqueça."
+  "O inglês quase sempre põe not depois de um verbo auxiliar. No presente entra don't ou doesn't, no passado didn't, e o verbo principal volta à forma base: He didn't appear (Ele não apareceu).",
+  "Com be e can não entra do: It isn't far (Não é longe), I can't go (Não posso ir). Com have got, I haven't got any money equivale a I don't have any money (não tenho dinheiro). Em ordem negativa, usa-se don't: Don't forget (Não esqueça). Frase comum: It doesn't make much sense (Não faz muito sentido)."
  ],
- "exemplo": "I'm not really into horror movies. (Não curto muito filmes de terror.)",
+ "exemplo": "Um amigo chama para ver um filme de terror, e a resposta é: Sorry, I'm not really into horror movies. (Desculpe, não curto muito filmes de terror.) E completa: I didn't bring any money. (Eu não trouxe dinheiro.)",
+ "erros": [
+  "Escrever I didn't brought. Depois de didn't, o verbo fica na base: I didn't bring (Eu não trouxe).",
+  "Negar duas vezes, como em I don't have no money. No inglês padrão é I don't have any money ou I have no money (Não tenho dinheiro)."
+ ],
+ "desafio": {
+  "pergunta": "O convite do filme agora é para um amigo seu, e você responde por ele. Como dizer: ele não gosta de filmes de terror?",
+  "resposta": "He doesn't like horror movies. Com he, she e it no presente entra doesn't, e o verbo like fica sem s."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

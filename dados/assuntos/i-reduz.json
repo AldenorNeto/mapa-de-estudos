@@ -6,12 +6,22 @@
  "lugar": "Orações reduzidas são uma forma de oração, por isso ficam dentro do grupo de Orações.",
  "patente": 2,
  "motivo": "Encurta frases em documentação. O risco é deixar solto quem faz a ação.",
- "frase": "Oração encurtada, sem sujeito ou verbo auxiliar, que mantém o mesmo sentido.",
+ "padrao": true,
+ "frase": "Oração reduzida é a que perde o sujeito e o auxiliar, fica mais curta e mantém o sentido.",
  "explicacao": [
-  "Orações reduzidas deixam a frase mais curta e densa, o que é comum em textos técnicos. A oração completa When the system is properly configured, it performs better vira When properly configured, the system performs better. O sujeito e o verbo auxiliar somem, e fica o particípio. Quando o particípio é -ing, a ação é ativa; quando é -ed, o sentido é de estado ou de voz passiva.",
-  "Essa estrutura exige cuidado com o sujeito implícito, que deve ser o mesmo da oração principal. Por isso, When running in production, errors were detected está errado, e a forma certa é When running in production, the system detected errors."
+  "Na documentação de um sistema, When the system is properly configured, it performs better vira When properly configured, the system performs better. Somem o sujeito e o verbo be, e sobra o particípio. A tradução é: quando bem configurado, o sistema tem melhor desempenho.",
+  "Com a forma em -ing, o sujeito faz a ação: When running in production (quando está rodando em produção). Com o particípio passado, como configured, o sujeito recebe a ação.",
+  "O sujeito escondido tem de ser o mesmo da oração principal, que vem logo depois da vírgula. Se não for, a frase diz outra coisa."
  ],
- "exemplo": "When properly configured, the system performs better. (Quando bem configurado, o sistema tem melhor desempenho.)",
+ "exemplo": "When running in production, the system detected errors. (Quando rodava em produção, o sistema detectou erros.) Quem rodava e quem detectou é o mesmo: o sistema.",
+ "erros": [
+  "Escrever When running in production, errors were detected. Parece que os erros é que rodavam em produção.",
+  "Cortar o sujeito quando as duas partes têm sujeitos diferentes. Aí a oração precisa ficar completa."
+ ],
+ "desafio": {
+  "pergunta": "A documentação traz: When configured incorrectly, you may lose data. Quem parece mal configurado, e como consertar?",
+  "resposta": "Parece que é você. Ponha o sistema depois da vírgula: When configured incorrectly, the system may lose data (Mal configurado, o sistema pode perder dados)."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

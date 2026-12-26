@@ -6,12 +6,22 @@
  "lugar": "Competências técnicas é uma seção de Currículo, a parte que resume o que a pessoa sabe fazer.",
  "patente": 3,
  "motivo": "Ajuda filtros e leitores a achar palavras-chave, mas não prova nada.",
- "frase": "Lista das tecnologias e práticas que você domina, para o leitor encontrar palavras-chave rápido.",
+ "padrao": true,
+ "frase": "Competências técnicas é a lista curta das linguagens e ferramentas que você usa com segurança, para o leitor achar as palavras da vaga.",
  "explicacao": [
-  "A seção de competências técnicas é uma lista curta das tecnologias, linguagens e ferramentas que a pessoa usa com segurança. Ela ajuda recrutadores e sistemas de triagem a encontrar palavras-chave da vaga logo na leitura. Por isso, convém listar só o que a pessoa realmente sabe usar e agrupar por tema, como linguagens, frameworks, testes e infraestrutura.",
-  "A sua é uma lista contínua com TypeScript, JavaScript, Vue 3 com Composition API, Nuxt, React, React Native, Pinia, Tailwind CSS, Storybook, Cypress e Docker, além de CI/CD e APIs da OpenAI. Essa lista ficaria mais legível separada em grupos."
+  "Recrutadores e programas de triagem procuram na lista os termos pedidos pela vaga. Por isso escreva o nome como o mercado escreve e ponha primeiro o que a vaga pede, desde que você saiba usar.",
+  "Agrupe por tema, como linguagens, frameworks, testes e infraestrutura. Uma fila única de vinte nomes obriga a ler tudo para achar um.",
+  "A lista só afirma. A prova fica na experiência e nos projetos, então cada item importante deve reaparecer lá, usado em algum trabalho. O teste para manter um item é aguentar perguntas sobre ele na entrevista."
  ],
- "exemplo": "Linguagens: TypeScript e JavaScript. Frameworks: Vue 3 e React. Testes: Cypress.",
+ "exemplo": "Caso inventado: Linguagens: Java e SQL. Frameworks: Spring Boot. Testes: JUnit. Infraestrutura: Git e Linux.",
+ "erros": [
+  "Listar tudo o que já viu em um curso, misturado com o que usa todo dia.",
+  "Dar notas ou barras de domínio sem dizer o que cada nível significa."
+ ],
+ "desafio": {
+  "pergunta": "A vaga pede Kubernetes. A pessoa do exemplo só fez um tutorial de uma tarde. Ela inclui o nome na lista?",
+  "resposta": "Na lista principal, não: ali o leitor entende que ela usa com segurança. Se quiser citar, escreve à parte que está estudando Kubernetes e diz o que já praticou."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

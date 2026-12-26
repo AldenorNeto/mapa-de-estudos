@@ -5,14 +5,71 @@
  "ordem": 6,
  "lugar": "Conversa do dia a dia é um tema de Comunicação, voltado às trocas simples e rotineiras.",
  "patente": 3,
- "motivo": "Ajuda a criar relação com a equipe, e vem com a prática.",
- "frase": "Conversa do dia a dia reúne cumprimentos, despedidas e perguntas comuns entre colegas.",
+ "motivo": "Cumprimentar, puxar assunto e se despedir criam relação com a equipe, e as frases se fixam com a prática.",
+ "padrao": true,
+ "frase": "Conversa do dia a dia em inglês é cumprimentar, responder como vai, fazer perguntas comuns e se despedir dos colegas.",
+ "problema": "Antes de uma reunião, um colega de outro país pergunta How are you? (como vai?). A pessoa recém-chegada responde só Fine (bem) e se cala. A resposta está correta, mas a conversa morre e os dois esperam em silêncio.",
+ "exemplo": {
+  "cena": "Sexta à tarde, chamada de vídeo. A pessoa é nova no time, mora em Recife e está a sós com um colega enquanto os outros não entram. Caso inventado.",
+  "passos": [
+   "O colega abre: How has your week been? (como foi a sua semana?).",
+   "Ela responde e devolve: It's been quiet, thanks. How about yours? (foi tranquila, obrigada. E a sua?).",
+   "Ele puxa assunto: Whereabouts are you based? (em que região você fica?). Ela diz: I'm based in Recife. (fico em Recife).",
+   "Ela pergunta: Can you show me the project on Monday? (pode me mostrar o projeto na segunda?). Ele diz: That depends. What time works for you? (depende. Que horário serve?).",
+   "No fim, ele oferece: Let me know if you need anything. (me avise se precisar de algo). Ela agradece: Thanks, I will. Have a great weekend! (obrigada, aviso sim. Ótimo fim de semana!)."
+  ]
+ },
  "explicacao": [
-  "É a conversa rotineira: cumprimentar, responder como vai e se despedir. I'm doing well, my week was quiet. How was yours? é uma resposta padrão para perguntas de rotina.",
-  "Have a great weekend e let me know if you need anything são despedidas e ofertas de ajuda comuns no trabalho. Para perguntar de onde a pessoa é ou onde mora, use Where do you live? e responda com I live in ou I'm based in."
+  "A conversa andou porque cada resposta deu um pouco e devolveu a vez. Fine sozinho fecha o assunto. It's been quiet, thanks. How about yours? responde, agradece e convida o outro a falar.",
+  "Depois do cumprimento vêm as perguntas simples. Para saber onde alguém mora, serve Where do you live? (onde você mora?), com resposta I live in e o lugar. Para a região de base, Whereabouts are you based? pede uma resposta menos exata.",
+  "Nem toda pergunta pede sim ou não na hora. That depends deixa a resposta aberta até saber a condição, e aqui a condição era o horário.",
+  "A despedida costuma juntar uma oferta de ajuda e um bom voto. Quem recebe o voto pode devolver com You too! (para você também!)."
  ],
- "exemplo": "Have a great weekend. (Tenha um ótimo fim de semana.)",
- "valeConferir": "Where abouts are you? aparece como correto, mas a grafia certa é whereabouts, em uma palavra, e Where about you? está errado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que dizer em cada momento",
+   "colunas": [
+    [
+     "Abrir",
+     [
+      "How has your week been?",
+      "It's been quiet, thanks.",
+      "How about yours?"
+     ]
+    ],
+    [
+     "Manter",
+     [
+      "Whereabouts are you based?",
+      "I'm based in Recife.",
+      "That depends."
+     ]
+    ],
+    [
+     "Fechar",
+     [
+      "Let me know if you need anything.",
+      "Thanks, I will.",
+      "Have a great weekend!"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-depends": "segura a resposta quando ela muda conforme uma condição, como o horário pedido pelo colega"
+ },
+ "erros": [
+  "Responder só Fine e não devolver a pergunta, o que deixa o outro sem gancho para continuar.",
+  "Escrever Where about you are? A forma é uma palavra só: Whereabouts are you?",
+  "Tratar How are you? de passagem como pedido de relato longo. Uma ou duas frases bastam."
+ ],
+ "comecar": "Decore um trio e use na próxima chamada: I'm doing well, thanks. (estou bem, obrigado). My week was quiet. (minha semana foi tranquila). How was yours? (e a sua?).",
+ "desafio": {
+  "pergunta": "Na mesma chamada, o colega responde: It was a rough week, my son was sick. (foi uma semana difícil, meu filho ficou doente). O que ela diz antes de mudar de assunto?",
+  "resposta": "Reconhece o que ouviu: I'm sorry to hear that. I hope he's feeling better. (sinto muito, espero que ele esteja melhor). Perguntar logo sobre o projeto soaria como se ela não tivesse escutado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

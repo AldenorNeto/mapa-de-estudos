@@ -5,13 +5,55 @@
  "ordem": 3,
  "lugar": "Condicional é um tipo de oração, por isso faz parte de Orações.",
  "patente": 2,
- "motivo": "Ajuda a falar de hipóteses, com poucas formas.",
- "frase": "Oração com if que mostra uma condição e a consequência dela.",
+ "motivo": "Poucas formas com if bastam para falar de planos e hipóteses. O tropeço mais comum é pôr will logo depois do if.",
+ "padrao": true,
+ "frase": "Condicional é a frase que liga uma condição, em geral com if, ao que acontece se ela se cumprir.",
  "explicacao": [
-  "Condicionais ligam uma condição, marcada por if, a uma consequência. Na forma mais comum, usa-se o presente na condição e will ou presente na consequência, como em If it fails, that's on you, que significa se falhar, a responsabilidade é sua. A consequência pode ser dramática ou informal, como na expressão I'm doomed, que significa tô ferrado.",
-  "A condição também pode ser reduzida, sem if, como em Configured incorrectly, the system may crash, que significa configurado de forma errada, o sistema pode travar."
+  "Para um futuro possível, a condição fica no presente e a consequência costuma levar will, mas também aceita can ou might: If it rains tomorrow, we'll move the party inside (Se chover amanhã, a gente leva a festa para dentro).",
+  "Se vale sempre, as duas partes ficam no presente. Se é só imaginação, a condição vai para o passado e a consequência leva would ou could.",
+  "A condição pode vir reduzida, sem if nem sujeito: Configured incorrectly, the system may crash (Configurado de forma errada, o sistema pode travar)."
  ],
- "exemplo": "If she finds out about it, I'm doomed. (Se ela descobrir, tô ferrado.)",
+ "exemplo": "Na véspera da festa no quintal, alguém avisa: If it rains and we stay outside, we'll be doomed. (Se chover e a gente ficar do lado de fora, vamos estar ferrados.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual forma usar",
+   "colunas": [
+    [
+     "Vale sempre",
+     [
+      "presente + presente",
+      "If you heat ice, it melts.",
+      "Se você esquenta gelo, ele derrete."
+     ]
+    ],
+    [
+     "Pode acontecer",
+     [
+      "presente + will",
+      "If it rains, we'll go inside.",
+      "Se chover, vamos para dentro."
+     ]
+    ],
+    [
+     "Só imaginado",
+     [
+      "passado + would",
+      "If I had a bigger yard, I'd invite everyone.",
+      "Se meu quintal fosse maior, eu chamaria todo mundo."
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dizer If it will rain para uma condição futura comum. O usual é If it rains (Se chover).",
+  "Achar que o passado em If I had a bigger yard fala de ontem. Ali ele marca uma situação imaginada."
+ ],
+ "desafio": {
+  "pergunta": "A festa continua marcada para amanhã. Como dizer: se chover, vamos cancelar?",
+  "resposta": "If it rains, we'll cancel. É um futuro possível: presente depois do if e will na consequência."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,22 @@
  "lugar": "Idiomas é uma seção de Currículo, a parte que informa o nível de comunicação em outras línguas.",
  "patente": 2,
  "motivo": "É uma linha do currículo. O valor está em saber o idioma.",
- "frase": "Idiomas que você fala e o nível de cada um, de forma honesta.",
+ "padrao": true,
+ "frase": "Idiomas é a parte do currículo que diz quais línguas você usa e em que nível, de um jeito que a entrevista possa confirmar.",
  "explicacao": [
-  "Na seção de idiomas, a pessoa informa cada língua e um nível que consiga comprovar numa conversa, como básico, intermediário, avançado ou fluente. Quando a vaga exige inglês, esse item é lido com atenção, e um nível exagerado costuma ser descoberto logo na primeira conversa. Uma escala conhecida, como o Quadro Europeu de Referência, evita mal-entendidos.",
-  "O seu currículo traz português como nativo e inglês como intermediário. O nível declarado é modesto, e isso precisa bater com o que a pessoa consegue falar na entrevista."
+  "Informe cada língua e um nível. Palavras como intermediário cabem em faixas largas, então ajuda somar o Quadro Europeu Comum de Referência, que vai de A1, o inicial, a C2, o mais alto.",
+  "Depois diga o que você faz com a língua, porque ler documentação e conduzir uma reunião são habilidades diferentes. A vaga com time de fora costuma testar a fala, e o exagero aparece na primeira conversa.",
+  "Se o nível veio de um teste, cite o nome e o ano. Se é sua própria avaliação, escolha o que consegue demonstrar hoje."
  ],
- "exemplo": "Inglês: intermediário, com leitura de documentação técnica e escrita do dia a dia.",
+ "exemplo": "Caso inventado: Inglês B1, intermediário. Leio documentação técnica e escrevo mensagens do dia a dia. Falo em reuniões curtas, com preparo.",
+ "erros": [
+  "Escrever fluente porque entende séries, sem conseguir explicar o próprio trabalho.",
+  "Informar um único nível quando a leitura é muito melhor que a fala."
+ ],
+ "desafio": {
+  "pergunta": "A pessoa do exemplo vê uma vaga que pede inglês avançado para reuniões diárias com clientes. Ela troca B1 por C1 para passar na triagem?",
+  "resposta": "Não. A primeira conversa em inglês desfaz o C1. Ela mantém B1, diz o que já faz bem e decide se vale se candidatar mesmo abaixo do pedido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

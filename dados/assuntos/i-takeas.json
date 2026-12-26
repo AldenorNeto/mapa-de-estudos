@@ -5,14 +5,38 @@
  "ordem": 1,
  "lugar": "Verbo com preposição muda de sentido quando junta uma preposição. Take as é um desses casos, e o sentido aparece só com as duas palavras juntas.",
  "patente": 3,
- "motivo": "Mostra que take as expressa uma visão, e não um gesto literal. Sem isso, a tradução palavra por palavra sai estranha.",
+ "motivo": "Mostra que take as expressa uma visão, e não um gesto literal. Sem isso, take parece querer dizer só pegar ou levar embora.",
  "frase": "Take something as é a estrutura que mostra como você interpreta algo, como uma crítica, um silêncio ou um gesto.",
  "explicacao": [
   "A estrutura mostra a visão que você tem de algo. Don't take it as an insult significa não leve isso como um insulto. I took his silence as a no significa interpretei o silêncio dele como um não. Take it as a compliment significa leve isso como um elogio. Repare que o sentido é de opinião, não de ação concreta.",
-  "O erro típico de brasileiro é traduzir palavra por palavra com o verbo tomar. Eu tomei isso como um não soa estranho em português. O natural é entender, interpretar, considerar ou levar. Para dizer que confundiu uma pessoa com outra coisa, o inglês usa take for: I took you for a teacher, achei que você fosse professor."
+  "Em português, a tradução pode ser tomar como, entender, interpretar, considerar ou levar: levei como um elogio. Cuidado para não trocar as por for. Take for é confundir uma pessoa ou coisa com outra: I took you for a teacher, achei que você fosse professor."
  ],
  "exemplo": "Don't take it as a rejection. (Não leve isso como uma rejeição.) Your criticism is harsh, but I take it as feedback, not as an attack. (Sua crítica é dura, mas eu a considero um retorno, não um ataque.)",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Take as ou take for",
+   "colunas": [
+    [
+     "take ... as",
+     [
+      "interpretar como",
+      "I took his silence as a no.",
+      "Interpretei o silêncio como um não."
+     ]
+    ],
+    [
+     "take ... for",
+     [
+      "achar que era, em geral por engano",
+      "I took you for a teacher.",
+      "Achei que você fosse professor."
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

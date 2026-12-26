@@ -6,13 +6,57 @@
  "lugar": "Intensificadores são palavras de gramática que modificam adjetivos e advérbios, por isso ficam dentro dela.",
  "patente": 1,
  "motivo": "Dão ênfase, como simply e at all. Mudam o tom da frase, não a informação.",
- "frase": "Palavras que reforçam ou suavizam o sentido de adjetivos e advérbios.",
+ "padrao": true,
+ "frase": "Intensificadores são palavras que aumentam ou diminuem a força do que se diz, como very, really, pretty e kind of.",
+ "problema": "Um amigo pergunta o que você achou do bolo dele. Você responde It's pretty, achando que elogia o sabor, e ele entende que o bolo é bonito.",
  "explicacao": [
-  "Intensificadores aumentam ou diminuem a força de outra palavra. Really, very e pretty reforçam, enquanto sort of e kind of suavizam. Em I'm not really into that, really reforça a recusa, e em It's pretty decent, pretty significa bastante, e não bonito. Esses termos mudam bastante o tom da frase, por isso o contexto indica a força certa.",
-  "Em registro informal, simply e anything at all dão ênfase categórica, como em You simply don't understand anything at all. Essas palavras aparecem mais na fala do que na escrita formal."
+  "Very, really e pretty reforçam, mas não na mesma medida: pretty costuma ser mais fraco que very. Antes de um adjetivo, pretty quer dizer bastante, e sem adjetivo depois quer dizer bonito.",
+  "Kind of e sort of fazem o contrário, amaciam: servem para criticar sem pesar. Com not, really também suaviza, e I'm not really into that soa mais gentil que uma recusa seca.",
+  "Há os que endurecem uma negação, como at all e simply, comuns na fala: You simply don't understand anything at all (Você simplesmente não entende nada). Em tom de briga isso ofende, então pense antes de usar.",
+  "Intensificador muda o tom, não o fato. O bolo continua o mesmo, e o que muda é o quanto você se compromete com a opinião."
  ],
- "exemplo": "I'm not really into that. (Não curto muito isso.)",
- "valeConferir": "A frase 'It's sort of very much fits with a broad strain' não é gramatical, e o correto seria 'It kind of fits into a broader trend'.",
+ "exemplo": {
+  "cena": "Um amigo serve um bolo que fez pela primeira vez e pede uma opinião sincera em inglês.",
+  "passos": [
+   "Para um elogio forte: It's really good. (Está muito bom.)",
+   "Para um elogio moderado: It's pretty good. (Está bem bom.)",
+   "Para suavizar uma crítica: It's kind of sweet. (Está meio doce.)",
+   "Para recusar mais um pedaço com jeito: I'm not really into sweets. (Não curto muito doce.)"
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Do elogio mais forte ao mais fraco",
+   "camadas": [
+    [
+     "It's really good.",
+     "muito bom"
+    ],
+    [
+     "It's pretty good.",
+     "bem bom"
+    ],
+    [
+     "It's kind of good.",
+     "mais ou menos bom"
+    ]
+   ],
+   "nota": "Ordem aproximada: o tom de voz e o contexto podem mudar a força."
+  }
+ ],
+ "partes": {
+  "i-such": "reforça quando há um substantivo na frase, como em such a good cake"
+ },
+ "erros": [
+  "Ler pretty sempre como bonito. Em pretty good, ele quer dizer bastante.",
+  "Usar very com o que já é extremo, como very delicious. Soa melhor really delicious (delicioso mesmo)."
+ ],
+ "comecar": "Escolha um adjetivo, como good, e diga a mesma opinião com really, pretty e kind of. Imagine para quem diria cada uma.",
+ "desafio": {
+  "pergunta": "O bolo ficou um pouco seco, e você não quer magoar o amigo. Qual frase usar: It's so dry ou It's kind of dry?",
+  "resposta": "It's kind of dry (Está meio seco). Kind of suaviza a crítica, enquanto so reforçaria justamente o defeito."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
