@@ -5,13 +5,19 @@
  "ordem": 8,
  "lugar": "Eventually é um caso de palavras fáceis de confundir, porque parece com eventualmente mas tem sentido diferente.",
  "patente": 2,
- "motivo": "É falso cognato que vale lembrar, e só.",
- "frase": "Eventually significa com o tempo, no fim, depois de um processo, não talvez.",
+ "motivo": "Quem lê eventually como eventualmente toma por dúvida uma coisa que vai acontecer, só que mais tarde.",
+ "padrao": true,
+ "frase": "Eventually quer dizer que algo acaba acontecendo depois de um tempo ou de um processo, e não talvez.",
  "explicacao": [
-  "Eventually indica que algo acontece depois de um processo ou de um tempo de espera. Não é incerteza, como maybe ou possibly, e sim atraso: a coisa vai acontecer, só não foi imediatamente.",
-  "Por isso, eventually things worked out quer dizer que, com o tempo, as coisas deram certo. As traduções adequadas são no fim das contas e com o tempo. Cuidado com o falso amigo: em português, eventualmente quer dizer talvez, o que não combina com eventually."
+  "Eventually aponta o fim de uma espera: a coisa acontece, mas não de imediato. Traduza por com o tempo, no fim ou acabou acontecendo.",
+  "É um falso amigo, palavra parecida com uma do português e de sentido diferente. Eventualmente costuma indicar possibilidade ou algo ocasional; eventually não indica dúvida.",
+  "Para dizer talvez, use maybe ou possibly. Para dizer de vez em quando, use occasionally."
  ],
- "exemplo": "He eventually agreed to the plan. (Ele acabou concordando com o plano.)",
+ "exemplo": "He eventually agreed to the plan. (Ele acabou concordando com o plano.) Things worked out eventually. (No fim, as coisas deram certo.)",
+ "erros": [
+  "Usar eventually para dizer que algo talvez aconteça. Para isso, use may ou maybe.",
+  "Traduzir eventualmente por eventually. Para algo ocasional, use occasionally."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,67 @@
  "lugar": "Registro formal e informal é um tema de Comunicação, ligado à escolha de linguagem em cada contexto.",
  "patente": 4,
  "motivo": "Evita soar rude ou informal demais. É ajuste fino.",
- "frase": "Registro é a escolha de palavras conforme a situação e a relação.",
+ "padrao": true,
+ "frase": "Registro é o nível de formalidade das palavras, escolhido conforme a situação e a relação com quem ouve ou lê.",
+ "problema": "Uma pessoa escreve a um diretor que nunca viu como se falasse com um amigo, cheia de gonna. A gramática até se entende, mas o tom soa descuidado e o pedido perde força.",
+ "exemplo": {
+  "cena": "Uma estagiária precisa de uma caneta e de uma opinião sobre seu texto, no mesmo dia, de duas pessoas diferentes. Caso inventado.",
+  "passos": [
+   "Ao colega da mesa ao lado, ela diz: Can I borrow your pen? (Posso pegar sua caneta?)",
+   "A uma diretora visitante, ela diz: May I borrow your pen? (Posso pegar sua caneta emprestada?)",
+   "Ao colega, ela escreve: Can you take a look at my text? (Dá uma olhada no meu texto?)",
+   "À diretora, ela escreve: I would appreciate your feedback. (Eu agradeceria o seu retorno.)"
+  ]
+ },
  "explicacao": [
-  "Registro é o nível de formalidade da fala ou da escrita. Em situação formal, usa-se May I borrow your pen? ou I would appreciate your feedback. No dia a dia, can e gonna soam naturais.",
-  "Um mesmo sentido muda de tom com a escolha das palavras: he performs his duties at his residence é formal, he does his work at home é neutro, e he works from home é coloquial."
+  "O pedido é o mesmo, e o que muda é a distância entre as pessoas. May I e I would appreciate são formais e cuidadosos. Can é natural no dia a dia e não é falta de educação.",
+  "O tom também muda com o vocabulário. He performs his duties at his residence é muito formal. He does his work at home é neutro. He works from home é o jeito curto e comum. As três falam de trabalhar em casa.",
+  "Formal demais também atrapalha: a primeira dessas três frases soaria estranha numa conversa de almoço. Na dúvida, use o neutro, e suba o nível quando houver distância ou um assunto sério."
  ],
- "exemplo": "May I borrow your pen? (Posso pegar sua caneta emprestada?)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma ideia em três tons",
+   "colunas": [
+    [
+     "Formal",
+     [
+      "May I borrow your pen?",
+      "I would appreciate your feedback.",
+      "He performs his duties at his residence."
+     ]
+    ],
+    [
+     "Neutro",
+     [
+      "Could I borrow your pen?",
+      "I'd like your feedback.",
+      "He does his work at home."
+     ]
+    ],
+    [
+     "Dia a dia",
+     [
+      "Can I borrow your pen?",
+      "Can you take a look?",
+      "He works from home."
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-gonna": "Mostra as formas mais informais da fala, que você reconhece mas evita no texto de trabalho."
+ },
+ "erros": [
+  "Achar que formal é sempre melhor. Numa conversa casual, soa distante ou estranho.",
+  "Tratar can como grosseria. É um pedido normal entre colegas."
+ ],
+ "comecar": "Pegue um pedido que você faz com frequência e escreva três versões em inglês: formal, neutra e do dia a dia. Ao lado de cada uma, anote para quem você a enviaria.",
+ "desafio": {
+  "pergunta": "A estagiária agora precisa pedir à diretora, por e-mail, que revise o texto até sexta. Qual frase serve: Gonna need your feedback by Friday, ou outra?",
+  "resposta": "Outra: I would appreciate your feedback by Friday. (Eu agradeceria o seu retorno até sexta.) Há distância e é por escrito, então o tom formal cabe."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

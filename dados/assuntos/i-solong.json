@@ -6,13 +6,18 @@
  "lugar": "So long e as long as são um par que se confunde, porque ambos usam long mas com funções diferentes.",
  "patente": 1,
  "motivo": "Uma é despedida, a outra é condição. As duas se parecem só na escrita.",
- "frase": "So long é despedida informal; as long as expressa condição.",
+ "padrao": true,
+ "frase": "So long pode ser um tchau informal ou há tanto tempo; as long as quer dizer desde que.",
  "explicacao": [
-  "So long aparece em duas situações: como despedida informal, parecida com até mais, e como medida de tempo longo, em I haven't seen you in so long. As long as é uma conjunção de condição e significa desde que ou contanto que.",
-  "You can stay as long as you're quiet quer dizer que você pode ficar desde que fique quieto. Em português, o erro comum é traduzir os dois como a mesma coisa."
+  "So long, sozinho, é uma despedida informal, parecida com até mais: So long, see you next week (até mais, te vejo na semana que vem). Dentro da frase, pode medir tempo: I haven't seen you in so long (faz tanto tempo que não te vejo).",
+  "As long as liga uma condição a uma frase e quer dizer desde que ou contanto que. A condição vem logo depois dele. So long as, também com o segundo as, vale o mesmo.",
+  "As long as também pode falar de duração: stay as long as you like é fique o quanto quiser. O contexto mostra se é condição ou tempo."
  ],
- "exemplo": "You can stay as long as you're quiet. (Você pode ficar, desde que fique quieto.)",
- "valeConferir": "A etimologia de so long, a partir de so lange, é apresentada como fato, mas é só uma hipótese.",
+ "exemplo": "You can stay as long as you're quiet. (Você pode ficar, desde que fique quieto.) So long, my friend. (Até mais, meu amigo.)",
+ "erros": [
+  "Dizer you can stay so long you're quiet. Falta o as: para condição, use as long as ou so long as.",
+  "Traduzir a despedida so long como tão longo. Ali ela quer dizer até mais."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

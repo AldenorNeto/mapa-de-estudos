@@ -5,13 +5,19 @@
  "ordem": 5,
  "lugar": "Blissful e happy são um par que se confunde, porque ambos viram feliz em português com intensidades diferentes.",
  "patente": 1,
- "motivo": "Blissful é bem mais forte e soa poético. No trabalho, happy cobre tudo.",
- "frase": "Blissful é felicidade profunda; happy é contentamento do dia a dia.",
+ "motivo": "Blissful é bem mais forte e soa poético. No trabalho, happy costuma bastar.",
+ "padrao": true,
+ "frase": "Happy é o feliz de todo dia; blissful é uma felicidade plena e tranquila, bem mais intensa.",
  "explicacao": [
-  "Happy é a palavra comum para dizer que alguém está feliz ou contente, e é a mais usada no cotidiano. Blissful tem sentido mais forte, de felicidade profunda, quase em êxtase, e aparece mais em textos poéticos ou espirituais.",
-  "Por isso, I'm happy to see you é fico feliz em te ver, mas blissful marriage soa como casamento abençoado ou radiante."
+  "Happy é a palavra comum para quem está feliz ou contente. Serve numa conversa, num e-mail de trabalho e num cumprimento.",
+  "Blissful é bem mais forte: uma felicidade completa, em que nada incomoda. Soa literário e aparece ao descrever momentos ou períodos especiais, como férias ou um casamento.",
+  "Na dúvida, use happy. Guarde blissful para quando quiser exagerar de propósito a paz e o prazer de um momento."
  ],
- "exemplo": "I'm happy to see you. (Fico feliz em te ver.)",
+ "exemplo": "I'm happy to see you. (Fico feliz em te ver.) We spent a blissful week by the sea. (Passamos uma semana de pura felicidade à beira do mar.)",
+ "erros": [
+  "Escrever I am blissful to help you num e-mail. Soa estranho e exagerado: use I am happy to help you.",
+  "Dizer blissful para um contentamento comum. Para um bom dia de trabalho, happy basta."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

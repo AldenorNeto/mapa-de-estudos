@@ -6,13 +6,70 @@
  "lugar": "Vocabulário é uma parte de Inglês, a base sobre a qual leitura, escuta, fala e escrita se apoiam.",
  "patente": 4,
  "motivo": "Cresce com o uso, então não precisa puxar o estudo.",
- "frase": "Conjunto de palavras e expressões inglesas que o estudo reúne para ampliar o repertório.",
+ "padrao": true,
+ "frase": "Vocabulário é o conjunto de palavras e expressões em inglês que você reconhece e consegue usar.",
+ "problema": "Uma pessoa decora uma lista de 50 palavras soltas. Uma semana depois, lê She can't afford it e não entende, porque nunca viu afford dentro de uma frase.",
+ "exemplo": {
+  "cena": "Um estudante troca a lista solta por palavras tiradas do que lê. Para cada uma, guarda a frase inteira e a tradução. Caso inventado.",
+  "passos": [
+   "Ele anota: She can afford a bigger apartment now. (Agora ela pode pagar um apartamento maior.)",
+   "Ao lado, marca o padrão: afford to mais verbo ou afford mais coisa.",
+   "Junta outra: You deserve a break. (Você merece uma pausa.)",
+   "Do trabalho, traz: Let's do a dry run within two days. (Vamos fazer um ensaio em até dois dias.)",
+   "Escreve uma frase própria: I can't afford to miss it. (Não posso me dar ao luxo de perder.)"
+  ]
+ },
  "explicacao": [
-  "Vocabulário é o conjunto de palavras que uma pessoa reconhece e usa em inglês. Decorar listas soltas rende pouco, porque o sentido depende da classe gramatical e do contexto. O estudo funciona melhor quando cada palavra aparece numa frase, com um uso típico.",
-  "Palavras de alta frequência, como achieve (conquistar), afford (ter condições de pagar) e deserve (merecer), rendem mais do que termos raros. Também vale aprender expressões fixas, como dry-run (ensaio) e within (dentro de, falando de tempo)."
+  "O sentido de uma palavra depende da classe gramatical e do contexto. Por isso o estudante guardou frases, e não traduções soltas: a frase mostra o uso típico.",
+  "Ele também escolheu o que rende. Palavras frequentes, como achieve (conquistar), afford (ter condições de pagar) e deserve (merecer), aparecem mais que termos raros.",
+  "Expressões fixas contam como uma peça só. Dry run é um ensaio antes do valendo, e within, falando de tempo, é dentro de um prazo.",
+  "O repertório cresce com o uso. Ler, anotar e reutilizar a palavra numa frase sua rende mais do que reler a lista."
  ],
- "exemplo": "She can afford a bigger apartment now. (Ela agora pode pagar um apartamento maior.)",
- "valeConferir": "I'd rather aparece traduzido como eu preferia, mas o sentido presente é eu preferiria ou prefiro.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que estudar primeiro?",
+   "colunas": [
+    [
+     "Estude já",
+     [
+      "aparece muito e cabe no trabalho",
+      "achieve, afford, deserve"
+     ]
+    ],
+    [
+     "Só reconheça",
+     [
+      "informal, de conversa e redes",
+      "gonna, gíria de meme"
+     ]
+    ],
+    [
+     "Quando voltar",
+     [
+      "termo raro",
+      "visto uma vez só"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-idiom": "Ensina blocos cujo sentido não sai da soma das palavras.",
+  "i-conf": "Separa pares que parecem iguais em português e têm usos diferentes.",
+  "i-fam": "Agrupa palavras com o mesmo final para ajudar a memória.",
+  "i-giria": "Cobre o informal das redes, que basta reconhecer.",
+  "i-prof": "Traz os termos de reuniões, tarefas e cargos."
+ },
+ "erros": [
+  "Decorar listas soltas sem frase de exemplo.",
+  "Gastar tempo com termos raros antes das palavras frequentes."
+ ],
+ "comecar": "Escolha um texto curto que você precisa ler, separe três palavras que se repetem e, para cada uma, copie a frase inteira, a tradução e uma frase sua.",
+ "desafio": {
+  "pergunta": "O estudante achou três palavras: deserve, que viu várias vezes, uma gíria de um vídeo e um termo técnico visto uma vez. Qual estudar primeiro?",
+  "resposta": "Deserve: aparece muito e serve em conversa e trabalho. O termo técnico fica para quando voltar a aparecer, e a gíria, para apenas reconhecer."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

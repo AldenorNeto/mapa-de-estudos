@@ -6,12 +6,61 @@
  "lugar": "Lack é um termo do vocabulário de trabalho, usado para indicar falta de algo em projetos.",
  "patente": 2,
  "motivo": "Aparece em relatórios para dizer que falta algo. O tropeço é pôr of depois do verbo.",
- "frase": "Lack significa falta ou ausência, e costuma aparecer em lack of.",
+ "padrao": true,
+ "frase": "Lack é falta ou ausência: como substantivo aparece em a lack of, e como verbo vem direto, sem of.",
+ "problema": "Num relatório de atraso, alguém escreve que a equipe lacks of testers. A frase sai errada, porque o of só acompanha o substantivo, e o leitor tropeça bem no ponto principal.",
+ "exemplo": {
+  "cena": "O app de reservas de uma academia atrasou um mês. A equipe escreve em inglês um relatório curto para explicar o que faltou. Caso inventado.",
+  "passos": [
+   "Primeira frase: The delay was caused by a lack of resources. (O atraso foi causado por falta de recursos.)",
+   "Segunda frase: The team lacks experience with online payments. (A equipe não tem experiência com pagamentos online.)",
+   "Alguém propõe: The team lacks of testers. A revisão tira o of.",
+   "Fica assim: The team lacks testers. (Faltam testadores na equipe.)"
+  ]
+ },
  "explicacao": [
-  "Lack pode ser substantivo ou verbo. Como substantivo, indica ausência: the lack of resources significa falta de recursos. Como verbo, indica que algo não existe: the team lacks experience quer dizer que o time não tem experiência.",
-  "A estrutura mais comum é lack of com substantivo, e ela aparece em relatórios e análises de projeto, para apontar o que está faltando."
+  "No relatório, a mesma ideia de falta apareceu de duas formas. Na primeira, lack é substantivo: a lack of resources, uma falta de recursos. O of liga a falta à coisa que falta.",
+  "Na segunda, lack é verbo: the team lacks experience. Quem não tem algo vem antes, e o que falta vem logo depois, sem nenhuma preposição. Com he, she ou uma coisa só, o verbo ganha s.",
+  "A forma a lack of com substantivo é comum em relatórios e análises de projeto, para apontar o que está faltando. O verbo serve quando importa dizer quem está sem aquilo.",
+  "Lack fala de falta em geral. Para pouca quantidade de um recurso ou para uma peça que sumiu, há palavras mais precisas, como shortage e missing."
  ],
- "exemplo": "The delay was caused by a lack of resources. (O atraso foi causado por falta de recursos.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Com of ou sem of?",
+   "colunas": [
+    [
+     "Substantivo: leva of",
+     [
+      "a lack of resources",
+      "a lack of testers",
+      "falta de testadores"
+     ]
+    ],
+    [
+     "Verbo: sem of",
+     [
+      "the team lacks experience",
+      "the team lacks testers",
+      "a equipe não tem testadores"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-short": "Troca a falta genérica por uma precisa: pouca quantidade ou algo que não está lá."
+ },
+ "erros": [
+  "Escrever lacks of. Depois do verbo, o que falta vem direto: lacks testers.",
+  "Esquecer o of no substantivo. O certo é a lack of time, não a lack time.",
+  "Escrever the system lack memory. No presente, com he, she ou uma coisa só, o verbo é lacks."
+ ],
+ "comecar": "Escolha um atraso ou problema que você conhece e escreva duas frases: uma com a lack of e outra com o verbo lacks. Depois confira se o of aparece só na primeira.",
+ "desafio": {
+  "pergunta": "No mesmo relatório, agora falta um designer. Como fica a frase com o verbo lack, tendo the team como sujeito?",
+  "resposta": "The team lacks a designer. (A equipe não tem um designer.) O verbo leva s e não leva of. Com o substantivo seria: There is a lack of design support."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

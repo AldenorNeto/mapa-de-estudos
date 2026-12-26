@@ -6,12 +6,43 @@
  "lugar": "Do e make são um par de palavras que se confunde, porque ambas se traduzem por fazer em português.",
  "patente": 2,
  "motivo": "As duas viram \"fazer\" em português. Do é executar, make é criar, e o resto são exceções.",
- "frase": "Do e make são verbos que se traduzem por fazer, mas indicam ações diferentes.",
+ "padrao": true,
+ "frase": "Do e make viram fazer em português, mas do é executar uma tarefa e make é produzir um resultado.",
  "explicacao": [
-  "Do expressa execução de tarefas, obrigações e rotinas. Make expressa criar, produzir ou gerar algo novo. Por isso se diz he does the dishes (ele lava a louça), que é uma rotina, e he makes a cake (ele faz um bolo), que resulta em algo novo.",
-  "Uma regra prática: do é agir, make é criar. Há também expressões fixas, como do homework, do exercise, make coffee, make decisions e make money."
+  "Do fala de executar tarefas, obrigações e rotinas. He does the dishes quer dizer ele lava a louça: a tarefa é cumprida, e nada novo aparece.",
+  "Make fala de criar ou gerar algo que não existia. He makes a cake quer dizer ele faz um bolo. A regra prática é: do é agir, make é criar.",
+  "Algumas combinações são fixas e vale decorá-las inteiras. Arrumar a cama é rotina, mas se diz make the bed (arrumar a cama)."
  ],
- "exemplo": "He does his work at home. (Ele faz o trabalho dele em casa.)",
+ "exemplo": "He does his work at home. (Ele faz o trabalho dele em casa.) She makes coffee at home. (Ela faz café em casa.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Combinações que vale decorar",
+   "colunas": [
+    [
+     "Do",
+     [
+      "do the dishes: lavar a louça",
+      "do homework: fazer o dever de casa",
+      "do exercise: fazer exercício"
+     ]
+    ],
+    [
+     "Make",
+     [
+      "make coffee: fazer café",
+      "make a decision: tomar uma decisão",
+      "make money: ganhar dinheiro",
+      "make the bed: arrumar a cama"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Dizer make my homework. Dever de casa é tarefa: do my homework.",
+  "Dizer do a decision. A combinação fixa é make a decision (tomar uma decisão)."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,61 @@
  "lugar": "Dar opinião é um tema de Comunicação, voltado a expressar pontos de vista sem atrito.",
  "patente": 4,
  "motivo": "Participar de decisões pede isso, com frases fáceis de treinar.",
- "frase": "Dar opinião é dizer o que se pensa com clareza e sem confronto.",
+ "padrao": true,
+ "frase": "Dar opinião é dizer o que você pensa com clareza, deixando espaço para a outra pessoa responder.",
+ "problema": "Numa reunião, alguém propõe trocar o sistema de reserva de salas já na próxima semana. Você acha arriscado, mas só sabe dizer No, that's bad, e a conversa azeda.",
+ "exemplo": {
+  "cena": "Um time discute trocar o sistema de reserva de salas na próxima semana. Você acha cedo, porque ninguém testou o novo. Caso inventado.",
+  "passos": [
+   "A proposta: Let's switch to the new system next week. (Vamos trocar para o sistema novo na semana que vem.)",
+   "Você diz: I'm not convinced this is the best approach. (Não estou convencido de que esse seja o melhor caminho.)",
+   "Perguntam por quê: Nobody has tested it yet. (Ninguém testou ainda.)",
+   "Você aconselha: I wouldn't rush into it. (Eu não me apressaria.)",
+   "O time marca um teste antes de decidir."
+  ]
+ },
  "explicacao": [
-  "Dar opinião em inglês costuma usar estruturas que suavizam a fala. I'm not convinced quer dizer que a pessoa ainda não se convenceu, e deixa espaço para mais argumentos. I wouldn't rush into it é um conselho indireto para não decidir com pressa.",
-  "Essas formas valem mais do que uma discordância direta, porque mantêm a conversa aberta e preservam a relação."
+  "A opinião veio em camadas. I'm not convinced diz que você ainda não aceitou a ideia, e deixa claro que novos argumentos podem mudar isso. O motivo vem em seguida e dá ao grupo algo concreto para discutir.",
+  "I wouldn't rush into it é um conselho indireto: em vez de mandar esperar, você diz o que faria. Essas formas mantêm a conversa aberta e preservam a relação.",
+  "Suavizar não é esconder a posição. A frase continua dizendo que você não concorda, só tira o ataque. Depois de ouvir a resposta, dá para aceitar, insistir com um dado ou encerrar."
  ],
- "exemplo": "I'm not convinced this is the best approach. (Ainda não estou convencido de que essa é a melhor abordagem.)",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A mesma opinião, dois efeitos",
+   "colunas": [
+    [
+     "Direto",
+     [
+      "That's a bad idea.",
+      "Don't do it.",
+      "a conversa vira disputa"
+     ]
+    ],
+    [
+     "Suavizado",
+     [
+      "I'm not convinced.",
+      "I wouldn't rush into it.",
+      "o grupo pergunta o motivo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-disc": "Serve para contestar uma afirmação sem atacar quem a fez, sempre com um motivo.",
+  "i-fair": "Serve para aceitar a resposta do outro e encerrar, sem dizer que concorda."
+ },
+ "erros": [
+  "Suavizar tanto que ninguém percebe que você discorda.",
+  "Dar a opinião sem motivo. O grupo não tem o que responder."
+ ],
+ "comecar": "Na próxima leitura de uma proposta, escreva em inglês o que pensa: uma frase com I'm not convinced e, logo depois, o motivo ligado por because.",
+ "desafio": {
+  "pergunta": "O time testou o sistema novo e deu certo, mas propõe trocar na véspera de um evento. Como opinar?",
+  "resposta": "The test looks good, but I wouldn't rush into it before the event. (O teste parece bom, mas eu não me apressaria antes do evento.) Agora o motivo é o momento, não o teste."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

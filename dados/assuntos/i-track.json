@@ -6,12 +6,87 @@
  "lugar": "Track é um termo do vocabulário de trabalho, usado para falar de acompanhamento profissional.",
  "patente": 2,
  "motivo": "Está em todo lugar no trabalho, de on track a keep track of, e o sentido quase não muda.",
- "frase": "Track significa acompanhar, manter controle e registro de progresso, status ou itens.",
+ "padrao": true,
+ "frase": "Track é acompanhar algo, anotando o progresso ou o estado, para saber a qualquer momento em que pé está.",
+ "problema": "Uma equipe precisa mover 40 arquivos para um novo servidor. Perguntam em inglês se o trabalho está no prazo, e ninguém sabe dizer, porque ninguém anotou o que já foi feito.",
+ "exemplo": {
+  "cena": "Na migração de 40 arquivos, o plano é ter 28 prontos até sexta-feira. A equipe combina acompanhar cada arquivo num quadro. Números inventados para o exemplo.",
+  "passos": [
+   "Na segunda, o líder escreve: We will track each file on the board. (Vamos acompanhar cada arquivo no quadro.)",
+   "Na quarta, ele pede: Keep track of the files that fail. (Mantenha o controle dos arquivos que falharem.)",
+   "Na sexta, há 30 arquivos prontos, dois a mais que os 28 do plano.",
+   "Ele avisa: The project is on track. (O projeto está dentro do planejado.)"
+  ]
+ },
  "explicacao": [
-  "Track é um verbo de uso muito comum em trabalho. Serve para acompanhar tarefas, progresso, métricas e chamados, e aparece em ferramentas como Jira, GitHub e Notion.",
-  "Expressões fixas: track progress (acompanhar progresso), keep track of (manter controle de), on track (dentro do planejado) e track record (histórico de desempenho). Track não é o mesmo que monitor: monitor fala de sistemas em tempo real, e track fala de itens e progresso."
+  "A história mostra o ciclo de track: primeiro se anota, depois se compara com o plano. Como verbo, track é acompanhar tarefas, progresso, métricas e chamados. Você o vê em ferramentas como Jira, GitHub e Notion.",
+  "Daí saem as expressões fixas. Track progress é acompanhar o progresso. Keep track of é não perder a conta de algo. On track é dentro do planejado, e só faz sentido quando existe um plano para comparar.",
+  "Há ainda track record, que é o histórico de desempenho: She has a good track record (ela tem um bom histórico). Aqui o foco é o que já foi feito no passado.",
+  "Track e monitor não se usam do mesmo jeito. Monitor costuma ser observar um sistema em tempo real, como o uso de memória de um servidor. Track costuma ser seguir itens e progresso, como os 40 arquivos."
  ],
- "exemplo": "The project is on track to be delivered on time. (O projeto está dentro do prazo.)",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Sexta-feira: o projeto está on track?",
+   "max": 40,
+   "unidade": " arquivos",
+   "itens": [
+    [
+     "Plano até sexta",
+     28
+    ],
+    [
+     "Prontos na sexta",
+     30
+    ],
+    [
+     "Total a migrar",
+     40
+    ]
+   ],
+   "nota": "30 prontos contra 28 planejados: dois à frente. Números inventados para o exemplo."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Acompanhar, observar ou responder por algo",
+   "colunas": [
+    [
+     "Track",
+     [
+      "itens e progresso",
+      "o arquivo já foi movido?"
+     ]
+    ],
+    [
+     "Monitor",
+     [
+      "sistema em tempo real",
+      "a memória está no limite?"
+     ]
+    ],
+    [
+     "Oversee e audit",
+     [
+      "supervisionar ou checar formalmente",
+      "quem responde? está conforme?"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-overs": "Separa o que parece acompanhamento: oversee é responder pelo trabalho, e audit é checar formalmente."
+ },
+ "erros": [
+  "Dizer on track sem ter plano. A expressão compara o andamento com o que foi combinado.",
+  "Usar track para observar um servidor em tempo real. Para isso, o verbo usual é monitor.",
+  "Confundir track record com um registro qualquer. É o histórico de desempenho de alguém."
+ ],
+ "comecar": "Pegue três tarefas suas e escreva uma frase para cada uma: We track it on the board, keep track of the date, it is on track. Leia a tradução ao lado e confira se há um plano por trás.",
+ "desafio": {
+  "pergunta": "Na mesma migração, sexta chega com só 22 arquivos prontos, e o plano pedia 28. O que o líder deve escrever, e por que não pode dizer on track?",
+  "resposta": "We are not on track: 22 of 28 files are done. (Não estamos no prazo: 22 de 28 arquivos estão prontos.) Faltam 6 em relação ao plano, e on track quer dizer dentro do planejado."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,99 @@
  "lugar": "Vocabulário de trabalho é um tipo de vocabulário, voltado às palavras do ambiente profissional.",
  "patente": 4,
  "motivo": "É o vocabulário que mais aparece no trabalho, mas se aprende lendo.",
- "frase": "Vocabulário de trabalho reúne termos que aparecem em reuniões, tarefas e cargos.",
+ "padrao": true,
+ "frase": "Vocabulário de trabalho são as palavras inglesas de reuniões, tarefas e cargos, que decidem o que você entende que deve fazer.",
+ "problema": "Na primeira semana num time de tecnologia, uma pessoa nova lê que o time vai ramp up e que falta um designer. Sem conhecer os termos, não sabe se deve se preocupar ou agir.",
+ "exemplo": {
+  "cena": "Uma analista recém-chegada recebe mensagens em inglês na primeira semana. Cada uma usa um termo de trabalho. Caso inventado.",
+  "passos": [
+   "Uma colega escreve: We use Jira to track work items. (Usamos o Jira para acompanhar os itens de trabalho.)",
+   "O gerente avisa: We will ramp up the team next month. (Vamos ampliar a equipe no mês que vem.)",
+   "Ele completa: We still lack a designer. (Ainda falta um designer.)",
+   "Ela responde: What is my role in this? (Qual é o meu papel nisso?)",
+   "Ela registra suas tarefas no Jira."
+  ]
+ },
  "explicacao": [
-  "São palavras usadas no dia a dia de um time de tecnologia. Track significa acompanhar, lack significa falta, e ramp up significa aumentar a capacidade ou o esforço.",
-  "Também entram termos de cargo: job titles são os nomes dos cargos, como CEO ou manager, e positions ou roles são outras formas de dizer função."
+  "As mensagens usam três verbos que aparecem muito. Track é acompanhar o andamento, lack é não ter algo, e ramp up é aumentar aos poucos a capacidade ou o esforço. Eles dizem onde o trabalho está, o que falta e para onde vai.",
+  "Depois vêm as pessoas. Job title é o nome do cargo, como CEO ou manager. Position e role também falam de função: role costuma indicar o papel que a pessoa cumpre, como na pergunta da analista.",
+  "Esse vocabulário se aprende lendo mensagens, chamados e documentos reais. Guarde cada termo dentro da frase em que apareceu, porque é a frase que mostra como usá-lo."
  ],
- "exemplo": "We use Jira to track work items. (Usamos o Jira para acompanhar itens de trabalho.)",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem diz o quê na primeira semana",
+   "nos": [
+    [
+     "colega",
+     "pessoa",
+     "Colega",
+     "Explica onde as tarefas são registradas."
+    ],
+    [
+     "gerente",
+     "pessoa",
+     "Gerente",
+     "Conta os planos e o que ainda falta."
+    ],
+    [
+     "nova",
+     "pessoa",
+     "Analista nova",
+     "Precisa entender cada termo para agir."
+    ],
+    [
+     "jira",
+     "dado",
+     "Jira",
+     "Guarda os itens de trabalho acompanhados."
+    ]
+   ],
+   "fileiras": [
+    [
+     "colega",
+     "gerente"
+    ],
+    [
+     "nova"
+    ],
+    [
+     "jira"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "colega",
+     "nova",
+     "We use Jira to track work items."
+    ],
+    [
+     "gerente",
+     "nova",
+     "We will ramp up the team. We still lack a designer."
+    ],
+    [
+     "nova",
+     "jira",
+     "Registra as próprias tarefas."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-track": "Diz em que pé as coisas estão, para você saber se algo está no prazo.",
+  "i-lack": "Aponta o que está faltando num projeto ou num relatório.",
+  "i-ramp": "Anuncia que o time ou o esforço vai crescer aos poucos."
+ },
+ "erros": [
+  "Confundir role com rule. Role é papel ou função; regra é rule.",
+  "Decorar a tradução solta de um termo, sem a frase em que ele aparece."
+ ],
+ "comecar": "Abra cinco mensagens ou chamados em inglês que você já viu, marque os termos de trabalho e copie a frase inteira de cada um, com a sua tradução ao lado.",
+ "desafio": {
+  "pergunta": "Na semana seguinte, o gerente escreve: We lack testers, so we will ramp up hiring. O que falta, e o que vai mudar?",
+  "resposta": "Faltam testadores, e o esforço de contratação vai aumentar aos poucos. (Faltam testadores, então vamos intensificar as contratações.) Não significa que os testadores já chegaram."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

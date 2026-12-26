@@ -6,12 +6,67 @@
  "lugar": "Famílias de palavras é uma forma de organizar o vocabulário, agrupando termos pelo som e pelo sentido.",
  "patente": 2,
  "motivo": "Agrupa palavras pelo som para lembrar melhor. É técnica de memória, não regra da língua.",
- "frase": "Famílias de palavras são grupos com o mesmo som final e sentido parecido.",
+ "padrao": true,
+ "frase": "Famílias de palavras são grupos que terminam igual, usados para lembrar grafia e som de várias palavras de uma vez.",
+ "problema": "Quem decora palavras soltas vê lack num dia, track no outro e stack na semana seguinte. Trata cada uma como novidade, esquece o som e confunde a escrita.",
  "explicacao": [
-  "Ver palavras em família ajuda a memorizar, porque o som e a grafia terminam igual. A família -ack, por exemplo, reúne crack, hack, pack, stack e track, que são muito produtivas como substantivo e verbo.",
-  "O sentido também costuma se agrupar: ação abrupta (smack, whack), manipulação ou controle (hack, pack, stack) e estado ou condição (lack, slack). Há outras famílias, como -ake (make, take, shake), -ash (wash, crash), -ock (lock, stock) e -all (call, fall)."
+  "A história mostra o que a família entrega: um final conhecido, que deixa menos coisa nova para lembrar em cada palavra. Em -ack, -ock, -ake e -all, os exemplos comuns também rimam.",
+  "Como o final não diz o sentido, cada palavra ainda precisa da sua frase. Às vezes há parentesco, como em smack e whack, que são golpes, mas isso não vale como regra.",
+  "Por fim, confira o som num dicionário com áudio antes de confiar na grafia. Wash soa como /wɒʃ/ e crash como /kræʃ/."
  ],
- "exemplo": "Please lock the production branch. (Por favor, trave a branch de produção.)",
+ "exemplo": {
+  "cena": "Uma pessoa lê um chamado em inglês que diz We lack a tool to track errors in our stack (falta uma ferramenta para acompanhar erros no nosso conjunto de tecnologias).",
+  "passos": [
+   "Ela nota que lack, track e stack terminam em -ack e soam /æk/ no fim. Passa a treinar as três juntas.",
+   "Para não misturar os sentidos, guarda cada uma numa frase própria: lack é faltar, track é acompanhar e stack é pilha ou conjunto.",
+   "Depois vê Please lock the production branch (trave a branch de produção) e abre outra família, -ock, com lock, stock e block.",
+   "Por fim, junta wash e crash pelo final -ash e descobre que o som não é o mesmo. A grafia igual não garantiu a pronúncia."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Grupos que rimam e um que engana",
+   "colunas": [
+    [
+     "-ack e -ock",
+     [
+      "lack, track, stack",
+      "lock, stock, block",
+      "mesmo som no grupo"
+     ]
+    ],
+    [
+     "-ake e -all",
+     [
+      "make, take, shake",
+      "call, fall, ball",
+      "mesmo som no grupo"
+     ]
+    ],
+    [
+     "-ash",
+     [
+      "wash: soa /wɒʃ/",
+      "crash: soa /kræʃ/",
+      "escrita igual, som diferente"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-ack": "é o grupo de partida, com várias palavras de tecnologia que rimam e servem para testar a técnica"
+ },
+ "erros": [
+  "Deduzir o sentido de uma palavra nova pelas outras da família.",
+  "Supor que o mesmo final escrito sempre soa igual, como em wash e crash."
+ ],
+ "comecar": "Escolha três palavras que você já encontrou com o mesmo final, ouça cada uma num dicionário com áudio e escreva uma frase para cada uma.",
+ "desafio": {
+  "pergunta": "O mesmo chamado diz The team shall fix it (a equipe deverá corrigir). A pessoa conhece call e fall e quer pronunciar shall rimando com elas. Pode confiar no final -all?",
+  "resposta": "Não. Call soa /kɔːl/ e shall soa /ʃæl/. O final escrito é igual, mas o som não. Ela deve ouvir shall num dicionário com áudio."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

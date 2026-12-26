@@ -5,13 +5,74 @@
  "ordem": 2,
  "lugar": "Palavras fáceis de confundir é um grupo do vocabulário, reunindo pares que pedem cuidado de uso.",
  "patente": 3,
- "motivo": "Evita mal-entendidos, uma palavra por vez.",
- "frase": "Palavras fáceis de confundir são pares que parecem iguais, mas têm usos diferentes.",
+ "motivo": "Trocar um par desses muda o recado, como transformar uma entrega demorada em dúvida.",
+ "padrao": true,
+ "frase": "Palavras fáceis de confundir são palavras que quem fala português costuma trocar em inglês, em pares como do e make.",
+ "problema": "Uma analista escreve recados em inglês para um colega de outro país. As frases parecem corretas para ela, mas ele entende outra coisa, porque algumas palavras foram escolhidas pela tradução.",
  "explicacao": [
-  "São pares que quem estuda inglês costuma trocar. Algumas parecem sinônimas em português, como care e careful, ou capability e capacity. Outras pedem atenção à preposição, como at home e in the house, ou a expressões fixas, como so long e as long as.",
-  "A forma de evitar o erro é olhar para a classe gramatical e para o contexto. Cada par tem seu próprio uso, e memorizar a diferença com uma frase de exemplo ajuda mais do que decorar a tradução."
+  "Os três recados falharam pelo mesmo motivo: uma palavra foi escolhida porque parecia a tradução certa. O inglês separa sentidos que o português junta, ou usa uma palavra parecida com outro significado.",
+  "Por isso vale estudar essas palavras em pares. Em cada par, há uma pergunta que decide: é tarefa ou criação, saber ou fazer, lar ou construção, carinho ou cautela?",
+  "Depois, a diferença se fixa numa frase inteira, com a preposição e o resto junto. Uma frase lembrada vale mais do que duas traduções soltas."
  ],
- "exemplo": "Be careful when you cross the street. (Tenha cuidado ao atravessar a rua.)",
+ "exemplo": {
+  "cena": "Numa conversa sobre um sistema em teste, a analista manda três recados e o colega responde a cada um sem entender o que ela queria.",
+  "passos": [
+   "Ela quer dizer que talvez corrijam um erro e escreve We will eventually fix the bug (vamos corrigir o erro em algum momento). O certo era We may fix the bug (talvez a gente corrija o erro).",
+   "Ela quer autorizar a publicação com uma condição e escreve You can deploy so long the tests pass, sem o segundo as. O certo é You can deploy as long as the tests pass (pode publicar desde que os testes passem).",
+   "Ela quer que ele acompanhe as mensagens na tela e escreve Please be aware of the error messages (saiba que há mensagens de erro). O certo é Please pay attention to the error messages (preste atenção nelas)."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os três recados da analista",
+   "colunas": [
+    [
+     "Talvez corrigir",
+     [
+      "escreveu: will eventually fix",
+      "ele leu: corrige mais tarde",
+      "certo: may fix"
+     ]
+    ],
+    [
+     "Condição",
+     [
+      "escreveu: so long",
+      "sem o as, é tchau ou tanto tempo",
+      "certo: as long as"
+     ]
+    ],
+    [
+     "Acompanhar",
+     [
+      "escreveu: be aware of",
+      "ele leu: saiba que existem",
+      "certo: pay attention to"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "i-domake": "separa a tarefa cumprida do resultado criado, na hora de escolher o verbo fazer",
+  "i-homeh": "evita falar da construção quando a ideia é estar no próprio lar",
+  "i-care": "distingue o zelo por alguém do aviso para evitar um risco",
+  "i-aware": "decide se o recado só informa ou se pede foco de quem lê",
+  "i-bliss": "mostra quando um sinônimo de feliz soa forte demais",
+  "i-solong": "impede que uma despedida seja usada como condição",
+  "i-lackc": "diz se o problema é falta de função ou de espaço para o volume",
+  "i-event": "alerta para o falso amigo que troca demora por dúvida"
+ },
+ "erros": [
+  "Escolher a palavra só pela tradução, sem ver a frase em que ela costuma aparecer.",
+  "Achar que, se o colega respondeu, ele entendeu o que se quis dizer."
+ ],
+ "comecar": "Pegue um par que você já trocou, escreva uma frase sua para cada palavra, com a tradução ao lado, e anote a pergunta que separa as duas.",
+ "desafio": {
+  "pergunta": "A analista agora tem certeza de que vão corrigir o erro, mas só depois de um tempo. Ela escreve We may fix the bug (talvez a gente corrija) ou We will eventually fix the bug (vamos acabar corrigindo)?",
+  "resposta": "We will eventually fix the bug (vamos acabar corrigindo o erro), porque a correção é certa e apenas demorada. We may fix the bug deixaria em dúvida se ela vai acontecer."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

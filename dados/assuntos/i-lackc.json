@@ -6,12 +6,18 @@
  "lugar": "Capability e capacity são um par que se confunde, porque ambos se traduzem por capacidade em português.",
  "patente": 2,
  "motivo": "Uma é saber fazer, a outra é ter espaço ou tempo. A troca muda o sentido em texto de infraestrutura.",
- "frase": "Capability é habilidade; capacity é volume ou limite de quanto se aguenta.",
+ "padrao": true,
+ "frase": "Capability é saber fazer uma coisa; capacity é o quanto se consegue aguentar ou comportar.",
  "explicacao": [
-  "Capability fala de competência ou funcionalidade: a pergunta é se o sistema consegue fazer algo. Capacity fala de volume, escala ou limite: a pergunta é quanto ele aguenta.",
-  "Por exemplo, lack of capability é falta de habilidade, e lack of capacity é falta de espaço para o volume de trabalho. Esses termos aparecem muito em times, sistemas, infraestrutura e engenharia de software."
+  "Capability fala de habilidade ou função. A pergunta é: o sistema ou o time consegue fazer isso?",
+  "Capacity fala de volume ou limite. A pergunta é: quanto ele aguenta? Vale para servidores, salas, tanques e horas livres de um time. Em capacity to learn (capacidade de aprender), porém, é aptidão.",
+  "A troca muda o conserto. Lack of capability pede aprender ou construir a função. Lack of capacity pede mais máquinas, espaço ou gente."
  ],
  "exemplo": "The server has the capability to process images, but not the capacity for ten thousand users at once. (O servidor sabe processar imagens, mas não aguenta dez mil usuários ao mesmo tempo.)",
+ "erros": [
+  "Dizer the room has a capability of 50 people. Lotação é capacity: a capacity of 50 people.",
+  "Traduzir as duas por capacidade sem perguntar se falta saber fazer ou falta espaço."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

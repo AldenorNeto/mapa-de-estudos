@@ -6,12 +6,21 @@
  "lugar": "Discordar com cuidado é um caso de dar opinião, usado quando a fala precisa ser diplomática.",
  "patente": 5,
  "motivo": "Discordar bem ajuda a influenciar decisões, habilidade que a IA não substitui.",
- "frase": "Discordar com cuidado é contestar uma ideia sem atacar a pessoa nem confrontar.",
+ "padrao": true,
+ "frase": "Discordar com cuidado é contestar uma ideia sem atacar a pessoa e sem transformar a conversa em disputa.",
  "explicacao": [
-  "Discordar com cuidado é uma habilidade útil em reuniões e discussões técnicas. A expressão I'm not sure that's the case, que quer dizer não tenho certeza se é bem assim, contesta a ideia sem confronto direto.",
-  "That's wrong, ao contrário, é agressivo. Em conversas profissionais, quase sempre vale a forma mais suave, porque o objetivo é chegar a uma decisão e não ganhar a discussão."
+  "Em reuniões e discussões técnicas, o objetivo é chegar a uma decisão, não ganhar. That's wrong pode soar agressivo. I'm not sure that's the case (não sei se é bem assim) contesta a ideia sem confronto.",
+  "A frase funciona melhor com um motivo logo depois. Assim a outra pessoa tem o que responder, e a conversa passa a ser sobre o dado."
  ],
- "exemplo": "I'm not sure that's the case. (Não tenho certeza se é bem assim.)",
+ "exemplo": "Um colega diz: The database is causing the slowness. (O banco de dados causa a lentidão.) Você responde: I'm not sure that's the case. The queries look fast. (Não sei se é bem assim. As consultas parecem rápidas.)",
+ "erros": [
+  "Parar na frase suave e não dar o motivo, o que soa como dúvida vaga.",
+  "Começar com That's wrong e tentar amaciar depois."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo colega insiste que é o banco, e você mediu as consultas em 20 milissegundos. Como discordar de novo?",
+  "resposta": "I see your point, but I'm not sure that's the case. The queries take 20 milliseconds. (Entendo, mas não sei se é isso. As consultas levam 20 milissegundos.)"
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

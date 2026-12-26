@@ -6,13 +6,18 @@
  "lugar": "At home e in the house confundem porque os dois viram em casa em português.",
  "patente": 1,
  "motivo": "Uma fala do lar, a outra do prédio. Trocar soa estranho, mas não confunde ninguém.",
- "frase": "At home é o lar; in the house é o interior físico do prédio.",
+ "padrao": true,
+ "frase": "At home fala do lar, do lugar onde se mora; in the house fala de estar dentro da construção.",
  "explicacao": [
-  "At home é uma locução idiomática que fala de lar, do lugar onde a pessoa vive, e não do espaço físico. Já in the house é literal e aponta para dentro da construção.",
-  "She's at home now quer dizer que ela está em casa, enquanto the cat is in the house quer dizer que o gato está dentro da casa. Por isso, at home combina com work, stay e feel, e in the house combina com lugares físicos."
+  "At home é uma expressão fixa, sem artigo, que quer dizer em casa no sentido de lar. Ela combina com verbos como be, stay, work e feel.",
+  "In the house é literal: aponta para o lado de dentro de um prédio específico, em oposição a estar no quintal ou na rua.",
+  "Para escolher, pergunte o que importa. Se é estar no próprio lar, use at home. Se é a posição dentro das paredes, use in the house."
  ],
- "exemplo": "She's at home now. (Ela está em casa agora.)",
- "valeConferir": "Os percentuais de frequência (65%, 25%, 10%) não têm fonte, e at home aparece como adjunto de lugar, embora a própria tabela a classifique como locução adverbial.",
+ "exemplo": "She's at home now. (Ela está em casa agora.) The cat is in the house, not in the garden. (O gato está dentro da casa, não no jardim.)",
+ "erros": [
+  "Dizer at the home para falar do próprio lar. A expressão é at home, sem artigo.",
+  "Dizer feel in the house. Para se sentir à vontade, o certo é feel at home."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

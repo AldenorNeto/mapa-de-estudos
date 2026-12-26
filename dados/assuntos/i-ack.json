@@ -6,12 +6,18 @@
  "lugar": "É uma família de palavras: todas terminam no mesmo som.",
  "patente": 2,
  "motivo": "Junta stack, track, hack e lack, que aparecem muito em tecnologia. Cada uma se aprende no uso.",
- "frase": "Família -ack reúne palavras com o mesmo final, como lack, track e stack.",
+ "padrao": true,
+ "frase": "A família -ack junta palavras curtas que terminam no mesmo som, como lack, track e stack.",
  "explicacao": [
-  "A família -ack tem o som /æk/ e muitas palavras que funcionam como substantivo e como verbo. Entre elas estão crack (rachadura ou quebrar), hack (corte grosseiro ou invadir), pack (pacote ou empacotar), rack (prateleira ou torturar), slack (frouxo, folga ou afrouxar) e snack (lanche).",
-  "Alguns termos enganam brasileiros: sack pode significar demitir, e rack não tem relação com a palavra raque."
+  "O final -ack soa /æk/, com o a aberto. Aprendido o som uma vez, ele serve para toda a família.",
+  "Muitas são substantivo e verbo: crack (rachadura; rachar), hack (invasão; invadir um sistema), pack (pacote; empacotar) e stack (pilha; empilhar).",
+  "O sentido muda bastante de uma para outra: lack é falta, track é acompanhar, slack é folga e snack é lanche. Rack é prateleira ou armação; sack é saco e, no uso informal, demitir."
  ],
  "exemplo": "They sacked the manager last week. (Eles demitiram o gerente na semana passada.)",
+ "erros": [
+  "Achar que o sentido de uma palavra da família explica o das outras. O que elas dividem é o som final.",
+  "Traduzir sacked sempre como ensacado. Falando de emprego, quer dizer demitido."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

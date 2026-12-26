@@ -6,13 +6,18 @@
  "lugar": "Care e careful são um par que se confunde, porque ambos viram cuidado em português mas têm classes diferentes.",
  "patente": 2,
  "motivo": "Uma fala de carinho, a outra de cautela. Em português, \"cuidado\" serve para as duas, daí a confusão.",
- "frase": "Care é cuidado como carinho ou responsabilidade; careful é cuidado como precaução.",
+ "padrao": true,
+ "frase": "Care é o cuidado de quem zela ou se importa; careful descreve quem toma cuidado para evitar um problema.",
  "explicacao": [
-  "Care pode ser substantivo ou verbo, e expressa carinho, responsabilidade ou preocupação. Take care of the baby quer dizer cuidar do bebê, e I care about you quer dizer que você importa para mim.",
-  "Careful é adjetivo e expressa precaução, atenção ao perigo, como em be careful crossing the street. Em português as duas palavras podem virar cuidado, mas o sentido e a classe mudam."
+  "Care é substantivo ou verbo e fala de zelo, carinho ou responsabilidade. Take care of the baby é cuide do bebê, e I care about you é eu me importo com você.",
+  "Careful é adjetivo, ou seja, descreve uma pessoa ou um jeito de agir. Ele fala de atenção ao perigo, e costuma vir depois do verbo be.",
+  "Em português as duas viram cuidado. Para escolher, veja se a frase pede para zelar por alguém (care) ou para evitar um risco (careful)."
  ],
- "exemplo": "Take care of the baby. (Cuide do bebê.)",
- "valeConferir": "A frase be careful crossing street está sem o artigo; o correto é be careful crossing the street.",
+ "exemplo": "Take care of the baby. (Cuide do bebê.) Be careful when crossing the street. (Tenha cuidado ao atravessar a rua.)",
+ "erros": [
+  "Dizer be care. Depois de be vem o adjetivo: be careful.",
+  "Entender take care sempre como aviso de perigo. Na despedida, take care quer dizer se cuida."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

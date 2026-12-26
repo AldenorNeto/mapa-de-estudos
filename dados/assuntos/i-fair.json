@@ -6,12 +6,21 @@
  "lugar": "Fair enough é um recurso de dar opinião, usado para aceitar uma posição sem concordar com ela.",
  "patente": 3,
  "motivo": "Encerra uma discordância sem dar razão a ninguém. É curta e cabe em quase toda conversa.",
- "frase": "Fair enough é uma aceitação prática, sem entusiasmo, que encerra a discussão.",
+ "padrao": true,
+ "frase": "Fair enough aceita uma resposta ou explicação sem entusiasmo e costuma encerrar o assunto.",
  "explicacao": [
-  "Fair enough mostra que a pessoa aceitou uma resposta ou uma explicação, mas não necessariamente concorda com ela. Em português pode ser justo, ok, faz sentido ou tudo bem, dependendo do tom.",
-  "Se alguém diz I can't help today, a resposta fair enough aceita a recusa e encerra o assunto. Use com cuidado, porque pode soar frio se dito de forma seca."
+  "Quem diz fair enough reconhece que o outro tem um motivo aceitável, mas não afirma que concorda. Conforme o tom, equivale a justo, faz sentido ou tudo bem.",
+  "Serve para deixar uma discordância sem dar razão a ninguém. Dito de forma seca, porém, pode soar frio, como quem desistiu da conversa."
  ],
- "exemplo": "I can't help today. Fair enough. (Não consigo ajudar hoje. Tudo bem.)",
+ "exemplo": "Um colega recusa um favor: I can't help today. I have a deadline. (Hoje não dá, tenho um prazo.) Você responde: Fair enough. (Tudo bem.)",
+ "erros": [
+  "Usar como sinal de concordância total. Para isso, diga I agree.",
+  "Responder só Fair enough a uma notícia ruim de alguém, o que soa indiferente."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo colega recusa, mas você quer aceitar sem parecer frio e pedir ajuda amanhã. O que dizer?",
+  "resposta": "Fair enough. Could you help me tomorrow? (Tudo bem. Você pode me ajudar amanhã?) A pergunta mostra que a conversa continua."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

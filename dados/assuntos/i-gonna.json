@@ -6,12 +6,21 @@
  "lugar": "Gonna, wanna e gotta são casos de registro informal, usados na fala do dia a dia.",
  "patente": 3,
  "motivo": "É assim que going to soa na fala. Reconhecer ajuda a entender, e escrever assim no trabalho não cabe.",
- "frase": "Gonna, wanna e gotta encurtam going to, want to e have to.",
+ "padrao": true,
+ "frase": "Gonna, wanna e gotta são o jeito falado e informal de dizer going to, want to e got to (no sentido de have to).",
  "explicacao": [
-  "Essas formas são comuns na fala e em mensagens informais, mas não se encaixam bem em textos profissionais. Gonna marca futuro ou intenção, wanna marca desejo e gotta marca obrigação ou necessidade.",
-  "Por exemplo, I'm gonna send the report quer dizer vou enviar o relatório. Em e-mails ou documentação, o correto é escrever I am going to, I want to e I have to."
+  "Na fala e em mensagens entre amigos, essas formas são comuns. Gonna marca futuro ou intenção, wanna marca desejo e gotta marca obrigação: I've gotta go (tenho que ir).",
+  "Gonna pede um verbo depois. Wanna em geral também, mas pode ser want a: Wanna coffee? (quer um café?). Em e-mail ou documentação, escreva por extenso: I am going to, I want to, I have to. Reconhecer essas formas importa mais do que usá-las."
  ],
- "exemplo": "I'm gonna check the logs. (Vou verificar os logs.)",
+ "exemplo": "Numa conversa rápida: I'm gonna check the logs. (Vou verificar os registros.) No relatório: I am going to check the logs.",
+ "erros": [
+  "Escrever I'm gonna the office. Antes de um lugar não cabe gonna: I'm going to the office.",
+  "Escrever wanna num e-mail formal. Prefira want to ou would like to."
+ ],
+ "desafio": {
+  "pergunta": "Você vai mandar ao cliente a frase I'm gonna check the logs, and I wanna confirm the cause. Como reescrever?",
+  "resposta": "I am going to check the logs, and I want to confirm the cause. (Vou verificar os registros e quero confirmar a causa.)"
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

@@ -6,12 +6,21 @@
  "lugar": "Ramp up é um termo do vocabulário de trabalho, usado para falar de escalar equipe e esforço.",
  "patente": 2,
  "motivo": "É como se diz que o time ou o esforço vai crescer aos poucos. Aparece em planejamento.",
- "frase": "Ramp up significa aumentar capacidade, esforço ou recursos, de forma gradual.",
+ "padrao": true,
+ "frase": "Ramp up é aumentar aos poucos a capacidade, o esforço ou os recursos de um time ou de um processo.",
  "explicacao": [
-  "Ramp up é um verbo que descreve crescimento de capacidade, como aumentar o time ou o ritmo de testes antes de um lançamento. Relacionadas estão get up to speed, que quer dizer chegar à produtividade esperada, e onboarding, que é o processo estruturado de integração de pessoas ou sistemas.",
-  "Por exemplo, she needs two weeks to get up to speed quer dizer que ela precisa de duas semanas para ficar produtiva."
+  "Aparece em planejamento, quando o trabalho vai crescer: mais gente testando, mais testes por dia, mais produção. A ideia é de subida gradual, como numa rampa, e não de um salto.",
+  "Duas expressões ficam por perto. Get up to speed é chegar à produtividade esperada: She needs two weeks to get up to speed (ela precisa de duas semanas para render bem). Onboarding é o processo organizado de integrar alguém ou um sistema."
  ],
- "exemplo": "We need to ramp up QA before release. (Precisamos aumentar o QA antes do lançamento.)",
+ "exemplo": "Antes do lançamento, o líder escreve: We need to ramp up QA before release. (Precisamos aumentar os testes de qualidade antes do lançamento.) O time passa de 2 para 4 testadores ao longo do mês.",
+ "erros": [
+  "Usar ramp up para um aumento de uma vez só. A expressão costuma sugerir crescimento gradual.",
+  "Confundir com get up to speed, que é uma pessoa alcançar o ritmo esperado."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo time, uma testadora nova ainda não rende como os outros. Qual frase usar para ela: ramp up ou get up to speed?",
+  "resposta": "She needs some time to get up to speed. (Ela precisa de um tempo para pegar o ritmo.) Ramp up falaria de aumentar o esforço de teste do time."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
