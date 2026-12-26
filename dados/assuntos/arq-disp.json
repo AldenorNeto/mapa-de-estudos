@@ -8,37 +8,58 @@
  "motivo": "É um atributo que se paga caro e tarde, quando a falha já aconteceu.",
  "padrao": true,
  "frase": "Disponibilidade é a fração do tempo em que o sistema atende quem precisa dele.",
+ "problema": "Um sistema de pagamentos promete 99,9 por cento no mês. Uma falha de 50 minutos num sábado de madrugada estoura a meta, porque a troca para a reserva dependia de alguém acordar.",
+ "exemplo": {
+  "cena": "O sistema de pagamentos pode ficar fora 43 minutos em 30 dias. Há um só banco e uma cópia que se promove à mão. Os números são inventados.",
+  "passos": [
+   "No sábado o banco cai. Alguém é acordado, entende o problema e promove a cópia: 50 minutos fora.",
+   "O time percorre o caminho do pagamento e acha outras peças sem reserva.",
+   "Para o banco, passa a detectar a queda e promover a cópia sozinho, e testa isso em horário combinado.",
+   "No teste, a troca leva 2 minutos, e a cópia aguenta a carga.",
+   "A meta passa a ser medida por pagamentos que falharam, e não só por servidor ligado."
+  ]
+ },
  "explicacao": [
-  "Ela é medida em porcentagem do tempo. Cada nove a mais reduz muito a parada permitida, e o custo para chegar lá sobe rápido. Com 0,1 por cento de um mês de 30 dias, são 43 minutos de parada.",
-  "Para atingir uma meta alta, o sistema precisa cair sem derrubar tudo. Isso pede cópias em lugares diferentes e uma forma de passar o trabalho para a cópia que sobrou. A meta só vale se o time souber como ela é medida."
+  "A meta é uma porcentagem, e vale traduzi-la em minutos antes de prometer. Planejada ou não, a parada é sentida por quem tenta pagar.",
+  "O tempo fora depende de duas coisas: quantas vezes falha e quanto tempo leva para voltar. Reduzir a volta, detectando e trocando automaticamente, costuma estar mais ao alcance do que impedir toda falha. A troca automática também erra: cópia atrasada perde gravações recentes, e banco antigo ainda vivo pode continuar gravando.",
+  "Cópias só contam se falham separadas, se a troca funciona e se o que sobra aguenta o pico. E cada dependência obrigatória derruba a conta do todo, então vale tirar do caminho o que pode ser feito depois.",
+  "Cada nove a mais custa em máquinas, testes e gente de plantão. A meta certa é a que o negócio aceita pagar, escrita com o jeito de medir."
  ],
- "exemplo": "Um sistema de pagamentos promete 99,9 por cento no mês, o que permite 43 minutos de parada em 30 dias. Uma falha de 50 minutos numa madrugada de sábado já estoura a meta, mesmo sem ninguém ter reclamado. Números inventados para o exemplo.",
  "figuras": [
   {
    "tipo": "barras",
-   "titulo": "Parada permitida em 30 dias",
+   "titulo": "Uma queda contra o limite do mês",
    "unidade": " min",
-   "max": 500,
+   "max": 50,
    "itens": [
     [
-     "99,9 por cento",
-     43.2
+     "Limite com 99,9%",
+     43
     ],
     [
-     "99 por cento",
-     432
+     "Troca à mão",
+     50
+    ],
+    [
+     "Troca automática testada",
+     2
     ]
    ],
-   "nota": "Conta: 30 dias têm 43 200 minutos. Com 0,1 por cento são 43,2 minutos. Com 1 por cento são 432."
+   "nota": "Limite arredondado de 43,2 min. Tempos de queda inventados."
   }
  ],
+ "partes": {
+  "arq-spof": "acha as peças cuja queda derruba o pagamento, inclusive cópias que falham juntas",
+  "arq-noves": "traduz a meta em minutos e calcula o que sobra quando as peças se somam no caminho"
+ },
  "erros": [
   "Prometer uma porcentagem sem contar o tempo de parada que ela permite.",
   "Achar que ter cópias garante disponibilidade, sem testar a troca quando uma delas cai."
  ],
+ "comecar": "Escreva a meta em minutos por mês e desenhe o caminho de um pagamento. Em cada peça, anote o que acontece se ela cair e quanto tempo leva para voltar.",
  "desafio": {
-  "pergunta": "O mesmo sistema de pagamentos pode trocar a meta de 99,9 por cento para 99 por cento e economizar em cópias. Quanto tempo de parada por mês isso aceita?",
-  "resposta": "Um por cento de 30 dias são 432 minutos, ou cerca de sete horas. Se o negócio aceita essa parada, a economia pode valer a pena. Se não aceita, a meta alta fica."
+  "pergunta": "A troca automática leva 2 minutos, mas uma versão ruim chega ao banco e à cópia juntos. A meta está protegida?",
+  "resposta": "Não: a troca leva a outra cópia com o mesmo defeito. É preciso atualizar em etapas, saber voltar a versão rápido e contar esse tempo nos 43 minutos."
  },
  "origem": {
   "tipo": "criado",

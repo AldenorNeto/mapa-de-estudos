@@ -1,0 +1,69 @@
+{
+ "id": "arq-mono",
+ "nome": "Monólito ou microsserviços",
+ "pai": "arq-front",
+ "ordem": 2,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque decide se a fronteira será um módulo no mesmo programa ou um serviço separado pela rede.",
+ "patente": 8,
+ "motivo": "Separar cedo põe rede, falha parcial e operação em cada corte, e juntar de volta serviços já implantados é caro.",
+ "padrao": true,
+ "frase": "Monólito é um sistema implantado como um programa só; microsserviços são vários programas, cada um implantado sozinho, que conversam pela rede.",
+ "explicacao": [
+  "Distribuir cobra um preço em cada corte. A chamada que era uma função demora mais e pode falhar pela metade. A transação que gravava tudo junto acaba. Cada serviço pede implantação e alerta próprios.",
+  "O monólito modular fica no meio: um programa só, com módulos que só se falam por interfaces e não leem as tabelas uns dos outros. Ele mostra onde as fronteiras estão erradas enquanto corrigir ainda é mover código.",
+  "Separar um módulo vale quando há motivo medido: ele precisa crescer muito mais que o resto, um time fica parado esperando a implantação dos outros, ou uma falha dele não pode derrubar os demais. Sem fronteira clara, separar só leva a confusão para a rede."
+ ],
+ "exemplo": "Uma loja com seis programadores roda um monólito modular. Só a geração de relatórios precisa de muita memória e trava o checkout. Ela vira um serviço à parte; o resto fica junto.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Separar agora?",
+   "linhas": [
+    "Há motivo medido",
+    "Não há motivo"
+   ],
+   "colunas": [
+    "Fronteira clara",
+    "Fronteira confusa"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Separe esse módulo",
+      "só ele"
+     ],
+     [
+      "erro",
+      "Arrume antes",
+      "dentro do mesmo programa"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Fique modular",
+      "o corte está pronto se precisar"
+     ],
+     [
+      "certo",
+      "Fique junto",
+      "e melhore os módulos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Vários serviços no mesmo banco, implantados juntos: paga a rede sem ganhar independência.",
+  "Separar sem dizer qual problema resolve."
+ ],
+ "desafio": {
+  "pergunta": "O time quer separar o carrinho, mas ele grava junto com o estoque na mesma transação. Qual o primeiro passo?",
+  "resposta": "Não separar ainda. Ver se há motivo medido. Havendo, dar dono ao estoque e trocar a transação por passos reversíveis, ainda no monólito."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -7,12 +7,24 @@
  "patente": 8,
  "motivo": "Cortar mal é caro de desfazer e atinge todas as partes que dependem do corte.",
  "padrao": true,
- "frase": "Onde cortar um sistema em partes e quem é dono de cada dado que ele guarda.",
+ "frase": "Fronteiras são os cortes que dividem um sistema em componentes e dizem quem é dono de cada dado.",
+ "problema": "Numa loja, catálogo e pagamento guardam o preço, cada um do seu jeito. Na promoção um muda e o outro não, e o cliente paga 80 por uma peça que custa 100.",
+ "exemplo": {
+  "cena": "A loja tem catálogo e pagamento num programa mal dividido e usa uma operadora de cartão de fora. Os números são inventados.",
+  "passos": [
+   "O time lista o que muda junto. Preço e desconto mudam sempre nos mesmos commits, mas estão espalhados em dois lugares.",
+   "O catálogo passa a ser o único dono do preço, e o pagamento pergunta a ele na hora da compra.",
+   "Alguém propõe separar em serviços. Não há motivo medido, então ficam como módulos do mesmo programa.",
+   "No pagamento, a regra de cobrança fica no centro, e o teste roda sem a operadora de verdade.",
+   "Um tradutor converte os códigos da operadora em pago, recusado ou pendente."
+  ]
+ },
  "explicacao": [
-  "Um sistema grande é dividido em componentes, como pedidos, pagamentos e estoque. A fronteira é a linha que separa um componente do outro. Por dentro, cada um faz o seu trabalho. Por fora, mostra apenas o que decidiu mostrar.",
-  "Toda fronteira responde a duas perguntas: onde cortar e quem é o dono de cada dado. Se pedidos e estoque gravam a mesma quantidade, nenhum dos dois responde pelo número certo. Um precisa ser o dono, e o outro pede o valor a ele."
+  "Um componente faz o seu trabalho por dentro e mostra por fora só o que decidiu mostrar. O corte bom deixa junto o que muda pelo mesmo motivo. O corte ruim obriga a mexer em vários lugares para cada pedido do negócio.",
+  "Com o corte escolhido, cada dado ganha um dono. Os outros pedem a ele ou guardam uma cópia sabendo que é cópia, com prazo para envelhecer. Ler a tabela do vizinho por atalho desfaz a fronteira sem avisar.",
+  "Só depois se decide a forma. Módulo no mesmo programa é o mais barato de mover; serviço separado só se paga com um motivo claro. Para dentro, proteger a regra da tecnologia. Para fora, traduzir o modelo de quem você não controla.",
+  "Uma fronteira se sustenta por verificação: interface pública, permissão no banco e teste de dependência. Sem isso, o primeiro atalho com pressa, escrito por você ou pela IA, atravessa o corte."
  ],
- "exemplo": "Uma loja tem um time para o catálogo e outro para o pagamento. Na promoção, o pagamento guarda uma cópia do preço, e a cópia fica velha. Um cliente paga 80 por uma peça que custa 100. A correção foi decidir que o catálogo é o dono do preço, e que o pagamento consulta esse valor na hora da compra. Números inventados para o exemplo.",
  "figuras": [
   {
    "tipo": "comparar",
@@ -35,8 +47,85 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "grafo",
+   "titulo": "A loja depois dos cortes",
+   "nos": [
+    [
+     "cat",
+     "dado",
+     "Catálogo",
+     "Módulo dono do preço."
+    ],
+    [
+     "pag",
+     "passo",
+     "Pagamento",
+     "Módulo com a regra de cobrança no centro."
+    ],
+    [
+     "trad",
+     "passo",
+     "Tradutor",
+     "Converte os códigos de fora para a língua da loja."
+    ],
+    [
+     "op",
+     "passo",
+     "Operadora",
+     "Sistema de fora, que a loja não controla."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cat"
+    ],
+    [
+     "pag"
+    ],
+    [
+     "trad"
+    ],
+    [
+     "op"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cat",
+     "pag",
+     "Informa o preço: 100.",
+     "dado"
+    ],
+    [
+     "pag",
+     "trad",
+     "Pede para cobrar 100."
+    ],
+    [
+     "trad",
+     "op",
+     "Envia no formato da operadora."
+    ]
+   ]
   }
  ],
+ "partes": {
+  "arq-coes": "o critério do corte: junta o que muda junto e revela as ligações escondidas, como a regra copiada",
+  "arq-mono": "a forma do corte: módulo no mesmo programa ou serviço separado, conforme haja motivo medido",
+  "arq-hex": "a fronteira de dentro: mantém a regra de cobrança livre do banco e dos fornecedores",
+  "arq-antic": "a fronteira de fora: traduz a operadora para que os códigos dela não se espalhem"
+ },
+ "erros": [
+  "Cortar por camada técnica e mexer em todas as partes a cada regra nova.",
+  "Desenhar a fronteira e deixar dois módulos gravando a mesma tabela."
+ ],
+ "comecar": "Pegue as últimas mudanças do repositório e veja quais arquivos mudaram juntos. Depois liste, para cada dado importante, quem grava nele. Onde há dois que gravam, há um dono a escolher.",
+ "desafio": {
+  "pergunta": "O pagamento fica lento por consultar o preço item a item e quer voltar a guardar uma cópia. Aceita?",
+  "resposta": "Antes, tento pedir todos os preços numa chamada só. Se ainda for preciso copiar, o catálogo segue dono, a cópia tem prazo curto e o preço é confirmado ao fechar a compra."
+ },
  "origem": {
   "tipo": "criado",
   "issues": []

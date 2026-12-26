@@ -1,0 +1,52 @@
+{
+ "id": "arq-littl",
+ "nome": "Lei de Little",
+ "pai": "arq-gargalo",
+ "ordem": 1,
+ "lugar": "Fica dentro de Análise de gargalos porque liga o tempo de uma etapa à fila que se acumula nela.",
+ "patente": 6,
+ "motivo": "Com uma multiplicação ela diz se um pool ou um limite dá conta, antes de o sistema travar em produção.",
+ "padrao": true,
+ "frase": "A lei de Little diz que o número médio de itens dentro de um sistema é a taxa de chegada vezes o tempo médio que cada um passa lá.",
+ "explicacao": [
+  "Escreve-se L = λ × W: itens, chegadas por segundo e segundos de permanência. Vale para pedidos num serviço, gente numa fila ou conexões em uso, sem importar a ordem de atendimento.",
+  "O uso prático é ver que a lentidão multiplica o que fica preso. Se cada pedido demora 10 vezes mais, há 10 vezes mais abertos, cada um segurando memória ou conexão.",
+  "O limite: são médias de um período estável, em que o que entra sai. Se chega mais do que o sistema atende, a fila cresce sem parar e a conta não serve. E a média esconde picos, então o limite precisa de folga."
+ ],
+ "exemplo": "Uma clínica recebe 50 pedidos de horário por segundo, e cada um leva 0,2 s: há 10 abertos em média. A agenda externa piora e o tempo vai a 2 s: agora seriam 100.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pedidos abertos na clínica, a 50 por segundo",
+   "unidade": " abertos",
+   "max": 100,
+   "itens": [
+    [
+     "Resposta em 0,2 s",
+     10
+    ],
+    [
+     "Resposta em 0,5 s",
+     25
+    ],
+    [
+     "Resposta em 2 s",
+     100
+    ]
+   ],
+   "nota": "Conta: 50 vezes o tempo. Números inventados."
+  }
+ ],
+ "erros": [
+  "Usar o tempo de um dia calmo no dia de pico.",
+  "Esquecer o tempo de espera na fila."
+ ],
+ "desafio": {
+  "pergunta": "A clínica só atende 40 pedidos ao mesmo tempo, e cada um leva 2 s. Aguenta 50 por segundo?",
+  "resposta": "Não. A vazão máxima é 40 dividido por 2, ou 20 por segundo. A fila cresce 30 a cada segundo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

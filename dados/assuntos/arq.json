@@ -57,7 +57,9 @@
   "arq-front": "onde cortar o sistema e quem é dono de cada dado, para que cada parte mude sem quebrar as outras",
   "arq-gargalo": "a forma de achar, medindo, a parte que limita o todo antes de mexer em qualquer coisa",
   "arq-troca": "o preço que cada ganho cobra em outra qualidade, que precisa ser escrito junto com a decisão",
-  "arq-adr": "o registro curto que guarda contexto, decisão, alternativas e consequências para quem vier depois"
+  "arq-adr": "o registro curto que guarda contexto, decisão, alternativas e consequências para quem vier depois",
+  "arq-multi": "como vários clientes dividem o mesmo sistema sem ver nem atrapalhar uns aos outros",
+  "arq-evol": "como a divisão muda em passos, com testes que avisam quando uma qualidade piora"
  },
  "erros": [
   "Achar que arquitetura é o mesmo que organizar as pastas e camadas do código. Isso é outro assunto.",

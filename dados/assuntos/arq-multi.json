@@ -1,0 +1,61 @@
+{
+ "id": "arq-multi",
+ "nome": "Sistemas multi-inquilino",
+ "pai": "arq",
+ "ordem": 6,
+ "lugar": "Fica dentro de Arquitetura de sistemas porque decidir o que os clientes dividem muda banco, implantação, custo e segurança ao mesmo tempo.",
+ "patente": 6,
+ "motivo": "Um filtro de cliente esquecido mostra dados de uma empresa a outra, e trocar o modelo depois exige migrar os dados de todos.",
+ "padrao": true,
+ "frase": "Um sistema multi-inquilino atende vários clientes com a mesma instalação, e cada cliente, o inquilino, só pode ver e afetar o que é seu.",
+ "explicacao": [
+  "A escolha principal é quanto dividir. Tabelas juntas, com uma coluna que diz o cliente, custam pouco, mas todo acesso precisa filtrar certo. Um banco por cliente isola e restaura melhor, e dá mais trabalho. Dá para misturar.",
+  "A regra do filtro pode ficar no banco, com segurança por linha. No PostgreSQL, superusuário a ignora, e o dono da tabela normalmente também. Se o cliente atual fica numa variável de conexão reaproveitada, ele pode vazar para o próximo pedido; SET LOCAL vale só até o fim da transação.",
+  "Há também o vizinho barulhento: um cliente consome tanto que os outros ficam lentos. Medir o consumo de cada cliente mostra quem é, e cotas por cliente seguram isso."
+ ],
+ "exemplo": "Um sistema de academias tem 200 clientes num banco só. Na segunda, uma rede grande gera o relatório do ano e as catracas das outras demoram. Relatórios ganham cota por cliente.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três formas de dividir",
+   "colunas": [
+    [
+     "Tudo junto",
+     [
+      "custo baixo por cliente",
+      "filtro em todo acesso",
+      "vizinho barulhento"
+     ]
+    ],
+    [
+     "Banco por cliente",
+     [
+      "isola dados e carga do banco",
+      "restaura um só cliente",
+      "muito para operar"
+     ]
+    ],
+    [
+     "Misto",
+     [
+      "maioria junta",
+      "exigentes separados",
+      "dois caminhos para manter"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Testar com um só cliente e nunca ver a consulta sem filtro.",
+  "Esquecer o cliente no cache, na fila e nos arquivos."
+ ],
+ "desafio": {
+  "pergunta": "Uma rede das academias exige que um erro dela nunca obrigue a voltar os dados das outras. O que você muda?",
+  "resposta": "Dou a ela um banco próprio, que se restaura sozinho, e mantenho as demais juntas. O preço é manter dois caminhos."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

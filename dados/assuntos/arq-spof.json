@@ -1,0 +1,109 @@
+{
+ "id": "arq-spof",
+ "nome": "Ponto único de falha",
+ "pai": "arq-disp",
+ "ordem": 1,
+ "lugar": "Fica dentro de Disponibilidade porque uma única peça sem substituto limita o tempo no ar de tudo o que depende dela.",
+ "patente": 7,
+ "motivo": "Uma peça esquecida anula o dinheiro gasto em cópias, e costuma ser achada só quando derruba tudo.",
+ "padrao": true,
+ "frase": "Ponto único de falha é qualquer peça que, quebrando sozinha, derruba o serviço inteiro.",
+ "explicacao": [
+  "Para achar, percorra o caminho de um pedido e pergunte em cada parada: se isto sumir, o que acontece? Inclua o que não aparece no desenho: DNS, certificado, conta de um fornecedor, chave e a única pessoa que sabe religar.",
+  "Duplicar só ajuda se as cópias falham separadas. Duas no mesmo armário caem com a mesma energia. Duas com o mesmo código quebram com o mesmo erro, e a mesma configuração, enviada às duas de uma vez, derruba ambas. É a falha correlacionada.",
+  "A reserva também precisa assumir: alguém detecta a queda, desvia o tráfego e a sobra aguenta a carga. Reserva nunca testada é esperança. Nem toda peça merece cópia: compare o custo com o da parada."
+ ],
+ "exemplo": "Um mercado tem dois servidores para os caixas, atrás de um balanceador, e um banco. Os dois servidores estão no mesmo armário, e o balanceador e o banco são um só de cada.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde o mercado ainda cai inteiro",
+   "nos": [
+    [
+     "caixa",
+     "pessoa",
+     "Caixa",
+     "Registra a venda."
+    ],
+    [
+     "bal",
+     "passo",
+     "Balanceador",
+     "Só existe um. Se cair, nenhum servidor é alcançado."
+    ],
+    [
+     "a",
+     "passo",
+     "Servidor A",
+     "No mesmo armário que o B."
+    ],
+    [
+     "b",
+     "passo",
+     "Servidor B",
+     "Divide a energia com o A."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Só existe um banco."
+    ]
+   ],
+   "fileiras": [
+    [
+     "caixa"
+    ],
+    [
+     "bal"
+    ],
+    [
+     "a",
+     "b"
+    ],
+    [
+     "banco"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "caixa",
+     "bal",
+     "Envia a venda para o balanceador."
+    ],
+    [
+     "bal",
+     "a",
+     "Encaminha uma parte."
+    ],
+    [
+     "bal",
+     "b",
+     "Encaminha a outra parte."
+    ],
+    [
+     "a",
+     "banco",
+     "Grava a venda no banco."
+    ],
+    [
+     "b",
+     "banco",
+     "Também grava no mesmo banco."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Contar dois servidores como redundância sem perguntar o que eles dividem.",
+  "Supor que o serviço gerenciado nunca cai e não ter plano para isso."
+ ],
+ "desafio": {
+  "pergunta": "O mercado leva o servidor B para outra sala, mas atualiza A e B juntos. Que falha continua?",
+  "resposta": "A versão ou configuração ruim chega aos dois e derruba ambos. Atualize um, observe e só então o outro. O balanceador e o banco seguem únicos."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

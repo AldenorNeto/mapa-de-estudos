@@ -1,0 +1,29 @@
+{
+ "id": "arq-evol",
+ "nome": "Arquitetura evolutiva",
+ "pai": "arq",
+ "ordem": 7,
+ "lugar": "Fica dentro de Arquitetura de sistemas porque trata de como a divisão do sistema muda com o tempo sem perder as qualidades prometidas.",
+ "patente": 6,
+ "motivo": "Sem verificação automática, cada mudança, sua ou da IA, pode furar uma fronteira sem ninguém notar, até a divisão existir só no desenho.",
+ "padrao": true,
+ "frase": "Arquitetura evolutiva é mudar a estrutura de um sistema em passos pequenos, com testes automáticos que avisam quando uma qualidade piora.",
+ "explicacao": [
+  "Não se acerta tudo no começo, porque a necessidade muda com o uso. O objetivo é que errar custe pouco: passos pequenos que podem ser desfeitos.",
+  "Cada qualidade importante vira uma função de aptidão: uma verificação objetiva de que ela ainda vale. Por exemplo, um teste que reprova quando pedidos importa o interior de cobrança, ou um limite de tempo no teste de carga. Na integração contínua, ela barra o erro antes de juntar o código. Ela só protege o que mede.",
+  "Também se adia a decisão até o último momento responsável, quando esperar mais começa a fechar opções. Isso pede isolar o ponto atrás de uma interface e dizer qual sinal obriga a decidir."
+ ],
+ "exemplo": "Uma loja não sabe se precisa de um broker de mensagens. Ela envia os avisos por uma interface própria, apoiada numa tabela do banco, e decide trocar quando o atraso passar de 1 minuto.",
+ "erros": [
+  "Escrever a regra num documento, sem teste que avise quando ela deixa de valer.",
+  "Criar interface para tudo por medo de mudar."
+ ],
+ "desafio": {
+  "pergunta": "Um agente de IA faz o módulo de pedidos da loja ler direto as tabelas de cobrança, e os testes passam. O que faltava?",
+  "resposta": "Uma função de aptidão que reprova o acesso às tabelas de outro módulo, por teste ou por permissão no banco."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

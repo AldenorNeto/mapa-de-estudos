@@ -1,0 +1,53 @@
+{
+ "id": "arq-antic",
+ "nome": "Camada anticorrupção",
+ "pai": "arq-front",
+ "ordem": 4,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque é a fronteira usada quando o outro lado tem um modelo diferente e você não o controla.",
+ "patente": 5,
+ "motivo": "Só vale onde há um sistema de fora com outro vocabulário; ali evita que códigos e exceções dele se espalhem pelo seu.",
+ "padrao": true,
+ "frase": "Camada anticorrupção é um tradutor entre o seu sistema e outro, para que os nomes, códigos e esquisitices do outro não entrem no seu modelo.",
+ "explicacao": [
+  "Sem ela, o campo estranho do sistema antigo aparece em telas, regras e tabelas. Com ela, só o tradutor conhece o outro lado, e o resto fala a língua do seu negócio.",
+  "Traduzir não é só renomear. A camada converte formatos, junta chamadas e decide o que fazer com o que não entende. Um código desconhecido deve virar erro visível, nunca um valor padrão que parece certo.",
+  "Ela custa: mais uma peça para manter e mais tempo em cada chamada. Se os dois lados já significam a mesma coisa, é desperdício. Também não é lugar de regra de negócio, só de tradução. Numa migração, decida desde o começo quando ela será removida."
+ ],
+ "exemplo": "Uma escola faz um sistema novo de matrícula que consulta o antigo. O antigo responde SIT=7. O tradutor entrega matrícula ativa, e nenhum outro código conhece o número 7.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada lado vê",
+   "colunas": [
+    [
+     "Sistema antigo",
+     [
+      "SIT=7",
+      "DT_NASC como texto",
+      "aluno repetido por turma"
+     ]
+    ],
+    [
+     "Depois do tradutor",
+     [
+      "matrícula ativa",
+      "data de nascimento",
+      "um aluno com várias turmas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Repassar o objeto antigo só com outro nome.",
+  "Transformar código desconhecido em ativo para não quebrar a tela."
+ ],
+ "desafio": {
+  "pergunta": "O sistema antigo da escola passa a responder SIT=9, que ninguém conhece. O que o tradutor faz?",
+  "resposta": "Recusa com um erro claro, registra o valor e avisa o time. Adivinhar poderia liberar um aluno sem matrícula."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "arq-noves",
+ "nome": "Noves de disponibilidade",
+ "pai": "arq-disp",
+ "ordem": 2,
+ "lugar": "Fica dentro de Disponibilidade porque é a unidade em que a meta é dita e a conta que junta as peças.",
+ "patente": 5,
+ "motivo": "É uma conta rápida que derruba promessas impossíveis, mas sozinha não mantém nada no ar.",
+ "padrao": true,
+ "frase": "Os noves de disponibilidade são a porcentagem do tempo no ar, como 99,9 por cento, traduzida em minutos que se pode ficar fora.",
+ "explicacao": [
+  "Em 30 dias há 43.200 minutos. 99 por cento deixa 432 minutos fora; 99,9 deixa 43; 99,99 deixa 4; e 99,999 deixa uns 26 segundos. Cada nove divide a parada por dez, e esperar uma pessoa acordar já não cabe nos últimos.",
+  "Peças em série, todas necessárias, multiplicam: três de 99,9 dão cerca de 99,7. O todo fica pior que a pior peça. Em paralelo, basta uma: multiplicam-se as falhas, e duas de 99 por cento dão 99,99.",
+  "Essa segunda conta supõe falhas independentes e troca perfeita entre as cópias. Com energia, código ou configuração em comum, o número real é bem menor. Diga também como mede: por minutos fora ou por pedidos que falharam."
+ ],
+ "exemplo": "Marcar consulta passa por login, agenda e pagamento, cada um com 99,9 por cento. A conta 0,999 × 0,999 × 0,999 dá 0,997, ou 99,7 por cento: cerca de 130 minutos fora por mês, e não 43.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Minutos fora em 30 dias",
+   "unidade": " min",
+   "max": 432,
+   "itens": [
+    [
+     "Uma peça de 99,9%",
+     43
+    ],
+    [
+     "Três em série de 99,9%",
+     130
+    ],
+    [
+     "Uma peça de 99%",
+     432
+    ],
+    [
+     "Duas de 99% em paralelo",
+     4
+    ]
+   ],
+   "nota": "Arredondado, sobre 43.200 minutos. O paralelo supõe falhas independentes."
+  }
+ ],
+ "erros": [
+  "Prometer mais do que a multiplicação das dependências obrigatórias permite.",
+  "Somar noves de cópias que caem pelo mesmo motivo."
+ ],
+ "desafio": {
+  "pergunta": "A clínica quer prometer 99,9 por cento na marcação. Basta melhorar o pagamento para 99,99?",
+  "resposta": "Não. Login e agenda em série já dão cerca de 99,8, abaixo da meta, seja qual for o pagamento. É preciso melhorar os dois, pois tirar o pagamento ainda deixa 99,8."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

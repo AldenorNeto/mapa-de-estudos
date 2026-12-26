@@ -8,11 +8,23 @@
  "motivo": "Define onde vai o esforço de engenharia, e achar o gargalo errado custa semanas.",
  "padrao": true,
  "frase": "Achar, medindo, a parte do sistema que limita o desempenho do todo.",
+ "problema": "Um app de entregas leva 6 segundos para mostrar um restaurante. O time gasta uma semana nas fotos, e o total cai só 0,3 segundo.",
+ "exemplo": {
+  "cena": "O time do app para de adivinhar e mede a tela do restaurante, que leva 6 segundos. Os números são inventados.",
+  "passos": [
+   "A medição por etapa mostra 5 segundos numa consulta repetida para cada item do cardápio e 1 segundo no resto.",
+   "A conta do teto diz que, mesmo zerando a consulta, a tela não baixa de 1 segundo.",
+   "Uma consulta única leva 1 segundo, e a tela cai para 2.",
+   "No pico chegam 20 aberturas por segundo. Antes havia 120 em andamento; agora são 40.",
+   "Para o lançamento, o time mede quanto um servidor aguenta e calcula quantos ligar."
+  ]
+ },
  "explicacao": [
-  "Um pedido que passa por três etapas de 20, 300 e 40 milissegundos leva cerca de 360 no total. A etapa de 300 manda no tempo. Deixar a de 20 mais rápida quase não muda nada.",
-  "O gargalo se acha medindo, não adivinhando. Meça o tempo de cada etapa com uma carga parecida com o uso real. Depois veja onde a fila cresce, porque é ali que o trabalho se acumula. O que parece lento costuma não ser o problema."
+  "Gargalo é a parte que limita o todo. Acelerar outra quase não muda o resultado. Ele se acha medindo cada etapa com carga parecida com a real, inclusive o tempo de espera em fila, que um teste com um só usuário não mostra. Um sinal é a peça ocupada quase o tempo todo, com fila na frente.",
+  "Antes de mexer, calcule o teto: o ganho máximo é o tempo daquela parte. Depois, mude uma coisa e meça de novo, porque resolvido um gargalo aparece o próximo.",
+  "Tempo e volume andam juntos. Quanto mais cada pedido demora, mais pedidos ficam abertos ao mesmo tempo, ocupando conexões e memória. Por isso uma consulta lenta pode esgotar um recurso que parece não ter relação com ela.",
+  "Com o limite de cada parte medido, dá para olhar à frente: quanto chega no pico, quantas máquinas isso pede e qual peça estoura primeiro."
  ],
- "exemplo": "Um app de delivery leva 6 segundos para mostrar um restaurante. O time culpa as fotos e passa uma semana nelas. A medição mostra que 5 segundos vão numa consulta ao banco, repetida a cada item da lista. Juntar tudo numa consulta só faz o total cair de 6 para 2 segundos. A semana das fotos rendeu 0,3 segundo. Números inventados para o exemplo.",
  "figuras": [
   {
    "tipo": "barras",
@@ -30,8 +42,49 @@
     ]
    ],
    "nota": "Números inventados para o exemplo."
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Da medição ao plano",
+   "passos": [
+    [
+     "passo",
+     "Medir cada etapa",
+     "com carga parecida com a real"
+    ],
+    [
+     "passo",
+     "Calcular o teto",
+     "quanto se ganha no máximo"
+    ],
+    [
+     "passo",
+     "Corrigir uma coisa",
+     "o trecho que manda no tempo"
+    ],
+    [
+     "fim",
+     "Prever o pico",
+     "com o limite já medido"
+    ]
+   ],
+   "volta": "Depois de corrigir, medir de novo: o gargalo muda de lugar."
   }
  ],
+ "partes": {
+  "arq-littl": "liga tempo e chegada ao que fica aberto: explica as 120 aberturas presas antes da correção",
+  "arq-amd": "dá o teto ao dividir o trabalho: o trecho que não se divide limita o ganho",
+  "arq-capac": "transforma os limites medidos em número de máquinas para o pico, com folga"
+ },
+ "erros": [
+  "Otimizar o que parece lento sem medir.",
+  "Medir só com um usuário e não ver a fila que se forma no pico."
+ ],
+ "comecar": "Escolha a operação que mais incomoda, registre o tempo de cada etapa num pedido real e ordene da maior para a menor. Só então discuta a solução.",
+ "desafio": {
+  "pergunta": "No lançamento, a tela volta a demorar e a medição mostra pedidos esperando o banco. O time quer dobrar os servidores do app. Ajuda?",
+  "resposta": "Pouco, porque a espera continua no banco, e mais servidores podem pedir mais conexões a ele. Trato o banco primeiro e meço de novo."
+ },
  "origem": {
   "tipo": "criado",
   "issues": []

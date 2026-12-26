@@ -1,0 +1,56 @@
+{
+ "id": "arq-amd",
+ "nome": "Lei de Amdahl",
+ "pai": "arq-gargalo",
+ "ordem": 2,
+ "lugar": "Fica dentro de Análise de gargalos porque mostra que, ao paralelizar, a parte que não se divide vira o gargalo.",
+ "patente": 5,
+ "motivo": "Evita pagar por muitas máquinas quando o ganho possível é pequeno, mas só pesa onde há trabalho a paralelizar.",
+ "padrao": true,
+ "frase": "A lei de Amdahl diz que a parte de um trabalho que precisa ser feita em série limita o ganho de dividir o resto entre vários.",
+ "explicacao": [
+  "Se uma fração p do tempo pode ser dividida entre n, o ganho é 1 / ((1 - p) + p / n). Quando n cresce muito, sobra 1 - p, e o ganho nunca passa de 1 / (1 - p).",
+  "Por isso dobrar máquinas rende cada vez menos. Depois de certo ponto, vale mais encurtar o trecho em série, como a etapa que junta os resultados ou a trava que todos esperam.",
+  "A conta é otimista, pois ignora o custo de coordenar e copiar dados. E supõe um trabalho de tamanho fixo: se o volume cresce junto com as máquinas e a parte em série não, o resultado é melhor."
+ ],
+ "exemplo": "Um fechamento noturno leva 100 min: 80 min se dividem por loja e 20 min somam tudo em série. Com 4 máquinas são 20 + 20 = 40 min. Com 16 são 5 + 20 = 25.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Fechamento conforme o número de máquinas",
+   "unidade": " min",
+   "max": 100,
+   "itens": [
+    [
+     "1 máquina",
+     100
+    ],
+    [
+     "4 máquinas",
+     40
+    ],
+    [
+     "16 máquinas",
+     25
+    ],
+    [
+     "Infinitas",
+     20
+    ]
+   ],
+   "nota": "Conta: 20 em série mais 80 dividido pelas máquinas. Números inventados."
+  }
+ ],
+ "erros": [
+  "Esperar que 16 máquinas façam tudo 16 vezes mais rápido.",
+  "Usar a fórmula sem medir a parte em série."
+ ],
+ "desafio": {
+  "pergunta": "No fechamento com 16 máquinas, você pode ir a 64 ou cortar a soma em série de 20 para 10 min. Qual?",
+  "resposta": "Cortar a soma: 10 + 80/16 = 15 min. Com 64 máquinas seriam 20 + 80/64 = 21,25 min, pagando quatro vezes mais máquinas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

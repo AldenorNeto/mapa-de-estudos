@@ -1,0 +1,92 @@
+{
+ "id": "arq-hex",
+ "nome": "Arquitetura hexagonal",
+ "pai": "arq-front",
+ "ordem": 3,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque traça, dentro de um componente, a fronteira entre a regra de negócio e a tecnologia.",
+ "patente": 5,
+ "motivo": "Serve para testar a regra sem subir banco nem rede, mas em um cadastro simples as camadas extras só atrapalham.",
+ "padrao": true,
+ "frase": "Arquitetura hexagonal põe a regra de negócio no centro, que fala com o mundo de fora só por portas, ligadas a tecnologias por adaptadores.",
+ "explicacao": [
+  "Porta é uma interface que o centro define, na língua do negócio, como buscar pagamentos ou bloquear acesso. Adaptador é o código que cumpre ou usa essa porta com uma tecnologia: uma rota HTTP, um banco, um fornecedor.",
+  "O ponto é a direção: o adaptador conhece a porta, e o centro não conhece o adaptador. Por isso dá para trocar o banco real por um de mentira, em memória, e testar a regra em milissegundos. O nome hexagonal é só o desenho: não há seis de nada.",
+  "O limite: se o sistema quase só copia a tela para a tabela, há pouca regra para proteger. E uma porta que imita a tabela não protege nada."
+ ],
+ "exemplo": "Na academia, a regra é bloquear a catraca após 10 dias de atraso. O teste liga um adaptador em memória com um aluno atrasado há 11 dias e confere o bloqueio, sem banco nem catraca.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A regra da catraca e seus adaptadores",
+   "nos": [
+    [
+     "rota",
+     "passo",
+     "Rota HTTP",
+     "Adaptador que recebe a passagem do aluno e chama o centro."
+    ],
+    [
+     "regra",
+     "fim",
+     "Regra de acesso",
+     "O centro: decide se há atraso de mais de 10 dias."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco real",
+     "Adaptador de produção para a porta de pagamentos."
+    ],
+    [
+     "falso",
+     "dado",
+     "Banco em memória",
+     "Adaptador usado no teste, com dados escolhidos."
+    ]
+   ],
+   "fileiras": [
+    [
+     "rota"
+    ],
+    [
+     "regra"
+    ],
+    [
+     "banco",
+     "falso"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "rota",
+     "regra",
+     "O aluno quer entrar."
+    ],
+    [
+     "banco",
+     "regra",
+     "Em produção, responde quantos dias de atraso há.",
+     "dado"
+    ],
+    [
+     "falso",
+     "regra",
+     "No teste, responde 11 dias pela mesma porta.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Deixar um tipo da biblioteca do banco aparecer na porta.",
+  "Testar só com o adaptador falso e nunca o real."
+ ],
+ "desafio": {
+  "pergunta": "A academia troca o fornecedor da catraca. O que muda?",
+  "resposta": "Só os adaptadores que falam com a catraca, o que recebe a passagem e o que bloqueia. A regra dos 10 dias e os testes dela ficam iguais."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

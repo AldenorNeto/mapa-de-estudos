@@ -1,0 +1,58 @@
+{
+ "id": "arq-capac",
+ "nome": "Planejamento de capacidade",
+ "pai": "arq-gargalo",
+ "ordem": 3,
+ "lugar": "Fica dentro de Análise de gargalos porque usa o limite medido de cada parte para prever quando ela vai virar gargalo.",
+ "patente": 7,
+ "motivo": "O pico tem data e não espera: comprar máquina, pedir cota ou dividir o banco precisa começar bem antes dele.",
+ "padrao": true,
+ "frase": "Planejar capacidade é estimar quanta carga vai chegar e quanto de máquina ela pede, com folga, antes que chegue.",
+ "explicacao": [
+  "A conta de guardanapo tem quatro passos: volume no período, média por segundo, pico sobre a média e capacidade medida de uma máquina. Ela erra, mas mostra a ordem de grandeza: são 2 servidores ou 200?",
+  "Não se planeja usar 100 por cento. Perto do limite a fila cresce depressa, então deixa-se folga. E deve sobrar o bastante para perder uma máquina no pico, já ligada: criar outra na hora pode falhar ou demorar.",
+  "Depois confira o resto do caminho, como banco e serviços de terceiros, porque o menor limite manda. E refaça a conta com o crescimento esperado. Um teste de carga troca as suposições por números."
+ ],
+ "exemplo": "Um portal de matrícula espera 360.000 pedidos na primeira hora: 100 por segundo em média e pico de 3 vezes, 300. Cada servidor faz 80 por segundo, mas planeja-se 70 por cento, 56. São 6 para o pico e mais 1 de reserva.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A conta do portal",
+   "passos": [
+    [
+     "dado",
+     "Média",
+     "360.000 em 3.600 s: 100 por segundo"
+    ],
+    [
+     "passo",
+     "Pico",
+     "3 vezes a média: 300 por segundo"
+    ],
+    [
+     "passo",
+     "Por servidor",
+     "70% de 80: 56 por segundo"
+    ],
+    [
+     "fim",
+     "7 servidores",
+     "6 dão 336, mais 1 de reserva"
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Dimensionar pela média do dia e descobrir o pico em produção.",
+  "Somar servidores sem conferir se o banco aguenta as consultas deles."
+ ],
+ "desafio": {
+  "pergunta": "O portal espera 20 por cento a mais no ano que vem. Quantos servidores, mantendo a folga e a reserva?",
+  "resposta": "O pico vai a 360 por segundo. Dividido por 56 dá 6,4, ou seja, 7, mais 1 de reserva: 8. Antes, confiro se o banco aguenta os 360."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

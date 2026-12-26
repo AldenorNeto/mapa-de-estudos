@@ -1,0 +1,69 @@
+{
+ "id": "arq-coes",
+ "nome": "Acoplamento e coesão",
+ "pai": "arq-front",
+ "ordem": 1,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque é o critério para julgar se um corte ficou no lugar certo.",
+ "patente": 8,
+ "motivo": "Código gerado costuma copiar uma regra em vez de reaproveitar, e a cópia escondida só aparece quando um lado muda e o outro não.",
+ "padrao": true,
+ "frase": "Coesão é o quanto o que está junto muda pelo mesmo motivo; acoplamento é o quanto uma parte precisa mudar quando outra muda.",
+ "explicacao": [
+  "O alvo é coesão alta e acoplamento baixo: o que muda junto fica junto. A dependência que aparece no código, como uma chamada ou um import, é a fácil de ver.",
+  "A difícil não deixa rastro no código. Dois módulos leem a mesma tabela, e renomear uma coluna quebra o outro. Os dois sabem que o código 3 significa cancelado. Um só funciona se o outro rodar antes. A mesma regra foi escrita duas vezes.",
+  "Para achar, veja no histórico do repositório quais arquivos mudam no mesmo commit. É só pista: reformatar mistura tudo. A saída é dar um dono à regra ou ao dado e deixar os outros pedirem a ele."
+ ],
+ "exemplo": "Uma loja calcula o frete grátis no carrinho e, em outro arquivo, no e-mail. O limite sobe de 200 para 250 reais só no carrinho, e o e-mail promete o que a compra não dá.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O corte está certo?",
+   "linhas": [
+    "Mudam juntos",
+    "Mudam por motivos diferentes"
+   ],
+   "colunas": [
+    "Mesmo módulo",
+    "Módulos separados"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Coeso",
+      "um lugar para mudar"
+     ],
+     [
+      "erro",
+      "Acoplamento",
+      "mudar um exige mudar o outro"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Pouca coesão",
+      "um motivo mexe no que não devia"
+     ],
+     [
+      "certo",
+      "Independentes",
+      "cada um muda sozinho"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Juntar dois trechos só porque se parecem.",
+  "Achar que separar em dois serviços desacopla o que muda junto."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o carrinho passa a chamar o serviço de e-mail só para ler o limite do frete. Resolveu?",
+  "resposta": "Acabou a cópia, mas o dono ficou errado: a compra agora depende do e-mail. A regra deve morar no módulo de frete, e carrinho e e-mail perguntam a ele."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
