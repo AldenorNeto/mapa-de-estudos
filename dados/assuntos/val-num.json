@@ -1,0 +1,29 @@
+{
+ "id": "val-num",
+ "nome": "Números e arredondamento",
+ "pai": "val",
+ "ordem": 2,
+ "lugar": "É o valor em que o erro vira dinheiro: centavos e identificadores grandes mudam sem avisar.",
+ "patente": 7,
+ "motivo": "Diferença de um centavo ou um identificador trocado passa no teste com números redondos e só aparece no caixa ou no cadastro.",
+ "frase": "Números no computador têm limite de precisão, e a ordem em que se arredonda muda o resultado final.",
+ "explicacao": [
+  "O ponto flutuante, formato comum para números quebrados, guarda muitos decimais só por aproximação. Em JavaScript, 0,1 mais 0,2 dá 0,30000000000000004. Para dinheiro, use tipo decimal ou conte em centavos inteiros.",
+  "Mesmo com decimal, dividir sobra resto. Onde arredondar e quem fica com a sobra é regra de negócio: pergunte, escreva e teste. Somar valores já arredondados pode diferir de arredondar a soma.",
+  "Inteiros também têm teto. Em JavaScript, o maior inteiro seguro é 9007199254740991, o Number.MAX_SAFE_INTEGER. Acima disso, identificadores vizinhos podem virar o mesmo número, então trafegue como texto."
+ ],
+ "exemplo": "Uma ótica parcela R$ 100,00 em três vezes. O código gerado cobra três parcelas de R$ 33,33, total de R$ 99,99. A correção é calcular em centavos: 3333, 3333 e 3334, que somam 10000.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Comparar dois resultados em ponto flutuante com igualdade exata.",
+  "Arredondar a cada passo do cálculo sem que alguém tenha decidido isso."
+ ],
+ "desafio": {
+  "pergunta": "A ótica agora parcela R$ 200,00 em três vezes, e a sobra vai para a primeira parcela. Quais são os valores em centavos e como conferir?",
+  "resposta": "6668, 6666 e 6666. Cada parcela inteira é 6666, o que soma 19998, e os 2 centavos que sobram vão para a primeira. A conferência é a soma dar 20000."
+ }
+}

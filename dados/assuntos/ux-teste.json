@@ -1,0 +1,51 @@
+{
+ "id": "ux-teste",
+ "nome": "Teste com usuário",
+ "pai": "ux",
+ "ordem": 2,
+ "lugar": "Fica em Usabilidade porque é como se descobre o que o desenho não previu, olhando alguém usar.",
+ "patente": 6,
+ "motivo": "Poucas sessões já mostram tropeços que nem quem fez a tela nem a IA conseguem ver sozinhos.",
+ "frase": "Teste com usuário é dar uma tarefa real a quem vai usar a tela e observar o que a pessoa faz, sem ajudar.",
+ "explicacao": [
+  "Peça uma tarefa, não uma visita guiada, e fique calado. Anote onde a pessoa para, erra ou desiste. Perguntar se gostou mede opinião; o que interessa é o que ela conseguiu fazer.",
+  "Evite perguntas sobre o futuro, como se usaria um botão. Faça rodadas pequenas, conserte e repita.",
+  "Nielsen estimou em 2000 que cinco pessoas acham cerca de 85% dos problemas, se cada uma revela 31% em média. É um modelo: grupos diferentes precisam ser testados à parte, e ele não serve para medir tempos ou taxas."
+ ],
+ "exemplo": "Num cartório, o pedido é: tire uma senha para reconhecer firma. Três pessoas tocam em Atendimento geral e não acham a opção. A equipe troca o rótulo e testa de novo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Explicar onde clicar assim que a pessoa hesita.",
+  "Testar só com colegas que ajudaram a fazer a tela."
+ ],
+ "desafio": {
+  "pergunta": "No cartório, cinco funcionários tiram a senha sem erro. A tela pode ir para o totem usado pelo público?",
+  "resposta": "Ainda não. Funcionários conhecem os nomes dos serviços e não representam quem chega pela primeira vez. Faça uma rodada com pessoas do público, no totem, sem ajuda."
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Problemas achados, segundo o modelo, por número de pessoas",
+   "unidade": "%",
+   "itens": [
+    [
+     "1 pessoa",
+     31
+    ],
+    [
+     "3 pessoas",
+     67
+    ],
+    [
+     "5 pessoas",
+     84
+    ]
+   ],
+   "nota": "Conta: 1 menos 0,69 elevado ao número de pessoas. Com cinco dá 84%; a fonte fala em cerca de 85%."
+  }
+ ]
+}

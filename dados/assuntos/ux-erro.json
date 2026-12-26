@@ -1,0 +1,29 @@
+{
+ "id": "ux-erro",
+ "nome": "Mensagem de erro",
+ "pai": "ux",
+ "ordem": 1,
+ "lugar": "Fica em Usabilidade porque é o momento em que a pessoa mais depende da tela para saber o que fazer.",
+ "patente": 6,
+ "motivo": "Uma mensagem vaga vira chamado ao suporte ou registro repetido, e melhorá-la custa pouco.",
+ "frase": "Mensagem de erro é o texto que diz o que houve, o que foi salvo e o que a pessoa pode fazer agora.",
+ "explicacao": [
+  "A pessoa quer continuar o trabalho. Diga o que falhou em palavras dela, o que ficou guardado e o próximo passo. Deixe o que ela digitou na tela e não a culpe.",
+  "Para o suporte, mostre um código que leve ao registro no servidor, onde ficam os detalhes técnicos. Trilha de execução, comando do banco e versão de programa na tela ajudam quem ataca.",
+  "Não prometa o que o sistema não sabe. Se a resposta se perdeu, escreva que não foi possível confirmar e diga onde conferir."
+ ],
+ "exemplo": "Na secretaria de uma academia, a matrícula mostra: Erro 500, operação inválida. Melhor: Não conseguimos confirmar a matrícula. Os dados continuam na tela. Procure o aluno na lista antes de salvar de novo. Código MT-4821.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar o mesmo aviso, algo deu errado, para causas que pedem ações diferentes.",
+  "Mostrar a exceção inteira na tela porque facilita o suporte."
+ ],
+ "desafio": {
+  "pergunta": "Na academia, o servidor recusa a matrícula porque o CPF já está cadastrado. A mensagem de falha de confirmação serve?",
+  "resposta": "Não. Aqui o sistema sabe o que houve e nada novo foi salvo. Diga que já há cadastro com esse CPF, ofereça abrir a ficha existente, se a pessoa tiver permissão, e mantenha os dados digitados."
+ }
+}

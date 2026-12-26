@@ -1,0 +1,61 @@
+{
+ "id": "w-reatm",
+ "nome": "Como um framework atualiza a tela",
+ "pai": "w-front",
+ "ordem": 8,
+ "lugar": "Fica em Frontend porque trata do que os frameworks de tela têm em comum e do ponto em que se separam.",
+ "patente": 6,
+ "motivo": "Quem leva a intuição de um framework para outro aceita código gerado que atualiza demais ou deixa de atualizar.",
+ "frase": "React, Vue e Angular calculam a tela a partir dos dados, mas descobrem de jeitos diferentes o que precisa ser refeito.",
+ "explicacao": [
+  "O que se transfere: mude o dado, não a tela. O que engana é o gatilho. No React, a mudança de estado chama de novo o componente e, por padrão, os de dentro.",
+  "Vue e os sinais do Angular rastreiam leitura: anotam que dado cada cálculo leu e refazem os que dependem dele. Leitura feita depois de um await, a pausa de uma espera, não é anotada.",
+  "Efeito é código que age fora da tela. Para prevê-lo, veja o que ele observa: no React, a lista que você escreve; em watchEffect (Vue) e effect (Angular), o que leu."
+ ],
+ "exemplo": "Num painel de hotel, um efeito espera a permissão e depois lê a unidade escolhida para buscar os quartos. No Vue, com watchEffect, trocar a unidade não refaz a busca. Ler a unidade antes do await resolve.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Alterar uma lista do estado no React com push e esperar a tela mudar.",
+  "Separar um número de um objeto reactive no Vue e esperar que ele continue ligado."
+ ],
+ "desafio": {
+  "pergunta": "O painel do hotel vai para React, e a IA põe no efeito a lista de dependências vazia. O que acontece ao trocar a unidade?",
+  "resposta": "Os quartos não são buscados de novo: o efeito só roda na montagem. Ponha a unidade na lista, que é o que define o gatilho no React."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que faz o efeito rodar de novo",
+   "colunas": [
+    [
+     "React",
+     [
+      "dependência da lista mudou",
+      "você declara o que observa",
+      "objeto novo conta como mudança"
+     ]
+    ],
+    [
+     "Vue (watchEffect)",
+     [
+      "dado lido mudou",
+      "o framework anota a leitura",
+      "só antes do primeiro await"
+     ]
+    ],
+    [
+     "Angular (effect)",
+     [
+      "sinal lido mudou",
+      "o framework anota a leitura",
+      "só antes do primeiro await"
+     ]
+    ]
+   ]
+  }
+ ]
+}

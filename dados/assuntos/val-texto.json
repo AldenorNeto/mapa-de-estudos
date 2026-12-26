@@ -1,0 +1,58 @@
+{
+ "id": "val-texto",
+ "nome": "Texto e codificação",
+ "pai": "val",
+ "ordem": 3,
+ "lugar": "É o valor que parece igual na tela e não é igual para o programa, ou perde pedaço no caminho.",
+ "patente": 6,
+ "motivo": "Acento trocado e zero sumido estragam buscas e cadastros, mas costumam ser visíveis e têm conserto conhecido.",
+ "frase": "Texto é gravado como bytes, e quem lê precisa usar a mesma regra de quem escreveu para ver as mesmas letras.",
+ "explicacao": [
+  "A regra entre letras e bytes é a codificação, quase sempre UTF-8. Ler um arquivo UTF-8 como Latin-1, outra regra, troca João por JoÃ£o. Informe a codificação ao importar e exportar.",
+  "A mesma letra pode ter duas formas: um caractere pronto ou a letra seguida do acento. Na tela são iguais, na comparação não. Normalizar, por exemplo na forma NFC, deixa as duas iguais.",
+  "Código não é número. CEP, matrícula e código de barras são texto, mesmo só com algarismos. Confira também o separador decimal: 1.250 pode ser lido como mil e duzentos e cinquenta ou como um vírgula vinte e cinco."
+ ],
+ "exemplo": "Uma biblioteca abre a lista de leitores numa planilha. O cartão 00427 vira 427, e a volta para o sistema não acha o leitor. Importar a coluna como texto mantém os zeros.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Consertar acento trocando letra por letra em vez de ler com a codificação certa.",
+  "Achar que formatar a célula depois devolve o zero que já foi perdido."
+ ],
+ "desafio": {
+  "pergunta": "A biblioteca já salvou a planilha com 427 no lugar de 00427. Alguns cartões antigos têm quatro algarismos e os novos, cinco. O que fazer?",
+  "resposta": "Voltar ao arquivo original e importar a coluna como texto. Completar com zeros até cinco inventaria códigos para os cartões de quatro. Sem o original, confira os casos no sistema antes de gravar."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Do sintoma à causa",
+   "colunas": [
+    [
+     "JoÃ£o no lugar de João",
+     [
+      "codificação errada na leitura",
+      "ler como UTF-8"
+     ]
+    ],
+    [
+     "427 no lugar de 00427",
+     [
+      "código tratado como número",
+      "importar como texto"
+     ]
+    ],
+    [
+     "Iguais que não casam",
+     [
+      "duas formas da mesma letra",
+      "normalizar antes de comparar"
+     ]
+    ]
+   ]
+  }
+ ]
+}

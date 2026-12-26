@@ -1,0 +1,63 @@
+{
+ "id": "i-httpb",
+ "nome": "HTTP",
+ "pai": "redes",
+ "ordem": 9,
+ "lugar": "Fica em Redes porque é o protocolo de pedido e resposta que a maioria das telas usa para falar com o servidor.",
+ "patente": 6,
+ "motivo": "Ler o pedido e o status poupa horas de palpite sobre de quem é o erro, e evita repetir o que não deve.",
+ "frase": "HTTP é o protocolo em que um cliente manda um pedido e o servidor devolve uma resposta com um código de status.",
+ "explicacao": [
+  "O pedido leva método, endereço, cabeçalhos (informações sobre a mensagem) e às vezes um corpo. GET só lê. PUT e DELETE são idempotentes: repetir pretende o mesmo efeito de uma vez. POST não promete isso.",
+  "O status diz o rumo: 2xx deu certo, 3xx redireciona, 4xx aponta problema no pedido e 5xx falha do lado do servidor. 401 pede autenticação; 403 recusa. 502 e 504 vêm de um intermediário, e o pedido pode ter sido processado.",
+  "O cabeçalho Cache-Control manda na cópia guardada: no-store não guarda, no-cache confere antes de reusar, max-age diz por quanto tempo vale."
+ ],
+ "exemplo": "Na recepção de uma clínica, marcar consulta gira e falha. A aba de rede do navegador mostra o POST com 504: antes de clicar de novo, é preciso olhar a agenda, porque a consulta pode já existir.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tratar 200 como sucesso sem olhar o corpo, que pode trazer uma mensagem de falha.",
+  "Mandar repetir automaticamente um POST que pode criar outro registro."
+ ],
+ "desafio": {
+  "pergunta": "O mesmo botão passa a devolver 422, e a recepcionista vem tentando várias vezes. Onde olhar?",
+  "resposta": "No conteúdo enviado e na resposta: 422 diz que o servidor entendeu o formato, mas não conseguiu processar o que veio. Repetir igual não muda nada. Se o digitado está certo, veja a tela ou a validação."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Na aba de rede: de quem é o erro?",
+   "passos": [
+    [
+     "decisao",
+     "O pedido saiu?",
+     "se não, olhe a tela e o console"
+    ],
+    [
+     "decisao",
+     "Houve resposta?",
+     "se não, rede ou servidor fora"
+    ],
+    [
+     "decisao",
+     "É 4xx?",
+     "se sim, olhe o que foi enviado"
+    ],
+    [
+     "decisao",
+     "É 5xx?",
+     "se sim, olhe o servidor e o intermediário"
+    ],
+    [
+     "fim",
+     "2xx e errado",
+     "corpo, cache ou tela"
+    ]
+   ],
+   "nota": "O status é um indício: um servidor com defeito também pode responder com o código errado."
+  }
+ ]
+}

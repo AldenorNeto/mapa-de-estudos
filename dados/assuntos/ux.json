@@ -1,0 +1,70 @@
+{
+ "id": "ux",
+ "nome": "Usabilidade",
+ "pai": "w-front",
+ "ordem": 9,
+ "lugar": "Fica em Frontend porque é na tela que a pessoa descobre o que pode fazer, o que aconteceu e como voltar atrás.",
+ "patente": 7,
+ "motivo": "Tela gerada em minutos parece pronta, e só quem observa o uso real sabe se o trabalho sai certo.",
+ "frase": "Usabilidade é quanto a pessoa certa consegue fazer a tarefa, no lugar dela, sem errar e sem precisar lembrar de tudo.",
+ "explicacao": [
+  "Nada no primeiro desenho estava quebrado: o defeito estava entre a tela e a situação de quem usa. Por isso a primeira pergunta é quem usa, onde e com que pressa, antes de cor e disposição.",
+  "Três ideias resolvem os tropeços de Bia. Reconhecer em vez de lembrar: mostrar opções. Estado visível: dizer se está enviando, salvo ou falhou. Saída: permitir desfazer, em vez de só perguntar se tem certeza.",
+  "A confirmação repetida vira reflexo e deixa de proteger. Guarde-a para o que não tem volta. E como o seu palpite sobre o uso também falha, o desenho só se confirma observando alguém fazer a tarefa."
+ ],
+ "exemplo": {
+  "cena": "Bia recebe mercadorias no depósito de um mercado, de luva, com um aparelho na mão. A tela pede o código do fornecedor e mostra botões pequenos e juntos.",
+  "passos": [
+   "Bia precisa lembrar o código de cada fornecedor, e passa a anotá-los na caixa de papelão.",
+   "Ela toca em Recusar querendo tocar em Aceitar, e não há como desfazer.",
+   "A rede falha, a tela não muda, e Bia toca de novo sem saber se o primeiro toque valeu.",
+   "A nova tela lista os fornecedores do dia, aumenta e afasta os botões, mostra Salvando e Salvo e permite desfazer."
+  ]
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "A IA monta uma tela bonita para conferir mercadoria. No escritório funciona. No depósito, com luva, barulho e caminhão esperando, a pessoa erra o item, não sabe se salvou e volta para o papel.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A tela de Bia, antes e depois",
+   "colunas": [
+    [
+     "Antes",
+     [
+      "lembrar o código",
+      "botões pequenos e juntos",
+      "nada muda ao tocar",
+      "erro sem volta"
+     ]
+    ],
+    [
+     "Depois",
+     [
+      "escolher na lista do dia",
+      "botões grandes e separados",
+      "Salvando e Salvo",
+      "desfazer o último item"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "ux-erro": "diz a Bia o que falhou, o que ficou salvo e o que fazer quando o envio não vai",
+  "ux-teste": "mostra onde a tela nova ainda atrapalha, observando Bia ou colegas receberem a carga"
+ },
+ "erros": [
+  "Aprovar a tela numa reunião, com mouse e rede boa, sem ver o lugar de uso.",
+  "Explicar no treinamento o que a própria tela deveria mostrar.",
+  "Trocar tudo de lugar para quem já sabe o sistema de memória, sem avisar."
+ ],
+ "comecar": "Na próxima tela, vá ver uma pessoa fazer a tarefa hoje, mesmo no papel. Anote o que ela precisa lembrar, o que pode errar e como fica sabendo que deu certo.",
+ "desafio": {
+  "pergunta": "Bia pede que o botão Aceitar abra a pergunta Tem certeza, para não errar. São dezenas de itens por caminhão. O que você propõe?",
+  "resposta": "Em vez da pergunta a cada item, botões separados, resultado visível e um Desfazer. Depois de poucos itens, o sim vira reflexo e atrasa o recebimento. Confirmação fica para fechar a carga, se isso não tiver volta."
+ }
+}

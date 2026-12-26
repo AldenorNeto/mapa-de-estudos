@@ -1,0 +1,77 @@
+{
+ "id": "val",
+ "nome": "Valores que enganam",
+ "pai": "prog",
+ "ordem": 5,
+ "lugar": "Fica em Programação porque é no código que se escolhe o tipo, o fuso e a comparação de cada valor.",
+ "patente": 7,
+ "motivo": "A IA escreve rápido código que passa no teste fácil, e quem responde pelo número precisa saber quais casos pedir.",
+ "frase": "Datas, números e textos parecem simples, mas produzem resultados errados sem mostrar nenhum erro.",
+ "explicacao": [
+  "Os três casos têm a mesma raiz: o valor na tela não é o valor guardado. A hora depende de um fuso, o preço depende de quando se arredonda e o nome depende dos bytes usados para as letras.",
+  "Por isso o teste comum não pega. Ele usa o meio da tarde, o preço redondo e o nome sem acento, justamente onde as duas versões coincidem. O código gerado tende a assumir o que o pedido não disse.",
+  "A saída é decidir a regra antes do código e escrevê-la em palavras: que dia conta para a padaria, como arredondar o desconto e quando dois nomes são o mesmo cliente. Depois, um teste para cada caso feio."
+ ],
+ "exemplo": {
+  "cena": "Uma padaria recebe encomendas pelo site. A IA escreveu o fechamento do dia, testado à tarde, com preços redondos e nomes sem acento.",
+  "passos": [
+   "Uma encomenda de 4 de março às 22h30 entra no dia 5: a hora foi guardada em UTC e agrupada sem voltar ao fuso local, que fica três horas atrás.",
+   "Três pães de R$ 0,95 ganham 10% de desconto. Arredondando meio centavo para cima em cada um dá R$ 2,58; no total, dá R$ 2,57.",
+   "Um arquivo traz João com o til separado da letra. O site grava a letra pronta, e o mesmo cliente vira dois.",
+   "Quem percebe é a pessoa do caixa, ao conferir o papel contra a tela."
+  ]
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "Um código gerado passa nos testes e vai para o uso. Semanas depois o total do dia não bate, falta um centavo e um cliente aparece duas vezes. Nada quebrou e nenhum alerta tocou.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Casos feios para pedir no teste",
+   "colunas": [
+    [
+     "Data",
+     [
+      "perto da meia-noite",
+      "virada de mês e de ano",
+      "início e fim de período"
+     ]
+    ],
+    [
+     "Número",
+     [
+      "meio centavo",
+      "divisão com sobra",
+      "código muito grande"
+     ]
+    ],
+    [
+     "Texto",
+     [
+      "nome com acento",
+      "zero à esquerda",
+      "separador decimal"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "val-data": "decide em que dia a encomenda das 22h30 entra, com fuso, turno e limites do período",
+  "val-num": "decide como o desconto dos pães é arredondado e em que tipo o dinheiro é guardado",
+  "val-texto": "garante que o nome vindo do arquivo seja reconhecido como o mesmo cliente"
+ },
+ "erros": [
+  "Aceitar código gerado só porque o teste com valores comuns passou.",
+  "Deixar a IA escolher a regra de arredondamento ou de dia sem perguntar a quem responde por ela.",
+  "Corrigir o total na mão e deixar a regra errada rodando."
+ ],
+ "comecar": "Na próxima entrega que mexa com data, dinheiro ou nome, peça três testes antes de aceitar: um perto da meia-noite, um com meio centavo e um com acento e zero à esquerda.",
+ "desafio": {
+  "pergunta": "A padaria passa a aceitar encomendas até 2h da manhã, e o dono diz que elas contam no dia anterior. A IA propõe guardar a hora já recuada duas horas. Aceita?",
+  "resposta": "Não. Guarde o instante verdadeiro e aplique o corte das 2h ao calcular o dia do fechamento. Alterar o dado apaga quando a encomenda foi feita e quebra quem usa a hora real, como a ordem de preparo."
+ }
+}

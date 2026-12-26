@@ -161,7 +161,8 @@
   "i-tls": "cifra a conexão e confere que o servidor é mesmo o do cardápio",
   "i-ws": "o que deixa o servidor avisar o celular sem novo pedido",
   "i-ip": "o endereço que leva o pacote até a máquina e separa redes",
-  "i-fw": "o filtro que só deixa passar as conexões permitidas"
+  "i-fw": "o filtro que só deixa passar as conexões permitidas",
+  "i-httpb": "o pedido e a resposta do cardápio, com o status que aponta de quem é o erro"
  },
  "erros": [
   "Culpar o programa pela demora sem medir quanto é rede.",

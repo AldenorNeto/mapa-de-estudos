@@ -79,7 +79,8 @@
   "cod": "cuida do que dá errado quando vários pedidos mexem no mesmo dado, como a lista do álbum",
   "gpgpu": "leva para a placa de vídeo as contas repetidas em grande volume, como o filtro de imagem",
   "w-cache": "evita refazer o que já foi calculado, como as miniaturas guardadas",
-  "escopo": "decide se um objeto é um por app, um por pedido ou um por uso, e com isso quem o divide"
+  "escopo": "decide se um objeto é um por app, um por pedido ou um por uso, e com isso quem o divide",
+  "val": "cuida de datas, números e textos, como a data de uma foto, que podem sair errados sem aviso"
  },
  "erros": [
   "Otimizar antes de medir e gastar dias na parte que quase não pesa.",

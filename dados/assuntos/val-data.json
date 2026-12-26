@@ -1,0 +1,61 @@
+{
+ "id": "val-data",
+ "nome": "Datas, fusos e turnos",
+ "pai": "val",
+ "ordem": 1,
+ "lugar": "É o valor que mais engana dos três: parece um só, mas mistura instante, calendário e regra de trabalho.",
+ "patente": 7,
+ "motivo": "Um fuso ou um limite de turno errado muda o total de cada dia, sem erro na tela, e a conta só diverge na conferência.",
+ "frase": "Trabalhar com datas é separar o instante em que algo aconteceu do dia em que aquilo conta para o negócio.",
+ "explicacao": [
+  "Instante é um ponto no tempo, igual no mundo todo. Guarde em UTC, a referência sem fuso local, e converta antes de agrupar por dia.",
+  "Vencimento é só data de calendário, sem hora. Compromisso futuro pede hora local e nome do fuso, como America/Sao_Paulo, porque a regra pode mudar. O Brasil encerrou o horário de verão em 2019.",
+  "Para um período, inclua o início e exclua o fim. Assim nada conta duas vezes nem cai num vão."
+ ],
+ "exemplo": "Numa transportadora, o turno da noite vai das 22h do dia 4 às 6h do dia 5. A entrega de 0h40 sumiu do relatório do dia 4, que filtrava pela data do calendário. O correto é buscar das 22h do dia 4 até antes das 6h do dia 5.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Somar ou tirar 3 horas à mão em vez de converter pelo nome do fuso.",
+  "Em JavaScript, achar que new Date com 2027-03-05, sem hora, é hora local: vale como UTC e, no Brasil, cai no dia 4."
+ ],
+ "desafio": {
+  "pergunta": "Na transportadora, uma entrega é registrada exatamente às 6h00 do dia 5, quando o turno da manhã começa. Em qual turno ela entra?",
+  "resposta": "No da manhã: o da noite não inclui as 6h. Se os dois incluíssem, a entrega contaria duas vezes. Confirme a regra com quem opera."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Que data é esta?",
+   "colunas": [
+    [
+     "Instante",
+     [
+      "quando aconteceu",
+      "guardar em UTC",
+      "ex.: entrega registrada"
+     ]
+    ],
+    [
+     "Data de calendário",
+     [
+      "só o dia",
+      "sem hora nem fuso",
+      "ex.: vencimento"
+     ]
+    ],
+    [
+     "Dia de trabalho",
+     [
+      "regra do negócio",
+      "pode cruzar a meia-noite",
+      "ex.: turno da noite"
+     ]
+    ]
+   ]
+  }
+ ]
+}
