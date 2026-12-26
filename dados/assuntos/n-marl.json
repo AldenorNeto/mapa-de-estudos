@@ -9,10 +9,10 @@
  "frase": "Algoritmos de RL multiagente são métodos para treinar vários agentes que aprendem ao mesmo tempo, em cooperação, em competição ou nas duas coisas.",
  "explicacao": [
   "Com vários agentes aprendendo, o ambiente parece mudar para cada um, porque os outros também mudam de comportamento. Um agente que estima valor só pelo que vê pode ficar instável. Os métodos tratam essa questão de formas diferentes.",
-  "Uma família usa treino centralizado com execução descentralizada, o CTDE. No treino, o crítico vê o estado global e as ações de todos. Na execução, cada agente age só com a própria observação, e continua independente.",
+  "Uma família usa treino centralizado com execução descentralizada, o CTDE. No treino, um crítico ou uma rede de mistura usa o estado global e, em alguns métodos, as ações de todos. Na execução, cada agente age só com a própria observação, e continua independente.",
   "Os métodos diferem no que centralizam. MADDPG dá um crítico central para cada agente, que vê as ações de todos. MAPPO usa PPO com um crítico central sobre o estado global. QMIX combina valores individuais por uma rede de mistura, de modo que a melhor escolha de cada agente coincide com a melhor ação do grupo."
  ],
- "exemplo": "Três robôs empurram uma caixa pesada até um ponto. No treino, o crítico central vê a posição dos três e a força de cada um. Na execução, cada robô usa só a própria leitura dos sensores. ",
+ "exemplo": "Três robôs empurram uma caixa pesada até um ponto. No treino, o crítico central vê a posição dos três e a da caixa. Na execução, cada robô usa só a própria leitura dos sensores. ",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -25,5 +25,35 @@
  "erros": [
   "Achar que o crítico central fica no robô na execução. Ele é usado só no treino.",
   "Tratar os outros agentes como parte fixa do ambiente. Eles mudam, e isso torna o aprendizado instável."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada método centraliza no treino",
+   "colunas": [
+    [
+     "MADDPG",
+     [
+      "um crítico central por agente",
+      "o crítico vê as ações de todos"
+     ]
+    ],
+    [
+     "MAPPO",
+     [
+      "PPO com crítico central",
+      "o crítico vê o estado global"
+     ]
+    ],
+    [
+     "QMIX",
+     [
+      "uma rede de mistura",
+      "junta os valores de cada agente"
+     ]
+    ]
+   ],
+   "nota": "Na execução, nos três, cada agente age só com a própria observação."
+  }
  ]
 }

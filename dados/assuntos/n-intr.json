@@ -6,12 +6,45 @@
  "lugar": "É uma forma de exploração: o próprio agente se recompensa por descobrir.",
  "patente": 2,
  "motivo": "Dá prêmio por descobrir algo novo quando a recompensa demora. Ainda é mais pesquisa que produto.",
- "frase": "Recompensa interna que empurra o agente a explorar o desconhecido e aprender o que surpreende.",
+ "padrao": true,
+ "frase": "Motivação intrínseca é um prêmio que o próprio agente se dá por explorar o que é novo ou surpreendente, além da recompensa do ambiente.",
  "explicacao": [
-  "A motivação intrínseca dá ao agente um incentivo próprio, que não vem do ambiente. Ela aparece em formas como a curiosidade, que premia explorar o desconhecido, o empowerment, que premia ganhar controle sobre o ambiente, e o erro de predição, que premia o que é surpreendente.",
-  "Esse incentivo ajuda quando a recompensa externa é rara, porque o agente ainda tem um sinal para aprender."
+  "Quando a recompensa externa é rara, o agente tenta ao acaso e quase nunca recebe sinal para aprender. O prêmio interno preenche esse vazio.",
+  "Há três formas comuns. A novidade premia visitar o pouco conhecido. A curiosidade costuma premiar o erro de predição, o que o agente não soube prever. O empowerment premia ganhar controle sobre o que vai acontecer.",
+  "O prêmio deve encolher com o conhecido, senão o agente fica repetindo a mesma descoberta."
  ],
- "exemplo": "Um agente que recebe recompensa só ao chegar ao fim de um labirinto ainda ganha bônus por visitar salas novas, e assim aprende a percorrer o mapa.",
+ "exemplo": "Num labirinto, só a saída dá recompensa. O agente ganha também um bônus por sala, igual a 1 dividido pela raiz do número de visitas. Sala nova vale 1; na quarta visita, 0,5.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Bônus de uma sala conforme as visitas",
+   "unidade": " pontos",
+   "max": 1,
+   "itens": [
+    [
+     "1ª visita",
+     1
+    ],
+    [
+     "4ª visita",
+     0.5
+    ],
+    [
+     "25ª visita",
+     0.2
+    ]
+   ],
+   "nota": "Conta: 1 dividido pela raiz de 1, de 4 e de 25. Regra escolhida para o exemplo."
+  }
+ ],
+ "erros": [
+  "Premiar só o erro de predição onde há ruído: o agente fica olhando o que ninguém consegue prever.",
+  "Dar um bônus tão grande que o agente esquece a tarefa e passa a passear."
+ ],
+ "desafio": {
+  "pergunta": "No labirinto, uma sala tem uma tela com imagens aleatórias, e o bônus agora é por erro de predição. O agente não sai dali. O que mudar?",
+  "resposta": "Trocar o bônus para um que caia com as visitas. A tela nunca fica previsível, mas a contagem de visitas da sala sobe e o bônus encolhe."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

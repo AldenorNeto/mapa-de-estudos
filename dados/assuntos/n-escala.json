@@ -6,12 +6,59 @@
  "lugar": "É o aprendizado por reforço feito com muitas máquinas.",
  "patente": 3,
  "motivo": "Exige estrutura que só grandes laboratórios têm.",
- "frase": "Treinar agentes com milhares de núcleos e muitas GPUs, separando coleta de experiência e otimização.",
+ "padrao": true,
+ "frase": "RL em larga escala é treinar agentes com muitos processadores, separando a coleta de experiência do cálculo que atualiza a rede.",
+ "problema": "Um robô simulado precisa de 2 bilhões de passos para aprender a andar. Num só processador, a mil passos por segundo, a coleta leva 23 dias, e cada erro descoberto recomeça a espera.",
  "explicacao": [
-  "O aprendizado por reforço em larga escala depende de engenharia, mais do que de um algoritmo novo. A ideia é separar os rollout workers, que rodam o ambiente em CPUs, dos otimizadores, que calculam gradientes em GPUs.",
-  "Além da infraestrutura, é preciso manter o treino estável por meses, com técnicas como a surgery, que leva os pesos de uma rede antiga para uma nova arquitetura sem recomeçar; o team spirit, que varia de egoísmo a cooperação; e os ambientes paralelos, com muitos ambientes rodando juntos."
+  "O ganho vem mais de engenharia que de algoritmo novo. Quem coleta, os rollout workers, roda o ambiente em CPUs. Quem aprende, os otimizadores, calcula gradientes em GPUs.",
+  "Os dois lados precisam andar juntos, pois o mais lento dita o tempo. Acrescentar núcleos depois que a GPU satura só enche a fila.",
+  "Treinos longos, de meses, trazem outro cuidado: mudar o agente sem perder o aprendido. A técnica chamada surgery leva os pesos da rede antiga para uma arquitetura nova. Em jogos de equipe, o team spirit ainda ajusta aos poucos a cooperação."
  ],
- "exemplo": "Mil núcleos de CPU geram experiência ao mesmo tempo, enquanto um grupo de GPUs usa essas transições para atualizar a rede.",
+ "exemplo": {
+  "cena": "A equipe quer testar uma ideia por dia. Cada núcleo simula 1.000 passos por segundo, e uma GPU aprende com 50.000 por segundo. Números inventados para o exemplo.",
+  "passos": [
+   "Com um núcleo, os 2 bilhões de passos levam cerca de 556 horas.",
+   "Com 100 núcleos, chegam 100.000 passos por segundo.",
+   "A única GPU só usa 50.000, e o treino leva cerca de 11 horas.",
+   "Com uma segunda GPU, os dois lados empatam e o tempo cai para perto de 6 horas."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Horas para usar 2 bilhões de passos",
+   "unidade": " h",
+   "max": 556,
+   "itens": [
+    [
+     "1 núcleo, 1 GPU",
+     556
+    ],
+    [
+     "100 núcleos, 1 GPU",
+     11.1
+    ],
+    [
+     "100 núcleos, 2 GPUs",
+     5.6
+    ]
+   ],
+   "nota": "Conta: passos ÷ a taxa do lado mais lento ÷ 3.600. Ignora perdas de comunicação. Números inventados."
+  }
+ ],
+ "partes": {
+  "n-rapid": "mostra um sistema real que dividiu o trabalho entre CPUs que jogam e GPUs que escolhem e aprendem",
+  "n-vet": "multiplica a coleta ao rodar várias cópias do ambiente ao mesmo tempo"
+ },
+ "erros": [
+  "Aumentar um lado sem medir qual está esperando pelo outro.",
+  "Distribuir o treino antes de o agente aprender algo numa máquina só."
+ ],
+ "comecar": "Meça, numa máquina, quantos passos por segundo o ambiente gera e quantos a GPU consome. O menor número diz onde investir.",
+ "desafio": {
+  "pergunta": "Com 100 núcleos e 2 GPUs, o dinheiro permite dobrar só um dos dois. Os lados estão empatados. Vale a pena?",
+  "resposta": "Não. O outro lado passa a limitar, e o tempo segue perto de 6 horas. O ganho pede dobrar os dois."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

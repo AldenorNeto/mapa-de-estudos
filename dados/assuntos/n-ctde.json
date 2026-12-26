@@ -6,14 +6,97 @@
  "lugar": "É uma forma de treinar vários agentes.",
  "patente": 3,
  "motivo": "Treina com visão de tudo e age só com a visão local. É solução própria do reforço com vários agentes.",
- "frase": "Treinar com informação global e agir só com observação local, separando crítico e ator.",
+ "padrao": true,
+ "frase": "CTDE é treinar vários agentes com informação de todos e depois deixar cada um agir só com o que ele mesmo observa.",
+ "problema": "Num jogo de pegar a bandeira, cada jogador só enxerga o que está à frente. Ele faz a mesma jogada e ora vence, ora perde, conforme o que acontece atrás dele. O treino não sabe se a jogada foi boa.",
  "explicacao": [
-  "CTDE significa treinamento centralizado com execução descentralizada. Durante o treino, o crítico recebe o estado global, incluindo posições de agentes e objetos escondidos, o que reduz a variância do gradiente. Na execução, só o ator roda, usando apenas observações locais.",
-  "Na prática, a observação passada ao agente é parcial, enquanto o estado global fica em info e alimenta o crítico. O ambiente continua honesto, e o crítico é descartado na hora de jogar. Isso melhora o crédito atribuído a cada agente em tarefas cooperativas.",
-  "Em ambientes multiagente, incluir uma distância normalizada explícita, além das coordenadas relativas, costuma ajudar o aprendizado, porque a rede não precisa inferir a norma de um vetor."
+  "A sigla vem do inglês: treinamento centralizado com execução descentralizada. A ideia é usar no treino uma informação que o agente não terá depois, sem deixar que ela entre na decisão dele.",
+  "O crítico vê tudo, e por isso erra menos ao julgar a situação. Os ajustes do ator oscilam menos, o que se chama reduzir a variância do gradiente, e fica mais fácil dar o crédito certo em tarefas de equipe.",
+  "Na prática, o ambiente entrega ao ator a observação parcial e guarda o estado global à parte, em um campo como o info. Assim o ambiente continua honesto com quem joga.",
+  "Um detalhe de desenho: além das posições relativas, informar também a distância já normalizada pode poupar a rede de calculá-la. Teste com e sem antes de adotar."
  ],
- "exemplo": "Em um jogo de equipe, o crítico sabe onde estão todos os jogadores, mas cada jogador só enxerga os colegas dentro do seu campo de visão.",
- "valeConferir": "A afirmação de que o PPO aprende distância muito mais rápido não traz medida nem fonte, então deve ser lida como hipótese prática.",
+ "exemplo": {
+  "cena": "Um time de dois agentes aprende a pegar a bandeira. Cada um tem um campo de visão curto, e o time só ganha ponto quando a bandeira chega à base.",
+  "passos": [
+   "Cada ator, a rede que escolhe a ação, recebe apenas o que o seu jogador enxerga.",
+   "Durante o treino, uma segunda rede, o crítico, recebe o estado global: a posição de todos, inclusive dos escondidos.",
+   "O crítico estima quanto aquela situação vale, e a diferença para o que aconteceu orienta cada ator.",
+   "Com o treino feito, o crítico é descartado.",
+   "Na partida, cada jogador decide sozinho, só com a própria visão."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem vê o quê durante o treino",
+   "nos": [
+    [
+     "ator",
+     "passo",
+     "Ator",
+     "Escolhe a ação e continua na partida depois do treino."
+    ],
+    [
+     "critico",
+     "passo",
+     "Crítico",
+     "Julga a situação. Só existe no treino."
+    ],
+    [
+     "jogo",
+     "dado",
+     "Jogo",
+     "Guarda o estado global da partida."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ator",
+     "critico"
+    ],
+    [
+     "jogo",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "jogo",
+     "ator",
+     "Entrega só o que o jogador enxerga.",
+     "dado"
+    ],
+    [
+     "ator",
+     "jogo",
+     "Envia a ação do jogador."
+    ],
+    [
+     "jogo",
+     "critico",
+     "Entrega a posição de todos, até dos escondidos.",
+     "dado"
+    ],
+    [
+     "critico",
+     "ator",
+     "Indica se a jogada foi melhor que o esperado."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-marl": "são os métodos que põem essa ideia em prática, cada um centralizando uma coisa diferente no treino"
+ },
+ "erros": [
+  "Achar que o crítico ajuda na partida. Ele só existe no treino.",
+  "Passar ao ator o estado global por engano: o treino parece ótimo e a partida falha."
+ ],
+ "comecar": "Faça duas listas para o seu ambiente: o que cada agente observa de verdade e o que só o simulador sabe. A primeira alimenta o ator; o crítico pode usar as duas.",
+ "desafio": {
+  "pergunta": "No pega-bandeira, alguém dá ao ator a posição dos adversários escondidos para ele aprender mais rápido. O que acontece na partida real?",
+  "resposta": "O ator aprende a depender de um dado que não existirá na partida e joga mal. Essa posição deve ir só para o crítico."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

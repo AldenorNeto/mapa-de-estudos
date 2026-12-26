@@ -12,8 +12,33 @@
   "O DBSCAN não pede o número de grupos. Ele junta pontos que têm muitos vizinhos por perto e deixa sem grupo os pontos isolados. Por isso lida melhor com formatos que não são bolas, como faixas e curvas.",
   "O resultado precisa ser lido por uma pessoa. Não existe um agrupamento certo: o número e o formato dependem do algoritmo escolhido e da medida de distância usada."
  ],
- "exemplo": "Uma fábrica tem 2 000 leituras de sensores por hora. O K-Means, com 3 grupos, separa a operação em ritmo leve, normal e forte. Se os pontos formam faixas, o DBSCAN encontra grupos parecidos sem precisar do número 3. Números inventados.",
+ "exemplo": "Uma fábrica tem 2 000 leituras de sensores por hora. O K-Means, com 3 grupos, separa a operação em ritmo leve, normal e forte. Se os pontos formam faixas, o DBSCAN tende a separá-las melhor, sem precisar do número 3. Números inventados.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "K-Means ou DBSCAN para as leituras?",
+   "colunas": [
+    [
+     "K-Means",
+     [
+      "você diz quantos grupos, aqui 3",
+      "cada ponto vai ao centro mais próximo",
+      "todo ponto entra num grupo"
+     ]
+    ],
+    [
+     "DBSCAN",
+     [
+      "não pede o número de grupos",
+      "junta pontos com muitos vizinhos",
+      "pontos isolados ficam de fora",
+      "serve para faixas e curvas"
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

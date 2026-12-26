@@ -6,12 +6,22 @@
  "lugar": "Ambientes paralelos fica dentro de RL em larga escala porque é a forma mais simples de aumentar a coleta de experiência.",
  "patente": 2,
  "motivo": "É técnica de treino que só importa com reforço em escala.",
- "frase": "Executar muitos ambientes ao mesmo tempo para gerar trajetórias diversas e acelerar o PPO.",
+ "padrao": true,
+ "frase": "Ambientes paralelos são várias cópias do simulador rodando juntas, para juntar experiência variada mais depressa.",
  "explicacao": [
-  "Um ambiente único roda um passo de cada vez. Para treino em escala, usa-se um vector env com vários ambientes em paralelo, por exemplo de 8 a 16, que entregam transições de uma vez ao PPO on-policy.",
-  "Recomenda-se começar com um único ambiente, com render ligado às vezes e rollout curto, porque o paralelismo cedo esconde bugs e dificulta descobrir a causa de cada efeito. Depois de o código estar confiável, o paralelismo ganha muito com a diversidade das trajetórias."
+  "Um ambiente único dá um passo de cada vez. Um vector env reúne várias cópias, por exemplo de 8 a 16, e entrega de uma vez uma transição de cada uma: o que se viu, fez e ganhou.",
+  "Isso ajuda o PPO, que é on-policy, ou seja, aprende com dados da política atual. Cópias em situações diferentes dão um lote menos repetitivo.",
+  "Comece com um só, desenhando a tela de vez em quando e com coletas curtas. Com muitas cópias cedo, um erro fica difícil de rastrear. Paralelize quando o código for confiável."
  ],
- "exemplo": "Dezesseis ambientes de corrida rodam juntos, e cada rollout reúne 16 trajetórias diferentes em vez de uma só.",
+ "exemplo": "Dezesseis corridas rodam juntas, cada uma num trecho diferente. Com 128 passos por cópia, uma coleta soma 16 vezes 128, ou 2.048 transições.",
+ "erros": [
+  "Achar que 16 cópias deixam o treino 16 vezes mais rápido. A atualização da rede e a espera também contam.",
+  "Iniciar todas com a mesma semente, e receber dados quase iguais."
+ ],
+ "desafio": {
+  "pergunta": "Nas 16 corridas, a recompensa não sobe e você suspeita de erro no cálculo dela. O que fazer antes de aumentar para 64 cópias?",
+  "resposta": "Voltar a uma corrida só, com a tela ligada e coleta curta, e conferir a recompensa passo a passo. Mais cópias repetiriam o mesmo erro."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

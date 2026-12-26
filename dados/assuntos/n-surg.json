@@ -6,12 +6,18 @@
  "lugar": "É uma forma de transferência: os pesos passam de uma rede antiga para uma nova.",
  "patente": 2,
  "motivo": "Aumenta uma rede no meio do treino sem recomeçar. Só compensa em treinos de meses.",
- "frase": "Transfere pesos de uma rede antiga para uma nova arquitetura, sem recomeçar.",
+ "padrao": true,
+ "frase": "Surgery leva os pesos de uma rede antiga para uma versão modificada dela, para o treino continuar em vez de recomeçar do zero.",
  "explicacao": [
-  "Em treinos de meses, mudar o código ou a arquitetura é inevitável. A surgery mapeia os pesos de uma rede antiga para uma versão modificada, inicializando os novos pesos de forma que a saída inicial fique igual à anterior.",
-  "Um exemplo é aumentar a LSTM de 1024 para 2048 unidades sem perder o progresso. Esse tipo de ferramenta permitiu que o OpenAI Five seguisse treinando por cerca de 10 meses, atravessando atualizações do jogo e mudanças estruturais na rede."
+  "Em treinos de meses, o código, o ambiente ou a arquitetura acabam mudando. A surgery copia os pesos antigos para os lugares correspondentes da rede nova e inicia o que sobrou de modo que ela se comporte quase como antes.",
+  "No OpenAI Five, que jogava Dota 2, houve mais de vinte surgeries em cerca de dez meses, com mudanças do jogo e da rede. Uma delas dobrou a LSTM, a memória da rede, de 2048 para 4096 unidades.",
+  "Não sai de graça: depois, um treino refeito do zero, já com a versão final, chegou a um nível mais alto."
  ],
- "exemplo": "Aumentar a LSTM de 1024 para 2048 unidades sem recomeçar do zero.",
+ "exemplo": "Os pesos das 2048 unidades antigas são copiados. Os das unidades novas começam com números aleatórios bem pequenos, para quase não mudar o que a rede já faz.",
+ "erros": [
+  "Zerar os pesos das unidades novas. Elas ficam iguais entre si e não aprendem coisas diferentes.",
+  "Achar que a surgery garante o mesmo nível de um treino refeito do zero."
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

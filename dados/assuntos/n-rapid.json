@@ -6,12 +6,92 @@
  "lugar": "Rapid fica dentro de RL em larga escala porque é a infraestrutura que torna o treino em escala possível.",
  "patente": 2,
  "motivo": "É caso histórico de um laboratório específico.",
- "frase": "Infraestrutura distribuída que separa rollouts em CPUs e otimização em GPUs, com sincronização de gradientes.",
+ "padrao": true,
+ "frase": "Rapid é o sistema de treino distribuído usado no OpenAI Five, que separa quem joga em CPUs de quem aprende em GPUs.",
  "explicacao": [
-  "Rapid é o sistema de treino distribuído usado em projetos como o OpenAI Five. Ele tem rollout workers em CPUs, que rodam instâncias do simulador e geram trajetórias, e optimizer nodes em GPUs, que consomem essas trajetórias para calcular gradientes.",
-  "Um cluster Redis guarda os parâmetros e metadados e sincroniza os dados entre rollouts e otimizadores. Em jogos complexos, GPUs dedicadas à inferência tomam a decisão, liberando as CPUs. Os gradientes são sincronizados com NCCL, por meio de all-reduce entre muitas GPUs ao mesmo tempo."
+  "Os rollout workers, em CPUs, rodam o jogo e juntam trajetórias, isto é, sequências do que se viu, fez e ganhou. No Dota 2, GPUs à parte escolhiam as ações, liberando as CPUs.",
+  "Os nós otimizadores, em GPUs, recebem as trajetórias e calculam gradientes. A média entre as GPUs é feita com NCCL, por all-reduce, uma operação em que todas terminam com o mesmo resultado.",
+  "Um controlador em Redis guarda os parâmetros e os dados de estado do sistema. As trajetórias não passam por ele: vão direto aos otimizadores."
  ],
- "exemplo": "Milhares de instâncias do simulador enviam trajetórias para o Redis, e um grupo de GPUs faz a média dos gradientes e devolve os pesos atualizados.",
+ "exemplo": "Numa repetição do treino do Dota 2, 51.200 CPUs rodavam partidas. Havia 512 GPUs escolhendo ações e outras 512 aprendendo com os dados que chegavam.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O ciclo dos dados no Rapid",
+   "nos": [
+    [
+     "jogo",
+     "passo",
+     "Rollout",
+     "Roda o jogo em CPUs."
+    ],
+    [
+     "acao",
+     "passo",
+     "GPU de ação",
+     "Aplica a rede e escolhe as jogadas."
+    ],
+    [
+     "otim",
+     "passo",
+     "Otimizador",
+     "Calcula os gradientes em GPUs."
+    ],
+    [
+     "ctrl",
+     "dado",
+     "Controlador",
+     "Guarda os parâmetros em Redis."
+    ]
+   ],
+   "fileiras": [
+    [
+     "jogo",
+     "acao"
+    ],
+    [
+     "otim",
+     "ctrl"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "jogo",
+     "acao",
+     "Envia a observação da partida."
+    ],
+    [
+     "acao",
+     "jogo",
+     "Devolve a ação escolhida."
+    ],
+    [
+     "jogo",
+     "otim",
+     "Envia trechos das partidas em andamento."
+    ],
+    [
+     "otim",
+     "ctrl",
+     "Publica os pesos novos."
+    ],
+    [
+     "ctrl",
+     "acao",
+     "Fornece os pesos mais recentes.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que acrescentar GPUs basta: se os dados chegam devagar, elas esperam.",
+  "Imaginar que o Rapid é um algoritmo de aprendizado. O algoritmo era o PPO."
+ ],
+ "desafio": {
+  "pergunta": "Num sistema assim, as GPUs que aprendem passam metade do tempo paradas, esperando trajetórias. O que aumentar?",
+  "resposta": "A geração de dados: mais CPUs de rollout e, se as ações ficarem em fila, mais GPUs de ação. Mais otimizadores só esperariam mais."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

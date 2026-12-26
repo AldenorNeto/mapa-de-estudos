@@ -6,12 +6,41 @@
  "lugar": "Incentiva comportamentos novos, que é o objetivo da exploração. Nasceu na computação evolutiva, e a ligação com ela foi mantida.",
  "patente": 2,
  "motivo": "Premia ser diferente, e não ser melhor. É ideia de pesquisa, boa para tarefas cheias de becos sem saída.",
- "frase": "Critério que premia comportamentos novos, não apenas os de maior recompensa.",
+ "padrao": true,
+ "frase": "Novelty search é uma busca que premia o agente por se comportar de um jeito diferente dos já vistos, em vez de premiar quem pontua mais.",
  "explicacao": [
-  "No novelty search, a aptidão de um agente é a distância entre o seu comportamento e o de outros já vistos. Assim a busca valoriza o que é diferente, e não apenas o que pontua mais, o que evita convergência prematura. Como não depende de um gradiente de erro, o método serve até quando a recompensa é rara ou enganosa.",
-  "Variantes como o MAP-Elites mantêm o melhor agente de cada nicho de comportamento, e o Go-Explore explora sistematicamente o espaço de estados. Essas ideias formam o campo de quality diversity, que busca soluções boas e variadas ao mesmo tempo."
+  "A nota de um agente é a novidade: a distância média entre o seu comportamento e os mais parecidos já guardados. Você escolhe o que descreve o comportamento, como o lugar onde o agente parou.",
+  "Isso evita que a busca se feche cedo num caminho que só parecia bom, e serve quando a recompensa é rara ou enganosa.",
+  "O método é parente da qualidade com diversidade, que busca soluções boas e variadas. Nela, o MAP-Elites guarda o melhor agente de cada tipo de comportamento. Já o Go-Explore guarda estados visitados e volta a eles para explorar dali."
  ],
- "exemplo": "Um agente que aprende a passar por portas novas recebe pontos por descobrir rotas inéditas, mesmo que ainda não cumpra a tarefa final.",
+ "exemplo": "Um robô virtual aprende a andar. Já houve paradas a 1, 2 e 3 metros. A novidade usa as 2 mais próximas. Parar a 2,5 metros dá 0,5. Andar de ré até menos 4 dá 5,5.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Novidade de dois robôs",
+   "unidade": " m",
+   "max": 6,
+   "itens": [
+    [
+     "Parou em 2,5 m",
+     0.5
+    ],
+    [
+     "Parou em -4 m",
+     5.5
+    ]
+   ],
+   "nota": "Contas: (0,5 + 0,5) ÷ 2 = 0,5 e (5 + 6) ÷ 2 = 5,5. Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Achar que o mais novo é o melhor: o robô de ré é novo, mas não cumpre a tarefa.",
+  "Descrever o comportamento com algo sem relação com a tarefa, e a busca se espalha à toa."
+ ],
+ "desafio": {
+  "pergunta": "Com o robô, você quer no fim o andar mais rápido em cada distância alcançada, não só andares diferentes. O que usar?",
+  "resposta": "MAP-Elites: divide os robôs por onde pararam e mantém o mais rápido de cada faixa. A novidade sozinha não olha a velocidade."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

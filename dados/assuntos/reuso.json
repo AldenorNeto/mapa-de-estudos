@@ -6,12 +6,84 @@
  "lugar": "É uma parte do aprendizado de máquina que vale para qualquer tipo de modelo.",
  "patente": 4,
  "motivo": "Reúne formas de aproveitar o que o modelo já sabe, mais úteis a quem treina.",
- "frase": "Formas de organizar o que o modelo aprende, e em que ordem.",
+ "padrao": true,
+ "frase": "Estratégias de aprendizado são as formas de decidir em que ordem um modelo aprende e o que ele aproveita do que já sabe.",
+ "problema": "Uma equipe quer que um braço robótico separe parafusos em caixas. Deixado sozinho na tarefa completa, ele tenta milhares de vezes e acerta pouco. E cada peça nova faz o treino começar outra vez.",
+ "exemplo": {
+  "cena": "A meta é acertar 9 de cada 10 parafusos, e depois fazer o mesmo com porcas. Números inventados.",
+  "passos": [
+   "Sozinho e do zero, após 5 000 tentativas o braço acerta só 2 de cada 10.",
+   "Com 50 demonstrações de uma pessoa, já começa acertando 6 de cada 10.",
+   "Treina em ordem: peça parada, peça em posição sorteada, várias peças misturadas. Chega a 9.",
+   "Para as porcas, parte do modelo dos parafusos e precisa de 1 000 tentativas. Do zero, com o mesmo plano, seriam 8 000."
+  ]
+ },
  "explicacao": [
-  "Além do modelo e do otimizador, importa como o aprendizado é planejado: em que ordem as tarefas aparecem e o que é reaproveitado de um treino anterior.",
-  "Currículo ordena as tarefas, transferência reaproveita o que já foi aprendido, e meta-learning treina a própria capacidade de aprender rápido."
+  "O modelo e o otimizador dizem como ajustar os pesos. A estratégia diz de onde partir e o que treinar antes. No braço, as demonstrações deram o começo, o que evitou muito erro inútil.",
+  "Depois veio a ordem: do fácil ao difícil, para sempre haver algo que ele consiga acertar e melhorar. Com os parafusos aprendidos, o que valia para as porcas foi reaproveitado, com o cuidado de conferir se os parafusos não pioraram.",
+  "Se peças novas chegam o tempo todo, há um passo além: treinar em muitas delas para que o próprio ato de se adaptar fique rápido."
  ],
- "exemplo": "Treinar primeiro em um mapa pequeno e depois continuar em um maior junta currículo e transferência.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Tentativas para acertar as porcas",
+   "itens": [
+    [
+     "Do zero",
+     8000
+    ],
+    [
+     "A partir dos parafusos",
+     1000
+    ]
+   ],
+   "unidade": " tentativas",
+   "max": 8000,
+   "nota": "Números inventados. 8 000 divididas por 1 000: 8 vezes menos."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Por onde começar, conforme o que você tem",
+   "colunas": [
+    [
+     "Especialista",
+     [
+      "copiar as demonstrações",
+      "é a imitação"
+     ]
+    ],
+    [
+     "Tarefa difícil demais",
+     [
+      "começar pelo fácil",
+      "é o curriculum"
+     ]
+    ],
+    [
+     "Modelo de tarefa parecida",
+     [
+      "partir dos pesos dele",
+      "é a transferência"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-curr": "põe as etapas do braço em ordem, da peça parada às peças misturadas",
+  "n-transl": "reaproveita o que foi aprendido com parafusos para chegar mais cedo às porcas",
+  "n-meta": "treina em muitas peças para o braço se adaptar depressa à próxima",
+  "n-imit": "usa as demonstrações da pessoa para o braço não começar do nada"
+ },
+ "erros": [
+  "Tratar as estratégias como rivais. No braço, imitação, ordem das tarefas e reaproveitamento se somaram.",
+  "Reaproveitar sem medir de novo a tarefa antiga."
+ ],
+ "comecar": "Antes de treinar, liste o que já existe: demonstrações, um modelo de tarefa parecida e versões mais fáceis da tarefa. Meça um treino simples para ter com o que comparar.",
+ "desafio": {
+  "pergunta": "Agora chega uma peça nova por semana, com só 20 tentativas para cada, e há os registros de treino de 40 peças anteriores. Que estratégia usar?",
+  "resposta": "Meta-learning: treinar nas 40 peças, cada uma como uma tarefa em que se adapta com 20 tentativas. Partir só do modelo dos parafusos não treina essa adaptação rápida."
+ },
  "origem": {
   "tipo": "criado",
   "issues": [],

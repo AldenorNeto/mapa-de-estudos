@@ -13,6 +13,36 @@
  ],
  "exemplo": "Uma rede treinada para reconhecer dígitos de 0 a 4 acerta 98 de cada 100. Depois ela treina só com dígitos de 5 a 9. Em seguida, o acerto nos dígitos de 0 a 4 cai para cerca de 10 de cada 100. Números inventados para ilustrar.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três cuidados ao treinar os dígitos de 5 a 9",
+   "colunas": [
+    [
+     "Misturar antigos",
+     [
+      "inclui exemplos de 0 a 4",
+      "é preciso tê-los guardado"
+     ]
+    ],
+    [
+     "Congelar parte",
+     [
+      "alguns pesos não mudam",
+      "o resto aprende 5 a 9"
+     ]
+    ],
+    [
+     "Limitar mudança",
+     [
+      "pesos importantes mudam pouco",
+      "é preciso saber quais são"
+     ]
+    ]
+   ],
+   "nota": "Os três reduzem o esquecimento, mas não garantem que ele suma. Meça de novo o acerto de 0 a 4."
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

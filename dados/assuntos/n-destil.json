@@ -14,6 +14,75 @@
  ],
  "exemplo": "Um reordenador grande avalia 100 documentos por pergunta e leva 2 segundos. Um buscador pequeno, treinado com as notas dele, responde em 20 milissegundos e acerta a ordem de topo em 9 de cada 10 casos. Números inventados para o exemplo.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Onde cada modelo trabalha",
+   "nos": [
+    [
+     "prof",
+     "passo",
+     "Reordenador grande",
+     "O professor. Leva 2 segundos para avaliar 100 documentos."
+    ],
+    [
+     "notas",
+     "dado",
+     "Notas do professor",
+     "As respostas que o aluno aprende a imitar."
+    ],
+    [
+     "aluno",
+     "passo",
+     "Buscador pequeno",
+     "O aluno. Atende as consultas depois de treinado."
+    ],
+    [
+     "pessoa",
+     "pessoa",
+     "Usuário",
+     "Faz a pergunta quando o sistema já está em uso."
+    ]
+   ],
+   "fileiras": [
+    [
+     "prof"
+    ],
+    [
+     "notas"
+    ],
+    [
+     "aluno"
+    ],
+    [
+     "pessoa"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "prof",
+     "notas",
+     "No treino, dá uma nota a cada documento."
+    ],
+    [
+     "notas",
+     "aluno",
+     "No treino, o aluno aprende a repetir essas notas.",
+     "dado"
+    ],
+    [
+     "pessoa",
+     "aluno",
+     "No uso, envia a pergunta só ao aluno."
+    ],
+    [
+     "aluno",
+     "pessoa",
+     "Responde em 20 milissegundos, sem chamar o professor."
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

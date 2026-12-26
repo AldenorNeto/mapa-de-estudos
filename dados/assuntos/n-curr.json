@@ -6,12 +6,46 @@
  "lugar": "É uma estratégia de aprendizado: a ordem dos exemplos vai do fácil ao difícil. Não serve só para exploração.",
  "patente": 3,
  "motivo": "Começa pelo fácil e aumenta a dificuldade. A ideia é intuitiva, e só quem treina a aplica.",
- "frase": "Treino em etapas de dificuldade crescente, em que cada fase prepara a seguinte.",
+ "padrao": true,
+ "frase": "Curriculum learning treina o agente em etapas de dificuldade crescente, em que o que se aprende numa fase serve à seguinte.",
  "explicacao": [
-  "Curriculum learning é treinar o agente com tarefas progressivamente mais difíceis, em vez de jogar o problema completo logo no início. A ideia é que cada fase ensina habilidades que a fase seguinte usa.",
-  "No exemplo do tema, as etapas são encontrar pedras, pegar pedras, entregar pedras e otimizar a eficiência. Esse caminho evita que o agente fique parado porque a tarefa final é difícil demais. No autocurrículo, o mesmo efeito surge sem desenho manual, pela competição entre agentes."
+  "Jogado direto na tarefa final, o agente quase nunca acerta por acaso e não recebe sinal para melhorar. No curriculum, ele começa por uma versão que consegue cumprir de vez em quando e só avança quando a domina.",
+  "As fases são desenhadas por alguém, e cada uma ensina algo que a próxima usa. No autocurrículo, a dificuldade cresce sozinha, pela competição entre agentes: quando um melhora, o adversário enfrenta um problema mais difícil."
  ],
- "exemplo": "Fase 1: encontrar pedras. Fase 2: pegar pedras. Fase 3: entregar pedras. Fase 4: otimizar a eficiência.",
+ "exemplo": "Um carrinho aprende a estacionar. Fase 1: entrar de frente numa vaga larga. Fase 2: partir torto. Fase 3: vaga apertada. Fase 4: vizinhos em posições sorteadas. Passa de fase ao acertar 8 de 10. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Quando o carrinho passa de fase",
+   "passos": [
+    [
+     "passo",
+     "Treina a fase atual",
+     "começa pela vaga larga"
+    ],
+    [
+     "decisao",
+     "Acertou 8 de 10?",
+     "se não, continua na fase"
+    ],
+    [
+     "passo",
+     "Sobe de fase",
+     "aproveita os mesmos pesos"
+    ],
+    [
+     "fim",
+     "Estaciona entre vizinhos",
+     "a tarefa completa"
+    ]
+   ],
+   "volta": "Depois de subir, volta a treinar até a fase 4."
+  }
+ ],
+ "desafio": {
+  "pergunta": "O carrinho domina a fase 2, mas na fase 3, com a vaga apertada, quase nunca acerta. O que fazer?",
+  "resposta": "Criar uma fase intermediária, com vaga de largura média, ou estreitar a vaga aos poucos. O salto ficou grande demais para ele encontrar acertos."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

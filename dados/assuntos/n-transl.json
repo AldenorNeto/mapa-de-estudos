@@ -6,12 +6,82 @@
  "lugar": "É uma estratégia de aprendizado: aproveitar o que já foi aprendido em outra tarefa.",
  "patente": 3,
  "motivo": "Explica por que partir de modelo pronto funciona, noção suficiente.",
- "frase": "Reaproveitar o que foi aprendido em um ambiente para acelerar outro.",
+ "padrao": true,
+ "frase": "Transferência é aproveitar o que um modelo aprendeu em uma tarefa ou em um ambiente para aprender outro mais depressa.",
+ "problema": "Uma equipe levou dias treinando um agente para pegar e entregar pedras num mapa pequeno. Agora o jogo tem um mapa maior. Recomeçar do zero joga fora o que ele já sabe fazer e paga o treino inteiro outra vez.",
+ "exemplo": {
+  "cena": "No mapa pequeno, o agente entrega a pedra em 9 de cada 10 tentativas. A equipe quer o mesmo num mapa maior. Números inventados.",
+  "passos": [
+   "Do zero, no mapa maior, ele precisa de 10 milhões de passos para acertar 8 de cada 10.",
+   "Partindo dos pesos do mapa pequeno, chega aos mesmos 8 em 2 milhões: pegar e entregar ele já sabia.",
+   "Mas, testado de volta no mapa pequeno, caiu de 9 para 5 de cada 10.",
+   "A equipe refaz o ajuste misturando episódios dos dois mapas, e o pequeno volta a 9."
+  ]
+ },
  "explicacao": [
-  "Transferência é usar o conhecimento de uma tarefa em outra. No fine-tuning discriminativo, as camadas iniciais recebem um learning rate pequeno, e as finais um maior, porque as primeiras captam padrões gerais.",
-  "Em RL, a transferência é difícil porque o ambiente de origem e o de destino costumam diferir. Por isso ela se apoia em técnicas como a randomização de domínio, que varia a física durante o treino para o agente não depender de uma configuração específica."
+  "A transferência funciona quando as tarefas têm algo em comum. Os pesos treinados guardam habilidades ou padrões gerais, e o novo treino parte deles. No ajuste fino, as primeiras camadas, mais gerais, podem receber um passo de aprendizado menor que as últimas.",
+  "Há um risco: continuar só com dados novos pode apagar o antigo, como se viu no mapa pequeno. Misturar os dois reduz o esquecimento.",
+  "Em reforço é mais difícil, porque origem e destino costumam diferir na física ou nas regras. Dá para treinar já com essas variações, ou, se a rede precisar mudar, levar os pesos para a nova."
  ],
- "exemplo": "Um agente treinado em um mapa pequeno com poucas pedras é colocado em um mapa maior, e reaproveita as habilidades de pegar e entregar.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Passos até acertar 8 de cada 10 no mapa maior",
+   "itens": [
+    [
+     "Do zero",
+     10
+    ],
+    [
+     "Partindo do mapa pequeno",
+     2
+    ]
+   ],
+   "unidade": " milhões",
+   "nota": "Números inventados. 10 milhões divididos por 2 milhões: 5 vezes menos passos."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que mudou entre a origem e o destino?",
+   "colunas": [
+    [
+     "A física varia",
+     [
+      "sortear atrito e massa no treino",
+      "é a domain randomization"
+     ]
+    ],
+    [
+     "A rede mudou",
+     [
+      "levar os pesos para a nova rede",
+      "é a surgery"
+     ]
+    ],
+    [
+     "Só os dados são novos",
+     [
+      "ajustar a partir dos pesos",
+      "misturar exemplos antigos"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-domr": "treina com a física sorteada, para o que foi aprendido valer em mundos parecidos",
+  "n-surg": "leva os pesos para uma rede modificada, sem perder o treino já feito",
+  "n-esquec": "o risco de o ajuste na tarefa nova apagar o que valia para a antiga"
+ },
+ "erros": [
+  "Achar que todo modelo pronto ajuda. Se a tarefa de origem é muito diferente, ele pode até atrapalhar.",
+  "Medir só a tarefa nova e não notar que a antiga piorou."
+ ],
+ "comecar": "Liste o que é igual e o que muda entre a origem e o destino. Meça o modelo antigo nos dois antes de ajustar, e compare o ajuste com um treino do zero.",
+ "desafio": {
+  "pergunta": "No mapa maior, o atrito do chão agora muda a cada partida, e o agente só treinou em chão sempre igual. Partindo dos mesmos pesos, o que mudar no treino?",
+  "resposta": "Sortear o atrito a cada episódio, numa faixa que cubra o que o jogo usa. É domain randomization. Depois, medir também no mapa pequeno para ver se nada foi esquecido."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

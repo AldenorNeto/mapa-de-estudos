@@ -23,5 +23,28 @@
  "erros": [
   "Achar que o valor 1 é sempre o melhor. Cooperação total também custa, e o valor ideal depende da tarefa.",
   "Confundir com comunicação: o parâmetro muda a recompensa de treino, não envia mensagens entre agentes."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto vale o ataque isolado do jogador",
+   "unidade": " pontos",
+   "max": 10,
+   "itens": [
+    [
+     "Team Spirit 0",
+     10
+    ],
+    [
+     "Team Spirit 0,5",
+     7
+    ],
+    [
+     "Team Spirit 1",
+     4
+    ]
+   ],
+   "nota": "Ele ganhou 10 e a média do time é 4. Números inventados para ilustrar a conta."
+  }
  ]
 }

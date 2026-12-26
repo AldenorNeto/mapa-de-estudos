@@ -6,13 +6,75 @@
  "lugar": "É um efeito que aparece quando agentes competem entre si.",
  "patente": 2,
  "motivo": "Mostra a dificuldade nascendo da disputa, como no esconde-esconde da OpenAI. É mais curiosidade que ferramenta.",
- "frase": "Dificuldade crescente que surge sozinha da competição entre times, sem currículo desenhado à mão.",
+ "padrao": true,
+ "frase": "Autocurrículo é a dificuldade que cresce sozinha quando times aprendem competindo, sem ninguém planejar as etapas.",
+ "problema": "Você quer agentes que usem caixas e rampas, mas só premia esconder e achar. Escrever à mão cada lição, com prêmio para cada passo, é trabalhoso e limita o que eles podem inventar.",
  "explicacao": [
-  "No autocurrículo, a dificuldade não é programada pelo pesquisador. Ela aparece porque cada nova estratégia de um time cria uma pressão de adaptação para o time adversário, e esse processo coevolucionário gera novas fases de comportamento.",
-  "Em Hide-and-Seek, um ambiente de física com caixas e rampas, os agentes passaram por seis fases, de correr e perseguir até usar objetos para construir abrigos, levar rampas para dentro e trancar tudo. Os seekers chegaram a explorar falhas do motor, como surfar sobre caixas.",
-  "O autocurrículo mostra que uma recompensa esparsa, dada por equipe, pode bastar para gerar comportamento complexo, sem precisar de um roteiro de tarefas intermediárias."
+  "Cada estratégia nova de um time muda o problema do outro, que precisa se adaptar. Essa adaptação vira o problema do primeiro. A sequência de lições nasce da disputa, um processo chamado coevolução.",
+  "A recompensa era esparsa e dada por equipe: esconder ou achar. Nada premiava construir, mas construir passou a ser o caminho para vencer, e o comportamento complexo apareceu.",
+  "A mesma pressão acha brechas. Se o mundo tem uma falha que rende vitória, o treino tende a explorá-la, como no surfe em caixas. E agentes podem combinar ataques contra um terceiro sem ninguém mandar."
  ],
- "exemplo": "Os hiders aprendem a trancar caixas, os seekers aprendem a usar rampas para pular os abrigos, e os hiders então levam as rampas para dentro.",
+ "exemplo": {
+  "cena": "No Hide-and-Seek, um mundo de física com caixas e rampas, o time que se esconde ganha se ninguém for visto. O time que procura ganha o contrário.",
+  "passos": [
+   "No começo, uns correm e outros perseguem.",
+   "Quem se esconde aprende a juntar e trancar caixas para fazer um abrigo.",
+   "Quem procura aprende a levar uma rampa até o abrigo e pular para dentro.",
+   "Quem se esconde responde levando as rampas para longe e trancando-as.",
+   "Quem procura descobre que pode subir numa caixa e surfar nela, explorando uma falha do motor de física.",
+   "Quem se esconde passa a trancar também todas as caixas."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Seis fases que surgiram da disputa",
+   "passos": [
+    [
+     "passo",
+     "Correr e perseguir",
+     "início do treino"
+    ],
+    [
+     "passo",
+     "Abrigos",
+     "cerca de 25 milhões de partidas"
+    ],
+    [
+     "passo",
+     "Rampas",
+     "cerca de 100 milhões"
+    ],
+    [
+     "passo",
+     "Esconder as rampas",
+     "cerca de 110 milhões"
+    ],
+    [
+     "passo",
+     "Surfar em caixas",
+     "cerca de 380 milhões"
+    ],
+    [
+     "fim",
+     "Trancar as caixas",
+     "resposta ao surfe"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-coluso": "é um efeito indesejado da disputa: competidores passam a agir juntos contra um terceiro"
+ },
+ "erros": [
+  "Achar que alguém programou as fases. Elas surgiram da competição.",
+  "Esperar que toda competição gere progresso sem fim: ela pode estacionar ou explorar uma falha."
+ ],
+ "comecar": "Monte uma disputa pequena em que o ganho de um lado seja a perda do outro, guarde versões antigas dos agentes e assista a partidas em vários pontos do treino.",
+ "desafio": {
+  "pergunta": "Quem procura vira um programa fixo, que só persegue em linha reta. Depois que o outro time aprende o abrigo, o que acontece com as fases?",
+  "resposta": "Param de surgir. O programa fixo não aprende rampas, então o time escondido não recebe pressão nova para inventar outra coisa."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

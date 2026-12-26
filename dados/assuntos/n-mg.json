@@ -6,12 +6,63 @@
  "lugar": "É o modelo matemático do RL com vários agentes.",
  "patente": 3,
  "motivo": "É a definição matemática de vários agentes agindo ao mesmo tempo. Serve para ler artigos.",
- "frase": "Modelo formal de jogos com estados compartilhados, ações simultâneas e recompensas individuais.",
+ "padrao": true,
+ "frase": "Jogo de Markov é o modelo matemático em que vários agentes agem ao mesmo tempo sobre um mesmo estado, e cada um recebe a sua recompensa.",
  "explicacao": [
-  "Um jogo de Markov estende o MDP para vários agentes. Há um estado global, cada agente vê uma observação local que é uma função parcial desse estado, e todos escolhem ações ao mesmo tempo.",
-  "As recompensas são individuais e acopladas, então as ações de um agente afetam o ganho dos outros. Esse tipo de jogo é de soma geral competitiva, não soma zero e não cooperação pura. O aprendizado funciona nesse caso sem recorrer a teoria de jogos pesada, usando PPO."
+  "Ele estende o processo de decisão de Markov, o MDP, que tem um só agente. Há um estado global, e todos escolhem juntos, sem saber o que o outro escolheu. A ação conjunta leva ao estado seguinte.",
+  "A recompensa é individual, mas depende das escolhas de todos. Os interesses podem coincidir, opor-se ou misturar as duas coisas, o que se chama soma geral.",
+  "Se cada um vê só parte do estado, o jogo é parcialmente observável. Na prática, dá para treinar com PPO sem calcular o equilíbrio do jogo, mas sem garantia de chegar a um."
  ],
- "exemplo": "Em uma partida com duas equipes, cada jogador escolhe seu movimento sem saber o movimento do outro, mas a posição de todos forma o estado global.",
+ "exemplo": "Dois robôs chegam juntos a uma porta estreita. O estado é a posição dos dois. Cada um avança ou espera. Quem passa ganha 3, batida tira 5 de cada, e os dois parados perdem 1.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Recompensa de A e de B na porta",
+   "linhas": [
+    "A avança",
+    "A espera"
+   ],
+   "colunas": [
+    "B avança",
+    "B espera"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "-5 e -5",
+      "batem"
+     ],
+     [
+      "certo",
+      "3 e 0",
+      "A passa"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "0 e 3",
+      "B passa"
+     ],
+     [
+      "erro",
+      "-1 e -1",
+      "ninguém passa"
+     ]
+    ]
+   ],
+   "nota": "Primeiro número de A, segundo de B. Valores inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Tratar o outro robô como parte fixa do cenário. Ele aprende e muda.",
+  "Achar que todo jogo de Markov é de soma zero, em que um só ganha o que o outro perde."
+ ],
+ "desafio": {
+  "pergunta": "Na porta, os dois robôs passam a receber a soma das duas recompensas. Que tipo de jogo vira, e o conflito de quem passa primeiro some?",
+  "resposta": "Vira cooperativo, pois os ganhos são iguais. Some a disputa, mas ainda é preciso combinar quem avança: os dois juntos continuam batendo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

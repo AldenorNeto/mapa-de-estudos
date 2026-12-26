@@ -5,14 +5,92 @@
  "ordem": 3,
  "lugar": "É uma das formas de aprendizado de máquina, em que o sinal é uma recompensa.",
  "patente": 4,
- "motivo": "É assunto para manter vivo, não para puxar o estudo agora.",
- "frase": "Paradigma em que um agente aprende a agir por tentativa e erro, guiado por recompensas.",
+ "motivo": "Vale entender a ideia de agir e receber recompensa; treinar um agente assim é assunto para manter vivo, não para puxar o estudo agora.",
+ "padrao": true,
+ "frase": "Aprendizado por reforço é quando um programa, o agente, aprende a agir por tentativa e erro, guiado por notas chamadas recompensas.",
+ "problema": "Uma equipe quer que um robô simulado aprenda a andar. Ninguém sabe escrever o ângulo certo de cada junta em cada instante, nem tem um exemplo correto para copiar. Só dá para dizer, depois, se o robô avançou ou caiu.",
+ "exemplo": {
+  "cena": "O robô ganha 1 ponto a cada 10 centímetros avançados e perde 20 pontos se cair. A tentativa acaba quando cai ou quando o tempo termina. Números inventados.",
+  "passos": [
+   "No começo o robô mexe as juntas quase ao acaso, cai logo e soma pouco ou nada.",
+   "Por sorte, alguns movimentos o levam mais longe. O treino aumenta a chance de repetir o que rendeu mais pontos.",
+   "Surge um jeito apressado: avança 5 metros e cai. São 50 pontos menos 20, total 30.",
+   "Explorando, ele acha um jeito firme: 4 metros sem cair, total 40. Passa a preferir esse."
+  ]
+ },
  "explicacao": [
-  "No aprendizado por reforço, um agente interage com um ambiente, escolhe ações e recebe recompensas. O objetivo é maximizar a soma das recompensas ao longo do tempo, e não acertar um rótulo para cada exemplo, como no aprendizado supervisionado.",
-  "O tema cobre as principais famílias: métodos baseados em valor, como Q-learning, que estimam quanto vale cada ação; métodos baseados em política, como PPO, que otimizam diretamente as ações; e métodos de ator e crítico, que combinam os dois. A evolução de agentes e a exploração completam o quadro."
+  "No aprendizado supervisionado, cada exemplo traz a resposta certa. No reforço não há resposta certa, só a recompensa. O agente age, o ambiente responde com a nova situação e os pontos, e o objetivo é somar o máximo ao longo do tempo.",
+  "Por isso o robô precisou errar. Explorar é testar o que ainda não conhece, e sem isso ficaria no jeito apressado. Os métodos mudam no que aprendem: o valor de cada ação, a própria política (a regra que escolhe a ação) ou as duas coisas, no ator e crítico.",
+  "O resto ataca outras dificuldades. Metas em níveis encurtam tarefas longas, um modelo de mundo poupa tentativas reais, vários agentes mudam o ambiente uns dos outros, e treinos enormes pedem muitas máquinas."
  ],
- "exemplo": "Um robô que aprende a andar recebe recompensa por avançar e penalidade por cair, e com o tempo passa a preferir passos que o fazem avançar sem tombar.",
- "valeConferir": "O texto afirma que combinar evolução e RL dá o melhor de ambos, sem apresentar comparação que sustente isso.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Pontos de cada jeito de andar",
+   "itens": [
+    [
+     "Avança 5 m e cai",
+     30
+    ],
+    [
+     "Anda 4 m sem cair",
+     40
+    ]
+   ],
+   "unidade": " pontos",
+   "nota": "Números inventados. 5 m dão 50 pontos, menos 20 da queda: 30. 4 m dão 40 pontos."
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada família aprende",
+   "colunas": [
+    [
+     "Baseados em valor",
+     [
+      "quanto vale cada ação",
+      "escolhe a de maior valor",
+      "exemplo: Q-learning"
+     ]
+    ],
+    [
+     "Baseados em política",
+     [
+      "a chance de cada ação",
+      "ajusta a política direto",
+      "exemplo: PPO"
+     ]
+    ],
+    [
+     "Ator e crítico",
+     [
+      "o ator escolhe a ação",
+      "o crítico estima o valor",
+      "junta as duas ideias"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-amb": "é o ciclo de observar, agir e receber pontos em que o robô gasta cada tentativa",
+  "n-valor": "a família que aprende quanto vale cada ação e escolhe a melhor",
+  "n-pol": "a família que ajusta direto a regra de escolha, útil para ângulos contínuos das juntas",
+  "n-expl": "faz o agente testar o novo, para não parar no primeiro jeito que rendeu pontos",
+  "n-hrl": "quebra uma tarefa longa em metas, com um nível que escolhe e outro que executa",
+  "n-multi": "o caso de vários robôs aprendendo juntos, em que cada um muda o ambiente dos outros",
+  "n-escala": "a engenharia para gerar experiência e treinar em muitas máquinas ao mesmo tempo",
+  "n-mundo": "prevê o efeito das ações, para o agente testar caminhos antes de agir de verdade"
+ },
+ "erros": [
+  "Achar que a recompensa descreve o que você quer. O agente maximiza o que foi escrito, mesmo que o resultado seja estranho.",
+  "Usar reforço quando há exemplos com a resposta certa. O supervisionado costuma ser mais simples e barato.",
+  "Treinar direto no robô real sem pensar no custo de cada queda."
+ ],
+ "comecar": "Escreva o que o agente vê, o que pode fazer, o que ganha e quando a tentativa acaba. Some à mão os pontos de um comportamento bom e de um ruim, e confira se o bom ganha.",
+ "desafio": {
+  "pergunta": "A equipe baixa a multa por queda de 20 para 5 pontos. Qual dos dois jeitos o robô passa a preferir, e o que você faz se quer que ele não caia?",
+  "resposta": "O apressado: 50 menos 5 dá 45, mais que os 40 do firme. A multa ficou barata. Volte a 20, ou a qualquer valor acima de 10, e teste de novo."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

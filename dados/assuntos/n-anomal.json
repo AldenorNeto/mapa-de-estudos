@@ -14,6 +14,46 @@
  ],
  "exemplo": "Um motor vibra, em média, 4 mm/s. Numa hora, a leitura sobe para 11 mm/s e o modelo marca a anomalia. O limite foi fixado em 8 mm/s. Números inventados para o exemplo.",
  "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que o limite de 8 mm/s pode acertar e errar",
+   "linhas": [
+    "Há falha",
+    "Não há falha"
+   ],
+   "colunas": [
+    "Acima de 8",
+    "Até 8"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Alarme certo",
+      "limite alto demais perde casos assim"
+     ],
+     [
+      "erro",
+      "Falha passa",
+      "nenhum alarme toca"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Alarme falso",
+      "limite baixo gera mais destes"
+     ],
+     [
+      "certo",
+      "Silêncio certo",
+      ""
+     ]
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

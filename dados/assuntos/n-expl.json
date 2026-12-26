@@ -6,12 +6,68 @@
  "lugar": "É um problema do aprendizado por reforço: decidir quando tentar algo novo.",
  "patente": 3,
  "motivo": "É um problema clássico do reforço, com pouco efeito fora dele.",
- "frase": "Busca por comportamentos novos, em vez de repetir só o que já deu certo.",
+ "padrao": true,
+ "frase": "Exploração é a busca por ações e comportamentos novos, para o agente não repetir só o que já deu certo.",
+ "problema": "Um agente ganha 1 ponto por pedra recolhida. Achou cedo uma pedreira perto, com 2 pedras por viagem, e nunca mais foi a outro lugar. Atrás do morro há uma com 10 pedras, que ele não conhece.",
  "explicacao": [
-  "Em aprendizado por recompensa, o agente pode convergir cedo para uma estratégia boa, mas limitada. Os métodos de exploração tentam manter diversidade, com incentivos a comportamentos novos ou com curiosidade.",
-  "Uma saída vizinha é combinar evolução e RL: a evolução escolhe a arquitetura e o RL ajusta os pesos. A motivação intrínseca e o novelty search são duas formas diretas de premiar o que é novo."
+  "Todo agente que aprende por recompensa enfrenta uma escolha: aproveitar o que já funciona ou explorar o que pode ser melhor. Quem só aproveita pode parar numa estratégia boa, mas limitada, como a pedreira de 2 pedras.",
+  "Explorar custa. As viagens ao morro rendem zero por um tempo. Por isso o incentivo precisa ser dirigido, e não apenas sorteio: premiar o que é pouco conhecido leva o agente adiante.",
+  "Há jeitos diferentes de dirigir a busca. A recompensa pode vir do próprio agente, a seleção pode favorecer quem age diferente, ou uma regra pode somar um bônus de incerteza a cada opção.",
+  "Há ainda uma saída vizinha que mistura evolução e reforço: a evolução escolhe a arquitetura da rede e o reforço ajusta os pesos."
  ],
- "exemplo": "Um agente que só recebe recompensa por pegar pedras pode ficar preso a um único caminho, e a exploração força a busca de rotas alternativas.",
+ "exemplo": {
+  "cena": "A equipe quer que o agente encontre a pedreira atrás do morro. O caminho é longo, e no começo ele só dá zero. Números inventados para o exemplo.",
+  "passos": [
+   "O agente vai à pedreira perto, ganha 2 pontos e passa a repetir a viagem.",
+   "Nas poucas vezes em que sobe o morro por acaso, desiste antes do fim e recebe zero.",
+   "A equipe acrescenta um bônus interno para lugares pouco visitados.",
+   "O agente avança um pouco mais a cada tentativa, pois cada trecho novo vale pontos.",
+   "Ele chega à outra pedreira, ganha 10 por viagem e o bônus dos trechos conhecidos encolhe."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três jeitos de achar a pedreira",
+   "colunas": [
+    [
+     "Motivação intrínseca",
+     [
+      "o agente ganha bônus por lugar novo",
+      "um só agente vai aprendendo"
+     ]
+    ],
+    [
+     "Novelty search",
+     [
+      "vários agentes são comparados",
+      "ficam os que andam diferente"
+     ]
+    ],
+    [
+     "Bandits e UCB",
+     [
+      "cada pedreira é uma opção",
+      "soma média e incerteza"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "n-intr": "dá ao agente um prêmio próprio por novidade, que o leva morro acima antes de achar pedras",
+  "n-novel": "escolhe entre muitos agentes os que se comportam diferente, sem olhar quantas pedras pegaram",
+  "n-ucb": "decide qual de poucas opções tentar, quando cada tentativa dá um resultado na hora"
+ },
+ "erros": [
+  "Achar que sortear ações de vez em quando basta para chegar a um objetivo distante.",
+  "Deixar o bônus de novidade fixo, e o agente prefere passear a recolher pedras."
+ ],
+ "comecar": "Veja no registro do treino quantos lugares diferentes o agente visitou. Se o número parou de crescer e a recompensa também, acrescente um incentivo à novidade e compare.",
+ "desafio": {
+  "pergunta": "Agora são só três pedreiras, cada viagem é uma escolha única e o resultado sai na hora. Que método usar para escolher a próxima?",
+  "resposta": "UCB. São poucas opções sem estado, então basta somar a média de cada pedreira a um bônus que é maior para as menos visitadas."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

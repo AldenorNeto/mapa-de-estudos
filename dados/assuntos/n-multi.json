@@ -6,14 +6,58 @@
  "lugar": "É aprendizado por reforço com mais de um agente aprendendo.",
  "patente": 4,
  "motivo": "Interessante para pesquisa, com poucos usos diretos em produtos.",
- "frase": "Área em que vários agentes aprendem ao mesmo tempo, cooperando, competindo ou ambos.",
+ "padrao": true,
+ "frase": "RL multiagente é o aprendizado por reforço em que vários agentes aprendem ao mesmo tempo, cooperando, competindo ou os dois.",
+ "problema": "Um robô atacante aprende um chute que marca quase sempre. Uma semana depois, o mesmo chute falha. Nada mudou no campo: o robô defensor também aprendeu.",
  "explicacao": [
-  "No aprendizado multiagente, cada agente aprende enquanto os outros também mudam, o que torna o ambiente instável do ponto de vista de cada um. Os agentes podem cooperar, competir ou fazer as duas coisas ao mesmo tempo.",
-  "A modelagem formal costuma ser um jogo de Markov, em que as ações são simultâneas e as recompensas individuais se acoplam. Os assuntos centrais são o modelo formal, o treinamento centralizado com execução descentralizada, a teoria da mente e o autocurrículo.",
-  "Na integração com a interface de ambientes multiagente, ParallelEnv faz sentido quando colisões e lasers afetam todos ao mesmo tempo, e agentes eliminados devem continuar nos dicionários com observação zero e done verdadeiro."
+  "Para cada agente, os outros fazem parte do ambiente, e como eles aprendem, o ambiente muda. O que foi aprendido ontem pode deixar de valer, o que torna o treino instável.",
+  "O modelo formal é o jogo de Markov: ações simultâneas e recompensas individuais que dependem umas das outras. Sobre ele, o treino centralizado com execução descentralizada reduz a instabilidade, e o autocurrículo aproveita a disputa.",
+  "Em times, há ainda duas questões: prever o colega ou o rival e decidir quanto da recompensa é do grupo.",
+  "Na implementação, a interface ParallelEnv do PettingZoo serve quando todos agem no mesmo passo. Um agente eliminado sai da lista ou, se o algoritmo pede número fixo, segue com observação zerada."
  ],
- "exemplo": "Dois robôs disputam uma bola: um tenta marcar gol e o outro tenta impedir, e cada um melhora sua política reagindo ao que o outro faz.",
- "valeConferir": "A afirmação de que essa prática evita 80 por cento dos bugs não traz medida nem fonte, então deve ser tratada como opinião.",
+ "exemplo": {
+  "cena": "Dois robôs disputam uma bola: um tenta marcar o gol e o outro tenta impedir. Os dois aprendem por recompensa. Números inventados para o exemplo.",
+  "passos": [
+   "O atacante descobre o chute pelo canto e marca em 70 de cada 100 tentativas.",
+   "O defensor, premiado por impedir, passa a proteger o canto.",
+   "O mesmo chute agora marca em 20 de cada 100.",
+   "O atacante precisa achar outra jogada, e o ciclo continua."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O mesmo chute, contra um rival que aprende",
+   "unidade": "%",
+   "itens": [
+    [
+     "Antes de o defensor aprender",
+     70
+    ],
+    [
+     "Depois",
+     20
+    ]
+   ],
+   "nota": "Gols em cada 100 tentativas. Números inventados para o exemplo."
+  }
+ ],
+ "partes": {
+  "n-mg": "é o modelo que descreve a disputa: estado comum, ações ao mesmo tempo e uma recompensa para cada robô",
+  "n-ctde": "dá ao treino a visão dos dois robôs, sem que eles precisem dela ao jogar",
+  "n-autoc": "é a escalada de chute e defesa, que ensina sem ninguém planejar as lições",
+  "n-tom": "permite ao atacante estimar o que o defensor espera e fazer outra coisa",
+  "n-team": "regula, em um time, quanto cada robô se importa com a recompensa do grupo"
+ },
+ "erros": [
+  "Treinar um agente contra rival parado e esperar que ele vença um que aprende.",
+  "Julgar o progresso só pela recompensa, que pode cair porque o rival melhorou."
+ ],
+ "comecar": "Guarde cópias antigas de cada agente e meça o atual contra elas. Assim você separa melhora real de mudança no rival.",
+ "desafio": {
+  "pergunta": "Agora os dois robôs são do mesmo time, mas cada um ganha ponto só pelo próprio gol, e nenhum passa a bola. O que você muda primeiro?",
+  "resposta": "A recompensa: misture a própria com a média do time, com o team spirit subindo aos poucos. Assim passar para o gol do colega também rende."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [

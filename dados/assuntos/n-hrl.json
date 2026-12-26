@@ -6,12 +6,73 @@
  "lugar": "É um tipo de aprendizado por reforço, com um nível que define metas e outro que age.",
  "patente": 2,
  "motivo": "Um nível escolhe a meta e outro executa. A ideia lembra o plano de um agente com LLM, mas o método segue em pesquisa.",
- "frase": "Divide a tarefa em subtarefas, com um nível que escolhe metas e outro que age.",
+ "padrao": true,
+ "frase": "RL hierárquico divide uma tarefa longa em níveis: um escolhe a meta do momento e outro escolhe as ações para cumpri-la.",
  "explicacao": [
-  "No RL hierárquico, a tarefa é decomposta em níveis. O nível alto escolhe uma meta, como coletar uma pedra, e o nível baixo executa as ações necessárias, como mover, girar e agarrar.",
-  "A decomposição reduz o espaço de busca, porque o nível alto pensa em passos longos e o baixo em passos curtos. Na prática, isso se aproxima de uma sequência de subobjetivos, como ir até a pedra, minerar e voltar, com cada subobjetivo treinado separadamente."
+  "No RL hierárquico, o nível alto escolhe uma meta, como minerar a pedra, e o nível baixo escolhe as ações que a cumprem, como mover, girar e agarrar. Quando a meta termina ou falha, o nível alto escolhe a próxima.",
+  "A vantagem é encurtar a distância até a recompensa: o nível alto decide poucas vezes, em passos longos. Cada meta pode ser treinada separadamente ou junto com o resto. O preço é alguém definir boas metas ou fazer o agente aprendê-las."
  ],
- "exemplo": "Nível alto: coletar pedra. Nível baixo: mover para frente, girar, e assim por diante.",
+ "exemplo": "Um personagem de jogo precisa trazer uma pedra. São 4 metas: ir até a pedra, minerar, voltar e entregar. Cada meta leva cerca de 50 ações, e o nível alto decide 4 vezes em vez de 200. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Os dois níveis ao trazer a pedra",
+   "nos": [
+    [
+     "alto",
+     "decisao",
+     "Nível alto",
+     "Escolhe qual meta vale agora."
+    ],
+    [
+     "baixo",
+     "passo",
+     "Nível baixo",
+     "Escolhe cada ação até cumprir a meta."
+    ],
+    [
+     "jogo",
+     "dado",
+     "Jogo",
+     "Mostra o estado depois de cada ação."
+    ]
+   ],
+   "fileiras": [
+    [
+     "alto"
+    ],
+    [
+     "baixo"
+    ],
+    [
+     "jogo"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "alto",
+     "baixo",
+     "Entrega a meta: minerar a pedra."
+    ],
+    [
+     "baixo",
+     "jogo",
+     "Manda ações, como girar e agarrar."
+    ],
+    [
+     "jogo",
+     "baixo",
+     "Devolve o novo estado do jogo.",
+     "dado"
+    ],
+    [
+     "baixo",
+     "alto",
+     "Avisa que a meta foi cumprida."
+    ]
+   ]
+  }
+ ],
  "origem": {
   "tipo": "anotacao",
   "issues": [

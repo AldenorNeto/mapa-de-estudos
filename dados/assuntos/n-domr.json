@@ -6,12 +6,17 @@
  "lugar": "Domain randomization fica dentro de Transferência porque é a técnica que faz a política transferir para variações do mesmo mundo.",
  "patente": 2,
  "motivo": "Varia a física no treino para o robô não estranhar o mundo real. Só importa a quem treina em simulação.",
- "frase": "Varia atrito, massa e gravidade no treino, para a política generalizar.",
+ "padrao": true,
+ "frase": "Domain randomization sorteia atrito, massa, gravidade e outros detalhes da simulação a cada episódio, para o agente não depender de um só mundo.",
  "explicacao": [
-  "Domain randomization é uma técnica de robustez: durante o treino, parâmetros físicos como atrito, massa dos objetos, gravidade e até latência de rede mudam aleatoriamente a cada episódio. A política não pode decorar uma configuração fixa.",
-  "A LSTM é a parte que se beneficia, porque precisa inferir as propriedades do mundo observando o movimento. Se uma caixa é mais pesada, a rede percebe a resistência e ajusta a força, uma forma de meta-aprendizado implícito. Foi essa robustez que permitiu empilhar caixas mesmo com o atrito do chão variando."
+  "Domain randomization é uma técnica de robustez. A cada episódio, a simulação sorteia atrito, massa dos objetos, gravidade ou até o atraso entre comando e movimento. A política não pode decorar uma configuração fixa, e o mundo real vira só mais um caso.",
+  "Uma rede com memória, como a LSTM, ganha com isso: observando o movimento, ela infere como é o mundo daquele episódio. Se a caixa resiste mais, aumenta a força. Faixas largas demais, porém, deixam a tarefa mais difícil de aprender."
  ],
- "exemplo": "Se uma caixa é mais pesada em um episódio, o agente percebe a resistência e ajusta a força aplicada.",
+ "exemplo": "Um braço robótico treina em simulação para empurrar caixas. Cada episódio sorteia o peso entre 1 e 3 kg. Ao notar que a caixa quase não se move, ele empurra mais forte. Números inventados.",
+ "desafio": {
+  "pergunta": "No depósito real, algumas caixas do braço robótico pesam 5 kg, e ele trava nelas. O que mudar no treino?",
+  "resposta": "Ampliar o sorteio do peso para cobrir 5 kg com folga, por exemplo de 1 a 6 kg, treinar de novo e medir também nas caixas leves."
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
