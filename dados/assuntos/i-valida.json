@@ -8,9 +8,9 @@
  "motivo": "Impede que um dado malformado chegue ao banco ou às regras do negócio sem que ninguém perceba.",
  "frase": "Validação na borda é conferir os dados que chegam de fora, com um schema, antes de o sistema usá-los. Validar só no navegador não basta.",
  "explicacao": [
-  "Dados que chegam de fora podem vir de um cliente modificado, de outro sistema ou de um arquivo editado à mão. O formulário no navegador ajuda o usuário, mas qualquer pessoa pode mandar uma requisição sem passar por ele.",
+  "Dados de fora podem vir de um cliente modificado, de outro sistema ou de um arquivo editado à mão. O formulário ajuda o usuário, mas não protege.",
   "O schema descreve a forma e os limites do dado: tipo, faixa e campos obrigatórios. Na entrada do serviço, o dado passa por esse schema uma vez. Se falhar, o pedido é recusado com um erro que diz qual campo está errado.",
-  "Depois dessa checagem, o resto do código pode confiar na forma e nos limites do dado. Repetir a conferência em todo lugar cria código duplicado e regras que divergem. Por isso o ponto de entrada é o lugar certo."
+  "Depois dessa checagem, o resto do código pode confiar na forma e nos limites do dado. Repetir a conferência em todo lugar cria código duplicado e regras que divergem."
  ],
  "exemplo": "Um endpoint recebe POST /pedidos com quantidade igual a -3. O tipo é número, então o JavaScript não reclama. O schema exige inteiro positivo, e o serviço responde 400 dizendo que quantidade precisa ser maior que zero.",
  "padrao": true,
@@ -97,5 +97,9 @@
    69
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Pedidos passam a chegar também por uma fila, que chama as regras sem passar pelo endpoint. Onde conferir a quantidade?",
+  "resposta": "Na entrada da fila, com o mesmo schema do endpoint. A fila é outra borda. Conferir dentro de cada regra espalharia cópias da checagem."
  }
 }

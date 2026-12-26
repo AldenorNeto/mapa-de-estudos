@@ -19,7 +19,7 @@
   "Imagine um gerador que manda um pedido a cada 100 ms. Se o servidor trava por 10 segundos, o gerador fica esperando a resposta e manda só um pedido nesse tempo. Os outros 99 pedidos que deveriam sair nunca entram na conta.",
   "Os tempos medidos ficam baixos, e o p99 parece bom mesmo com o usuário esperando 10 segundos. Para corrigir, o gerador envia em ritmo fixo e mede cada pedido a partir da hora em que deveria ter saído."
  ],
- "exemplo": "Um gerador manda 10 pedidos por segundo. Num travamento de 10 segundos, deveria ter enviado 100 pedidos, com esperas de até 10 segundos. Como só um foi enviado, a medida tem uma linha lenta e 99 medidas ausentes.",
+ "exemplo": "Um gerador manda 10 pedidos por segundo. Num travamento de 10 segundos, deveria ter enviado 100 pedidos, com esperas de até 10 segundos. Como só um foi enviado, a medida tem uma medida lenta e 99 medidas ausentes.",
  "erros": [
   "Achar que o servidor é rápido porque o p99 está baixo. O gerador pode ter escondido a espera.",
   "Medir latência de pico com clientes que esperam cada resposta antes de mandar a próxima."
@@ -40,5 +40,9 @@
    ],
    "nota": "10 pedidos por segundo vezes 10 s dá 100 pedidos."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Em 100 s, a 10 pedidos por segundo, há um travamento de 10 s e o resto responde em milissegundos. Que p99 cada gerador mostra?",
+  "resposta": "O que espera tem 1 lenta em 901 medidas, menos de 1%: p99 baixo. O de ritmo fixo tem 100 afetadas em 1.000, e o p99 fica perto de 9 s."
+ }
 }

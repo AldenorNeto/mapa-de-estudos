@@ -9,8 +9,8 @@
  "frase": "Padrão em React em que um componente recebe uma função como prop e chama essa função para decidir o que desenhar.",
  "explicacao": [
   "Um componente de lógica, por exemplo um que acompanha a posição do mouse, guarda o estado e não sabe como desenhar nada. Em vez de desenhar, ele chama a função recebida por prop, que decide a tela, e passa os dados para ela.",
-  "Assim, o mesmo comportamento serve a telas diferentes. A função costuma ir como children ou como uma prop de nome livre, como render. Quem usa o componente escreve a tela dentro dessa função.",
-  "Hoje, hooks customizados cobrem a maioria desses casos, com menos aninhamento de componentes. Mesmo assim, render props ainda aparecem em código antigo e em bibliotecas que expõem componentes com lógica pronta."
+  "Assim, o mesmo comportamento serve a telas diferentes. A função costuma ir como children ou como uma prop de nome livre, como render.",
+  "Hoje, hooks customizados cobrem a maioria desses casos, com menos aninhamento de componentes. Render props ainda aparecem em código antigo e em bibliotecas que expõem componentes com lógica pronta."
  ],
  "exemplo": "Um componente Rastreador guarda a posição do mouse e chama props.render(x, y). Uma tela mostra o número; outra desenha um quadrado que segue o cursor. A lógica é a mesma, e só muda a função passada.",
  "padrao": true,
@@ -78,5 +78,9 @@
    23
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "A página monta dois Rastreador, cada um seguindo o mouse só na própria área. Mover o mouse no primeiro muda o desenho do segundo?",
+  "resposta": "Não. Cada Rastreador montado guarda o próprio estado. O que se reaproveita é o comportamento, não o valor guardado."
  }
 }

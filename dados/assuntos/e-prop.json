@@ -17,12 +17,16 @@
  "frase": "Teste de propriedades verifica uma regra que deve valer para qualquer entrada, e a ferramenta gera muitos casos para tentar quebrá-la.",
  "explicacao": [
   "Um teste comum usa exemplos fixos, como somar 2 e 3. Um teste de propriedades diz uma regra geral, como ordenar uma lista não perder elementos. A ferramenta gera muitas listas e confere a regra em cada uma.",
-  "Quando uma entrada quebra a regra, a ferramenta reduz o caso até o menor exemplo que ainda falha. Isso ajuda a achar bordas que ninguém pensou em escrever, como listas vazias ou com valores repetidos.",
+  "Quando uma entrada quebra a regra, a ferramenta reduz o caso até o menor exemplo que ainda falha. Isso mostra bordas que ninguém pensou em escrever.",
   "O teste de propriedades não substitui os exemplos fixos. Ele é mais difícil de escrever, porque é preciso saber qual regra vale sempre."
  ],
  "exemplo": "Regra: inverter uma lista duas vezes devolve a lista original. A ferramenta testa listas vazias, listas com um item e listas com valores repetidos. Se a função tiver um defeito, como perder o último item, mostra a menor lista que quebra a regra, por exemplo [0].",
  "erros": [
   "Escrever um exemplo fixo disfarçado de propriedade. Ela precisa valer para qualquer entrada válida.",
   "Achar que a ferramenta sabe quais regras importam. A regra é escolha de quem escreve o teste."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Uma função inverter que devolve a lista sem mexer passa na regra de inverter duas vezes?",
+  "resposta": "Passa, pois nada muda nas duas chamadas. Falta outra propriedade, como o primeiro item da saída ser o último item da entrada."
+ }
 }

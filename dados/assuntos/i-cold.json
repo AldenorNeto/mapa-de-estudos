@@ -8,9 +8,9 @@
  "motivo": "Explica por que a primeira chamada de uma função sob demanda pode demorar mais que as seguintes.",
  "frase": "Cold start é a demora extra de uma chamada a uma função sem servidor, quando a plataforma precisa criar o ambiente antes de rodar o código.",
  "explicacao": [
-  "Em serverless, a plataforma cria o ambiente de execução quando a função é chamada. Se não existe nenhuma instância pronta, ela sobe o runtime, carrega o código e só então executa. Esse tempo extra é o cold start.",
-  "Quando já existe uma instância pronta, a chamada reaproveita o ambiente e começa mais rápido. Esse é o warm start. Em muitas plataformas o ambiente não é destruído no fim da chamada: fica congelado e pode ser reaproveitado, por um tempo que não é garantido.",
-  "Por isso, o que roda fora da função principal, como carregar configuração ou abrir conexão, acontece só uma vez por instância. Já um estado guardado em variável global não é confiável, porque a próxima chamada pode cair em outro ambiente."
+  "Se não existe instância pronta, a plataforma cria o ambiente, sobe o runtime, carrega o código e só então executa. Esse tempo extra é o cold start.",
+  "Com instância pronta, a chamada começa mais rápido: é o warm start. Em muitas plataformas o ambiente não é destruído no fim da chamada: fica congelado e pode ser reaproveitado, por um tempo que não é garantido.",
+  "O que roda fora da função principal, como abrir conexão, acontece uma vez por instância. Não confie em variável global: a próxima chamada pode cair em outra."
  ],
  "exemplo": "Uma função de relatório fica 10 minutos sem receber chamadas. A próxima leva 2 segundos a mais, porque a plataforma criou um novo ambiente. As chamadas seguidas depois disso levam 150 milissegundos. Os números são inventados.",
  "padrao": true,
@@ -23,7 +23,7 @@
  },
  "erros": [
   "Achar que cold start é o mesmo que gatilho agendado. O cron dispara a função, e o cold start é o custo de criar o ambiente para ela.",
-  "Achar que a reutilização acaba com o cold start. Ela reduz o efeito, mas não o elimina."
+  "Achar que a reutilização elimina o cold start."
  ],
  "figuras": [
   {
@@ -47,5 +47,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Cada instância atende uma chamada por vez. Um aviso periódico mantém uma aquecida, e chegam 20 relatórios juntos. O cold start sumiu?",
+  "resposta": "Não. Só um pega o ambiente pronto, e os outros podem exigir instâncias novas. Para o pico, reserve várias instâncias prontas ou aceite a demora."
+ }
 }

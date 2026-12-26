@@ -10,7 +10,7 @@
  "explicacao": [
   "Se o servidor guarda a sessão do usuário na memória, só aquela cópia reconhece o usuário. Quando o balanceador manda o próximo pedido para outra cópia, o login se perde. Um serviço stateless evita isso porque não depende da memória local.",
   "Na prática, o estado vai para fora: sessões em Redis, dados em banco, arquivos em armazenamento de objetos. Um token assinado, como o JWT, leva a informação junto com o pedido, sem depender da memória do servidor.",
-  "Com isso, o time pode subir ou derrubar cópias sem perder dado, e o crescimento horizontal fica simples. O custo é uma ida extra ao armazenamento externo quando o estado não vem no próprio pedido."
+  "O time sobe ou derruba cópias sem perder dado. O custo é uma ida extra ao armazenamento externo quando o estado não vem no próprio pedido."
  ],
  "exemplo": "Um carrinho de compras guarda os itens no Redis, não na memória da API. Quando a API roda em três cópias, o cliente pode pedir o carrinho em qualquer uma delas, e ele aparece igual.",
  "padrao": true,
@@ -105,5 +105,9 @@
    11
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Para poupar idas ao Redis, cada cópia guarda o carrinho lido por 1 minuto. A cópia 3 já o leu, e a 1 adiciona um item. O que a 3 mostra?",
+  "resposta": "Nesse minuto, o carrinho antigo, sem o item. A memória local virou estado divergente: leia do Redis."
  }
 }

@@ -24,5 +24,9 @@
  "erros": [
   "Usar ECB porque é o modo mais simples. Blocos iguais viram saídas iguais e o padrão aparece.",
   "Achar que cifra de fluxo dispensa nonce. Chave e nonce precisam ser únicos em cada uso."
- ]
+ ],
+ "desafio": {
+  "pergunta": "No envio aos poucos, alguém altera bytes no caminho. O programa usa só ChaCha20. Ele percebe?",
+  "resposta": "Não. ChaCha20 sozinho esconde o conteúdo, mas não autentica: os bytes alterados são decifrados sem erro. Use ChaCha20-Poly1305, que confere a integridade."
+ }
 }

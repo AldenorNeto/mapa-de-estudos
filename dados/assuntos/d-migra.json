@@ -8,14 +8,14 @@
  "motivo": "Mudar a estrutura de um banco em uso numa única etapa pode parar o sistema ou perder dados, e é difícil de desfazer.",
  "frase": "Migração de banco compatível é mudar a estrutura de um banco em uso em etapas, para que a versão antiga e a nova do sistema funcionem juntas.",
  "explicacao": [
-  "Mudar um banco em uso de uma vez só é arriscado. Enquanto a mudança acontece, a versão antiga do sistema continua rodando e lendo as mesmas tabelas. Se a troca quebrar essa leitura, o sistema para.",
-  "O caminho seguro tem fases. Primeiro, adiciona-se o que é novo sem remover nada. Depois, o sistema grava no formato novo sem abandonar o antigo, e os dados antigos são copiados. Só no fim o que sobrou é removido.",
-  "Cada etapa precisa funcionar sozinha, com o código de antes e o de agora. Assim, se algo der errado, volta-se uma etapa sem perder dados."
+  "Mudar um banco em uso de uma vez só é arriscado. A versão antiga continua lendo as mesmas tabelas, e se a leitura quebrar, o sistema para.",
+  "O caminho seguro tem fases. Primeiro, adiciona-se o que é novo sem remover nada. Depois, o sistema grava no formato novo sem abandonar o antigo, e os dados antigos são copiados. Só no fim, quando a leitura já usa o novo, o que sobrou é removido.",
+  "Cada etapa funciona com o código de antes e o de agora, e dá para voltar sem perder dados."
  ],
  "exemplo": "Uma tabela guarda o nome completo, e a equipe quer separar em nome e sobrenome. Primeiro cria as duas colunas novas. Depois o sistema grava nos dois formatos e copia os dados antigos. Por fim, a coluna antiga sai.",
  "erros": [
   "Renomear ou apagar uma coluna numa única mudança, com o sistema no ar.",
-  "Preencher dados antigos sem testar e descobrir o erro só depois da remoção.",
+  "Copiar dados sem testar e ver o erro só depois da remoção.",
   "Tratar a migração como um script simples, sem plano para voltar atrás."
  ],
  "padrao": true,
@@ -55,5 +55,9 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "desafio": {
+  "pergunta": "Todos já leem as colunas novas, mas um script noturno ainda grava só no nome completo. Pode apagar a antiga?",
+  "resposta": "Não. O script falharia, e o que ele grava não chega às novas. Faça-o gravar nos dois, recopie o que ele alterou e então apague."
  }
 }

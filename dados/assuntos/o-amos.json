@@ -17,7 +17,7 @@
  "frase": "Amostragem de rastros é guardar só uma parte dos traces, para que o custo de armazenamento não cresça junto com o tráfego.",
  "explicacao": [
   "Com muito tráfego, guardar todo trace pode sair caro. Na prática, escolhe-se uma fração, como 10%, ou regras, como guardar todos os erros e só uma parte das requisições normais.",
-  "No head sampling, a decisão é tomada no início, quando a requisição chega. É simples e barato, mas nesse momento ainda não se sabe se ela vai falhar, então erros podem ser descartados.",
+  "No head sampling, a decisão é tomada no início, quando a requisição chega. É barato, mas ainda não se sabe se ela vai falhar, então erros podem se perder.",
   "No tail sampling, a decisão vem depois que o trace termina, e então dá para guardar todos os erros e os traces lentos. Em troca, é preciso um componente que segure os traces até decidir."
  ],
  "exemplo": "Um serviço recebe 100.000 requisições por segundo. Com head sampling de 1%, ficam 1.000 traces por segundo, e um erro raro pode não ser guardado. Com tail sampling, todos os traces com erro ou acima de 5 s são guardados, e só 1% dos normais.",
@@ -49,5 +49,9 @@
  "erros": [
   "Achar que head sampling guarda todos os erros. Ele decide antes de saber se a requisição vai falhar.",
   "Achar que 10% aleatórios mantêm os erros. Uma falha rara pode cair fora da amostra."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Com o tail sampling do serviço, alguns pedidos respondem 200 em 1 s, mas cobram o valor errado. Eles ficam guardados?",
+  "resposta": "Não há garantia: contam como normais e só 1% fica. A aplicação precisa marcar o trace como suspeito, e a regra precisa guardar essa marca."
+ }
 }

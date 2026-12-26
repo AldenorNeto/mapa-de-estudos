@@ -9,10 +9,11 @@
  "padrao": true,
  "frase": "Ganhar uma qualidade do sistema quase sempre custa outra, e a escolha precisa ser assumida.",
  "explicacao": [
-  "Não existe arquitetura barata, rápida, sempre disponível e simples ao mesmo tempo. Cada escolha puxa para um lado. Guardar o mesmo dado em vários lugares melhora a disponibilidade, mas abre o risco de as cópias ficarem diferentes entre si.",
-  "Um trade-off bem feito tem três partes escritas: o que se ganha, o que se perde e por que a perda é aceitável neste caso. Sem a última parte, a escolha vira costume ou moda."
+  "Não existe arquitetura barata, rápida, sempre disponível e simples ao mesmo tempo. Guardar o mesmo dado em vários lugares melhora a disponibilidade, mas as cópias podem ficar diferentes.",
+  "Uma mudança demora a chegar às outras cópias. Esperar todas confirmarem mantém o acordo, mas é mais lento e trava se uma cair. Confirmar antes é rápido e pode errar. Sem rede entre regiões, resta recusar vendas ou acertar depois.",
+  "A escolha vale para cada dado: o estoque pode tolerar atraso e o pagamento não. Escreva o que se ganha, o que se perde, por que se aceita e o que faria rever."
  ],
- "exemplo": "Uma loja online pode guardar o estoque num banco único, que mostra o número exato, ou em cópias por região, que respondem mais rápido. O time escolheu as cópias. No Natal, duas pessoas compram o último tênis ao mesmo tempo e as duas recebem confirmação. A perda foi aceita por escrito: cancelar um pedido custa menos que deixar a página lenta.",
+ "exemplo": "Uma loja online pode guardar o estoque num banco único, sempre exato, ou em cópias por região, mais rápidas. O time escolheu as cópias. No Natal, duas pessoas compram o último tênis e ambas recebem confirmação. A perda foi aceita por escrito: cancelar um pedido custa menos que deixar a página lenta.",
  "figuras": [
   {
    "tipo": "comparar",
@@ -47,5 +48,13 @@
    "https://learn.microsoft.com/en-us/azure/well-architected/reliability/tradeoffs",
    "https://www.postgresql.org/docs/current/warm-standby.html"
   ]
+ },
+ "erros": [
+  "Escolher uma vez para o sistema todo.",
+  "Anotar o ganho e descobrir a perda só em produção."
+ ],
+ "desafio": {
+  "pergunta": "Alguém propõe dar a cada região uma cota das peças, vendida sem consultar as outras. O que se ganha e o que se perde?",
+  "resposta": "A mesma peça deixa de ser vendida duas vezes, e a resposta continua rápida. Em troca, uma região pode recusar um cliente enquanto sobram peças em outra."
  }
 }

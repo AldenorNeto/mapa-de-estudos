@@ -52,5 +52,9 @@
  "erros": [
   "Achar que OpenTelemetry é o backend onde os dados ficam guardados.",
   "Instrumentar com o SDK de um fornecedor e chamar isso de OTel."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Depois da troca, o time quer medir à parte o cálculo do frete, que hoje não aparece nos traces. Basta mexer no Collector?",
+  "resposta": "Não. O Collector só trata o que recebe. O span do frete precisa ser criado no código da API, com o SDK do OpenTelemetry."
+ }
 }

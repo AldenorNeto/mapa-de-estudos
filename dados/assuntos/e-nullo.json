@@ -45,5 +45,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Um teste precisa conferir que captureException é chamado quando o pagamento falha. O NoopTelemetry serve?",
+  "resposta": "Não. Ele descarta a chamada sem guardar nada, e o teste não tem o que conferir. Use uma versão falsa que anota as chamadas recebidas."
+ }
 }

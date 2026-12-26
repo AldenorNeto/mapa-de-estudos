@@ -8,11 +8,11 @@
  "motivo": "Decide onde a regra de negócio mora e o que fica fora dela, antes de escolher microserviços.",
  "frase": "Camadas separam interface, aplicação, domínio e infraestrutura, com dependências apontando para dentro.",
  "explicacao": [
-  "Organizar o backend em camadas separa a regra de negócio dos detalhes técnicos. A ordem típica vai do cliente à API, depois à aplicação e ao domínio, e termina na infraestrutura: banco, fila, cache e serviços externos.",
-  "Clean, Onion e Hexagonal são estilos que põem o domínio no centro. Tudo que fala com o mundo de fora passa por portas, que são contratos, e adaptadores, que fazem a ligação com cada tecnologia. Assim as dependências apontam para dentro. DDD organiza o domínio com linguagem própria e agregados, que são grupos de objetos tratados como uma unidade.",
-  "Um monólito modular é um sistema só, com módulos de fronteira forte. Microserviços são vários sistemas, cada um com seu deploy, e custam rede, consistência distribuída e operação. Por isso o caminho recomendado é começar pelo monólito modular e separar um serviço só quando escala ou o tamanho do time justificarem."
+  "Camadas separam a regra de negócio dos detalhes técnicos: interface, aplicação, domínio e infraestrutura, que é banco, fila e serviços externos.",
+  "Clean, Onion e Hexagonal são estilos que põem o domínio no centro. O que fala com o mundo de fora passa por portas, que são contratos, e adaptadores para cada tecnologia. Assim as dependências apontam para dentro. DDD organiza o domínio com linguagem própria e agregados, grupos de objetos tratados como um só.",
+  "Um monólito modular é um sistema só, com módulos de fronteira forte. Microserviços são vários sistemas, cada um com seu deploy, e custam rede, consistência distribuída e operação. Comece pelo monólito e separe um serviço só se escala ou time justificarem."
  ],
- "exemplo": "Um controller, a parte que recebe o pedido HTTP, passa para o service, que aplica o desconto. O repositório grava o resultado no PostgreSQL.",
+ "exemplo": "Um controller, a parte que recebe o pedido HTTP, passa para o service, que usa a regra de desconto do domínio. O repositório grava o resultado no PostgreSQL.",
  "padrao": true,
  "figuras": [
   {
@@ -87,5 +87,13 @@
   "issues": [
    69
   ]
+ },
+ "erros": [
+  "Deixar a regra do desconto no controller, onde só o pedido HTTP a alcança.",
+  "Criar as pastas de camada e ainda assim importar o banco de dentro do domínio."
+ ],
+ "desafio": {
+  "pergunta": "Para evitar conversão, alguém faz a porta do repositório devolver a linha do PostgreSQL, com os nomes das colunas. Os imports seguem certos. Aceita?",
+  "resposta": "Não. O formato do banco vaza para dentro: renomear uma coluna mexeria na aplicação e na regra. O adaptador converte a linha e entrega só o que se pede."
  }
 }

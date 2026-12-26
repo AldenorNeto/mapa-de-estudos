@@ -14,13 +14,17 @@
  "explicacao": [
   "Uma mudança grande junta muitas alterações. Se algo quebra, não se sabe qual delas causou o problema. Revisar também fica difícil, porque a pessoa precisa entender tudo de uma vez.",
   "Uma mudança pequena cabe numa leitura. Quando ela falha, a causa quase sempre está ali. E desfazer é simples, porque basta voltar essa única alteração.",
-  "Com a IA gerando código depressa, esse cuidado pesa mais. O código aparece rápido, então é fácil acumular muita mudança. Por isso o corte precisa ser feito antes de escrever tudo."
+  "Com a IA gerando código depressa, esse cuidado pesa mais. É fácil acumular mudança, então o corte precisa ser feito antes de escrever tudo."
  ],
- "exemplo": "Um time precisa trocar a forma de pagamento. Primeiro adiciona o campo novo, sem usá-lo. Depois passa o cálculo para o campo novo. Por fim, remove o antigo. Cada passo entra sozinho, e o sistema funciona em todos eles.",
+ "exemplo": "Um time precisa trocar a forma de pagamento. Primeiro adiciona o campo novo e o preenche, inclusive nos registros antigos, sem usá-lo. Depois passa o cálculo para o campo novo. Por fim, remove o antigo. Cada passo entra sozinho, sem quebrar o sistema.",
  "erros": [
   "Esperar a funcionalidade inteira para juntar tudo numa entrega só.",
   "Cortar a mudança de um jeito que deixa o sistema quebrado entre um passo e outro.",
   "Achar que pequeno é sempre melhor e cortar em pedaços sem sentido para quem usa."
  ],
- "padrao": true
+ "padrao": true,
+ "desafio": {
+  "pergunta": "No passo do cálculo, o time também para de gravar o campo antigo. Algo falha, e eles desfazem só esse passo. Volta tudo ao normal?",
+  "resposta": "Não. Os pagamentos feitos nesse intervalo ficaram sem o campo antigo, que o código anterior lê. Para o passo ter volta, grave os dois até a remoção."
+ }
 }

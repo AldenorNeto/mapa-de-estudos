@@ -17,8 +17,8 @@
  "motivo": "Escolher um método evita painel cheio de números sem resposta sobre se o serviço está bem.",
  "frase": "Os métodos são listas de sinais que dizem o que olhar: os quatro sinais dourados, o RED para serviços e o USE para recursos.",
  "explicacao": [
-  "Os quatro sinais dourados são latência, tráfego, erros e saturação. Eles ficaram conhecidos na prática de SRE e servem para olhar qualquer serviço, sem precisar saber o que ele faz por dentro.",
-  "O RED mede o que o usuário sente num serviço HTTP: quantas requisições chegam, quantas falham e quanto tempo levam. Ele cobre a parte de cima dos sinais, sem olhar CPU ou memória.",
+  "Os quatro sinais dourados são latência, tráfego, erros e saturação. Vêm da prática de SRE e servem a qualquer serviço.",
+  "O RED mede o que o usuário sente num serviço HTTP: quantas requisições chegam, quantas falham e quanto tempo levam. Ele cobre três dos quatro sinais e deixa de fora a saturação.",
   "O USE olha para recursos, como CPU, memória, disco e pool de conexões. Para cada um, mede a utilização, a saturação, que é a fila de espera, e os erros. Uma CPU em 85% pode ter processos esperando."
  ],
  "exemplo": "Um serviço de pagamentos recebe 2.000 requisições por segundo, com 0,4% de falhas e p95 de 240 ms: isso é RED. Na mesma hora, a CPU do servidor está em 85% e há processos esperando por ela: isso é USE, com saturação.",
@@ -50,5 +50,9 @@
  "erros": [
   "Usar RED para medir CPU ou disco. Para recurso, o método certo é o USE.",
   "Achar que utilização alta é o mesmo que saturação. A fila de espera é o sinal de saturação."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O p95 do pagamento sobe para 900 ms, e a CPU está em 30%, sem fila. Você aumenta o servidor?",
+  "resposta": "Não. O RED mostra o sintoma, e a CPU está livre. Aplique o USE aos outros recursos, como pool de conexões e disco, procurando fila."
+ }
 }

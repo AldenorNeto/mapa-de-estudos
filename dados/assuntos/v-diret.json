@@ -9,7 +9,7 @@
  "frase": "Atributos especiais do template do Vue, marcados com v-, que ligam um valor ou um evento a um elemento.",
  "explicacao": [
   "Uma diretiva é um atributo do template que começa com v-. O v-bind liga um atributo do elemento a uma expressão do componente. Com v-bind:title=\"texto\", o título acompanha a variável texto. O atalho é só o dois-pontos: :title.",
-  "O v-on escuta um evento do elemento e executa uma expressão ou um método. v-on:click=\"contar\" chama contar ao clique, e o atalho é a arroba: @click=\"contar\". Quando a variável muda, a tela se atualiza sozinha.",
+  "O v-on escuta um evento do elemento e executa uma expressão ou um método. v-on:click=\"contar\" chama contar ao clique, e o atalho é a arroba: @click=\"contar\". Quando uma variável que o Vue observa muda, a tela se atualiza sozinha.",
   "O v-model junta as duas coisas num campo de formulário: liga o valor do campo à variável e atualiza a variável quando o usuário digita."
  ],
  "exemplo": "Um botão de curtir tem <button :class=\"{ ativo: curtido }\" @click=\"curtido = !curtido\">. Ao clicar, a variável curtido se inverte, e a classe ativo aparece ou some.",
@@ -24,5 +24,9 @@
  "erros": [
   "Usar title=\"texto\" achando que liga a variável. Sem v-bind ou dois-pontos, o valor é um texto fixo.",
   "Achar que : e @ são outra sintaxe. São só atalhos de v-bind e v-on."
- ]
+ ],
+ "desafio": {
+  "pergunta": "No botão de curtir, um colega escreve :click=\"curtir\" no lugar de @click=\"curtir\". Por que clicar não chama a função?",
+  "resposta": "Os dois-pontos são v-bind: ligam um valor a um atributo ou propriedade chamada click. Para escutar o clique é preciso v-on, com o atalho arroba."
+ }
 }

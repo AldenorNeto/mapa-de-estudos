@@ -43,5 +43,13 @@
    55
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Criar um módulo comum que vira depósito de tudo e prende todos entre si.",
+  "Criar os módulos e um importar as partes internas do outro."
+ ],
+ "desafio": {
+  "pergunta": "Faturamento já chama uma função pública de estoque. Agora estoque chama outra de faturamento, para mostrar a última fatura. Está resolvido?",
+  "resposta": "Ainda não. Um passa a depender do outro, e nenhum muda ou é testado sozinho. Uma saída é a página pedir os dados aos dois módulos e juntar."
  }
 }

@@ -9,7 +9,7 @@
  "frase": "Cifras clássicas são métodos antigos que trocam ou embaralham letras segundo uma regra, como a cifra de César, que deslocava cada letra três posições.",
  "explicacao": [
   "Na cifra de César, A vira D, B vira E e assim por diante. Quem conhece o deslocamento lê a mensagem. A cifra de substituição é mais geral: cada letra vira outra segundo uma tabela.",
-  "A cifra de Vigenère usa uma palavra-chave para variar o deslocamento. Pareceu forte por muito tempo, mas as letras repetidas deixam padrões, e a análise de frequência quebra o texto.",
+  "A cifra de Vigenère usa uma palavra-chave para variar o deslocamento. Pareceu forte por muito tempo, mas a palavra-chave se repete e deixa padrões, e a análise de frequência quebra o texto.",
   "Essas cifras ajudam a entender a ideia de transformação reversível, mas não protegem dados hoje. A lição é que a segurança depende da chave e da imprevisibilidade dela, não de esconder o método."
  ],
  "exemplo": "Com César de deslocamento 3, a palavra CASA vira FDVD. Num texto de 200 letras, a letra mais frequente no código costuma corresponder a A ou E, e isso já revela o deslocamento.",
@@ -24,5 +24,9 @@
  "erros": [
   "Achar que esconder o método é a defesa. O princípio moderno é o oposto: o método pode ser público e só a chave é secreta.",
   "Confundir cifra com hash. A cifra volta ao texto com a chave; o hash não volta."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Em vez de César, usa-se uma tabela de substituição embaralhada, com muitíssimas combinações. O texto de 200 letras ficou seguro?",
+  "resposta": "Não. Testar todas as tabelas é inviável, mas cada letra ainda vira sempre a mesma. A contagem de frequência continua entregando pistas."
+ }
 }

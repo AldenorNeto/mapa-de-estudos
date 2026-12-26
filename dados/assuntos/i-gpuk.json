@@ -22,7 +22,7 @@
  },
  "erros": [
   "Esquecer a capacidade graphics, e o Vulkan não achar o driver no container.",
-  "Pôr a API e o renderizador no mesmo nó de GPU."
+  "Pedir GPU para um pod que só usa CPU e prender a placa sem usar."
  ],
  "figuras": [
   {
@@ -51,5 +51,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Para o pendente dividir uma placa com outro pod, o time faz cada um pedir nvidia.com/gpu: 0.5. Funciona?",
+  "resposta": "Não. Esse tipo de recurso só aceita números inteiros. Para compartilhar, configure o device plugin, por exemplo com time-slicing, que anuncia várias unidades por placa sem separar a memória."
+ }
 }

@@ -23,6 +23,10 @@
  },
  "erros": [
   "Achar que assinatura prova que o dono usou a chave. A chave pode ter sido roubada; o sistema só sabe que a chave foi usada.",
-  "Confundir com confidencialidade. Não repúdio não esconde o conteúdo; ele prova a autoria."
- ]
+  "Confundir com confidencialidade. Não repúdio não esconde o conteúdo; ele ajuda a atribuir a autoria."
+ ],
+ "desafio": {
+  "pergunta": "A chave de Ana vazou em março. Ela diz que o ladrão fez o contrato, que traz escrita uma data de janeiro. Essa data a desmente?",
+  "resposta": "Não. Quem tem a chave pode escrever qualquer data e assinar. É preciso prova de um terceiro, como um carimbo do tempo, de que a assinatura já existia antes do vazamento."
+ }
 }

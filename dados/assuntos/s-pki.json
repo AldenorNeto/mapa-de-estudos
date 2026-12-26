@@ -8,9 +8,9 @@
  "motivo": "Sem certificado, a chave pública de um site pode ser trocada por uma falsa sem que o visitante perceba.",
  "frase": "Certificado é um documento digital que liga uma chave pública a uma identidade, e a PKI é o sistema que emite e confere esses documentos.",
  "explicacao": [
-  "Uma chave pública sozinha não diz de quem é. Quem a recebe precisa saber que ela pertence ao servidor certo. O certificado traz o nome do dono, a chave pública e a assinatura de uma autoridade certificadora (CA).",
-  "A confiança forma uma cadeia. O certificado do site é assinado por uma CA intermediária, e essa por uma CA raiz. O navegador já traz uma lista de raízes em que confia. Se a cadeia fecha nelas, o prazo vale e o nome confere, o certificado é aceito.",
-  "PKI é o conjunto: as CAs, as regras de emissão e revogação e os sistemas de checagem. O ponto frágil é a revogação: com a chave roubada, o certificado vale até a revogação chegar, e nem todo cliente checa."
+  "A chave pública sozinha não diz de quem é. O certificado traz o nome do dono, a chave e a assinatura de uma autoridade certificadora (CA).",
+  "A confiança forma uma cadeia: o certificado do site é assinado por uma CA intermediária, e essa por uma CA raiz. O navegador traz uma lista de raízes em que confia. Se a cadeia fecha nelas, o prazo vale e o nome confere, o certificado é aceito.",
+  "PKI é o conjunto de CAs, regras e sistemas de checagem. O ponto frágil é a revogação: roubada a chave, o certificado vale até ela chegar, e há cliente que não checa."
  ],
  "exemplo": "A loja exemplo.com apresenta um certificado com o nome do site, a chave pública da loja e a assinatura de uma CA ligada a uma raiz conhecida. Um site falso com certificado de CA desconhecida é recusado.",
  "figuras": [
@@ -42,7 +42,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o cadeado garante que o site é honesto. Ele mostra que há um certificado válido para o domínio, não que o conteúdo é confiável.",
-  "Confundir o certificado com a chave privada. O certificado é público; a chave privada do servidor precisa ficar secreta."
- ]
+  "Achar que o cadeado garante site honesto. Ele mostra um certificado válido para o domínio.",
+  "Confundir o certificado, que é público, com a chave privada, que fica secreta."
+ ],
+ "desafio": {
+  "pergunta": "Um impostor copia o certificado da loja, público, para o seu servidor, sem a chave privada. O navegador aceita a conexão?",
+  "resposta": "Não. Cadeia, prazo e nome conferem, mas o servidor também precisa provar na conexão que tem a chave privada. Copiar não basta."
+ }
 }

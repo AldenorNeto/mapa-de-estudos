@@ -8,11 +8,11 @@
  "motivo": "Em AES-GCM, reutilizar o nonce com a mesma chave quebra a proteção de quem usa, e nada no texto cifrado avisa do erro.",
  "frase": "Nonce e IV são valores usados uma única vez com a chave, para que a mesma chave gere saídas diferentes em cada mensagem.",
  "explicacao": [
-  "Uma cifra simétrica com a mesma chave e a mesma entrada gera sempre a mesma saída. Isso revela mensagens iguais. Para evitar, cada cifragem recebe um valor extra: o IV (vetor de inicialização) ou o nonce (número usado uma vez).",
-  "O nome muda conforme o modo, mas a regra é a mesma: o valor é único para cada mensagem com aquela chave. Não precisa ser secreto e pode ir junto com o texto cifrado. No CBC, também precisa ser imprevisível. Em AES-GCM, repetir o nonce expõe as mensagens afetadas e pode permitir forjar outras.",
-  "O nonce pode ser um contador, que exige guardar o último valor usado, ou um número aleatório, que dispensa esse controle. Com volume muito grande, o aleatório repete mais, e a chave precisa ser trocada antes."
+  "Sem um valor extra, a mesma chave e a mesma entrada geram a mesma saída, o que revela mensagens iguais. Esse valor é o IV ou o nonce.",
+  "O nome muda com o modo, mas ele é único por mensagem com aquela chave. Pode ir junto com o texto cifrado. No CBC, também precisa ser imprevisível. Em AES-GCM, repetir o nonce expõe as mensagens afetadas e pode permitir forjar outras.",
+  "Pode ser um contador, que exige guardar o último valor, ou aleatório. Com volume enorme, o aleatório pode repetir, e a chave precisa ser trocada antes."
  ],
- "exemplo": "Um app guarda o contador de nonce só na memória. Ao reiniciar, o contador volta para zero e a sessão nova gera um nonce que a sessão antiga já usou com a mesma chave AES-GCM.",
+ "exemplo": "Um app guarda o contador de nonce só na memória. Ao reiniciar, o contador volta para zero e repete nonces já usados com a mesma chave AES-GCM.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o IV precisa ficar em segredo. Ele pode ir em claro; o que precisa ser secreto é a chave.",
-  "Reusar o nonce porque é só um número. Em GCM isso quebra sigilo e autenticidade.",
-  "Confundir nonce com senha. Nonce não prova identidade; só evita que a mesma saída se repita."
- ]
+  "Achar que o IV precisa ficar em segredo. Secreta é a chave.",
+  "Reusar o nonce porque é só um número. Em GCM isso quebra sigilo e autenticidade."
+ ],
+ "desafio": {
+  "pergunta": "O app passa a salvar o contador em disco a cada 100 mensagens e, ao reiniciar, retoma o valor salvo. Resolveu?",
+  "resposta": "Não. Os nonces usados depois do último salvamento, até cerca de 100, se repetem. Salve adiante: reserve no disco um bloco de 100 antes de usá-lo."
+ }
 }
