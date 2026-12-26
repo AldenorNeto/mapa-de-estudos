@@ -8,11 +8,11 @@
  "motivo": "Mostra por que um agente treinado só com acertos alheios falha ao sair do roteiro, e por que o erro cresce ao longo do caminho.",
  "frase": "Aprendizado por imitação é treinar o agente a copiar ações mostradas por um especialista, em vez de descobrir tudo por tentativa e erro.",
  "explicacao": [
-  "Demonstrações são pares de estado e ação registrados por alguém que sabe fazer a tarefa. O modelo aprende a prever a ação do especialista em cada estado. Assim o treino começa com um comportamento bom e evita longos períodos de erro.",
-  "O problema aparece quando o agente sai do caminho das demonstrações. Ele entra em estados que nunca viu, e os erros se acumulam. Esse efeito se chama erro composto ou deriva de distribuição.",
-  "Por isso, muitos métodos combinam imitação com reforço: a imitação dá o ponto de partida, e o reforço ajusta o comportamento no ambiente. Outra saída é pedir ao especialista correções nos estados em que o agente se perdeu."
+  "Demonstrações são pares de estado e ação de quem sabe fazer. O modelo aprende a prever a ação do especialista, e o treino começa de um comportamento bom.",
+  "Fora do caminho demonstrado, o agente vê estados novos e os erros se acumulam: erro composto, ou deriva de distribuição.",
+  "Por isso se combina imitação, como ponto de partida, com reforço, ou se pedem ao especialista correções onde o agente se perdeu."
  ],
- "exemplo": "Um braço robótico aprende a servir café com 50 demonstrações de uma pessoa. Treinado só nelas, uma pequena falha leva o braço a uma posição que nunca viu, e ele erra de novo. Com correções do operador em cada desvio, o erro cresce bem menos. Números inventados para o exemplo.",
+ "exemplo": "Um braço aprende a servir café com 50 demonstrações. Só com elas, uma pequena falha o leva a uma posição nunca vista, e ele erra de novo. Com correções em cada desvio, o erro cresce bem menos. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que basta copiar. A demonstração cobre só os caminhos bons, e o agente precisa de algo para os desvios.",
-  "Usar demonstrações de um especialista ruim. O modelo copia também os erros dele."
- ]
+  "Achar que basta copiar os caminhos bons.",
+  "Usar um especialista ruim. O modelo copia também os erros."
+ ],
+ "desafio": {
+  "pergunta": "Em vez de corrigir desvios, a pessoa grava mais 500 demonstrações perfeitas. Isso ensina o braço a se recuperar de uma falha?",
+  "resposta": "Quase não. Podem reduzir a chance de sair do caminho, mas só mostram o caminho bom. Falta o que fazer depois do escorregão: exemplos que começam fora de posição ou correções."
+ }
 }

@@ -8,9 +8,9 @@
  "motivo": "É a falha mais comum de quem treina um modelo e olha só o erro do treino. Quando acontece, a nota do treino engana.",
  "frase": "Quando o modelo decora os exemplos de treino, inclusive o ruído, e erra em dados novos.",
  "explicacao": [
-  "Um modelo com muitos parâmetros pode ajustar cada ponto do treino, inclusive o barulho que não se repete. O erro no treino fica quase zero, e a sensação é de que ele aprendeu. Em dados novos, o erro sobe, porque o ruído decorado não existe mais.",
-  "Por isso o erro do treino não basta para medir um modelo. É preciso separar os dados em treino, validação e teste. A validação ajuda a escolher o ajuste, e o teste fica guardado até o fim para dar uma nota honesta.",
-  "O overfitting costuma aparecer com poucos dados, muitas variáveis ou treino longo demais. Simplificar o modelo, coletar mais dados e parar o treino no momento certo ajudam, mas nenhum desses itens garante que o problema sumiu."
+  "Um modelo com muitos parâmetros pode ajustar até o ruído do treino. O erro no treino fica quase zero, mas em dados novos sobe, porque o ruído não se repete.",
+  "Por isso se separam treino, validação e teste. A validação escolhe o ajuste, e o teste fica guardado até o fim para a nota honesta.",
+  "Aparece com poucos dados, muitas variáveis ou treino longo. Simplificar, coletar mais e parar na hora certa ajudam, sem garantia."
  ],
  "exemplo": "Um modelo acerta 99 de cada 100 notas fiscais de treino, mas só 71 de cada 100 notas de um mês novo. Números inventados para o exemplo, que mostram o padrão.",
  "padrao": true,
@@ -24,5 +24,9 @@
  "erros": [
   "Achar que erro baixo no treino significa modelo bom.",
   "Usar o teste para escolher o modelo. Depois dessa escolha, ele deixa de ser um teste de verdade."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Outro modelo acerta 72 de cada 100 notas no treino e 71 no mês novo. É overfitting, e parar o treino mais cedo ajuda?",
+  "resposta": "Não. Treino e dados novos erram quase igual, então ele não decorou: falta capacidade ou informação. Vale um modelo mais rico, variáveis melhores ou mais treino, comparando na validação."
+ }
 }

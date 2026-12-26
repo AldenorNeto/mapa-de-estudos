@@ -8,9 +8,9 @@
  "motivo": "Mostra como achar grupos em dados sem rótulo, por exemplo padrões de operação numa fábrica. Difere da detecção de anomalias, que procura o raro.",
  "frase": "Separar os dados em grupos de itens parecidos, sem que ninguém tenha dito antes quais são os grupos.",
  "explicacao": [
-  "O algoritmo recebe só os dados, sem rótulos, e procura pontos que ficam perto uns dos outros. O K-Means recebe de quem usa o número de grupos, põe cada ponto no centro mais próximo e recalcula os centros até parar.",
-  "O DBSCAN não pede o número de grupos. Ele junta pontos que têm muitos vizinhos por perto e deixa sem grupo os pontos isolados. Por isso lida melhor com formatos que não são bolas, como faixas e curvas.",
-  "O resultado precisa ser lido por uma pessoa. Não existe um agrupamento certo: o número e o formato dependem do algoritmo escolhido e da medida de distância usada."
+  "O algoritmo recebe só os dados e procura pontos próximos. No K-Means, quem usa diz o número de grupos; cada ponto vai ao centro mais próximo e os centros são recalculados até parar.",
+  "O DBSCAN não pede o número. Junta pontos com muitos vizinhos, deixa os isolados sem grupo e lida melhor com faixas e curvas.",
+  "Não existe um agrupamento certo: o resultado depende do algoritmo e da distância, e alguém precisa interpretá-lo."
  ],
  "exemplo": "Uma fábrica tem 2 000 leituras de sensores por hora. O K-Means, com 3 grupos, separa a operação em ritmo leve, normal e forte. Se os pontos formam faixas, o DBSCAN tende a separá-las melhor, sem precisar do número 3. Números inventados.",
  "padrao": true,
@@ -49,5 +49,9 @@
  "erros": [
   "Tratar cada grupo como uma categoria verdadeira. O algoritmo separa, mas não diz o que o grupo significa.",
   "Esquecer de padronizar as variáveis. Colunas com números grandes dominam a distância."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Alguém pede 5 grupos ao K-Means e recebe 5. Isso mostra que a fábrica opera em 5 ritmos, e não em 3?",
+  "resposta": "Não. O K-Means entrega o número pedido, mesmo partindo um ritmo real em dois. Veja o que difere entre os grupos, compare outros números e confirme com quem conhece a operação."
+ }
 }

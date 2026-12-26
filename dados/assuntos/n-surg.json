@@ -24,5 +24,9 @@
    33
   ],
   "completado": true
+ },
+ "desafio": {
+  "pergunta": "Agora entra uma informação nova na observação, ligada a neurônios antigos. Zerar os pesos dessa ligação é o mesmo erro de zerar unidades novas?",
+  "resposta": "Não. Com peso zero, a rede começa se comportando como antes. Os neurônios antigos já são diferentes, então cada peso novo recebe um ajuste próprio. Unidades novas iguais é que ficariam presas juntas."
  }
 }

@@ -8,11 +8,11 @@
  "motivo": "Mostra como transformar dados de muitas dimensões num mapa de duas que se lê. Ajuda a lembrar que a vizinhança na grade é o que importa.",
  "frase": "Mapa auto-organizável é uma rede que espalha os dados numa grade, de modo que itens parecidos caem em posições vizinhas.",
  "explicacao": [
-  "A rede tem uma grade de neurônios, e cada um guarda um vetor de pesos do mesmo tamanho da entrada. Para cada dado, o neurônio cujo vetor fica mais perto dele ganha. Esse neurônio e os vizinhos na grade puxam seus pesos um pouco na direção do dado.",
-  "Com o tempo, o raio de vizinhança diminui e o mapa se estabiliza. Regiões vizinhas da grade passam a representar dados parecidos. Por isso o mapa serve para ver dados de muitas dimensões num plano, ou para agrupar.",
-  "O mapa não dá nome aos grupos e depende de escolhas como o tamanho da grade e a taxa de aprendizado. Também não gera dados novos: ele só organiza os que já existem."
+  "Cada neurônio da grade guarda um vetor de pesos do tamanho da entrada. Para cada dado, ganha o neurônio de vetor mais próximo. Ele e os vizinhos na grade puxam os pesos na direção do dado.",
+  "Com o tempo, o raio de vizinhança diminui e o mapa se estabiliza, com regiões vizinhas representando dados parecidos. Serve para ver dados de muitas dimensões num plano ou agrupar.",
+  "Ele não nomeia os grupos, não gera dados novos e depende do tamanho da grade e da taxa de aprendizado."
  ],
- "exemplo": "Cada dado é uma cor com três valores: vermelho, verde e azul. Uma grade de 10 por 10, com 100 neurônios, recebe milhares de cores sorteadas. No mapa final, tons de azul ficam num canto e tons de amarelo no outro. Números inventados para o exemplo.",
+ "exemplo": "Cada dado é uma cor com vermelho, verde e azul. Uma grade de 10 por 10 recebe milhares de cores. No fim, os azuis ficam num canto e os amarelos no outro. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,9 @@
  "erros": [
   "Achar que o mapa aprende rótulos. Ele não usa rótulos: a organização vem da semelhança entre os dados.",
   "Confundir com autoencoder. O autoencoder reconstrói a entrada; o mapa só posiciona os dados numa grade."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Para treinar mais rápido, alguém atualiza só o neurônio vencedor desde o começo, sem os vizinhos. As cores ainda saem organizadas na grade?",
+  "resposta": "Não se deve esperar isso. Cada neurônio ainda se aproxima de algumas cores, mas nada liga posições vizinhas. É o puxão nos vizinhos que cria o mapa."
+ }
 }

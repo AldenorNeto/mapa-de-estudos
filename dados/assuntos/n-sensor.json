@@ -19,5 +19,13 @@
    29
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Enviar um raio sem leitura como distância 0, que a rede entende como parede colada.",
+  "Misturar medidas de escalas muito diferentes sem normalizar, e deixar a de números grandes dominar."
+ ],
+ "desafio": {
+  "pergunta": "O robô bate em pés de cadeira que caem entre dois raios. Montar a grade de 20 por 20 com as mesmas 8 medidas resolve?",
+  "resposta": "Não. Os 400 valores sairiam das mesmas 8 medidas, e o pé entre os raios continua invisível. É preciso mais raios ou acumular leituras enquanto o robô se move."
  }
 }

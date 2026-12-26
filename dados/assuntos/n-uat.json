@@ -23,5 +23,9 @@
  "erros": [
   "Achar que o teorema garante aprendizagem. Ele só diz que a representação existe.",
   "Achar que rede grande generaliza sozinha. Generalização é outra questão, sem garantia do teorema."
- ]
+ ],
+ "desafio": {
+  "pergunta": "A rede imitou bem a temperatura medida das 6h às 18h. Alguém cita o teorema para usá-la às 23h. Isso se sustenta?",
+  "resposta": "Não. O teorema fala de uma faixa limitada de entradas, e 23h está fora da faixa ajustada. Mesmo dentro dela, ele só diz que existem pesos bons. Para a noite, é preciso ter dados da noite, treinar e medir o erro."
+ }
 }

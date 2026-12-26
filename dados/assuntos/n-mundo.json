@@ -8,9 +8,9 @@
  "motivo": "Sem ele, cada aprendizado depende de testar no ambiente real. Com ele, o agente imagina consequências antes de agir, o que muda a escolha entre planejar e aprender direto.",
  "frase": "Modelo de mundo é uma previsão interna de como o ambiente reage às ações do agente, usada para imaginar consequências antes de agir.",
  "explicacao": [
-  "Em RL, o agente costuma aprender só por tentativa e erro no ambiente real. Um modelo de mundo acrescenta uma peça: uma função que, dado o estado atual e uma ação, prevê o próximo estado e a recompensa.",
-  "Com esse modelo, o agente testa caminhos na imaginação e executa só o melhor. Isso reduz as tentativas reais, que podem ser caras ou perigosas em robôs e carros.",
-  "Nem todo método usa modelo. Os que usam podem planejar com ele ou treinar com experiência imaginada; os sem modelo aprendem direto da experiência. O modelo pode prever a imagem inteira ou só um estado latente, um resumo compacto."
+  "Um modelo de mundo é uma função que, dado o estado e uma ação, prevê o próximo estado e a recompensa.",
+  "Com ele, o agente testa caminhos na imaginação e executa só o melhor, poupando tentativas reais, caras ou perigosas em robôs e carros.",
+  "Há métodos sem modelo, que aprendem direto da experiência. Os com modelo planejam ou treinam com experiência imaginada, prevendo a imagem inteira ou um estado latente, um resumo compacto."
  ],
  "exemplo": "Um braço robótico empilha caixas. Testar cada movimento no mundo real leva 10 segundos e pode derrubar a pilha. Com um modelo que prevê a queda, ele simula 200 sequências de movimentos em cada passo e executa só a melhor. Os números são inventados para o exemplo.",
  "padrao": true,
@@ -24,8 +24,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o modelo de mundo decide sozinho. Ele só prevê; quem escolhe a ação é a política ou o planejador.",
-  "Confiar na previsão longe dos dados vistos. O erro do modelo cresce e o plano sai ruim."
+  "Achar que o modelo decide sozinho. Ele só prevê; a política ou o planejador escolhe.",
+  "Confiar na previsão longe dos dados vistos, onde o erro cresce."
  ],
  "figuras": [
   {
@@ -87,5 +87,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Chegam caixas bem mais pesadas que as vistas pelo modelo. Vale executar direto a sequência que ele aponta como melhor entre as 200?",
+  "resposta": "Não. As 200 previsões saem do mesmo modelo, fora do que ele conhece, e podem errar juntas. Teste devagar com as caixas novas, atualize o modelo e compare previsão e resultado."
+ }
 }

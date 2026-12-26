@@ -8,11 +8,10 @@
  "motivo": "Escolher gamma é decidir o horizonte do agente: quantos passos à frente ele consegue levar em conta ao decidir agora.",
  "frase": "Fator de desconto, ou gamma, é um número entre 0 e 1 que diz quanto o agente valoriza recompensas futuras em comparação com as imediatas.",
  "explicacao": [
-  "Para decidir, o agente soma as recompensas que virão depois de uma ação. Gamma faz cada recompensa futura valer menos: a que está k passos à frente é multiplicada por gamma elevado a k.",
-  "Com gamma perto de 0, o agente é míope e pensa só no próximo passo. Com gamma perto de 1, pensa em longo prazo. Valores como 0,99 e 0,995 são comuns, mas a escolha depende de quanto tempo leva até a consequência chegar.",
-  "Um exemplo de conta: um evento 170 passos depois, com gamma 0,995, ainda vale cerca de 43% do valor. Com gamma 0,99, vale cerca de 18%. Em episódios longos, gamma pequeno faz o agente ignorar o que importa no fim."
+  "O agente soma as recompensas que vêm depois de uma ação. A que está k passos à frente é multiplicada por gamma elevado a k.",
+  "Com gamma perto de 0, o agente é míope. Perto de 1, pensa em longo prazo. Valores como 0,99 e 0,995 são comuns, mas a escolha depende de quanto a consequência demora."
  ],
- "exemplo": "Um agente sobrevive a um ciclo de 170 passos e ganha 1,5 no fim. Com gamma 0,995, esse ganho ainda pesa 43% no começo do ciclo; com 0,99, pesa 18%, e o agente não se prepara cedo. Contas: 0,995 elevado a 170 dá 0,43; 0,99 elevado a 170 dá 0,18.",
+ "exemplo": "Um agente sobrevive a um ciclo de 170 passos e ganha 1,5 no fim. Com gamma 0,995, esse ganho pesa 43% no começo; com 0,99, só 18%, e o agente não se prepara cedo.",
  "padrao": true,
  "figuras": [
   {
@@ -47,7 +46,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que gamma é a taxa de aprendizado. Gamma define o peso do futuro; a taxa de aprendizado é outro número.",
-  "Usar gamma igual a 1 em tarefa sem fim sem perceber. A soma pode crescer sem limite."
- ]
+  "Confundir gamma, o peso do futuro, com a taxa de aprendizado.",
+  "Usar gamma 1 em tarefa sem fim. A soma pode crescer sem limite."
+ ],
+ "desafio": {
+  "pergunta": "O ciclo passa a durar 500 passos. Entre gamma 0,995 e 0,999, qual mantém o ganho final pesando mais da metade no começo?",
+  "resposta": "Só o 0,999: elevado a 500, dá cerca de 0,61. Com 0,995 sobra 0,08, e o agente quase ignora o fim. O gamma que servia para 170 passos deixou de servir."
+ }
 }

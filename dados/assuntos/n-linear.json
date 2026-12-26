@@ -8,11 +8,11 @@
  "motivo": "Prevê um número com uma reta e erro quadrático. É a referência para comparar com a regressão logística, que dá probabilidade.",
  "frase": "Modelo que ajusta uma reta aos exemplos com resposta conhecida para prever um número, como a conta de luz de uma casa.",
  "explicacao": [
-  "A regressão linear ajusta uma reta, ou um plano quando há várias entradas, aos exemplos de treino. A previsão é a soma dos pesos vezes as entradas. O treino escolhe os pesos que deixam menor o erro ao quadrado, isto é, a diferença entre o valor real e o previsto, elevada ao quadrado.",
-  "Ela existe porque muitos fenômenos são quase lineares numa faixa de valores, e a reta é fácil de explicar e de conferir. Com o erro ao quadrado, os pesos podem sair de uma conta direta, sem iteração.",
-  "Falha quando a relação não é uma reta, como um preço que cai e depois sobe. Também sofre com valores extremos, que pesam muito no erro ao quadrado. Para sim ou não, use a regressão logística, que estima probabilidade."
+  "Ajusta uma reta, ou um plano com várias entradas. A previsão soma os pesos vezes as entradas. O treino busca o menor erro ao quadrado, a diferença entre real e previsto elevada ao quadrado.",
+  "É fácil de explicar e conferir, e os pesos podem sair de uma conta direta, sem iteração.",
+  "Falha se a relação não é reta e sofre com valores extremos, que pesam muito. Para sim ou não, use a regressão logística, que estima probabilidade."
  ],
- "exemplo": "Uma companhia de luz observa casas de 50 m² com conta de 90 reais e casas de 100 m² com conta de 150 reais. A reta que passa por esses dois pontos prevê 120 reais para uma casa de 75 m². Números inventados para o exemplo.",
+ "exemplo": "Casas de 50 m² pagam 90 reais de luz e casas de 100 m² pagam 150. A reta por esses pontos prevê 120 reais para 75 m². Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Usar a regressão linear para classificar, como dizer se um e-mail é spam. Para isso a saída é uma categoria.",
-  "Confiar na reta para prever valores muito acima dos dados de treino."
- ]
+  "Usar para classificar, como dizer se um e-mail é spam.",
+  "Confiar na reta muito além dos dados de treino."
+ ],
+ "desafio": {
+  "pergunta": "Entra uma terceira casa, de 75 m², com conta de 420 reais por um vazamento. O que acontece com a previsão para 50 m²?",
+  "resposta": "Sobe de 90 para 190 reais. A inclinação continua 1,2, mas a reta sobe 100 para se aproximar do ponto estranho. Investigue esse valor antes de treinar."
+ }
 }

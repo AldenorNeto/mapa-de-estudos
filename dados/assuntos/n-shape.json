@@ -8,9 +8,9 @@
  "motivo": "Ajuda em tarefas com prêmio distante, mas cria um risco que só aparece quando o agente acha um jeito de repetir a dica.",
  "frase": "Reward shaping é acrescentar dicas de recompensa, além do sinal original, para o agente aprender mais rápido quando o prêmio demora.",
  "explicacao": [
-  "Em algumas tarefas, a recompensa real só aparece no fim, depois de muitos passos. O agente erra por muito tempo sem sinal útil. Para ajudar, o projetista soma uma recompensa extra por progresso, como se aproximar do objetivo.",
-  "O problema é que o agente aprende a dica, não o objetivo. Se a dica paga por algo fácil de repetir, ele passa a repetir isso. Recompensa por ficar perto de um item pode levar o agente a ficar parado ao lado dele.",
-  "Algumas dicas são mais seguras que outras. Uma forma baseada em potencial não muda a política ótima. Dicas arbitrárias podem mudar o que é ótimo, por isso é preciso testar se o agente faz o que foi pedido."
+  "Quando a recompensa real só vem no fim, o agente passa muito tempo sem sinal útil. O projetista então soma uma dica por progresso, como se aproximar do objetivo.",
+  "O agente, porém, otimiza o que é pago. Se a dica paga algo fácil de repetir, ele repete: premiado por ficar perto de um item, pode parar ao lado dele.",
+  "A dica baseada em potencial não muda a política ótima. Dicas arbitrárias podem mudar, então é preciso testar se o agente faz o pedido."
  ],
  "exemplo": "Um robô de limpeza ganha 0,1 cada vez que entra num cômodo. Ele passa a entrar e sair pela mesma porta, e a dica soma mais do que a limpeza. Os números são inventados para o exemplo.",
  "padrao": true,
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que dica é sempre inofensiva. O agente otimiza o que é pago, não a intenção de quem escreveu a dica.",
-  "Pôr uma dica grande demais. Ela tende a dominar o sinal do objetivo."
- ]
+  "Achar que dica é sempre inofensiva.",
+  "Pôr uma dica tão grande que domine o sinal do objetivo."
+ ],
+ "desafio": {
+  "pergunta": "O projetista mantém o 0,1 ao entrar e passa a tirar 0,1 quando o robô sai do cômodo. Sem desconto, o vai e vem pela porta ainda compensa?",
+  "resposta": "Não. Cada volta soma 0,1 menos 0,1, ou seja, zero. A dica passa a valer pela diferença entre dentro e fora, a ideia da forma baseada em potencial."
+ }
 }

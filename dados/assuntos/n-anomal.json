@@ -9,8 +9,8 @@
  "frase": "Achar o que foge do padrão dos dados, como uma leitura de sensor fora do normal, sem precisar de exemplos de falha.",
  "explicacao": [
   "O modelo aprende como é o comportamento normal e marca o que sai dele. O Isolation Forest isola pontos com cortes aleatórios: o que fica isolado com poucos cortes é suspeito. O One-Class SVM desenha uma fronteira em volta dos dados normais.",
-  "Autoencoders são redes que aprendem a reconstruir o normal. Uma entrada que a rede reconstrói mal vira candidata a anomalia. Esses métodos dão uma pontuação, e alguém precisa escolher o limite que dispara o alarme.",
-  "O limite é o ponto fraco. Um limite baixo gera muitos alarmes falsos, e um alto deixa passar falhas reais. Além disso, o que é normal muda com o tempo, então o modelo precisa de revisão."
+  "Um autoencoder é uma rede que aprende a reconstruir o normal: o que reconstrói mal é candidato a anomalia. Esses métodos dão uma pontuação, e alguém precisa escolher o limite que dispara o alarme.",
+  "O ponto fraco é o limite. Baixo gera muitos alarmes falsos; alto, deixa passar falhas reais. O normal muda com o tempo e pede revisão."
  ],
  "exemplo": "Um motor vibra, em média, 4 mm/s. Numa hora, a leitura sobe para 11 mm/s e o modelo marca a anomalia. O limite foi fixado em 8 mm/s. Números inventados para o exemplo.",
  "padrao": true,
@@ -64,5 +64,9 @@
  "erros": [
   "Achar que anomalia é sempre falha. Pode ser um evento raro e correto.",
   "Usar o mesmo limite para todos os equipamentos."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O motor passa de 4 para 7,5 mm/s ao longo de meses, e o modelo reaprende o normal toda semana. O alarme avisa do desgaste?",
+  "resposta": "Não. A leitura não passa de 8, e o modelo aceita cada semana um pouco pior como normal. Compare com uma referência fixa do motor saudável e acompanhe a tendência."
+ }
 }

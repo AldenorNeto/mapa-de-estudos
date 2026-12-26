@@ -8,9 +8,9 @@
  "motivo": "Mostra o caso ideal, em que o valor é calculado com exatidão, e serve de referência para os métodos que aprendem por tentativa.",
  "frase": "Iteração de valor é um método que calcula o valor de cada estado repetindo a equação de Bellman em varreduras sucessivas.",
  "explicacao": [
-  "A ideia vem da programação dinâmica. Para cada estado, o método olha as ações possíveis, soma a recompensa imediata e o valor descontado dos estados seguintes, e fica com o melhor resultado. Essa atualização é a equação de Bellman.",
-  "As varreduras se repetem até as mudanças ficarem menores que um limite. Depois disso, a melhor ação de cada estado sai dos próprios valores. Para fazer a conta, o método precisa conhecer as probabilidades de transição e as recompensas do ambiente.",
-  "Por isso ele serve bem a problemas pequenos e com modelo conhecido. Em espaços grandes ou contínuos, varrer todos os estados fica inviável."
+  "Vem da programação dinâmica. Para cada estado, soma a recompensa de cada ação com o valor descontado do estado seguinte e fica com o melhor: a equação de Bellman.",
+  "As varreduras se repetem até quase nada mudar, e a melhor ação sai dos valores. É preciso conhecer as transições e recompensas do ambiente.",
+  "Serve a problemas pequenos com modelo conhecido. Em espaços grandes ou contínuos, varrer tudo fica inviável."
  ],
  "exemplo": "Dois estados, A e B. Em A, a ação ir leva a B com recompensa 1. A ação ficar mantém em A com recompensa 0. Em B só existe ficar, com recompensa 0. Gama é 0,9. Na primeira varredura, o valor de A vira 1, e depois não muda mais. Números inventados para ilustrar.",
  "padrao": true,
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o método funciona sem conhecer o modelo do ambiente. Ele precisa das probabilidades e das recompensas.",
-  "Confundir com a diferença temporal, que aprende com a experiência e não varre todos os estados."
- ]
+  "Achar que funciona sem conhecer o modelo do ambiente.",
+  "Confundir com a diferença temporal, que aprende com a experiência."
+ ],
+ "desafio": {
+  "pergunta": "Ficar em A passa a render 0,2 por vez. Depois de muitas varreduras, a melhor ação em A continua sendo ir?",
+  "resposta": "Não. A primeira varredura ainda dá 1, pela ação ir, mas a seguinte dá 0,2 + 0,9 x 1 = 1,1. O valor segue subindo até 0,2 dividido por 0,1, que é 2. Ficar passa a ser melhor."
+ }
 }

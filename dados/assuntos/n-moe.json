@@ -8,11 +8,11 @@
  "motivo": "Explica como dar mais capacidade a um modelo sem pagar a conta total a cada entrada. Ajuda a entender por que um modelo pode ter muitos parâmetros e rodar com custo de um menor.",
  "frase": "Mistura de especialistas é uma rede dividida em várias subredes, os especialistas, e um roteador que decide quanto cada uma contribui para cada entrada.",
  "explicacao": [
-  "Em vez de uma rede grande que processa tudo do mesmo jeito, a mistura tem vários especialistas, cada um com seus pesos. Um componente chamado gating, ou roteador, olha a entrada e dá um peso a cada especialista. A saída final é a soma ponderada das respostas.",
-  "Há duas formas comuns. Na mistura suave, todos os especialistas contribuem, com pesos pequenos para alguns. Na seleção dura, ou top-k, só poucos são ativados por entrada. Esse segundo caso aumenta o número de parâmetros sem aumentar a conta feita a cada entrada.",
-  "O custo não some. Todos os especialistas precisam caber na memória, e o roteador pode concentrar a carga em poucos deles se o treino não for equilibrado. A técnica também não garante que cada especialista fique com um papel claro, embora isso seja o que se espera."
+  "A mistura tem vários especialistas, cada um com seus pesos. O roteador, ou gating, olha a entrada e dá um peso a cada um. A saída é a soma ponderada das respostas.",
+  "Na mistura suave, todos contribuem. Na seleção top-k, só poucos são ativados por entrada, e os parâmetros aumentam sem aumentar a conta de cada entrada.",
+  "Mas todos precisam caber na memória, e sem treino equilibrado o roteador concentra a carga em poucos. Também não há garantia de cada um ganhar um papel claro."
  ],
- "exemplo": "Um modelo tem 8 especialistas e o roteador escolhe 2 para cada token. Cada token usa 2 de 8 especialistas, ou seja, um quarto da parte de especialistas. Números inventados para o exemplo.",
+ "exemplo": "Um modelo tem 8 especialistas e o roteador escolhe 2 para cada token, que assim usa um quarto da parte de especialistas. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -23,8 +23,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que mistura de especialistas é atenção. O roteador só dá pesos; a atenção é outro mecanismo, que relaciona elementos da entrada entre si.",
-  "Esquecer a memória. Todos os especialistas ficam na memória, mesmo que só alguns rodem por vez."
+  "Achar que o roteador é atenção. Ele só dá pesos; a atenção relaciona elementos da entrada entre si.",
+  "Esquecer que todos os especialistas ocupam memória."
  ],
  "figuras": [
   {
@@ -118,5 +118,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O roteador manda quase todos os tokens aos mesmos 2 dos 8 especialistas. Passar para 16, mantendo a escolha de 2, resolve?",
+  "resposta": "Não. O problema é a divisão da carga, que mais especialistas não consertam. Os 8 novos só ocupariam memória. É preciso ajustar o treino para equilibrar o roteador e medir quantos tokens cada um recebe."
+ }
 }

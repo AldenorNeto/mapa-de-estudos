@@ -8,11 +8,11 @@
  "motivo": "É a forma de aprender a cada passo, sem esperar o fim do episódio, e aparece em muitos métodos de aprendizado por valor.",
  "frase": "Diferença temporal, ou TD, é um jeito de atualizar o valor de um estado usando a próxima estimativa, em vez de esperar o fim do caminho.",
  "explicacao": [
-  "O agente anda do estado s para o estado s' e recebe uma recompensa r. Ele já tinha uma estimativa V(s). Agora tem r mais o valor de s', descontado por um fator gama entre 0 e 1. Essa soma é uma estimativa mais informada, e a diferença para V(s) é o erro temporal.",
-  "O erro move V(s) na direção certa, a cada passo. Isso usa a própria estimativa de s' para atualizar s, e por isso se chama bootstrap. A parte circular é pequena, porque r é um dado real.",
-  "A vantagem é aprender com a experiência, sem modelo do ambiente. A desvantagem é que o erro pode se propagar, sobretudo com valor aproximado por rede."
+  "O agente vai do estado s ao s' e recebe r. A soma de r com o valor de s', descontado por gama entre 0 e 1, é uma estimativa mais informada que V(s). A diferença é o erro temporal.",
+  "O erro move V(s) a cada passo. Usar a estimativa de s' para atualizar s se chama bootstrap. Parece circular, mas cada passo traz um dado real, r.",
+  "Assim se aprende sem modelo do ambiente, mas o erro pode se propagar, sobretudo com valor aproximado por rede."
  ],
- "exemplo": "Um robô está perto da porta, com V = 2,0. Ele anda sem receber recompensa, e o novo estado tem V = 2,5. Com gama 0,9, o erro é 0 + 0,9 x 2,5 - 2,0 = 0,25. Com taxa de aprendizado 0,1, V sobe para 2,025. Números inventados para ilustrar.",
+ "exemplo": "Um robô perto da porta tem V = 2,0. Anda sem recompensa e chega a um estado com V = 2,5. Com gama 0,9, o erro é 0 + 0,9 x 2,5 - 2,0 = 0,25. Com taxa 0,1, V sobe para 2,025. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -53,7 +53,11 @@
   }
  ],
  "erros": [
-  "Achar que o TD espera o fim do episódio para atualizar. Ele atualiza a cada passo.",
-  "Confundir TD com iteração de valor. O TD aprende com a experiência, enquanto a iteração usa o modelo completo do ambiente."
- ]
+  "Achar que o TD espera o fim do episódio para atualizar.",
+  "Confundir com iteração de valor, que usa o modelo completo do ambiente."
+ ],
+ "desafio": {
+  "pergunta": "O novo estado tem V = 2,0, igual ao da porta, e não há recompensa. O V da porta fica parado?",
+  "resposta": "Não. O erro é 0 + 0,9 x 2,0 - 2,0 = -0,2, e V cai para 1,98. O passo não rendeu nada e o futuro vale menos pelo desconto: a estimativa antiga era alta."
+ }
 }

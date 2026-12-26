@@ -8,11 +8,11 @@
  "motivo": "Diz se o erro vem de um modelo simples demais ou de um que muda demais com os dados. Esse diagnóstico muda o que se faz para corrigir.",
  "frase": "Dois jeitos de errar: o modelo simples demais erra sempre para o mesmo lado, e o modelo flexível demais muda muito quando os dados mudam.",
  "explicacao": [
-  "Viés é o erro que vem de a forma do modelo não conseguir representar o padrão. Uma reta tentando seguir uma curva erra sempre do mesmo lado, mesmo com muitos dados. Esse caso é chamado de subajuste.",
-  "Variância é o quanto a previsão muda quando o conjunto de treino muda um pouco. Um modelo muito flexível se ajusta a cada amostra, e outra amostra dá outra curva. Nesse caso o erro é alto, mesmo que, em média, ele acerte.",
-  "Em geral, quanto mais complexo o modelo, menor o viés e maior a variância. O ponto bom fica no meio, e a validação mostra onde ele está. Na prática, reduzir um costuma aumentar o outro."
+  "Viés é o erro de uma forma que não representa o padrão. Uma reta seguindo uma curva erra para o mesmo lado, mesmo com muitos dados: é o subajuste.",
+  "Variância é quanto a previsão muda quando o treino muda um pouco. O modelo muito flexível dá uma curva para cada amostra.",
+  "Mais complexidade costuma baixar o viés e subir a variância. A validação mostra o ponto bom, no meio."
  ],
- "exemplo": "Três modelos tentam prever a venda de sorvete pela temperatura. Uma reta erra sempre para mais no inverno, o que é viés. Uma curva com 30 termos muda muito a cada mês de dados, o que é variância. Uma curva de grau 3 erra pouco nos dois casos. Exemplo inventado.",
+ "exemplo": "Três modelos preveem a venda de sorvete pela temperatura. A reta erra sempre para mais no inverno: viés. A curva de 30 termos muda muito a cada mês: variância. A de grau 3 erra pouco. Exemplo inventado.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que todo erro alto é variância. Pode ser viés.",
-  "Confundir variância com overfitting. A variância é uma das causas do overfitting, não o nome do problema inteiro."
+  "Achar que todo erro alto é variância.",
+  "Confundir variância com overfitting. Ela é uma das causas dele."
  ],
  "figuras": [
   {
@@ -77,5 +77,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "A loja junta dez vezes mais dados de vendas, com o mesmo padrão. Qual modelo deve melhorar muito, a reta ou a curva de 30 termos?",
+  "resposta": "A de 30 termos. Com mais pontos, o ruído pesa menos e a curva para de balançar. A reta continua sem a forma certa e seguirá errando no inverno."
+ }
 }

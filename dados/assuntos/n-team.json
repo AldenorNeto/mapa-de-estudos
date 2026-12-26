@@ -8,8 +8,8 @@
  "motivo": "Mostra o peso entre a recompensa própria e a da equipe, que decide se um agente coopera ou só cuida de si.",
  "frase": "Número de 0 a 1 que decide quanto cada agente de um time se importa com a recompensa da equipe, e não só com a sua.",
  "explicacao": [
-  "Em RL multiagente, cada agente recebe uma recompensa. Se ela vale só para ele, o agente pode ganhar sozinho e atrapalhar o time. O Team Spirit mistura as duas coisas: parte da recompensa de treino é a própria, e parte é a média do time, na proporção do valor escolhido.",
-  "Com 0, cada agente busca só o próprio ganho. Com 1, todos buscam a média do time. Durante o treino, o valor costuma começar baixo e subir aos poucos. Assim, primeiro o agente aprende habilidades básicas, e depois aprende a abrir mão de algo individual pelo grupo."
+  "Se a recompensa vale só para o indivíduo, o agente pode ganhar sozinho e atrapalhar o time. O Team Spirit mistura a recompensa própria com a média do time, na proporção escolhida.",
+  "Com 0, cada um busca o próprio ganho; com 1, a média do time. O valor costuma começar baixo, para aprender o básico, e subir aos poucos."
  ],
  "exemplo": "Um jogador ganha 10 pontos por um ataque isolado, e a média do time é 4. Com Team Spirit 0,5, o treino usa 0,5 vez 10 mais 0,5 vez 4, ou seja, 7. Números inventados para ilustrar a conta.",
  "padrao": true,
@@ -21,8 +21,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o valor 1 é sempre o melhor. Cooperação total também custa, e o valor ideal depende da tarefa.",
-  "Confundir com comunicação: o parâmetro muda a recompensa de treino, não envia mensagens entre agentes."
+  "Achar que 1 é sempre o melhor. O valor ideal depende da tarefa.",
+  "Confundir com comunicação: muda só a recompensa de treino."
  ],
  "figuras": [
   {
@@ -46,5 +46,9 @@
    ],
    "nota": "Ele ganhou 10 e a média do time é 4. Números inventados para ilustrar a conta."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Outra jogada dá 2 pontos ao jogador e leva a média do time a 8. Com Team Spirit 0,5, ele a prefere ao ataque isolado?",
+  "resposta": "Não. Vale 0,5 x 2 + 0,5 x 8 = 5, contra 7 do ataque isolado, embora ajude mais o time. Só passa a ganhar com o valor acima de cerca de 0,67."
+ }
 }
