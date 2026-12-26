@@ -33,7 +33,7 @@ node .claude/skills/explodir-temas/preparar.js <pasta temporária>/evolucao.js n
 | Explosão | modelo barato | Metade não vê o mapa e parte de uma lente estranha. Metade recebe um ramo e procura o C entre A, B e D, ou o C que está raso |
 | Limpeza | código | Junta repetidas e tira o que já existe com o mesmo nome |
 | Ambiente | modelo barato | Ordena grupos de 8, sorteados, por um critério só. Cada ideia disputa em dois grupos por rodada |
-| Seleção | código | Ficam as melhores, com teto por área, e alguns azarões, para a população não ficar toda igual |
+| Seleção | código | Cada área e cada critério indicam, em rodízio, a sua melhor. Parente próxima de uma escolhida não entra, filhos ocupam no máximo metade das vagas e alguns azarões passam por sorteio |
 | Cruzamento | modelo barato | Pares de áreas diferentes viram um filho, e entram imigrantes que não se parecem com ninguém |
 | Cobertura | modelo barato | Só aqui alguém abre arquivo: o mapa já ensina isso? |
 | Final | modelo barato | Último torneio, com os três critérios |
@@ -54,6 +54,12 @@ Ideia de modelo não é fonte. Os fatos são conferidos quando a página for esc
 ## Depois
 
 Assunto aceito segue o `dados/CONTINUAR.md` (pai, ordem, patente) e o `dados/PADRAO.md` (texto e conferência). O HTML não muda: a página se monta a partir dos dados. Patente de assunto existente só muda com o dono pedindo.
+
+## O que já deu errado
+
+- **Seleção pela média geral, sem nicho:** em três rodadas uma família tomou conta, e quase todas as finalistas eram versões de "a IA estraga um dado". Ideias melhores e diferentes morreram na primeira rodada. Foi a `mortasAoAcaso` que mostrou.
+- **Agente comum em vez de `Explore`:** cada um carregava as instruções pessoais e do projeto, gastava cerca de um terço a mais e podia levar contexto de trabalho para as ideias. Mesmo assim, descarte ideia que revele setor ou empresa: o repositório é público.
+- **Custo:** a maior parte é o contexto fixo de cada agente, não o texto das ideias (cerca de 5 milhões de tokens de Haiku em 92 agentes). Para economizar, diminua o número de agentes e aumente o trabalho de cada um.
 
 ## Mexer no algoritmo
 
