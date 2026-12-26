@@ -1,0 +1,52 @@
+{
+ "id": "dec-custoia",
+ "nome": "Custo de uma tarefa feita com IA",
+ "pai": "dec",
+ "ordem": 14,
+ "lugar": "Fica em Decisão e responsabilidade porque é a conta que diz se uma tarefa deve ir para a IA ou continuar sendo feita à mão.",
+ "patente": 7,
+ "motivo": "A assinatura aparece na fatura, mas o tempo de explicar, conferir e corrigir não, e é ele que decide se a tarefa vale.",
+ "frase": "O custo de uma tarefa feita com IA é tudo o que se gasta do pedido até o resultado poder ser usado, e não só a assinatura.",
+ "explicacao": [
+  "Some assinatura ou tokens (a unidade de texto cobrada), tentativas perdidas, tempo de explicar, conferir e corrigir, e o erro que passou. Abaixo, só os minutos.",
+  "Se conferir exigir refazer a busca, a 5 minutos por livro, vira 60 mais 500 mais 120, ou 680: pior que à mão. Vale quando conferir é bem mais rápido que fazer.",
+  "O piloto engana: volume traz casos estranhos, cobrança maior e revisor cansado. Cronometre os dois jeitos e sorteie fichas aceitas para conferir a fundo: erro achado ali ficou fora da conta."
+ ],
+ "exemplo": "Uma biblioteca cadastra livros doados. À mão são 6 minutos por livro, ou 600 para 100. Com IA: 60 para montar o pedido, 2 por livro para conferir e 15 fichas erradas, a 8 cada. Total: 380. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Minutos para cadastrar 100 livros",
+   "unidade": " min",
+   "max": 680,
+   "itens": [
+    [
+     "À mão",
+     600
+    ],
+    [
+     "IA, conferência rápida",
+     380
+    ],
+    [
+     "IA, conferência que refaz",
+     680
+    ]
+   ],
+   "nota": "Números inventados: 60 + 200 + 120 = 380 e 60 + 500 + 120 = 680."
+  }
+ ],
+ "erros": [
+  "Cronometrar só o tempo até a primeira resposta.",
+  "Achar que a assinatura já paga torna tudo grátis."
+ ],
+ "desafio": {
+  "pergunta": "Chega um lote de só 20 livros, com conferência rápida e 3 fichas erradas. Vale usar a IA, se o pedido tiver de ser montado de novo?",
+  "resposta": "Quase empata: 60 mais 40 mais 24 dá 124 minutos, contra 120 à mão. Só compensa se o pedido ficar guardado para os próximos lotes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

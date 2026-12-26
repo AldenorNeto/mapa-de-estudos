@@ -1,0 +1,55 @@
+{
+ "id": "dec-passa",
+ "nome": "Passar um trabalho pela metade",
+ "pai": "dec",
+ "ordem": 16,
+ "lugar": "Fica em Decisão e responsabilidade porque quem entrega o trabalho no meio responde por deixar claro o que o outro pode e não pode fazer.",
+ "patente": 6,
+ "motivo": "Quem recebe um trabalho pela metade sem registro tende a repetir um passo já feito, como reajustar o mesmo preço duas vezes.",
+ "frase": "Passar um trabalho pela metade é entregar a outra pessoa, ou a um agente, o que foi feito, como ficou e o que ainda falta.",
+ "explicacao": [
+  "Olhar um preço não diz se ele já mudou, se o anterior não foi guardado. Guarde antes de começar e prefira terminar ou desfazer. Se não der, separe as partes por algo conferível, como os códigos.",
+  "A passagem diz o que foi feito, em que estado ficou, o que falta, o que não repetir, o próximo passo e quem decide. Quem recebe repete com as próprias palavras, e quem entrega corrige o que veio torto.",
+  "Com agente, confira no sistema, porque ele pode dizer feito sem ter gravado. Ao retomar, cole o resumo na conversa nova."
+ ],
+ "exemplo": "Num mercado, um agente reajusta em 5% os preços de 300 produtos e para no 180. A colega do turno seguinte roda a lista inteira de novo. Um item de R$ 10,00, já em 10,50, vai a 11,03. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas passagens do mesmo reajuste",
+   "colunas": [
+    [
+     "Recado solto",
+     [
+      "comecei o reajuste",
+      "falta um pouco",
+      "qualquer coisa me chama"
+     ]
+    ],
+    [
+     "Passagem completa",
+     [
+      "feitos: itens 1 a 180",
+      "falta: 181 a 300",
+      "não rodar a lista inteira",
+      "próximo: rodar só o resto",
+      "preço estranho: gerente decide"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Contar o que se tentou fazer, e não o estado em que o sistema ficou.",
+  "Aceitar um ok como prova de que a pessoa entendeu."
+ ],
+ "desafio": {
+  "pergunta": "O recado diz que os itens 1 a 180 foram feitos, mas o 180 ainda está em R$ 10,00, o preço antigo. A colega segue do 181?",
+  "resposta": "Ainda não. Registro e sistema discordam. Ela compara os 180 com os preços de antes, acha onde o reajuste parou e só então segue."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

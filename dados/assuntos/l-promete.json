@@ -1,0 +1,58 @@
+{
+ "id": "l-promete",
+ "nome": "Resposta que vira compromisso",
+ "pai": "l-prod",
+ "ordem": 8,
+ "lugar": "Fica em Agente em produção porque o problema só existe quando o agente fala com o público em nome da empresa.",
+ "patente": 7,
+ "motivo": "Uma frase inventada sobre prazo ou desconto chega ao cliente como palavra da empresa, que pode ter de cumprir ou indenizar.",
+ "frase": "Resposta que vira compromisso é quando o atendente de IA afirma um prazo, desconto ou regra, e o cliente age confiando nisso.",
+ "explicacao": [
+  "O modelo escreve o que soa prestativo, e pedir que não invente não garante. Por isso prazo, preço e regra saem de consulta ao sistema. Sem resultado, o atendente diz que não sabe.",
+  "Exceção, desconto e reembolso vão para uma pessoa. Registre o que foi dito, o consultado e a versão das instruções. Teste com clientes insistindo por promessas.",
+  "No caso Moffatt contra Air Canada, de 2024, o chat do site informou errado como pedir tarifa de luto. Um tribunal canadense de pequenas causas responsabilizou a empresa. A tese de que o chat respondia por si não passou. O efeito no seu país é pergunta para o jurídico."
+ ],
+ "exemplo": "Numa transportadora, o atendente de IA diz que a encomenda chega amanhã e que o frete volta se atrasar. Nenhuma das duas coisas veio do sistema: o rastreio não tinha previsão, e não existe essa devolução.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Antes de afirmar qualquer coisa",
+   "passos": [
+    [
+     "dado",
+     "Pergunta do cliente",
+     "quando chega?"
+    ],
+    [
+     "passo",
+     "Consulta o sistema",
+     "rastreio e regras publicadas"
+    ],
+    [
+     "decisao",
+     "Veio resposta?",
+     "sem ela, não há o que afirmar"
+    ],
+    [
+     "fim",
+     "Informa e registra",
+     "o valor consultado, sem extras"
+    ]
+   ],
+   "volta": "Sem resposta ou com pedido de exceção, passa para uma pessoa."
+  }
+ ],
+ "erros": [
+  "Achar que um aviso de que a IA pode errar basta para desfazer o que ela prometeu.",
+  "Registrar só a pergunta, sem a resposta que o cliente leu."
+ ],
+ "desafio": {
+  "pergunta": "O rastreio da transportadora agora diz previsão para amanhã. O atendente pode garantir a entrega amanhã?",
+  "resposta": "Não. Pode informar que a previsão do rastreio é amanhã. Garantia e compensação por atraso só se houver regra escrita ou uma pessoa que autorize."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

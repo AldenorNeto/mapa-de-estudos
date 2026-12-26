@@ -103,7 +103,8 @@
   "s-obsag": "Registra o que o agente fez e detecta desvios, para interromper e investigar a tempo.",
   "s-guard": "Confere o que entra e o que sai do modelo, antes de virar resposta ou ação.",
   "s-exfil": "Trata da saída de dados privados quando um texto de fora engana o agente.",
-  "s-ferrv": "Cuida das ferramentas de terceiros, cuja descrição ou código pode trair o agente."
+  "s-ferrv": "Cuida das ferramentas de terceiros, cuja descrição ou código pode trair o agente.",
+  "s-memen": "Protege o que o agente grava, para um texto de fora não virar regra nas próximas conversas."
  },
  "erros": [
   "Achar que um bom prompt basta para impedir a injeção de comandos.",

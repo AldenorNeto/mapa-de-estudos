@@ -1,0 +1,48 @@
+{
+ "id": "m-sobrev",
+ "nome": "Viés de sobrevivência",
+ "pai": "m-estat",
+ "ordem": 12,
+ "lugar": "Fica em Estatística porque é um jeito de a amostra sair errada: o filtro agiu antes de alguém começar a contar.",
+ "patente": 6,
+ "motivo": "Demonstração e relato de IA mostram o que deu certo, e quem decide adotar precisa perguntar o que ficou de fora.",
+ "frase": "Viés de sobrevivência é concluir olhando só o que passou por um filtro, sem contar o que sumiu no caminho.",
+ "explicacao": [
+  "Cada captura é real, mas o conjunto engana: quem acerta compartilha, quem erra apaga. Mais capturas não ajudam, porque passam pelo mesmo filtro.",
+  "O caso clássico é o do estatístico Abraham Wald, na Segunda Guerra. Ele criou um método para estimar a vulnerabilidade dos aviões a partir do dano visto nos que voltaram, contando também os perdidos. Já a cena popular da reunião com oficiais tem pouco registro.",
+  "Antes de aceitar uma prova, pergunte quem poderia estar nesta lista e não está. Depois registre toda tentativa, inclusive a abandonada, e só então calcule a taxa."
+ ],
+ "exemplo": "Num mercado, o time guarda 8 capturas de pedidos de reposição que a IA montou bem. O registro mostra 40 usos, e só 14 serviram: 35%. As 8 são parte dos 14, e os outros 26 ninguém mostrou. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Taxa de acerto conforme o que se olha",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Só as capturas",
+     100
+    ],
+    [
+     "Todos os 40 usos",
+     35
+    ]
+   ],
+   "nota": "Números inventados: 8 de 8 nas capturas e 14 de 40 no registro."
+  }
+ ],
+ "erros": [
+  "Tomar muitos casos de sucesso como prova de que o método costuma funcionar.",
+  "Copiar o hábito de quem deu certo sem ver quem fez igual e falhou."
+ ],
+ "desafio": {
+  "pergunta": "O time passa a registrar só os pedidos que chegaram a ser enviados ao fornecedor, e 90% estão bons. A IA acerta 90%?",
+  "resposta": "Não dá para saber. O pedido ruim costuma ser descartado antes do envio e fica fora da conta. O registro precisa começar na hora em que se pede à IA."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

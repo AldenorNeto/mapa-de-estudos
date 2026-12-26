@@ -1,0 +1,58 @@
+{
+ "id": "dec-forn",
+ "nome": "Depender de um fornecedor",
+ "pai": "dec",
+ "ordem": 15,
+ "lugar": "Fica em Decisão e responsabilidade porque contratar não encerra a escolha: alguém precisa decidir a cada ano se continua e como sairia.",
+ "patente": 7,
+ "motivo": "Depois do contrato, o prazo de cancelamento e a exportação dos dados decidem se ainda dá para escolher outro fornecedor.",
+ "frase": "Depender de um fornecedor é acompanhar, depois da compra, o que se paga, quando dá para cancelar e como levar os dados embora.",
+ "explicacao": [
+  "Renovação automática cobra o esquecimento com mais um ano. Anote no calendário, com um responsável, a data limite do aviso (aqui, 1º de novembro) e outra bem antes, para decidir. Cruze os acessos com quem ainda trabalha ali e veja quando o contrato deixa reduzir: às vezes, só na renovação.",
+  "Sair depende dos dados. Exporte agora e abra o arquivo: precisa trazer histórico, anexos e quem é o paciente de cada consulta, em formato legível.",
+  "Leia no contrato preço e reajuste, renovação, forma do aviso, devolução e exclusão dos dados, e mudança de termos. Chame o jurídico se houver multa, dado de saúde, mudança unilateral ou dúvida no prazo."
+ ],
+ "exemplo": "Uma clínica paga 12 acessos de um sistema de agenda, a R$ 90 cada. Quatro pessoas já saíram: são R$ 360 por mês à toa. O contrato vence em 31 de dezembro e renova sozinho sem aviso 60 dias antes. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Testar a saída antes de precisar",
+   "passos": [
+    [
+     "passo",
+     "Exporta tudo",
+     "com o contrato ainda em dia"
+    ],
+    [
+     "passo",
+     "Abre fora do sistema",
+     "conta registros e confere alguns"
+    ],
+    [
+     "decisao",
+     "Dá para migrar?",
+     "histórico e ligações presentes"
+    ],
+    [
+     "fim",
+     "Anota como sair",
+     "arquivo, prazo e responsável"
+    ]
+   ],
+   "volta": "Se faltar algo, cobra o fornecedor antes do prazo do aviso."
+  }
+ ],
+ "erros": [
+  "Descobrir o prazo quando a cobrança chega.",
+  "Achar que o botão de exportar garante tudo."
+ ],
+ "desafio": {
+  "pergunta": "Em 20 de outubro, a exportação da clínica sai sem o histórico de consultas. A troca de sistema ainda não foi decidida. O que fazer?",
+  "resposta": "Cobrar a exportação completa por escrito e, se o contrato permitir, avisar até 1º de novembro que não renova em automático. Envolver o jurídico."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

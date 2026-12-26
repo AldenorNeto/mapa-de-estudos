@@ -1,0 +1,53 @@
+{
+ "id": "s-saiu",
+ "nome": "Acesso de quem mudou ou saiu",
+ "pai": "s-acesso",
+ "ordem": 3,
+ "lugar": "Fica em Controle de acesso porque as regras de quem pode o quê envelhecem quando a pessoa muda de função ou vai embora.",
+ "patente": 6,
+ "motivo": "Conta, chave e sessão esquecidas continuam abrindo o sistema para quem já não tem motivo para entrar.",
+ "frase": "Acesso de quem mudou ou saiu é retirar o que a pessoa não precisa mais quando troca de função ou deixa a empresa.",
+ "explicacao": [
+  "Acesso novo alguém pede. Tirar o antigo ninguém pede. O gatilho precisa vir de quem sabe da mudança primeiro, o RH, com data, e valer para troca de área tanto quanto para saída.",
+  "A lista por pessoa mostra: contas, grupos, chaves, aparelhos e senhas compartilhadas. Desativar o login principal pode não encerrar sessões abertas, chaves ou contas fora dele, então confira cada uma. Senha que várias pessoas sabem precisa ser trocada.",
+  "Antes de revogar a chave, passe a rotina para uma conta própria dela, senão os boletos param. Numa saída conflituosa, revogue já e conserte depois. Revise de tempos em tempos, com o gestor confirmando quem ainda precisa de quê."
+ ],
+ "exemplo": "Numa imobiliária, Davi sai do financeiro para o atendimento e, um ano depois, vai embora. No último dia, ainda podia aprovar pagamentos, sabia a senha comum do portal de anúncios, e a rotina noturna de boletos rodava com a chave pessoal dele.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Desligar o login de Davi basta?",
+   "colunas": [
+    [
+     "Costuma fechar",
+     [
+      "novas entradas pelo login principal",
+      "sistemas que usam esse login"
+     ]
+    ],
+    [
+     "Pode ficar aberto",
+     [
+      "sessão já aberta",
+      "chave usada na rotina",
+      "conta criada por fora",
+      "senha compartilhada"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Somar o acesso da área nova sem tirar o da antiga.",
+  "Deixar a conta de quem saiu ativa porque uma rotina depende dela."
+ ],
+ "desafio": {
+  "pergunta": "Davi só trocou de área e continua na empresa, de confiança. Precisa tirar a aprovação de pagamentos?",
+  "resposta": "Sim. A regra segue a função, não a confiança. Se ele ainda cobrir alguém no financeiro, o acesso volta com data para acabar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

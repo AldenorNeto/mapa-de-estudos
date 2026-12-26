@@ -1,0 +1,54 @@
+{
+ "id": "s-soma",
+ "nome": "Permissão que cresce aos poucos",
+ "pai": "s-limite",
+ "ordem": 8,
+ "lugar": "Fica em Limites do agente porque o limite se desfaz por acréscimos, cada um aprovado, sem ninguém decidir pelo conjunto.",
+ "patente": 7,
+ "motivo": "Quem aprova vê um pedido pequeno, mas quem ataca ou erra age com a soma de todos eles.",
+ "frase": "Permissão que cresce aos poucos é o acesso que vira amplo pela soma de pedidos pequenos, cada um razoável quando foi aprovado.",
+ "explicacao": [
+  "Quem aprova não relê o que já existe. E permissões se combinam: ler e enviar juntos criam um poder novo. Nada costuma expirar. Na escola, os lembretes iriam para um agente que não lê mensagens.",
+  "Ao aprovar, escreva a lista completa e pergunte o que dá para fazer com tudo junto. Dê prazo ao acesso passageiro e compare o concedido com o usado.",
+  "O período olhado precisa cobrir o uso raro, como o fechamento do ano. Vale também para pessoas."
+ ],
+ "exemplo": "O agente de uma escola ganha, em março, leitura das mensagens dos pais; em maio, do cadastro financeiro; em agosto, envio de e-mail para lembretes. Juntas, deixam uma mensagem de fora levar dados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo pedido de agosto",
+   "colunas": [
+    [
+     "Olhando o acréscimo",
+     [
+      "só enviar lembretes",
+      "parece inofensivo",
+      "aprovado"
+     ]
+    ],
+    [
+     "Olhando o total",
+     [
+      "lê texto de fora",
+      "lê dado financeiro",
+      "envia para fora",
+      "precisa separar ou barrar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aprovar o pedido sem ver a lista do que o agente já tem.",
+  "Dar prazo ao acesso e renovar sem olhar se foi usado."
+ ],
+ "desafio": {
+  "pergunta": "Em outubro, a revisão olha os últimos 30 dias e não vê uso do cadastro financeiro. A escola só o consulta nas matrículas, em janeiro. Tirar o acesso?",
+  "resposta": "Tire e devolva em janeiro, com data para acabar. Os 30 dias não mostram que é inútil, mas não precisa ficar aberto o ano todo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
