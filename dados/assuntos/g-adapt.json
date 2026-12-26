@@ -1,0 +1,28 @@
+{
+ "id": "g-adapt",
+ "nome": "Adapter",
+ "pai": "g-padr",
+ "ordem": 3,
+ "lugar": "É um dos padrões de projeto: converte uma interface na que o seu código espera.",
+ "patente": 4,
+ "motivo": "Concentra num lugar as manias de uma biblioteca de fora, o que barateia trocá-la ou atualizá-la.",
+ "frase": "Adapter é uma camada fina que traduz a interface de uma peça para o formato que o seu código espera.",
+ "exemplo": "Um app pede distancia(origem, destino) em quilômetros. A biblioteca de mapas recebe longitude antes da latitude e responde em metros. O adaptador inverte a ordem e divide por 1000.",
+ "explicacao": [
+  "Seu código define o que precisa, com seus nomes e unidades. Só o adaptador conhece a biblioteca: chama, converte o resultado e traduz os erros.",
+  "Vale para o que é de fora, pode mudar ou atrapalha testes. Não embrulhe tudo: uma camada que só repassa chamadas é código a mais. E se ela copia o formato da biblioteca, a troca continua cara."
+ ],
+ "erros": [
+  "Deixar tipos da biblioteca saírem pelo adaptador e se espalharem.",
+  "Pôr regra de negócio, como preço por quilômetro, dentro dele."
+ ],
+ "desafio": {
+  "pergunta": "A nova biblioteca de mapas responde em milhas. O que muda no app?",
+  "resposta": "Só o adaptador, que passa a converter milhas em quilômetros. Um teste dele com uma distância conhecida confirma a conta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

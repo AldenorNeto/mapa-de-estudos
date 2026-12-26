@@ -1,0 +1,55 @@
+{
+ "id": "g-duble",
+ "nome": "Dublês de teste",
+ "pai": "g-teste",
+ "ordem": 8,
+ "lugar": "São as peças de mentira que um teste põe no lugar das dependências reais.",
+ "patente": 5,
+ "motivo": "Sem dublê o teste cobra cartão de verdade; com dublê demais, passa enquanto o sistema real falha.",
+ "frase": "Dublê de teste é um substituto de uma dependência real, usado só durante o teste, como um cobrador de cartão de mentira.",
+ "exemplo": "Numa reserva de quadra, um stub faz o cobrador responder cartão recusado. O teste confere que o horário continua livre.",
+ "explicacao": [
+  "O stub devolve respostas prontas. O fake funciona de verdade por um atalho, como guardar reservas na memória em vez do banco. O mock sabe quais chamadas esperar e reprova se elas não vierem.",
+  "Prefira conferir o resultado. Use mock quando a chamada é o resultado, como cobrar uma única vez. Conferir cada chamada interna prende o teste à implementação, e ele quebra numa refatoração correta.",
+  "O dublê responde o que você imaginou. Se o serviço real muda, o teste segue verde. Cubra essa fronteira com teste de integração ou de contrato."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três dublês na reserva de quadra",
+   "colunas": [
+    [
+     "Stub",
+     [
+      "responde: cartão recusado"
+     ]
+    ],
+    [
+     "Fake",
+     [
+      "guarda as reservas na memória"
+     ]
+    ],
+    [
+     "Mock",
+     [
+      "exige uma cobrança, e só uma"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Simular a própria regra que se quer testar.",
+  "Aceitar testes gerados com tantos mocks que só repetem o código."
+ ],
+ "desafio": {
+  "pergunta": "Na reserva de quadra, um clique duplo não pode cobrar duas vezes. O stub que aprova o cartão basta?",
+  "resposta": "Não. O stub só responde. Use um mock ou spy, que também anota as chamadas, e confira que houve exatamente uma cobrança."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "g-flaky",
+ "nome": "Testes instáveis",
+ "pai": "g-teste",
+ "ordem": 9,
+ "lugar": "É um defeito dos próprios testes automatizados: o resultado varia sem o código mudar.",
+ "patente": 6,
+ "motivo": "Teste que falha à toa ensina o time a rodar de novo, e a falha verdadeira passa junto.",
+ "frase": "Teste instável é o que passa numa execução e falha em outra sem que nada no código tenha mudado.",
+ "exemplo": "O teste de um cupom válido até hoje passa de tarde e falha quando a execução atravessa a meia-noite.",
+ "explicacao": [
+  "A causa é algo que o teste não controla: dados deixados por outro teste, espera de tempo fixo por uma resposta, relógio, serviço remoto ou conexões que não são devolvidas.",
+  "Conserte na causa. Cada teste prepara seus dados, a espera fixa vira espera pela condição com prazo máximo, e o relógio passa a ser entregue pelo teste.",
+  "Enquanto não conserta, ponha em quarentena: fora do bloqueio principal, com dono e prazo. Sem prazo, vira descarte. Repetir até passar esconde também defeitos reais, como duas operações que se atropelam."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Chance de a suíte inteira passar",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "1 teste instável",
+     99
+    ],
+    [
+     "10 testes",
+     90
+    ],
+    [
+     "100 testes",
+     37
+    ]
+   ],
+   "nota": "Conta inventada: cada um falha 1 vez em 100, sem relação entre si. 0,99 elevado a 100 é cerca de 0,37."
+  }
+ ],
+ "erros": [
+  "Aumentar a espera fixa e chamar de conserto.",
+  "Pedir ao agente que faça passar e aceitar repetição automática ou teste desligado."
+ ],
+ "desafio": {
+  "pergunta": "O teste do cupom falhou, passou ao repetir, e há uma entrega urgente. Você libera?",
+  "resposta": "Só depois de ler a falha. Se for o relógio do teste, libere, ponha em quarentena com prazo e conserte. Se o cupom real vence cedo, é defeito."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

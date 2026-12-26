@@ -56,7 +56,8 @@
  ],
  "partes": {
   "w-form": "tira a aparência da discussão, para a revisão olhar o que o código faz",
-  "linter": "aponta enquanto se escreve os padrões suspeitos que as regras conhecem"
+  "linter": "aponta enquanto se escreve os padrões suspeitos que as regras conhecem",
+  "g-tipos": "confere antes de rodar se cada valor é usado como seu tipo permite"
  },
  "erros": [
   "Achar que ferramenta sem alerta significa regra de negócio certa.",

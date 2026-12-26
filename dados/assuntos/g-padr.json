@@ -1,0 +1,145 @@
+{
+ "id": "g-padr",
+ "nome": "Padrões de projeto",
+ "pai": "eng",
+ "ordem": 16,
+ "lugar": "Padrões são parte da engenharia de software: nomeiam soluções de estrutura para quem mantém o código em equipe.",
+ "patente": 4,
+ "motivo": "Ajudam a ler e pedir código, mas aplicados sem problema real só acrescentam camadas.",
+ "frase": "Padrão de projeto é o nome de uma solução que se repete para um problema de organização do código, com seus custos.",
+ "problema": "Numa academia, um agente entrega a cobrança com fábrica, três interfaces e oito arquivos, para um único plano. Ninguém da equipe consegue dizer qual problema cada camada resolve.",
+ "exemplo": {
+  "cena": "Meses depois, a cobrança da mesma academia cresce de verdade, e a equipe só acrescenta um padrão quando aparece a dor.",
+  "passos": [
+   "Surgem três planos, cada um com sua conta. Cada conta vira uma Strategy.",
+   "Recibo e liberação da catraca precisam saber do pagamento. Os dois passam a se inscrever, como Observer.",
+   "O provedor de cartão trabalha em centavos e com nomes próprios. Um Adapter faz a tradução.",
+   "Para testar sem cobrar ninguém, a cobrança recebe o adaptador de fora: injeção de dependência."
+  ]
+ },
+ "explicacao": [
+  "Um padrão não é código pronto. É um nome que resume uma estrutura, o problema que a pede e o que ela custa. Dizer Adapter num pedido poupa um parágrafo.",
+  "Na academia, cada um entrou por um sintoma: variação, avisos, interface alheia, dependência que atrapalha o teste. Sem o sintoma, o mesmo desenho é só indireção, um salto a mais para quem lê.",
+  "Comece pelo código direto e mude quando a segunda variação mostrar o que de fato varia. Ao revisar código gerado, pergunte o que ficaria pior sem aquela camada. Se a resposta for nada, peça para tirar."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A cobrança da academia",
+   "nos": [
+    [
+     "plano",
+     "passo",
+     "Strategy",
+     "A conta do plano escolhido."
+    ],
+    [
+     "cobranca",
+     "passo",
+     "Cobrança",
+     "A regra, que recebe as outras peças."
+    ],
+    [
+     "adapt",
+     "passo",
+     "Adapter",
+     "Traduz para o provedor de cartão."
+    ],
+    [
+     "avisos",
+     "passo",
+     "Observers",
+     "Recibo e catraca."
+    ]
+   ],
+   "fileiras": [
+    [
+     "plano"
+    ],
+    [
+     "cobranca"
+    ],
+    [
+     "adapt",
+     "avisos"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "plano",
+     "cobranca",
+     "Informa o valor do plano."
+    ],
+    [
+     "cobranca",
+     "adapt",
+     "Manda cobrar esse valor."
+    ],
+    [
+     "cobranca",
+     "avisos",
+     "Avisa que foi pago."
+    ]
+   ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Quando a camada compensa",
+   "linhas": [
+    "Três contas de plano",
+    "Uma conta só"
+   ],
+   "colunas": [
+    "Com Strategy",
+    "Código direto"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Cada conta isolada",
+      "um plano muda sozinho"
+     ],
+     [
+      "erro",
+      "Ifs repetidos",
+      "toda mudança mexe em tudo"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Camada sem uso",
+      "mais arquivos para ler"
+     ],
+     [
+      "certo",
+      "Simples",
+      "muda quando precisar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "g-strat": "cuida da parte que varia, para um plano novo não mexer na cobrança",
+  "g-obsv": "leva o aviso do pagamento a quem se interessa, sem a cobrança conhecer cada um",
+  "g-adapt": "segura na borda o formato do provedor de cartão, para ele não se espalhar",
+  "g-inj": "entrega as peças à cobrança, o que permite trocá-las e testar sem cobrar"
+ },
+ "erros": [
+  "Escolher o padrão antes de saber o problema.",
+  "Achar que mais camadas significam código mais profissional.",
+  "Citar o nome do padrão sem conferir se o código faz o que ele promete."
+ ],
+ "comecar": "Numa revisão, para cada interface com uma só implementação, pergunte o que ela protege hoje: um teste, uma fronteira ou uma variação real.",
+ "desafio": {
+  "pergunta": "A academia quer um desconto de 10% só em janeiro. O agente propõe um novo conjunto de classes e uma fábrica. O que você pede?",
+  "resposta": "Uma condição simples, com teste de datas, no ponto que calcula o valor. Só crie peças se surgirem várias promoções que mudem separadamente."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "g-tipos",
+ "nome": "Tipagem estática",
+ "pai": "w-ferr",
+ "ordem": 3,
+ "lugar": "É a parte da verificação automática que confere, sem executar, se cada valor é usado como seu tipo permite.",
+ "patente": 6,
+ "motivo": "Pega antes de rodar o campo errado e o tipo trocado, inclusive em código gerado que ninguém executou ainda.",
+ "frase": "Tipagem estática é declarar ou deduzir o tipo de cada valor e conferir o uso antes de o programa rodar.",
+ "exemplo": "Numa loja, preco era um número e passa a ser um objeto com valor e moeda. Antes de rodar, o verificador aponta cada conta que ainda usa o formato antigo, até a do reembolso, sem teste.",
+ "explicacao": [
+  "O verificador lê o código sem executar e acompanha o tipo de cada valor, declarado por você ou deduzido. Por isso alcança caminhos que nenhum teste percorre e ajuda a mudar código grande.",
+  "Ele só sabe o que o tipo diz. Reais e centavos guardados como number passam por iguais, e uma fórmula errada com tipos certos também passa.",
+  "A proteção tem buracos, como o any do TypeScript, que desliga a conferência, e o dado vindo de fora, que precisa ser validado ao rodar. Contar os any e os erros silenciados mostra o tamanho do buraco."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Mudar o formato do preço",
+   "passos": [
+    [
+     "dado",
+     "preco muda de formato",
+     "de número para valor e moeda"
+    ],
+    [
+     "passo",
+     "Verificador lê o projeto",
+     "sem executar nada"
+    ],
+    [
+     "decisao",
+     "Sobrou uso antigo?",
+     "se sim, corrige e confere de novo"
+    ],
+    [
+     "fim",
+     "Sem erro de tipo",
+     "falta testar se a conta está certa"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Calar o erro com any ou com as, que não verificam nada ao rodar.",
+  "Achar que tipo certo garante conta certa."
+ ],
+ "desafio": {
+  "pergunta": "O relatório da loja recebe o produto como any, e o verificador não acusa nada nele. Ele está em dia com o novo preço?",
+  "resposta": "Não dá para saber por essa via: any desliga a conferência ali, e um uso antigo passaria. Declare o parâmetro como Produto e rode o verificador de novo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

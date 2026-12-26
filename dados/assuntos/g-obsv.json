@@ -1,0 +1,28 @@
+{
+ "id": "g-obsv",
+ "nome": "Observer",
+ "pai": "g-padr",
+ "ordem": 2,
+ "lugar": "É um dos padrões de projeto: um objeto avisa quem se inscreveu, sem saber quem são.",
+ "patente": 3,
+ "motivo": "O mecanismo já vem pronto em eventos e telas reativas; importa mais lembrar de cancelar a inscrição.",
+ "frase": "Observer é um objeto manter uma lista de interessados e avisar todos quando algo acontece.",
+ "exemplo": "Num app de placar, a tela do jogo se inscreve nos gols. A pessoa abre e fecha a tela cinco vezes sem cancelar. No próximo gol, o aviso toca cinco vezes.",
+ "explicacao": [
+  "Quem avisa não conhece quem ouve, então entra um novo interessado sem mudar o emissor. É a base de eventos de botão e de telas que se atualizam sozinhas.",
+  "Há um preço. O fluxo não aparece na leitura, e a lista segura cada inscrito na memória. Quem some sem cancelar continua sendo chamado. Na web, um AbortController remove várias inscrições de uma vez."
+ ],
+ "erros": [
+  "Inscrever uma função anônima e depois não ter como removê-la.",
+  "Depender da ordem em que os inscritos são chamados."
+ ],
+ "desafio": {
+  "pergunta": "No placar, alguém resolve o aviso repetido ignorando gols iguais. Está resolvido?",
+  "resposta": "Não. As cinco inscrições seguem na memória e trabalhando. Cancele a inscrição quando a tela fechar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

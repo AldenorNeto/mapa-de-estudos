@@ -1,0 +1,29 @@
+{
+ "id": "g-inj",
+ "nome": "Injeção de dependência",
+ "pai": "g-padr",
+ "ordem": 4,
+ "lugar": "É um padrão de projeto sobre quem cria as peças que um objeto usa: alguém de fora as entrega.",
+ "patente": 5,
+ "motivo": "É o que permite testar sem enviar mensagem de verdade e trocar uma peça sem abrir a regra.",
+ "frase": "Injeção de dependência é um código receber pronto aquilo que usa, em vez de criar por conta própria.",
+ "exemplo": "O lembrete de vacina de uma clínica veterinária avisa o tutor na véspera. Ele recebe o enviador pronto. No teste entra um falso, que só anota a mensagem, e ninguém é incomodado.",
+ "explicacao": [
+  "Quando a regra cria o próprio enviador, ela decide qual será e o teste não tem como trocar. Recebendo no construtor ou como parâmetro, quem monta o programa escolhe.",
+  "Não precisa de framework: passar um argumento já é injeção. O contêiner, que monta os objetos sozinho, só compensa quando a montagem fica repetitiva, e esconde de onde cada peça vem.",
+  "Injete o que sai do processo ou varia: rede, banco, relógio, sorteio. Um formatador simples pode ser criado ali mesmo."
+ ],
+ "erros": [
+  "Criar interface para tudo, com uma única implementação e nenhum uso no teste.",
+  "Passar o contêiner inteiro e esconder o que a classe realmente usa."
+ ],
+ "desafio": {
+  "pergunta": "O lembrete recebe o enviador, mas lê a data do sistema. O teste de véspera passa hoje e falha amanhã. O que mudar?",
+  "resposta": "Entregar também o relógio. No teste ele devolve uma data fixa; no sistema, a data real."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

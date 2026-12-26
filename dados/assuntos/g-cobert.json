@@ -1,0 +1,48 @@
+{
+ "id": "g-cobert",
+ "nome": "Cobertura de testes",
+ "pai": "g-teste",
+ "ordem": 11,
+ "lugar": "É a medida de quanto do código os testes automatizados chegam a executar.",
+ "patente": 5,
+ "motivo": "É um número fácil de apresentar como prova de qualidade, inclusive para código escrito por IA, e não prova isso.",
+ "frase": "Cobertura de testes é a porcentagem do código que foi executada enquanto os testes rodavam.",
+ "exemplo": "A função cobra o preço cheio e, se for aniversário do cliente, tira 10%. Um único teste, de aniversariante, executa todas as linhas, mas só uma das duas saídas.",
+ "explicacao": [
+  "A cobertura de linhas conta linhas executadas. A de ramos conta se cada saída de uma decisão foi percorrida, inclusive a saída sem else.",
+  "Executar não é conferir. Um teste sem verificação nenhuma também conta. Por isso o número serve para achar o que ninguém testou, não para dar nota aos testes.",
+  "Cobrar uma meta alta convida a escrever teste só para somar. Olhe as linhas descobertas da mudança e pergunte quais dariam prejuízo se falhassem."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Um teste só, de aniversariante",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "Linhas",
+     100
+    ],
+    [
+     "Ramos",
+     50
+    ]
+   ],
+   "nota": "Percorreu 1 das 2 saídas do if."
+  }
+ ],
+ "erros": [
+  "Ler 100% como ausência de defeito. Uma regra esquecida não tem linha para cobrir.",
+  "Aceitar testes gerados que sobem o número sem conferir resultado."
+ ],
+ "desafio": {
+  "pergunta": "Um segundo teste, de cliente comum, leva os ramos a 100%, mas não compara o preço. O desconto está protegido?",
+  "resposta": "Não. Os dois caminhos rodam, mas um erro no valor passaria. Cada teste precisa comparar o preço com o esperado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

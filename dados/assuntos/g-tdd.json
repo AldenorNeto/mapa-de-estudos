@@ -1,0 +1,29 @@
+{
+ "id": "g-tdd",
+ "nome": "TDD",
+ "pai": "g-teste",
+ "ordem": 7,
+ "lugar": "É um jeito de produzir testes automatizados: o teste vem antes e guia o código.",
+ "patente": 5,
+ "motivo": "Ver o teste falhar antes mostra que ele enxerga a falta, o que um teste que já nasce passando não mostra.",
+ "frase": "TDD é escrever primeiro um teste que falha, depois o código que o faz passar, e então limpar o que ficou.",
+ "exemplo": "Estacionamento: até 15 minutos é grátis, depois custa 8 reais. O teste pede 0 para 15 minutos e 8 para 16. Ele falha, você escreve a condição, ele passa.",
+ "explicacao": [
+  "O ciclo tem três tempos: vermelho, o teste falha; verde, o código mais simples o faz passar; refatoração, o código melhora sem mudar o resultado.",
+  "A falha inicial importa. Um teste que já nasce passando talvez não confira nada. Escrever o teste antes também obriga a decidir a resposta esperada antes de se apegar a uma solução.",
+  "Ajuda quando dá para dizer a resposta de antemão: regras de preço, prazos, correção de defeito. Ajuda pouco quando você ainda explora, como no desenho de uma tela. Com um agente de código, peça o teste, veja-o falhar e só então peça o código. Confira depois que o teste não foi afrouxado."
+ ],
+ "erros": [
+  "Pular a refatoração, o passo que evita acumular remendos.",
+  "Deixar o agente mudar o teste para combinar com um código errado."
+ ],
+ "desafio": {
+  "pergunta": "No estacionamento, o teste de 16 minutos passa logo na primeira vez, antes de você mexer no código. O que fazer?",
+  "resposta": "Desconfiar. Ou a regra já existia, ou o teste não confere o valor. Quebre a condição de propósito e veja se ele falha."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

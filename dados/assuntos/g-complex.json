@@ -1,0 +1,51 @@
+{
+ "id": "g-complex",
+ "nome": "Complexidade de código",
+ "pai": "w-qual",
+ "ordem": 6,
+ "lugar": "É uma medida da qualidade interna: o esforço para entender e testar um trecho.",
+ "patente": 5,
+ "motivo": "Mostra onde a revisão se perde, mas é um indicador que se engana e não mede se o código está certo.",
+ "frase": "Complexidade de código é o quanto os desvios de uma função dificultam testá-la e entendê-la.",
+ "exemplo": "No aluguel de bicicletas, um switch com quatro planos é fácil de ler. Três ifs, um dentro do outro, para calcular a multa não são.",
+ "explicacao": [
+  "A ciclomática conta caminhos independentes: começa em 1 e cresce a cada if, laço ou case. Indica quantos casos pensar para testar.",
+  "A cognitiva tenta medir a leitura: desvio dentro de desvio pesa mais, e um switch inteiro conta uma vez.",
+  "O número aponta onde olhar. Divida quando um pedaço tem nome próprio, muda por outro motivo ou pede teste só dele. Partir a função só para baixar a nota espalha a lógica e obriga a saltar entre arquivos. Tabela simples e longa costuma poder ficar."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As duas medidas no aluguel",
+   "colunas": [
+    [
+     "Switch de 4 planos",
+     [
+      "ciclomática: 5",
+      "cognitiva: 1"
+     ]
+    ],
+    [
+     "3 ifs aninhados",
+     [
+      "ciclomática: 4",
+      "cognitiva: 1 + 2 + 3 = 6"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar o limite da ferramenta como lei.",
+  "Comparar o número de ferramentas diferentes, que contam de modo diferente."
+ ],
+ "desafio": {
+  "pergunta": "O alerta acusa o switch dos planos, e um agente propõe quatro classes. Você aceita?",
+  "resposta": "Se cada plano só devolve um preço, não: uma tabela basta. Se cada um tiver regras próprias que mudam sozinhas, separar passa a valer."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

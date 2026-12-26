@@ -75,7 +75,12 @@
   "g-e2e": "o topo da pirâmide, poucos testes para os fluxos que o usuário não pode perder",
   "e-prop": "um complemento aos exemplos fixos, que testa uma regra geral com muitas entradas",
   "e-mut": "uma medida da força dos testes, que mostra se eles pegam defeitos de propósito",
-  "e-carga": "a medida de quanto o sistema aguenta antes de ficar lento ou falhar"
+  "e-carga": "a medida de quanto o sistema aguenta antes de ficar lento ou falhar",
+  "g-tdd": "a ordem de trabalho em que o teste vem antes e guia o código",
+  "g-duble": "os substitutos que isolam o teste do que é lento, caro ou perigoso",
+  "g-flaky": "o defeito da própria suíte, que desgasta a confiança no resultado",
+  "g-contr": "a conferência da fronteira entre serviços, um lado de cada vez",
+  "g-cobert": "o mapa do que os testes executaram, para achar o que ficou de fora"
  },
  "erros": [
   "Achar que cobertura alta de linhas prova que os testes são bons.",

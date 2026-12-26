@@ -1,0 +1,78 @@
+{
+ "id": "g-contr",
+ "nome": "Teste de contrato",
+ "pai": "g-teste",
+ "ordem": 10,
+ "lugar": "É um teste automatizado da fronteira entre dois serviços, rodado de um lado por vez.",
+ "patente": 6,
+ "motivo": "Pega a mudança de API que quebra quem consome, sem precisar subir os dois sistemas juntos.",
+ "frase": "Teste de contrato confere em separado se quem consome uma API e quem a oferece concordam sobre pedidos e respostas.",
+ "exemplo": "O app de um cinema lê o campo lotada de cada sessão. O serviço de sessões renomeia para vagas, e a verificação reprova antes de publicar.",
+ "explicacao": [
+  "Na forma guiada pelo consumidor, os testes dele rodam contra um provedor de mentira e registram num arquivo o que pede e o que espera receber.",
+  "Depois o provedor reaplica esses pedidos no serviço real e compara as respostas. Entra no contrato só o que alguém usa, então o resto pode mudar sem quebrar ninguém.",
+  "Ele confere o combinado, não a regra inteira nem a rede no ar. Exige que o provedor rode a verificação antes de publicar. Numa API pública, com consumidores desconhecidos, uma especificação com regras de versão serve melhor."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O contrato entre o app e o serviço",
+   "nos": [
+    [
+     "app",
+     "passo",
+     "App do cinema",
+     "Consumidor. Seus testes geram o contrato."
+    ],
+    [
+     "contrato",
+     "dado",
+     "Contrato",
+     "Guarda pedidos e respostas esperadas."
+    ],
+    [
+     "sessoes",
+     "passo",
+     "Sessões",
+     "Provedor. Confere o contrato antes de publicar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "app"
+    ],
+    [
+     "contrato"
+    ],
+    [
+     "sessoes"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "app",
+     "contrato",
+     "Registra: espera o campo lotada."
+    ],
+    [
+     "contrato",
+     "sessoes",
+     "Reaplica o pedido e compara a resposta."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Gerar o contrato e nunca verificar no provedor.",
+  "Exigir valores exatos onde basta o formato."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de sessões quer acrescentar o campo sala, que o app não lê. O contrato deve reprovar?",
+  "resposta": "Não. O app continua recebendo o que espera. Reprovaria se lotada sumisse ou mudasse de tipo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

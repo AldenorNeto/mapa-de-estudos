@@ -1,0 +1,28 @@
+{
+ "id": "g-strat",
+ "nome": "Strategy",
+ "pai": "g-padr",
+ "ordem": 1,
+ "lugar": "É um dos padrões de projeto: troca o algoritmo por trás de uma mesma chamada.",
+ "patente": 3,
+ "motivo": "Resolve um caso bem delimitado, e uma simples função passada como argumento costuma bastar.",
+ "frase": "Strategy é separar as formas de fazer uma conta em peças com a mesma assinatura, para trocar uma sem mexer em quem a usa.",
+ "exemplo": "Uma livraria calcula frete de três jeitos: correio, moto e retirada. O carrinho chama calcular(pedido) na estratégia escolhida. Entrar um quarto jeito não muda o carrinho.",
+ "explicacao": [
+  "Quem usa conhece só o formato da chamada. A escolha da peça fica num ponto, e o resto do código não repete o if de cada variação.",
+  "Vale quando as variações já existem, mudam separadamente ou dependem de configuração. Em linguagens que passam funções como valor, cada estratégia pode ser só uma função, sem classe."
+ ],
+ "erros": [
+  "Criar interface e classes para uma única forma que talvez nunca ganhe outra.",
+  "Deixar cada estratégia exigir dados diferentes, e o carrinho voltar a perguntar qual é."
+ ],
+ "desafio": {
+  "pergunta": "A livraria passa a dar frete grátis acima de 100 reais, em qualquer jeito de envio. Onde pôr a regra?",
+  "resposta": "Fora das três estratégias, no ponto que as chama. Copiada em cada uma, um dia ficariam diferentes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
