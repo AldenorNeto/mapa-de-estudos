@@ -1,0 +1,88 @@
+{
+ "id": "est",
+ "nome": "Esteira pessoal de mudanças",
+ "pai": "g-delega",
+ "ordem": 4,
+ "lugar": "Fica em Delegação a agentes de código porque organiza o que vem depois do pedido: o caminho da mudança até entrar no projeto.",
+ "patente": 8,
+ "motivo": "Sem um caminho fixo, cada mudança de agente é conferida conforme o cansaço do dia, e o peso acaba todo em quem revisa.",
+ "frase": "Esteira pessoal é a sequência fixa de provas e leituras por que passa cada mudança feita por agente, do critério até o merge.",
+ "problema": "Alguém com três agentes abre várias propostas por dia. Os colegas recebem páginas de código sem saber o que foi provado, leem por alto, e o erro aparece com o cliente.",
+ "explicacao": [
+  "A ordem segue a força do sinal. Teste preso ao seu critério e execução real vêm de fora do modelo: falham por mais confiante que o autor esteja. A opinião de outro modelo vem depois, e a da pessoa fecha.",
+  "Cada etapa pega o que a anterior não vê. O teste conferiu a regra escrita, a execução real mostrou o calendário, e o revisor achou um caminho que ninguém tinha listado. E cada uma deixa passar algo: o teste ignora o que ninguém escreveu, a execução só cobre o que você percorreu, e o revisor pode errar junto com o autor.",
+  "Para isso valer, o que é obrigatório precisa estar travado no servidor, e o erro que se repete precisa virar checagem. Senão, a esteira depende de memória e boa vontade.",
+  "Ela também tem vazão: se produz mais do que alguém confere, só mudou o gargalo de lugar. Limite o que fica aberto, entregue a proposta já provada, meça o que cada etapa acha e tire a que não acrescenta. Na próxima tarefa, dimensione a esteira pelo risco."
+ ],
+ "exemplo": {
+  "cena": "Uma padaria aceita encomendas pelo site e quer exigir 48 horas de antecedência para bolos. A pessoa responsável entrega a tarefa a um agente.",
+  "passos": [
+   "Antes do código, ela escreve o critério: bolo pedido com 47 horas é recusado, com 48 é aceito, e pão continua sem prazo.",
+   "As checagens automáticas rodam. Um teste falha porque o prazo também bloqueou o pão, e o agente corrige.",
+   "Ela sobe uma cópia do site e faz uma encomenda de verdade. O calendário ainda oferece o dia seguinte para bolo.",
+   "Um revisor de IA com contexto limpo aponta um caso: trocar o pão por bolo no carrinho escapa do prazo. Um teste novo confirma.",
+   "Ela lê a regra e as provas, resume na proposta o que foi e o que não foi testado, e só então pede o merge."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O caminho da regra de 48 horas",
+   "passos": [
+    [
+     "dado",
+     "Critério",
+     "47 h recusa, 48 h aceita"
+    ],
+    [
+     "passo",
+     "Checagens",
+     "o pão ficou bloqueado"
+    ],
+    [
+     "passo",
+     "Execução real",
+     "o calendário errava"
+    ],
+    [
+     "passo",
+     "Revisor de IA",
+     "troca no carrinho"
+    ],
+    [
+     "decisao",
+     "A pessoa aceita?",
+     "lê a regra e as provas"
+    ],
+    [
+     "fim",
+     "Merge",
+     "com o que foi testado"
+    ]
+   ],
+   "volta": "Se uma etapa falha, o agente corrige e as checagens rodam de novo."
+  }
+ ],
+ "partes": {
+  "est-trava": "as regras no servidor que impedem o agente de pular uma etapa ou afrouxar o teste que o barrou",
+  "est-revis": "a leitura por outro modelo, que levanta casos a provar e não serve de aprovação",
+  "est-regra": "o retorno do erro repetido à esteira, como checagem que passa a pegá-lo sozinha",
+  "est-limite": "o teto de propostas abertas, que ajusta a produção ao que os colegas conseguem conferir",
+  "est-medir": "o registro do que cada etapa achou e custou, que decide o que fica e o que sai"
+ },
+ "erros": [
+  "Trocar a execução real por mais um modelo opinando sobre o código.",
+  "Mandar ao colega uma proposta que você mesmo não leu.",
+  "Somar etapas e nunca tirar nenhuma."
+ ],
+ "comecar": "Na próxima tarefa, escreva o critério antes de pedir, rode a mudança você mesmo e anote na proposta o que provou e o que não provou.",
+ "desafio": {
+  "pergunta": "A padaria precisa hoje liberar um prazo de 24 horas para um tipo de bolo. Os testes passam e o revisor de IA não apontou nada. Falta algo?",
+  "resposta": "Falta o critério para a exceção, com 23 e 24 horas, e uma encomenda feita de verdade na cópia. Teste verde antigo e revisor calado não provam a regra nova. Depois, a pessoa lê e decide."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

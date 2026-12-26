@@ -1,0 +1,30 @@
+{
+ "id": "est-regra",
+ "nome": "Erro repetido vira regra",
+ "pai": "est",
+ "ordem": 3,
+ "lugar": "Fica na Esteira pessoal de mudanças porque é como ela aprende: o que escapou ou voltou vira uma etapa que confere sozinha.",
+ "patente": 7,
+ "motivo": "Corrigir à mão o mesmo erro em cada entrega gasta a atenção da pessoa e ainda depende de ela lembrar.",
+ "frase": "Quando o mesmo erro aparece pela segunda vez, ele vira uma checagem que roda sozinha, e não mais um lembrete na conversa.",
+ "explicacao": [
+  "Na segunda vez há um padrão: algo no projeto convida ao erro, e corrigir na conversa não muda o que a próxima sessão vai ver.",
+  "Escolha a forma que confere mais cedo: um tipo que impede escrever o erro, uma regra de lint para um padrão no código ou um teste para um comportamento. Ela pega a forma já vista, e uma variação pode passar.",
+  "Só o que pede julgamento, como o tom de uma mensagem, fica apenas na instrução, com motivo e exemplo.",
+  "Toda regra custa tempo, falso alarme e manutenção. Anote o caso que a criou. Apague quando o trecho sumir, outra checagem cobrir o mesmo ou ela só for contornada."
+ ],
+ "exemplo": "Numa biblioteca, o agente mandou duas vezes aviso de atraso a quem já tinha devolvido o livro. Um teste com empréstimo devolvido passou a exigir zero avisos, e barrou a terceira.",
+ "erros": [
+  "Somar uma linha à instrução a cada tropeço, até ninguém ler o arquivo.",
+  "Criar a regra sem vê-la falhar no caso que a motivou."
+ ],
+ "desafio": {
+  "pergunta": "Na biblioteca, os avisos saíram duas vezes num tom de cobrança que incomodou leitores. Vira teste?",
+  "resposta": "Só em parte. Um teste barra palavras proibidas, mas não julga o tom. Ponha na instrução um aviso bom e um ruim, e leia quando o texto mudar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

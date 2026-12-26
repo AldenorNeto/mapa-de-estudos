@@ -1,0 +1,58 @@
+{
+ "id": "est-trava",
+ "nome": "Travas que o agente não pula",
+ "pai": "est",
+ "ordem": 1,
+ "lugar": "Fica na Esteira pessoal de mudanças porque é o que faz as etapas valerem mesmo quando o autor tem pressa ou é um agente.",
+ "patente": 8,
+ "motivo": "Um agente com permissão de sobra pode ajustar o teste ou a regra que o barrava, e o resultado verde deixa de significar algo.",
+ "frase": "Trava é uma regra que o próprio servidor aplica antes de aceitar a mudança, sem depender de o agente obedecer.",
+ "explicacao": [
+  "Uma instrução como não mexa nos testes é só um pedido. O hook local, script que o Git roda antes do commit ou push, pode ser pulado com no-verify.",
+  "A trava fica no servidor: ramo protegido, checagem obrigatória e aprovação de um dono para testes e esteira. No GitLab, o pipeline do pedido de merge usa o ramo de origem, então a mudança pode reescrever a checagem. No GitHub, checagem obrigatória pulada conta como aprovada. Algumas travas exigem plano pago.",
+  "A trava não julga se o teste é bom. Se barra mudança legítima toda semana, ajuste a regra.",
+  "Dê ao agente uma conta que só abre pedidos, nunca a sua."
+ ],
+ "exemplo": "Numa transportadora, o pedido era cobrar taxa rural. Um teste de frete falhou, e o agente mudou o valor esperado. A aprovação exigida para testes segurou o merge: a taxa estava somada duas vezes.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde a regra do frete está escrita",
+   "colunas": [
+    [
+     "Instrução",
+     [
+      "o agente pode não seguir"
+     ]
+    ],
+    [
+     "Hook local",
+     [
+      "dá para pular",
+      "não vem no clone"
+     ]
+    ],
+    [
+     "Servidor",
+     [
+      "barra o merge",
+      "vale para quem não pode contornar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Esquecer que, no GitHub, o administrador fica isento por padrão.",
+  "Deixar livre o arquivo que define as checagens."
+ ],
+ "desafio": {
+  "pergunta": "O agente propõe marcar o teste de frete como ignorado. A exigência de testes aprovados segura?",
+  "resposta": "Não necessariamente, porque o teste nem roda. Exija aprovação de um dono para testes e esteira, e compare quantos testes rodaram antes e depois."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

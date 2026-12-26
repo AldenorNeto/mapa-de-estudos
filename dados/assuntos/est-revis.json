@@ -1,0 +1,30 @@
+{
+ "id": "est-revis",
+ "nome": "Revisor de IA",
+ "pai": "est",
+ "ordem": 2,
+ "lugar": "Fica na Esteira pessoal de mudanças porque é a camada de opinião, que vem depois das checagens que rodam e antes da pessoa.",
+ "patente": 8,
+ "motivo": "Um segundo modelo parece uma segunda opinião, mas pode errar junto com o autor e dar uma confiança que ninguém conferiu.",
+ "frase": "Revisor de IA é um modelo que lê a mudança e aponta problemas antes da pessoa, sem provar que o restante está certo.",
+ "explicacao": [
+  "Abra o revisor com contexto limpo, só com o pedido, a mudança e o projeto, para não herdar as suposições do autor.",
+  "Isso não torna o erro independente. Um estudo com mais de 350 modelos viu erros correlacionados: num dos conjuntos, quando dois modelos erravam, a resposta errada era a mesma em média 60% das vezes. Não era revisão de código, mas o alerta vale.",
+  "Peça o que se verifica: o arquivo, o caso que quebra e um teste que falhe. Palpite sem prova cansa até a pessoa parar de ler.",
+  "Um preprint de 2026, em duas tarefas de revisão de código, achou um agente só comparável ou melhor que vários. Compare nas suas mudanças, com o mesmo gasto. Se o revisor não acrescenta achado real, tire."
+ ],
+ "exemplo": "Num mercado, o revisor apontou oito itens na promoção leve 3, pague 2. Só um trazia um caso: com 6 unidades, o desconto saía uma vez. O teste confirmou. Números inventados.",
+ "erros": [
+  "Ler o silêncio do revisor como aprovação.",
+  "Tratar três modelos concordando como três provas."
+ ],
+ "desafio": {
+  "pergunta": "Autor e revisor concordam que a promoção vale para itens vendidos por quilo. O pedido não fala disso. Pode entrar?",
+  "resposta": "Ainda não. Pode ser a mesma suposição duas vezes. Pergunte a quem decide a promoção e escreva a resposta como teste."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

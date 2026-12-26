@@ -1,0 +1,29 @@
+{
+ "id": "g-cmdler",
+ "nome": "Ler o comando antes de aprovar",
+ "pai": "g-delega",
+ "ordem": 5,
+ "lugar": "Fica em Delegação a agentes de código porque o agente pede licença para rodar comandos, e quem aprova responde pelo efeito.",
+ "patente": 7,
+ "motivo": "Um comando aprovado no automático apaga arquivo ou envia dado em segundos, antes de qualquer revisão de código.",
+ "frase": "Ler o comando antes de aprovar é descobrir o que ele apaga, o que envia, para onde e com que permissão.",
+ "explicacao": [
+  "Separe o comando nas partes ligadas por pipe (passa a saída adiante), ponto e vírgula ou &&. Procure o que apaga: curinga como *, um só sinal de maior, que sobrescreve o destino, e opção force.",
+  "Procure o que sai da máquina. No curl, a opção T envia um arquivo, e nas opções d ou F o arroba antes do nome faz o mesmo com o conteúdo. Baixar direto para um shell executa o que ninguém leu.",
+  "Na dúvida, peça, se houver, a versão que só mostra, como git clean com n ou WhatIf no PowerShell. A leitura não vê o que um script faz por dentro: abra-o. Se não entendeu, não aprove."
+ ],
+ "exemplo": "No sistema de um museu, o agente propõe git clean -fdx. O x inclui o que o Git ignora, como a configuração local e fotos não catalogadas. Com n, ele só lista.",
+ "erros": [
+  "Aprovar pela explicação do agente.",
+  "Liberar para sempre um programa porque um uso dele era inofensivo."
+ ],
+ "desafio": {
+  "pergunta": "No museu, o agente propõe agora git clean -fd, sem o x. Já dá para aprovar?",
+  "resposta": "Ainda não. Os ignorados ficam, mas arquivo novo, não ignorado e nunca adicionado ao Git, como um roteiro escrito hoje, seria apagado. Rode com n e mova para fora o que precisa ficar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "est-limite",
+ "nome": "Limite de mudanças abertas",
+ "pai": "est",
+ "ordem": 4,
+ "lugar": "Fica na Esteira pessoal de mudanças porque regula quanto entra nela, para a ponta humana não virar depósito.",
+ "patente": 7,
+ "motivo": "O agente abre propostas mais depressa do que colegas conseguem ler, e o que espera na fila envelhece, conflita e é aprovado sem atenção.",
+ "frase": "Limite de mudanças abertas é um teto de propostas suas esperando conferência: atingido o teto, você termina uma antes de começar outra.",
+ "explicacao": [
+  "Gerar ficou barato, conferir não. Se você abre seis propostas por dia e a equipe confere quatro, a fila ganha duas por dia.",
+  "A Lei de Little mostra o preço numa fila estável: espera média é o número de abertas dividido pela taxa de saída.",
+  "Atingido o teto, o tempo vai para destravar: responder comentário, dividir proposta grande ou revisar a de um colega.",
+  "O teto só encurta a fila, não melhora a leitura. Escolha um número pequeno e ajuste pela espera. Urgência pode furar o teto, se for rara e anotada."
+ ],
+ "exemplo": "Numa academia, uma pessoa com agentes deixou doze mudanças abertas, e a colega confere quatro por dia. Duas já conflitavam na tela de cobrança. Com teto de quatro, a espera média cairia de três dias para um.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Espera média, saindo 4 revisões por dia",
+   "unidade": " dias",
+   "max": 3,
+   "itens": [
+    [
+     "4 abertas",
+     1
+    ],
+    [
+     "8 abertas",
+     2
+    ],
+    [
+     "12 abertas",
+     3
+    ]
+   ],
+   "nota": "Números inventados. Fila estável: 4 / 4 = 1, 8 / 4 = 2 e 12 / 4 = 3 dias."
+  }
+ ],
+ "erros": [
+  "Contar como entregue o que só está aberto.",
+  "Contornar o teto juntando tudo numa proposta enorme."
+ ],
+ "desafio": {
+  "pergunta": "Há quatro propostas paradas, o teto. O agente faz outra, pequena, em dez minutos. Você abre?",
+  "resposta": "Não. Fazer custou dez minutos, mas ler gasta o tempo da colega. Destrave uma das quatro. Se for urgente, diga qual das outras pode esperar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

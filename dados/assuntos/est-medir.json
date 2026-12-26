@@ -1,0 +1,55 @@
+{
+ "id": "est-medir",
+ "nome": "Medir a própria esteira",
+ "pai": "est",
+ "ordem": 5,
+ "lugar": "Fica na Esteira pessoal de mudanças porque é o que diz quais etapas ficam, mudam ou saem.",
+ "patente": 7,
+ "motivo": "Sem registro de quem achou cada defeito, a esteira só ganha etapas, e ninguém sabe qual delas protege de fato.",
+ "frase": "Medir a esteira é registrar o que cada camada achou, o que deixou passar e quanto custou, para decidir o que fica.",
+ "explicacao": [
+  "Anote onde cada defeito foi pego: checagem, execução, revisor de IA, pessoa ou só em uso. O que chegou ao uso mostra qual camada deveria ter visto. Quem vem antes leva o crédito, e defeito que ninguém achou não entra na conta.",
+  "Ao lado vai o custo: falsos alarmes, retrabalho e tempo até a produção.",
+  "Para testar uma camada, ligue e desligue por períodos parecidos, onde o erro custa pouco. Com poucas mudanças, o resultado é só indício.",
+  "Tire a camada que não acha nada que outra já não ache. A trava contra dano raro e grave pode passar meses calada e continuar valendo."
+ ],
+ "exemplo": "Um hotel registrou 40 defeitos num trimestre no sistema de reservas. Oito só apareceram em uso, como a reserva duplicada: 8 de 40, ou 20%.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde os 40 defeitos do hotel foram pegos",
+   "itens": [
+    [
+     "Checagem automática",
+     18
+    ],
+    [
+     "Revisor de IA",
+     9
+    ],
+    [
+     "Pessoa",
+     5
+    ],
+    [
+     "Só em uso",
+     8
+    ]
+   ],
+   "nota": "Números inventados. 18 + 9 + 5 + 8 = 40."
+  }
+ ],
+ "erros": [
+  "Premiar a camada que mais comenta, sem separar achado de ruído.",
+  "Julgar por uma semana em que quase nada mudou."
+ ],
+ "desafio": {
+  "pergunta": "No hotel, um segundo revisor de IA comentou muito em um mês, mas o que era real o primeiro já apontara. Fica?",
+  "resposta": "Em princípio sai, pois custa leitura e não acrescenta. Antes, confira se o mês teve mudanças variadas. Se só ele cobre um risco, ligue apenas nessas."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
