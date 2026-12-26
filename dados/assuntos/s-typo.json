@@ -1,0 +1,30 @@
+{
+ "id": "s-typo",
+ "nome": "Pacotes com nome falso",
+ "pai": "s-comp",
+ "ordem": 2,
+ "lugar": "É um golpe contra a escolha da dependência: o pacote instala normalmente, mas não é o que a pessoa queria.",
+ "patente": 6,
+ "motivo": "Assistentes de código podem sugerir nomes que não existem, e quem registrar esse nome antes entrega o código que quiser.",
+ "padrao": true,
+ "frase": "Pacote de nome falso é um pacote malicioso publicado com um nome que alguém vai digitar ou copiar por engano.",
+ "explicacao": [
+  "No typosquatting, o nome imita um conhecido, com uma letra trocada, um hífen a mais ou a ordem invertida. No slopsquatting, o nome foi inventado por um modelo de IA e depois registrado por um atacante.",
+  "O segundo funciona porque a invenção pode se repetir. Um estudo apresentado no USENIX Security 2025 achou pacotes inexistentes em 19,7% das recomendações dos modelos testados. Repetindo o mesmo pedido 10 vezes, 43% dos nomes inventados voltaram em todas.",
+  "Um nome que existe não prova nada: pode ter sido registrado justamente por isso. Confira o nome na documentação oficial do projeto, veja idade, autor e repositório, e exija revisão de cada dependência nova. Instalar pode já executar script do pacote."
+ ],
+ "exemplo": "O assistente sugere leitor-pdf-simples. A biblioteca usada pela equipe chama-se leitor-pdf. O pacote sugerido foi criado há uma semana e não tem repositório: fica de fora. Nomes inventados.",
+ "erros": [
+  "Concluir que o pacote é seguro porque a instalação funcionou.",
+  "Deixar o agente instalar dependências sem revisão humana.",
+  "Julgar só pelo número de downloads, que pode ser inflado."
+ ],
+ "desafio": {
+  "pergunta": "O assistente sugere o mesmo pacote desconhecido em três conversas seguidas. Isso confirma que ele é legítimo?",
+  "resposta": "Não. Nomes inventados podem se repetir, e é isso que o atacante explora. A confirmação vem da documentação oficial e do histórico do pacote."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

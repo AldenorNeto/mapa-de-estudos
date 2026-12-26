@@ -1,0 +1,30 @@
+{
+ "id": "l-tdes",
+ "nome": "Desenho de ferramentas",
+ "pai": "l-tools",
+ "ordem": 2,
+ "lugar": "É a escolha de quais funções o agente terá e de como cada uma se apresenta e responde.",
+ "patente": 8,
+ "motivo": "O modelo só conhece a ferramenta pelo que você escreveu; nomes confusos e respostas enormes viram chamada errada e contexto gasto.",
+ "padrao": true,
+ "frase": "Desenho de ferramentas é decidir quais funções dar ao agente, com que nomes, parâmetros e respostas, para ele acertar o uso.",
+ "explicacao": [
+  "Copiar cada rota da API como ferramenta obriga o agente a escolher entre nomes parecidos. Melhor uma ferramenta por tarefa real, com propósito distinto: consultar o histórico do cliente em vez de três buscas soltas.",
+  "A descrição é o que se diria a um colega novo: o que faz, quando usar, quando não usar e o formato de cada campo. Um parâmetro chamado cliente_id erra menos que um chamado cliente.",
+  "A resposta também é contexto, e é paga a cada passo seguinte. Devolva o que serve à próxima decisão, com nomes legíveis, filtros e paginação. Se cortar o resultado, diga que cortou. Depois teste com pedidos reais e leia onde o agente errou."
+ ],
+ "exemplo": "Uma clínica expõe buscar_paciente, listar_consultas e ver_pagamentos. A equipe cria resumo_do_paciente, que recebe o código e devolve próximas consultas e pendências, sem campos internos.",
+ "erros": [
+  "Publicar toda a API como ferramentas e esperar que o modelo se vire.",
+  "Devolver o registro inteiro, com códigos internos que o agente não usa.",
+  "Mudar a descrição sem rodar de novo os casos de teste."
+ ],
+ "desafio": {
+  "pergunta": "O agente da clínica confunde buscar_consulta, ver_consulta e obter_consulta. Melhorar as três descrições ou mexer nas ferramentas?",
+  "resposta": "Juntar as que fazem o mesmo numa só, com nome que diga o que entrega, e separar apenas ações distintas. Descrever melhor três funções iguais mantém a dúvida."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

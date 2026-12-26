@@ -1,0 +1,59 @@
+{
+ "id": "s-mfa",
+ "nome": "Autenticação em múltiplos fatores",
+ "pai": "s-autn",
+ "ordem": 5,
+ "lugar": "É o reforço da autenticação: pede mais de uma prova antes de aceitar que a pessoa é quem diz.",
+ "patente": 6,
+ "motivo": "Senha vaza e se repete entre sites; escolher o segundo fator errado deixa a conta aberta a páginas falsas e a aprovações por cansaço.",
+ "padrao": true,
+ "frase": "Autenticação em múltiplos fatores (MFA) é exigir, no login, provas de tipos diferentes, como a senha e o celular.",
+ "explicacao": [
+  "Quem roubou a senha não roubou o aparelho. Mas um código que a pessoa lê e digita pode ser digitado numa página falsa, que o repassa na hora.",
+  "O SMS ainda depende do número: quem transfere o número para outro chip passa a receber os códigos. O NIST o trata como método restrito.",
+  "O aviso de aprovar ou negar traz outro risco: o invasor dispara pedidos até a pessoa aceitar um. Digitar no celular o número mostrado na tela reduz isso, e o NIST já não aceita o simples aprovar ou negar. Chave de segurança e passkey resistem à página falsa, porque só respondem ao site verdadeiro."
+ ],
+ "exemplo": "Lia recebe 20 avisos de login de madrugada no celular. No vigésimo primeiro, toca em aprovar para o barulho parar. A senha já tinha vazado, e o invasor entra. Com número a digitar, ela não teria o que informar.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Como cada segundo fator falha",
+   "colunas": [
+    [
+     "Código por SMS ou app",
+     [
+      "página falsa pede e repassa",
+      "SMS segue o número do chip"
+     ]
+    ],
+    [
+     "Aviso para aprovar",
+     [
+      "pedidos repetidos cansam",
+      "número na tela reduz o erro"
+     ]
+    ],
+    [
+     "Chave ou passkey",
+     [
+      "presa ao site verdadeiro",
+      "perda pede plano de recuperação"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Contar duas senhas, ou senha e pergunta secreta, como dois fatores.",
+  "Deixar a recuperação de conta só com SMS.",
+  "Aceitar pedidos de aprovação sem limite de quantidade."
+ ],
+ "desafio": {
+  "pergunta": "Depois do susto, Lia vai trocar o aviso de aprovar por outro segundo fator. Aplicativo de códigos ou chave de segurança?",
+  "resposta": "Chave de segurança. O aplicativo acaba com os pedidos repetidos, mas o código ainda pode ser digitado numa página falsa. Cadastre uma chave reserva."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

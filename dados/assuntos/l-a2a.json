@@ -1,0 +1,51 @@
+{
+ "id": "l-a2a",
+ "nome": "Protocolo A2A",
+ "pai": "l-mas",
+ "ordem": 7,
+ "lugar": "É a forma padronizada de agentes feitos por donos diferentes trocarem tarefas dentro de um sistema com vários agentes.",
+ "patente": 4,
+ "motivo": "Só pesa quando o outro agente é de outra equipe ou empresa; dentro do seu código, chamar a função direto é mais simples.",
+ "padrao": true,
+ "frase": "A2A é um protocolo aberto para um agente descobrir outro, pedir uma tarefa e acompanhar o andamento, sem ver como ele funciona.",
+ "explicacao": [
+  "O agente que oferece o serviço publica um cartão, o Agent Card, com o que sabe fazer, onde atende e como se autenticar. Quem pede cria uma tarefa, que passa por estados como em andamento, esperando informação, concluída ou falhou.",
+  "O outro lado é opaco: não mostra prompts, memória nem ferramentas. Isso difere do MCP, que liga um agente a ferramentas e dados. Os dois se completam: A2A entre agentes, MCP de cada agente para as suas ferramentas.",
+  "O padrão acerta o formato da conversa, não a confiança. A resposta de um agente alheio é dado externo: valide antes de agir, envie o mínimo e dê permissão limitada."
+ ],
+ "exemplo": "O agente de compras de uma loja pede prazo ao agente de um fornecedor. O fornecedor responde que falta o CEP, a tarefa fica esperando, a loja informa só o CEP e recebe o prazo. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "MCP e A2A",
+   "colunas": [
+    [
+     "MCP",
+     [
+      "agente usa ferramenta ou dado",
+      "chamada com campos definidos"
+     ]
+    ],
+    [
+     "A2A",
+     [
+      "agente pede a outro agente",
+      "tarefa com estados e várias trocas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Adotar A2A entre funções do mesmo programa, só para parecer modular.",
+  "Obedecer ao texto devolvido pelo outro agente como se fosse ordem."
+ ],
+ "desafio": {
+  "pergunta": "A loja quer que o seu agente consulte o estoque numa tabela própria. Usa A2A ou uma ferramenta?",
+  "resposta": "Uma ferramenta, direta ou por MCP. A tabela é um dado da própria loja, não um agente de outro dono com quem negociar uma tarefa."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

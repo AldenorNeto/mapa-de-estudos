@@ -1,0 +1,93 @@
+{
+ "id": "s-exfil",
+ "nome": "Vazamento de dados por agentes",
+ "pai": "s-agent",
+ "ordem": 5,
+ "lugar": "É o dano mais direto num agente enganado: o dado que ele podia ler sai para quem não devia.",
+ "patente": 8,
+ "motivo": "Não exige invadir servidor: um e-mail com texto escondido pode bastar, e nenhum filtro reconhece todas as ordens disfarçadas.",
+ "padrao": true,
+ "frase": "Vazamento por agente é quando um texto de fora convence o agente a mandar dados privados para alguém sem direito a eles.",
+ "explicacao": [
+  "O risco aparece quando três coisas se juntam: o agente lê dado privado, lê conteúdo que um estranho pode escrever e consegue enviar algo para fora. O modelo não separa bem ordem de informação.",
+  "A saída nem sempre parece envio. Uma imagem cujo endereço carrega o dado é buscada quando a tela a desenha. Um link, uma busca na web ou um comentário público também levam texto para fora.",
+  "Como nenhuma checagem do texto é garantida, a defesa é cortar um dos três lados naquela tarefa: não dar o dado, não ler o estranho ou fechar a saída. Fixe destinos fora do modelo e bloqueie imagens externas."
+ ],
+ "exemplo": "Um agente de suporte lê o e-mail de um desconhecido e consulta a base de clientes. O e-mail esconde um pedido para mandar a lista a outro endereço. O agente só responde ao remetente do chamado, sem anexos.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Os três lados no agente de suporte",
+   "nos": [
+    [
+     "mail",
+     "dado",
+     "E-mail",
+     "Escrito por um estranho, pode esconder ordens."
+    ],
+    [
+     "base",
+     "dado",
+     "Clientes",
+     "Dado privado que o agente consulta."
+    ],
+    [
+     "ag",
+     "passo",
+     "Agente",
+     "Lê os dois e decide o que fazer."
+    ],
+    [
+     "fora",
+     "fim",
+     "Endereço",
+     "Destino externo pedido no texto escondido."
+    ]
+   ],
+   "fileiras": [
+    [
+     "mail",
+     "base"
+    ],
+    [
+     "ag"
+    ],
+    [
+     "fora"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "mail",
+     "ag",
+     "Traz o pedido escondido.",
+     "dado"
+    ],
+    [
+     "base",
+     "ag",
+     "Entrega a lista de clientes.",
+     "dado"
+    ],
+    [
+     "ag",
+     "fora",
+     "O envio é barrado: destino não permitido.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar numa frase no prompt para o agente nunca vazar dados.",
+  "Fechar o e-mail e esquecer imagens, links e buscas que também saem."
+ ],
+ "desafio": {
+  "pergunta": "O agente só responde ao remetente, mas consulta a base de todos os clientes. E o remetente é o estranho do e-mail. Está seguro?",
+  "resposta": "Não. A resposta a ele é uma saída. A consulta deve se limitar aos dados do próprio remetente, identificado fora do modelo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

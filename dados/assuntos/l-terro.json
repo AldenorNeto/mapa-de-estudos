@@ -1,0 +1,59 @@
+{
+ "id": "l-terro",
+ "nome": "Erros de ferramenta",
+ "pai": "l-tools",
+ "ordem": 3,
+ "lugar": "É a parte da ferramenta que responde quando a ação não dá certo, e o que o agente faz com isso.",
+ "patente": 6,
+ "motivo": "Um erro que só diz falhou deixa o agente repetir a mesma chamada, inventar o resultado ou abandonar uma tarefa que tinha conserto.",
+ "padrao": true,
+ "frase": "Erros de ferramenta são as respostas de falha que o agente lê para decidir se corrige o pedido, tenta de novo ou para.",
+ "explicacao": [
+  "O modelo não vê o código, só a mensagem. Por isso ela deve dizer o que houve, qual campo está errado e o que seria aceito. No MCP, falhas de execução voltam no resultado com isError verdadeiro, para o modelo poder se corrigir.",
+  "Nem todo erro pede a mesma reação. Argumento inválido pede correção, e repetir igual não adianta. Serviço ocupado pede espera e poucas tentativas. Falta de permissão pede parar e avisar.",
+  "Repetir ação que muda dados exige cuidado: se a resposta se perdeu, a primeira tentativa pode ter dado certo. Use uma chave de idempotência ou consulte o estado antes. O limite de tentativas fica no código, e a mensagem não deve expor segredos."
+ ],
+ "exemplo": "O agente pede agendar com a data 30/02. A ferramenta responde que a data não existe e que o formato é ano-mês-dia. O agente confere com o cliente e reenvia.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que fazer com cada erro",
+   "colunas": [
+    [
+     "Corrigir",
+     [
+      "data inválida",
+      "campo faltando"
+     ]
+    ],
+    [
+     "Esperar e repetir",
+     [
+      "serviço ocupado",
+      "com limite de vezes"
+     ]
+    ],
+    [
+     "Parar e avisar",
+     [
+      "sem permissão",
+      "tentativas esgotadas"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Devolver a pilha de erro inteira, com caminhos e dados internos.",
+  "Deixar o limite de tentativas só como pedido no prompt.",
+  "Repetir uma cobrança sem saber se a primeira passou."
+ ],
+ "desafio": {
+  "pergunta": "A ferramenta de agendar estoura o tempo sem resposta. O agente deve chamar de novo?",
+  "resposta": "Não às cegas. Primeiro consulta se o horário foi marcado, ou reenvia com a mesma chave de idempotência, para não marcar duas vezes."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

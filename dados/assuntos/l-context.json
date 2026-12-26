@@ -69,7 +69,9 @@
  ],
  "partes": {
   "l-lost": "mostra que um contexto maior não garante que o modelo use tudo o que tem nele",
-  "l-pcache": "mostra que a ordem do prompt decide o que pode ser reaproveitado entre uma chamada e outra"
+  "l-pcache": "mostra que a ordem do prompt decide o que pode ser reaproveitado entre uma chamada e outra",
+  "l-compac": "troca o histórico longo por um resumo que não pode perder decisões",
+  "l-suba": "deixa a leitura volumosa na janela de um subagente e traz só a conclusão"
  },
  "erros": [
   "Enviar o resultado bruto de toda ferramenta, achando que o modelo vai separar sozinho o que importa.",

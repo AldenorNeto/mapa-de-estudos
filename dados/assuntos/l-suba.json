@@ -1,0 +1,49 @@
+{
+ "id": "l-suba",
+ "nome": "Isolamento de contexto",
+ "pai": "l-context",
+ "ordem": 4,
+ "lugar": "É uma das formas de controlar o contexto: a leitura volumosa acontece em outra janela.",
+ "patente": 6,
+ "motivo": "Procurar algo pode encher a janela principal de arquivos inúteis; separar a busca mantém o foco, ao custo do que o resumo não contar.",
+ "padrao": true,
+ "frase": "Isolamento de contexto é entregar uma leitura grande a um subagente, com janela própria, e receber de volta só a conclusão.",
+ "explicacao": [
+  "O subagente lê arquivos, logs ou páginas na sua janela e devolve um resumo curto. O material bruto não entra na conversa principal, nem é reenviado a cada passo.",
+  "O isolamento vale para os dois lados. O subagente não conhece a conversa, então o pedido diz o que procurar e o que devolver. E o principal não vê o que foi lido: peça arquivo e linha para conferir o que decidir a tarefa.",
+  "Não é economia de tokens: os dois gastam. Compensa quando há muito para ler e pouco para concluir. Se o principal vai precisar do conteúdo, como o arquivo que vai editar, que leia ele mesmo."
+ ],
+ "exemplo": "Para achar onde um desconto é calculado, o subagente lê 40 mil tokens de código e devolve 1.500: dois arquivos, as linhas e uma dúvida. O principal abre só esses trechos.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O que entra na janela principal",
+   "unidade": " tokens",
+   "max": 40000,
+   "itens": [
+    [
+     "Lendo tudo ele mesmo",
+     40000
+    ],
+    [
+     "Recebendo o resumo",
+     1500
+    ]
+   ],
+   "nota": "Números inventados. O subagente gasta os 40 mil na janela dele."
+  }
+ ],
+ "erros": [
+  "Pedir só procure o desconto, sem dizer o que devolver.",
+  "Tratar o resumo como prova, sem abrir o trecho antes de mudar o código.",
+  "Isolar uma tarefa que depende de toda a conversa."
+ ],
+ "desafio": {
+  "pergunta": "O subagente responde que o desconto não existe no projeto. O principal deve criar um novo?",
+  "resposta": "Ainda não. Ausência depende de onde ele procurou. Peça as buscas e pastas cobertas, ou confirme com uma busca direta antes de duplicar a regra."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

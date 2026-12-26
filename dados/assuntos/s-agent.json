@@ -61,7 +61,9 @@
   "s-ctx": "Define quem pode dar ordens ao agente: só instruções legítimas, nunca dados externos lidos no caminho.",
   "s-limite": "Restringe, fora do modelo, o que o agente consegue fazer, com menor privilégio e whitelist.",
   "s-obsag": "Registra o que o agente fez e detecta desvios, para interromper e investigar a tempo.",
-  "s-guard": "Confere o que entra e o que sai do modelo, antes de virar resposta ou ação."
+  "s-guard": "Confere o que entra e o que sai do modelo, antes de virar resposta ou ação.",
+  "s-exfil": "Trata da saída de dados privados quando um texto de fora engana o agente.",
+  "s-ferrv": "Cuida das ferramentas de terceiros, cuja descrição ou código pode trair o agente."
  },
  "erros": [
   "Achar que um bom prompt basta para impedir a injeção de comandos.",

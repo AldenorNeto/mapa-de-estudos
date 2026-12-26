@@ -1,0 +1,30 @@
+{
+ "id": "l-orq",
+ "nome": "Orquestrador e trabalhadores",
+ "pai": "l-mas",
+ "ordem": 6,
+ "lugar": "É o arranjo mais direto de vários agentes: um central planeja, distribui e junta o que os outros fazem.",
+ "patente": 7,
+ "motivo": "Trabalhadores só sabem o que o orquestrador escreve; um pedido vago vira trabalho repetido, buraco no resultado e conta alta.",
+ "padrao": true,
+ "frase": "Orquestrador e trabalhadores é um arranjo em que um agente divide a tarefa, delega cada parte e reúne as respostas.",
+ "explicacao": [
+  "Diferente de um roteiro fixo, o orquestrador decide as partes na hora, conforme o pedido. Cada trabalhador começa sem a conversa: o que não estiver no pedido ele não sabe.",
+  "Um bom pedido diz o objetivo, o que fica de fora, quais fontes e ferramentas usar e o formato da resposta. Sem limites, dois pesquisam o mesmo e um assunto fica sem dono.",
+  "O preço é alto. A Anthropic mediu que sistemas multiagente gastam cerca de 15 vezes os tokens de um chat. Compensa quando as partes são independentes e a tarefa vale o gasto. Quando cada passo depende do anterior, ou todos precisam do mesmo contexto, um agente só é melhor."
+ ],
+ "exemplo": "Para comparar três bancos, o orquestrador dá um a cada trabalhador e pede o mesmo formato: custo, limite e fonte. Depois junta as três fichas numa tabela e marca o que ficou sem fonte.",
+ "erros": [
+  "Delegar com uma linha, como pesquise o mercado.",
+  "Criar muitos trabalhadores para uma pergunta simples.",
+  "Juntar respostas sem procurar contradições."
+ ],
+ "desafio": {
+  "pergunta": "A tarefa é corrigir um erro em que mudar o banco altera a API, que altera a tela. Vale um trabalhador para cada camada?",
+  "resposta": "Em geral não. As três mudanças dependem uma da outra e do mesmo contexto. Um agente só, ou trabalhadores apenas para investigar, evita decisões que não combinam."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

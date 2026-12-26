@@ -80,7 +80,8 @@
   "s-sess": "como a loja lembra que Lia já entrou, guardando o registro no servidor e apagando quando precisa",
   "s-jwt": "o token assinado que leva os dados de quem entrou e é conferido sem consultar um registro",
   "s-idp": "o serviço que faz o login por várias aplicações, para a loja não guardar senhas sozinha",
-  "s-passk": "a forma de entrar sem senha que resiste à página falsa da história"
+  "s-passk": "a forma de entrar sem senha que resiste à página falsa da história",
+  "s-mfa": "a segunda prova no login, para a senha vazada de Lia não bastar sozinha"
  },
  "erros": [
   "Achar que o login correto já permite a ação. Isso é decidido pela autorização.",

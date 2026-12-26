@@ -1,0 +1,54 @@
+{
+ "id": "l-compac",
+ "nome": "Compactação de contexto",
+ "pai": "l-context",
+ "ordem": 3,
+ "lugar": "É uma das técnicas para manter o contexto pequeno quando a conversa de um agente fica longa.",
+ "patente": 6,
+ "motivo": "O que o resumo deixa de fora some para o agente: uma decisão perdida pode ser desfeita horas depois sem ninguém notar.",
+ "padrao": true,
+ "frase": "Compactação de contexto é trocar o histórico longo por um resumo e continuar o trabalho a partir dele.",
+ "explicacao": [
+  "Numa tarefa longa, resultados antigos ocupam a janela e são reenviados a cada passo. O passo mais leve é apagar saídas de ferramentas já usadas, que podem ser buscadas de novo.",
+  "Resumir vai além e perde informação. O resumo precisa guardar o objetivo, o que o usuário proibiu, as decisões com o motivo, o que já foi feito, os erros abertos e o próximo passo. Um detalhe que parece pequeno pode pesar depois.",
+  "Por isso o que não pode sumir vai também para fora da janela, num arquivo de notas ou num registro de estado. Teste o resumo com conversas reais: depois dele, o agente ainda sabe o que não fazer?"
+ ],
+ "exemplo": "Após 80 mensagens numa migração, o resumo diz: não apagar a tabela antiga, 3 de 5 telas migradas, falha no relatório, próximo passo é a tela 4. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que vai no resumo da migração",
+   "colunas": [
+    [
+     "Fica",
+     [
+      "não apagar a tabela antiga",
+      "decisões e seus motivos",
+      "erro aberto e próximo passo"
+     ]
+    ],
+    [
+     "Sai",
+     [
+      "listagens já lidas",
+      "tentativas sem nada a ensinar",
+      "conversa repetida"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Resumir só o que foi feito e esquecer o que foi proibido.",
+  "Apagar o original sem poder consultá-lo depois.",
+  "Compactar várias vezes sem conferir se as decisões continuam lá."
+ ],
+ "desafio": {
+  "pergunta": "O resumo da migração diz apenas 3 de 5 telas prontas. Na tela 4, o agente apaga a tabela antiga. O que faltou?",
+  "resposta": "A proibição e o motivo. Restrições do usuário entram no resumo ou num registro à parte, e uma ação destrutiva também deve pedir confirmação fora do modelo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "id": "s-idor",
+ "nome": "Acesso ao registro alheio (IDOR)",
+ "pai": "s-ataq",
+ "ordem": 12,
+ "lugar": "É um ataque em que um pedido válido, de alguém logado, aponta para o registro de outra pessoa.",
+ "patente": 7,
+ "motivo": "Basta mudar um número no endereço, o código funciona em todos os testes do dono e expõe os dados de qualquer cliente.",
+ "padrao": true,
+ "frase": "IDOR é a falha em que o sistema entrega o registro pedido pelo identificador sem conferir se ele pertence a quem pediu.",
+ "explicacao": [
+  "A rota busca pelo número recebido. O login foi conferido, o dono não. Quem troca o número vê, altera ou apaga o que é alheio.",
+  "A falha passa porque o fluxo normal está certo: a tela só mostra os pedidos da própria pessoa. Mas quem chama escreve o que quiser no pedido.",
+  "A correção é buscar já dentro do que a pessoa pode ver: o pedido com este número e deste cliente, com o cliente vindo da sessão. Identificador aleatório dificulta adivinhar, mas quem obtém o link ainda entra."
+ ],
+ "exemplo": "Ana vê sua nota em /notas/5010. Ela troca por 5011 e abre a nota de outro cliente, com o endereço dele. Com a busca filtrada pelo cliente da sessão, a resposta vira não encontrado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "A busca da nota 5011 pedida por Ana",
+   "colunas": [
+    [
+     "Sem checar o dono",
+     [
+      "busca só pelo número 5011",
+      "acha a nota de outro cliente",
+      "entrega nome e endereço"
+     ]
+    ],
+    [
+     "Checando o dono",
+     [
+      "busca número 5011 e cliente Ana",
+      "não acha nada",
+      "responde não encontrado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que UUID no endereço dispensa a checagem de dono.",
+  "Proteger a leitura e esquecer a rota que altera ou apaga o mesmo registro.",
+  "Ler o dono de um campo enviado pelo navegador, em vez da sessão."
+ ],
+ "desafio": {
+  "pergunta": "A equipe troca os números das notas por códigos aleatórios longos. Ana recebe por engano o link da nota de outra pessoa. O que acontece?",
+  "resposta": "Se o servidor não confere o dono, a nota abre. O código longo só impede adivinhar. A busca precisa exigir que a nota seja do cliente da sessão."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

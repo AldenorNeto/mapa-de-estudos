@@ -1,0 +1,49 @@
+{
+ "id": "s-rbac",
+ "nome": "RBAC e ABAC",
+ "pai": "s-autz",
+ "ordem": 3,
+ "lugar": "São as duas maneiras mais usadas de escrever a regra de autorização: pelo papel da pessoa ou pelas características do caso.",
+ "patente": 6,
+ "motivo": "O modelo de permissão escolhido no começo decide se uma exceção nova vira uma linha de regra ou dezenas de papéis.",
+ "padrao": true,
+ "frase": "RBAC libera ações conforme o papel da pessoa; ABAC decide olhando atributos da pessoa, do registro e do momento.",
+ "explicacao": [
+  "No RBAC, permissões vão para papéis, e pessoas recebem papéis. É fácil de auditar: para saber quem pode estornar, basta listar quem tem o papel.",
+  "O limite aparece quando a resposta depende de um dado do caso, como a loja ou o valor. Quem insiste só em papéis cria um para cada combinação, e a quantidade se multiplica. É a explosão de papéis.",
+  "O ABAC escreve a condição uma vez: a loja do pedido é a loja de quem pede. Em troca, é mais difícil listar quem pode o quê. Por isso é comum o papel dizer a ação e os atributos, o alcance."
+ ],
+ "exemplo": "Uma rede tem 20 lojas, 3 papéis e 2 limites de estorno. Um papel por combinação dá 3 × 20 × 2 = 120. Com 3 papéis e a loja e o limite como atributos, continuam 3. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Papéis que a rede precisa manter",
+   "unidade": " papéis",
+   "max": 120,
+   "itens": [
+    [
+     "Um papel por combinação",
+     120
+    ],
+    [
+     "Papel mais atributos",
+     3
+    ]
+   ],
+   "nota": "Números inventados: 3 papéis × 20 lojas × 2 limites = 120."
+  }
+ ],
+ "erros": [
+  "Criar um papel novo a cada exceção.",
+  "Confiar em atributo que o próprio usuário consegue alterar, como a loja enviada no pedido.",
+  "Achar que o papel sozinho confere de quem é o registro."
+ ],
+ "desafio": {
+  "pergunta": "A rede abre a 21ª loja. Quantos papéis novos surgem em cada desenho?",
+  "resposta": "No primeiro, 6: são 3 papéis vezes 2 limites. No segundo, nenhum: basta cadastrar a loja e o atributo nas pessoas dela."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

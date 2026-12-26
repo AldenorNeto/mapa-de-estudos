@@ -78,7 +78,8 @@
  ],
  "partes": {
   "s-oauth": "como um aplicativo recebe permissão limitada para agir por alguém, sem a senha dessa pessoa",
-  "s-rls": "o filtro no banco que garante que consultas da loja 2 não tragam linhas da loja 5"
+  "s-rls": "o filtro no banco que garante que consultas da loja 2 não tragam linhas da loja 5",
+  "s-rbac": "os jeitos de escrever a regra da loja, pelo papel de Bia ou pelos atributos do pedido"
  },
  "erros": [
   "Conferir o papel e esquecer de conferir de quem é o registro.",
