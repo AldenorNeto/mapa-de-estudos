@@ -8,9 +8,9 @@
  "motivo": "Diz não com certeza e sim com dúvida, o que serve para filtrar antes de uma consulta cara.",
  "frase": "Bloom filter é uma estrutura que responde se um item já apareceu, usando pouca memória e sem guardar os itens em si.",
  "explicacao": [
-  "É um vetor de bits, todos zerados no começo. Para guardar um item, aplicam-se várias funções de hash e liga-se o bit de cada posição calculada. Para perguntar, faz-se o mesmo cálculo. Se algum bit estiver desligado, o item certamente não foi guardado.",
-  "Se todos os bits estiverem ligados, o item pode ter sido guardado. Mas esses bits podem ter sido ligados por outros itens, e surge o falso positivo, um sim errado. Falso negativo não existe, porque um item guardado sempre liga os mesmos bits.",
-  "Na versão clássica, não dá para remover um item, porque desligar um bit poderia apagar outros itens. A taxa de falso positivo sobe conforme o vetor enche, e depende do tamanho do vetor e do número de funções de hash."
+  "É um vetor de bits zerados. Para guardar um item, várias funções de hash escolhem posições, e esses bits são ligados. Para perguntar, faz-se o mesmo cálculo: se algum bit está desligado, o item certamente não foi guardado.",
+  "Se todos estão ligados, ele pode ter sido guardado. Outros itens podem ter ligado esses bits: é o falso positivo. Falso negativo não existe.",
+  "A versão clássica não remove itens, pois desligar um bit afetaria outros. O falso positivo sobe conforme o vetor enche e depende do tamanho dele e do número de hashes."
  ],
  "exemplo": "Uma lista de bloqueio tem 1 milhão de endereços e cabe num vetor de alguns megabytes. Quando chega um endereço, se o filtro disser não, o pedido passa sem consultar o banco. Se disser sim, uma consulta confirma. Números inventados para o exemplo.",
  "padrao": true,
@@ -64,5 +64,9 @@
  "erros": [
   "Achar que um sim do Bloom filter é certeza. Ele pode ser falso positivo.",
   "Achar que dá para remover itens. A versão clássica não remove."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Um endereço é desbloqueado e sai do banco, mas o filtro não remove itens. Ele passa a ser barrado por engano?",
+  "resposta": "Não: o filtro diz sim, a consulta ao banco nega e o pedido passa. Custa só uma consulta à toa. Reconstruo o filtro quando os removidos acumularem."
+ }
 }

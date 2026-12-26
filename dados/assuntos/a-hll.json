@@ -46,5 +46,9 @@
  "erros": [
   "Achar que o resultado é exato. É uma estimativa com erro padrão conhecido.",
   "Achar que a memória cresce junto com o número de itens. O tamanho fica praticamente fixo."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Ontem o site estimou 2 milhões e hoje 2,01 milhões, com 16 384 registradores. O site pode anunciar que cresceu?",
+  "resposta": "Não com segurança: a diferença é de 10 mil, e o erro padrão é cerca de 0,8% de 2 milhões, uns 16 mil. A variação cabe no próprio erro."
+ }
 }

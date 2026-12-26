@@ -24,5 +24,9 @@
    7
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Os 200 sensores cobrem uma fazenda em formato de L. O drone usa a envoltória para saber se está sobre a fazenda. Funciona?",
+  "resposta": "Não: a envoltória fecha o vão do L, e o drone sobre o terreno vizinho seria dado como dentro. Uso um polígono côncavo ou divido o L em dois retângulos."
  }
 }

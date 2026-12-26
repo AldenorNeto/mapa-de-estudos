@@ -8,11 +8,11 @@
  "motivo": "Mostra como separar um sinal em frequências, passo inicial de muitos filtros e análises de som e imagem.",
  "frase": "Transformação que mostra quais frequências existem em um sinal e com que força cada uma aparece.",
  "explicacao": [
-  "Um sinal, como o som de um violão, é uma função do tempo. A transformada de Fourier reescreve esse sinal como soma de ondas senoidais, cada uma com frequência, amplitude e fase próprias. Em vez da forma no tempo, vê-se quais notas estão presentes e com que força.",
-  "A conta usa integrais. Multiplica-se o sinal por uma onda de cada frequência e mede-se quanto os dois combinam. Quando a combinação é forte, aquela frequência está no sinal. Em computador, usa-se a versão discreta, que trabalha com amostras.",
-  "A FFT, ou transformada rápida de Fourier, é o algoritmo que faz esse cálculo em tempo proporcional a N vezes log de N, em vez de N ao quadrado. Foi ela que tornou a análise de sinais prática. A transformada tem limite: mostra as frequências, mas não diz em que momento cada uma aparece. Por isso existem variantes de curta duração."
+  "Um sinal, como um som, é uma função do tempo. A transformada de Fourier o reescreve como soma de ondas senoidais, cada uma com frequência, amplitude e fase. Vê-se quais notas estão presentes e com que força.",
+  "A conta multiplica o sinal por uma onda de cada frequência e mede quanto combinam. Em computador, usa-se a versão discreta, sobre amostras.",
+  "A FFT, transformada rápida de Fourier, faz essa conta em tempo proporcional a N vezes log de N, em vez de N ao quadrado. O limite: a força de cada frequência não diz em que momento ela aparece. Por isso existem variantes de curta duração."
  ],
- "exemplo": "Um som gravado tem 1.024 amostras. A forma direta exige cerca de 1 milhão de multiplicações, que é 1.024 vezes 1.024. A FFT faz o mesmo com cerca de 10 mil, que é 1.024 vezes 10. Contagem aproximada, sem medição.",
+ "exemplo": "Um som tem 1.024 amostras. A forma direta exige cerca de 1 milhão de multiplicações, 1.024 vezes 1.024. A FFT faz o mesmo com cerca de 10 mil, 1.024 vezes 10. Aproximado.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que a transformada mostra quando cada frequência acontece. Ela perde a informação de tempo.",
-  "Achar que a FFT é outra transformada. Ela é um algoritmo rápido para a mesma transformada discreta."
- ]
+  "Achar que a força das frequências mostra quando cada uma acontece.",
+  "Achar que a FFT é outra transformada. Ela é um algoritmo rápido para a versão discreta."
+ ],
+ "desafio": {
+  "pergunta": "O som agora tem 1.048.576 amostras, 1.024 vezes mais. Um colega diz que o custo, na forma direta ou na FFT, cresce 1.024 vezes. Confere?",
+  "resposta": "Não. A forma direta cresce 1.024 ao quadrado, cerca de 1 milhão de vezes, e chega a 1,1 trilhão. A FFT vai a 1.048.576 vezes 20, uns 21 milhões: cresce cerca de 2 mil vezes."
+ }
 }

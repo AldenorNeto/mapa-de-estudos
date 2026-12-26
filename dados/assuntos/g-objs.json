@@ -118,5 +118,13 @@
    69
   ],
   "exemploDaIA": true
- }
+ },
+ "desafio": {
+  "pergunta": "O jogador troca nas opções a GPU dedicada pela integrada. Quais objetos do jogo precisam ser recriados?",
+  "resposta": "O dispositivo lógico e o que saiu dele: fila, bloco de memória e textura. A instância continua, pois é por ela que as duas GPUs são listadas."
+ },
+ "erros": [
+  "Achar que o dispositivo lógico é outra GPU. Ele é a conexão do programa com a GPU física escolhida.",
+  "Fazer uma reserva de memória para cada textura. O driver limita o número de reservas; reserve blocos e divida."
+ ]
 }

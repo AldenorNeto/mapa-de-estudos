@@ -8,9 +8,9 @@
  "motivo": "É o ponto de partida para planejar rota em espaço contínuo, como o braço de um robô, onde uma grade de casas não serve.",
  "frase": "RRT é um algoritmo que procura um caminho livre de obstáculos sorteando pontos e fazendo crescer uma árvore até chegar perto do alvo.",
  "explicacao": [
-  "Um braço robótico precisa chegar a uma peça sem bater na caixa. Cada pose das juntas é um ponto, e a árvore do RRT começa só com a pose inicial. A cada passo, sorteia um ponto livre, acha o nó mais próximo dele e avança um pedaço curto nessa direção.",
-  "Quando um novo nó chega perto da meta e o trecho está livre, o algoritmo liga os dois. O caminho é lido de volta pelas arestas. O resultado é um caminho possível, mas não necessariamente o menor.",
-  "Essa é a troca do método: acha rota rápido em muitas dimensões, mas o caminho costuma ter voltas. Variantes como o RRT* reescrevem ligações para encurtar a rota, com mais custo por passo."
+  "Cada pose das juntas de um braço é um ponto, e a árvore começa na pose inicial. A cada passo, o RRT sorteia um ponto, acha o nó mais próximo e avança um trecho curto e livre na direção dele.",
+  "Quando um nó chega perto da meta por um trecho livre, o caminho é lido de volta pelas arestas. É possível, mas não necessariamente o menor.",
+  "Essa é a troca: acha rota rápido em muitas dimensões, mas com voltas. Variantes como o RRT* refazem ligações para encurtá-la, com mais custo."
  ],
  "exemplo": "Um braço robótico de seis juntas pega uma peça atrás de uma caixa. Com números de exemplo, a árvore cresce em 2.000 passos e acha um caminho de 14 movimentos que não encosta na caixa.",
  "erros": [
@@ -58,5 +58,9 @@
    7
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "O braço vai repetir esse movimento 10 mil vezes, com a caixa sempre no lugar. Fica com o caminho do RRT básico?",
+  "resposta": "Não. Gasto mais cálculo uma vez com o RRT* e guardo a rota mais curta, pois a economia se repete 10 mil vezes. Se a caixa mudasse a cada peça, a conta seria outra."
  }
 }

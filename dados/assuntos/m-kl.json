@@ -8,11 +8,11 @@
  "motivo": "Mostra o custo de usar uma distribuição no lugar de outra, e é a base da informação mútua.",
  "frase": "Medida de quanto uma distribuição de probabilidade se afasta de outra. Vale zero quando as duas são iguais e cresce quanto mais diferentes elas são.",
  "explicacao": [
-  "Dadas duas distribuições, P, a real, e Q, a aproximada, a divergência KL soma, para cada resultado, p vezes o logaritmo da razão entre p e q. Ela mede a surpresa extra de usar Q no lugar de P. Por isso nunca é negativa, e só é zero quando as duas são iguais.",
-  "Ela não é distância simétrica. A KL de P para Q costuma ser diferente da KL de Q para P. Se Q dá probabilidade zero a algo que P considera possível, a divergência fica infinita. Por isso, a ordem importa.",
-  "A KL aparece em compressão e no treino de modelos que aproximam uma distribuição. Ela também se liga à informação mútua, a KL entre a distribuição conjunta e o produto das marginais."
+  "Com P, a distribuição real, e Q, a aproximada, a divergência KL soma, para cada resultado, p vezes o logaritmo de p sobre q. É a surpresa extra de usar Q no lugar de P. Nunca é negativa, e só é zero se as duas são iguais.",
+  "Não é simétrica: a KL de P para Q costuma diferir da de Q para P. Se Q dá zero a algo que P considera possível, ela fica infinita.",
+  "A informação mútua é a KL entre a distribuição conjunta e o produto das marginais."
  ],
- "exemplo": "A moeda real dá 50% cara e 50% coroa. Uma aproximação dá 90% cara e 10% coroa. Em bits, a KL de P para Q é 0,5 vezes log2 de 0,5 sobre 0,9, mais 0,5 vezes log2 de 0,5 sobre 0,1, cerca de 0,74 bit. Já a KL de Q para P dá cerca de 0,53 bit.",
+ "exemplo": "A moeda real dá 50% cara. Uma aproximação dá 90%. A KL de P para Q é 0,5 vezes log2 de 0,5/0,9, mais 0,5 vezes log2 de 0,5/0,1: cerca de 0,74 bit. A de Q para P dá cerca de 0,53 bit.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Tratar KL como distância. Ela não é simétrica e não segue a desigualdade triangular.",
-  "Esquecer a ordem: KL de P para Q e KL de Q para P são valores diferentes."
+  "Tratar KL como distância. Ela não é simétrica nem segue a desigualdade triangular.",
+  "Trocar P e Q sem cuidado."
  ],
  "figuras": [
   {
@@ -49,5 +49,9 @@
    ],
    "nota": "Uma parcela pode ser negativa, mas a soma nunca é. Valores arredondados."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Agora a moeda real dá 90% cara. Você pode aproximá-la por 99% cara ou por 70% cara. Qual perde menos, pela KL de P para Q?",
+  "resposta": "A de 70%: cerca de 0,17 bit, contra 0,21 bit da de 99%. Apesar de 99% parecer mais perto de 90%, ela quase nega a coroa, que acontece 1 vez em 10."
+ }
 }

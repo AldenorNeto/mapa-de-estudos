@@ -8,14 +8,14 @@
  "motivo": "Permite achar vizinhos de muitos objetos pequenos e espalhados, caso comum de partículas e personagens de um jogo.",
  "frase": "Spatial hashing divide o espaço em células de tamanho fixo e guarda cada objeto numa tabela hash pela célula onde ele está.",
  "explicacao": [
-  "Para achar vizinhos, o programa não compara um objeto com todos os outros. Cada objeto recebe uma chave calculada pela sua posição, que aponta para a célula da grade. A tabela hash liga a chave à lista de objetos dessa célula.",
-  "Para perguntar quem está perto, basta olhar a própria célula e as vizinhas. Se os objetos se espalham bem, cada célula tem poucos deles e a busca fica rápida, sem crescer com o total.",
-  "O tamanho da célula é o ponto delicado. Grande demais, e cada célula guarda muitos objetos. Pequena demais, e um objeto grande ocupa muitas células. A escolha depende do tamanho típico dos objetos."
+  "O programa não compara um objeto com todos os outros. A posição dá a chave da célula, e a tabela hash liga a chave à lista de objetos dela.",
+  "Para saber quem está perto, olha a própria célula e as vizinhas. Com os objetos espalhados, a busca quase não cresce com o total.",
+  "O tamanho da célula é o ponto delicado: grande demais junta muitos objetos; pequena demais espalha um objeto grande por várias."
  ],
  "exemplo": "Um jogo tem 10.000 partículas e células de 1 metro, numa área de 100 por 100 metros. Em média cada célula tem 1 partícula. Para uma partícula, o programa confere 9 células, cerca de 9 partículas, em vez das 10.000.",
  "erros": [
-  "Achar que a tabela hash guarda todas as células, mesmo as vazias. Ela só guarda as que têm objetos.",
-  "Achar que um tamanho de célula serve para qualquer objeto. Ele precisa combinar com o tamanho típico dos objetos."
+  "Achar que a tabela guarda até as células vazias. Só guarda as ocupadas.",
+  "Achar que um tamanho de célula serve para qualquer objeto."
  ],
  "padrao": true,
  "figuras": [
@@ -48,5 +48,9 @@
    29
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "A busca passa a ser num raio de 3 metros, com células de 1 metro. O programa pode continuar olhando 9 células?",
+  "resposta": "Não: perderia vizinhos a mais de 1 metro da célula. Precisa de 7 x 7 = 49 células, ou de células de 3 metros, com 9 células e cerca de 81 partículas."
  }
 }

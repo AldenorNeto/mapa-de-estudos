@@ -8,11 +8,11 @@
  "motivo": "Mostra como juntar uma previsão com uma medição barulhenta, dando a cada uma o peso da sua confiança.",
  "frase": "Método que estima um valor que muda no tempo, combinando a previsão de um modelo com medições barulhentas e pesando cada uma pela confiança.",
  "explicacao": [
-  "O filtro de Kalman repete dois passos. No passo de previsão, usa um modelo do sistema para dizer onde o valor deve estar agora. No passo de atualização, compara essa previsão com a medição nova e corrige a estimativa.",
-  "A correção é pesada pelo ganho de Kalman. Se o sensor é muito preciso, o filtro confia mais nele. Se a previsão é mais confiável, confia mais no modelo. O resultado fica mais estável do que a medição crua, sem guardar todo o histórico.",
-  "O filtro supõe que o sistema é linear e que o ruído segue uma distribuição normal. Quando isso falha, a estimativa pode ficar errada sem aviso. Variantes, como o filtro estendido e o unscented, lidam com sistemas não lineares, com mais custo de cálculo."
+  "O filtro repete dois passos: um modelo prevê onde o valor deve estar, e a medição nova corrige a previsão.",
+  "O peso da correção é o ganho de Kalman: alto se o sensor é preciso, baixo se a previsão é mais confiável. O resultado oscila menos que a medição crua, sem guardar o histórico.",
+  "Ele supõe sistema linear e ruído normal. Fora disso, pode errar sem aviso. As variantes estendido e unscented lidam com sistemas não lineares, com mais cálculo."
  ],
- "exemplo": "Um sensor de temperatura marca 22, 35, 23 e 21 graus, com ruído. Um filtro de Kalman simples, que supõe que a temperatura muda pouco, começa na primeira leitura e estima 22,0; 24,1; 23,9 e 23,3. O pico de 35 move pouco; depois, a estimativa desce. Números inventados.",
+ "exemplo": "Um sensor de temperatura marca 22, 35, 23 e 21 graus. Um filtro que supõe mudança lenta começa na primeira leitura e estima 22,0; 24,1; 23,9 e 23,3. O pico de 35 move pouco. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o filtro elimina o ruído. Ele só reduz o efeito do ruído quando o modelo e a estatística do ruído são razoáveis.",
-  "Usar o filtro simples em sistema muito não linear, sem a variante adequada."
- ]
+  "Achar que o filtro elimina o ruído. Ele só reduz, se o modelo do ruído for razoável.",
+  "Usar o filtro simples em sistema muito não linear."
+ ],
+ "desafio": {
+  "pergunta": "O forno é ligado de verdade e vêm leituras 35, 35 e 35, mas a estimativa sobe devagar. O que mudar no filtro, e qual o preço?",
+  "resposta": "Aumento o ruído suposto do modelo, pois a temperatura pode mudar mais. O ganho sobe e acompanha o forno. Em troca, um pico falso passa a mover mais a estimativa. Melhor ainda: avisar o modelo de que o forno ligou."
+ }
 }

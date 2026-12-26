@@ -8,9 +8,9 @@
  "motivo": "Escolhe jogadas por simulação de partidas, sem função de avaliação escrita à mão.",
  "frase": "Busca em árvore Monte Carlo escolhe jogadas simulando muitas partidas aleatórias a partir da posição atual.",
  "explicacao": [
-  "A árvore guarda as posições já exploradas. Cada ciclo tem quatro passos: escolher um caminho na árvore, expandir uma jogada nova, simular uma partida até o fim de forma aleatória e propagar o resultado de volta pelo caminho.",
-  "Na escolha, usa-se a regra UCT: pega-se a jogada que equilibra bom resultado até agora com pouca visita. Assim o método testa mais as jogadas promissoras sem abandonar as outras.",
-  "Com muitas simulações, a escolha converge para boas jogadas. A simulação até o fim serve de avaliação, então não é preciso escrever uma função de avaliação à mão. Com pouco tempo, a busca fica rasa e pode escolher mal."
+  "A árvore guarda as posições exploradas. Cada ciclo escolhe um caminho, expande uma jogada nova, simula uma partida aleatória até o fim e propaga o resultado de volta.",
+  "A escolha usa a regra UCT, que equilibra bom resultado até agora com pouca visita. Assim testa mais as promissoras sem abandonar as outras.",
+  "Com muitas simulações, a escolha converge para boas jogadas, sem função de avaliação escrita à mão. Com pouco tempo, a busca fica rasa e pode escolher mal."
  ],
  "exemplo": "Num jogo com três jogadas, o método faz 300 simulações. A jogada A tem 120 visitas e 70 vitórias. B e C têm 90 visitas cada, com 40 e 35 vitórias. A mais visitada, A, é escolhida. Números inventados para o exemplo.",
  "padrao": true,
@@ -46,5 +46,9 @@
    ],
    "nota": "Contas do exemplo: 70 em 120, 40 em 90 e 35 em 90, arredondadas. Números inventados."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Noutra rodada, a jogada C teve só 4 visitas e 3 vitórias, 75%, contra 58% de A em 120. Com tempo sobrando, joga C já?",
+  "resposta": "Ainda não. Três vitórias em quatro podem ser sorte. Sigo simulando: a UCT favorece C por ser pouco visitada, e a taxa dela mostra se se sustenta."
+ }
 }

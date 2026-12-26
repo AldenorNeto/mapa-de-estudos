@@ -23,5 +23,9 @@
  "erros": [
   "Achar que a distância mede o quanto dois valores são parecidos. Ela só conta posições diferentes.",
   "Aplicar a duas sequências de tamanhos diferentes. Para esse caso existe a distância de Levenshtein."
- ]
+ ],
+ "desafio": {
+  "pergunta": "O receptor só aceita os dois blocos do exemplo e chega 10110011. Dá para saber qual foi enviado, supondo um bit trocado?",
+  "resposta": "Não. Ele fica a distância 1 de 10110010 e a 1 de 10100011. Sei que houve erro, mas não corrijo; para corrigir um bit, os blocos válidos precisam de distância 3."
+ }
 }

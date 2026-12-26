@@ -8,11 +8,11 @@
  "motivo": "Mostra como transformar frequências em códigos curtos para o que aparece mais, sem perda de informação.",
  "frase": "Método que cria um código binário em que os símbolos mais comuns recebem códigos mais curtos, sem ambiguidade na leitura.",
  "explicacao": [
-  "Huffman parte da frequência de cada símbolo. Junta sempre os dois símbolos menos prováveis num nó só, até sobrar uma árvore. Lendo a árvore da raiz até cada folha, a sequência de zeros e uns vira o código do símbolo.",
-  "O resultado é um código de prefixo: nenhum código é início de outro, então a sequência de bits se decodifica sem separador. Entre os códigos que tratam cada símbolo separadamente, nenhum tem média de bits por símbolo menor.",
-  "Não dá para ficar abaixo da entropia, que é o limite de Shannon para compressão sem perda. Huffman chega perto, e só fica exatamente no limite quando as probabilidades são potências de 1/2. Para se aproximar mais, codificam-se blocos de símbolos."
+  "Huffman parte da frequência de cada símbolo. Junta sempre os dois menos prováveis num nó, até sobrar uma árvore. O caminho de zeros e uns da raiz à folha é o código.",
+  "É um código de prefixo: nenhum código é início de outro, então se decodifica sem separador. Entre os que tratam um símbolo por vez, nenhum tem média menor.",
+  "A média não fica abaixo da entropia, o limite de Shannon sem perda. Só a iguala quando as probabilidades são potências de 1/2. Codificar blocos de símbolos aproxima mais."
  ],
- "exemplo": "Uma fonte emite A com 50%, B com 25%, C com 12,5% e D com 12,5%. Huffman dá A = 0, B = 10, C = 110 e D = 111. Em média, cada símbolo usa 1,75 bit, igual à entropia da fonte, que também é 1,75 bit. Conta feita com as probabilidades do próprio exemplo.",
+ "exemplo": "Uma fonte emite A com 50%, B com 25%, C e D com 12,5%. Huffman dá A = 0, B = 10, C = 110 e D = 111. A média é 1,75 bit por símbolo, igual à entropia da fonte.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que Huffman sempre atinge a entropia. Isso só acontece com probabilidades que são potências de 1/2.",
-  "Confundir com a compressão de arquivos inteiros. Huffman trabalha símbolo por símbolo, com a tabela de frequências."
+  "Achar que Huffman sempre atinge a entropia.",
+  "Achar que Huffman olha sequências de símbolos. Ele codifica um por vez, a menos que se agrupem blocos."
  ],
  "figuras": [
   {
@@ -123,5 +123,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "A fonte mudou: D passou a 50% e A a 12,5%; B e C seguem iguais. O programa pode manter o código antigo?",
+  "resposta": "Não vale: a média sobe para 2,5 bits, pior que um código fixo de 2 bits. Refazendo a árvore, D ganha 1 bit, A e C ficam com 3, e a média volta a 1,75."
+ }
 }

@@ -51,5 +51,9 @@
  "erros": [
   "Achar que NP-completo significa impossível. Casos pequenos e casos especiais costumam ser resolvidos.",
   "Achar que a redução resolve o problema. Ela só mostra que um problema é tão difícil quanto outro."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Agora são só 8 cidades, uma vez por dia. Um colega diz que, por ser NP-completo, é preciso usar uma solução aproximada. É?",
+  "resposta": "Não. Fixando a partida, são 7 x 6 x 5 x 4 x 3 x 2 = 5040 ordens, que um computador testa na hora. NP-completude fala de como o custo cresce."
+ }
 }

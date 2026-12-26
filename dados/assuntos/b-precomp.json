@@ -8,11 +8,11 @@
  "motivo": "Decide se o painel recalcula a cada acesso ou em horário fixo, e isso muda a conta do mês.",
  "frase": "Calcular um resultado antes de alguém pedir, com um job periódico, e deixar pronto para a API ler.",
  "explicacao": [
-  "No cache sob demanda, a primeira requisição ainda chega ao banco analítico, e só as seguintes são servidas da memória. Na pré-computação, um agendador roda um job em intervalos fixos, grava o resultado num Redis, e o usuário só lê o que já está pronto.",
-  "O custo muda de natureza. No modelo ao vivo, ele cresce com o número de acessos. Na pré-computação, depende da frequência de atualização: um job de hora em hora faz 24 execuções por dia, com 50 ou com 5 mil usuários.",
-  "Mas não é sempre melhor. Um dashboard consultado duas vezes por dia não precisa de 24 atualizações. Quando centenas de pessoas consultam o mesmo dado, a conta começa a virar. O preço é o dado ficar defasado até a próxima execução."
+  "No cache sob demanda, a primeira requisição ainda vai ao banco analítico. Na pré-computação, um agendador roda um job em intervalos fixos, grava o resultado num Redis, e o usuário só lê o pronto.",
+  "O custo deixa de crescer com os acessos e passa a depender da frequência: de hora em hora são 24 execuções por dia, com 50 ou com 5 mil usuários.",
+  "Nem sempre compensa: um painel consultado duas vezes por dia não precisa de 24 atualizações. E o dado fica defasado até a próxima execução."
  ],
- "exemplo": "Um painel de vendas é consultado por 2 mil pessoas por dia. Com consulta ao vivo, são 2 mil execuções no banco. Com um job de hora em hora, são 24 execuções, e o painel mostra números com até 1 hora de atraso.",
+ "exemplo": "Um painel de vendas é consultado por 2 mil pessoas por dia. Ao vivo, são até 2 mil execuções no banco. Com um job de hora em hora, são 24, com até 1 hora de atraso.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que pré-computar é sempre mais barato: um dashboard pouco acessado pode gastar mais em atualizações do que em consultas.",
-  "Esquecer que o dado fica defasado entre uma execução e outra."
+  "Achar que pré-computar é sempre mais barato.",
+  "Esquecer que o dado fica defasado entre execuções."
  ],
  "figuras": [
   {
@@ -52,5 +52,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O painel passa a mostrar uma loja por vez, são 500 lojas e 2 mil acessos por dia. Vale um job de hora em hora com uma consulta por loja?",
+  "resposta": "Não: 500 x 24 = 12 mil execuções, contra no máximo 2 mil ao vivo. Só compensa se uma consulta agrupada calcular todas as lojas de uma vez: 24 por dia."
+ }
 }

@@ -8,11 +8,11 @@
  "motivo": "Mostra como muitos robôs seguem um mesmo mapa de direções, sem planejar cada rota.",
  "frase": "Campo de fluxo é um mapa em que cada ponto indica a direção a seguir, para levar muitos robôs ao mesmo destino.",
  "explicacao": [
-  "Imagine uma grade com uma parede no meio e um destino. O flood fill parte do destino e espalha uma onda pelas células livres, marcando cada uma com o número de passos até lá. Esse conjunto de números é um campo de distâncias.",
-  "Basta que cada célula aponte para o vizinho de número menor. Assim, um robô que comece em qualquer célula segue as setas até o destino, sem planejar a rota de novo. Um mesmo mapa atende muitos robôs.",
-  "Outra forma é o campo potencial: cada ponto tem um custo, e o robô desce o gradiente como uma bola rolando. O risco é o mínimo local, um vale que não é o destino e prende o robô. Com um só destino, o campo de distâncias evita esse problema."
+  "Numa grade com um destino, o flood fill parte dele e espalha uma onda pelas células livres, marcando em cada uma o número de passos até lá. É um campo de distâncias.",
+  "Cada célula aponta para o vizinho de número menor. Um robô em qualquer célula segue as setas sem planejar a rota, e um mapa atende muitos robôs.",
+  "Outra forma é o campo potencial: o robô desce um custo como uma bola. O risco é o mínimo local, um vale que o prende. O campo de distâncias não tem esse problema."
  ],
- "exemplo": "Uma grade de 5 por 5, com uma parede no meio e o destino no canto superior direito. Cada célula recebe a distância até o destino. O robô parte de uma célula com 9 passos e segue vizinhos de número menor até o destino. Números inventados para o exemplo.",
+ "exemplo": "Numa grade de 5 por 5, com parede no meio e destino no canto superior direito. O robô parte de uma célula marcada 9 e segue números menores até o 0. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o robô precisa calcular a rota a cada passo. O campo já traz a direção.",
-  "Usar campo potencial sem checar mínimos locais. Um vale falso prende o robô."
- ]
+  "Achar que o robô precisa calcular a rota a cada passo.",
+  "Usar campo potencial sem checar mínimos locais."
+ ],
+ "desafio": {
+  "pergunta": "Uma caixa cai numa célula livre no caminho. Basta o robô contorná-la e voltar a seguir os números antigos?",
+  "resposta": "Não é seguro: células cujo caminho passava ali têm números errados, e o robô pode voltar para a caixa. Refaço o flood fill a partir do destino com a caixa como parede."
+ }
 }

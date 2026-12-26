@@ -8,11 +8,11 @@
  "motivo": "Ajuda a achar o quadro que trava e a saber qual ferramenta usar para cada tipo de problema, em vez de chutar.",
  "frase": "Conjunto de ferramentas para achar erros em código de GPU e medir onde o tempo de cada quadro está sendo gasto.",
  "explicacao": [
-  "Erros de GPU são difíceis de ver, porque o código roda em outro chip. Camadas de validação, como a camada de validação do Vulkan, ficam entre a aplicação e o driver. Durante o desenvolvimento, elas apontam uso incorreto da API e erros de sincronização.",
-  "Para ver o que foi desenhado, usa-se um capturador de quadro, como o RenderDoc, que grava um quadro e deixa inspecionar cada comando. Os profilers do fabricante, como o Nsight e o Radeon GPU Profiler, mostram ocupação e gargalos.",
-  "Ao medir desempenho, o melhor número é o tempo de quadro, e não a média de FPS. Uma média boa pode esconder quadros longos, que aparecem como travadas para quem joga."
+  "Erros de GPU são difíceis de ver, porque o código roda em outro chip. Camadas de validação, como a do Vulkan, ficam entre a aplicação e o driver e apontam uso incorreto da API e erros de sincronização.",
+  "Um capturador de quadro, como o RenderDoc, grava um quadro e deixa inspecionar cada comando. Os profilers do fabricante, como o Nsight e o Radeon GPU Profiler, mostram ocupação e gargalos.",
+  "Para desempenho, olhe o tempo de cada quadro, não a média de FPS, que esconde as travadas."
  ],
- "exemplo": "Um jogo tem média de 60 FPS, mas a cada dois segundos um quadro leva 120 ms. A média esconde a travada. Olhando o tempo de quadro, o time vê o pico e abre o capturador para achar o comando que o causa. Números inventados para ilustrar.",
+ "exemplo": "Um jogo tem média de 60 FPS, mas a cada dois segundos um quadro leva 120 ms. O tempo de quadro mostra o pico, e o capturador ajuda a achar o comando que o causa. Números inventados.",
  "figuras": [
   {
    "tipo": "barras",
@@ -47,5 +47,9 @@
  "erros": [
   "Confiar só na média de FPS para dizer que o jogo está fluido.",
   "Deixar a camada de validação ligada em produção. Ela existe para o desenvolvimento e custa desempenho."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Num novo build, um objeto some da tela, sem travada nenhuma. Qual ferramenta abrir primeiro: validação, capturador ou profiler?",
+  "resposta": "A camada de validação, barata e capaz de apontar uso errado da API. Se ela não acusar nada, capturo um quadro e inspeciono o comando do objeto. O profiler mede tempo, que aqui vai bem."
+ }
 }

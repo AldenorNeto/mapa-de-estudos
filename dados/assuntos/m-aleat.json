@@ -42,5 +42,9 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "desafio": {
+  "pergunta": "O servidor do jogo passa a sortear um prêmio raro. Um colega propõe o gerador comum com semente 42, para poder auditar depois. Aceita?",
+  "resposta": "Não: quem descobre a semente ou o estado prevê o prêmio. Uso o gerador criptográfico e, para auditar, gravo cada resultado num registro."
  }
 }

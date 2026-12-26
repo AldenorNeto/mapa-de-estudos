@@ -8,11 +8,11 @@
  "motivo": "Mostra por que uma relação observada não basta para decidir uma ação: é preciso saber o que acontece quando se intervém.",
  "frase": "Relação em que mudar uma coisa faz a outra mudar. Correlação só mostra que duas coisas andam juntas, sem dizer quem puxa quem.",
  "explicacao": [
-  "Correlação mede se duas variáveis tendem a subir e descer juntas. Ela não diz o sentido da relação, nem se uma é a razão da outra. Pode haver uma terceira variável que influencia as duas. Ela se chama variável de confusão.",
-  "Para afirmar causa, o caminho mais direto é o experimento: sortear quem recebe a intervenção e comparar com quem não recebe. Assim, a variável de confusão se espalha pelos dois grupos. Quando não dá para fazer experimento, métodos observacionais tentam imitar isso. O propensity score, por exemplo, compara pessoas parecidas com e sem o tratamento.",
-  "Em séries temporais, a causalidade de Granger verifica se o passado de uma série ajuda a prever outra. É uma noção de previsão, e não prova causa. Os métodos observacionais também dependem de a análise ter incluído todas as variáveis relevantes, o que nunca se garante totalmente."
+  "Correlação mede se duas variáveis sobem e descem juntas, sem dizer qual puxa qual. Uma terceira pode influenciar as duas: é a variável de confusão.",
+  "O caminho mais direto para afirmar causa é o experimento: sortear quem recebe a intervenção e comparar, para a confusão se espalhar pelos dois grupos. Sem experimento, métodos como o propensity score comparam pessoas parecidas com e sem o tratamento.",
+  "Em séries temporais, a causalidade de Granger vê se o passado de uma série ajuda a prever outra. É previsão, não prova de causa. Métodos observacionais dependem de incluir todas as variáveis relevantes, o que nunca se garante."
  ],
- "exemplo": "Em uma loja, clientes com cupom gastam em média 80 reais a mais. Mas quem recebe cupom já costuma comprar muito. Sorteando 1.000 clientes para receber o cupom, a diferença entre os grupos mostra o efeito real. Números inventados para o exemplo.",
+ "exemplo": "Numa loja, clientes com cupom gastam 80 reais a mais. Mas quem recebe cupom já costuma comprar muito. Sorteando quem recebe, entre 1.000 clientes, a diferença entre os grupos mostra o efeito real. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -23,7 +23,7 @@
  },
  "erros": [
   "Concluir causa só porque a correlação é alta.",
-  "Achar que a causalidade de Granger prova causa. Ela só mede se o passado de uma série ajuda a prever a outra."
+  "Achar que Granger prova causa."
  ],
  "figuras": [
   {
@@ -89,5 +89,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Feito o sorteio, quem recebeu cupom gastou em média 10 reais a mais. Cada cupom custa 15. A loja adota, já que os dados antigos mostravam 80 a mais?",
+  "resposta": "Não. Os 80 misturavam o hábito de quem já comprava muito. O efeito medido é 10, e nem como receita cobre os 15 de custo."
+ }
 }

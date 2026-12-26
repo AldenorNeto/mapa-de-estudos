@@ -10,12 +10,12 @@
  "explicacao": [
   "Dado um conjunto de pontos, como lojas num mapa, a célula de Voronoi de cada ponto reúne os lugares que estão mais perto dele do que de qualquer outro. As bordas entre células ficam à mesma distância de dois pontos.",
   "A triangulação de Delaunay liga cada ponto a seus vizinhos de Voronoi. Ela segue uma regra: o círculo que passa pelos três vértices de um triângulo não pode conter outro ponto. Isso tende a evitar triângulos muito finos.",
-  "Quem precisa do vizinho mais próximo ou de uma malha de triângulos usa uma das duas. Pontos quase alinhados ou repetidos dão mais trabalho na hora de montar."
+  "Servem para achar o vizinho mais próximo ou montar malhas. Pontos quase alinhados ou repetidos dão mais trabalho na hora de montar."
  ],
- "exemplo": "Uma casa fica a 2 km da loja 3 e a 5 km da loja 1. Ela cai na região de Voronoi da loja 3, então a entrega sai da loja 3. Números de exemplo.",
+ "exemplo": "Uma casa fica a 2 km da loja 3, a 5 km da loja 1 e mais longe das outras. Ela cai na região de Voronoi da loja 3, então a entrega sai da loja 3. Números de exemplo.",
  "erros": [
-  "Achar que Voronoi e Delaunay são assuntos sem relação. São duas representações do mesmo conjunto de pontos.",
-  "Tratar qualquer triangulação como Delaunay. Só a que obedece à regra do círculo vazio é Delaunay."
+  "Tratar Voronoi e Delaunay como assuntos sem relação. Um é o dual do outro.",
+  "Achar que qualquer triangulação é Delaunay. Só a do círculo vazio é."
  ],
  "padrao": true,
  "origem": {
@@ -24,5 +24,9 @@
    7
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Entre a casa e a loja 3 passa um rio, e a única ponte fica longe. A região de Voronoi ainda decide de onde sai a entrega?",
+  "resposta": "Não: ela usa distância em linha reta. Aqui comparo a distância pelas ruas, num grafo com a ponte, porque outra loja pode chegar antes."
  }
 }

@@ -8,14 +8,14 @@
  "motivo": "Mostra como tirar a disputa pelo estado sem cadeados, porque cada unidade muda só o que é dela.",
  "frase": "Modelo de atores é organizar o programa em unidades que guardam o próprio estado e só mudam esse estado por mensagens, uma de cada vez.",
  "explicacao": [
-  "Num ator, o estado fica escondido dentro dele, e ninguém lê nem escreve esse estado direto. Para mudar algo, outro ator envia uma mensagem, que entra numa fila e é tratada uma por vez. Como só um processo mexe no estado, não há disputa entre duas escritas ao mesmo tempo.",
-  "Isso evita a condição de corrida, em que duas threads leem o mesmo saldo e uma escrita apaga a outra. Em vez de travar o dado com cadeado, o ator deixa a fila ordenar as mudanças. A contrapartida é que o envio é assíncrono: quem manda não recebe a resposta na hora.",
-  "Erlang, Akka e Orleans seguem essa ideia, cada um com regras próprias. O custo é pensar em mensagens perdidas, reenvios e ordem."
+  "O estado fica escondido dentro do ator. Para mudá-lo, outro envia uma mensagem, que entra numa fila e é tratada uma por vez. Assim não há duas escritas ao mesmo tempo.",
+  "Isso evita a condição de corrida sem cadeado. Em troca, o envio é assíncrono: quem manda não recebe a resposta na hora.",
+  "Erlang, Akka e Orleans seguem a ideia, com regras próprias. O custo é pensar em mensagens perdidas, reenvios e ordem."
  ],
- "exemplo": "Um ator guarda o saldo de uma conta, de 100 reais. Dois saques, de 80 e de 50, chegam juntos. Entram na fila e são tratados um depois do outro. O primeiro sai, e o saldo vira 20. O segundo é recusado, porque 50 é mais que 20.",
+ "exemplo": "Um ator guarda um saldo de 100 reais. Saques de 80 e de 50 chegam juntos e são tratados em fila. O primeiro sai, o saldo vira 20 e o segundo é recusado.",
  "erros": [
-  "Achar que o ator evita toda falha. Uma mensagem pode se perder ou chegar duas vezes, e o envio ainda precisa de reenvio e de tratamento de repetição.",
-  "Passar a outro ator uma referência ao estado interno. Isso quebra o isolamento."
+  "Achar que o ator evita toda falha. Uma mensagem pode se perder ou chegar duas vezes.",
+  "Passar a outro ator uma referência ao estado interno, o que quebra o isolamento."
  ],
  "padrao": true,
  "origem": {
@@ -24,5 +24,9 @@
    27
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Agora o ator só obedece: o caixa pergunta o saldo, recebe 100 e, vendo que dá, manda retirar 80. Dois caixas fazem isso juntos. A fila protege?",
+  "resposta": "Não: os dois leem 100 antes de qualquer saque, e o saldo pode virar menos 60. A conferência e a retirada vão na mesma mensagem, decididas pelo ator."
  }
 }

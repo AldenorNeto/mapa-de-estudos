@@ -11,7 +11,7 @@
   "Imagine uma rede em que cada nó liga-se a vizinhos próximos, formando grupos bem conectados. Mesmo assim, dois nós de pontas opostas ficam longe. Basta acrescentar poucos atalhos aleatórios entre grupos distantes para o caminho médio cair muito.",
   "Esse padrão junta alta clusterização, em que vizinhos se ligam entre si, e baixo caminho médio, em que a informação chega rápido a todos. Em sistemas distribuídos, protocolos de fofoca seguem a mesma ideia: cada nó troca dados só com alguns vizinhos."
  ],
- "exemplo": "Uma rede de 1000 nós, cada um ligado a 4 vizinhos próximos, pode ter caminho médio de cem passos. Com 20 atalhos aleatórios, o caminho médio cai para perto de dez. Números inventados para o exemplo.",
+ "exemplo": "Uma rede de 1000 nós, cada um ligado a 4 vizinhos próximos, tem caminho médio de uns 125 passos. Com 20 atalhos aleatórios, cai para cerca de 30. Valores de uma simulação simples.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -24,5 +24,9 @@
  "erros": [
   "Achar que qualquer rede tem esse padrão. Ele depende de vizinhança forte e de poucos atalhos.",
   "Achar que o padrão garante entrega rápida em toda rede real. Ele mostra caminhos curtos, não garante ausência de falhas."
- ]
+ ],
+ "desafio": {
+  "pergunta": "Para poupar cabos, os 20 atalhos saem todos do mesmo nó. O caminho médio cai. O que essa escolha arrisca?",
+  "resposta": "Esse nó vira ponto único de falha e gargalo. Se cair, os atalhos somem juntos e os caminhos voltam a ser longos. Espalho os atalhos por vários nós."
+ }
 }

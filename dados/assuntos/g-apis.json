@@ -19,5 +19,13 @@
    69
   ],
   "exemploDaIA": true
- }
+ },
+ "desafio": {
+  "pergunta": "O time de ML ganha servidores com GPU AMD e o código está em CUDA. Basta copiar o programa para lá?",
+  "resposta": "Não: CUDA é da NVIDIA. Uma saída é portar para HIP, da AMD, com ferramenta de conversão e algum ajuste manual. Antes, vejo se as bibliotecas usadas já têm versão para AMD."
+ },
+ "erros": [
+  "Achar que código portável roda igualmente rápido em toda GPU. O desempenho costuma pedir ajuste por hardware.",
+  "Escolher a API de controle mais baixo por padrão. Ela deixa memória e sincronização por conta do programa."
+ ]
 }

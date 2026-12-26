@@ -8,11 +8,11 @@
  "motivo": "Mostra por que a ordem em que o código pega as travas importa tanto quanto a trava em si.",
  "frase": "Situação em que duas ou mais threads esperam umas pelas outras para sempre, porque cada uma segura um recurso que a outra precisa.",
  "explicacao": [
-  "A thread A segura o recurso 1 e pede o 2. A thread B segura o 2 e pede o 1. Nenhuma libera o que tem, e nenhuma avança. O programa fica parado, muitas vezes sem nenhum erro visível.",
-  "Para o impasse acontecer, precisam valer quatro condições ao mesmo tempo: exclusão mútua, segurar e esperar, não tirar o recurso à força e espera circular. Quebrar uma delas evita o problema. Na prática, a espera circular é a mais fácil de atacar.",
-  "A forma comum de evitar é fixar uma ordem para pegar os recursos: todo código que precisa dos recursos 1 e 2 pega sempre o 1 primeiro. Outra saída é colocar tempo limite na espera, que solta a trava e tenta de novo."
+  "A thread A segura o recurso 1 e pede o 2. A thread B segura o 2 e pede o 1. Nenhuma avança, muitas vezes sem erro visível.",
+  "O impasse exige quatro condições juntas: exclusão mútua, segurar e esperar, não tirar o recurso à força e espera circular. A última costuma ser a mais fácil de quebrar.",
+  "Para isso, fixa-se a ordem de pegar os recursos: todo código pega o 1 antes do 2. Outra saída é um tempo limite, que solta a trava e tenta de novo."
  ],
- "exemplo": "Uma transferência da conta A para a B trava a conta A e pede a B. Outra, da B para a A, trava a B e pede a A. As duas ficam paradas. Se ambas pegarem as contas sempre pelo número menor, uma espera a outra e o impasse some.",
+ "exemplo": "Uma transferência de A para B trava a conta A e pede a B. Outra, de B para A, trava a B e pede a A. Se ambas travarem primeiro a conta de número menor, uma espera a outra e o impasse some.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que deadlock sempre dá erro: muitas vezes o programa só fica parado.",
-  "Resolver com um lock global: isso troca o impasse pela perda de paralelismo."
+  "Achar que deadlock sempre dá erro: muitas vezes o programa só para.",
+  "Resolver com um lock global, perdendo o paralelismo."
  ],
  "figuras": [
   {
@@ -90,5 +90,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Sem ordem fixa, cada transferência desiste após 1 segundo e tenta de novo na hora. O impasse acabou. O problema também?",
+  "resposta": "Não necessariamente: as duas podem travar, desistir e repetir juntas sem avançar, o chamado livelock. Espero um tempo sorteado antes de repetir, ou travo as contas em ordem."
+ }
 }

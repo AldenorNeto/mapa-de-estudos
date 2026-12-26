@@ -8,14 +8,14 @@
  "motivo": "Descarta grupos inteiros de objetos com um teste de caixa, o que deixa o teste de raio barato em cenas com muitos triângulos.",
  "frase": "BVH é uma árvore em que cada nó guarda uma caixa que envolve tudo o que está abaixo dele, para descartar grupos de objetos de uma vez.",
  "explicacao": [
-  "As folhas guardam os objetos, por exemplo triângulos. Cada nó de cima guarda uma caixa, geralmente alinhada aos eixos, que cabe em todos os seus filhos. Assim a raiz envolve a cena inteira.",
-  "Num teste de raio, o programa começa pela raiz. Se o raio não atinge a caixa de um nó, descarta tudo abaixo dele. Se atinge, desce para os nós de baixo. Só nas folhas faz o teste exato com o objeto.",
-  "Montar a árvore exige decidir como dividir os objetos. Divisão ruim deixa ramos desbalanceados e lentos. Se os objetos se mexem, as caixas ficam fora de lugar. É preciso ajustá-las ou refazer a árvore, o que custa."
+  "As folhas guardam os objetos, como triângulos. Cada nó de cima guarda uma caixa, geralmente alinhada aos eixos, que envolve tudo o que está abaixo.",
+  "No teste de raio, começa-se pela raiz. Se o raio erra a caixa, tudo abaixo é descartado; se acerta, desce. Só nas folhas há o teste exato.",
+  "Divisão ruim dos objetos deixa a árvore lenta. Se eles se mexem, é preciso ajustar as caixas ou refazer a árvore."
  ],
- "exemplo": "Uma cena com 1 milhão de triângulos. Os números são de exemplo. O raio atinge as caixas da raiz e do filho A, erra a do filho B e descarta o grupo todo. Repetindo isso, só umas centenas de triângulos vão ao teste exato.",
+ "exemplo": "Numa cena de 1 milhão de triângulos, o raio acerta as caixas da raiz e de A e erra a de B, descartando o grupo. Repetindo isso, só umas centenas vão ao teste exato. Números de exemplo.",
  "erros": [
-  "Achar que a caixa de um nó pode ser menor que o que está dentro dela. Se não envolver tudo, o teste descarta algo que o raio atinge.",
-  "Achar que BVH e octree são a mesma coisa. A octree divide o espaço; a BVH agrupa os objetos."
+  "Achar que a caixa pode deixar parte do conteúdo de fora. O teste perderia objetos.",
+  "Achar que BVH e octree são iguais. A octree divide o espaço; a BVH agrupa objetos."
  ],
  "padrao": true,
  "figuras": [
@@ -88,5 +88,9 @@
    29
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Após uma explosão, os triângulos de B se espalham por toda a cena. Basta aumentar as caixas existentes?",
+  "resposta": "O resultado continua certo, mas a caixa B fica enorme, sobrepõe A e quase nada é descartado. Refaço a árvore. Só ajustar serve quando os objetos se movem pouco."
  }
 }

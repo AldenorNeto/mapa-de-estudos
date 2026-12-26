@@ -8,9 +8,9 @@
  "motivo": "Explica por que um if dentro de um grupo de threads pode deixar a GPU mais lenta, algo que o código não mostra à primeira vista.",
  "frase": "Forma de execução da GPU em que um grupo de threads roda a mesma instrução ao mesmo tempo, cada uma sobre os próprios dados.",
  "explicacao": [
-  "A GPU reúne muitas unidades de execução. Elas não funcionam uma a uma: as threads são agrupadas, e cada grupo executa a mesma instrução no mesmo passo. Na NVIDIA o grupo se chama warp e tem 32 threads. Na AMD, wavefront, com 32 ou 64.",
-  "Se um ramo do código manda parte do grupo por um caminho e o resto por outro, o hardware executa um caminho de cada vez. As threads que não seguem pelo caminho atual esperam. Isso se chama divergência, e custa tempo.",
-  "Por isso a GPU ganha em trabalho regular, em que todas as threads fazem a mesma conta sobre dados diferentes. Em lógica cheia de desvios e passos dependentes, a CPU costuma ser melhor."
+  "A GPU agrupa as threads, e cada grupo executa a mesma instrução no mesmo passo. Na NVIDIA o grupo se chama warp e tem 32 threads. Na AMD, wavefront, com 32 ou 64.",
+  "Se um desvio manda parte do grupo por outro caminho, o hardware executa um caminho de cada vez, e as demais threads esperam. É a divergência, e custa tempo.",
+  "Por isso a GPU ganha em trabalho regular, a mesma conta sobre dados diferentes. Com muitos desvios e passos dependentes, a CPU costuma ser melhor."
  ],
  "exemplo": "Num filtro que escurece pixels acima de um limite, cada grupo de 32 pixels roda os dois ramos se houver pixels dos dois lados do limite.",
  "padrao": true,
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que cada thread da GPU é independente das outras do grupo. Dentro do grupo, elas andam juntas.",
-  "Achar que divergência é sempre grave. Ela pesa mais quando os caminhos são longos e os grupos se dividem muito."
+  "Achar que cada thread é independente das outras do grupo.",
+  "Achar que divergência é sempre grave. Pesa mais com caminhos longos e muitos grupos divididos."
  ],
  "figuras": [
   {
@@ -46,5 +46,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Duas imagens têm metade dos pixels acima do limite: uma é xadrez, outra tem a metade esquerda clara. Cada grupo cobre pixels vizinhos. Qual demora mais?",
+  "resposta": "O xadrez: todo grupo mistura os dois lados e roda os dois ramos. Na outra, só os grupos sobre a divisa divergem. A proporção de pixels claros é a mesma."
+ }
 }

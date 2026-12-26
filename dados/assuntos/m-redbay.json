@@ -8,11 +8,11 @@
  "motivo": "Mostra como um grafo de dependências permite calcular a chance de uma causa depois de observar o efeito.",
  "frase": "Modelo que representa variáveis e suas dependências como um grafo e recalcula probabilidades quando chega uma nova evidência.",
  "explicacao": [
-  "Cada nó do grafo é uma variável, como doença, sintoma ou falha de máquina. Uma seta de A para B diz que B depende diretamente de A. Cada nó tem uma tabela com as probabilidades dos seus valores, dados os nós que apontam para ele.",
-  "Com essas tabelas, a probabilidade conjunta de todas as variáveis é o produto das probabilidades de cada nó dados os seus pais. Quando há poucas dependências, o modelo guarda muito menos números do que uma tabela com todas as combinações.",
-  "Ao observar uma evidência, o modelo recalcula a probabilidade das outras variáveis. Isso é a inferência. Em grafos grandes, a conta fica cara e usa-se aproximação. A estrutura do grafo também precisa ser definida por quem modela ou aprendida dos dados, e pode sair errada."
+  "Cada nó é uma variável, como doença, sintoma ou falha. Uma seta de A para B diz que B depende diretamente de A. Cada nó tem uma tabela de probabilidades dados os seus pais.",
+  "A probabilidade conjunta é o produto dessas tabelas, o que guarda muito menos números quando há poucas dependências.",
+  "Ao observar uma evidência, o modelo recalcula as outras probabilidades: é a inferência. Em grafos grandes ela fica cara e usa-se aproximação. A estrutura vem de quem modela ou dos dados, e pode sair errada."
  ],
- "exemplo": "Uma doença atinge 1 em cada 100 pessoas, ou seja, 0,01. Um teste dá positivo em 90% dos doentes e em 5% dos saudáveis. Ao receber um resultado positivo, a chance de estar doente é 0,9 vezes 0,01 dividido por (0,9 vezes 0,01 mais 0,05 vezes 0,99), cerca de 15%. Números inventados para o exemplo.",
+ "exemplo": "Uma doença atinge 1 em cada 100 pessoas. Um teste dá positivo em 90% dos doentes e em 5% dos saudáveis. Com um positivo, a chance de doença é 0,009 dividido por 0,009 mais 0,0495, cerca de 15%. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Confundir a seta com causa comprovada. O grafo representa uma dependência assumida, não prova causalidade.",
-  "Achar que um teste positivo quase garante a doença. Como a doença é rara, a maioria dos positivos vem de saudáveis."
+  "Ler a seta como causa comprovada. Ela é uma dependência assumida.",
+  "Achar que um positivo quase garante a doença. Se ela é rara, a maioria dos positivos vem de saudáveis."
  ],
  "figuras": [
   {
@@ -54,5 +54,9 @@
    ],
    "nota": "Dividindo 0,009 pela soma 0,0585, a chance de estar doente fica em cerca de 15%."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "Numa ala de risco, 10 em cada 100 têm a doença, com o mesmo teste. Só se trata quem passa de 50% de chance. Um positivo basta?",
+  "resposta": "Basta: 0,9 x 0,1 = 0,09 entre doentes e 0,05 x 0,9 = 0,045 entre saudáveis. 0,09 dividido por 0,135 dá cerca de 67%. Na população geral eram 15%."
+ }
 }
