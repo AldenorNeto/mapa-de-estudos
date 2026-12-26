@@ -1,0 +1,57 @@
+{
+ "id": "s-reten",
+ "nome": "Retenção e descarte",
+ "pai": "s-priv",
+ "ordem": 4,
+ "lugar": "É a parte da privacidade que cuida do tempo: até quando o dado fica e como ele some.",
+ "patente": 5,
+ "motivo": "Dado esquecido em cópias continua podendo vazar, e apagar só a linha do banco principal não encerra o assunto.",
+ "frase": "Retenção é definir por quanto tempo cada dado fica, e descarte é eliminá-lo em todos os lugares quando o prazo acaba.",
+ "explicacao": [
+  "O prazo nasce da finalidade. Na LGPD, o tratamento termina quando ela é alcançada, o período acaba ou a pessoa revoga, entre outros casos. Então o dado é eliminado, salvo exceções como cumprir uma obrigação legal.",
+  "O difícil é achar as cópias: réplicas, planilhas exportadas, logs, cache, índice de busca, ambiente de teste e backup. Por isso vale um inventário e um job, uma tarefa agendada, que apaga o vencido sem depender de memória.",
+  "Backup costuma ser um arquivo fechado, ruim de editar. Uma saída comum é deixá-lo expirar num prazo curto e anotar os pedidos de exclusão, para reaplicá-los após uma restauração."
+ ],
+ "exemplo": "Uma escola de idiomas fictícia apaga um ex-aluno do banco. Um mês depois restaura um backup, e ele volta a receber e-mails.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Restaurar sem ressuscitar o ex-aluno",
+   "passos": [
+    [
+     "passo",
+     "Restaura o backup",
+     "o ex-aluno está lá de novo"
+    ],
+    [
+     "dado",
+     "Lista de exclusões",
+     "só o código e a data"
+    ],
+    [
+     "passo",
+     "Apaga de novo",
+     "antes de religar os envios"
+    ],
+    [
+     "fim",
+     "Sistema liberado",
+     "sem o ex-aluno"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Marcar a linha como inativa e contar como apagada: o dado continua ali.",
+  "Guardar tudo para sempre porque o armazenamento é barato."
+ ],
+ "desafio": {
+  "pergunta": "A escola guarda backups por 30 dias. O ex-aluno pergunta se já sumiu de tudo, dez dias após o pedido. O que responder?",
+  "resposta": "Que saiu do sistema em uso, mas pode estar em backups. Se foi apagado no dia do pedido, os últimos expiram em até 20 dias. Restauração reaplica a exclusão."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

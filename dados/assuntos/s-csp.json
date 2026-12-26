@@ -1,0 +1,51 @@
+{
+ "id": "s-csp",
+ "nome": "Content Security Policy",
+ "pai": "s-naveg",
+ "ordem": 2,
+ "lugar": "É uma política que o servidor declara e o navegador aplica ao que a página pode carregar e executar.",
+ "patente": 4,
+ "motivo": "Segura um script injetado quando o escape falha, mas é reforço: a falha no código continua lá.",
+ "frase": "Content Security Policy é um cabeçalho em que o servidor diz de onde a página aceita script e outros recursos.",
+ "explicacao": [
+  "O navegador bloqueia o que a política não permite. Com uma regra para scripts, o código escrito dentro do HTML, sem nonce nem hash, deixa de rodar, inclusive em atributos como onclick. É o que detém um script injetado.",
+  "Para liberar o script legítimo, o servidor usa um nonce, um número aleatório novo a cada resposta, repetido na tag, ou o hash do conteúdo. A documentação da MDN prefere isso a listas de domínios, que costumam ficar largas demais.",
+  "Numa política sem nonce nem hash, permitir unsafe-inline devolve ao atacante quase tudo. Para não quebrar o site na estreia, comece pela variante Report-Only do cabeçalho, que só registra o que seria bloqueado."
+ ],
+ "exemplo": "Um blog de receitas fictício exibe um comentário sem escape, com um script. A política exige o nonce da resposta, o invasor não o conhece, e o script não roda.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo comentário no blog",
+   "colunas": [
+    [
+     "Sem política",
+     [
+      "o script do comentário roda",
+      "o script do blog roda"
+     ]
+    ],
+    [
+     "Com nonce",
+     [
+      "o script do comentário é bloqueado",
+      "o script do blog, com nonce, roda"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Repetir o mesmo nonce em todas as respostas, ou guardá-las num cache compartilhado.",
+  "Ativar a política e dispensar o escape do texto."
+ ],
+ "desafio": {
+  "pergunta": "Após ativar a política no blog, o botão de favoritar, escrito com onclick, parou. O colega quer acrescentar unsafe-inline. O que propor?",
+  "resposta": "Tirar o onclick e ligar o evento num script do próprio blog, que leva o nonce. Somar unsafe-inline nem adianta: havendo nonce, ele é ignorado. Sem nonce, soltaria o comentário."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "s-cookie",
+ "nome": "Cookies seguros",
+ "pai": "s-naveg",
+ "ordem": 3,
+ "lugar": "São os atributos com que o servidor manda o navegador guardar e enviar cookies com restrições.",
+ "patente": 5,
+ "motivo": "O cookie de sessão vale como a própria pessoa logada, e poucos atributos decidem quem consegue lê-lo ou usá-lo.",
+ "frase": "Cookie seguro é o que o servidor grava com atributos que limitam quem lê, por onde viaja e quando é enviado.",
+ "explicacao": [
+  "HttpOnly impede o JavaScript da página de ler o cookie, então um script injetado não o copia, embora ainda faça pedidos em nome da pessoa. Secure faz o cookie viajar só por HTTPS.",
+  "SameSite controla o envio em pedidos vindos de outro site. Strict só envia no próprio site; Lax também envia quando a pessoa navega até ele por um link; None envia sempre e exige Secure. Declare o valor: o padrão varia.",
+  "O escopo vem de Domain e Path. Sem Domain, o cookie vale só para o host que o criou; com Domain, alcança os subdomínios. Um nome começado por dois sublinhados, Host e um hífen obriga Secure, caminho raiz e nenhum Domain."
+ ],
+ "exemplo": "Uma biblioteca fictícia grava a sessão com o prefixo Host no nome, e com Secure, HttpOnly e SameSite=Lax. O leitor abre o link de um e-mail e chega logado. O blog em outro subdomínio não recebe o cookie.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada atributo limita na biblioteca",
+   "colunas": [
+    [
+     "HttpOnly",
+     [
+      "script da página não lê",
+      "o navegador ainda envia"
+     ]
+    ],
+    [
+     "Secure",
+     [
+      "só viaja em HTTPS"
+     ]
+    ],
+    [
+     "SameSite=Lax",
+     [
+      "link de fora chega logado",
+      "formulário POST de fora vai sem cookie"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Pôr Domain achando que restringe: ele amplia o cookie para os subdomínios.",
+  "Usar Path como proteção: ele só organiza o envio."
+ ],
+ "desafio": {
+  "pergunta": "A biblioteca quer a mesma sessão no subdomínio do acervo. Propõem trocar para Domain no domínio principal. O que isso custa?",
+  "resposta": "Sem o prefixo Host, todo subdomínio passa a receber a sessão, inclusive o blog. Prefira um login próprio no acervo, ou assuma esse risco."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "id": "s-anon",
+ "nome": "Anonimização e pseudonimização",
+ "pai": "s-priv",
+ "ordem": 2,
+ "lugar": "É uma técnica que reduz o que um dado revela sobre cada pessoa, por isso é parte de privacidade.",
+ "patente": 6,
+ "motivo": "Tirar o nome parece bastar e não basta: cruzar colunas devolve a identidade, e a base segue sob a lei.",
+ "frase": "São formas de separar um dado da pessoa: a anonimização sem volta razoável, a pseudonimização com uma chave guardada à parte.",
+ "explicacao": [
+  "Trocar o nome por um código, guardando à parte a chave, é pseudonimizar. Quem tem a chave volta à pessoa, então o dado continua pessoal. Anonimizar é impedir a identificação por meios razoáveis; aí a LGPD deixa de tratá-lo como pessoal, salvo se der para reverter.",
+  "O perigo são colunas comuns que, juntas, apontam uma só pessoa, como CEP, nascimento e sexo. O k-anonimato exige que cada combinação apareça em pelo menos k linhas. Para isso se generaliza: idade vira faixa, CEP perde dígitos.",
+  "Ele tem limite. Se as cinco pessoas de um grupo têm a mesma doença, saber que alguém está no grupo já revela a doença."
+ ],
+ "exemplo": "Uma clínica fictícia publica consultas sem nome, com CEP, nascimento e sexo. Uma lista de sócios de um clube traz os mesmos campos com nome. Só uma linha coincide, e o diagnóstico ganha dono.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como a linha sem nome ganha dono",
+   "nos": [
+    [
+     "cons",
+     "dado",
+     "Consultas",
+     "Sem nome, mas com CEP, nascimento, sexo e diagnóstico."
+    ],
+    [
+     "socios",
+     "dado",
+     "Sócios",
+     "Lista com nome, CEP, nascimento e sexo."
+    ],
+    [
+     "cruza",
+     "passo",
+     "Cruzamento",
+     "Junta as duas tabelas pelos três campos iguais."
+    ],
+    [
+     "dono",
+     "fim",
+     "Diagnóstico com nome",
+     "A pessoa é identificada sem que a clínica publicasse o nome."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cons",
+     "socios"
+    ],
+    [
+     "cruza"
+    ],
+    [
+     "dono"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cons",
+     "cruza",
+     "Entrega CEP, nascimento, sexo e diagnóstico.",
+     "dado"
+    ],
+    [
+     "socios",
+     "cruza",
+     "Entrega os mesmos três campos, com o nome.",
+     "dado"
+    ],
+    [
+     "cruza",
+     "dono",
+     "Só uma linha bate nos três campos."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aplicar hash ao CPF e chamar de anônimo: quem testa os CPFs possíveis acha o original.",
+  "Tratar dado pseudonimizado como livre da lei."
+ ],
+ "desafio": {
+  "pergunta": "A clínica troca o nascimento pela década e o CEP pelos três primeiros dígitos. Todo grupo tem cinco linhas ou mais. Pode publicar?",
+  "resposta": "Ainda não. Confira se o diagnóstico varia dentro de cada grupo e que outras bases se cruzam com essas colunas. Grupo com um só diagnóstico vaza."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

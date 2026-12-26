@@ -53,7 +53,10 @@
   "s-teste": "verificar o sistema contra ataques antes que ele chegue ao usuário",
   "s-agent": "proteger sistemas de IA que interpretam dados externos e agem com ferramentas",
   "s-profund": "manter defesas independentes, para que a falha de uma não baste para causar dano",
-  "s-ot": "proteger máquinas e processos físicos, com redes de controle separadas da rede de escritório"
+  "s-ot": "proteger máquinas e processos físicos, com redes de controle separadas da rede de escritório",
+  "s-priv": "proteger as pessoas descritas nos dados, mesmo de quem tem acesso a eles",
+  "s-naveg": "impedir que um site aja ou leia em nome de quem está logado em outro",
+  "s-zero": "deixar de confiar em quem está na rede interna e verificar cada pedido"
  },
  "erros": [
   "Achar que criptografia basta: ela não impede quem já tem acesso autorizado de agir mal.",

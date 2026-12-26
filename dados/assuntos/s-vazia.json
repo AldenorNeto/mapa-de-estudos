@@ -1,0 +1,57 @@
+{
+ "id": "s-vazia",
+ "nome": "Dados sensíveis em ferramentas de IA",
+ "pai": "s-priv",
+ "ordem": 5,
+ "lugar": "É a privacidade no ponto em que o dado sai do seu sistema e entra num modelo ou agente.",
+ "patente": 8,
+ "motivo": "Colar um chamado inteiro num chat leva segundos e envia nomes, documentos e senhas a um terceiro, sem volta.",
+ "frase": "É decidir o que pode entrar num prompt, ou ficar ao alcance de um agente de IA, sem expor pessoas nem segredos.",
+ "explicacao": [
+  "Num serviço de IA de terceiros, o que você cola, anexa ou deixa o agente ler vai para o fornecedor. Antes de usar, confira no contrato se o conteúdo treina modelos, quanto tempo fica guardado, onde é processado e quem pode ver.",
+  "Senha, chave de acesso e token não entram nunca. Dado pessoal entra só se a finalidade permite e a ferramenta está aprovada, de preferência mascarado: nomes e documentos trocados por marcadores, com a tabela de troca guardada por você. O texto continua sendo dado pessoal.",
+  "Além disso, texto livre pode identificar pelo contexto. E o registro de prompts e respostas vira outra cópia dos dados, que pede acesso restrito e prazo."
+ ],
+ "exemplo": "Uma atendente de uma operadora fictícia quer resumir a reclamação de Lia. Um script troca nome, telefone e CPF por PESSOA_1, FONE_1 e DOC_1 antes do envio.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A reclamação mascarada antes do modelo",
+   "passos": [
+    [
+     "dado",
+     "Reclamação de Lia",
+     "nome, telefone e CPF"
+    ],
+    [
+     "passo",
+     "Mascara",
+     "vira PESSOA_1, FONE_1 e DOC_1"
+    ],
+    [
+     "passo",
+     "Modelo resume",
+     "sem os valores reais"
+    ],
+    [
+     "fim",
+     "Recoloca o nome",
+     "só dentro da operadora"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que a conta pessoal gratuita tem as mesmas garantias da contratada pela organização.",
+  "Deixar o agente ler um arquivo de ambiente com senhas porque nada foi colado à mão."
+ ],
+ "desafio": {
+  "pergunta": "A reclamação de Lia diz que ela é a única dentista da cidade dela. Nome e documentos já viraram marcadores. Pode enviar?",
+  "resposta": "Não sem tratar essa frase. A profissão única na cidade identifica Lia. Remova ou generalize o trecho, se o resumo não depender dele."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

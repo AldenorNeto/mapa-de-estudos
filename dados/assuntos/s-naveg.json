@@ -1,0 +1,73 @@
+{
+ "id": "s-naveg",
+ "nome": "Segurança no navegador",
+ "pai": "seg",
+ "ordem": 12,
+ "lugar": "É a parte da segurança em que o programa que executa a defesa é o navegador de quem usa o site.",
+ "patente": 5,
+ "motivo": "Quem faz front e API escolhe esses cabeçalhos, e um valor copiado para calar um erro abre a conta do usuário.",
+ "frase": "É o conjunto de regras com que o navegador separa os sites entre si, ajustadas pelo que cada servidor declara.",
+ "problema": "Um condomínio fictício tem um painel web. O morador, logado, abre em outra aba um site qualquer. Os dois rodam no mesmo navegador, e o painel precisa que o outro site não leia seus boletos nem aja em seu nome.",
+ "explicacao": [
+  "A base é a política de mesma origem. Origem é protocolo, domínio e porta, e o script de uma não lê páginas nem respostas de outra. Mandar um pedido ainda é possível, por um formulário, por exemplo.",
+  "O servidor então declara ajustes. CORS afrouxa a leitura para origens escolhidas. Os atributos do cookie dizem quando a sessão vai junto. A política de conteúdo limita o que roda dentro da própria página.",
+  "As três não se trocam. A mesma origem não ajuda se o script estranho foi injetado no painel, porque ele já é da casa. E nenhuma vale para quem chama a API fora do navegador: ali só a autenticação e a autorização no servidor."
+ ],
+ "exemplo": {
+  "cena": "O painel do condomínio está no ar e a tela, em app, busca boletos numa API em api, outra origem.",
+  "passos": [
+   "A API libera por CORS, com credenciais, apenas a origem exata de app.",
+   "O cookie de sessão sai com Secure, HttpOnly e SameSite=Lax.",
+   "A tela declara uma política que só roda scripts com o nonce da resposta.",
+   "A API confere em cada pedido se o boleto é daquele morador."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Que pergunta cada regra responde no painel",
+   "colunas": [
+    [
+     "CORS",
+     [
+      "quem de fora lê a resposta",
+      "só a tela em app"
+     ]
+    ],
+    [
+     "Cookie",
+     [
+      "quando a sessão vai junto",
+      "script não consegue lê-lo"
+     ]
+    ],
+    [
+     "Política de conteúdo",
+     [
+      "o que roda na tela",
+      "só script com nonce"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-cors": "diz quais outras origens podem ler a API, sem afrouxar para todas",
+  "s-csp": "é o reforço para o caso de um script estranho entrar na própria página",
+  "s-cookie": "controla a sessão, que é o que um ataque pelo navegador quer usar"
+ },
+ "erros": [
+  "Achar que o navegador protege a API contra qualquer cliente.",
+  "Liberar tudo para o erro sumir, sem saber qual regra o causou."
+ ],
+ "comecar": "Abra as ferramentas do navegador no seu sistema e leia os cabeçalhos das respostas e os atributos do cookie de sessão. Anote o que está aberto sem motivo.",
+ "desafio": {
+  "pergunta": "No painel, ainda sem a política de conteúdo, um aviso publicado por um morador executa um script para os outros. O CORS está restrito. Por que não barrou, e o que corrigir?",
+  "resposta": "O script roda dentro da origem do painel, e CORS só trata outras origens. Corrija o escape do aviso, e ligue a política de conteúdo, mantendo o cookie HttpOnly, como reforço."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

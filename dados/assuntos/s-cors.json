@@ -1,0 +1,88 @@
+{
+ "id": "s-cors",
+ "nome": "CORS",
+ "pai": "s-naveg",
+ "ordem": 1,
+ "lugar": "É a regra pela qual o servidor afrouxa, para origens escolhidas, o isolamento que o navegador impõe.",
+ "patente": 5,
+ "motivo": "O erro de CORS aparece cedo em qualquer front com API separada, e o conserto apressado pode abrir os dados de quem está logado.",
+ "frase": "CORS são cabeçalhos com que um servidor diz ao navegador quais outras origens podem ler as respostas dele.",
+ "explicacao": [
+  "Origem é protocolo, domínio e porta. Por padrão, o script de uma origem não lê a resposta de outra. O servidor libera com Allow-Origin, da família Access-Control, que nomeia a origem aceita.",
+  "Pedidos que fogem do simples, como DELETE ou corpo em JSON, são precedidos de um preflight: um OPTIONS que pergunta se pode. Se a resposta não autorizar, o pedido verdadeiro não sai.",
+  "Já um pedido simples chega ao servidor e pode agir; o navegador só esconde a resposta. CORS não substitui autorização nem defesa contra CSRF. Com cookie, o servidor precisa nomear a origem e enviar também Allow-Credentials com valor true; o asterisco é recusado."
+ ],
+ "exemplo": "A loja fictícia tem a tela em app e a API em api. A API devolve como permitida qualquer origem que perguntar, com credenciais, e o cookie usa SameSite=None. Se o navegador enviar o cookie, um site malicioso lê os pedidos do cliente.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A API que aceita qualquer origem",
+   "nos": [
+    [
+     "mal",
+     "passo",
+     "Site malicioso",
+     "Página de outra origem, com um script que pede a lista de pedidos da loja."
+    ],
+    [
+     "nav",
+     "pessoa",
+     "Navegador",
+     "O cliente está logado e o cookie vai junto."
+    ],
+    [
+     "api",
+     "passo",
+     "API da loja",
+     "Repete qualquer origem recebida e permite credenciais."
+    ]
+   ],
+   "fileiras": [
+    [
+     "mal"
+    ],
+    [
+     "nav"
+    ],
+    [
+     "api"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "mal",
+     "nav",
+     "O script pede a lista de pedidos."
+    ],
+    [
+     "nav",
+     "api",
+     "Envia o pedido com a origem maliciosa e o cookie."
+    ],
+    [
+     "api",
+     "nav",
+     "Responde os dados e libera aquela origem."
+    ],
+    [
+     "nav",
+     "mal",
+     "Entrega a resposta ao script."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que CORS protege a API: programas fora do navegador ignoram essas regras.",
+  "Pôr asterisco para todas as origens numa API que devolve dado interno sem login."
+ ],
+ "desafio": {
+  "pergunta": "A tela em app passa a receber erro de CORS. Sugerem devolver a origem que vier no pedido. O que fazer?",
+  "resposta": "Comparar a origem com uma lista exata, que tem a de app, e só então devolvê-la. Fora dela, sem cabeçalhos CORS."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

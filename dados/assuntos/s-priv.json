@@ -1,0 +1,83 @@
+{
+ "id": "s-priv",
+ "nome": "Privacidade",
+ "pai": "seg",
+ "ordem": 11,
+ "lugar": "É a face da segurança que protege as pessoas descritas nos dados, mesmo quando quem usa o dado tem acesso legítimo.",
+ "patente": 8,
+ "motivo": "Quase todo sistema guarda gente, e com IA um dado copiado sem pensar chega a terceiros e não dá para recolher.",
+ "frase": "Privacidade é usar dados de pessoas só para o que foi combinado, no menor volume possível e deixando que elas controlem.",
+ "problema": "Uma academia fictícia quer prever quem vai cancelar. Alguém exporta a tabela inteira de alunos, com CPF e ficha de saúde, e cola num chat de IA. Ninguém invadiu nada, e mesmo assim os dados saíram para onde não deviam.",
+ "explicacao": [
+  "Dado pessoal é qualquer informação sobre alguém identificado ou identificável. Não precisa de nome: um código de matrícula que se liga à pessoa também conta. Saúde e biometria são sensíveis e pedem mais cuidado.",
+  "A primeira pergunta é a finalidade: para que este dado foi coletado. Ela decide o que se pode fazer depois, quanto coletar e por quanto tempo guardar. Entregar a ficha de saúde a quem prevê cancelamento foge do combinado.",
+  "Definida a finalidade, corte o que sobra e separe o dado da pessoa sempre que der. Só então escolha a ferramenta, conferindo o que ela faz com o que recebe.",
+  "A pessoa mantém direitos, como ver, corrigir e pedir para apagar. Só dá para atender se você souber onde estão todas as cópias, inclusive as que foram para um modelo ou uma planilha."
+ ],
+ "exemplo": {
+  "cena": "A academia precisa saber quais turmas perdem alunos, para mudar horários.",
+  "passos": [
+   "Define a finalidade: ajustar horários. Saúde, CPF e endereço não ajudam nisso.",
+   "Exporta só a matrícula, a turma, o horário, o mês de entrada e a frequência.",
+   "Troca a matrícula por um código, com a chave guardada no sistema da academia.",
+   "Usa uma ferramenta de IA aprovada, com contrato conferido.",
+   "Apaga a planilha quando os horários são decididos."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Antes de o dado sair do sistema",
+   "passos": [
+    [
+     "decisao",
+     "Cabe na finalidade?",
+     "ajustar horários"
+    ],
+    [
+     "passo",
+     "Corta o que sobra",
+     "sem CPF nem saúde"
+    ],
+    [
+     "passo",
+     "Separa da pessoa",
+     "código no lugar da matrícula"
+    ],
+    [
+     "decisao",
+     "Ferramenta aprovada?",
+     "contrato conferido"
+    ],
+    [
+     "fim",
+     "Envia e depois apaga",
+     "prazo definido"
+    ]
+   ],
+   "volta": "Se uma resposta for não, o dado não sai."
+  }
+ ],
+ "partes": {
+  "s-lgpd": "dá a regra brasileira: que motivo autoriza cada uso e o que a pessoa pode exigir",
+  "s-anon": "afasta o dado da pessoa e mostra quanto ainda dá para voltar até ela",
+  "s-minim": "reduz o que entra, e com isso o que pode vazar ou precisa ser apagado",
+  "s-reten": "marca o fim de cada dado e alcança as cópias, inclusive backups",
+  "s-vazia": "cuida da saída para modelos e agentes, onde um colar apressado expõe muita gente"
+ },
+ "erros": [
+  "Tratar privacidade como sinônimo de senha e criptografia: quem tem acesso também pode usar mal.",
+  "Achar que dado sem nome deixou de ser pessoal.",
+  "Reaproveitar uma base para outro fim só porque ela já está no banco."
+ ],
+ "comecar": "Faça uma lista dos dados pessoais que seu sistema guarda, com a finalidade, o prazo e os lugares onde há cópia. Campo sem finalidade é o primeiro candidato a sair.",
+ "desafio": {
+  "pergunta": "A academia agora quer mandar aos alunos com pouca frequência a oferta de um parceiro de suplementos, entregando a lista ao parceiro. Pode?",
+  "resposta": "Não como está. É outra finalidade e entrega a um terceiro. Precisa de base legal própria e transparência; a alternativa menor é a academia enviar, sem repassar a lista."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

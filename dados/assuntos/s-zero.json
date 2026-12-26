@@ -1,0 +1,79 @@
+{
+ "id": "s-zero",
+ "nome": "Zero trust",
+ "pai": "seg",
+ "ordem": 13,
+ "lugar": "É um princípio de desenho que atravessa a segurança: nenhum lugar da rede dá confiança por si.",
+ "patente": 6,
+ "motivo": "Um único notebook comprometido dentro da rede alcança tudo o que confia no endereço dele, inclusive o que um agente de IA acessa.",
+ "frase": "Zero trust é não confiar em um pedido só porque veio de dentro da rede: cada acesso é verificado.",
+ "explicacao": [
+  "No modelo de perímetro, um muro separa fora e dentro, e quem passou circula. O problema é que o atacante, ou um programa infectado, também passa a estar dentro. O NIST, órgão de padrões dos Estados Unidos, descreve a alternativa na publicação SP 800-207.",
+  "Nela, nem a localização nem o dono do aparelho dão confiança. Antes de abrir a sessão com um recurso, verificam-se quem pede e de que aparelho. A permissão é a menor que resolve, e cada acesso fica registrado.",
+  "Na prática, serviços se autenticam entre si, credenciais vencem logo e a rede é dividida em partes. Não é um produto, e custa: mais identidades para gerir, e uma falha no serviço de identidade pode parar tudo."
+ ],
+ "exemplo": "Numa escola fictícia, o sistema de notas aceita qualquer pedido da rede interna. O notebook infectado de um visitante altera notas. Com verificação por pedido, falta a ele identidade válida, e o acesso é negado.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "O notebook do visitante na rede da escola",
+   "nos": [
+    [
+     "nb",
+     "passo",
+     "Notebook infectado",
+     "Está na rede interna, sem identidade válida na escola."
+    ],
+    [
+     "porta",
+     "decisao",
+     "Verificação",
+     "Confere quem pede e o aparelho a cada acesso."
+    ],
+    [
+     "notas",
+     "dado",
+     "Sistema de notas",
+     "Só recebe pedidos já verificados."
+    ]
+   ],
+   "fileiras": [
+    [
+     "nb"
+    ],
+    [
+     "porta"
+    ],
+    [
+     "notas"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "nb",
+     "porta",
+     "Pede para alterar uma nota."
+    ],
+    [
+     "porta",
+     "notas",
+     "Sem identidade válida, o pedido não passa.",
+     "barrada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que VPN é zero trust: ela só coloca a pessoa do lado de dentro.",
+  "Verificar só no login e confiar no restante da sessão sem limite."
+ ],
+ "desafio": {
+  "pergunta": "O computador de uma professora, já cadastrado, é infectado. A verificação por pedido basta?",
+  "resposta": "Não. O programa usa a identidade dela. Ajudam checar a saúde do aparelho, limitar o acesso às turmas dela e alertar mudanças em massa."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

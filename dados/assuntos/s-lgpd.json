@@ -1,0 +1,29 @@
+{
+ "id": "s-lgpd",
+ "nome": "LGPD",
+ "pai": "s-priv",
+ "ordem": 1,
+ "lugar": "É a regra brasileira que diz quando um programa pode usar dado pessoal, por isso fica dentro de privacidade.",
+ "patente": 7,
+ "motivo": "Descumprir a lei gera sanção e obriga a refazer telas, bancos e contratos, e quem programa decide boa parte disso.",
+ "frase": "A LGPD, Lei 13.709 de 2018, é a lei brasileira que diz quando e como dados de pessoas podem ser usados.",
+ "explicacao": [
+  "Cada uso precisa de uma base legal, isto é, um motivo que a lei aceita. O artigo 7 lista dez, como consentimento, contrato, obrigação legal e legítimo interesse. Dado sensível, como saúde ou biometria, segue a lista mais estreita do artigo 11.",
+  "O controlador decide sobre o tratamento; o operador trata em nome dele. O titular, a pessoa dos dados, pode pedir acesso, correção e eliminação, entre outros direitos. A declaração completa de acesso tem prazo de 15 dias.",
+  "Vazamento com risco ou dano relevante vai à autoridade, a ANPD, e aos titulares, em regra em três dias úteis. Isto não é parecer jurídico: consulte quem responde por privacidade."
+ ],
+ "exemplo": "Uma livraria virtual fictícia usa o endereço para entregar, com base no contrato. Guarda a nota fiscal por obrigação legal. Manda promoções só com consentimento. A empresa que dispara os e-mails é operadora.",
+ "erros": [
+  "Pedir consentimento para tudo: se a pessoa revogar, o uso que dependia dele tem de parar.",
+  "Achar que dado publicado pela própria pessoa fica livre: os demais deveres continuam."
+ ],
+ "desafio": {
+  "pergunta": "Uma cliente da livraria cancela as promoções e pede para apagar tudo. A nota fiscal da compra dela sai também?",
+  "resposta": "Não. As promoções param, mas a nota fica enquanto durar a obrigação legal. O que não tiver outro motivo para ficar é apagado, e a cliente é informada."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

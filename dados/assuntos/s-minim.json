@@ -1,0 +1,54 @@
+{
+ "id": "s-minim",
+ "nome": "Minimização de dados",
+ "pai": "s-priv",
+ "ordem": 3,
+ "lugar": "É a escolha do que nem entra no sistema, a primeira proteção da privacidade.",
+ "patente": 6,
+ "motivo": "O que nunca foi coletado não vaza, não precisa ser apagado e não aparece no prompt de ninguém.",
+ "frase": "Minimização é coletar, guardar e repassar só o dado que a finalidade declarada realmente pede.",
+ "explicacao": [
+  "A LGPD chama isso de necessidade: limitar o tratamento ao mínimo necessário para a finalidade. Por isso a pergunta vem antes do campo: que decisão do sistema muda com este dado? Se nenhuma muda, ele não entra.",
+  "Muitas vezes há uma versão menor que serve. Para saber se alguém é adulto, basta um sim ou não. Para sortear por bairro, basta o bairro, sem o endereço. Para somar vendas, o relatório não precisa do CPF.",
+  "A regra vale depois da coleta. Uma API devolve só os campos que a tela usa. O log não grava o pedido inteiro. Um agente de IA consulta uma visão sem colunas sobrando."
+ ],
+ "exemplo": "Um clube de corrida fictício pede nome, e-mail, CPF, nascimento e endereço para mandar o horário do treino. Para isso bastam nome e e-mail.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Cadastro para avisar o horário do treino",
+   "colunas": [
+    [
+     "Pedia",
+     [
+      "nome",
+      "e-mail",
+      "CPF",
+      "data de nascimento",
+      "endereço"
+     ]
+    ],
+    [
+     "Basta",
+     [
+      "nome",
+      "e-mail"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Coletar porque um dia pode servir: sem finalidade definida, não há o que justifique o campo.",
+  "Cortar o campo na tela e continuar devolvendo tudo na resposta da API."
+ ],
+ "desafio": {
+  "pergunta": "O clube passa a separar a prova em categorias por idade. Pede a data de nascimento completa?",
+  "resposta": "Depende da regra. Se a categoria só usa o ano ou a faixa, peça o ano ou a faixa. A data completa só se a regra depender do dia do nascimento, como a idade exata na data da prova."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
