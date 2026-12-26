@@ -1,0 +1,29 @@
+{
+ "id": "pd-perg",
+ "nome": "Da pergunta à decisão",
+ "pai": "pd",
+ "ordem": 1,
+ "lugar": "É o primeiro passo do caminho: antes de definir ou consultar, saber para que o número serve.",
+ "patente": 8,
+ "motivo": "A decisão que vai usar o número define a precisão, o prazo e até se vale consultar.",
+ "padrao": true,
+ "frase": "Ir da pergunta à decisão é descobrir quem vai fazer o quê com o número antes de buscá-lo.",
+ "exemplo": "A diretora de uma biblioteca pergunta quantas pessoas a usam à noite. Na conversa aparece a decisão: fechar às 20h em vez de 22h se a média depois das 20h for menor que 15. Duas semanas na porta dão média de 4, e isso basta.",
+ "explicacao": [
+  "Um pedido de número quase sempre esconde uma escolha. Pergunte quem decide, entre quais opções, até quando, e que resultado faria escolher cada uma. Com o valor de corte escrito antes, ninguém ajusta a régua depois de ver o resultado.",
+  "O corte diz a precisão necessária. Longe dele, uma contagem grosseira resolve. Perto dele, é preciso medir melhor ou aceitar uma decisão que dê para desfazer.",
+  "Às vezes não vale responder: nenhum resultado mudaria a ação, a escolha já foi feita, ou apurar custa mais que errar. Diga isso e proponha a pergunta que mudaria algo. A IA facilita produzir número que ninguém usa."
+ ],
+ "erros": [
+  "Consultar primeiro e só depois perguntar para que o número servia.",
+  "Buscar casas decimais quando o resultado está muito longe do corte."
+ ],
+ "desafio": {
+  "pergunta": "A contagem da biblioteca dá 14 pessoas, e o corte é 15. A diretora fecha às 20h?",
+  "resposta": "Não só por isso. Um dia atípico pode inverter o resultado. Conte por mais semanas ou teste o fechamento por um mês, com volta se houver reclamação."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

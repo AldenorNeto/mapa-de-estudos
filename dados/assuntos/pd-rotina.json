@@ -1,0 +1,69 @@
+{
+ "id": "pd-rotina",
+ "nome": "Do script avulso à rotina",
+ "pai": "pd",
+ "ordem": 7,
+ "lugar": "É o que acontece depois da primeira resposta, quando pedem o mesmo número de novo.",
+ "patente": 8,
+ "motivo": "Um script que roda sozinho para sem fazer barulho, e quem esperava o resultado conclui que está tudo bem.",
+ "padrao": true,
+ "frase": "Passar do script avulso à rotina é fazer a resposta se repetir sem depender de quem a fez da primeira vez.",
+ "exemplo": "Toda segunda, a responsável por uma farmácia pede a lista de remédios que vencem em 60 dias. A rotina passa a mandar a lista às 7h, inclusive quando há zero itens, e o sistema avisa se nada foi enviado até as 8h.",
+ "explicacao": [
+  "Na segunda ou terceira vez que a pergunta volta, decida: vira rotina ou continua sob pedido. Vale automatizar quando alguém age sobre o resultado com frequência.",
+  "Repetível quer dizer o script guardado com histórico, a definição ao lado, o período como parâmetro e sem passo feito de memória. Cada execução registra quando rodou, quantas linhas leu e o que devolveu.",
+  "A falha mais traiçoeira é não rodar. Faça o resultado chegar mesmo vazio e tenha um aviso, de fora do script, para quando ele não chegar. Nomeie um dono e marque uma data de revisão. Nela, se ninguém usou o número para agir, apague. Rotina sobrando é código para manter."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Segunda-feira sem itens",
+   "linhas": [
+    "Envia vazio e avisa falta",
+    "Só envia se houver item"
+   ],
+   "colunas": [
+    "Rodou e não achou",
+    "Não rodou"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Chega zero itens",
+      "sabe que foi olhado"
+     ],
+     [
+      "certo",
+      "Chega o alerta",
+      "alguém vai ver"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Silêncio",
+      "parece tudo certo"
+     ],
+     [
+      "erro",
+      "Silêncio igual",
+      "ninguém percebe"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Deixar a rotina no computador e na conta pessoal de quem escreveu.",
+  "Automatizar antes de alguém ter usado a resposta uma vez."
+ ],
+ "desafio": {
+  "pergunta": "Na revisão, a lista da farmácia mostra zero itens há três meses. Dá para apagar a rotina?",
+  "resposta": "Não só por isso. Confira se o cadastro de validade continua sendo preenchido e se a consulta acha um item de teste. Apague se ninguém mais precisa agir."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

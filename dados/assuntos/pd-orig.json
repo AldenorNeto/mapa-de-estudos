@@ -1,0 +1,47 @@
+{
+ "id": "pd-orig",
+ "nome": "Origem do dado",
+ "pai": "pd",
+ "ordem": 3,
+ "lugar": "É o passo que olha de onde vem o que a definição manda contar.",
+ "patente": 8,
+ "motivo": "O banco guarda o que foi registrado, que pode ser menos, mais tarde ou diferente do que aconteceu.",
+ "padrao": true,
+ "frase": "Origem do dado é quem criou cada registro, em que momento e o que deixa de ser registrado.",
+ "exemplo": "O dono de uma padaria quer saber quantos pães sobram por dia. Em 30 dias, há 22 lançamentos, somando 880 pães. Nos outros 8, o movimento foi grande e ninguém anotou. Tratar esses dias como zero baixa a média de 40 para cerca de 29.",
+ "explicacao": [
+  "Antes de somar uma coluna, descubra quem a preenche: pessoa, aparelho ou sistema. A hora do registro pode ser a da digitação, e não a do fato, e dados enviados em lote chegam atrasados.",
+  "Veja a cobertura: todos os casos passam por ali? Havendo dois sistemas, combine qual é o oficial. Contador que zera também engana.",
+  "Ausência de registro não é zero. Zero quer dizer que alguém mediu e não havia nada. Vazio quer dizer que você não sabe. Trocar um pelo outro muda a média sem nada ter mudado. Aqui faltam os dias cheios, então 40 pode estar alto."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "A mesma sobra, com duas leituras do vazio",
+   "unidade": " pães",
+   "itens": [
+    [
+     "Só dias anotados",
+     40
+    ],
+    [
+     "Vazio contado como zero",
+     29
+    ]
+   ],
+   "nota": "Números inventados. 880 / 22 = 40. 880 / 30 é cerca de 29."
+  }
+ ],
+ "erros": [
+  "Confiar na hora gravada sem saber se ela é a do fato ou a da digitação.",
+  "Ler falta de anotação como sobra zero."
+ ],
+ "desafio": {
+  "pergunta": "Entre os 8 dias sem anotação estão todos os sábados do mês. A média de 40 serve para decidir quanto assar no sábado?",
+  "resposta": "Não. Os sábados ficaram de fora. Diga que não há dado de sábado e peça a anotação, mesmo quando a sobra for zero."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

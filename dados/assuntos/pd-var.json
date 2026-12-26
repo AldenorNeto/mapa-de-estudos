@@ -1,0 +1,55 @@
+{
+ "id": "pd-var",
+ "nome": "Variação normal ou mudança",
+ "pai": "pd",
+ "ordem": 8,
+ "lugar": "É o passo de ler o número que se repete no tempo, antes de agir por causa dele.",
+ "patente": 7,
+ "motivo": "Reagir a cada oscilação gasta esforço e piora o processo, e ignorar um desvio real deixa o dano crescer.",
+ "padrao": true,
+ "frase": "Separar variação normal de mudança é saber se um número diferente pede ação ou é o sobe e desce de sempre.",
+ "exemplo": "Num restaurante, a entrega leva em média 40 minutos, e de um dia para o outro varia 4 em média. Os limites ficam em cerca de 29 e 51. Um dia de 47 assusta, mas está dentro. Um de 55 pede explicação.",
+ "explicacao": [
+  "Todo processo oscila por causas comuns, pequenas. Uma causa especial vem de fora do usual, como rua interditada. A carta de controle traça o histórico, a média e dois limites calculados dos próprios dados.",
+  "Com um valor por dia, os limites são a média mais e menos 3 vezes a variação média entre dias seguidos, dividida por 1,128. Um ponto fora pede investigação. Oito seguidos do mesmo lado também sugerem mudança. Regra extra traz mais alarmes falsos.",
+  "Limite de controle não é meta. Dá para estar dentro e ser ruim: aí se muda o processo, sem culpar o dia. Calcule num período estável. Se sexta é sempre mais lenta, faça uma carta para as sextas."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Dois dias comparados com o limite de cima",
+   "unidade": " min",
+   "itens": [
+    [
+     "Média",
+     40
+    ],
+    [
+     "Dia de 47",
+     47
+    ],
+    [
+     "Limite de cima",
+     50.6
+    ],
+    [
+     "Dia de 55",
+     55
+    ]
+   ],
+   "nota": "Números inventados. 40 + 3 x 4 / 1,128 é cerca de 50,6."
+  }
+ ],
+ "erros": [
+  "Cobrar a equipe por cada dia acima da média, que é quase metade deles.",
+  "Recalcular os limites incluindo o problema, até ele parecer normal."
+ ],
+ "desafio": {
+  "pergunta": "O restaurante passa oito dias seguidos entre 42 e 46 minutos. Nenhum passa de 51. Ignora?",
+  "resposta": "Não. Oito seguidos acima da média sugerem que o normal mudou. Procure o que começou naquela época, como um bairro novo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

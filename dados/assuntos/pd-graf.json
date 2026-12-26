@@ -1,0 +1,62 @@
+{
+ "id": "pd-graf",
+ "nome": "Gráfico que não engana",
+ "pai": "pd-entrega",
+ "ordem": 1,
+ "lugar": "O gráfico é a forma em que o número costuma chegar a quem decide, por isso é parte de como entregar.",
+ "patente": 6,
+ "motivo": "Um eixo cortado ou um percentual sem base muda a conclusão sem mudar nenhum número.",
+ "padrao": true,
+ "frase": "Gráfico que não engana é o que deixa o olho concluir a mesma coisa que a conta concluiria.",
+ "exemplo": "A gerente de uma academia recebe o gráfico da presença dos inscritos: 92% em março e 95% em abril, com o eixo começando em 90. A segunda barra parece muito maior. Na contagem, março teve 46 presentes de 50, e abril, 38 de 40.",
+ "explicacao": [
+  "Quem olha um gráfico compara tamanhos antes de ler rótulos. Numa barra, o tamanho é o valor, então o eixo começa em zero. Numa linha, que mostra movimento, ele pode começar acima, desde que isso esteja visível.",
+  "Percentual pede a base ao lado, porque 95% de 40 é menos gente que 92% de 50. Média pede o espalhamento: duas turmas com média de 20 alunos podem ter aulas sempre de 20, ou alternar 5 e 35. Duas escalas no mesmo gráfico criam cruzamentos que dependem de quem escolheu as escalas. Separe.",
+  "Escolha a forma pela pergunta. Para comparar itens, barras. Para ver a mudança no tempo, linha. Para espalhamento, pontos."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O mesmo mês desenhado de três jeitos",
+   "colunas": [
+    [
+     "Eixo começa em 90",
+     [
+      "março sobe 2 pontos do eixo",
+      "abril sobe 5 pontos do eixo",
+      "abril parece 2,5 vezes março"
+     ]
+    ],
+    [
+     "Eixo começa em zero",
+     [
+      "março: 92%",
+      "abril: 95%",
+      "barras quase iguais"
+     ]
+    ],
+    [
+     "Contagem",
+     [
+      "março: 46 de 50",
+      "abril: 38 de 40",
+      "menos gente em abril"
+     ]
+    ]
+   ],
+   "nota": "Números inventados. 46 de 50 é 92%, e 38 de 40 é 95%."
+  }
+ ],
+ "erros": [
+  "Aceitar o gráfico que a ferramenta gerou sem olhar onde o eixo começa.",
+  "Mostrar só o percentual quando a base mudou de um período para outro."
+ ],
+ "desafio": {
+  "pergunta": "Em maio, a academia tem 30 presentes de 30 inscritos. O título pode ser presença recorde?",
+  "resposta": "Só dizendo o que cresceu. A taxa foi a 100%, mas há 30 presentes, menos que os 38 de abril. Mostre taxa e contagem juntas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

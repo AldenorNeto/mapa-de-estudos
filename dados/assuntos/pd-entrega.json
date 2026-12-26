@@ -1,0 +1,70 @@
+{
+ "id": "pd-entrega",
+ "nome": "Entrega com margem de dúvida",
+ "pai": "pd",
+ "ordem": 6,
+ "lugar": "É o passo em que o resultado sai de quem consultou e chega a quem decide.",
+ "patente": 7,
+ "motivo": "Um número sem horário, cobertura e margem é lido como certo e completo, e a decisão herda o que ficou calado.",
+ "padrao": true,
+ "frase": "Entrega com margem de dúvida é passar o número junto com o que ele conta, até quando, o que ficou de fora e quanto pode mudar.",
+ "problema": "A gerente de um hotel pergunta quantas reservas do feriado foram canceladas. Recebe só 14%, decide não fazer promoção, e no dia seguinte o mesmo relatório mostra 17%. Ninguém errou a conta.",
+ "exemplo": {
+  "cena": "O hotel tem 300 reservas para o feriado. A gerente abre uma promoção para preencher quartos se os cancelamentos passarem de 45, que são 15%. Números inventados.",
+  "passos": [
+   "Na sexta às 18h, a consulta conta 42 canceladas, ou 14% das 300.",
+   "Quem consultou lembra que os cancelamentos de um site parceiro só entram na manhã seguinte.",
+   "Nos feriados anteriores, esse atraso acrescentou de 4 a 9 cancelamentos.",
+   "O total esperado fica entre 46 e 51, de 15,3% a 17%. A faixa inteira passa do corte de 45.",
+   "A mensagem diz o número, a faixa e o motivo, e a gerente abre a promoção na própria sexta."
+  ]
+ },
+ "explicacao": [
+  "O número da sexta estava certo para o que tinha chegado ao banco. O erro seria deixar a gerente ler 42 como o total. Por isso a entrega leva quatro coisas: a definição do que foi contado, a hora do corte, a cobertura e a margem.",
+  "A margem só ajuda se for comparada com o valor que muda a ação. Se a faixa fica inteira de um lado do corte, dá para decidir agora, e esperar não mudaria nada. Se atravessa o corte, diga o que falta, quando chega e o que dá para fazer sem precisar voltar atrás.",
+  "Escreva a resposta na primeira linha e a ressalva logo depois, em uma frase. Uma lista de dez cuidados esconde o que importa e parece medo de responder. O que você não sabe e não muda a decisão pode ir no anexo."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O número de sexta e o que ainda vai chegar",
+   "unidade": " reservas",
+   "itens": [
+    [
+     "Corte para promoção",
+     45
+    ],
+    [
+     "Contadas na sexta",
+     42
+    ],
+    [
+     "Menor total esperado",
+     46
+    ],
+    [
+     "Maior total esperado",
+     51
+    ]
+   ],
+   "nota": "Números inventados. Menor: 42 + 4 = 46. Maior: 42 + 9 = 51. Corte: 15% de 300 = 45."
+  }
+ ],
+ "partes": {
+  "pd-graf": "cuida do desenho que acompanha o número, para que o olho não conclua mais do que a conta permite"
+ },
+ "erros": [
+  "Mandar o percentual sem dizer de quantos, até que horas e o que ficou de fora.",
+  "Encher a resposta de ressalvas que não mudam a decisão.",
+  "Inventar uma faixa sem base, em vez de dizer que o tamanho do atraso é desconhecido."
+ ],
+ "comecar": "Antes de enviar um número, complete três linhas: o que contei e até quando, o que não entrou, e se o que não entrou pode mudar a decisão.",
+ "desafio": {
+  "pergunta": "No feriado seguinte, o hotel tem 38 canceladas na sexta, e o atraso continua entre 4 e 9. O que você manda para a gerente?",
+  "resposta": "38 até sexta às 18h, total esperado de 42 a 47. A faixa atravessa o corte de 45, então diga que ainda não dá para afirmar e que o parceiro entra pela manhã."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

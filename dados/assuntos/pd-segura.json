@@ -1,0 +1,53 @@
+{
+ "id": "pd-segura",
+ "nome": "Consulta segura em produção",
+ "pai": "pd",
+ "ordem": 4,
+ "lugar": "É o passo em que a consulta toca o banco que a operação está usando.",
+ "patente": 8,
+ "motivo": "Uma leitura também pode parar quem está gravando, e o erro aparece no balcão, não na tela de quem consultou.",
+ "padrao": true,
+ "frase": "Consulta segura em produção é buscar o número sem conseguir alterar dados nem atrapalhar quem está trabalhando.",
+ "exemplo": "Um mercado quer o total vendido por produto no ano. A primeira versão varre todas as vendas às 18h, e os caixas começam a demorar. A segunda roda numa réplica, com usuário de leitura, um mês por vez e tempo máximo de 30 segundos.",
+ "explicacao": [
+  "Use um usuário que só tem permissão de leitura. Pedir à IA apenas SELECT é intenção, não trava.",
+  "Ler também pesa. No SQL Server (não no Azure SQL), a leitura usa de fábrica bloqueios que podem segurar gravações. O NOLOCK evita essa espera, mas pode errar o total. No PostgreSQL, a leitura comum não barra a gravação, mas disputa disco e processador.",
+  "Uma réplica, cópia atrasada do banco, tira a carga. Filtre o período. Um limite de linhas corta a resposta, mas nem sempre o trabalho de somar ou ordenar. Defina um tempo máximo, como o statement_timeout do PostgreSQL, e teste primeiro numa janela curta, fora do pico."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Proteções de uma consulta no mercado",
+   "camadas": [
+    [
+     "Permissão",
+     "o usuário não consegue gravar"
+    ],
+    [
+     "Lugar",
+     "roda na réplica, fora do banco dos caixas"
+    ],
+    [
+     "Tamanho",
+     "um mês por vez"
+    ],
+    [
+     "Tempo",
+     "é interrompida aos 30 segundos"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar a conta de administrador porque já estava configurada.",
+  "Acrescentar NOLOCK sem avisar que o total pode conter venda desfeita."
+ ],
+ "desafio": {
+  "pergunta": "A réplica do mercado está duas horas atrasada, e o gerente quer a venda até este minuto. O que você faz?",
+  "resposta": "Diga a hora até onde a réplica vai. Se isso não basta, consulte no principal só o trecho que falta, com usuário de leitura, filtro curto e tempo máximo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

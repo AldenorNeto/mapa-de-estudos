@@ -1,0 +1,52 @@
+{
+ "id": "pd-confere",
+ "nome": "Conferência por outra fonte",
+ "pai": "pd",
+ "ordem": 5,
+ "lugar": "É o passo que testa o número antes de ele sair das suas mãos.",
+ "patente": 8,
+ "motivo": "Uma consulta errada roda sem erro, e só um caminho que não repita a mesma suposição revela isso.",
+ "padrao": true,
+ "frase": "Conferir por outra fonte é chegar ao número, ou perto dele, por um caminho que não depende do primeiro.",
+ "exemplo": "Uma clínica tem 3 médicos, cada um com 8 horários por dia, em 21 dias de março. Cabem 504 consultas. A consulta ao banco diz 610. Seguindo dez fichas, vê-se que cada remarcação virou uma consulta a mais. Corrigida, dá 470.",
+ "explicacao": [
+  "Pedir à IA para reescrever a consulta não confere nada: as duas versões partem da mesma tabela e da mesma suposição. Independente é outro registro, como o caixa ou o papel, ou outro processo, como contar as fichas à mão. Relatório do mesmo sistema não serve.",
+  "Comece barato. Faça a ordem de grandeza: o resultado cabe no que é fisicamente possível? Teste um limite em que a resposta é conhecida, como um domingo fechado, que deve dar zero.",
+  "Depois siga alguns casos, da ficha até a linha somada. Escolha casos normais e estranhos, como remarcação e cancelamento. Eles mostram o motivo da diferença, que o total sozinho esconde. Combine antes qual diferença é aceitável."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "O total comparado com o que cabe na agenda",
+   "unidade": " consultas",
+   "max": 700,
+   "itens": [
+    [
+     "Cabem na agenda",
+     504
+    ],
+    [
+     "Primeira consulta ao banco",
+     610
+    ],
+    [
+     "Sem remarcações repetidas",
+     470
+    ]
+   ],
+   "nota": "Números inventados. 3 x 8 x 21 = 504."
+  }
+ ],
+ "erros": [
+  "Dar como conferido porque duas consultas parecidas deram o mesmo total.",
+  "Seguir só os casos comuns, que quase nunca mostram o defeito."
+ ],
+ "desafio": {
+  "pergunta": "Os 470 cabem na agenda da clínica. Isso prova que o número está certo?",
+  "resposta": "Não. O limite só derruba o impossível. Compare com outro registro, como as presenças da recepção, e siga alguns casos onde os dois discordam."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

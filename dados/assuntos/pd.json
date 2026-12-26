@@ -1,0 +1,107 @@
+{
+ "id": "pd",
+ "nome": "Responder perguntas com dados",
+ "pai": "dec",
+ "ordem": 11,
+ "lugar": "Fica em Decisão e responsabilidade porque o número existe para alguém escolher e responder pela escolha.",
+ "patente": 9,
+ "motivo": "A IA escreve a consulta em segundos; se a definição ou a origem estiver errada, o número sai bem formatado e a decisão sai errada.",
+ "padrao": true,
+ "frase": "Responder perguntas com dados é levar uma dúvida da operação até um número em que dê para confiar e decidir.",
+ "problema": "Numa transportadora, o gerente pergunta quantas entregas da zona sul atrasaram. A IA escreve a consulta na hora e responde 15%. Ele ia alugar outra van, mas ninguém sabe o que foi contado como atraso.",
+ "exemplo": {
+  "cena": "A transportadora fez 800 entregas na zona sul na semana. O gerente aluga mais uma van se o atraso passar de 10%. Números inventados.",
+  "passos": [
+   "A primeira consulta marca 120 atrasos, ou 15%.",
+   "Com quem opera, combina-se que cliente ausente não é atraso da transportadora. Saem 16, restam 104, ou 13%.",
+   "Seguindo alguns casos, vê-se que motoristas dão baixa na garagem, no fim do dia. Há 32 atrasos assim, sem a hora real.",
+   "Os atrasos certos são 72, ou 9%. Com os duvidosos, chegam a 104, ou 13%.",
+   "O gerente recebe a faixa de 9% a 13%, que atravessa o corte, e pede uma semana de baixa na porta antes de alugar."
+  ]
+ },
+ "explicacao": [
+  "A consulta nunca deu erro. O número mudou quando se decidiu o que contar e se olhou como a hora nascia. A IA barateou o trecho que era visível, escrever a consulta, e deixou o resto do mesmo tamanho.",
+  "A ordem poupa trabalho. A decisão diz o que perguntar e com que precisão. A definição diz o que contar, e a origem, se o registro serve. Só então a consulta roda, sem atrapalhar a operação. O resultado é conferido por outro caminho e entregue com o que falta saber.",
+  "Se a pergunta voltar toda semana, ela vira rotina com dono. Como o número vai oscilar, é preciso separar o sobe e desce normal de uma mudança, para não alugar uma van por causa de uma semana ruim.",
+  "Nem toda pergunta pede o caminho inteiro. Para uma curiosidade sem consequência, uma resposta aproximada e declarada como tal basta. O cuidado cresce com o que se perde se o número estiver errado."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da pergunta do gerente à decisão",
+   "passos": [
+    [
+     "passo",
+     "Decisão",
+     "alugar se passar de 10%"
+    ],
+    [
+     "passo",
+     "Definição e origem",
+     "o que é atraso e quem marca a hora"
+    ],
+    [
+     "passo",
+     "Consulta e conferência",
+     "800 entregas e casos seguidos"
+    ],
+    [
+     "decisao",
+     "A faixa cruza o corte?",
+     "de 9% a 13%"
+    ],
+    [
+     "fim",
+     "Medir melhor antes",
+     "uma semana de baixa na porta"
+    ]
+   ],
+   "volta": "Com a nova semana registrada, o número é apurado de novo."
+  },
+  {
+   "tipo": "barras",
+   "titulo": "O mesmo atraso em três momentos",
+   "unidade": "%",
+   "max": 20,
+   "itens": [
+    [
+     "Primeira consulta",
+     15
+    ],
+    [
+     "Sem cliente ausente",
+     13
+    ],
+    [
+     "Só atrasos certos",
+     9
+    ]
+   ],
+   "nota": "Números inventados. 120, 104 e 72 divididos por 800."
+  }
+ ],
+ "partes": {
+  "pd-perg": "fixa quem decide o quê e qual valor mudaria a ação, antes de qualquer consulta",
+  "pd-metr": "escreve o que entra e o que sai da conta, para que a consulta não escolha sozinha",
+  "pd-orig": "mostra como o registro nasce e onde ele falta, atrasa ou diz outra coisa",
+  "pd-segura": "busca o número sem poder alterar dados nem travar quem está trabalhando",
+  "pd-confere": "testa o resultado por um caminho que não repete a suposição da consulta",
+  "pd-entrega": "leva o número a quem decide junto com horário, cobertura e margem",
+  "pd-rotina": "trata a pergunta que volta, com registro, aviso de falha e dono",
+  "pd-var": "lê o número ao longo do tempo para agir só quando algo mudou"
+ },
+ "erros": [
+  "Começar pela consulta, sem saber que decisão ela serve.",
+  "Tomar como certo o número que veio sem erro e bem formatado.",
+  "Esconder a dúvida para parecer seguro, ou usar a dúvida para não responder."
+ ],
+ "comecar": "Na próxima pergunta, antes de pedir a consulta, escreva duas linhas: o que será decidido com o número e o que exatamente entra na conta. Mostre a quem perguntou.",
+ "desafio": {
+  "pergunta": "Na semana com baixa na porta, a transportadora tem 96 atrasos em 800, sem clientes ausentes e sem hora duvidosa. Aluga a van?",
+  "resposta": "São 12%, acima do corte de 10%. Antes, veja se a semana foi comum. Se não houve nada fora do usual, alugue de um jeito que dê para desfazer, como por um mês."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
