@@ -1,0 +1,47 @@
+{
+ "id": "dec-impac",
+ "nome": "Probabilidade e impacto",
+ "pai": "dec-risco",
+ "ordem": 2,
+ "lugar": "Fica dentro de Risco de uma decisão porque mede os dois lados do risco para decidir qual tratar primeiro.",
+ "patente": 6,
+ "motivo": "A nota de chance vezes dano ajuda a ordenar, mas pode deixar no fim da fila justamente a perda rara que encerra o negócio.",
+ "padrao": true,
+ "frase": "Probabilidade e impacto são a chance de um risco acontecer e o tamanho da perda, usados para comparar riscos entre si.",
+ "explicacao": [
+  "A matriz de risco cruza faixas como baixa e alta. É rápida, mas o pesquisador Louis Cox mostrou que pode dar nota maior ao risco menor.",
+  "Quando há número, faça a conta: chance vezes perda dá a perda esperada, uma média, que depende de estimativas. Para escolher uma ação, compare quanto reduz e quanto custa.",
+  "A média também engana no raro e catastrófico. Se uma única ocorrência é insuportável, como perder todos os dados, trate à parte. Reduza o estrago máximo, com cópia ou limite."
+ ],
+ "exemplo": "Num site, a busca falha com 30% de chance ao ano e custa 10 mil reais: perda esperada de 3 mil. Apagar os pedidos tem 1% de chance e custa 500 mil: 5 mil. E o segundo pode fechar a empresa.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Perda esperada por ano, em mil reais",
+   "unidade": " mil",
+   "itens": [
+    [
+     "Busca falha",
+     3
+    ],
+    [
+     "Pedidos apagados",
+     5
+    ]
+   ],
+   "nota": "Números inventados. 30% de 10 mil é 3 mil; 1% de 500 mil é 5 mil."
+  }
+ ],
+ "erros": [
+  "Tratar nota de 1 a 5 como medida exata e discutir diferença de um ponto.",
+  "Chamar de improvável o que só nunca foi visto."
+ ],
+ "desafio": {
+  "pergunta": "Só há verba para melhorar a busca ou testar a cópia dos pedidos. Uma nova estimativa dá 0,2% de chance de apagar os pedidos. O que você escolhe?",
+  "resposta": "Ainda a cópia. A perda esperada vira 1 mil, menor que os 3 mil da busca, mas uma só ocorrência pode fechar a empresa. Da busca o negócio se recupera."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

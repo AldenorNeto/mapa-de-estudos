@@ -1,0 +1,29 @@
+{
+ "id": "dec-pedido",
+ "nome": "Problema ou solução pedida",
+ "pai": "dec-prob",
+ "ordem": 1,
+ "lugar": "Fica dentro de Definição do problema porque o pedido pronto é o que mais faz pular a pergunta sobre o que está errado.",
+ "patente": 8,
+ "motivo": "O pedido quase sempre chega já como tela ou botão, e um agente de código constrói exatamente isso, mesmo que não resolva nada.",
+ "padrao": true,
+ "frase": "Problema ou solução pedida é separar o que a pessoa mandou fazer daquilo que ela precisa que deixe de acontecer.",
+ "explicacao": [
+  "Quem pede já pensou num conserto e conta só o conserto. A dor que levou até ele fica de fora, junto com as outras saídas possíveis.",
+  "Para chegar à necessidade, pergunte o que aconteceu da última vez, o que a pessoa faria com o que pediu e como saberia que deu certo. Depois teste o pedido: se ele for entregue perfeito, a dor some?",
+  "Se o que foi pedido atende a necessidade e é o mais barato, faça como pediram."
+ ],
+ "exemplo": "A secretaria de uma escola pede um botão para reenviar o boleto. O motivo: pais dizem que não receberam. Ao olhar, os endereços de e-mail deles estavam errados. O botão mandaria o boleto de novo para o mesmo endereço errado.",
+ "erros": [
+  "Perguntar por que a pessoa quer o botão em tom de cobrança, e receber defesa em vez de fatos.",
+  "Passar o pedido direto ao agente, que não vai perguntar o que você não perguntou."
+ ],
+ "desafio": {
+  "pergunta": "Na mesma escola, os e-mails estão certos, os boletos chegam, e os pais só perdem a mensagem e pedem outra. O botão vale a pena?",
+  "resposta": "Vale. Agora a necessidade é ter o boleto de novo em mãos, e o botão atende. Ainda dá para comparar com deixar o próprio pai baixar o boleto, sem passar pela secretaria."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

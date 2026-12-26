@@ -1,0 +1,58 @@
+{
+ "id": "dec-build",
+ "nome": "Construir, comprar ou adotar",
+ "pai": "dec",
+ "ordem": 8,
+ "lugar": "Fica dentro de Decisão e responsabilidade porque é uma escolha que o time carrega por anos e precisa defender.",
+ "patente": 8,
+ "motivo": "Com a IA escrevendo código depressa, construir parece de graça, mas quem responde por corrigir e atualizar continua sendo o time.",
+ "padrao": true,
+ "frase": "Construir, comprar ou adotar é escolher entre escrever uma peça, contratar um serviço pronto ou usar um software livre.",
+ "explicacao": [
+  "Comece pelo que diferencia o seu produto. O que é igual em toda empresa costuma valer mais pronto; o que faz a sua ser escolhida justifica código próprio.",
+  "Compare o custo de ter, não o de começar: falhas para corrigir, versões para atualizar e gente que entenda. Comprar traz preço que muda e dificuldade de sair. Adotar não tem mensalidade, mas operar fica com você.",
+  "Leia a licença antes. A GPL exige entregar o código modificado a quem recebe o programa; a AGPL estende isso a quem o usa pela rede."
+ ],
+ "exemplo": "Uma academia precisa de login para os alunos. O agente escreve um em uma tarde. Mas senha esquecida, ataques e segundo fator seriam do time para sempre. Ela contrata um serviço de login e escreve só a montagem de treinos.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três caminhos para o login",
+   "colunas": [
+    [
+     "Construir",
+     [
+      "controle total",
+      "toda falha é sua"
+     ]
+    ],
+    [
+     "Comprar",
+     [
+      "pronto rápido",
+      "preço e saída dependem do fornecedor"
+     ]
+    ],
+    [
+     "Adotar",
+     [
+      "sem mensalidade",
+      "você instala e atualiza"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Comparar o preço da mensalidade com o custo de só escrever a primeira versão.",
+  "Adotar uma biblioteca sem ver se alguém ainda a mantém."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de login da academia triplica o preço. Vale pedir ao agente que escreva um próprio?",
+  "resposta": "Em geral não. Primeiro comparo outro fornecedor e um software livre mantido, somando o custo da mudança. Escrever o próprio traz de volta todas as falhas de segurança para o time."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

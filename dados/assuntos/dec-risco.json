@@ -5,14 +5,25 @@
  "ordem": 2,
  "lugar": "Fica dentro de Decisão sob incerteza porque avaliar o risco é decidir sem ter certeza do resultado.",
  "patente": 8,
- "motivo": "Diz quanto cuidado cada passo pede, e ajuda a saber o que pode ser feito sem aprovação.",
+ "motivo": "Diz quanto cuidado cada passo pede e o que um agente pode mudar sem que alguém aprove antes.",
  "padrao": true,
  "frase": "Risco de uma decisão junta a chance de dar errado com o tamanho do estrago se der.",
+ "problema": "Um agente troca o envio de e-mails de cobrança. A chance de falhar parecia baixa, e ninguém olhou o estrago. A falha passa dias sem ser notada, e nenhum cliente recebe a cobrança.",
  "explicacao": [
-  "Um risco tem dois números. O primeiro é a chance de algo dar errado. O segundo é o tamanho do estrago se der. Um erro raro e pequeno não pede o mesmo cuidado que um erro provável e grave.",
-  "Olhar só para um dos números engana. Uma chance baixa de um estrago enorme continua perigosa. Já uma chance alta de um estrago pequeno pode ser aceita e corrigida depois."
+  "Um risco tem dois números: a chance de algo dar errado e o tamanho do estrago se der. Olhar só a chance fez o time do começo tratar a troca como rotina.",
+  "Antes de medir é preciso enxergar os motivos, e imaginar o fracasso ajuda a achá-los. Depois cada um recebe chance e estrago, o que mostra onde gastar cuidado.",
+  "O cuidado age num dos dois números. Testar antes e corrigir o que aparece baixa a chance. Começar com poucos clientes e manter o envio antigo baixa o estrago. Monitorar não muda a chance, mas encurta o tempo em que o dano cresce. Começar pequeno também tem limite. Se 1 em cada 100 envios falha, cada um por conta própria, 50 envios saem todos bem em cerca de 60% das vezes.",
+  "O que sobra é aceito por alguém com nome. Um agente pode levantar riscos, mas quem responde pela cobrança é quem decide quanto é aceitável."
  ],
- "exemplo": "Um time vai mudar o envio de e-mails. A chance de falhar é baixa, mas, se falhar, os e-mails de cobrança somem para todos os clientes. O time faz a mudança primeiro para um grupo pequeno e só então amplia.",
+ "exemplo": {
+  "cena": "O mesmo time, antes da troca. São 1.000 clientes cobrados por e-mail, e o serviço novo nunca foi usado ali.",
+  "passos": [
+   "O time imagina que a troca falhou e lista motivos: mensagem caindo no spam, endereços não copiados e erro que o sistema não registra.",
+   "Para cada motivo, estima chance e estrago. A chance parece baixa, mas cobrança que não sai atinge o caixa da empresa.",
+   "Como o estrago é grande, o envio novo atende primeiro 50 clientes, e o antigo continua para os outros 950.",
+   "O time compara a lista de quem devia ser cobrado com as mensagens enviadas e entregues. Um endereço não copiado aparece, é corrigido, e o grupo cresce."
+  ]
+ },
  "figuras": [
   {
    "tipo": "matriz",
@@ -53,10 +64,20 @@
    ]
   }
  ],
+ "partes": {
+  "dec-prem": "é o que faz aparecer os motivos de falha antes de a troca começar",
+  "dec-impac": "é o que ordena esses motivos e separa o raro que não se pode sofrer"
+ },
  "erros": [
   "Decidir só pela chance, sem olhar o tamanho do estrago.",
-  "Confundir um erro frequente com um erro grave."
+  "Confundir um erro frequente com um erro grave.",
+  "Listar riscos e não mudar nada no plano."
  ],
+ "comecar": "Na próxima mudança, escreva o pior resultado, quem sofre e como você ficaria sabendo. Se não saberia, crie essa conferência antes de ligar a mudança.",
+ "desafio": {
+  "pergunta": "Corrigido o endereço, os 50 clientes receberam tudo. O gerente quer passar os 1.000 de uma vez e desligar o envio antigo. O que você responde?",
+  "resposta": "Amplio em etapas e deixo o antigo pronto para voltar. Nenhuma falha em 50 não descarta falha rara, e problemas de volume, como o limite de envio do serviço, só aparecem com mais gente. Entregue também não quer dizer fora do spam, então acompanho os pagamentos de cada etapa."
+ },
  "origem": {
   "tipo": "criado",
   "issues": []

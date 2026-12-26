@@ -1,0 +1,59 @@
+{
+ "id": "dec-comun",
+ "nome": "Comunicar risco a quem decide",
+ "pai": "dec",
+ "ordem": 10,
+ "lugar": "Fica dentro de Decisão e responsabilidade porque quem decide só responde pelo risco que de fato entendeu.",
+ "patente": 7,
+ "motivo": "Se o aviso sai em jargão ou como risco alto e nada mais, a escolha fica sem dono e o técnico descobre tarde.",
+ "padrao": true,
+ "frase": "Comunicar risco a quem decide é dizer, sem jargão, o que pode acontecer, com que chance, quanto custa e quais são as opções.",
+ "explicacao": [
+  "Quem decide não precisa saber o nome da falha, e sim o efeito no negócio: parar de vender, perder dados, pagar multa. Troque alto por uma medida, como 1 chance em 10 neste ano, dizendo de onde veio.",
+  "Se você não sabe a chance, diga isso e o que custaria descobrir. Certeza inventada leva a decisão errada.",
+  "Traga opções com custo, incluindo não fazer nada, e a sua recomendação. Termine pedindo uma escolha com data e registre a resposta. Aceitar o risco é legítimo quando quem aceita entendeu o que aceitou."
+ ],
+ "exemplo": "Em vez de o servidor está sem suporte, a analista diz: a loja pode ficar um dia sem vender se o invadirem, e falhas novas não recebem correção. Não sei estimar a chance de invasão. Trocar custa duas semanas. Recomendo trocar; preciso da resposta até sexta.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que a diretora recebe",
+   "colunas": [
+    [
+     "Trocar agora",
+     [
+      "duas semanas de trabalho",
+      "volta a receber correções"
+     ]
+    ],
+    [
+     "Isolar o servidor",
+     [
+      "poucos dias",
+      "reduz o alcance, a falha fica"
+     ]
+    ],
+    [
+     "Não fazer nada",
+     [
+      "sem custo hoje",
+      "um dia sem vendas é possível"
+     ]
+    ]
+   ],
+   "nota": "Prazos inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Aumentar o perigo para conseguir verba, e perder a confiança na vez seguinte.",
+  "Levar o problema sem opção nenhuma e sem dizer o que você faria."
+ ],
+ "desafio": {
+  "pergunta": "A diretora responde que as duas semanas não cabem antes das vendas de fim de ano. O que a analista faz?",
+  "resposta": "Propõe isolar o servidor agora e marcar a troca para depois, dizendo o risco que sobra. A diretora escolhe, e a resposta fica registrada com data de revisão."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

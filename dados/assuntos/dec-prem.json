@@ -1,0 +1,57 @@
+{
+ "id": "dec-prem",
+ "nome": "Pre-mortem",
+ "pai": "dec-risco",
+ "ordem": 1,
+ "lugar": "Fica dentro de Risco de uma decisão porque é um jeito de achar o que pode dar errado enquanto ainda dá para mudar o plano.",
+ "patente": 7,
+ "motivo": "Uma reunião curta antes de começar faz aparecer dúvidas que o time guardaria, quando mudar o plano ainda custa pouco.",
+ "padrao": true,
+ "frase": "Pre-mortem é imaginar, antes de começar, que o projeto já fracassou e listar os motivos desse fracasso.",
+ "explicacao": [
+  "A pergunta comum, o que pode dar errado, soa como dúvida sobre o plano de um colega. O pre-mortem, proposto pelo psicólogo Gary Klein, muda a premissa: o fracasso é dado como certo, e procurar o motivo vira a tarefa.",
+  "Cada pessoa escreve sozinha primeiro, para que a primeira opinião falada não puxe as outras. Depois se juntam as listas, escolhem os motivos mais graves e dão a cada um uma ação e um dono, ou a decisão de aceitar.",
+  "A lista não traz o que ninguém do grupo conhece, por isso chame quem vai usar e operar."
+ ],
+ "exemplo": "Uma escola vai trocar o sistema de notas. O grupo imagina: é o fim do bimestre e os boletins não saíram. Surgem a média calculada de outro jeito e professores sem acesso. O time passa a comparar médias antes da troca.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Os passos de um pre-mortem",
+   "passos": [
+    [
+     "passo",
+     "Dar o fracasso como certo",
+     "os boletins não saíram"
+    ],
+    [
+     "passo",
+     "Cada um escreve sozinho",
+     "sem ouvir os outros"
+    ],
+    [
+     "passo",
+     "Juntar e escolher",
+     "os motivos mais graves"
+    ],
+    [
+     "fim",
+     "Ação e dono",
+     "ou aceitar por escrito"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Fazer depois que o trabalho já começou e ninguém quer mudar o plano.",
+  "Sair com uma lista longa sem dono nem ação."
+ ],
+ "desafio": {
+  "pergunta": "No pre-mortem da escola, o chefe fala primeiro que o único risco é o prazo, e todos concordam. O que você muda?",
+  "resposta": "Recomeço pedindo que cada um escreva em silêncio motivos de fracasso que não sejam o prazo, já que essa ideia tomou a sala. O chefe lê os dele por último, e o prazo entra na lista como mais um."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

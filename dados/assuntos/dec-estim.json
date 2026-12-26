@@ -1,0 +1,55 @@
+{
+ "id": "dec-estim",
+ "nome": "Estimativa de prazo",
+ "pai": "dec",
+ "ordem": 9,
+ "lugar": "Fica dentro de Decisão e responsabilidade porque dar um prazo é prometer algo em que outros vão se apoiar.",
+ "patente": 6,
+ "motivo": "Um número único vira promessa, e dele saem datas e contratos que alguém terá de explicar quando o prazo estourar.",
+ "padrao": true,
+ "frase": "Estimativa de prazo é dizer quanto um trabalho deve levar, com uma faixa que mostre o que ainda não se sabe.",
+ "explicacao": [
+  "Quem estima costuma imaginar os passos dando certo e esquecer esperas e surpresas. Olhar quanto levaram trabalhos parecidos já inclui o que deu errado neles. A ideia se chama previsão por classe de referência. Vale enquanto o trabalho novo se parece com os antigos.",
+  "Entregue uma faixa com o caso provável, o pior razoável e o que o faria acontecer. Revise quando a incerteza cair.",
+  "Se pedem uma data, não encolha a estimativa. Diga o que cabe até lá e o que fica para depois, e quem pediu escolhe. A IA apressa a escrita, mas não elimina a espera por acesso nem a conferência."
+ ],
+ "exemplo": "Pedem a ligação com um novo meio de pagamento. As quatro ligações anteriores levaram 6, 8, 9 e 15 dias úteis. A resposta é: perto de 9, até 15 se a documentação do parceiro falhar. Aviso de novo no terceiro dia.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto levaram as ligações anteriores",
+   "unidade": " dias úteis",
+   "itens": [
+    [
+     "Primeira",
+     6
+    ],
+    [
+     "Segunda",
+     8
+    ],
+    [
+     "Terceira",
+     9
+    ],
+    [
+     "Quarta",
+     15
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Dar o número do melhor caso porque é o que a pessoa quer ouvir.",
+  "Estimar uma vez e não avisar quando o que se sabe muda."
+ ],
+ "desafio": {
+  "pergunta": "O chefe quer o novo pagamento em 5 dias úteis. O que você diz?",
+  "resposta": "Que nenhuma das quatro anteriores levou menos de 6. Ofereço até a data só o pagamento simples, sem estorno nem parcelas, se isso couber, e digo o que fica para depois."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

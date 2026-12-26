@@ -1,0 +1,51 @@
+{
+ "id": "dec-restr",
+ "nome": "Restrições",
+ "pai": "dec-prob",
+ "ordem": 3,
+ "lugar": "Fica dentro de Definição do problema porque o mesmo problema pede respostas diferentes conforme o que não pode mudar.",
+ "patente": 7,
+ "motivo": "Restrição esquecida derruba a solução pronta, e preferência tratada como restrição descarta a saída mais simples sem ninguém notar.",
+ "padrao": true,
+ "frase": "Restrições são os limites que a solução precisa respeitar, como prazo, dinheiro, lei e sistemas antigos, à parte daquilo que só se prefere.",
+ "explicacao": [
+  "Sobre cada limite, pergunte o que acontece se for quebrado e quem pode mudá-lo. Lei e equipamento fixo não cedem; contrato, só renegociado.",
+  "Preferência é o que a pessoa gostaria, mas trocaria por algo melhor, como uma linguagem ou um formato de tela. Ela entra na comparação com peso, sem eliminar opções.",
+  "Algumas restrições são só costume repetido. Pergunte de onde veio e peça a fonte. Um prazo sem consequência é uma preferência. Já uma obrigação legal se confirma com quem entende de lei, não com o palpite de um modelo.",
+  "Escreva no pedido ao agente quais limites são fixos."
+ ],
+ "exemplo": "Um museu vai vender ingressos pela internet. A exposição abre em data marcada e a catraca antiga só lê um tipo de código: restrições. O gerente quer um aplicativo próprio: preferência. Uma página na web atende.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os limites do museu",
+   "colunas": [
+    [
+     "Restrição",
+     [
+      "data de abertura da exposição",
+      "código que a catraca lê"
+     ]
+    ],
+    [
+     "Preferência",
+     [
+      "aplicativo próprio do museu"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever tudo numa lista só, sem dizer o que é fixo.",
+  "Descobrir a restrição do sistema antigo só na hora de ligar a solução nele."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo museu, o gerente diz que o aplicativo agora é obrigatório porque um patrocínio assinado o exige. O que muda?",
+  "resposta": "Passa a ser restrição, depois de conferido no contrato. Aí o aplicativo entra no plano, e se não couber até a abertura, leva-se a quem decide o que fazer: cortar funções ou renegociar."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
