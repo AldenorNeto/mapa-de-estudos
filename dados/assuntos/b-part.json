@@ -1,0 +1,54 @@
+{
+ "id": "b-part",
+ "nome": "Particionamento de tabela",
+ "pai": "guardar",
+ "ordem": 5,
+ "lugar": "É uma decisão de como guardar uma tabela grande, em pedaços, dentro do mesmo banco.",
+ "patente": 5,
+ "motivo": "Em tabela que cresce sem parar, define se apagar o mês velho é uma operação rápida ou uma tarefa que pesa no banco por horas.",
+ "frase": "Particionar é dividir uma tabela grande em pedaços, por exemplo um por mês, no mesmo banco, que continua consultado como uma tabela só.",
+ "explicacao": [
+  "O ganho mais claro está no descarte. Apagar milhões de linhas com DELETE é lento e deixa restos para limpar depois. Remover a partição é muito mais rápido e evita essa limpeza.",
+  "A consulta só pula pedaços se filtrar pela coluna da divisão. Sem a data no filtro, o banco olha todas as partições e nada melhora.",
+  "Há preços. No PostgreSQL, uma chave única precisa incluir a coluna da divisão. Sem uma partição padrão, gravar uma data fora das existentes dá erro, então alguém tem de criar as próximas. A documentação sugere particionar só tabelas maiores que a memória do servidor.",
+  "Sharding é outra coisa: espalha os dados por várias máquinas."
+ ],
+ "exemplo": "Um sistema guarda 12 meses de registros de acesso, um mês por partição. Em janeiro, ele remove o janeiro do ano anterior com um comando, sem apagar linha por linha.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Descartar um mês de acessos",
+   "colunas": [
+    [
+     "DELETE das linhas",
+     [
+      "visita cada linha",
+      "deixa espaço para limpar",
+      "demora com milhões"
+     ]
+    ],
+    [
+     "Remover a partição",
+     [
+      "tira o pedaço inteiro",
+      "dispensa essa limpeza",
+      "pede um bloqueio breve"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Particionar por uma coluna que as consultas quase nunca filtram.",
+  "Esquecer de criar a partição do mês seguinte e ver as gravações falharem."
+ ],
+ "desafio": {
+  "pergunta": "No sistema de acessos, a consulta mais comum passa a ser pelo usuário, sem data. A divisão por mês ainda a acelera?",
+  "resposta": "Não. Sem filtro de data, todas as partições são consultadas, e é preciso um índice por usuário. A divisão por mês continua útil para o descarte, se esse for o motivo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

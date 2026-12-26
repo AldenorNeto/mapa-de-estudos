@@ -1,0 +1,89 @@
+{
+ "id": "b-busca",
+ "nome": "Motor de busca",
+ "pai": "modelos",
+ "ordem": 5,
+ "lugar": "É um modelo de banco organizado em torno das palavras, usado ao lado do banco principal.",
+ "patente": 4,
+ "motivo": "Busca de texto é pedido comum, e o índice separado traz uma segunda cópia que pode atrasar ou divergir.",
+ "frase": "Motor de busca, como o Elasticsearch, é um banco feito para achar textos por palavras e ordenar os resultados por relevância.",
+ "explicacao": [
+  "Ele monta um índice invertido: para cada palavra, a lista dos documentos que a contêm. A consulta vai direto à lista, sem ler todos os textos.",
+  "Em geral o dado continua no banco principal, e o motor guarda uma cópia. Se a alimentação falhar, a busca mostra o que já não existe.",
+  "Há um atraso mesmo sem falha. No Elasticsearch, o documento gravado só aparece na busca depois de uma atualização do índice, em geral de cerca de 1 segundo nos índices consultados há pouco.",
+  "Antes de instalar, veja se a busca textual do seu banco já atende."
+ ],
+ "exemplo": "Uma loja tira um tênis de linha no banco. A mensagem que atualizaria o índice falha, e a busca continua oferecendo o tênis.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde o tênis chega à busca",
+   "nos": [
+    [
+     "cad",
+     "passo",
+     "Cadastro",
+     "Altera o produto."
+    ],
+    [
+     "banco",
+     "dado",
+     "Banco",
+     "Fonte oficial do produto."
+    ],
+    [
+     "indexa",
+     "passo",
+     "Indexador",
+     "Leva cada mudança ao índice."
+    ],
+    [
+     "indice",
+     "dado",
+     "Índice",
+     "Cópia usada só para buscar."
+    ]
+   ],
+   "fileiras": [
+    [
+     "cad",
+     "indice"
+    ],
+    [
+     "banco",
+     "indexa"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "cad",
+     "banco",
+     "Grava que o tênis saiu de linha."
+    ],
+    [
+     "banco",
+     "indexa",
+     "Informa a mudança."
+    ],
+    [
+     "indexa",
+     "indice",
+     "Remove o tênis, se a mensagem chegar."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar o índice como fonte oficial e não conseguir reconstruí-lo a partir do banco.",
+  "Testar a busca logo após gravar e concluir que houve defeito, sem contar o atraso."
+ ],
+ "desafio": {
+  "pergunta": "A loja não quer que o tênis fora de linha seja vendido, mesmo com o índice atrasado. Onde conferir isso?",
+  "resposta": "No banco principal, na hora de abrir o produto e de fechar o pedido. O índice serve para achar candidatos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

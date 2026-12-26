@@ -1,0 +1,100 @@
+{
+ "id": "b-grafo",
+ "nome": "Banco de grafos",
+ "pai": "nosql",
+ "ordem": 5,
+ "lugar": "É o tipo de NoSQL em que as ligações entre registros são o próprio dado consultado.",
+ "patente": 3,
+ "motivo": "Serve a poucos sistemas, como fraude e recomendação, e o relacional responde bem quando o caminho tem poucos passos.",
+ "frase": "Banco de grafos guarda nós e as relações entre eles, para consultar caminhos de ligação em ligação.",
+ "explicacao": [
+  "Um nó é uma coisa, como uma conta ou um aparelho. A relação liga dois nós, tem direção e tipo, como USOU, e pode levar dados, como a data. No Neo4j, um exemplo, consultar é percorrer relações a partir de um ponto.",
+  "O ganho aparece quando a pergunta não sabe quantos passos terá: quem está ligado a esta conta, direta ou indiretamente? Em tabelas, cada passo é mais uma junção, e o código cresce com o caminho.",
+  "Se o caminho tem um ou dois passos fixos, ou a pergunta soma todas as vendas, o relacional é mais indicado. O PostgreSQL também percorre caminhos com consulta recursiva, que precisa tratar ciclos. Tente isso antes de instalar outro banco."
+ ],
+ "exemplo": "Um banco digital investiga a conta A. Ela usou o mesmo aparelho que a conta B, e B pagou com o mesmo cartão que a conta C, já bloqueada por fraude.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Como a conta A se liga à conta bloqueada",
+   "nos": [
+    [
+     "a",
+     "pessoa",
+     "Conta A",
+     "A conta investigada."
+    ],
+    [
+     "b",
+     "pessoa",
+     "Conta B",
+     "Conta intermediária."
+    ],
+    [
+     "c",
+     "pessoa",
+     "Conta C",
+     "Bloqueada por fraude."
+    ],
+    [
+     "ap",
+     "dado",
+     "Aparelho",
+     "Celular usado por duas contas."
+    ],
+    [
+     "ca",
+     "dado",
+     "Cartão",
+     "Cartão usado por duas contas."
+    ]
+   ],
+   "fileiras": [
+    [
+     "a",
+     "b",
+     "c"
+    ],
+    [
+     "ap",
+     "ca"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "a",
+     "ap",
+     "A usou o aparelho."
+    ],
+    [
+     "b",
+     "ap",
+     "B usou o mesmo aparelho."
+    ],
+    [
+     "b",
+     "ca",
+     "B pagou com o cartão."
+    ],
+    [
+     "c",
+     "ca",
+     "C pagou com o mesmo cartão."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escolher grafo só porque os dados têm relações, o que quase todo dado tem.",
+  "Percorrer caminhos sem limite de passos e varrer boa parte do grafo."
+ ],
+ "desafio": {
+  "pergunta": "O banco digital só precisa saber se duas contas usaram o mesmo aparelho, um passo de cada lado. Vale um banco de grafos?",
+  "resposta": "Não. Uma junção da tabela de acessos com ela mesma, pelo aparelho, responde. O grafo passa a ajudar quando é preciso seguir ligações em número variável."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

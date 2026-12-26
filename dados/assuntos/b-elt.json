@@ -1,0 +1,54 @@
+{
+ "id": "b-elt",
+ "nome": "ETL e ELT",
+ "pai": "analise",
+ "ordem": 6,
+ "lugar": "São os dois jeitos de levar dados dos sistemas de origem até o repositório analítico.",
+ "patente": 4,
+ "motivo": "A ordem decide se o dado bruto fica guardado e se o dado pessoal chega ao repositório, mas o trabalho costuma ser da engenharia de dados.",
+ "frase": "ETL transforma o dado antes de carregar no destino; ELT carrega primeiro e transforma dentro dele.",
+ "explicacao": [
+  "As letras vêm de extrair, transformar e carregar. No ETL, um processo à parte limpa e junta os dados, e só o resultado entra no repositório.",
+  "No ELT, o dado entra como veio, e o próprio repositório faz a transformação, usando a capacidade dele. Se a regra mudar, dá para recalcular a partir do bruto, sem pedir de novo à origem.",
+  "Essa vantagem tem um custo: o bruto fica lá, com tudo o que trazia. Quando um dado não pode entrar, ou o destino é fraco para processar, transforme antes.",
+  "Nos dois casos, a carga precisa poder ser repetida sem duplicar linhas."
+ ],
+ "exemplo": "Uma rede de academias leva matrículas para análise. O CPF não pode chegar ao repositório, então um passo anterior o troca por um código.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde o CPF é tratado nas matrículas",
+   "colunas": [
+    [
+     "ETL",
+     [
+      "extrai da origem",
+      "troca o CPF por um código",
+      "carrega o resultado"
+     ]
+    ],
+    [
+     "ELT",
+     [
+      "extrai da origem",
+      "carrega como veio",
+      "transforma no destino"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Carregar tudo cru no destino sem decidir quem pode ler e por quanto tempo fica.",
+  "Rodar a carga outra vez após uma falha e dobrar as vendas do dia."
+ ],
+ "desafio": {
+  "pergunta": "A academia quer mudar a regra de quem conta como aluno ativo e recalcular o ano inteiro. Qual desenho facilita, e o CPF muda algo?",
+  "resposta": "ELT facilita, porque as matrículas brutas já estão no destino. Como o CPF não pode entrar, vale um meio-termo: trocar o CPF antes e deixar o resto da transformação no destino."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

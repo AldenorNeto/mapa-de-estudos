@@ -123,7 +123,9 @@
   "warehouse": "entrega ao negócio tabelas prontas, como cancelamentos por mês e região",
   "lakehouse": "evita duas cópias quando se quer arquivo barato e tabela confiável ao mesmo tempo",
   "b-mesh": "define que área é dona de cada dado publicado e responde quando ele está errado",
-  "b-feat": "serve aos modelos a mesma variável, calculada igual no treino e em produção"
+  "b-feat": "serve aos modelos a mesma variável, calculada igual no treino e em produção",
+  "b-elt": "leva pedidos e cancelamentos até o repositório, limpando antes ou depois de carregar",
+  "b-linhag": "mostra de onde veio cada número do painel e o que muda se uma coluna mudar"
  },
  "erros": [
   "Rodar o relatório pesado no banco da aplicação porque o dado já está lá.",

@@ -1,0 +1,55 @@
+{
+ "id": "b-acid",
+ "nome": "ACID",
+ "pai": "trans",
+ "ordem": 4,
+ "lugar": "São as quatro garantias que uma transação oferece, e dizem até onde dá para confiar nela.",
+ "patente": 6,
+ "motivo": "Quem aceita um código porque ele usa transação precisa saber o que ela não cobre: regra de negócio, concorrência e efeitos fora do banco.",
+ "frase": "ACID é o nome das quatro garantias de uma transação: atomicidade, consistência, isolamento e durabilidade.",
+ "explicacao": [
+  "Atomicidade: as gravações da transação valem todas ou nenhuma. Consistência: o banco recusa o que viola as regras declaradas nele, como um valor único ou um saldo não negativo.",
+  "Isolamento diz quanto uma transação enxerga e atrapalha outra, e depende do nível escolhido. O padrão do PostgreSQL, Read Committed, permite que duas leituras seguidas vejam valores diferentes.",
+  "Durabilidade: na configuração padrão, o dado confirmado sobrevive a uma queda do servidor. Cada garantia para na borda do banco. O e-mail enviado no meio da transação não volta, e um DELETE confirmado continua apagado."
+ ],
+ "exemplo": "Um site de teatro grava o pedido, marca a poltrona como vendida e envia o ingresso por e-mail. O pagamento falha e a transação é desfeita. O banco volta ao estado anterior, mas o e-mail, enviado antes da confirmação, já chegou.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Até onde vai cada garantia",
+   "colunas": [
+    [
+     "O banco garante",
+     [
+      "grava tudo ou nada",
+      "respeita as regras declaradas",
+      "isola no grau do nível escolhido",
+      "o confirmado sobrevive à queda"
+     ]
+    ],
+    [
+     "O banco não garante",
+     [
+      "desfazer e-mail ou cobrança externa",
+      "conhecer regra que ninguém declarou",
+      "impedir toda disputa no nível padrão",
+      "proteger de disco perdido ou DELETE errado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que o C garante que os dados estão certos. Ele só cobra as regras que o banco conhece.",
+  "Chamar outro serviço dentro da transação esperando que o ROLLBACK desfaça a chamada."
+ ],
+ "desafio": {
+  "pergunta": "No teatro, duas pessoas compram a mesma poltrona ao mesmo tempo, e o código usa transação. O que no banco impede a venda dupla?",
+  "resposta": "Uma regra declarada: restrição UNIQUE em sessão e poltrona na tabela de vendas. A segunda gravação é recusada. Só envolver em transação, no nível padrão, não basta se o código consulta antes de inserir."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

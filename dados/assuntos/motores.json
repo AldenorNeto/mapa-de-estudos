@@ -76,7 +76,8 @@
  ],
  "partes": {
   "lsm": "recebe as exibições que chegam sem parar, gravando em lotes ordenados",
-  "colunar": "guarda a cópia de análise, para o painel ler só país e segundos assistidos"
+  "colunar": "guarda a cópia de análise, para o painel ler só país e segundos assistidos",
+  "b-wal": "anota cada gravação antes de mexer nas tabelas, para nada confirmado se perder numa queda"
  },
  "erros": [
   "Escolher o motor sem medir se o sistema mais grava, mais altera ou mais analisa.",

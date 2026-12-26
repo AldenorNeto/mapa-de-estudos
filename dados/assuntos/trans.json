@@ -55,7 +55,8 @@
  "partes": {
   "anom": "Os problemas observáveis quando o isolamento falha, de leitura e de escrita.",
   "isol": "A política que diz quais desses problemas o banco se compromete a evitar.",
-  "mec": "A técnica que faz a política valer, como locking ou MVCC."
+  "mec": "A técnica que faz a política valer, como locking ou MVCC.",
+  "b-acid": "As quatro garantias que a transação dá, e onde cada uma para."
  },
  "erros": [
   "Achar que uma transação protege de tudo. Ela garante o grupo inteiro, mas não impede decisão errada com dados certos.",

@@ -61,7 +61,9 @@
  "partes": {
   "b-mongo": "o banco de documentos que poderia guardar a ficha de treino inteira de cada aluno",
   "b-dynamo": "o serviço da AWS em que o app buscaria dados por chave sem cuidar de servidor",
-  "b-cosmos": "o serviço da Azure para quando os alunos estão em várias regiões e o app escolhe quanto a leitura pode atrasar"
+  "b-cosmos": "o serviço da Azure para quando os alunos estão em várias regiões e o app escolhe quanto a leitura pode atrasar",
+  "b-kv": "o banco em que o app guardaria a sessão de login e a buscaria pelo código",
+  "b-grafo": "o banco para seguir as ligações de quem segue quem, passo a passo"
  },
  "erros": [
   "Trocar de banco antes de medir onde está o gargalo.",

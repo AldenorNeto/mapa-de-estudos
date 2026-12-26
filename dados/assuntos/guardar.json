@@ -122,7 +122,8 @@
   "modelos": "escolhe a forma lógica do cadastro e dos exames, pela maneira como são consultados",
   "motores": "define como esses registros são gravados, o que pesa quando há muita escrita ou análise",
   "b-blob": "tira os PDFs de dentro do banco e deixa lá só o endereço de cada um",
-  "b-tier": "move os laudos pouco abertos para discos mais baratos, aceitando mais espera"
+  "b-tier": "move os laudos pouco abertos para discos mais baratos, aceitando mais espera",
+  "b-part": "divide uma tabela que só cresce em pedaços por data, para descartar os antigos de uma vez"
  },
  "erros": [
   "Guardar arquivos grandes no banco sem contar o peso deles no backup e nas leituras.",

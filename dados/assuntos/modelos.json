@@ -64,7 +64,9 @@
  "partes": {
   "relac": "onde ficam os pedidos e pagamentos, que precisam mudar juntos e aceitam perguntas novas",
   "nosql": "a alternativa quando o formato da consulta é conhecido e o esquema varia, como nas fichas",
-  "b-serie": "o especialista para as visitas por minuto, quando o volume de medições pesa no banco comum"
+  "b-serie": "o especialista para as visitas por minuto, quando o volume de medições pesa no banco comum",
+  "b-norm": "como dividir as tabelas dos pedidos para cada fato ficar gravado em um só lugar",
+  "b-busca": "a cópia feita para achar as fichas por palavras, que pode atrasar em relação ao banco"
  },
  "erros": [
   "Escolher o banco pela fama ou só pelo volume, sem listar como o dado será lido e escrito.",

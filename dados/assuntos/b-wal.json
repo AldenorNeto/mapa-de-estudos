@@ -1,0 +1,58 @@
+{
+ "id": "b-wal",
+ "nome": "Write-ahead log",
+ "pai": "motores",
+ "ordem": 3,
+ "lugar": "É a peça do motor que protege o que foi confirmado antes de as tabelas serem atualizadas no disco.",
+ "patente": 5,
+ "motivo": "Explica por que um dado confirmado sobrevive à queda e o que se perde quando alguém relaxa essa gravação para ganhar velocidade.",
+ "frase": "Write-ahead log, ou WAL, é o registro em que o banco anota cada mudança antes de alterar os arquivos das tabelas.",
+ "explicacao": [
+  "Atualizar tabelas e índices espalha escritas pelo disco. O banco muda primeiro as páginas na memória e anota a mudança num arquivo que só cresce no fim. No COMMIT, basta garantir esse registro no disco.",
+  "Se o servidor cai, as páginas em memória somem. Ao voltar, o banco lê o registro e refaz o que ainda não tinha chegado às tabelas. O que não foi confirmado não vale.",
+  "O mesmo registro alimenta réplicas e a recuperação até um horário escolhido.",
+  "No PostgreSQL, desligar synchronous_commit responde antes de o registro chegar ao disco, e uma queda perde as últimas transações sem corromper o banco. Desligar fsync é outra coisa: pode corromper tudo."
+ ],
+ "exemplo": "Uma farmácia confirma a venda às 10h, e a energia cai antes de a tabela de estoque ser gravada. Na volta, o banco relê o registro e baixa o estoque.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A venda que sobrevive à queda",
+   "passos": [
+    [
+     "passo",
+     "Muda na memória",
+     "estoque alterado, só em memória"
+    ],
+    [
+     "dado",
+     "Anota no WAL",
+     "gravado em disco no COMMIT"
+    ],
+    [
+     "passo",
+     "Cai a energia",
+     "a tabela ainda está antiga"
+    ],
+    [
+     "fim",
+     "Refaz pelo WAL",
+     "a venda aparece na tabela"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Apagar arquivos do WAL à mão para liberar disco.",
+  "Desligar fsync para acelerar um banco cujos dados não podem ser refeitos."
+ ],
+ "desafio": {
+  "pergunta": "A farmácia desliga synchronous_commit para as vendas ficarem rápidas. A energia cai logo após o caixa mostrar venda confirmada. O que pode acontecer?",
+  "resposta": "A venda pode sumir, porque o registro talvez não tivesse chegado ao disco. O banco continua íntegro. Para venda, mantenha ligado; relaxar só cabe em dado que se pode perder ou refazer."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

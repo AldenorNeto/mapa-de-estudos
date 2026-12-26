@@ -1,0 +1,103 @@
+{
+ "id": "b-linhag",
+ "nome": "Linhagem de dados",
+ "pai": "analise",
+ "ordem": 7,
+ "lugar": "É o mapa que acompanha os dados analíticos, da origem até cada relatório.",
+ "patente": 5,
+ "motivo": "Antes de aceitar uma mudança de coluna ou de cálculo, inclusive feita por IA, ela mostra quais números dos outros vão mudar.",
+ "frase": "Linhagem de dados é o registro de onde cada dado veio, por quais transformações passou e quem o usa.",
+ "explicacao": [
+  "Ela se lê nos dois sentidos. Para trás, explica um número estranho: de qual tabela saiu e que passo o calculou. Para a frente, mostra o que quebra se algo mudar.",
+  "O segundo sentido evita o pior caso: a coluna muda, nada dá erro e um relatório passa a somar outra coisa.",
+  "Desenho feito à mão envelhece. O melhor é coletar a linhagem das próprias execuções e consultas; o OpenLineage é um padrão aberto para registrar quais dados cada tarefa leu e gravou.",
+  "O detalhe importa. Saber que um painel usa uma tabela é pouco para decidir; saber quais colunas ele usa diz se a mudança o afeta. Planilhas e exportações costumam ficar fora do mapa."
+ ],
+ "exemplo": "Uma empresa calcula a receita diária com pedidos e estornos. Esse resultado alimenta um painel e o cálculo das comissões dos vendedores.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "De onde vem e para onde vai a receita diária",
+   "nos": [
+    [
+     "ped",
+     "dado",
+     "Pedidos",
+     "Vendas registradas."
+    ],
+    [
+     "est",
+     "dado",
+     "Estornos",
+     "Devoluções de dinheiro."
+    ],
+    [
+     "rec",
+     "passo",
+     "Receita diária",
+     "Soma as vendas e desconta os estornos."
+    ],
+    [
+     "pai",
+     "fim",
+     "Painel",
+     "Mostra a receita."
+    ],
+    [
+     "com",
+     "fim",
+     "Comissões",
+     "Calcula o pagamento dos vendedores."
+    ]
+   ],
+   "fileiras": [
+    [
+     "ped",
+     "est"
+    ],
+    [
+     "rec"
+    ],
+    [
+     "pai",
+     "com"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "ped",
+     "rec",
+     "Valor de cada venda."
+    ],
+    [
+     "est",
+     "rec",
+     "Valor devolvido."
+    ],
+    [
+     "rec",
+     "pai",
+     "Total de cada dia."
+    ],
+    [
+     "rec",
+     "com",
+     "Base da comissão."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Confiar em um diagrama desenhado uma vez e nunca conferido com o que roda.",
+  "Olhar só o primeiro consumidor e esquecer o que depende dele depois."
+ ],
+ "desafio": {
+  "pergunta": "A coluna de valor em pedidos passa a incluir o frete, sem mudar de nome. O que a linhagem mostra, e o que ela não faz?",
+  "resposta": "Mostra que receita diária, painel e comissões dependem da coluna, então os donos precisam ser avisados. Ela não percebe sozinha que o significado mudou, porque nome e tipo continuam iguais."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

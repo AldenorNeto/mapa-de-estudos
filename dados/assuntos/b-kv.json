@@ -1,0 +1,59 @@
+{
+ "id": "b-kv",
+ "nome": "Chave-valor",
+ "pai": "nosql",
+ "ordem": 4,
+ "lugar": "É o tipo mais simples de NoSQL: guarda um valor e o devolve pela chave.",
+ "patente": 5,
+ "motivo": "Sessão, contador e cache costumam parar em um Redis, e sem configurar persistência e memória eles somem ou recusam gravação.",
+ "frase": "Banco chave-valor guarda cada valor sob um nome, a chave, e o busca direto por ele; o Redis é um exemplo muito usado.",
+ "explicacao": [
+  "No Redis, a busca é rápida porque é em memória e direta pela chave. Em troca, listar as sessões de um usuário exige uma chave criada para isso.",
+  "O Redis também guarda listas, conjuntos e hashes, que são campos dentro de uma chave. Cada chave pode ter um prazo, o TTL, e some quando ele vence.",
+  "Memória se perde na queda. Por padrão o Redis grava fotos em disco de tempos em tempos, e pode perder os últimos minutos. Com o registro de operações ligado, gravado a cada segundo, perde cerca de um segundo.",
+  "Quando a memória enche, a política configurada decide: recusar gravações novas ou descartar chaves, mesmo antes do prazo."
+ ],
+ "exemplo": "Um app guarda no Redis a sessão com prazo de 30 minutos. O servidor reinicia sem nada gravado em disco, e todos os usuários precisam entrar de novo.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que sobra do Redis depois de uma queda",
+   "colunas": [
+    [
+     "Sem persistência",
+     [
+      "nada volta",
+      "serve para cache descartável"
+     ]
+    ],
+    [
+     "Fotos periódicas",
+     [
+      "volta a última foto",
+      "pode perder minutos"
+     ]
+    ],
+    [
+     "Registro a cada segundo",
+     [
+      "refaz as operações",
+      "perde cerca de um segundo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar no mesmo Redis o cache descartável e um dado sem outra cópia.",
+  "Criar chaves sem prazo e só descobrir quando a memória enche."
+ ],
+ "desafio": {
+  "pergunta": "No app, o Redis passa a guardar também os pontos ganhos pelos usuários, sem cópia em outro lugar. A configuração sem persistência ainda serve?",
+  "resposta": "Não. Ponto perdido não se recupera. Grave os pontos no banco principal ou, no mínimo, ligue a persistência e impeça o descarte."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

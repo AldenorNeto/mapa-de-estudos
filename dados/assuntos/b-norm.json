@@ -1,0 +1,54 @@
+{
+ "id": "b-norm",
+ "nome": "Normalização de tabelas",
+ "pai": "modelos",
+ "ordem": 4,
+ "lugar": "É a regra de desenho das tabelas no modelo relacional, por isso fica em modelos de banco.",
+ "patente": 6,
+ "motivo": "Tabela que repete o mesmo fato produz valores divergentes sem erro na tela, e corrigir o desenho depois exige migrar os dados.",
+ "frase": "Normalizar é desenhar as tabelas para que cada fato fique gravado em um só lugar.",
+ "explicacao": [
+  "Quando o telefone do cliente aparece em cada pedido, trocar o número obriga a mudar muitas linhas. Esquecer uma deixa dois telefones.",
+  "A solução é uma tabela por coisa, ligada por chave. O teste prático é perguntar de quem é cada coluna. O telefone é do cliente, não do pedido.",
+  "Valor que parece repetido pode ser outro fato. O preço cobrado no pedido não é o preço atual do produto, e deve ficar no pedido.",
+  "Desnormalizar é copiar de propósito para ler mais rápido. Vale quando a junção foi medida como lenta, a leitura é muito mais frequente que a mudança e alguém responde por atualizar a cópia."
+ ],
+ "exemplo": "Uma pizzaria grava nome, telefone e endereço em cada pedido. Ana muda de telefone, a atendente corrige o último pedido, e o motoboy liga para o número antigo que estava em outro.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Onde fica o telefone de Ana",
+   "colunas": [
+    [
+     "Repetido no pedido",
+     [
+      "um telefone por pedido",
+      "trocar exige mudar várias linhas",
+      "esquecer uma gera divergência"
+     ]
+    ],
+    [
+     "Só em clientes",
+     [
+      "um telefone por cliente",
+      "trocar muda uma linha",
+      "o pedido aponta para o cliente"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Normalizar o preço cobrado e deixar o pedido antigo mudar quando o produto encarece.",
+  "Copiar colunas para acelerar sem medir e sem definir quem atualiza a cópia."
+ ],
+ "desafio": {
+  "pergunta": "A pizzaria quer mostrar no pedido o endereço onde a pizza foi entregue, mesmo que Ana se mude depois. O endereço deve ficar só em clientes?",
+  "resposta": "Não. O endereço de entrega daquele pedido é um fato do pedido e deve ser gravado nele. O endereço atual continua na tabela de clientes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
