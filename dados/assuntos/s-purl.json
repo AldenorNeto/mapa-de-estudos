@@ -23,5 +23,9 @@
    2
   ],
   "completado": true
+ },
+ "desafio": {
+  "pergunta": "Dois arquivos têm o mesmo PURL, mas vieram de servidores diferentes. O time quer instalar qualquer um sem conferir mais nada. Pode?",
+  "resposta": "Não. O PURL diz tipo, grupo, nome e versão, e não o conteúdo dos bytes. Um dos arquivos pode ter sido trocado e receber o mesmo identificador. Compare o hash de cada um com o publicado por uma fonte confiável."
  }
 }

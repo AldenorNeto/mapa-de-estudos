@@ -8,32 +8,75 @@
  "motivo": "Decide o que o usuário recebe quando a checagem reprova, não só se ela reprova.",
  "frase": "O que o sistema faz quando uma checagem reprova: bloquear, corrigir, pedir outra resposta ou passar para uma pessoa.",
  "explicacao": [
-  "Reprovar uma checagem não basta. Alguém precisa decidir o que acontece depois. Cada validador tem uma ação configurada, chamada OnFail, que diz qual caminho seguir quando a regra falha.",
-  "As ações mais comuns são quatro. Bloquear recusa a mensagem e avisa quem enviou. Corrigir tenta ajustar o texto, por exemplo tirando um CPF. Pedir de novo chama o modelo outra vez, com a instrução de corrigir. Passar para humano coloca o caso numa fila de revisão.",
-  "A escolha depende do risco. Um palavrão pode ser cortado, mas um comando de exclusão no banco deve ser bloqueado. Pedir de novo custa outra chamada e pode repetir o erro, por isso convém limitar as tentativas."
+  "Cada validador tem uma ação de falha, OnFail.",
+  "Bloquear recusa e avisa. Corrigir ajusta o texto, como tirar um CPF. Pedir de novo chama o modelo com instrução de correção. Passar para humano cria uma fila de revisão.",
+  "A escolha depende do risco: exclusão no banco se bloqueia. Pedir de novo custa e pode repetir o erro, então limite as tentativas."
  ],
- "exemplo": "Um assistente de loja gera uma resposta que cita o nome de um concorrente. O validador reprova, e a ação é pedir de novo, com a instrução de não citar outras marcas. Na segunda tentativa a resposta passa. Se falhar de novo, o caso passa para um atendente.",
+ "exemplo": "A resposta do assistente da loja cita um concorrente. O sistema pede de novo, sem outras marcas. Se falhar outra vez, vai a um atendente.",
  "padrao": true,
  "figuras": [
   {
    "tipo": "grafo",
    "titulo": "O caminho de uma resposta reprovada",
    "nos": [
-    ["modelo", "passo", "Modelo", "Gera a resposta da loja."],
-    ["valida", "decisao", "Validador", "Procura o nome de um concorrente."],
-    ["cliente", "fim", "Cliente", "Recebe a resposta que passou."],
-    ["atendente", "pessoa", "Atendente", "Olha o caso que falhou de novo."]
+    [
+     "modelo",
+     "passo",
+     "Modelo",
+     "Gera a resposta da loja."
+    ],
+    [
+     "valida",
+     "decisao",
+     "Validador",
+     "Procura o nome de um concorrente."
+    ],
+    [
+     "cliente",
+     "fim",
+     "Cliente",
+     "Recebe a resposta que passou."
+    ],
+    [
+     "atendente",
+     "pessoa",
+     "Atendente",
+     "Olha o caso que falhou de novo."
+    ]
    ],
    "fileiras": [
-    ["modelo"],
-    ["valida"],
-    ["cliente", "atendente"]
+    [
+     "modelo"
+    ],
+    [
+     "valida"
+    ],
+    [
+     "cliente",
+     "atendente"
+    ]
    ],
    "ligacoes": [
-    ["modelo", "valida", "Entrega a resposta."],
-    ["valida", "modelo", "Reprova: pede de novo, com a instrução."],
-    ["valida", "cliente", "Passa: segue para o cliente."],
-    ["valida", "atendente", "Falha de novo: vai para uma pessoa."]
+    [
+     "modelo",
+     "valida",
+     "Entrega a resposta."
+    ],
+    [
+     "valida",
+     "modelo",
+     "Reprova: pede de novo, com a instrução."
+    ],
+    [
+     "valida",
+     "cliente",
+     "Passa: segue para o cliente."
+    ],
+    [
+     "valida",
+     "atendente",
+     "Falha de novo: vai para uma pessoa."
+    ]
    ],
    "nota": "Na história, a segunda tentativa passa. O número de tentativas deve ser limitado."
   }
@@ -46,7 +89,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Usar a mesma ação para todo validador, quando o risco de cada um é diferente.",
-  "Deixar pedir de novo sem limite, o que pode gastar chamadas em loop."
- ]
+  "Usar a mesma ação para riscos diferentes.",
+  "Pedir de novo sem limite e gastar chamadas em loop."
+ ],
+ "desafio": {
+  "pergunta": "A resposta diz: nosso fone custa menos que o da MarcaX. Para poupar uma chamada, o time troca pedir de novo por corrigir, apagando o nome. Vale?",
+  "resposta": "Não vale. Sem o nome, sobra uma frase quebrada ou uma comparação sem sentido. Corrigir serve quando tirar o trecho mantém o resto correto, como um CPF. Aqui peça de novo, com limite, e depois passe a um atendente."
+ }
 }

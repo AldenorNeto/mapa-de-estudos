@@ -8,11 +8,11 @@
  "motivo": "Uma comparação de segredo que para no primeiro caractere errado é o caso típico, e esse vazamento aparece mesmo com criptografia forte.",
  "frase": "Ataque de canal lateral extrai segredos observando o que o sistema vaza sem querer, como o tempo de resposta, o consumo de energia ou sinais eletromagnéticos.",
  "explicacao": [
-  "O algoritmo pode estar matematicamente certo e mesmo assim vazar informação. Uma comparação que para no primeiro caractere errado demora um pouco mais quando os primeiros caracteres estão certos. Medindo esse tempo, o atacante descobre o segredo aos poucos.",
-  "O mesmo vale para o consumo de energia, emissões eletromagnéticas e sons de um chip. Quem tem acesso físico ao aparelho, ou compartilha o servidor, pode medir esses sinais. A falha está na implementação, não na fórmula.",
-  "A defesa é o código de tempo constante: a comparação leva o mesmo tempo, esteja certa ou errada. Bibliotecas auditadas ajudam. Isso reduz o risco, mas não prova que o código está livre de vazamentos."
+  "O algoritmo pode estar certo e a implementação vazar. Uma comparação que para no primeiro caractere errado demora mais quando o começo está certo.",
+  "Consumo de energia, emissões e sons de um chip também vazam, a quem tem acesso físico ou divide o mesmo servidor.",
+  "A defesa é comparar em tempo constante, de preferência com bibliotecas auditadas. Reduz o risco, sem provar que nada vaza."
  ],
- "exemplo": "Um serviço compara a chave de acesso recebida com a guardada e para no primeiro caractere diferente. Uma chave com três caracteres certos demora um pouco mais que uma com zero. Com milhares de medições, o atacante descobre um caractere de cada vez.",
+ "exemplo": "Um serviço compara a chave recebida com a guardada e para na primeira diferença. Com milhares de medições, o atacante descobre um caractere por vez.",
  "padrao": true,
  "figuras": [
   {
@@ -49,7 +49,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que canal lateral é só para hardware. Um if que depende do segredo já vaza tempo em software comum.",
-  "Confiar que o vazamento some porque a rede é rápida. O ruído atrapalha, mas medições repetidas ainda revelam o padrão."
- ]
+  "Achar que só vale para hardware. Um if que depende do segredo já vaza tempo.",
+  "Confiar no ruído da rede. Medições repetidas ainda revelam o padrão."
+ ],
+ "desafio": {
+  "pergunta": "O time passa a comparar em tempo constante, mas antes recusa na hora chaves de tamanho errado. O que ainda vaza, e quando isso importa?",
+  "resposta": "Vaza o tamanho da chave. Se todas as chaves têm um tamanho público e fixo, isso não ajuda o atacante. Se o tamanho é segredo, compare resumos (hashes) de tamanho fixo das duas chaves, em tempo constante."
+ }
 }

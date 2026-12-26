@@ -8,11 +8,11 @@
  "motivo": "Mostra por que a atenção comum fica cara com texto longo e o que cada variação troca por custo. Ajuda a lembrar que ganho de velocidade quase sempre tem alguma perda.",
  "frase": "Atenção eficiente são variações da atenção comum que reduzem o custo em textos longos, comparando menos pares ou aproximando a conta.",
  "explicacao": [
-  "A atenção comum compara cada token com todos os outros. Com n tokens, são n vezes n comparações. Dobrar o texto quadruplica a conta, e a memória das matrizes cresce do mesmo jeito. Por isso textos muito longos ficam caros.",
-  "Uma saída é a janela deslizante: cada token olha só para os vizinhos próximos, por exemplo uma janela de 512 tokens. A conta passa a crescer de forma linear com o tamanho do texto. Em troca, a ligação direta entre trechos distantes some e precisa passar por camadas intermediárias.",
-  "Outra saída é a atenção linearizada, que reescreve a conta para não montar a matriz completa. Ela aproxima a atenção com custo quase linear, mas aproxima, então pode perder precisão. Há ainda técnicas que resumem trechos antigos em memórias. Cada uma troca custo por algum tipo de perda."
+  "A atenção comum compara cada token com todos: n vezes n. Dobrar o texto quadruplica a conta, e a memória cresce junto.",
+  "Na janela deslizante, cada token olha só os vizinhos. A conta cresce de forma linear, mas trechos distantes só se ligam através das camadas.",
+  "A atenção linearizada aproxima a conta sem montar a matriz completa. Outras técnicas resumem trechos antigos. Todas trocam custo por alguma perda."
  ],
- "exemplo": "Um texto de 100 mil tokens tem 10 bilhões de pares na atenção comum, ou seja, 100 mil ao quadrado. Com uma janela de 512 tokens, cada token compara com 512 vizinhos: são 51,2 milhões de pares. Contas simples.",
+ "exemplo": "Num texto de 100 mil tokens, são 10 bilhões de pares. Com janela de 512 vizinhos, são 51,2 milhões.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que janela deslizante enxerga o texto inteiro de uma vez. Trechos distantes só se ligam por camadas.",
-  "Achar que a versão linear é igual à atenção comum. Ela aproxima a conta e pode perder precisão."
+  "Achar que a janela vê o texto inteiro de uma vez.",
+  "Achar que a versão linear é idêntica à comum."
  ],
  "figuras": [
   {
@@ -43,5 +43,9 @@
    ],
    "nota": "100.000 x 100.000 = 10.000 milhões. 100.000 x 512 = 51,2 milhões."
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "A resposta depende de ligar a primeira e a última frase dos 100 mil tokens. A janela é de 512 e há 12 camadas. Basta?",
+  "resposta": "Não. Mesmo avançando 512 tokens por camada, 12 camadas cobrem 6.144, muito menos que 100 mil. Selecione antes os trechos relevantes ou use um modelo que ligue pontos distantes."
+ }
 }

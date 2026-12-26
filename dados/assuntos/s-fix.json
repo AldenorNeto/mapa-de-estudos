@@ -8,11 +8,11 @@
  "motivo": "Diz o que o servidor deve fazer no momento do login para a sessão conhecida pelo atacante deixar de valer.",
  "frase": "Fixação de sessão é quando a vítima entra numa sessão que o atacante já conhece e, depois do login, o atacante usa essa mesma sessão.",
  "explicacao": [
-  "A sessão é o identificador que o servidor usa para lembrar que um navegador está logado. Se esse identificador já existia antes do login e continua igual depois, quem o conhecia antes passa a ter acesso à conta autenticada. No caso clássico, o próprio atacante obtém um identificador e faz a vítima usá-lo, por exemplo por um link.",
-  "A defesa é trocar o identificador logo após o login e invalidar o antigo. O servidor também não deve aceitar identificador vindo de endereço na URL, e os cookies devem ter as flags de segurança. Assim, o valor que o atacante conhecia antes deixa de servir.",
-  "Isso cobre um caminho específico de tomada de conta. Não impede phishing nem senha fraca, que são outros caminhos para o mesmo resultado."
+  "A sessão é o identificador que mostra que o navegador está logado. Se ele existia antes do login e não muda, quem o conhecia entra na conta. O atacante pode até enviá-lo à vítima por um link.",
+  "A defesa é criar outro identificador no login, invalidar o antigo, não aceitar identificador vindo da URL e marcar o cookie com as flags de segurança.",
+  "Isso não impede phishing nem senha fraca."
  ],
- "exemplo": "Um portal bancário entrega à pessoa o identificador ABC123 quando ela abre a página, antes do login. Depois de digitar a senha, o servidor continua usando ABC123. Se esse valor vazou antes, quem o conhece passa a ver a conta. Com a troca após o login, o ABC123 antigo deixa de valer.",
+ "exemplo": "Um banco entrega o identificador ABC123 antes do login e continua com ele depois. Se o valor vazou, quem o conhece vê a conta. Trocando, o ABC123 deixa de valer.",
  "padrao": true,
  "figuras": [
   {
@@ -74,5 +74,13 @@
    2
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Trocar o identificador, mas deixar o antigo válido no servidor.",
+  "Achar que um identificador longo basta. O atacante já o conhece."
+ ],
+ "desafio": {
+  "pergunta": "O portal passou a trocar o identificador no login. Um script na página rouba o identificador novo, depois do login. A troca resolve?",
+  "resposta": "Não. Aqui roubaram a sessão já autenticada, outro ataque. É preciso barrar o script, usar cookie HttpOnly para ele não o ler e encurtar a validade."
  }
 }

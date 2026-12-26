@@ -8,11 +8,11 @@
  "motivo": "Separa um problema de tela, o site ser enquadrado por outro, de um problema de código no botão. A defesa principal vem do cabeçalho do próprio site.",
  "frase": "Clickjacking é um ataque em que um site legítimo fica invisível por cima de uma página falsa, e o clique do usuário cai num botão que ele não viu.",
  "explicacao": [
-  "O atacante cria uma página que carrega o site legítimo dentro de um iframe transparente, posicionado sobre um botão falso. A vítima acha que clica na página do atacante, mas o clique cai na ação do site real, como confirmar uma transferência ou ativar uma opção.",
-  "A defesa principal está no próprio site: dizer ao navegador que a página não pode ser exibida dentro de outra. Para isso existem o cabeçalho X-Frame-Options e a diretiva frame-ancestors, da política de conteúdo, que é a mais moderna. Com frame-ancestors 'none' o site não aparece em nenhum iframe.",
-  "Confirmação extra, como senha ou código, também reduz o dano, porque um clique sozinho não basta. Esses recursos nem sempre funcionam em navegadores antigos, por isso a combinação vale mais que um só."
+  "O atacante carrega o site legítimo num iframe transparente sobre um botão falso. A vítima clica achando que é a página dele, e a ação real acontece.",
+  "O site se defende proibindo ser enquadrado: cabeçalho X-Frame-Options ou a diretiva frame-ancestors, mais moderna.",
+  "Pedir senha ou código reduz o dano, porque um clique não basta."
  ],
- "exemplo": "Um site de banco tem o botão Confirmar transferência de 500 reais. Um site falso exibe o banco num iframe transparente, com o botão exatamente por cima de um prêmio falso. A vítima clica no prêmio e confirma a transferência sem perceber.",
+ "exemplo": "Um site falso põe o botão Confirmar transferência de 500 reais, do banco, sobre um prêmio. A vítima clica no prêmio e transfere.",
  "padrao": true,
  "figuras": [
   {
@@ -36,5 +36,13 @@
    2
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que HTTPS impede. O iframe carrega o site verdadeiro.",
+  "Pôr frame-ancestors numa tag meta. O navegador ignora; vai no cabeçalho."
+ ],
+ "desafio": {
+  "pergunta": "O banco não envia o cabeçalho e acrescenta um segundo botão, Tem certeza?, antes de transferir. Isso resolve?",
+  "resposta": "Não. O site falso pode pedir dois cliques, como em prêmio e depois resgatar, cada um sobre um botão do banco. O banco deve enviar frame-ancestors no cabeçalho. Pedir senha ou código ajuda como segunda camada."
  }
 }

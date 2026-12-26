@@ -8,8 +8,8 @@
  "motivo": "Explica a ideia de adaptar o passo por parâmetro, que aparece em vários otimizadores da mesma família.",
  "frase": "RMSProp e AdaGrad são otimizadores que dão a cada peso um tamanho de passo próprio, conforme o histórico dos seus gradientes.",
  "explicacao": [
-  "No gradiente descendente comum, todos os pesos andam com o mesmo tamanho de passo. Se um peso recebe gradientes grandes e outro quase nada, o primeiro pode oscilar enquanto o segundo quase não se move. Esses dois métodos tratam isso medindo a magnitude dos gradientes passados de cada peso e dividindo o passo por ela.",
-  "A diferença está na memória. AdaGrad soma os quadrados de todos os gradientes desde o início. Com o tempo essa soma cresce e o passo encolhe, às vezes demais. RMSProp usa uma média móvel, que esquece o passado antigo, então o passo não encolhe para sempre."
+  "No gradiente descendente comum, todos os pesos têm o mesmo passo: um oscila e outro quase não anda. Esses métodos dividem o passo de cada peso pela magnitude dos seus gradientes passados.",
+  "AdaGrad soma todos os quadrados desde o início, e o passo só encolhe. RMSProp usa média móvel, que esquece o passado."
  ],
  "exemplo": "Dois pesos. O peso A recebe gradiente perto de 10 a cada passo. O peso B recebe perto de 0,01. Com passo fixo de 0,1, o peso A anda 1 e o peso B anda 0,001. Com RMSProp, os dois passos ficam perto de 0,1. Números inventados para ilustrar.",
  "padrao": true,
@@ -43,7 +43,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que AdaGrad e RMSProp são a mesma coisa. A diferença está em como a memória dos gradientes é guardada.",
-  "Esperar que o passo adaptado dispense escolher a taxa de aprendizado inicial."
- ]
+  "Achar que os dois são iguais. Muda a memória dos gradientes.",
+  "Esperar que dispensem escolher a taxa inicial."
+ ],
+ "desafio": {
+  "pergunta": "Após 100 passos com gradiente 10, o peso A passa a receber 1 por muito tempo. Qual método ainda o move bem, e com que passo?",
+  "resposta": "RMSProp: a média tende a 1, e o passo volta a perto de 0,1. AdaGrad guarda a soma de 10.000, que só cresce, e anda no máximo cerca de 0,001, cada vez menos."
+ }
 }

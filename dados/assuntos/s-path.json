@@ -8,11 +8,11 @@
  "motivo": "Mostra que a checagem certa é resolver o caminho completo, e não procurar sequências proibidas. Nomes de arquivo vindos de fora são comuns em telas de download.",
  "frase": "Path traversal, ou travessia de diretório, é quando uma entrada com caminho de pasta faz o sistema ler ou gravar arquivos fora da pasta permitida.",
  "explicacao": [
-  "Muitos sistemas recebem um nome de arquivo do usuário e juntam esse nome a uma pasta base. Se o nome traz sequências que sobem de pasta, o caminho final sai da pasta base e aponta para outro lugar do disco, como um arquivo de configuração.",
-  "A defesa não é procurar uma lista de sequências proibidas, porque o mesmo caminho pode ser escrito de muitas formas. O certo é resolver o caminho completo e conferir se ele continua dentro da pasta base. Melhor ainda é usar um identificador que o servidor converte no arquivo real.",
-  "O processo também deve rodar com privilégio mínimo, para que um erro de caminho alcance pouco. Esses cuidados juntos reduzem bastante o risco, mas não garantem que nenhum caso escape."
+  "O sistema junta um nome de arquivo do usuário a uma pasta base. Sequências que sobem de pasta fazem o caminho final sair dela.",
+  "Não basta proibir sequências. Resolva o caminho completo e confira se continua na pasta base, ou use um identificador que o servidor converte.",
+  "Rodar o processo com privilégio mínimo limita o estrago."
  ],
- "exemplo": "Uma rota de download recebe o parâmetro nome=relatorio.pdf e lê a pasta de relatórios. Se o nome tentar subir para outra pasta, a checagem recusa com erro 400. Com identificador, a rota recebe id=77 e o servidor busca o arquivo 77 numa tabela interna.",
+ "exemplo": "Um download recebe nome=relatorio.pdf. Se o nome tentar sair da pasta, a rota recusa. Com id=77, o servidor busca o arquivo numa tabela.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -20,5 +20,14 @@
    2
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Apagar ../ uma única vez. Em ....// sobra um ../.",
+  "Conferir antes de decodificar. O %2e%2e%2f vira ../ depois.",
+  "Esquecer um link simbólico dentro da pasta que aponta para fora."
+ ],
+ "desafio": {
+  "pergunta": "A checagem resolve o caminho e exige que comece por /dados/relatorios. Chega nome=../relatorios-antigos/folha.pdf. Passa? O que corrigir?",
+  "resposta": "Passa: o texto começa igual, mas é outra pasta. Exija a barra depois do nome da pasta base, ou compare os caminhos parte por parte."
  }
 }

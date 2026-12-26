@@ -8,11 +8,11 @@
  "motivo": "Mostra quais alertas de dependência merecem correção agora e quais podem esperar, porque o código vulnerável não é executado. Responde só à pergunta do caminho de execução.",
  "frase": "Alcançabilidade é a pergunta de saber se o trecho vulnerável de um componente realmente é executado pelo sistema.",
  "explicacao": [
-  "Uma biblioteca pode ter uma falha conhecida e, ainda assim, o sistema nunca chamar a função afetada. Nesse caso o risco real é menor do que a lista de alertas sugere. A alcançabilidade faz essa análise: verifica se o código do sistema chega, direta ou indiretamente, ao ponto vulnerável.",
-  "A análise pode ser estática, que lê o código e as chamadas entre funções, ou dinâmica, que observa a execução. Ela nunca é total, porque configuração e entradas externas podem abrir um caminho que a leitura não viu. Um resultado de não alcançável reduz a prioridade, mas não dispensa acompanhamento.",
-  "Ela entra junto com outras informações, como o aviso da falha e a nota de gravidade. Uma falha grave e alcançável sobe para o topo da fila. Uma falha grave e sem caminho pode esperar, mas continua sendo vigiada."
+  "Uma biblioteca pode ter falha conhecida que o sistema nunca chega a executar. Alcançabilidade verifica se o código chega, direta ou indiretamente, ao ponto vulnerável.",
+  "A análise estática lê as chamadas; a dinâmica observa a execução. Nenhuma é total, porque configuração e entradas podem abrir caminhos.",
+  "O resultado entra na fila junto com a gravidade: não alcançável desce, mas segue vigiado."
  ],
- "exemplo": "Uma biblioteca de leitura de XML tem uma falha grave. O sistema a usa só para ler um arquivo de configuração fixo, e a função vulnerável nunca é chamada. A análise marca o alerta como não alcançável, ele desce na fila e o time acompanha a atualização da biblioteca.",
+ "exemplo": "Uma biblioteca de XML tem falha grave. O sistema só a usa num arquivo de configuração fixo, sem chamar a função vulnerável. O alerta desce na fila.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -20,5 +20,13 @@
    2
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Tratar não alcançável como corrigido e fechar o alerta de vez.",
+  "Olhar só as chamadas do próprio código. Outra biblioteca pode chamar a função afetada."
+ ],
+ "desafio": {
+  "pergunta": "Entra uma tela em que o cliente envia XML, lido pela mesma biblioteca. O alerta continua marcado como não alcançável?",
+  "resposta": "Não sem nova análise. O código mudou e há entrada externa. Se a tela chega à função vulnerável, vai ao topo; senão, segue baixo, com o motivo."
  }
 }

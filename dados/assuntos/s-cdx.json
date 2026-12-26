@@ -24,5 +24,9 @@
    66
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "A versão seguinte da loja passa a chamar a função vulnerável. O time pode copiar o VEX da versão anterior, que dizia não afetado?",
+  "resposta": "Não. O motivo daquele VEX era a função não ser usada, e isso deixou de ser verdade. A nova versão precisa de análise própria e deve ficar marcada como afetada até a biblioteca ser corrigida ou a chamada sair."
  }
 }

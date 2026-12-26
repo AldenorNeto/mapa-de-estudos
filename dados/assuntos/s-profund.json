@@ -12,7 +12,7 @@
   "Uma conta pode ter senha forte, confirmação em outro aparelho e limite de transferência. Num agente de IA, pode haver checagem da entrada, checagem da saída, permissão mínima nas ferramentas e registro das ações.",
   "A defesa em profundidade reduz o risco, mas aumenta a complexidade e pode atrapalhar o uso legítimo. Camadas que dependem da mesma falha não são independentes, por isso precisam ser escolhidas com cuidado."
  ],
- "exemplo": "Um golpista descobre a senha de uma conta. A confirmação no aplicativo barra a segunda etapa. Se ela também falhar, o limite noturno de R$ 1.000, valor de exemplo, reduz o prejuízo.",
+ "exemplo": "Um golpista descobre a senha de uma conta. A confirmação no aplicativo o barra na segunda etapa. Se ela também falhar, o limite noturno de R$ 1.000, valor de exemplo, reduz o prejuízo.",
  "padrao": true,
  "erros": [
   "Montar camadas que dependem da mesma coisa, como duas checagens baseadas na mesma regex.",
@@ -46,5 +46,9 @@
    70
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "O golpista rouba o celular desbloqueado, com a senha salva. O banco pode somar um PIN enviado por SMS a ele ou uma espera de um dia para destinatário novo. Qual?",
+  "resposta": "A espera. Senha e confirmação caíram juntas, porque dependiam do mesmo aparelho, e o SMS chegaria nele também. A espera não depende do celular e dá tempo de a vítima bloquear a conta."
  }
 }

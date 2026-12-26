@@ -8,11 +8,11 @@
  "motivo": "Mostra a ideia de gargalo, que obriga a rede a guardar só o essencial. Ajuda a entender por que comprimir também ensina uma representação.",
  "frase": "Autoencoder é uma rede que aprende a comprimir os dados num código pequeno e depois a reconstruí-los a partir desse código.",
  "explicacao": [
-  "O autoencoder tem duas partes. O encoder lê a entrada e a reduz a um vetor pequeno, chamado código latente. O decoder tenta refazer a entrada a partir desse código. O treino compara a entrada com a reconstrução e ajusta a rede para o erro cair. Não precisa de rótulos, porque a própria entrada serve de resposta.",
-  "O código é um gargalo: tem menos dimensões que a entrada. Por isso a rede precisa guardar só o que ajuda a reconstruir o dado. A compressão serve para reduzir dimensão e achar anomalias, porque um dado mal reconstruído destoa do padrão do treino.",
-  "O autoencoder comprime e reconstrói. Ele não gera dados novos com distribuição controlada; isso é o papel do VAE, que codifica o dado como distribuição e sorteia dela."
+  "O encoder reduz a entrada a um código pequeno, o código latente. O decoder tenta refazê-la. O treino reduz a diferença, sem rótulos.",
+  "O código é um gargalo, que obriga a guardar o que ajuda a reconstruir. Serve para reduzir dimensão e achar anomalias, porque um dado mal reconstruído destoa do treino.",
+  "Ele não gera dados novos de forma controlada; esse é o papel do VAE."
  ],
- "exemplo": "Um sensor industrial envia leituras de 20 valores cada. O autoencoder comprime cada leitura para 4 números. No treino, o erro de reconstrução fica baixo. Uma leitura nova com erro dez vezes maior é marcada como anomalia. Números inventados para o exemplo.",
+ "exemplo": "Um sensor envia leituras de 20 valores, comprimidas para 4. Uma leitura com erro de reconstrução dez vezes maior vira anomalia. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -23,7 +23,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Confundir com VAE. O autoencoder comprime e reconstrói; o VAE aprende uma distribuição para gerar exemplos novos.",
-  "Deixar o gargalo grande demais. A rede copia a entrada e não aprende a representação."
- ]
+  "Confundir com VAE, que aprende uma distribuição para gerar exemplos.",
+  "Usar gargalo grande demais: a rede copia a entrada."
+ ],
+ "desafio": {
+  "pergunta": "Sem ninguém notar, o treino incluiu muitas leituras com um certo defeito. O que acontece quando ele se repetir?",
+  "resposta": "A rede tende a aprender a reconstruí-lo: erro baixo, sem alarme. Retire essas leituras, treine de novo e confirme que o defeito conhecido passa a ter erro alto."
+ }
 }

@@ -8,11 +8,11 @@
  "motivo": "Um filtro esquecido numa consulta, sua ou da IA, já mostra dados de outro cliente. No banco, o filtro não depende de lembrar.",
  "frase": "Regra que limita quais linhas de uma tabela cada usuário enxerga, seja qual for a consulta feita.",
  "explicacao": [
-  "Uma consulta pode estar certa e mesmo assim mostrar dados de quem não devia. Isso vale para um erro de programação e para um SQL escrito por um modelo, que não sabe quem está perguntando. Por isso a regra de quem vê o quê não pode ficar só no código da tela nem no prompt.",
-  "Com acesso por linha, o próprio banco filtra as linhas pela identidade de quem consulta. Quando o banco não oferece isso, uma camada do sistema acrescenta a condição antes de executar. Assim o filtro vale mesmo que a consulta tenha esquecido dele.",
-  "Essa proteção depende de o usuário estar identificado corretamente e de toda consulta passar pelo filtro. Se uma consulta puder ir ao banco por outro caminho, a regra não se aplica."
+  "Uma consulta pode estar certa e ainda mostrar dados de quem não devia, por erro de código ou SQL escrito por um modelo.",
+  "No acesso por linha, o banco filtra pela identidade de quem consulta. Se ele não oferece isso, uma camada acrescenta o filtro.",
+  "Só funciona se o usuário estiver identificado e nenhuma consulta chegar ao banco por outro caminho."
  ],
- "exemplo": "Um gerente da unidade 3 pergunta: quanto vendemos ontem? O modelo gera SELECT sum(valor) FROM vendas. A camada de dados acrescenta WHERE unidade_id = 3, com a unidade do gerente, e a consulta não traz dados de outras unidades.",
+ "exemplo": "Um gerente da unidade 3 pergunta quanto vendemos ontem. O modelo gera SELECT sum(valor) FROM vendas, e a camada acrescenta WHERE unidade_id = 3.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Pedir no prompt que o modelo mostre só os dados da unidade do usuário. O modelo pode não obedecer.",
-  "Esquecer que a regra vale para toda consulta, inclusive as feitas por outras ferramentas."
+  "Pedir no prompt que o modelo filtre. Ele pode não obedecer.",
+  "Esquecer consultas feitas por outras ferramentas."
  ],
  "figuras": [
   {
@@ -99,5 +99,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O modelo gera WHERE unidade_id = 5 OR unidade_id = 3, e a camada cola AND unidade_id = 3 no fim. O gerente vê a unidade 5? O que mudar?",
+  "resposta": "Vê. O AND é avaliado antes do OR, e a unidade 5 fica sem filtro. Ponha a condição do modelo entre parênteses ou, melhor, deixe o próprio banco filtrar."
+ }
 }

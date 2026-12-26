@@ -8,11 +8,11 @@
  "motivo": "Dados cifrados hoje podem ser guardados e decifrados depois, então a troca de algoritmo não pode esperar o computador quântico chegar.",
  "frase": "Criptografia pós-quântica são algoritmos pensados para resistir a computadores quânticos, que quebrariam RSA e curvas elípticas com o algoritmo de Shor.",
  "explicacao": [
-  "O algoritmo de Shor, rodado em um computador quântico grande o bastante, resolve fatoração e logaritmo discreto em tempo viável. Isso atinge RSA, ECC e Diffie-Hellman. Não existe hoje um computador desses, mas dados gravados agora podem ser decifrados mais tarde.",
-  "Os novos algoritmos se apoiam em outras bases, como problemas de reticulados e a segurança de funções hash. A ideia não é usar um mecanismo quântico, e sim problemas para os quais não se conhece ataque quântico rápido. O NIST publicou padrões nesse caminho, com troca de chaves e assinaturas.",
-  "A criptografia simétrica sofre bem menos. O NIST avalia que o AES-128 deve seguir seguro por décadas, e quem quer mais folga usa AES-256. A migração é gradual, e muitos sistemas combinam o clássico com o pós-quântico."
+  "O algoritmo de Shor, num computador quântico grande o bastante, quebraria RSA, curvas elípticas e Diffie-Hellman. Esse computador ainda não existe, mas dados gravados hoje podem ser decifrados depois.",
+  "Os novos algoritmos usam outras bases, como reticulados e funções hash. O NIST publicou padrões de troca de chaves e assinaturas.",
+  "A cifra simétrica sofre bem menos: o NIST avalia que AES-128 deve durar décadas, e AES-256 dá folga. Muitos sistemas combinam clássico e pós-quântico."
  ],
- "exemplo": "Um arquivo sigiloso é cifrado hoje com AES, e a chave vai protegida com RSA-2048. Um atacante grava os dois. Se um computador quântico capaz existir daqui a 15 anos, ele abre a chave e lê o arquivo.",
+ "exemplo": "Um arquivo sigiloso é cifrado com AES, e a chave vai protegida com RSA-2048. Um atacante grava os dois. Daqui a 15 anos, com um computador quântico capaz, ele abre a chave e lê.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,8 +22,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que a migração já terminou. Ela ainda está em curso em muitos sistemas.",
-  "Confundir com computação quântica. São algoritmos clássicos, rodando em computadores comuns."
+  "Achar que a migração já terminou. Ela ainda está em curso.",
+  "Confundir com computação quântica. São algoritmos para computadores comuns."
  ],
  "figuras": [
   {
@@ -54,5 +54,9 @@
     ]
    ]
   }
- ]
+ ],
+ "desafio": {
+  "pergunta": "O time só pode trocar uma coisa este mês: o AES do arquivo por AES-256, ou o RSA que protege a chave por um algoritmo pós-quântico. Qual troca?",
+  "resposta": "O RSA. Quem gravou os dois pode, no futuro, quebrar o RSA com Shor e obter a chave do arquivo. Aí um AES maior não ajuda, porque o atacante já tem a chave. A cópia já gravada continua exposta; a troca protege o que for enviado daqui em diante."
+ }
 }

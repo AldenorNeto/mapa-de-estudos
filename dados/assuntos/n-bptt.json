@@ -8,10 +8,10 @@
  "motivo": "Explica por que sequências longas são difíceis de treinar, e por que o truncamento existe.",
  "frase": "Retropropagação no tempo é o jeito de treinar uma rede recorrente: o erro é levado de volta pelos passos da sequência.",
  "explicacao": [
-  "Uma rede recorrente lê a sequência um passo por vez e usa o mesmo conjunto de pesos em todos. Para treinar, ela é desenrolada no tempo, como uma cadeia de cópias da mesma rede. O erro do último passo volta por essa cadeia e ajusta os pesos usados em cada passo. Esse é o BPTT.",
-  "O problema é que o sinal encolhe ou explode a cada passo para trás. Depois de muitos passos, o gradiente pode quase desaparecer, e a rede não aprende a ligar um começo distante ao fim. Por isso se usa truncamento: o gradiente volta só alguns passos, por exemplo 32. Redes com portas, como LSTM e GRU, tentam proteger essa memória."
+  "A rede lê um passo por vez, com os mesmos pesos em todos. No treino, ela é desenrolada no tempo, e o erro do fim volta pela cadeia ajustando os pesos.",
+  "O sinal pode sumir ou explodir a cada passo para trás. Por isso se trunca, voltando só alguns passos, por exemplo 32. LSTM e GRU, redes com portas, tentam proteger a memória."
  ],
- "exemplo": "Uma frase de 40 palavras começa com não e termina com gostei. Se o treino volta só 10 passos, o erro do fim não alcança a palavra não, e a rede não aprende a inverter o sentido. Frase e números inventados para ilustrar.",
+ "exemplo": "Uma frase de 40 palavras começa com não e termina com gostei. Voltando só 10 passos, o erro não alcança o não. Números inventados.",
  "padrao": true,
  "figuras": [
   {
@@ -71,7 +71,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que o BPTT é um algoritmo diferente da retropropagação. É o mesmo princípio aplicado à cadeia de passos no tempo.",
-  "Achar que truncar não tem custo. Ele torna o treino viável, mas corta dependências longas."
- ]
+  "Achar que o BPTT é outro algoritmo. É a retropropagação na cadeia de passos.",
+  "Achar que truncar não custa. Corta dependências longas."
+ ],
+ "desafio": {
+  "pergunta": "O time passa o corte de 10 para 40 passos numa rede recorrente simples. O erro já alcança o não. Ela vai aprender a ligação?",
+  "resposta": "Não há garantia: em 39 passos o gradiente pode quase sumir. Meça o gradiente nas primeiras palavras e o acerto em frases negadas. Se falhar, teste LSTM, GRU ou atenção."
+ }
 }

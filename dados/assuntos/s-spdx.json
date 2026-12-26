@@ -9,7 +9,7 @@
  "frase": "SPDX é um formato de SBOM da Linux Foundation, com longa história em licenças de software.",
  "explicacao": [
   "A versão 2.2.1 virou a norma ISO/IEC 5962:2021, o que pesa em contratos que pedem padrão ISO. A linha 3.0 é mais nova e ampliou o modelo com perfis, inclusive um de segurança.",
-  "O projeto mantém também uma lista de códigos curtos para licenças, como MIT, Apache-2.0 e GPL-3.0-only. Com o mesmo código, duas ferramentas não confundem uma licença com outra parecida."
+  "O projeto mantém também uma lista de códigos curtos para licenças, como MIT, Apache-2.0 e GPL-3.0-only. Com o mesmo código, duas ferramentas não confundem uma licença com outra parecida. Numa expressão, OR deixa quem usa escolher uma licença, e AND obriga a cumprir todas."
  ],
  "padrao": true,
  "erros": [
@@ -24,5 +24,9 @@
    66
   ],
   "exemploDaIA": true
+ },
+ "desafio": {
+  "pergunta": "Um dos três componentes GPL-3.0-only roda só num servidor da própria empresa e não vai no aplicativo vendido. Precisa ser trocado antes da venda?",
+  "resposta": "Em regra, não por isso: as obrigações da GPL-3.0 vêm de distribuir o programa, e rodá-lo no próprio servidor não é distribuir. O time confirma que nada dele vai no aplicativo, registra o uso e pede a decisão ao jurídico. Com AGPL a análise seria outra."
  }
 }

@@ -8,9 +8,9 @@
  "motivo": "Impede que dados pessoais e pedidos de manipulação cheguem ao modelo, antes de qualquer chamada.",
  "frase": "Checagem feita sobre a mensagem do usuário antes de ela chegar ao modelo, para barrar o que não deve entrar.",
  "explicacao": [
-  "A validação da entrada roda antes da chamada ao modelo e decide se a mensagem pode seguir. Cada validador cuida de uma coisa só: dados pessoais, assunto fora do domínio ou tentativa de manipular o modelo.",
-  "Boa parte dessas regras é determinística, como expressões regulares e formatos de CPF ou de e-mail. Quando a regra não basta, um classificador pode ajudar, mas isso acrescenta uma chamada ao modelo e mais tempo de espera.",
-  "A checagem reduz o risco e não garante nada. Um texto fora do padrão pode passar, e uma regra mal escrita pode barrar uma pergunta legítima. Por isso a saída também é conferida."
+  "A validação roda antes da chamada ao modelo. Cada validador cuida de uma coisa: dados pessoais, assunto fora do domínio ou manipulação.",
+  "Muitas regras são determinísticas, como formato de CPF. Um classificador ajuda onde a regra não alcança, mas custa tempo.",
+  "Ela reduz o risco sem garantir: algo passa, e regra ruim barra pergunta legítima."
  ],
  "exemplo": "Numa loja de eletrônicos, o cliente escreve: Meu CPF é 111.222.333-44, pode ver meu pedido? O validador de dados pessoais encontra o CPF, e a mensagem para antes do modelo. O sistema pede que o cliente use o canal autenticado.",
  "padrao": true,
@@ -23,7 +23,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que a entrada validada é segura para tudo, porque ela só barra o que as regras conhecem.",
-  "Confiar só em expressão regular para detectar manipulação, já que as formas de pedir variam muito."
- ]
+  "Achar que a entrada validada é segura para tudo.",
+  "Confiar só em expressão regular contra manipulação."
+ ],
+ "desafio": {
+  "pergunta": "Um cliente escreve o CPF como 111 222 333 44 e passa pela regra. O time propõe mandar toda mensagem a um classificador. O que fazer primeiro?",
+  "resposta": "Melhorar a regra: ignorar espaços, pontos e traços antes de procurar os 11 dígitos. É barato e testável. O classificador fica para manipulação."
+ }
 }

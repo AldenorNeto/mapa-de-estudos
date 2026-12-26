@@ -8,8 +8,8 @@
  "motivo": "Explica por que o mesmo valor de passo pode funcionar bem no início e mal no fim do treino, o que faz o agendamento importar.",
  "frase": "O agendamento do learning rate é a regra que muda o tamanho do passo ao longo do treino, em vez de mantê-lo fixo.",
  "explicacao": [
-  "Um learning rate fixo é um compromisso. Se for grande, o treino começa rápido, mas pode oscilar perto do mínimo. Se for pequeno, o treino fica lento e pode parar em um ponto ruim. Um agendamento tenta usar passos grandes no início e passos menores no fim.",
-  "Quatro formas aparecem com frequência. O warm-up começa com um passo pequeno e sobe nas primeiras épocas, para evitar saltos bruscos. O cosseno desce o passo em forma de curva até perto de zero. O One-Cycle sobe até um pico e depois desce. O cosseno com reinícios volta a um passo alto de tempos em tempos."
+  "Passo grande aprende rápido, mas pode oscilar perto do mínimo. Passo pequeno é lento. O agendamento usa passos grandes cedo e menores no fim.",
+  "Warm-up sobe de um passo pequeno. Cosseno desce em curva até perto de zero. One-Cycle sobe a um pico e desce. Com reinícios, o passo volta ao alto de tempos em tempos."
  ],
  "exemplo": "Um treino de 30 épocas. Nas 3 primeiras, o passo sobe de 0,0001 até 0,01. Depois ele desce em curva até quase zero na última época. Números inventados para ilustrar.",
  "padrao": true,
@@ -50,7 +50,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que um passo alto no meio do treino é sempre erro. Ele pode servir para explorar melhor o espaço.",
-  "Trocar o agendamento sem reajustar o valor inicial, porque os dois mudam juntos o resultado."
- ]
+  "Achar que um passo alto no meio é sempre erro. Ele pode explorar melhor.",
+  "Trocar o agendamento sem reajustar o valor inicial."
+ ],
+ "desafio": {
+  "pergunta": "A perda dispara justo no fim da época 3 e não se recupera. Você muda primeiro o pico de 0,01 ou o valor no fim do treino?",
+  "resposta": "O pico. O disparo ocorre quando o passo chega ao máximo, e o valor final só atua muito depois. Teste um pico menor, por exemplo 0,003, e compare a curva. Uma subida mais lenta também pode ajudar."
+ }
 }

@@ -8,11 +8,11 @@
  "motivo": "É o passo que transforma um acesso pequeno em controle maior, por isso um erro de permissão costuma pesar mais que a falha que deu entrada.",
  "frase": "Escalonamento de privilégio é quando uma conta ganha mais acesso do que deveria ter, como agir como administrador ou ver dados de outro usuário.",
  "explicacao": [
-  "Existem duas direções. No vertical, uma conta comum passa a ter funções de um papel superior, como as de administrador. No horizontal, a conta continua no mesmo nível, mas passa a acessar dados de outro usuário parecido com ela. Não é a mesma coisa que tomada de conta, em que a conta alheia é usada inteira.",
-  "A causa mais comum é uma checagem que falta ou está no lugar errado. O sistema confere se a pessoa está logada, mas não confere se ela pode fazer aquela ação naquele recurso. Esconder um botão na tela não basta, porque quem chama a rota direto contorna a tela.",
-  "A defesa fica no servidor: controle de acesso por papel ou atributo e checagem de dono em cada consulta. Testes automatizados que tentam acessar recursos de outra conta ajudam a achar essas falhas antes do uso real. Os testes reduzem o risco, mas não eliminam todos os casos."
+  "No vertical, uma conta comum ganha funções de papel superior, como administrador. No horizontal, fica no mesmo nível, mas acessa dados de outro usuário, como no acesso ao registro alheio (IDOR).",
+  "A causa comum é o servidor conferir o login e não conferir se a pessoa pode agir naquele recurso. Esconder o botão não basta.",
+  "A defesa é checar papel e dono no servidor, e testar acesso com outra conta."
  ],
- "exemplo": "Um app de pedidos mostra a cada cliente só os próprios pedidos, mas o servidor não confere o dono do pedido. Quando o cliente 1041 consulta um pedido do cliente 1042, o servidor responde com os dados dele. Esse é o caso horizontal. Se a mesma falha permitisse virar administrador, seria vertical.",
+ "exemplo": "Num painel de loja, o botão de excluir usuário só aparece para o administrador. Uma atendente chama a rota direto, e o servidor, que só confere o login, exclui. É o caso vertical.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -20,5 +20,13 @@
    2
   ],
   "exemploDaIA": true
+ },
+ "erros": [
+  "Proteger a lista e esquecer as rotas de detalhe, exportação ou exclusão.",
+  "Confiar num campo admin=true enviado pelo cliente."
+ ],
+ "desafio": {
+  "pergunta": "O servidor passa a exigir papel de administrador para excluir. Mas a rota de editar o próprio perfil grava todo campo enviado, até o papel. A atendente ainda consegue excluir?",
+  "resposta": "Consegue. Ela envia o próprio papel como administrador, e a nova checagem passa. A rota de perfil deve aceitar só os campos que a pessoa pode mudar, e o papel só muda por quem tem esse direito."
  }
 }

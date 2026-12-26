@@ -8,11 +8,11 @@
  "motivo": "O pedido copiado é idêntico ao original, por isso passa por qualquer checagem de assinatura. Só o controle de repetição o barra.",
  "frase": "Ataque de repetição captura uma mensagem válida e a envia de novo, para que o sistema a aceite outra vez como se fosse nova.",
  "explicacao": [
-  "Uma mensagem assinada continua com a assinatura válida depois de usada. Se o sistema não guarda o que já recebeu, não tem como saber que a mensagem já foi usada. Um atacante que lê a mensagem no caminho pode guardá-la e reenviá-la depois.",
-  "Num pedido de transferência, a assinatura do cliente está correta. Reenviado várias vezes, o mesmo pedido move o dinheiro várias vezes, sem o atacante conhecer a senha nem a chave.",
-  "A defesa faz cada mensagem valer uma vez. O servidor guarda um número único (nonce) já usado, ou aceita só carimbos de tempo dentro de uma janela curta. Isso reduz o risco e exige armazenamento e relógio confiável."
+  "A assinatura continua válida depois de usada. Se o sistema não lembra o que recebeu, quem copiou a mensagem pode reenviá-la, sem saber senha nem chave.",
+  "A defesa faz cada mensagem valer uma vez: o servidor guarda o número único de cada pedido e recusa repetidos.",
+  "Um carimbo de tempo assinado, com validade curta, limita por quanto tempo guardar. Isso exige armazenamento e relógio confiável."
  ],
- "exemplo": "Um pedido de transferência de 100 reais tem o número 8731 e a assinatura correta do cliente. O atacante copia o pedido da rede e o envia de novo três vezes. Sem controle de número já usado, o servidor tira 400 reais.",
+ "exemplo": "Uma transferência de 100 reais leva o número 8731 e a assinatura do cliente. O atacante copia e reenvia três vezes. Sem controle, saem 400 reais.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -22,7 +22,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que criptografia impede replay. A cifra protege o conteúdo, mas a mensagem antiga continua válida.",
-  "Usar carimbo de tempo sem janela. Se o servidor aceita qualquer data, o pedido copiado funciona para sempre."
- ]
+  "Achar que cifrar impede replay. A mensagem antiga continua válida.",
+  "Aceitar carimbo de qualquer data. A cópia funciona para sempre."
+ ],
+ "desafio": {
+  "pergunta": "O servidor guarda os números usados só na memória e aceita qualquer data. Ele reinicia à noite. O 8731 reenviado de manhã passa? O que mudar?",
+  "resposta": "Passa: a lista sumiu e a assinatura segue correta. Grave os números de forma durável e recuse pedidos velhos, para só guardar os da janela."
+ }
 }
