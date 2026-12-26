@@ -14,7 +14,8 @@
  "explicacao": [
   "Primeiro torne a falha repetível. Sem isso, qualquer mudança parece funcionar até a falha voltar.",
   "Depois escreva uma suposição que possa ser derrubada, como o pedido não chega à fila, e olhe um ponto que separe o caminho em dois. Cada resposta corta parte do lugar onde a causa pode estar. A próxima suposição sai do que foi visto, não de um palpite novo.",
-  "Só chame de causa o que explica todos os sintomas, inclusive por que só alguns pedidos falham. A IA ajuda a levantar suposições, mas quem as confirma é a observação. Peça a ela o teste que derrubaria a ideia dela."
+  "Só chame de causa o que explica todos os sintomas, inclusive por que só alguns pedidos falham. A IA ajuda a levantar suposições, mas quem as confirma é a observação. Peça a ela o teste que derrubaria a ideia dela.",
+  "Os assuntos de dentro acompanham o caminho: reproduzir e ler a pilha, supor e observar, lidar com o que não repete, e deixar um teste e um diário."
  ],
  "exemplo": {
   "cena": "Numa loja, cerca de 1 pedido em cada 20 não aparece no banco. O caminho é tela, servidor, fila, consumidor e banco. Os números são inventados.",
@@ -64,7 +65,14 @@
  "problema": "Alguns pedidos somem antes de chegar ao banco. Alguém aumenta o tempo limite, outro reinicia a fila, um terceiro pede uma correção à IA. O sumiço continua, e agora ninguém sabe qual mudança fez o quê.",
  "partes": {
   "g-repro": "transforma a falha rara num caso mínimo que acontece sempre e depois prova que sumiu",
-  "g-isolar": "escolhe onde olhar para descartar metade do caminho a cada observação"
+  "g-isolar": "escolhe onde olhar para descartar metade do caminho a cada observação",
+  "g-falsea": "transforma cada suposição numa pergunta que um teste pode derrubar, antes de gastar tempo com ela",
+  "g-pilha": "mostra por onde a falha passou até o erro, e onde começar a ler antes de qualquer suposição",
+  "g-registro": "põe a observação no programa quando não dá para parar, para ver o estado de uma falha que já aconteceu",
+  "g-parada": "para o programa no ponto da suposição, para ler o valor real sem repetir o caso",
+  "g-intermit": "trata a falha que não repete na hora, classificando a condição antes de declarar qualquer conserto",
+  "g-regteste": "fecha a depuração: o teste que falhava antes da correção passa a guardar o caso",
+  "g-diario": "guarda o que já caiu, para que a próxima suposição não comece do zero"
  },
  "comecar": "Escreva em uma linha o que se esperava e o que aconteceu. Depois ache uma entrada que provoque a diferença quando você quiser.",
  "desafio": {

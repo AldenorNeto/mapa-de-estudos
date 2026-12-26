@@ -1,0 +1,66 @@
+{
+ "id": "s-trinca",
+ "nome": "Trinca letal",
+ "pai": "s-limite",
+ "ordem": 4,
+ "lugar": "É a combinação de permissões que os limites precisam quebrar.",
+ "patente": 8,
+ "motivo": "Cada permissão parece inofensiva sozinha, e as três juntas permitem levar dado embora.",
+ "padrao": true,
+ "frase": "Trinca letal é a combinação de acesso a dados privados, leitura de conteúdo não confiável e envio para fora, que juntos permitem levar dados embora.",
+ "explicacao": [
+  "Simon Willison descreveu a combinação com esse nome em junho de 2025. Cada uma das três capacidades, sozinha, parece inofensiva: ler a caixa de entrada, abrir uma página de outra pessoa ou enviar uma mensagem.",
+  "A trinca só se fecha com as três ao mesmo tempo. Se falta uma, o caminho até o vazamento fica bloqueado.",
+  "Por isso, o limite quebra a combinação tirando uma das pontas. O controle de saída de rede corta a terceira."
+ ],
+ "exemplo": "Um assistente de e-mail lê a caixa de entrada de uma gerente, que é dado privado. Abre uma mensagem de um estranho com instruções escondidas, que é texto não confiável. Tem uma ferramenta para responder, que é o canal. A instrução manda encaminhar o histórico de compras para um endereço de fora.",
+ "erros": [
+  "Achar que cada permissão isolada é segura e revisar uma por uma.",
+  "Chamar de trinca um agente com só duas capacidades."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o dado pode sair",
+   "passos": [
+    [
+     "passo",
+     "Lê o dado privado",
+     "a caixa de entrada"
+    ],
+    [
+     "passo",
+     "Lê texto de fora",
+     "a instrução está escondida nele"
+    ],
+    [
+     "decisao",
+     "Pode mandar para fora?",
+     "tem canal de saída"
+    ],
+    [
+     "fim",
+     "O dado sai",
+     "levado pelo próprio agente"
+    ]
+   ],
+   "volta": "Sem canal de saída, o dado fica dentro do agente."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Um agente lê seus e-mails e resume o conteúdo, sem enviar nada para fora. A trinca está completa?",
+  "resposta": "Não. Ele tem dado privado e lê texto de fora, mas não tem canal de saída. Se depois ganhar uma ferramenta para enviar mensagens, a trinca se fecha."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-26",
+  "por": "Claude: artigo lido",
+  "marca": "5763a20dbb",
+  "fontes": [
+   "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+  ]
+ }
+}

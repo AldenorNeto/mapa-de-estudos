@@ -1,0 +1,68 @@
+{
+ "id": "s-menor",
+ "nome": "Menor privilégio",
+ "pai": "s-limite",
+ "ordem": 3,
+ "lugar": "É o princípio que decide o que entra nos limites.",
+ "patente": 8,
+ "motivo": "O que o agente não tem não pode ser usado contra quem o opera.",
+ "padrao": true,
+ "frase": "Menor privilégio é dar ao agente só o que a tarefa exige, e tirar o resto antes de ele começar.",
+ "problema": "Um agente recebe acesso a uma conta inteira para tarefas que mexem só em uma pasta. Quando ele erra, o estrago não respeita a pasta, porque o acesso também não respeita.",
+ "explicacao": [
+  "O caso mostra o que o princípio evita. O erro pode acontecer, mesmo com boa revisão. O que muda é o alcance dele: com acesso estreito, o estrago fica no projeto, e não no servidor inteiro. Menor privilégio não elimina o erro; limita até onde ele chega.",
+  "Na prática, a regra tem três passos. Primeiro, listar o que a tarefa realmente usa, recurso por recurso. Depois, cortar tudo que sobra. Por último, dar acesso só pelo caminho e pelo tempo necessários. O corte começa antes da tarefa, e não depois de um incidente.",
+  "O corte se apoia na credencial. Ela é o poder que o agente carrega em cada chamada, e a credencial curta reduz o que esse poder vale e por quanto tempo vale. Sem essa parte, o corte de hoje vira um acesso permanente amanhã.",
+  "Fora da credencial, o corte aparece nos limites do agente: a lista de comandos e a caixa de isolamento só deixam passar o que a tarefa precisa. O que nunca é usado deve ser retirado, e não só deixado de lado."
+ ],
+ "exemplo": {
+  "cena": "Um agente atualiza as dependências de um projeto. Ele recebe acesso ao servidor inteiro, porque foi mais cômodo configurar assim.",
+  "passos": [
+   "Durante a atualização, um erro no script faz o agente apontar para a pasta de configuração do servidor, e não a do projeto.",
+   "Com acesso ao servidor inteiro, ele altera a configuração, e nenhuma regra o impede.",
+   "Se o agente tivesse acesso só ao projeto, a tentativa teria sido recusada antes de chegar ao servidor.",
+   "A equipe passa o dia restaurando a configuração, porque o erro atingiu algo que nunca devia estar ao alcance."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Acesso amplo ou acesso estreito",
+   "colunas": [
+    [
+     "Acesso amplo",
+     [
+      "vale para o servidor inteiro",
+      "serve para qualquer comando",
+      "um erro alcança tudo"
+     ]
+    ],
+    [
+     "Acesso estreito",
+     [
+      "vale para o projeto",
+      "serve só para a tarefa",
+      "um erro para na fronteira"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-cred": "a forma de dar a chave, curta e restrita, para o acesso não durar mais que a tarefa"
+ },
+ "erros": [
+  "Dar acesso de administrador porque é mais rápido de configurar.",
+  "Tirar a permissão só depois que um incidente acontece.",
+  "Achar que menor privilégio tira o agente da tarefa. A tarefa continua, só o alcance diminui."
+ ],
+ "comecar": "Liste os recursos que a tarefa toca, um por um. Tire tudo que não aparece na lista e teste se o agente ainda conclui o trabalho com o que sobrou.",
+ "desafio": {
+  "pergunta": "O agente precisa ler os arquivos de um projeto vizinho para atualizar uma dependência compartilhada. Ele deve ganhar acesso ao projeto vizinho?",
+  "resposta": "Não por padrão. Se a dependência exige o arquivo, dê leitura só desse arquivo e só durante a atualização. Registre o acesso, para que a revisão saiba o que foi liberado."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

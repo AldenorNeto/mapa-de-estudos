@@ -1,0 +1,49 @@
+{
+ "id": "g-regteste",
+ "nome": "Teste de regressão",
+ "pai": "g-depura",
+ "ordem": 8,
+ "lugar": "É como a depuração termina sem deixar a falha voltar.",
+ "patente": 7,
+ "motivo": "Sem o teste, a próxima mudança do agente traz o defeito de volta sem ninguém notar.",
+ "padrao": true,
+ "frase": "Teste de regressão é um teste que guarda um defeito já corrigido, para que ele não volte em nenhuma mudança futura.",
+ "exemplo": "Uma fatura sai sem imposto quando o cliente tem dois endereços. A correção ganha um teste com esse caso. Três semanas depois, uma limpeza do código apaga a correção, e o teste acusa a falha antes do cliente. Os prazos são inventados.",
+ "explicacao": [
+  "Escreva o teste antes da correção e veja-o falhar com o defeito. Um teste que já passava não prova nada, porque passaria também se a falha voltasse.",
+  "Teste o resultado que o cliente vê, não o caminho interno. Se o teste confere qual função foi chamada, uma reorganização o quebra sem defeito nenhum, e a equipe aprende a ignorá-lo.",
+  "Deixe o teste no conjunto que roda antes de cada entrega. Teste que só roda quando alguém lembra não protege nada."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Onde o teste deve olhar",
+   "camadas": [
+    [
+     "Resultado para o cliente",
+     "o valor da fatura com imposto"
+    ],
+    [
+     "Regra de imposto",
+     "pode mudar sem alterar o valor"
+    ],
+    [
+     "Função interna",
+     "muda a cada reorganização"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Corrigir antes e escrever o teste depois, sem vê-lo falhar.",
+  "Ajustar o teste até passar, quando a correção ainda não está pronta."
+ ],
+ "desafio": {
+  "pergunta": "O teste da fatura passa, mas você não o viu falhar antes. Ele serve como prova?",
+  "resposta": "Ainda não. Desfaça só a correção, rode o teste, veja a falha e refaça a correção."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

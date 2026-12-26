@@ -390,5 +390,13 @@
 {"de":"l-oraculo","para":"g-rvia","motivo":"Na revisão, o valor esperado também precisa vir de fora do código gerado."},
 {"de":"arq-cen","para":"arq-qual","motivo":"O cenário põe número em cada atributo de qualidade."},
 {"de":"dec-carimbo","para":"l-hitl","motivo":"A aprovação humana é a etapa que pode virar carimbo."},
-{"de":"g-limit","para":"dec-escopo","motivo":"O escopo decide o que fica fora do problema; o limite diz o que não mexer no código."}
+{"de":"g-limit","para":"dec-escopo","motivo":"O escopo decide o que fica fora do problema; o limite diz o que não mexer no código."},
+{"de":"g-intermit","para":"g-flaky","motivo":"O teste instável é a falha intermitente dentro do conjunto de testes."},
+{"de":"g-regteste","para":"l-vermelho","motivo":"Ver o teste falhar antes é o que prova que ele enxerga o defeito."},
+{"de":"g-pilha","para":"dec-porq","motivo":"A pilha dá a primeira resposta, e os porquês seguem a partir dela."},
+{"de":"s-trinca","para":"s-entrada","motivo":"É a instrução escondida no texto de fora que fecha o caminho do vazamento."},
+{"de":"s-cred","para":"i-segr","motivo":"A gestão de segredos cuida de onde a chave fica; o escopo decide quanto ela vale."},
+{"de":"s-nivel","para":"w-cont","motivo":"O container é um dos níveis, e a página dele mostra como é feito."},
+{"de":"s-args","para":"s-inj","motivo":"Argumento que vira comando é o caminho da injeção."},
+{"de":"s-parar","para":"l-hitl","motivo":"A aprovação segura antes da ação; a parada corta durante a execução."}
 ]

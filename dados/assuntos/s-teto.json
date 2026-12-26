@@ -1,0 +1,58 @@
+{
+ "id": "s-teto",
+ "nome": "Teto de passos e gastos",
+ "pai": "s-limite",
+ "ordem": 6,
+ "lugar": "É o limite sobre quanto o agente pode consumir.",
+ "patente": 6,
+ "motivo": "Um agente preso em repetição gasta dinheiro sem fazer nada que a lista proíba.",
+ "padrao": true,
+ "frase": "Teto de passos e gastos é um limite que para o agente quando ele passa de um número de ações ou de custo definido antes da tarefa.",
+ "explicacao": [
+  "Um agente pode entrar em repetição: tenta a mesma ação, recebe erro e tenta de novo. Cada volta consome tempo e dinheiro, e nenhuma delas viola a lista de comandos.",
+  "O teto de passos conta as ações da tarefa. O teto de gasto soma o custo das chamadas ao modelo e às ferramentas. Os dois são definidos antes de começar, e o agente não os altera.",
+  "Quando um teto é atingido, o agente para, registra o estado e devolve a tarefa. Aumentar o teto é decisão de uma pessoa."
+ ],
+ "exemplo": "Um agente de organização de arquivos recebe a tarefa de renomear fotos. Um erro faz ele tentar a mesma renomeação sem parar. O teto de passos é atingido antes de a fila acabar.",
+ "erros": [
+  "Definir o teto só pelo tempo, e não pelos passos, que são o que se repete.",
+  "Deixar o agente pedir mais passos a si mesmo quando o teto acaba."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Quando o agente para",
+   "passos": [
+    [
+     "passo",
+     "Agente executa uma ação",
+     "pode ser a mesma de antes"
+    ],
+    [
+     "decisao",
+     "Passou do teto?",
+     "conta passos e gasto"
+    ],
+    [
+     "passo",
+     "Registra o estado",
+     "o que já foi feito"
+    ],
+    [
+     "fim",
+     "Tarefa para",
+     "uma pessoa decide o próximo passo"
+    ]
+   ],
+   "volta": "Se não passou do teto, executa a próxima ação."
+  }
+ ],
+ "desafio": {
+  "pergunta": "O agente atinge o teto no meio de uma tarefa importante. Ele pode continuar, se o modelo disser que falta pouco?",
+  "resposta": "Não. O modelo não decide o próprio teto. O agente para, registra o que fez, e uma pessoa decide se aumenta o limite."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

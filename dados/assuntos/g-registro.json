@@ -1,0 +1,58 @@
+{
+ "id": "g-registro",
+ "nome": "Depuração com registros",
+ "pai": "g-depura",
+ "ordem": 5,
+ "lugar": "É um jeito de observar o estado numa falha que já aconteceu.",
+ "patente": 6,
+ "motivo": "Em produção não dá para parar o programa, e só o que foi registrado pode ser visto.",
+ "padrao": true,
+ "frase": "Depuração com registros é pôr mensagens no código, nos pontos escolhidos, para ver o estado de uma falha que já aconteceu.",
+ "exemplo": "Uma importação de clientes grava 3.000 linhas e deixa de fora 14 delas, sem aviso. Os números são inventados. A equipe põe uma mensagem na leitura e outra na gravação, cada uma com o número da linha do arquivo.",
+ "explicacao": [
+  "Ponha a mensagem no ponto que separa a hipótese em duas, com o valor que ela precisa. Inclua um identificador, como o número da linha, para que as mensagens de casos diferentes não se misturem.",
+  "Registre o valor, não a frase. Escrever que o cálculo passou não diz se o total estava certo. Escrever o total diz.",
+  "Depois da causa achada, tire a mensagem ou baixe o nível dela. Registro de diagnóstico esquecido polui a saída e atrasa quem vier depois."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do ponto de registro à limpeza",
+   "passos": [
+    [
+     "passo",
+     "Põe a mensagem",
+     "no ponto que separa a hipótese"
+    ],
+    [
+     "decisao",
+     "O valor é o esperado?",
+     "compara com a conta"
+    ],
+    [
+     "passo",
+     "Anda para o lado certo",
+     "e repete a mensagem ali"
+    ],
+    [
+     "fim",
+     "Tira ou baixa o nível",
+     "depois da causa achada"
+    ]
+   ],
+   "volta": "Se o valor não bate, a hipótese muda de lado."
+  }
+ ],
+ "erros": [
+  "Escrever mensagens sem identificador e não saber de qual caso cada uma é.",
+  "Deixar a mensagem de diagnóstico no código para sempre."
+ ],
+ "desafio": {
+  "pergunta": "A mensagem da leitura mostra a linha 88 com o e-mail vazio, e a da gravação nunca mostra a linha 88. Em qual lado a hipótese fica?",
+  "resposta": "Antes da gravação, na leitura ou na regra que descarta o cliente. A linha se perdeu antes, então a próxima mensagem vai para entre as duas."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

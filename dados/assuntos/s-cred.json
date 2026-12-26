@@ -1,0 +1,50 @@
+{
+ "id": "s-cred",
+ "nome": "Credencial curta e restrita",
+ "pai": "s-menor",
+ "ordem": 1,
+ "lugar": "É como o menor privilégio se aplica a chaves e senhas.",
+ "patente": 7,
+ "motivo": "Uma chave ampla e sem prazo que vaza vale por muito tempo e para muita coisa.",
+ "padrao": true,
+ "frase": "Credencial curta e restrita é uma chave ou senha que vale só para o que a tarefa precisa e só pelo tempo dela.",
+ "explicacao": [
+  "Uma chave de acesso é um poder entregue ao agente. Se ela vale para tudo e não expira, quem a obtém herda esse poder inteiro, mesmo depois de a tarefa ter acabado.",
+  "A credencial curta define três coisas: o que pode ser feito, em quais recursos e até quando. Ela é emitida para uma tarefa e deixa de valer quando a tarefa termina.",
+  "Isso não impede o vazamento, mas diminui o que um vazamento vale. Onde a chave fica guardada é outro assunto, em gestão de segredos."
+ ],
+ "exemplo": "Um agente de revisão precisa ler um repositório. Recebe uma chave que vale para todos os repositórios da equipe e não tem prazo. Meses depois, a chave aparece num arquivo copiado por engano, e quem a acha lê tudo.",
+ "erros": [
+  "Emitir uma chave para o agente inteiro, porque é mais fácil do que definir o escopo.",
+  "Achar que a chave curta dispensa guardá-la em lugar seguro."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quanto vale uma chave vazada",
+   "colunas": [
+    [
+     "Chave ampla",
+     [
+      "vale para todos os repositórios",
+      "não expira",
+      "vazada, serve por muito tempo"
+     ]
+    ],
+    [
+     "Chave curta",
+     [
+      "vale para um repositório",
+      "expira com a tarefa",
+      "vazada, vale pouco"
+     ]
+    ]
+   ],
+   "nota": "Exemplo de como o escopo muda o estrago, sem números."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

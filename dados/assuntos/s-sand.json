@@ -8,12 +8,28 @@
  "motivo": "Limita o estrago quando o agente erra ou é enganado, sem depender do bom comportamento dele.",
  "padrao": true,
  "frase": "Sandboxing executa o agente ou seus processos em ambiente isolado, com acesso e recursos limitados.",
+ "problema": "Uma análise de repositório roda com as permissões de quem a iniciou. Um bug no script aponta para a pasta pessoal e apaga arquivos. A lista de comandos aprovou o script, e não tem como ver o que ele faz por dentro.",
  "explicacao": [
   "Sandbox é um ambiente isolado de execução. O processo roda com acesso restrito ao sistema de arquivos, limites de CPU e memória, controle de rede e separação de processos. Assim, uma operação inesperada fica contida dentro dessa caixa.",
   "A whitelist diz o que pode ser feito; o sandbox limita o estrago quando algo escapa dessa regra. Ele não substitui a validação das operações. É uma camada extra, pensada para o caso em que o agente já foi comprometido.",
   "Com as duas camadas juntas, um erro precisa passar pela lista e pela caixa. Se a lista falhar, o alcance do dano continua pequeno."
  ],
- "exemplo": "Um script que analisa um repositório roda em um container com acesso só aos arquivos do projeto. Um bug o leva a tentar apagar uma pasta do computador. O container não enxerga essa pasta, e o estrago não sai dele.",
+ "exemplo": {
+  "cena": "Um script que analisa um repositório roda num container, com acesso só aos arquivos do projeto.",
+  "passos": [
+   "Um bug leva o script a tentar apagar uma pasta do computador.",
+   "O container não enxerga essa pasta, e a tentativa falha.",
+   "O estrago não sai do container, e o resto da máquina continua intacto."
+  ]
+ },
+ "partes": {
+  "s-nivel": "os níveis da caixa, do processo restrito à máquina virtual, e o que cada um contém"
+ },
+ "erros": [
+  "Achar que a caixa substitui a lista de comandos, quando ela só limita o estrago.",
+  "Dar à caixa acesso aos arquivos da máquina toda, por comodidade."
+ ],
+ "comecar": "Antes de liberar uma tarefa, liste os arquivos, a rede e a memória que ela precisa. Rode a tarefa dentro da caixa e veja o que ela tenta acessar além disso.",
  "desafio": {
   "pergunta": "O script do repositório precisa de internet para baixar uma biblioteca. Você libera a rede para ele?",
   "resposta": "Não de forma geral. Libere só o endereço da biblioteca, por um tempo curto, e registre a chamada. Rede livre dá ao processo um canal para enviar dados para fora."

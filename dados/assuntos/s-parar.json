@@ -1,0 +1,58 @@
+{
+ "id": "s-parar",
+ "nome": "Interrupção do agente",
+ "pai": "s-limite",
+ "ordem": 7,
+ "lugar": "É o limite que uma pessoa aciona durante a execução.",
+ "patente": 6,
+ "motivo": "Quando algo sai do esperado, parar precisa ser possível sem depender de o agente concordar.",
+ "padrao": true,
+ "frase": "Interrupção do agente é a forma de uma pessoa parar a execução a qualquer momento, sem depender de o agente aceitar.",
+ "explicacao": [
+  "Os outros limites decidem o que o agente pode fazer. A interrupção decide quando ele deixa de fazer, e isso precisa funcionar mesmo quando o agente insiste que está tudo certo.",
+  "Parar de verdade exige um controle fora do agente, como um comando do operador. Ele encerra a execução e revoga as credenciais que a tarefa usava. Uma instrução no prompt pedindo que ele pare não conta.",
+  "Parar no meio de uma ação deixa coisas pela metade. Por isso o registro mostra o que já foi enviado, alterado ou criado, e a pessoa decide o que desfazer. Parar é o primeiro passo, não a limpeza."
+ ],
+ "exemplo": "Um agente de atendimento começa a responder clientes com um tom errado e repete uma promoção que não existe. O operador vê isso, aciona a interrupção, e o agente para antes de enviar a próxima mensagem.",
+ "erros": [
+  "Confiar que o agente vai parar se receber uma instrução escrita para isso.",
+  "Achar que parar basta e não olhar o que ficou pela metade."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Quando uma pessoa para o agente",
+   "passos": [
+    [
+     "passo",
+     "Agente executa a tarefa",
+     "as ações saem em sequência"
+    ],
+    [
+     "decisao",
+     "Algo saiu do esperado?",
+     "a pessoa confere o registro"
+    ],
+    [
+     "passo",
+     "Operador aciona a parada",
+     "fora do agente, sem pedir a ele"
+    ],
+    [
+     "fim",
+     "Agente para",
+     "o que já foi feito fica no registro"
+    ]
+   ],
+   "volta": "Se está tudo certo, a tarefa segue."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Você parou o agente no meio de um envio de lote. Ele deve refazer o envio inteiro na próxima vez?",
+  "resposta": "Não sem conferir. Veja no registro o que já saiu e envie só o que falta, depois de uma pessoa confirmar. Refazer tudo repete envios que já foram feitos."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

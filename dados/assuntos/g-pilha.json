@@ -1,0 +1,54 @@
+{
+ "id": "g-pilha",
+ "nome": "Leitura da pilha de chamadas",
+ "pai": "g-depura",
+ "ordem": 2,
+ "lugar": "É a primeira pista que a falha costuma entregar.",
+ "patente": 7,
+ "motivo": "A mensagem aponta o caminho até o erro, e quem pula direto para consertar ignora a linha que dizia onde olhar.",
+ "padrao": true,
+ "frase": "Pilha de chamadas é a lista das funções que estavam em execução no momento da falha, da mais recente para a mais antiga.",
+ "exemplo": "Um cálculo de frete falha com a mensagem valor nulo para um CEP de interior. A pilha tem quatro linhas. A de cima está numa biblioteca de cálculo, e a segunda é o seu código do frete.",
+ "explicacao": [
+  "Leia da chamada mais recente para a mais antiga e pare na primeira linha do seu código. Em Python, a impressão vem invertida. Essa linha mostra onde parou, não onde o erro nasceu.",
+  "Suba até a chamada que entregou o valor e veja o que ela recebeu. Falha embrulhada traz também o erro original: no Java, abaixo, em Caused by; no Python, acima.",
+  "Não leia a pilha como lista de culpados. A biblioteca pode ter recebido um dado que não devia existir."
+ ],
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "Pilha do frete, do topo para a base",
+   "camadas": [
+    [
+     "Biblioteca de cálculo",
+     "onde a conta quebrou"
+    ],
+    [
+     "Seu código do frete",
+     "recebe o peso vazio"
+    ],
+    [
+     "Carrinho",
+     "pede o valor do frete"
+    ],
+    [
+     "Tela de pagamento",
+     "inicia a compra"
+    ]
+   ],
+   "nota": "Pilha inventada para o exemplo."
+  }
+ ],
+ "erros": [
+  "Abrir a primeira linha da pilha e mudar ali, sem olhar quem passou o valor.",
+  "Tratar só a mensagem que embrulha e ignorar o erro original."
+ ],
+ "desafio": {
+  "pergunta": "Numa outra pilha, a linha de cima é do seu código, e a de baixo é de uma biblioteca de datas. Você abre qual primeiro?",
+  "resposta": "A de cima, que é sua. Veja o que ela recebeu. Se o valor já chegou vazio, suba mais, porque a origem pode estar em outra chamada."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

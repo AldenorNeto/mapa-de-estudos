@@ -1,0 +1,53 @@
+{
+ "id": "g-parada",
+ "nome": "Depurador e ponto de parada",
+ "pai": "g-depura",
+ "ordem": 6,
+ "lugar": "É um jeito de observar o estado parando o programa.",
+ "patente": 5,
+ "motivo": "Mostra o valor real no ponto exato, sem escrever registro e rodar de novo.",
+ "padrao": true,
+ "frase": "Depurador com ponto de parada é a ferramenta que pausa o programa numa linha escolhida, para ler as variáveis e avançar uma linha por vez.",
+ "exemplo": "Um cálculo de desconto dá 9,00 em vez de 90,00 num carrinho de três itens, e o caso se repete no computador. Os números são inventados. O ponto fica na linha do desconto, com condição para parar só no carrinho de três itens.",
+ "explicacao": [
+  "Ponha o ponto na linha que a hipótese toca e rode o caso que falha. Quando o programa parar, leia as variáveis. Avance uma linha por vez, sem entrar no que não interessa.",
+  "Use uma condição no ponto para parar só no caso certo. Num laço de mil voltas, parar em todas é perder a volta que importa.",
+  "Parar muda o tempo. Se a falha depende de duas tarefas, pausar no meio pode fazê-la sumir. Nesse caso, use o registro."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Parar ou registrar",
+   "colunas": [
+    [
+     "Ponto de parada",
+     [
+      "para o programa na linha escolhida",
+      "mostra o valor real naquele instante",
+      "só serve se a falha se repete"
+     ]
+    ],
+    [
+     "Registro",
+     [
+      "não para nada",
+      "serve para o que roda em produção",
+      "pede nova mensagem para ver outra coisa"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Parar em todo lugar e perder o fio da hipótese.",
+  "Ler o valor sem anotar o que ele deveria ser."
+ ],
+ "desafio": {
+  "pergunta": "Na linha do desconto, o total chega como 90,00, mas a saída dá 9,00. Qual é o próximo ponto a ler?",
+  "resposta": "O valor logo depois da multiplicação pelo desconto. Se ele já sai 9,00, o erro está nela. Se sai 90,00, o erro está depois dela."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

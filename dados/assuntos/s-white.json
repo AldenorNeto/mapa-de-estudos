@@ -8,17 +8,30 @@
  "motivo": "É um limite simples e forte: o que não está na lista não executa.",
  "padrao": true,
  "frase": "Whitelist de comandos permite só uma lista explícita de ferramentas e argumentos previamente aprovados.",
+ "problema": "Um agente recebe o terminal inteiro, porque é mais simples do que listar comandos. Numa tarefa de testes, ele roda um comando de limpeza que apaga arquivos de outro projeto. Nenhuma regra impediu, porque nenhuma lista existia.",
  "explicacao": [
   "Whitelist é uma lista de permissão: em vez de bloquear o que é perigoso, o sistema libera só o que foi aprovado antes. Para agentes, isso quer dizer definir de antemão quais comandos podem ser chamados.",
   "A lista não deve ser só de nomes. Também precisa validar os argumentos e os recursos que a chamada toca, porque uma ferramenta permitida pode ser usada de forma perigosa. Permitir apagar é diferente de permitir apagar só dentro da pasta do projeto.",
   "O controle fica fora do modelo, porque o modelo pode ser convencido a ignorar uma regra escrita no prompt."
  ],
- "exemplo": "Um agente de manutenção pode rodar apenas testes e formatadores de código aprovados; qualquer outro comando é recusado pelo ambiente, mesmo que o pedido pareça legítimo.",
+ "exemplo": {
+  "cena": "Um agente de manutenção pode rodar apenas testes e formatadores de código aprovados. Qualquer outro comando é recusado pelo ambiente, mesmo que o pedido pareça legítimo.",
+  "passos": [
+   "O agente recebe a tarefa de rodar os testes do projeto.",
+   "Durante o trabalho, o modelo pede para apagar a pasta de build, num pedido que parece legítimo.",
+   "O ambiente confere o comando: apagar não está na lista, e a chamada é recusada.",
+   "O agente segue com os testes, e a pasta de build continua no lugar."
+  ]
+ },
+ "partes": {
+  "s-args": "confere o valor de cada argumento, porque o nome do comando sozinho não basta"
+ },
  "erros": [
   "Confiar numa regra escrita no prompt e chamar isso de limite.",
   "Liberar a ferramenta inteira quando só um comando dela é necessário.",
   "Montar a lista com tudo o que o agente pode querer, em vez do que ele precisa."
  ],
+ "comecar": "Monte a lista só com os comandos que a tarefa usa, e teste cada um com um argumento fora do esperado. A recusa precisa vir do ambiente, não do prompt.",
  "desafio": {
   "pergunta": "Um dia o agente de manutenção pede para apagar a pasta de build. Esse comando deve entrar na whitelist?",
   "resposta": "Não, por padrão. Apagar não está na lista de testes e formatadores, então o ambiente recusa. Se a tarefa exigir isso, uma pessoa aprova o comando, com os argumentos e a pasta exatos, antes de ele entrar na lista."

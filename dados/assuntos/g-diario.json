@@ -1,0 +1,51 @@
+{
+ "id": "g-diario",
+ "nome": "Diário de depuração",
+ "pai": "g-depura",
+ "ordem": 9,
+ "lugar": "É o registro das suposições e do que cada uma mostrou.",
+ "patente": 5,
+ "motivo": "Evita testar de novo o que já caiu, inclusive quando a sessão com o agente é reiniciada.",
+ "padrao": true,
+ "frase": "Diário de depuração é o arquivo em que cada suposição é anotada com o teste feito e com o que ele mostrou.",
+ "exemplo": "Um erro de cadastro começa numa sexta. Na segunda, uma sessão nova com o agente propõe a mesma hipótese de cache, que já tinha caído na sexta, e testar de novo custa meio dia. Os prazos são inventados.",
+ "explicacao": [
+  "Uma linha por suposição: a data, a suposição, o teste feito, o que ele mostrou e o veredito, que pode ser caiu, ficou de pé ou inconclusivo. Escreva a linha antes do teste, para que o resultado não reescreva o que se esperava.",
+  "Guarde o diário num arquivo do projeto, e não só no chat. Uma conversa nova pode não ter a antiga, mas o arquivo fica, e a próxima pessoa começa do que já foi visto.",
+  "Anote o que caiu com o mesmo cuidado do que ficou de pé. A hipótese que caiu é a que mais economiza tempo depois."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Com diário ou sem diário",
+   "colunas": [
+    [
+     "Com diário",
+     [
+      "hipótese e veredito anotados",
+      "a próxima conversa começa do que caiu"
+     ]
+    ],
+    [
+     "Sem diário",
+     [
+      "testa de novo o que já caiu",
+      "perde o motivo de cada descarte"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Anotar só a suposição vencedora e apagar as que caíram.",
+  "Escrever o veredito antes do teste e preencher o resultado depois."
+ ],
+ "desafio": {
+  "pergunta": "Três linhas do diário dizem que o cache não é a causa. Agora um colega sugere o cache de novo. O que você faz?",
+  "resposta": "Confere as linhas dos testes que derrubaram o cache. Se ainda valem, não repete. Se o ambiente mudou, refaz o teste e anota a diferença."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

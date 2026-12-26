@@ -1,0 +1,63 @@
+{
+ "id": "s-nivel",
+ "nome": "Níveis de isolamento do sandbox",
+ "pai": "s-sand",
+ "ordem": 1,
+ "lugar": "É a escolha de quão forte é a caixa.",
+ "patente": 6,
+ "motivo": "Processo restrito, container e máquina virtual contêm estragos diferentes.",
+ "padrao": true,
+ "frase": "Níveis de isolamento do sandbox são as formas de conter o agente, do processo restrito à máquina virtual.",
+ "explicacao": [
+  "Processo restrito roda com um usuário sem poderes e sem acesso às pastas do sistema. É o mais leve, mas segue no mesmo sistema operacional da máquina.",
+  "Container tem arquivos e recursos próprios, mas usa o núcleo da máquina onde roda. O assunto Containers explica como ele é feito. Aqui importa o que ele deixa de conter.",
+  "Máquina virtual tem núcleo próprio, então um erro dentro dela chega com mais dificuldade ao sistema de origem. É a caixa mais forte, e também a mais pesada.",
+  "A escolha depende do que o código pode fazer se escapar. Código de terceiros pede a caixa mais forte."
+ ],
+ "exemplo": "Uma equipe roda um agente que executa código enviado por pessoas de fora, num container. Um código malicioso tenta explorar uma falha do núcleo, que é compartilhado com a máquina. Essa história é inventada para o exemplo.",
+ "erros": [
+  "Achar que container e máquina virtual são a mesma coisa, porque os dois isolam.",
+  "Escolher o nível pelo custo, sem perguntar o que o código faria se escapasse."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada nível contém",
+   "colunas": [
+    [
+     "Processo restrito",
+     [
+      "dentro do sistema da máquina",
+      "acesso só a uma pasta",
+      "custo baixo"
+     ]
+    ],
+    [
+     "Container",
+     [
+      "núcleo compartilhado com a máquina",
+      "arquivos e recursos próprios",
+      "custo baixo"
+     ]
+    ],
+    [
+     "Máquina virtual",
+     [
+      "núcleo próprio",
+      "erro chega com mais dificuldade",
+      "custo maior"
+     ]
+    ]
+   ],
+   "nota": "Compara só o que cada caixa contém, sem números."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Um agente de análise roda código de um fornecedor desconhecido. Um processo restrito basta?",
+  "resposta": "Não. Código de fora pede a caixa mais forte, porque o processo restrito divide o sistema com a máquina toda. Uma máquina virtual separada contém melhor."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

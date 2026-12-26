@@ -12,7 +12,7 @@
   "A falha intermitente depende de algo que você ainda não controla: ordem, horário, duas ações ao mesmo tempo, dado antigo em cache. Registre essas condições e force uma por vez.",
   "Se não dá para forçar, conte a frequência. Se falha 1 vez em 10, dez execuções limpas provam pouco: com execuções independentes, isso ainda acontece 35% das vezes."
  ],
- "exemplo": "O relatório falha às vezes. Com 2 pedidos, um deles sem data, falha sempre. Os outros 5.000 pedidos saem do teste.",
+ "exemplo": "O relatório falha às vezes. Com 2 pedidos, um deles sem data, falha sempre. Os outros 5.000 pedidos ficam de fora do teste.",
  "padrao": true,
  "origem": {
   "tipo": "criado",

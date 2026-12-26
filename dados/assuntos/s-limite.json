@@ -83,11 +83,39 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "camadas",
+   "titulo": "As camadas, de fora para dentro",
+   "camadas": [
+    [
+     "Lista de comandos",
+     "recusa o que não está aprovado"
+    ],
+    [
+     "Validação de argumentos",
+     "confere o valor de cada argumento"
+    ],
+    [
+     "Controle de saída de rede",
+     "recusa destino fora da lista"
+    ],
+    [
+     "Sandbox",
+     "limita o estrago se algo escapar"
+    ]
+   ],
+   "nota": "Cada camada tem o seu próprio assunto nesta área."
   }
  ],
  "partes": {
   "s-white": "a lista de comandos aprovados, que recusa qualquer chamada fora dela",
-  "s-sand": "a caixa isolada que limita o estrago quando algo escapa da lista"
+  "s-sand": "a caixa isolada que limita o estrago quando algo escapa da lista",
+  "s-menor": "dar só o que a tarefa exige, e tirar o resto antes de o agente começar",
+  "s-trinca": "a combinação de três capacidades que os limites precisam quebrar",
+  "s-egress": "o corte sobre para onde o agente pode mandar dados",
+  "s-teto": "o corte sobre quanto o agente pode consumir antes de parar",
+  "s-parar": "o botão que uma pessoa aciona para parar a execução"
  },
  "erros": [
   "Achar que uma frase no prompt já é um limite.",
@@ -109,7 +137,7 @@
  "conferido": {
   "em": "2026-12-26",
   "por": "Claude: Haiku nas fontes, Sonnet na revisão",
-  "marca": "f1004500e8",
+  "marca": "35a9f9701a",
   "fontes": [
    "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
    "https://web.mit.edu/Saltzer/www/publications/protection/Basic.html"

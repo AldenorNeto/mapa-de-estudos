@@ -1,0 +1,70 @@
+{
+ "id": "s-args",
+ "nome": "Validação de argumentos",
+ "pai": "s-white",
+ "ordem": 1,
+ "lugar": "É a parte da lista que olha o que o comando recebe.",
+ "patente": 6,
+ "motivo": "O comando permitido com o argumento errado faz o estrago que a lista devia impedir.",
+ "padrao": true,
+ "frase": "Validação de argumentos confere se os valores que um comando recebe são os esperados, e não só se o comando é permitido.",
+ "explicacao": [
+  "Um comando permitido não é seguro sozinho, porque o argumento define o alcance dele. Uma ferramenta de leitura pode ler qualquer arquivo se o caminho recebido não for conferido.",
+  "Antes de executar, a validação resolve o caminho até o destino real e confere se ele fica dentro do que a tarefa pode tocar. Resolver vem primeiro, porque um caminho com voltas pode sair da pasta do projeto.",
+  "Uma lista de valores aceitos costuma ser mais segura que uma lista de proibidos, porque a proibição esquece casos. Se o argumento vira texto de um comando do sistema, o assunto é injeção."
+ ],
+ "exemplo": "Um agente de documentação pode ler arquivos da pasta do projeto, e a ferramenta aceita um caminho. Um pedido traz o caminho ../../config/senhas. Sem validação, o caminho sai da pasta e lê um arquivo de outro lugar. Com validação, o caminho é resolvido, fica fora da pasta e a chamada é recusada.",
+ "erros": [
+  "Validar o nome do argumento e não o valor que ele carrega.",
+  "Bloquear só as palavras perigosas e deixar passar o resto."
+ ],
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O mesmo caminho, com e sem a conferência",
+   "linhas": [
+    "Caminho dentro da pasta",
+    "Caminho que sai da pasta"
+   ],
+   "colunas": [
+    "Sem validação",
+    "Com validação"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Lê",
+      "o arquivo esperado"
+     ],
+     [
+      "certo",
+      "Lê",
+      "o arquivo esperado"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Lê fora",
+      "um arquivo de outro lugar"
+     ],
+     [
+      "certo",
+      "Recusa",
+      "o caminho fica fora da pasta"
+     ]
+    ]
+   ],
+   "nota": "A conferência tem que vir antes da execução."
+  }
+ ],
+ "desafio": {
+  "pergunta": "A ferramenta de leitura precisa abrir arquivos de outras pastas, mas só para ler. A conferência do caminho deve ser removida?",
+  "resposta": "Não. A conferência continua. Se a tarefa precisa de outras pastas, elas entram na lista de pastas permitidas, uma a uma."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

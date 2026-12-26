@@ -2,7 +2,7 @@
  "id": "g-isolar",
  "nome": "Isolar a causa",
  "pai": "g-depura",
- "ordem": 2,
+ "ordem": 4,
  "lugar": "Fica em Depuração por hipóteses porque é como se escolhe cada hipótese para eliminar o máximo de código por teste.",
  "patente": 7,
  "motivo": "Procurar linha por linha num caminho longo custa horas, e mudar várias coisas juntas apaga a pista de qual era a causa.",

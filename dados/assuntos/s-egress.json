@@ -1,0 +1,57 @@
+{
+ "id": "s-egress",
+ "nome": "Controle de saída de rede",
+ "pai": "s-limite",
+ "ordem": 5,
+ "lugar": "É o limite sobre para onde o agente pode mandar dados.",
+ "patente": 7,
+ "motivo": "Sem saída livre, a instrução escondida pode até enganar o modelo, mas não tem para onde enviar.",
+ "padrao": true,
+ "frase": "Controle de saída de rede define para quais endereços o agente pode enviar dados, e bloqueia todos os outros.",
+ "explicacao": [
+  "Um agente que lê texto de fora pode ser enganado. Se, além disso, pode abrir qualquer endereço, o engano chega a um destino escolhido por quem atacou. O controle de saída corta esse caminho sem depender de o modelo perceber o engano.",
+  "Na prática, cada chamada para fora passa por uma lista de destinos aprovados. Endereço fora da lista é recusado e fica registrado. Dado escrito dentro da própria URL também conta como envio, porque o endereço vira um canal."
+ ],
+ "exemplo": "Um agente de suporte lê registros de erro de clientes. Um registro traz um link com o nome do cliente escrito na URL, e o agente tenta abrir esse link. O ambiente recusa a chamada, porque o endereço não está na lista de destinos.",
+ "erros": [
+  "Liberar a internet inteira para o agente, para não precisar manter uma lista.",
+  "Filtrar só o domínio e esquecer que a URL também carrega dado."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como uma chamada para fora é julgada",
+   "passos": [
+    [
+     "passo",
+     "Agente chama um endereço",
+     "escolhido pelo modelo"
+    ],
+    [
+     "decisao",
+     "Está na lista de destinos?",
+     "a lista é fixa, não o modelo"
+    ],
+    [
+     "passo",
+     "Confere o conteúdo",
+     "o que vai junto na chamada"
+    ],
+    [
+     "fim",
+     "Envia ou recusa",
+     "a recusa fica registrada"
+    ]
+   ],
+   "volta": "Endereço fora da lista é recusado antes de qualquer envio."
+  }
+ ],
+ "desafio": {
+  "pergunta": "O agente precisa mandar um relatório para o endereço de um colega, que não está na lista. Você acrescenta o endereço ou o agente manda por outro caminho?",
+  "resposta": "Nenhum dos dois por padrão. O endereço entra na lista só depois de uma pessoa revisar, e o envio fica registrado. Mandar por outro caminho para contornar a lista seria pior."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

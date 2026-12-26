@@ -1,0 +1,51 @@
+{
+ "id": "g-falsea",
+ "nome": "Hipótese que pode cair",
+ "pai": "g-depura",
+ "ordem": 3,
+ "lugar": "É a unidade de trabalho da depuração por hipóteses.",
+ "patente": 7,
+ "motivo": "Suposição que nada derruba não elimina lugar nenhum e só alonga a procura.",
+ "padrao": true,
+ "frase": "Hipótese que pode cair é uma suposição escrita de modo que um teste ou uma olhada no sistema consiga mostrar que ela está errada.",
+ "exemplo": "Um sistema de reservas de salas deixa marcar uma sala já ocupada em cerca de 1 de cada 10 pedidos. Os números são inventados. A hipótese é que a verificação lê o horário antigo.",
+ "explicacao": [
+  "Escreva a suposição junto com o resultado que a derrubaria. Se o banco já mostra a reserva da outra pessoa no instante da verificação, a verificação leu certo e a hipótese cai. Sem essa segunda frase, qualquer resultado parece confirmar a ideia.",
+  "Hipótese caída não volta com outro nome. Dizer que a verificação lia um pouco atrasada, depois de ela ter lido certo, troca a regra por um palpite novo.",
+  "Prefira a suposição que cai com uma consulta curta, e não com uma semana de código. Quanto mais barato for o teste que a derruba, mais hipóteses cabem no mesmo dia."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Hipótese boa e hipótese vaga",
+   "colunas": [
+    [
+     "Boa",
+     [
+      "diz o resultado que a derrubaria",
+      "cabe em uma consulta ou um teste"
+     ]
+    ],
+    [
+     "Vaga",
+     [
+      "explica qualquer resultado",
+      "não diz onde olhar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Escrever uma suposição vaga, como o sistema está lento, que nenhum resultado contradiz.",
+  "Dar como confirmada a hipótese que ainda não foi derrubada."
+ ],
+ "desafio": {
+  "pergunta": "A hipótese do horário antigo caiu, mas a sala ocupada ainda entra no sistema. Qual suposição você testa em seguida?",
+  "resposta": "Uma suposição nova sobre o mesmo sintoma, como dois pedidos gravando ao mesmo tempo, com um teste que a derrube ou a confirme. Não uma regra nova sem teste."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

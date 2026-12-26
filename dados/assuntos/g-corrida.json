@@ -1,0 +1,52 @@
+{
+ "id": "g-corrida",
+ "nome": "Falha que some ao observar",
+ "pai": "g-intermit",
+ "ordem": 1,
+ "lugar": "É um tipo de falha intermitente, ligada ao tempo.",
+ "patente": 6,
+ "motivo": "Quem acrescenta registro e vê a falha sumir pode achar que consertou.",
+ "padrao": true,
+ "frase": "Falha que some ao observar é um defeito de tempo: ao acrescentar uma mensagem ou uma pausa, a ordem entre as tarefas muda e a falha desaparece.",
+ "exemplo": "Duas vendas tentam levar o último item do estoque ao mesmo tempo. A falha aparece em 4 de cada 200 execuções. Com uma mensagem a mais no caminho, ela não aparece em 200 execuções seguidas. Os números são inventados.",
+ "explicacao": [
+  "Desconfie do sumiço. Se a falha sumiu logo depois de uma mensagem a mais, o tempo mudou, e o tempo é a causa mais provável. Ela não foi consertada, só ficou escondida.",
+  "Procure o que as tarefas dividem: um contador, um arquivo ou uma linha de estoque. Escreva a sequência de cada tarefa, lado a lado, e veja em qual passo o valor se perde.",
+  "Para provar, force a ordem ruim só no teste, com uma pausa entre a leitura e a escrita. Se a falha aparece sempre, a causa está nessa janela. A correção fecha a janela, com uma operação indivisível ou um bloqueio. Depois, a mesma pausa não deve mais produzir a falha."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Falhas em 200 execuções",
+   "unidade": "falhas",
+   "max": 200,
+   "itens": [
+    [
+     "Sem mensagem",
+     4
+    ],
+    [
+     "Com mensagem",
+     0
+    ],
+    [
+     "Com pausa forçada",
+     200
+    ]
+   ],
+   "nota": "Números inventados. A pausa força a ordem ruim, e por isso a falha aparece em todas as execuções."
+  }
+ ],
+ "erros": [
+  "Dar por resolvido porque a falha sumiu depois de um registro.",
+  "Mexer no tempo, com uma pausa maior, e chamar isso de conserto."
+ ],
+ "desafio": {
+  "pergunta": "Você acrescentou um registro e a falha sumiu. O registro só escreve texto. Basta para fechar o chamado?",
+  "resposta": "Não. Falta achar o estado compartilhado e forçar a ordem ruim. Sem isso, a falha só ficou escondida."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

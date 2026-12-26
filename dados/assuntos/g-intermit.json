@@ -1,0 +1,99 @@
+{
+ "id": "g-intermit",
+ "nome": "Falha intermitente",
+ "pai": "g-depura",
+ "ordem": 7,
+ "lugar": "É o caso em que a falha não repete quando se quer.",
+ "patente": 7,
+ "motivo": "Corrigir sem controlar a condição faz a falha sumir por sorte e voltar depois.",
+ "padrao": true,
+ "frase": "Falha intermitente é um defeito que aparece em algumas execuções e não em outras, mesmo com a mesma entrada aparente.",
+ "problema": "Um relatório de fechamento falha uma vez por semana e nunca quando alguém está olhando. Depois de três semanas certas, o time declara o defeito resolvido, e a soma volta a errar. Os números são inventados.",
+ "exemplo": {
+  "cena": "Um relatório semanal de vendas, rodado de madrugada, soma errado em algumas semanas. Os números são inventados para a história.",
+  "passos": [
+   "Na primeira semana errada, a equipe refaz a soma à mão: as vendas estão no banco, mas o total do relatório não as inclui. Ninguém muda nada.",
+   "O time acrescenta mensagens no código, as semanas seguintes saem certas e ele declara o defeito resolvido.",
+   "Na quarta semana a soma volta a errar. Ao comparar as semanas erradas, a equipe vê que todas tinham vendas gravadas depois da meia-noite, num fuso diferente do servidor.",
+   "O relatório passa a ler a data no fuso da loja. Com essa correção, a soma bate nas seis semanas do histórico."
+  ]
+ },
+ "explicacao": [
+  "O relatório errava em semanas sem nada em comum à vista. Refazer a soma mostrou que o dado estava lá e o problema estava no caminho. Ver uma semana certa prova pouco, porque ela pode ter sido só uma semana sem a condição.",
+  "Para procurar a condição, ajuda separá-la em três famílias. Tempo: duas coisas acontecem na mesma janela, e o resultado depende de quem chega primeiro. Dado: só certos registros disparam o caminho errado, como vendas perto da meia-noite. Ambiente: a falha só aparece numa máquina, num fuso ou numa versão. Cada família pede uma prova diferente.",
+  "Saber a família diz onde procurar, não prova a causa. A prova que vale é a da condição: rodar o relatório na janela suspeita, sem a correção, e ver o erro. Depois, com a correção, ver o erro não voltar. A família de tempo tem página própria, a de falha que some ao observar.",
+  "Uma correção que só trata o sintoma, como refazer o relatório à mão, deixa a condição no lugar. Ela volta na próxima janela, como aconteceu com a soma."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três famílias de condição",
+   "colunas": [
+    [
+     "Tempo",
+     [
+      "duas tarefas na mesma janela",
+      "o resultado depende de quem chega antes"
+     ]
+    ],
+    [
+     "Dado",
+     [
+      "só certos registros disparam o erro",
+      "por exemplo, vendas perto da meia-noite"
+     ]
+    ],
+    [
+     "Ambiente",
+     [
+      "a máquina, o fuso ou a versão",
+      "o mesmo código dá outro resultado"
+     ]
+    ]
+   ]
+  },
+  {
+   "tipo": "fluxo",
+   "titulo": "Como provar a condição",
+   "passos": [
+    [
+     "passo",
+     "Anota o contexto",
+     "dia, hora e versão"
+    ],
+    [
+     "decisao",
+     "A falha se repete no contexto?",
+     "roda na janela suspeita"
+    ],
+    [
+     "passo",
+     "Põe a correção",
+     "e roda de novo na mesma janela"
+    ],
+    [
+     "fim",
+     "Erro não volta",
+     "só então o conserto está provado"
+    ]
+   ],
+   "volta": "Se o erro volta com a correção, a condição não era a suspeita."
+  }
+ ],
+ "partes": {
+  "g-corrida": "é a família de tempo: a falha depende da ordem entre tarefas e some quando alguém mexe no tempo"
+ },
+ "erros": [
+  "Chamar a falha de problema de tempo, sem dizer qual tarefa, qual dado ou qual máquina.",
+  "Corrigir o sintoma, como refazer o relatório à mão, e deixar a condição no lugar."
+ ],
+ "comecar": "Anote quando a falha apareceu: dia, hora, versão e o que rodou antes. Depois compare com um dia em que ela não apareceu e liste tudo que muda, antes de tocar em qualquer linha de código.",
+ "desafio": {
+  "pergunta": "O relatório falhou na semana passada e não na anterior. A única coisa que mudou entre elas foi a versão do sistema. Qual família você investiga primeiro?",
+  "resposta": "Ambiente, porque é o que mudou. Confirme com a prova: rodar na versão antiga, na mesma janela, e ver se a falha volta. Não declare a versão culpada só porque mudou."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
