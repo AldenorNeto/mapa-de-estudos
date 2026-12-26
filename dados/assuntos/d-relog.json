@@ -1,0 +1,62 @@
+{
+ "id": "d-relog",
+ "nome": "Relógios e ordem",
+ "pai": "dist",
+ "ordem": 8,
+ "lugar": "Só há relógios discordando quando existem várias máquinas, e saber o que veio antes é problema de todo sistema distribuído.",
+ "patente": 5,
+ "motivo": "Ordenar eventos pelo horário de máquinas diferentes apaga a alteração mais nova sem dar erro, e o defeito só aparece no dado.",
+ "frase": "Relógios e ordem trata de como saber o que aconteceu antes quando cada máquina marca uma hora um pouco diferente.",
+ "explicacao": [
+  "O relógio de parede diz a data e a hora. Ajustado pela rede, pode pular para trás. Para medir duração, use o monotônico, que não dá esses saltos.",
+  "O relógio lógico de Lamport é um contador que cada máquina aumenta a cada evento e envia nas mensagens. Quem recebe fica com o maior valor e soma 1. Se A causou B, o número de A é menor. O contrário não vale.",
+  "O relógio vetorial guarda um contador por máquina. Com ele dá para ver que duas mudanças foram concorrentes, quando nenhuma sabia da outra."
+ ],
+ "exemplo": "O servidor B está 3 segundos adiantado. Às 10h00m00 Ana salva Rua 1 por B, marcada 10h00m03. Um segundo depois ela corrige para Rua 2 por A, marcada 10h00m01. Vence a maior hora: fica Rua 1.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Qual relógio responde o quê",
+   "colunas": [
+    [
+     "De parede",
+     [
+      "que horas são",
+      "pode pular para trás",
+      "não garante a ordem entre máquinas"
+     ]
+    ],
+    [
+     "Monotônico",
+     [
+      "quanto tempo passou",
+      "só vale dentro da máquina",
+      "bom para prazos"
+     ]
+    ],
+    [
+     "Lógico",
+     [
+      "o que pode ter causado o quê",
+      "não diz a hora",
+      "o vetorial revela concorrência"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Decidir quem vence pela hora de máquinas diferentes.",
+  "Medir um timeout com o relógio de parede.",
+  "Achar que sincronizar os relógios elimina toda a diferença entre eles."
+ ],
+ "desafio": {
+  "pergunta": "Ana passa a enviar, com a correção, o número de versão que leu depois de salvar Rua 1. Como o sistema aceita Rua 2 mesmo com B adiantado?",
+  "resposta": "Ele compara versões, não horas. A correção parte da versão que já tem Rua 1, então veio depois dela e gera a versão seguinte. Uma escrita feita sobre versão antiga é tratada como conflito."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

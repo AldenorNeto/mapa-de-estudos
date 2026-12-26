@@ -1,0 +1,49 @@
+{
+ "id": "a-graphql",
+ "nome": "GraphQL",
+ "pai": "w-api",
+ "ordem": 5,
+ "lugar": "É outro jeito de desenhar uma API: um só endereço, um esquema tipado e uma consulta escrita pelo cliente.",
+ "patente": 4,
+ "motivo": "Dá liberdade ao cliente e transfere ao servidor o trabalho de limitar o custo, o que um exemplo que só funciona não mostra.",
+ "frase": "GraphQL é um tipo de API em que o cliente descreve os campos que quer e recebe a resposta nesse mesmo formato.",
+ "explicacao": [
+  "O servidor publica um esquema com tipos e campos. Cada campo é atendido por uma função, o resolver. Uma lista com um campo ligado pode gerar o problema N+1: uma busca para a lista e outra para cada item.",
+  "A saída comum é juntar as buscas do mesmo instante numa só, com um carregador em lote como o DataLoader.",
+  "Como o cliente monta a consulta, limite a profundidade, a quantidade de itens e o custo estimado. Se todos os clientes são seus, aceite só consultas registradas antes. A resposta pode vir com 200 e trazer erros parciais no corpo."
+ ],
+ "exemplo": "Um app de cinema pede 20 filmes com o nome do diretor. Sem cuidado, o servidor faz 1 busca de filmes e 20 de diretores, 21 no total. Em lote, faz 2.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Buscas no banco para 20 filmes",
+   "unidade": " buscas",
+   "max": 21,
+   "itens": [
+    [
+     "Um resolver por filme",
+     21
+    ],
+    [
+     "Diretores em lote",
+     2
+    ]
+   ],
+   "nota": "1 busca da lista mais 20 de diretor, contra 1 da lista mais 1 com todos os diretores."
+  }
+ ],
+ "erros": [
+  "Conferir permissão só na entrada e não em cada campo sensível.",
+  "Contar pedidos para limitar uso, quando um único pedido pode custar muito.",
+  "Tratar status 200 como sucesso sem olhar o campo errors."
+ ],
+ "desafio": {
+  "pergunta": "Alguém pede filmes, o diretor de cada um, os filmes de cada diretor e assim por diante. O lote resolve?",
+  "resposta": "Não basta. Ele reduz o número de buscas, mas o resultado ainda cresce a cada nível. Limite a profundidade, o tamanho das listas e o custo, e recuse antes de executar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

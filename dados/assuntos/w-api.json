@@ -125,7 +125,13 @@
  ],
  "partes": {
   "a-versao": "deixa mudar o formato da matrícula sem quebrar o app já instalado",
-  "a-pagina": "entrega a lista de matrículas em lotes, em vez de inteira"
+  "a-pagina": "entrega a lista de matrículas em lotes, em vez de inteira",
+  "a-rest": "o estilo em que a matrícula tem endereço próprio e o método diz o que fazer com ela",
+  "a-grpc": "a opção de contrato binário para a conversa entre os serviços internos do curso",
+  "a-graphql": "a opção em que o app escolhe quais campos da matrícula quer receber",
+  "a-contr": "a descrição do POST de matrícula que o app e o servidor podem conferir",
+  "a-erro": "como dizer ao app que faltou o aluno, sem expor o que há por dentro",
+  "a-idem": "o que permite ao app repetir a cobrança de 200 reais sem pagar duas vezes"
  },
  "erros": [
   "Numa API REST, responder 200 quando o pedido falhou, com o erro só no corpo.",

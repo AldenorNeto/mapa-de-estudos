@@ -1,0 +1,62 @@
+{
+ "id": "a-rest",
+ "nome": "REST",
+ "pai": "w-api",
+ "ordem": 3,
+ "lugar": "É o estilo mais comum de desenhar uma API sobre HTTP, com endereços para as coisas e verbos para as ações.",
+ "patente": 5,
+ "motivo": "É o dia a dia de quem faz web, e o verbo e o código escolhidos dizem a clientes e proxies o que podem repetir ou guardar.",
+ "frase": "REST é um estilo de API em que cada coisa tem um endereço e o método HTTP diz o que fazer com ela.",
+ "explicacao": [
+  "Um recurso é uma coisa com endereço, como /livros/7. O método dá a intenção: GET lê, POST cria ou processa, PUT substitui e DELETE remove.",
+  "GET é seguro, ou seja, não pede mudança. PUT, DELETE e GET são idempotentes: repetir deixa o mesmo efeito. POST não promete isso. Por isso um cliente pode repetir os três primeiros, e a resposta de um GET pode ficar em cache.",
+  "O código resume o resultado: 201 criou, 204 deu certo sem corpo, 400 pedido malformado, 404 não achou, 409 conflito. Com um ETag, marca da versão do recurso, o cliente pergunta se mudou e recebe 304 sem o corpo."
+ ],
+ "exemplo": "Numa biblioteca, GET /livros/7 traz o livro com ETag \"v3\". POST /emprestimos cria o empréstimo 12 e responde 201. Ao reler o livro enviando v3, o app recebe 304 se nada mudou.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada método promete",
+   "colunas": [
+    [
+     "Só leitura",
+     [
+      "GET",
+      "HEAD",
+      "podem ser repetidos"
+     ]
+    ],
+    [
+     "Muda, mas repete igual",
+     [
+      "PUT",
+      "DELETE",
+      "mesmo efeito na segunda vez"
+     ]
+    ],
+    [
+     "Sem promessa",
+     [
+      "POST",
+      "PATCH",
+      "repetir pode duplicar"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar GET para apagar ou alterar algo.",
+  "Pôr verbo no endereço, como /apagarLivro, ignorando o método.",
+  "Responder 200 para qualquer resultado."
+ ],
+ "desafio": {
+  "pergunta": "O app pede um empréstimo com POST, a resposta se perde e ele quer repetir. É seguro?",
+  "resposta": "Não por si só: POST pode criar um segundo empréstimo. Use uma chave de idempotência, ou deixe o cliente escolher o identificador e criar com PUT, por exemplo em /emprestimos/9f2a, se a API permitir."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

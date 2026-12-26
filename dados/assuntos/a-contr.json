@@ -1,0 +1,57 @@
+{
+ "id": "a-contr",
+ "nome": "Contrato de API",
+ "pai": "w-api",
+ "ordem": 6,
+ "lugar": "É a descrição escrita do que a API aceita e devolve, da qual saem código, testes e documentação.",
+ "patente": 6,
+ "motivo": "É o que impede uma mudança de campo, escrita em segundos, de quebrar em silêncio um consumidor que ninguém abriu.",
+ "frase": "Contrato de API é a descrição precisa, que uma máquina consegue ler, das operações, dos dados e das respostas de uma API.",
+ "explicacao": [
+  "Em APIs HTTP, o formato mais usado é o OpenAPI, escrito em YAML ou JSON. Ele lista caminhos, parâmetros, corpos, respostas e regras como campo obrigatório.",
+  "Escrever o contrato antes do código deixa os dois lados combinarem o formato e trabalharem em paralelo, o consumidor usando um servidor falso. Gerar o contrato a partir do código é mais fácil, mas ele só registra o que já foi feito.",
+  "O contrato rende quando é conferido: uma ferramenta compara a versão nova com a anterior e barra o que quebra, e testes checam se o servidor responde como prometeu. A compatibilidade de forma não pega mudança de significado."
+ ],
+ "exemplo": "A API de um estacionamento promete valor em número. Um assistente de código muda para texto, \"12,50\", e os testes do servidor são ajustados junto. A comparação de contratos acusa a troca de tipo antes do merge.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "A mudança do campo valor",
+   "passos": [
+    [
+     "passo",
+     "Código muda valor",
+     "de número para texto"
+    ],
+    [
+     "passo",
+     "Gera o contrato novo",
+     ""
+    ],
+    [
+     "decisao",
+     "Quebra o anterior?",
+     "compara os dois"
+    ],
+    [
+     "fim",
+     "Merge barrado",
+     "o tipo de valor mudou"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Manter o contrato num documento que ninguém confere contra o servidor.",
+  "Achar que acrescentar é sempre seguro: um valor novo de lista pode quebrar clientes estritos."
+ ],
+ "desafio": {
+  "pergunta": "No estacionamento, valor continua número, mas passa de reais para centavos. A comparação de contratos acusa?",
+  "resposta": "Não: nome e tipo são os mesmos, e 12,5 vira 1250. Mantenha valor em reais, publique um campo novo, como valor_centavos, e descreva a unidade no contrato."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

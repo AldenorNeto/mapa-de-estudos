@@ -1,0 +1,106 @@
+{
+ "id": "d-descob",
+ "nome": "Descoberta de serviços",
+ "pai": "comunic",
+ "ordem": 5,
+ "lugar": "Antes de um serviço falar com outro, ele precisa saber em que endereço há uma cópia viva.",
+ "patente": 4,
+ "motivo": "Instâncias sobem, caem e trocam de IP o tempo todo, e um endereço velho vira erro intermitente difícil de rastrear.",
+ "frase": "Descoberta de serviços é o jeito de um programa achar, na hora, o endereço de uma cópia funcionando de outro.",
+ "explicacao": [
+  "Endereço fixo no código quebra quando a máquina muda. A saída é um nome. O DNS traduz o nome em endereço, mas clientes guardam a resposta por um tempo e podem insistir num IP morto.",
+  "Um registro de serviços é a lista das instâncias disponíveis. Na descoberta pelo cliente, quem chama consulta a lista e escolhe. Na descoberta pelo servidor, chama um balanceador fixo, que escolhe por ele.",
+  "A retirada pela checagem de saúde não é imediata. Com uma a cada 10 segundos e 3 falhas, a instância morta recebe pedidos por uns 30 segundos. Checagem severa demais retira instâncias só lentas."
+ ],
+ "exemplo": "A loja chama o serviço de frete, que tem três instâncias. A instância 2 trava e para de passar na checagem. O registro a retira, e os pedidos seguintes vão para a 1 e a 3.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "A loja acha uma instância de frete",
+   "nos": [
+    [
+     "loja",
+     "passo",
+     "Loja",
+     "Pergunta quem está disponível e escolhe."
+    ],
+    [
+     "reg",
+     "dado",
+     "Registro",
+     "Mantém a lista das instâncias saudáveis."
+    ],
+    [
+     "f1",
+     "passo",
+     "Frete 1",
+     "Passa na checagem."
+    ],
+    [
+     "f2",
+     "passo",
+     "Frete 2",
+     "Travou e saiu da lista."
+    ],
+    [
+     "f3",
+     "passo",
+     "Frete 3",
+     "Passa na checagem."
+    ]
+   ],
+   "fileiras": [
+    [
+     "loja"
+    ],
+    [
+     "reg"
+    ],
+    [
+     "f1",
+     "f2",
+     "f3"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "f1",
+     "reg",
+     "Passa na checagem e fica na lista.",
+     "dado"
+    ],
+    [
+     "f2",
+     "reg",
+     "Falha na checagem e é retirada.",
+     "dado"
+    ],
+    [
+     "f3",
+     "reg",
+     "Passa na checagem e fica na lista.",
+     "dado"
+    ],
+    [
+     "reg",
+     "loja",
+     "Informa as instâncias 1 e 3.",
+     "dado"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar o IP resolvido para sempre.",
+  "Checar só se a porta abre, enquanto o serviço já não consegue responder."
+ ],
+ "desafio": {
+  "pergunta": "A loja usa só DNS, que já omite instância com falha, e guarda a resposta por 60 segundos. A instância 2 trava. O que a loja precisa fazer até o nome ser consultado de novo?",
+  "resposta": "Contar com chamadas falhando para a 2. Precisa de prazo curto e de repetir em outra instância, se o pedido puder ser repetido sem novo efeito."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

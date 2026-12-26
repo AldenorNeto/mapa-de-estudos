@@ -1,0 +1,69 @@
+{
+ "id": "a-idem",
+ "nome": "Chave de idempotência",
+ "pai": "w-api",
+ "ordem": 8,
+ "lugar": "É uma regra do desenho da API para operações que criam ou cobram e que o cliente pode precisar repetir.",
+ "patente": 7,
+ "motivo": "Quando a resposta se perde, sem a chave só restam duas apostas ruins: repetir e duplicar o pagamento, ou desistir sem saber.",
+ "frase": "Chave de idempotência é um identificador que o cliente envia para o servidor reconhecer um pedido repetido e não executá-lo outra vez.",
+ "explicacao": [
+  "O cliente cria a chave antes da primeira tentativa e a repete em todas. O servidor a grava com restrição de unicidade, junto com um resumo do corpo, o estado e a resposta. Ela vale por cliente e operação.",
+  "Chave nova: executa. Concluída: devolve a resposta guardada. Em andamento: 409. Mesma chave com corpo diferente: 422. São códigos propostos num rascunho do IETF, ainda não uma norma.",
+  "Se o efeito é no mesmo banco, grave chave e efeito numa só transação. Se é num serviço externo, repasse uma chave a ele. Guarde por mais tempo que a última repetição possível. A Stripe, na API v1, remove chaves com ao menos 24 horas."
+ ],
+ "exemplo": "Uma conta de luz de 90 reais é paga com a chave k-51. O banco debita, mas a resposta se perde. O app repete com k-51 e recebe o mesmo comprovante, sem novo débito.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que fazer quando k-51 chega",
+   "linhas": [
+    "Corpo igual",
+    "Corpo diferente"
+   ],
+   "colunas": [
+    "Primeira em andamento",
+    "Primeira concluída"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "409",
+      "tente de novo depois"
+     ],
+     [
+      "certo",
+      "Mesmo comprovante",
+      "sem novo débito"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "422",
+      "chave reusada errado"
+     ],
+     [
+      "certo",
+      "422",
+      "chave reusada errado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Gerar outra chave a cada tentativa.",
+  "Procurar a chave e inserir depois, deixando dois pedidos passarem juntos."
+ ],
+ "desafio": {
+  "pergunta": "A fila do app reenvia k-51 três dias depois, e o banco apaga chaves após 24 horas. O que acontece?",
+  "resposta": "A chave parece nova e a conta pode ser debitada outra vez. Guarde por mais que a janela de repetição, ou barre no negócio, com unicidade no código da conta paga."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

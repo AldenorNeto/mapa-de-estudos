@@ -1,0 +1,53 @@
+{
+ "id": "d-falac",
+ "nome": "Falácias dos sistemas distribuídos",
+ "pai": "dist",
+ "ordem": 7,
+ "lugar": "São as suposições que um programa local permite e que deixam de valer quando as partes passam a conversar pela rede.",
+ "patente": 6,
+ "motivo": "Cada falácia aceita sem perceber vira um código que funciona na máquina de quem escreveu e falha na rede de verdade.",
+ "frase": "Falácias dos sistemas distribuídos são suposições falsas sobre a rede que parecem verdadeiras enquanto tudo roda numa máquina só.",
+ "explicacao": [
+  "A lista clássica, da Sun Microsystems, diz: a rede é confiável, a latência é zero, a banda é infinita e a rede é segura. Latência é a demora para uma mensagem chegar ao outro lado.",
+  "As outras quatro: a topologia não muda, há um só administrador, transportar dados não custa nada e a rede é toda igual. Topologia é quem está ligado a quem.",
+  "Elas servem como perguntas de revisão. Se esta chamada falhar, demorar ou for escutada, o que acontece? Código gerado pode tratar chamada remota como função comum."
+ ],
+ "exemplo": "Uma tela de orçamento pede o preço de 200 itens, um por chamada. No notebook, cada chamada leva 1 ms e a tela abre em 0,2 segundo. Com o serviço a 80 ms, são 200 vezes 80, ou 16 segundos.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto a tela de orçamento demora",
+   "unidade": " s",
+   "max": 16,
+   "itens": [
+    [
+     "200 chamadas no notebook",
+     0.2
+    ],
+    [
+     "200 chamadas na rede real",
+     16
+    ],
+    [
+     "1 chamada com os 200 itens",
+     0.08
+    ]
+   ],
+   "nota": "Números inventados: 1 ms ou 80 ms por chamada, uma depois da outra. A chamada única ignora o tempo de montar a lista."
+  }
+ ],
+ "erros": [
+  "Testar só na própria máquina, onde a latência quase não aparece.",
+  "Deixar uma chamada remota sem prazo, como se a resposta sempre viesse.",
+  "Confiar num pedido só porque ele veio da rede interna."
+ ],
+ "desafio": {
+  "pergunta": "A equipe troca as 200 chamadas por uma só, com os 200 itens. Que suposição ainda pode derrubar a tela de orçamento?",
+  "resposta": "A de que a rede é confiável. A chamada única ainda pode falhar ou nunca responder. Ela precisa de prazo, de uma mensagem clara ao usuário e de repetição com limite."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

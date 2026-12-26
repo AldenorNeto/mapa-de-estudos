@@ -151,7 +151,9 @@
  "partes": {
   "w-api": "o contrato pelo qual um serviço chama outro e recebe a resposta, como na pergunta ao convênio",
   "msg": "o caminho indireto, com broker, filas e garantias, que deixa o aviso do lembrete esperar",
-  "d-evt": "o desenho em que vários serviços reagem a fatos publicados, sem que quem publica os conheça"
+  "d-evt": "o desenho em que vários serviços reagem a fatos publicados, sem que quem publica os conheça",
+  "d-webhook": "o aviso por HTTP que um sistema de fora manda, como o de um sinal pago",
+  "d-descob": "o jeito de a agenda achar uma cópia viva do serviço que vai chamar"
  },
  "erros": [
   "Fazer tudo por chamada direta, em cadeia, e deixar um serviço lento parar todos os anteriores.",

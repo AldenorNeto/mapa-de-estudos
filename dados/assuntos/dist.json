@@ -63,7 +63,9 @@
   "consist": "Define o que uma leitura pode ver logo depois de uma escrita, e quanto isso custa.",
   "resil": "Impede que a lentidão da cobrança derrube a loja inteira ao se espalhar pelas chamadas.",
   "d-consenso": "Faz várias máquinas concordarem num mesmo valor, como qual delas responde pelo pedido, mesmo se uma cair.",
-  "d-shard": "Divide os pedidos entre servidores quando eles já não cabem numa máquina só."
+  "d-shard": "Divide os pedidos entre servidores quando eles já não cabem numa máquina só.",
+  "d-falac": "Lembra que a rede entre a loja e a cobrança falha, demora e pode ser escutada, antes que o código suponha o contrário.",
+  "d-relog": "Define como saber qual mudança do pedido veio antes, já que cada servidor marca uma hora um pouco diferente."
  },
  "erros": [
   "Achar que uma máquina a mais deixa o sistema sempre mais rápido e mais seguro.",

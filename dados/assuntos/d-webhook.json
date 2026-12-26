@@ -1,0 +1,63 @@
+{
+ "id": "d-webhook",
+ "nome": "Webhooks",
+ "pai": "comunic",
+ "ordem": 4,
+ "lugar": "É um jeito de um sistema avisar outro pela rede: quem tem a novidade chama um endereço do interessado.",
+ "patente": 5,
+ "motivo": "Um endereço de webhook é uma porta aberta na internet que dispara ações, e o aviso pode chegar repetido, atrasado ou forjado.",
+ "frase": "Webhook é uma chamada HTTP que um sistema faz no seu servidor para avisar que algo aconteceu.",
+ "explicacao": [
+  "Sem webhook, você pergunta de tempos em tempos se há novidade. Com ele, o provedor chama você. Como qualquer um pode chamar esse endereço, confira a assinatura, em geral um HMAC do corpo com um segredo combinado.",
+  "Calcule sobre o corpo como chegou, antes de convertê-lo. Havendo horário assinado, recuse avisos velhos, o que dificulta repetir uma mensagem capturada.",
+  "Muitos provedores repetem o envio quando não recebem sucesso, outros não, e alguns não garantem a ordem. Guarde o identificador do aviso, coloque o trabalho numa fila e responda logo um código 2xx. O GitHub, por exemplo, espera no máximo 10 segundos."
+ ],
+ "exemplo": "Uma bilheteria recebe o aviso evt_9: pedido 77 pago. Ela confere a assinatura, grava evt_9, responde 200 e emite o ingresso depois. Se evt_9 chegar de novo, responde 200 e não emite outro.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O aviso evt_9 na bilheteria",
+   "passos": [
+    [
+     "decisao",
+     "Assinatura confere?",
+     "se não, recusa"
+    ],
+    [
+     "decisao",
+     "evt_9 já foi visto?",
+     "se sim, só responde 200"
+    ],
+    [
+     "passo",
+     "Grava e enfileira",
+     "registro do trabalho a fazer"
+    ],
+    [
+     "passo",
+     "Responde 200",
+     "sem esperar o ingresso"
+    ],
+    [
+     "fim",
+     "Emite o ingresso",
+     "um só, pela fila"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Emitir o ingresso antes de responder e estourar o prazo do provedor.",
+  "Aceitar o aviso sem conferir a assinatura.",
+  "Contar que todo aviso chega, sem nunca conciliar com o provedor."
+ ],
+ "desafio": {
+  "pergunta": "Na bilheteria, o aviso de estorno do pedido 77 chega antes do aviso de pagamento. O que fazer quando o de pagamento chegar?",
+  "resposta": "Não aplicar pela ordem de chegada. Consulte no provedor o estado atual do pedido 77. Ele está estornado, então o ingresso não é emitido."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

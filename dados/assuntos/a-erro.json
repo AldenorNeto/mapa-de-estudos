@@ -1,0 +1,54 @@
+{
+ "id": "a-erro",
+ "nome": "Erros de API",
+ "pai": "w-api",
+ "ordem": 7,
+ "lugar": "Os erros fazem parte do que a API promete, tanto quanto as respostas de sucesso.",
+ "patente": 5,
+ "motivo": "É pela resposta de erro que o cliente decide repetir, corrigir ou desistir, e é por ela que detalhes internos costumam vazar.",
+ "frase": "Erros de API são as respostas de falha, que dizem ao cliente o que houve e o que dá para fazer.",
+ "explicacao": [
+  "O código de status vem primeiro: 4xx aponta um problema no cliente, 5xx que o servidor falhou. 401 é falta de identificação, 403 é falta de permissão, 409 é conflito e 429 é excesso de pedidos, que pede espera antes de repetir.",
+  "O corpo deve ter um formato só. A RFC 9457 define o problem details, com tipo application/problem+json e os campos type, title, status, detail e instance. O programa decide pelo type, não pelo texto.",
+  "Para fora vai o necessário para corrigir. Rastro de pilha, SQL, versão de biblioteca e caminho de arquivo ficam no log, ligados à resposta por um identificador."
+ ],
+ "exemplo": "Alguém reserva a sala 2 às 14h, já ocupada. A API responde 409 com type /erros/sala-ocupada e detail \"A sala 2 está reservada das 14h às 15h\". O app oferece outro horário.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que vai para onde numa falha de reserva",
+   "colunas": [
+    [
+     "Vai na resposta",
+     [
+      "409 e o type",
+      "a sala e o horário",
+      "o identificador da ocorrência"
+     ]
+    ],
+    [
+     "Fica no log",
+     [
+      "a consulta ao banco",
+      "o rastro de pilha",
+      "o mesmo identificador"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Responder 200 com um campo de erro no corpo.",
+  "Devolver a mensagem da exceção direto ao cliente.",
+  "Fazer o cliente comparar frases, que mudam numa revisão de texto."
+ ],
+ "desafio": {
+  "pergunta": "Na reserva da sala 2, o banco cai. A API deve responder 409 ou um 5xx, e o que manda no corpo?",
+  "resposta": "Um 5xx, como 503 se a queda for temporária, porque o pedido não tem defeito. O corpo traz um type estável, uma mensagem sem detalhes internos e o identificador para procurar no log."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

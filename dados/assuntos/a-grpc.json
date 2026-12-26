@@ -1,0 +1,29 @@
+{
+ "id": "a-grpc",
+ "nome": "gRPC",
+ "pai": "w-api",
+ "ordem": 4,
+ "lugar": "É outra forma de desenhar uma API: chama-se um procedimento remoto com contrato e mensagens binárias.",
+ "patente": 4,
+ "motivo": "Aparece sobretudo entre serviços internos, e escolhê-lo muda o contrato, o navegador, o balanceamento e a forma de depurar.",
+ "frase": "gRPC é um jeito de um programa chamar funções de outro pela rede, com contrato definido e mensagens binárias sobre HTTP/2.",
+ "explicacao": [
+  "O contrato fica num arquivo .proto, em Protocol Buffers, que gera o código dos dois lados. Cada campo tem um número, que viaja no lugar do nome. Nunca reaproveite o número de um campo apagado: reserve-o.",
+  "Há quatro formatos: um pedido e uma resposta, fluxo do servidor, fluxo do cliente e fluxo nos dois sentidos. O cliente deve definir um deadline. Cancelar não desfaz o que já foi feito.",
+  "O navegador não fala gRPC direto: usa gRPC-Web, em geral por um proxy, sem fluxo do cliente nem nos dois sentidos. E como uma conexão leva muitas chamadas, balancear só por conexão pode sobrecarregar um servidor."
+ ],
+ "exemplo": "Numa frota de entregas, o rastreador de cada carro abre um fluxo e envia a posição a cada segundo. Já o painel web consulta por uma API HTTP com JSON.",
+ "erros": [
+  "Reusar o número de um campo removido e fazer dado antigo ser lido como outro.",
+  "Chamar sem prazo e deixar pedidos presos."
+ ],
+ "desafio": {
+  "pergunta": "A frota passa de 1 para 3 servidores atrás de um balanceador por conexão, mas um deles recebe quase tudo. Por quê?",
+  "resposta": "Cada fluxo fica preso à conexão em que nasceu, e conexões longas não se redistribuem. É preciso balancear por chamada, num balanceador que entenda HTTP/2 ou no cliente, e encerrar e reabrir fluxos e conexões de tempos em tempos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
