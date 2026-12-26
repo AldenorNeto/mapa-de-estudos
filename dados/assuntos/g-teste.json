@@ -120,7 +120,9 @@
   "g-duble": "os substitutos que isolam o teste do que é lento, caro ou perigoso",
   "g-flaky": "o defeito da própria suíte, que desgasta a confiança no resultado",
   "g-contr": "a conferência da fronteira entre serviços, um lado de cada vez",
-  "g-cobert": "o mapa do que os testes executaram, para achar o que ficou de fora"
+  "g-cobert": "o mapa do que os testes executaram, para achar o que ficou de fora",
+  "g-explor": "a busca com objetivo e tempo marcado pelo que ninguém pensou em automatizar",
+  "g-massa": "o material dos testes, que decide quais casos aparecem e se há dado pessoal em risco"
  },
  "erros": [
   "Achar que cobertura alta de linhas prova que os testes são bons.",

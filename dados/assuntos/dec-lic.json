@@ -1,0 +1,58 @@
+{
+ "id": "dec-lic",
+ "nome": "Licença e autoria do código",
+ "pai": "dec-resp",
+ "ordem": 6,
+ "lugar": "Fica dentro de responsabilidade porque quem entrega o código responde pelo direito de usá-lo, mesmo escrito pela IA.",
+ "patente": 6,
+ "motivo": "Um trecho sem permissão ou com licença recíproca pode obrigar a abrir código ou refazer parte do produto.",
+ "padrao": true,
+ "frase": "Licença diz o que se pode fazer com um código alheio, e autoria diz de quem ele é.",
+ "explicacao": [
+  "Licença permissiva, como MIT, vale até em produto fechado, guardando o aviso de autoria. A recíproca, como GPL, exige a mesma licença no derivado que você distribui. Há recíprocas mais fracas, como a MPL, que alcançam só os arquivos dela. A AGPL alcança também a versão modificada usada pela rede. Código público sem licença não está liberado: o direito autoral já o protege.",
+  "Com IA há duas dúvidas. O trecho gerado pode repetir o de alguém, e ferramentas apontam coincidências só nas bases que conhecem. E a autoria é incerta: no Brasil, a lei diz que autor é pessoa física. Em programa feito como parte do trabalho, o direito é do empregador, salvo acordo diferente.",
+  "Chame o jurídico quando houver licença recíproca, código sem licença ou venda do sistema."
+ ],
+ "exemplo": "Uma biblioteca vai ceder a outras o seu sistema de empréstimos. O agente colou nele uma função de um repositório público sem arquivo de licença.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada origem pede antes de distribuir",
+   "colunas": [
+    [
+     "Permissiva",
+     [
+      "pode entrar em produto fechado",
+      "mantenha o aviso de autoria"
+     ]
+    ],
+    [
+     "Recíproca",
+     [
+      "o que você distribui pode ter de segui-la",
+      "chame o jurídico"
+     ]
+    ],
+    [
+     "Sem licença",
+     [
+      "não há permissão",
+      "peça ao autor ou troque"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Pensar que estar público na internet é o mesmo que estar liberado.",
+  "Perguntar à IA se o trecho é original e aceitar a resposta."
+ ],
+ "desafio": {
+  "pergunta": "O autor da função não responde ao pedido de permissão. A biblioteca pode ceder o sistema mesmo assim, citando o nome dele?",
+  "resposta": "Não. Citar não dá permissão. Uso uma biblioteca com licença que sirva ou reescrevo sem copiar e, na dúvida, pergunto ao jurídico."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

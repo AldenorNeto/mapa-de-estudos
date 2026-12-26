@@ -1,0 +1,69 @@
+{
+ "id": "dec-usoia",
+ "nome": "Regras para usar IA",
+ "pai": "dec-resp",
+ "ordem": 5,
+ "lugar": "Fica dentro de responsabilidade porque alguém responde pelo que a IA recebe e produz, e a regra diz quem.",
+ "patente": 7,
+ "motivo": "Colar um dado numa ferramenta não aprovada leva um segundo e não se desfaz. A regra se consulta antes.",
+ "padrao": true,
+ "frase": "Regras para usar IA dizem qual ferramenta, qual dado e qual uso são permitidos, e o que fica registrado.",
+ "explicacao": [
+  "Antes de usar, veja se há política, se a ferramenta está aprovada, que dado vai entrar e o que a saída decide. Isso dá a classe de risco: resumir uma ata pesa menos que escolher quem é atendido primeiro.",
+  "Conferido em 26/12/2026: no Brasil, o projeto de IA (PL 2338/2023) ainda não é lei, e em 21/12 a Câmara adiou a votação para o início de fevereiro de 2027. A LGPD permite pedir revisão de decisão tomada só por máquina que afete os seus interesses.",
+  "Na União Europeia, na mesma data, o regulamento de IA já proíbe alguns usos. As regras de alto risco, como seleção de pessoas e crédito, começam em 2 de dezembro de 2027. Uso sensível vai ao jurídico. Registre ferramenta, uso e quem revisa."
+ ],
+ "exemplo": "Numa clínica, a recepção quer que um assistente de IA ordene a fila de encaixes. A ferramenta é aprovada só para textos sem dado de paciente.",
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "O que fazer antes de colar na ferramenta",
+   "linhas": [
+    "Ferramenta aprovada",
+    "Ferramenta não aprovada"
+   ],
+   "colunas": [
+    "Sem dado pessoal ou sigiloso",
+    "Com dado pessoal ou sigiloso"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Use",
+      "e confira a saída"
+     ],
+     [
+      "certo",
+      "Confira a política",
+      "ela cobre este dado e este uso?"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Peça aprovação",
+      "antes de adotar"
+     ],
+     [
+      "erro",
+      "Não cole",
+      "o envio não se desfaz"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que ferramenta aprovada libera qualquer dado e uso.",
+  "Presumir que, sem lei específica de IA, não há lei nenhuma a cumprir."
+ ],
+ "desafio": {
+  "pergunta": "A clínica troca os nomes por códigos e quer seguir com a fila. Já pode?",
+  "resposta": "Não. Quem tem a chave volta ao paciente, então o dado continua pessoal. E ordenar a fila afeta o atendimento. Peço aprovação e defino quem revisa."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "l-retira",
+ "nome": "Modelo que muda ou sai do ar",
+ "pai": "l-prod",
+ "ordem": 7,
+ "lugar": "Fica dentro de agente em produção porque o modelo é uma peça de terceiro que muda por decisão de outro.",
+ "patente": 6,
+ "motivo": "O prazo quem marca é o fornecedor. Sem casos prontos para comparar, a troca vira aposta feita às pressas.",
+ "padrao": true,
+ "frase": "É quando o fornecedor aposenta ou troca o modelo que o seu sistema usa, e você precisa migrar.",
+ "explicacao": [
+  "Fornecedores aposentam modelos com aviso, e pedidos a um modelo retirado passam a falhar. O prazo varia: conferido em 26/12/2026, a Anthropic avisa com pelo menos 60 dias. A OpenAI dá pelo menos 6 meses nos modelos gerais, e versões de prévia podem sair bem antes. Em nuvem de outra empresa, a data pode ser outra.",
+  "Também há nomes que apontam sempre para a versão mais nova, e o que responde muda sem você mexer em nada. Em produção, peça a versão exata. Isso adia a surpresa, mas não evita a aposentadoria.",
+  "Guarde casos reais com a resposta esperada. No aviso, rode-os no substituto, compare por tipo, ajuste, libere aos poucos e termine antes da data. Alguém precisa receber os avisos."
+ ],
+ "exemplo": "Uma transportadora usa um modelo para separar reclamações. Chega o aviso de aposentadoria. O substituto acerta 92 de 100 casos guardados, contra 90 do atual. Números inventados.",
+ "erros": [
+  "Trocar o nome do modelo e publicar sem rodar os casos.",
+  "Deixar o aviso cair numa caixa de e-mail que ninguém lê."
+ ],
+ "desafio": {
+  "pergunta": "Na transportadora, o substituto acerta mais no total, mas erra 5 dos 10 casos de carga perdida. O atual erra 1. Pode trocar?",
+  "resposta": "Ainda não como está. O total esconde a piora no caso caro. Ajusto e rodo de novo. Se não melhorar antes da data, carga perdida vai para uma pessoa."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

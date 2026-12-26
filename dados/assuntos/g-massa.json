@@ -1,0 +1,58 @@
+{
+ "id": "g-massa",
+ "nome": "Dados de teste",
+ "pai": "g-teste",
+ "ordem": 13,
+ "lugar": "Fica dentro de testes porque o teste só enxerga os casos que os dados trazem.",
+ "patente": 6,
+ "motivo": "Dado bonzinho esconde defeito, e cópia da produção espalha dado de cliente por onde o teste e o agente passam.",
+ "padrao": true,
+ "frase": "Dados de teste são os registros preparados para exercitar o sistema, inclusive nos casos feios.",
+ "explicacao": [
+  "Há três fontes. O dado inventado não expõe ninguém e traz o caso que você quiser, mas só o que você pensou. A cópia da produção é realista e leva junto os dados pessoais. A anonimizada fica no meio, e trocar apenas o nome não basta.",
+  "Comece pelo inventado, com os casos feios: campo vazio, nome com acento, valor zero, cadastro repetido, data de virada de ano. Para medir lentidão, gere volume parecido com o real.",
+  "Cada execução parte do mesmo estado, criado por um script, ou a falha não se repete. O agente lê o que estiver ao alcance dele, então dado real fica fora do ambiente de teste."
+ ],
+ "exemplo": "Um mercado testa o programa de pontos com três clientes inventados e tudo passa. Em produção, um cadastro sem data de nascimento trava o cupom de aniversário.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "De onde vem o dado",
+   "colunas": [
+    [
+     "Inventado",
+     [
+      "não expõe ninguém",
+      "só tem o caso que foi pensado"
+     ]
+    ],
+    [
+     "Anonimizado",
+     [
+      "guarda formas reais",
+      "mal feito, deixa voltar à pessoa"
+     ]
+    ],
+    [
+     "Copiado",
+     [
+      "realista e volumoso",
+      "leva dado pessoal junto"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Copiar o banco inteiro para o teste porque é o jeito mais rápido.",
+  "Deixar um teste depender do que o anterior gravou."
+ ],
+ "desafio": {
+  "pergunta": "No mercado, o agente pede uma cópia dos clientes reais para achar o defeito do cupom. O que você entrega?",
+  "resposta": "Não entrego a cópia. Consulto só quantos cadastros têm campo vazio ou estranho, sem identificar ninguém, e crio registros inventados com essas formas, recriados por script."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

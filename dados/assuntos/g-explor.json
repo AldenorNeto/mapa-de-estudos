@@ -1,0 +1,29 @@
+{
+ "id": "g-explor",
+ "nome": "Teste exploratório",
+ "pai": "g-teste",
+ "ordem": 12,
+ "lugar": "Fica dentro de testes porque procura defeitos que os testes automáticos, escritos antes, não sabiam procurar.",
+ "patente": 6,
+ "motivo": "Teste gerado junto com o código repete o mesmo entendimento. Só o uso curioso revela o que ficou de fora.",
+ "padrao": true,
+ "frase": "Teste exploratório é usar o sistema sem roteiro fixo, mas com objetivo e tempo marcado, para achar surpresas.",
+ "explicacao": [
+  "O teste automático confere o que alguém já imaginou. Quando a IA escreve o código e os testes, os dois podem partir da mesma leitura errada do pedido, e tudo passa. Explorar é decidir o próximo passo pelo que a tela acabou de mostrar.",
+  "Para não virar passeio, escreva uma missão e um limite, como: por uma hora, tentar estragar o cancelamento. Varie a ordem, volte no meio, clique duas vezes, use valores estranhos e dois aparelhos. Anote o que fez, para repetir a falha.",
+  "Cada defeito confirmado vira teste automático. A exploração acha, e o teste impede que volte. Ela não prova que não há outras falhas, então comece onde errar custa mais."
+ ],
+ "exemplo": "Numa padaria, os testes do app de encomendas passam. Em uma hora de exploração, alguém cancela a encomenda de um bolo, aperta voltar e toca em confirmar: a cozinha recebe o pedido cancelado.",
+ "erros": [
+  "Clicar à toa, sem missão nem anotação, e não conseguir repetir a falha.",
+  "Explorar só o caminho em que tudo dá certo."
+ ],
+ "desafio": {
+  "pergunta": "Na padaria, o defeito foi corrigido. Alguém propõe pedir à IA cem testes novos e parar de explorar. O que você faz?",
+  "resposta": "Guardo o caso do cancelamento como teste automático e aceito outros que confiram regras reais. Continuo explorando nas mudanças arriscadas, porque os testes gerados partem do que já foi descrito."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
