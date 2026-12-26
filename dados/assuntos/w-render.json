@@ -1,0 +1,59 @@
+{
+ "id": "w-render",
+ "nome": "Onde a página é montada",
+ "pai": "w-front",
+ "ordem": 7,
+ "lugar": "Fica em Frontend porque decide quem transforma componentes e dados no HTML que o navegador mostra.",
+ "patente": 5,
+ "motivo": "Muda o que aparece primeiro, o que o servidor paga e o que pode ficar velho, e trocar depois dá trabalho.",
+ "frase": "O HTML de uma página pode ser montado no navegador, no servidor a cada pedido ou uma vez só, na publicação.",
+ "explicacao": [
+  "Na montagem no navegador, CSR, chega uma página quase vazia, e o JavaScript busca os dados e desenha. Serve bem ao painel, muito interativo e fora das buscas.",
+  "No servidor, SSR, o HTML já vem pronto a cada pedido, com dados atuais. O conteúdo aparece antes, mas o servidor trabalha em toda visita. Serve à vitrine.",
+  "Na publicação, SSG, o HTML é gerado uma vez e entregue como arquivo, inclusive por CDN. É rápido e barato, mas só muda ao publicar de novo. Serve à página Sobre.",
+  "Com HTML vindo pronto, falta a hidratação: o JavaScript liga os eventos ao que já está na tela. Até lá, o botão aparece e pode não responder."
+ ],
+ "exemplo": "A loja tem a página Sobre, que muda pouco, a vitrine com preço do dia e um painel do vendedor atrás de login.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quando o HTML da loja é montado",
+   "colunas": [
+    [
+     "No navegador",
+     [
+      "ao abrir, no aparelho",
+      "painel do vendedor"
+     ]
+    ],
+    [
+     "No servidor",
+     [
+      "a cada pedido",
+      "vitrine com preço do dia"
+     ]
+    ],
+    [
+     "Na publicação",
+     [
+      "uma vez por versão",
+      "página Sobre"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Usar data de agora ou número sorteado na renderização: servidor e navegador produzem telas diferentes.",
+  "Achar que SSR deixa a página interativa mais cedo só porque o texto apareceu."
+ ],
+ "desafio": {
+  "pergunta": "A vitrine da loja virou SSG, e o preço mudou ao meio-dia. O cliente vê o preço antigo. O que decidir?",
+  "resposta": "Se o preço precisa estar atual, montar no servidor, ou manter estática e buscar só o preço no navegador. Em qualquer caso, a compra confere o preço no backend."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "f-memo",
+ "nome": "Memoização no React",
+ "pai": "f-react",
+ "ordem": 5,
+ "lugar": "Fica em React porque trata de pular renderizações e cálculos que o modelo da biblioteca repetiria.",
+ "patente": 3,
+ "motivo": "O React Compiler faz boa parte sozinho, e memoizar à mão sem medir só acrescenta código.",
+ "frase": "Memoizar é guardar o resultado de um cálculo ou de um componente e reaproveitá-lo enquanto as entradas não mudam.",
+ "explicacao": [
+  "useMemo guarda o resultado de um cálculo, useCallback guarda uma função, e memo permite pular um componente cujas props não mudaram.",
+  "Cada um compara as entradas por identidade. Um objeto, lista ou função criados de novo contam como mudança, e a memória não serve para nada.",
+  "Antes, meça com o Profiler do React se a demora é mesmo o filtro. Comparar e guardar também custa, e memoizar não conserta a primeira renderização.",
+  "O React Compiler é uma ferramenta de build que memoiza componentes e cálculos automaticamente, desde que o código siga as regras do React. Ele não divide o resultado entre componentes diferentes."
+ ],
+ "exemplo": "A loja filtra 3.000 produtos. Trocar o tema claro para escuro refaz o filtro, embora a lista e o termo sejam os mesmos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar useMemo para garantir comportamento: ele é otimização, e o código deve funcionar sem ele.",
+  "Apagar em massa a memoização antiga ao ligar o compilador, sem testar de novo."
+ ],
+ "desafio": {
+  "pergunta": "O filtro usa useMemo, mas a lista de produtos é recriada a cada renderização por um map no componente. Adianta?",
+  "resposta": "Não. A dependência muda sempre. Memoize também a lista derivada, ou faça o map junto com o filtro dentro do mesmo useMemo, dependendo só dos dados originais e do termo."
+ }
+}

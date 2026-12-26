@@ -56,7 +56,8 @@
  ],
  "partes": {
   "w-main": "a fila única onde soma, desenho e clique no filtro disputam a vez",
-  "w-frag": "junta as 250 linhas de um lote fora da página e as insere de uma vez"
+  "w-frag": "junta as 250 linhas de um lote fora da página e as insere de uma vez",
+  "w-dom": "a árvore da página onde as linhas do extrato são criadas e os cliques sobem"
  },
  "erros": [
   "Achar que tornar a função assíncrona faz o cálculo rodar em paralelo.",

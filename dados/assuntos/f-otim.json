@@ -1,0 +1,58 @@
+{
+ "id": "f-otim",
+ "nome": "Atualização otimista",
+ "pai": "f-estado",
+ "ordem": 3,
+ "lugar": "Fica em Gerenciamento de estado porque cria por um instante um valor que o servidor ainda não confirmou.",
+ "patente": 4,
+ "motivo": "Deixa a tela ágil, mas sem tratar a falha ela passa a afirmar algo que não aconteceu.",
+ "frase": "Atualização otimista é mostrar o resultado na tela antes de o servidor confirmar e desfazer se a ação falhar.",
+ "explicacao": [
+  "A tela guarda o valor anterior, mostra o novo e envia o pedido. Se der certo, confirma com a resposta. Se falhar, restaura e avisa.",
+  "Vale quando a falha é rara e desfazer é barato, como favoritar. Em pagamento ou envio de e-mail, a pessoa age confiando no que viu: mostre que está processando.",
+  "Cuidado com cliques seguidos. Voltar a uma foto antiga pode apagar uma ação posterior que deu certo, e respostas podem chegar fora de ordem.",
+  "No React, o useOptimistic mostra o valor provisório enquanto a ação está em andamento e depois volta ao valor real."
+ ],
+ "exemplo": "Bia toca no coração de um produto. Ele acende na hora. A rede cai, o pedido falha e o coração precisa apagar, com um aviso.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O coração de Bia",
+   "passos": [
+    [
+     "passo",
+     "Acende o coração",
+     "guarda o valor anterior"
+    ],
+    [
+     "passo",
+     "Envia o pedido",
+     ""
+    ],
+    [
+     "decisao",
+     "Deu certo?",
+     ""
+    ],
+    [
+     "fim",
+     "Confirma ou desfaz",
+     "se falhar, apaga e avisa"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Fazer só o caminho feliz e deixar o coração aceso depois de o pedido falhar.",
+  "Desfazer em silêncio, de modo que a pessoa acha que salvou."
+ ],
+ "desafio": {
+  "pergunta": "O pedido de favoritar passou do tempo limite. Pode apagar o coração e dizer que não salvou?",
+  "resposta": "Não com certeza: o servidor pode ter gravado. Busque o estado atual antes de afirmar, e envie marcar ou desmarcar, em vez de alternar, para repetir sem inverter."
+ }
+}

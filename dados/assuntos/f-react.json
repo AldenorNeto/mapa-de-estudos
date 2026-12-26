@@ -88,7 +88,11 @@
  ],
  "partes": {
   "f-rn": "leva o mesmo modelo de estado e componentes para uma receita em aplicativo de celular",
-  "f-rprops": "deixa quem usa um componente com lógica pronta decidir como desenhar o resultado"
+  "f-rprops": "deixa quem usa um componente com lógica pronta decidir como desenhar o resultado",
+  "f-hooks": "é como Receita guarda as porções entre uma renderização e outra",
+  "f-efeit": "liga a receita a algo de fora, como o título da aba do navegador",
+  "f-memo": "evita recalcular o gráfico quando seus dados não mudaram",
+  "f-rsc": "deixa no servidor o que é só leitura, como o texto do modo de preparo"
  },
  "erros": [
   "Usar push na lista de ingredientes do estado e esperar que a tela mude.",

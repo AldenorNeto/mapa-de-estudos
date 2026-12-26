@@ -107,7 +107,8 @@
  "partes": {
   "w-front": "a metade que Ana vê: monta a tela, envia o pedido e mostra a resposta",
   "w-back": "a metade que decide: confere preço e estoque e grava o pedido",
-  "w-serv": "a porta de entrada que entrega arquivos e encaminha o pedido ao backend"
+  "w-serv": "a porta de entrada que entrega arquivos e encaminha o pedido ao backend",
+  "w-ts": "a conferência de tipos que pega, antes de rodar, o campo errado no código da compra"
  },
  "erros": [
   "Confiar no preço enviado pelo navegador.",

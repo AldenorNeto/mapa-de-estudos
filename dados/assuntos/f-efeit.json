@@ -1,0 +1,58 @@
+{
+ "id": "f-efeit",
+ "nome": "useEffect",
+ "pai": "f-react",
+ "ordem": 4,
+ "lugar": "Fica em React porque é o Hook que liga o componente a sistemas que o React não controla.",
+ "patente": 4,
+ "motivo": "É onde o código gerado mais erra no React, com limpeza esquecida, dependência faltando ou efeito sem necessidade.",
+ "frase": "useEffect roda um código depois que a tela é atualizada, para manter algo de fora em sincronia com o componente.",
+ "explicacao": [
+  "O efeito tem a montagem, que conecta, e a limpeza, que desfaz. Quando a sala muda, o React roda a limpeza com o valor antigo e só então conecta à nova. Ao sair da tela, limpa de novo.",
+  "As dependências são os valores de dentro do componente que o efeito lê. Esquecer a sala deixa a conexão presa na antiga.",
+  "Em desenvolvimento, com Strict Mode, o React monta, limpa e monta outra vez, para revelar limpeza incompleta.",
+  "Sem nada externo, em geral não precisa de efeito: conta derivada se faz na renderização, e reação a um clique fica no tratador do clique."
+ ],
+ "exemplo": "A tela de conversa conecta à sala geral. A pessoa troca para a sala ajuda, e continua recebendo mensagens das duas.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Troca da sala geral para a sala ajuda",
+   "passos": [
+    [
+     "passo",
+     "Conecta à geral",
+     "montagem"
+    ],
+    [
+     "dado",
+     "Sala muda para ajuda",
+     "é uma dependência"
+    ],
+    [
+     "passo",
+     "Desconecta da geral",
+     "limpeza"
+    ],
+    [
+     "fim",
+     "Conecta à ajuda",
+     "só uma conexão"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar em estado, por meio de efeito, um total que dá para calcular na renderização.",
+  "Depender de um objeto criado a cada renderização, que refaz o efeito sempre."
+ ],
+ "desafio": {
+  "pergunta": "Em desenvolvimento a sala conecta duas vezes. A IA criou uma variável para ignorar a segunda. Aceita?",
+  "resposta": "Não. A repetição é um teste. Escreva a limpeza que desconecta; assim conectar, desconectar e conectar termina com uma conexão só."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "w-dom",
+ "nome": "DOM",
+ "pai": "w-js",
+ "ordem": 3,
+ "lugar": "Fica em JavaScript no navegador porque é por ele que o código lê e altera o que está na página.",
+ "patente": 4,
+ "motivo": "Explica travamentos e cliques que disparam duas coisas, mas os frameworks cuidam dele na maior parte do tempo.",
+ "frase": "DOM é a árvore de objetos que o navegador cria a partir do HTML e que o JavaScript lê e altera.",
+ "explicacao": [
+  "Cada elemento é um nó, com pai e filhos. Mudar um nó pode obrigar o navegador a refazer o layout, o cálculo de tamanho e posição de tudo que depende dele.",
+  "Em geral ele junta as mudanças e calcula depois. Mas se o código muda um estilo e logo lê uma medida, o cálculo acontece na hora. Alternando 500 vezes, repete 500 vezes.",
+  "A saída é ler todas as medidas primeiro e só então escrever.",
+  "Eventos também usam a árvore: o clique começa no elemento tocado e sobe pelos ancestrais, o chamado bubbling. Um só ouvinte na lista atende as 500 linhas, inclusive as criadas depois."
+ ],
+ "exemplo": "Uma lista tem 500 linhas. O código lê a altura de uma, muda o estilo dela, lê a próxima, muda, e a tela engasga.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pôr stopPropagation sem precisar e calar outros ouvintes que dependiam do clique subir.",
+  "Inserir texto do usuário com innerHTML, que o interpreta como HTML e pode executar código."
+ ],
+ "desafio": {
+  "pergunta": "Cada linha da lista tem um botão Excluir, e clicar nele também abre o detalhe da linha. Por quê, e o que fazer?",
+  "resposta": "O clique no botão sobe até a linha, que abre o detalhe. Pare a propagação no botão, ou use um ouvinte só na lista e decida pela origem do evento."
+ }
+}

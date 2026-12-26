@@ -1,0 +1,30 @@
+{
+ "id": "f-hooks",
+ "nome": "Hooks",
+ "pai": "f-react",
+ "ordem": 3,
+ "lugar": "Fica em React porque é a forma de um componente em função guardar estado e usar recursos da biblioteca.",
+ "patente": 4,
+ "motivo": "Quase todo componente usa, e quebrar a regra de chamada embaralha estados de um jeito difícil de entender.",
+ "frase": "Hooks são funções cujo nome começa com use, com as quais um componente guarda estado, roda efeitos e reaproveita lógica.",
+ "explicacao": [
+  "O useState guarda um valor entre renderizações, e o useEffect sincroniza com algo de fora. O React reconhece cada um pela ordem em que é chamado.",
+  "Daí a regra: chame no nível superior do componente ou de outro Hook, antes de qualquer return. Nunca em if, laço, função interna ou evento. Se a ordem muda, o estado se perde ou troca de lugar.",
+  "Um Hook próprio, como useFormulario, junta lógica para vários componentes. Cada chamada tem o seu estado: compartilha o código, não o valor.",
+  "A exceção é use, uma API que pode ser chamada em if e laço."
+ ],
+ "exemplo": "O formulário faz um return antecipado enquanto carrega e só depois chama useState. Quando os dados chegam, o React acusa um Hook a mais.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Chamar um Hook dentro do tratador de clique em vez de no topo do componente.",
+  "Esperar que dois componentes que usam o mesmo Hook próprio enxerguem o mesmo valor."
+ ],
+ "desafio": {
+  "pergunta": "O formulário só precisa de um campo de cupom quando há promoção. A IA pôs o useState dentro do if. Como corrigir?",
+  "resposta": "Chame o useState sempre, no topo, e use a condição só para mostrar o campo. Outra saída é um componente CampoCupom, renderizado apenas na promoção, com o estado dentro."
+ }
+}

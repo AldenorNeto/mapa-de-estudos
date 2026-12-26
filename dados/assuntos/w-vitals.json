@@ -1,0 +1,58 @@
+{
+ "id": "w-vitals",
+ "nome": "Core Web Vitals",
+ "pai": "f-perf",
+ "ordem": 3,
+ "lugar": "Fica em Desempenho do frontend porque são as três medidas usadas para dizer se a experiência ficou rápida e estável.",
+ "patente": 5,
+ "motivo": "Dão alvo numérico a um pedido de deixar mais rápido e evitam comemorar uma nota que o usuário não sente.",
+ "frase": "Core Web Vitals são três medidas do Google para a página: quando o principal aparece, quanto demora a responder e quanto pula.",
+ "explicacao": [
+  "LCP marca quando o maior conteúdo visível aparece, como a foto do produto. INP mede o tempo entre um clique, toque ou tecla e a próxima pintura da tela, e relata uma das mais lentas da visita. CLS mede a pior rajada de saltos inesperados do layout.",
+  "O alvo é atingir o valor bom em 75% dos carregamentos, separando celular e computador. A média esconderia os aparelhos lentos.",
+  "Campo é a medição em usuários reais, e é ela que vale. Laboratório é o teste controlado, bom para investigar. Sem pessoa interagindo, ele não mede INP; o tempo total de bloqueio serve de aproximação."
+ ],
+ "exemplo": "A loja tira nota ótima no teste do computador do time. No celular dos clientes, o botão demora meio segundo para reagir ao toque.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "O que cada medida vigia e o valor bom",
+   "colunas": [
+    [
+     "LCP",
+     [
+      "carregar",
+      "até 2,5 s"
+     ]
+    ],
+    [
+     "INP",
+     [
+      "responder",
+      "até 200 ms"
+     ]
+    ],
+    [
+     "CLS",
+     [
+      "não pular",
+      "até 0,1"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aprovar pela nota de laboratório sem olhar dados de usuários reais.",
+  "Deixar imagem sem largura e altura, o que empurra o texto quando ela chega."
+ ],
+ "desafio": {
+  "pergunta": "O toque em Comprar leva 500 ms nos celulares. A IA propõe comprimir as fotos. Resolve?",
+  "resposta": "Não deve resolver. Fotos pesam no LCP, e a queixa é INP. Grave a interação e veja o que ocupa a thread antes e durante o clique."
+ }
+}

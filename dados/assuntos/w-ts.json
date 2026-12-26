@@ -1,0 +1,30 @@
+{
+ "id": "w-ts",
+ "nome": "TypeScript",
+ "pai": "web",
+ "ordem": 4,
+ "lugar": "Fica em Desenvolvimento web porque é a linguagem usada na tela e também no servidor, sempre sobre o JavaScript.",
+ "patente": 6,
+ "motivo": "O código com tipos passa a impressão de estar conferido, e quem revisa precisa saber onde os tipos deixam de proteger.",
+ "frase": "TypeScript é JavaScript com tipos, que o compilador confere antes de o programa rodar e depois apaga.",
+ "explicacao": [
+  "O tipo é uma promessa que o compilador confere dentro do código. Ele pega, antes de rodar, o nome de campo errado ou o valor que pode estar vazio.",
+  "Na geração do JavaScript os tipos são apagados. Por isso nada confere, em execução, o que vem de fora: resposta de API, formulário, arquivo ou banco.",
+  "Valor de tipo any desliga a conferência e aceita qualquer operação. Valor unknown também recebe qualquer coisa, mas obriga a testar o que é antes de usar.",
+  "Na borda, o ponto onde o dado entra, trate-o como unknown e valide em execução. Depois disso, o resto do código pode confiar no tipo."
+ ],
+ "exemplo": "A loja declara que preco é número. A API manda o texto \"30\" e frete vale 5. O total sai \"305\", e o compilador não reclamou de nada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever as Preco sobre uma resposta e achar que o valor foi convertido ou conferido.",
+  "Calar um erro de tipo com any, o que também cala os erros seguintes daquele valor."
+ ],
+ "desafio": {
+  "pergunta": "Para consertar o total, a IA trocou o tipo de preco para any e avisou que o projeto compila. O que você pede no lugar?",
+  "resposta": "Que a resposta da API entre como unknown, seja validada e o preço convertido para número, recusando o que não for. O any só esconde o problema."
+ }
+}

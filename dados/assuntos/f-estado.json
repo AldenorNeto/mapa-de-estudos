@@ -104,7 +104,8 @@
  ],
  "partes": {
   "v-pinia": "a store do Vue onde fica o que nasce no navegador e muita gente usa, como o tema escolhido por Ana",
-  "f-fetch": "o tratamento da cópia que veio da API, como os pedidos, com cache e nova busca"
+  "f-fetch": "o tratamento da cópia que veio da API, como os pedidos, com cache e nova busca",
+  "f-otim": "o valor provisório na tela enquanto a API não confirma, para ações fáceis de desfazer"
  },
  "erros": [
   "Colocar tudo na store global: qualquer parte altera qualquer dado, e fica difícil saber quem mudou.",

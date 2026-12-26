@@ -108,7 +108,9 @@
   "w-vue": "um framework para dividir a busca em componentes que avisam uns aos outros",
   "f-react": "outra escolha para montar os componentes, que redesenha a partir de estado e props",
   "f-estado": "a decisão de onde ficam o termo e os produtos, para lista e contador concordarem",
-  "f-perf": "o cuidado para a busca continuar rápida com milhares de itens"
+  "f-perf": "o cuidado para a busca continuar rápida com milhares de itens",
+  "w-acess": "o cuidado para Ana conseguir buscar só com teclado ou leitor de tela",
+  "w-render": "a escolha de onde o HTML da busca é montado, no navegador ou antes dele"
  },
  "erros": [
   "Guardar chave secreta no código do frontend, que qualquer visitante pode ler.",

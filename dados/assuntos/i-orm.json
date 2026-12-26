@@ -1,0 +1,52 @@
+{
+ "id": "i-orm",
+ "nome": "ORM",
+ "pai": "w-back",
+ "ordem": 4,
+ "lugar": "Fica em Backend porque é a camada com que o código do servidor lê e grava no banco.",
+ "patente": 5,
+ "motivo": "O código parece mexer só em objetos, e quem não lê o SQL gerado não vê o que pede ao banco.",
+ "frase": "ORM é a biblioteca que liga linhas de tabelas a objetos do programa e escreve boa parte do SQL por você.",
+ "explicacao": [
+  "No ORM, a tabela pedidos vira a classe Pedido, e salvar um objeto vira INSERT ou UPDATE. Isso poupa código repetido no cadastro e na busca por chave.",
+  "O preço é o SQL ficar escondido. Uma linha inocente pode trazer colunas demais, fazer uma consulta por item ou filtrar na memória o que o banco filtraria.",
+  "Soma, agrupamento e atualização em massa são trabalho do banco: peça pelo ORM, ou escreva SQL, com parâmetros em vez de texto colado.",
+  "Para conferir, ligue o registro de consultas e leia o que uma tela dispara, com volume parecido ao real."
+ ],
+ "exemplo": "Para mostrar o total vendido no mês, o código carrega 200.000 pedidos como objetos e soma num laço. A tela demora e a memória sobe.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas formas de obter o total do mês",
+   "colunas": [
+    [
+     "Somar no código",
+     [
+      "traz 200.000 linhas",
+      "cria 200.000 objetos"
+     ]
+    ],
+    [
+     "Somar no banco",
+     [
+      "traz 1 linha",
+      "SUM com filtro de data"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que usar ORM elimina injeção de SQL, mesmo colando texto do usuário numa consulta manual.",
+  "Aceitar a mudança de esquema gerada por ele sem ler o que será apagado ou bloqueado."
+ ],
+ "desafio": {
+  "pergunta": "O total agora precisa sair separado por vendedor. A IA sugere carregar os vendedores e somar os pedidos de cada um no código. O que pedir?",
+  "resposta": "Uma consulta com SUM e GROUP BY por vendedor, filtrando o mês. O banco devolve uma linha por vendedor, sem trazer os pedidos nem repetir consultas."
+ }
+}

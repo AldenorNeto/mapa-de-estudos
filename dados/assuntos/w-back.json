@@ -112,7 +112,8 @@
  "partes": {
   "i-stateless": "deixa qualquer uma das três cópias atender Bia, porque a sessão fica fora delas",
   "i-valida": "barra o pedido malformado na entrada, antes da regra e do banco",
-  "i-wthr": "gera o comprovante sem prender a thread que atende os outros pedidos"
+  "i-wthr": "gera o comprovante sem prender a thread que atende os outros pedidos",
+  "i-orm": "transforma a inscrição e a turma em objetos, gerando o SQL que o banco executa"
  },
  "erros": [
   "Confiar na conferência da tela e gravar o que o navegador mandou.",

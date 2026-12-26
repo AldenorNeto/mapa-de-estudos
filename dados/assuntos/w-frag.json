@@ -25,7 +25,7 @@
   "Tentar reutilizar os itens do fragmento depois de anexá-lo: ele já está vazio."
  ],
  "desafio": {
-  "pergunta": "A linha do tempo usa o fragmento, mas depois lê a altura de cada item e ajusta a margem do seguinte, um por um. Ainda trava. O que mudar?",
-  "resposta": "Separar leitura e escrita: ler todas as alturas primeiro e só depois ajustar todas as margens. O fragmento não evita o recálculo causado por alternar as duas."
+  "pergunta": "A mesma linha do tempo passa a ter 50 mil eventos, e a tela trava ao abrir, mesmo usando o fragmento. Vale trocar o jeito de anexar?",
+  "resposta": "Não. O fragmento anexa tudo de uma vez, mas os 50 mil itens continuam sendo criados e medidos. Crie só os que cabem na tela e troque conforme a pessoa rola."
  }
 }

@@ -1,0 +1,54 @@
+{
+ "id": "f-rsc",
+ "nome": "Server Components",
+ "pai": "f-react",
+ "ordem": 6,
+ "lugar": "Fica em React porque é um segundo tipo de componente, que não vai para o navegador.",
+ "patente": 3,
+ "motivo": "Depende de um framework que ofereça o recurso e confunde fronteira de servidor com SSR, mas pouca gente precisa decidir isso.",
+ "frase": "Server Components são componentes que rodam antes de chegar ao navegador, na publicação ou a cada pedido, sem levar seu código para lá.",
+ "explicacao": [
+  "O componente de servidor busca o texto e converte ali mesmo. O navegador recebe o resultado, não recebe a biblioteca. Em troca, não tem useState, useEffect nem eventos.",
+  "O botão precisa deles, então vai num arquivo marcado com \"use client\". O que esse arquivo importa também vai para o navegador, por isso a marca fica o mais perto possível do botão.",
+  "Do servidor para o cliente, as props precisam ser serializáveis, isto é, convertíveis em dados. Uma função comum não passa.",
+  "Não é o mesmo que SSR, que gera HTML de componentes cujo código depois vai ao navegador. E \"use server\" marca funções chamadas pelo cliente, não componentes de servidor."
+ ],
+ "exemplo": "Uma página de ajuda lê um texto do banco, converte com uma biblioteca pesada e tem um botão Foi útil.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As duas partes da página de ajuda",
+   "colunas": [
+    [
+     "Servidor",
+     [
+      "texto do artigo",
+      "biblioteca fica fora do navegador",
+      "sem estado nem clique"
+     ]
+    ],
+    [
+     "Cliente",
+     [
+      "botão Foi útil",
+      "código vai para o navegador",
+      "tem estado e clique"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Pôr \"use client\" no topo da página inteira e levar tudo para o navegador.",
+  "Passar ao componente de cliente um registro inteiro do banco, que fica visível a quem abre a página."
+ ],
+ "desafio": {
+  "pergunta": "A IA pôs useState na página de ajuda e, para calar o erro, marcou a página com \"use client\". O que corrigir?",
+  "resposta": "Tirar a marca da página e mover só o estado e o botão para um componente de cliente. Assim a consulta e a biblioteca continuam no servidor."
+ }
+}

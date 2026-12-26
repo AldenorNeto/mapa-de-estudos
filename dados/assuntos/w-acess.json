@@ -1,0 +1,30 @@
+{
+ "id": "w-acess",
+ "nome": "Acessibilidade",
+ "pai": "w-front",
+ "ordem": 6,
+ "lugar": "Fica em Frontend porque quem decide se dá para usar a tela sem mouse ou sem visão é o código que a monta.",
+ "patente": 6,
+ "motivo": "A tela gerada pode parecer perfeita e ser impossível de usar por teclado, e só quem testa assim percebe.",
+ "frase": "Acessibilidade é fazer a tela funcionar para quem usa teclado, leitor de tela, zoom ou enxerga pouco.",
+ "explicacao": [
+  "Um button de verdade já recebe foco, responde a Enter e espaço e é anunciado como botão pelo leitor de tela. A div não faz nada disso sozinha.",
+  "ARIA são atributos que descrevem o elemento para essas tecnologias. role=\"button\" muda o anúncio, mas não dá foco nem teclado. Por isso vem primeiro o HTML certo.",
+  "O que se vê também conta: o foco precisa aparecer, e texto comum pede contraste de 4,5 para 1 com o fundo, ou 3 para 1 se for grande, no nível AA da norma WCAG.",
+  "Ferramenta automática acha parte dos problemas. Ela não sabe se o texto alternativo de uma imagem faz sentido."
+ ],
+ "exemplo": "O botão Comprar é uma div com clique. Com o mouse funciona. Ana navega por teclado, aperta Tab e o foco nunca chega nele.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Remover o contorno de foco por estética e não pôr outro no lugar.",
+  "Usar só o texto dentro do campo como rótulo, que some quando a pessoa digita."
+ ],
+ "desafio": {
+  "pergunta": "Para corrigir o botão Comprar, a IA acrescentou role=\"button\" e um rótulo ARIA à div. Aceita?",
+  "resposta": "Não. Ana continua sem chegar nele com Tab. Troque por um button, ou seria preciso recriar à mão o foco e as teclas que ele já traz."
+ }
+}
