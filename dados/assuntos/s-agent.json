@@ -10,9 +10,10 @@
  "frase": "Segurança de agentes de IA é o conjunto de proteções que impedem um agente que age com ferramentas de causar dano real.",
  "problema": "Um agente lê uma página da web para resumi-la. Escondida no texto há uma frase que manda enviar os arquivos do computador para outro endereço. Sem proteção, ele obedece, porque não distingue o que é dado do que é ordem.",
  "explicacao": [
-  "Um agente de IA interpreta informações externas, mantém contexto, decide e executa ações com ferramentas. Por isso uma entrada maliciosa pode virar operação real, e não apenas uma resposta ruim. A segurança, portanto, não cabe só no modelo ou no prompt. Ela precisa estar na arquitetura.",
-  "Na história, a frase escondida só vira problema se o agente tratar o texto da página como ordem. A autoridade do contexto é a primeira defesa: dado externo informa a decisão, mas não comanda. Ela reduz o risco, e não há garantia de que o modelo sempre acerte. Depois, a whitelist e o menor privilégio impedem o envio de arquivos, mesmo se o modelo se confundir.",
-  "O sandbox limita o estrago caso a ação aconteça, e o monitoramento registra a tentativa para investigação. Cada camada cobre o que a anterior deixa passar. Por isso nenhuma delas, sozinha, basta."
+  "O agente lê informação de fora, decide e age com ferramentas. Por isso uma entrada maliciosa pode virar operação real, e não só uma resposta ruim. A segurança não cabe apenas no prompt: precisa estar na arquitetura. A primeira ideia é a autoridade do contexto: dado externo informa, mas não comanda.",
+  "Ela reduz o risco, sem garantia de que o modelo acerte sempre. Por isso a whitelist, a lista do que é permitido, e o menor privilégio barram o envio mesmo com o modelo confuso. O sandbox limita o estrago se a ação acontecer, e o monitoramento registra a tentativa. Nenhuma camada basta sozinha.",
+  "Com pouco tempo, comece pelo que não depende do modelo acertar: tirar ferramentas, fixar destinos e isolar. Depois vêm os guardrails, que checam entrada e saída. Os que usam um modelo para julgar também podem errar. Ferramenta de terceiro se confere antes de instalar, porque a descrição dela também chega ao modelo.",
+  "Ação de grande impacto espera uma pessoa aprovar, mas pedir aprovação para tudo leva a aceitar sem ler. Para testar, plante a frase numa página: nada pode ser enviado, e uma tentativa de envio deve aparecer no registro. Rode também páginas normais, para ver se as proteções não bloqueiam resumos legítimos."
  ],
  "exemplo": {
   "cena": "Um agente que resume páginas da web lê uma página com uma frase de comando escondida, num texto que o usuário não vê.",
@@ -55,6 +56,45 @@
      "a tentativa fica registrada"
     ]
    ]
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Agente que lê página de estranho: pode vazar?",
+   "linhas": [
+    "Lê dado privado",
+    "Só vê dado público"
+   ],
+   "colunas": [
+    "Tem saída para fora",
+    "Sem saída"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Pode vazar",
+      "tire o dado ou a saída"
+     ],
+     [
+      "certo",
+      "Não tem por onde",
+      "mantenha a saída fechada"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Nada privado a vazar",
+      "a ação ainda pode dar dano"
+     ],
+     [
+      "certo",
+      "Menor risco",
+      "o resumo ainda pode mentir"
+     ]
+    ]
+   ],
+   "nota": "Saída não é só e-mail: link, busca na web e imagem externa também levam dado."
   }
  ],
  "partes": {

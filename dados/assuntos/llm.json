@@ -8,10 +8,10 @@
  "motivo": "Quase todo produto com IA de hoje é um modelo pronto cercado de busca, ferramentas e testes, e é nesse entorno que você decide.",
  "frase": "Sistemas com LLM são programas que usam um modelo de linguagem pronto como peça e cuidam, em volta dele, do que ele não sabe ou não garante.",
  "explicacao": [
-  "O modelo não ficou mais inteligente entre a primeira versão e a segunda. Mudou o que ele recebe e o que pode fazer. Um modelo sozinho completa texto de forma plausível, e plausível não é o mesmo que verdadeiro.",
-  "Cada pedido mostrou uma falta diferente. Faltava conhecimento do hotel, e a busca em documentos resolveu. Faltava agir, e a ferramenta resolveu. Faltava contar com exatidão, e o banco fez a conta no lugar do modelo.",
-  "As peças se somam, mas cada uma traz uma falha nova. A busca pode trazer o trecho errado, a ferramenta pode agir no quarto errado e a consulta pode contar a coisa errada. Por isso se testa o sistema inteiro, e não só o modelo.",
-  "Daí sai a ordem de trabalho: descobrir qual falta causa o erro antes de acrescentar uma peça. Trocar por um modelo maior não ensina a ele o horário do café."
+  "O modelo não ficou mais inteligente: mudou o que ele recebe e o que pode fazer. Cada pedido mostrou uma falta. O conhecimento do hotel veio da busca, a ação veio da ferramenta e a contagem exata veio do banco. Sozinho, ele escreve o plausível, que pode não ser verdadeiro, e um modelo maior não saberia o horário do café.",
+  "As peças se somam, mas cada uma traz uma falha nova: trecho errado, quarto errado, consulta que conta a coisa errada. Por isso se testa o sistema inteiro. E, antes de acrescentar uma peça, descubra qual falta causa o erro.",
+  "Comece pelo mais barato. Uma instrução melhor resolve pedido mal explicado, e regra que não pode falhar, como o preço da saída tardia, vai no código. Passos sempre iguais cabem num caminho fixo, sem agente. Treinar o modelo serve para tom e formato, não para horário que muda.",
+  "Há escolhas que atravessam as peças. O modelo se escolhe rodando os casos de teste, por acerto, custo e espera. Baixar a temperatura, que controla o sorteio das palavras, estabiliza a resposta, mas não ensina fato. Raciocinar em mais etapas e buscar mais aumentam a espera, então meça os pedidos lentos."
  ],
  "exemplo": {
   "cena": "O hotel mantém o mesmo modelo e muda o que há em volta. O hóspede faz três pedidos no chat, e cada um exige uma peça diferente.",
@@ -51,6 +51,27 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Qual peça o hotel constrói primeiro?",
+   "unidade": " erros",
+   "max": 20,
+   "itens": [
+    [
+     "Saber: falta o manual",
+     8
+    ],
+    [
+     "Agir: falta a ferramenta",
+     3
+    ],
+    [
+     "Contar: falta o banco",
+     2
+    ]
+   ],
+   "nota": "Números inventados. Em 20 perguntas, o modelo sozinho acerta 7 e erra 13: 8 + 3 + 2. Um erro raro e caro pode passar na frente."
   },
   {
    "tipo": "fluxo",

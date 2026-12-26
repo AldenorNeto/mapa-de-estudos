@@ -19,9 +19,10 @@
   ]
  },
  "explicacao": [
-  "Vários agentes dividem o trabalho entre papéis. O orquestrador, ou supervisor, delega e roteia. Os subagentes, também chamados de workers ou especialistas, executam. Quando um termina, a tarefa passa a outro por handoff, a passagem de bastão. Tarefas independentes podem rodar juntas, como as três pesquisas da cena.",
-  "Por que dividir? As três pesquisas não dependem uma da outra, então rodam juntas, e cada subagente recebe só o contexto da sua parte. Um agente só faria tudo em fila, com as três pesquisas disputando a mesma janela de contexto.",
-  "A contrapartida é o custo e a coordenação. São mais chamadas ao modelo, e alguém precisa definir a ordem, quem recebe o quê e o que acontece quando um para. No relatório, cada subagente cuida de uma parte diferente. Se um falha, falta um pedaço, e nenhum outro cobre a ausência."
+  "O orquestrador, ou supervisor, divide o pedido e delega. Os subagentes, também chamados de workers, executam, e a passagem de tarefa de um a outro se chama handoff. As três pesquisas não dependem uma da outra, então rodam juntas, cada uma só com o contexto da sua parte.",
+  "A contrapartida é o custo e a coordenação. São mais chamadas ao modelo, e alguém precisa definir a ordem, quem recebe o quê e o que acontece quando um para. Se um subagente falha, falta um pedaço do relatório, e nenhum outro cobre a ausência.",
+  "Decida em ordem. Se cada parte depende da anterior, fique com um agente. Se são independentes, um orquestrador é o arranjo mais simples, e leilão, em que os agentes fazem ofertas, só faz sentido com vários candidatos para a mesma tarefa. Agente de outro dono pede um protocolo como o A2A, e o que ele devolve é conferido como dado de fora.",
+  "Depois proteja as passagens. O revisor confere cada parte antes de juntar, porque erro aceito ali vira fato no relatório. Use voto entre vários agentes só numa parte em que errar custa caro. Compare tempo, tokens e acertos com os de um agente só."
  ],
  "figuras": [
   {
@@ -140,6 +141,27 @@
      ]
     ]
    ]
+  },
+  {
+   "tipo": "barras",
+   "titulo": "Quanto demora o relatório",
+   "unidade": " s",
+   "max": 415,
+   "itens": [
+    [
+     "Uma pesquisa de cada vez",
+     135
+    ],
+    [
+     "Três em paralelo",
+     55
+    ],
+    [
+     "Paralelo, com uma 10 vezes mais lenta",
+     415
+    ]
+   ],
+   "nota": "Números inventados: planejar 5 s, cada pesquisa 40 s, revisar 10 s. Contas: 5+120+10, 5+40+10 e 5+400+10."
   }
  ],
  "partes": {

@@ -10,9 +10,10 @@
  "frase": "Transação é um grupo de operações de banco que ou é confirmado inteiro, ou não é aplicado nada.",
  "problema": "Uma transferência tira 100 reais da conta de Ana e, antes de pôr o dinheiro na conta de Bruno, o sistema cai. Sem transação, os 100 reais somem. Com transação, o banco desfaz a primeira parte e Ana continua com os 500 que tinha.",
  "explicacao": [
-  "A história mostra o papel do COMMIT e do ROLLBACK. Enquanto a transação está aberta, o 400 de Ana é provisório. Só o COMMIT torna a mudança definitiva. Se algo falha antes dele, o ROLLBACK volta tudo ao estado anterior.",
-  "Isso só funciona se as outras consultas também não enxergarem o 400 provisório. Se outra operação lesse esse valor e decidisse com base nele, a decisão poderia valer para um dado que desaparece. Por isso a transação também precisa de isolamento.",
-  "O isolamento tem três partes que este assunto separa. As anomalias são os problemas que aparecem quando ele falha. Os níveis de isolamento são a política sobre quais problemas o banco aceita. Os mecanismos são a técnica que o banco usa para cumprir essa política."
+  "O COMMIT e o ROLLBACK fazem o grupo valer inteiro. Enquanto a transação está aberta, o 400 de Ana é provisório, e só o COMMIT o torna definitivo. Se algo falha antes, o ROLLBACK desfaz tudo. As outras consultas também não podem decidir com base nesse valor, que pode desaparecer. Por isso a transação precisa de isolamento.",
+  "O isolamento tem três partes. As anomalias são os problemas que aparecem quando ele falha. Os níveis de isolamento são a política sobre quais problemas o banco aceita. Os mecanismos são a técnica que cumpre essa política.",
+  "Na prática, as perguntas vêm em ordem. O que precisa valer junto entra na mesma transação. Regra que o banco sabe conferir, como saldo não negativo, é declarada nele. Depois se pergunta o que outra transação pode estragar, e só então se escolhe o nível ou a trava.",
+  "A proteção tem limite e preço. O aviso por e-mail a Bruno não volta com o ROLLBACK, então sai depois do COMMIT. Transação aberta por muito tempo segura travas e faz outras esperarem. Com SERIALIZABLE, o programa precisa repetir a transação que o banco abortar. Acompanhe o tempo de espera e quantas são repetidas."
  ],
  "exemplo": {
   "cena": "Ana tem 500 reais na conta e transfere 100 para Bruno, que tem 0.",
@@ -50,6 +51,45 @@
     ]
    ],
    "volta": "Se cair antes do COMMIT, o ROLLBACK devolve Ana a 500."
+  },
+  {
+   "tipo": "matriz",
+   "titulo": "Duas transferências no mesmo saldo: como proteger?",
+   "linhas": [
+    "Cabe num só UPDATE",
+    "Ler, decidir e gravar"
+   ],
+   "colunas": [
+    "Conflito raro",
+    "Conflito frequente"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "UPDATE direto",
+      "saldo = saldo - 100"
+     ],
+     [
+      "certo",
+      "UPDATE direto",
+      "a segunda espera a primeira"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Conferir ao gravar",
+      "se o saldo mudou, repete"
+     ],
+     [
+      "certo",
+      "Travar antes de ler",
+      "a outra espera, sem refazer"
+     ]
+    ]
+   ],
+   "nota": "O UPDATE que subtrai do valor atual não usa um saldo lido antes pelo programa."
   }
  ],
  "partes": {

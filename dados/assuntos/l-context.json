@@ -11,7 +11,9 @@
  "problema": "Um agente recebe o resultado inteiro de uma consulta, com centenas de linhas, e esse texto é reenviado a cada passo. A conta cresce, a resposta demora e a parte que importava pode se perder no meio de tanto texto.",
  "explicacao": [
   "A janela de contexto é o texto que o modelo recebe a cada passo. Ela é limitada e custa caro, então o trabalho é decidir o que entra nela. Isso envolve seleção de contexto, recuperação por RAG, ranqueamento e também poda, compactação e sumarização dos resultados de ferramentas, que costumam ser volumosos.",
-  "O objetivo é manter o contexto pequeno e relevante, porque informação demais dilui a atenção e pode piorar a resposta, mesmo com o modelo funcionando. Na prática, cada resultado de ferramenta passa por um filtro antes de entrar, e o agente guarda o estado em vez do histórico bruto."
+  "O objetivo é manter o contexto pequeno e relevante, porque informação demais dilui a atenção e pode piorar a resposta, mesmo com o modelo funcionando. Na prática, cada resultado de ferramenta passa por um filtro antes de entrar, e o agente guarda o estado em vez do histórico bruto.",
+  "As ações têm uma ordem. Primeiro não deixar entrar: filtrar a consulta custa pouco. Se há muito a ler e pouco a concluir, um subagente, um segundo agente com janela própria, lê e devolve a conclusão. Só quando o histórico cresce vale compactar, guardando fora o que não pode sumir.",
+  "As técnicas também se atrapalham. O cache de prompt reaproveita entre chamadas só o começo idêntico, então instruções fixas vêm primeiro. Cortar ou resumir um trecho antigo muda o texto dali em diante e desfaz o reaproveitamento. Por isso compacte de uma vez, de tempos em tempos, e não a cada passo. Para saber se deu certo, olhe os tokens por passo, os lidos do cache e se os casos continuam certos."
  ],
  "exemplo": {
   "cena": "Uma consulta devolve 500 linhas de pedidos, e o agente precisa só do total e de alguns exemplos. Números inventados para o exemplo.",
@@ -50,6 +52,44 @@
    ]
   },
   {
+   "tipo": "matriz",
+   "titulo": "Chegou material novo: onde ele é lido?",
+   "linhas": [
+    "O agente vai usar o conteúdo",
+    "Só precisa da conclusão"
+   ],
+   "colunas": [
+    "Pouco texto",
+    "Muito texto"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Entra inteiro",
+      "na janela principal"
+     ],
+     [
+      "certo",
+      "Busque os trechos",
+      "o resto fica fora"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Leia no principal",
+      "subagente não compensa"
+     ],
+     [
+      "certo",
+      "Use um subagente",
+      "volta só o resumo"
+     ]
+    ]
+   ]
+  },
+  {
    "tipo": "barras",
    "titulo": "Linhas enviadas ao modelo em 5 passos",
    "unidade": " linhas",
@@ -80,8 +120,8 @@
  ],
  "comecar": "Antes de ampliar o contexto, meça quais partes dele a resposta realmente usa. Corte ou resuma o que não é usado e compare a resposta com a versão antiga.",
  "desafio": {
-  "pergunta": "Uma ferramenta devolve centenas de linhas, e o agente só precisa do total. O que guardar no estado, e o que deixar fora da janela?",
-  "resposta": "Guardar o total e algumas linhas de exemplo. O restante fica fora da janela, e o agente só busca mais se precisar."
+  "pergunta": "O estado guardou o total e 10 linhas. Três passos depois, o usuário pergunta o valor de um pedido que não está entre elas. O que o agente faz?",
+  "resposta": "Busca de novo só aquele pedido, pelo número, e põe na janela apenas essa linha. Não tenta adivinhar pelo total nem pelos exemplos, e não recarrega as 500. Para isso, o estado precisa guardar também como repetir a consulta."
  },
  "origem": {
   "tipo": "anotacao",
