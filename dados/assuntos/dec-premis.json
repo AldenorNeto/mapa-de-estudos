@@ -1,0 +1,52 @@
+{
+ "id": "dec-premis",
+ "nome": "Premissa que mais pesa",
+ "pai": "dec-inc",
+ "ordem": 6,
+ "lugar": "Fica dentro de Decisão sob incerteza porque mostra qual das dúvidas pode mudar a escolha e merece ser conferida.",
+ "patente": 6,
+ "motivo": "Toda estimativa se apoia em palpites, e saber qual deles vira a decisão evita conferir o que não importa.",
+ "frase": "A premissa que mais pesa é o palpite de uma estimativa que, mudando dentro do razoável, muda o que você decidiria.",
+ "explicacao": [
+  "Liste as premissas, cada uma com um valor provável e uma faixa. Mude uma por vez, da ponta baixa à alta, e refaça a conta. Confira primeiro a que cruza o ponto em que você decidiria outra coisa, aqui o saldo zero.",
+  "Isso não basta quando elas andam juntas. Só com 250 pedidos o saldo ainda é 300, e só com margem 8 é 200. Juntas, se um concorrente leva pedidos e força baixar o preço, dão 250 x 8 menos 2.200, ou menos 200.",
+  "Entregue a faixa, não só o número do meio. Se a conta veio da IA, peça as premissas com a fonte de cada uma, porque um palpite pode vir escrito como fato."
+ ],
+ "exemplo": "Um mercado estima vender por encomenda: 300 pedidos por mês, R$ 10 de margem cada e R$ 2.200 de custo mensal. Saldo provável: 800.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Quanto o saldo mensal varia com cada premissa",
+   "unidade": " reais",
+   "max": 4000,
+   "itens": [
+    [
+     "Pedidos: 100 a 500",
+     4000
+    ],
+    [
+     "Margem: 8 a 12 reais",
+     1200
+    ],
+    [
+     "Custo: 2.000 a 2.400",
+     400
+    ]
+   ],
+   "nota": "Números inventados. Pedidos vão de menos 1.200 a 2.800; margem, de 200 a 1.400; custo, de 600 a 1.000."
+  }
+ ],
+ "erros": [
+  "Conferir a premissa mais fácil, e não a que muda a escolha.",
+  "Dar faixas estreitas demais, e tudo parecer seguro."
+ ],
+ "desafio": {
+  "pergunta": "O fornecedor confirma que a margem será de R$ 7, fora da faixa. Com os mesmos 300 pedidos, o que muda?",
+  "resposta": "O saldo vira 300 x 7 menos 2.200, ou menos 100. Agora são precisos 315 pedidos para empatar. Não abra ainda: teste por duas semanas quantos pedidos chegam, ou renegocie margem ou custo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

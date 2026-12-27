@@ -6,13 +6,13 @@
  "lugar": "Fica dentro de Decisão e responsabilidade porque escolher o que fazer é decidir com recursos limitados.",
  "patente": 8,
  "motivo": "O tempo do time é curto, e cada escolha de prioridade muda o resultado inteiro.",
- "frase": "Priorização do que construir é escolher o que vale fazer agora e o que fica de fora.",
+ "frase": "Priorização do que construir é escolher o que vale fazer agora, o que fica de fora e como dizer isso a quem pediu.",
  "explicacao": [
-  "Sempre há mais pedidos do que tempo. Quem prioriza compara cada item pelo valor que entrega e pelo custo de fazê-lo. Um item barato que resolve uma dor grande sobe na lista.",
-  "Valor é quem sofre e quanto perde enquanto espera. Custo é o tempo de construir mais o de manter depois: cada tela nova precisa ser corrigida e explicada.",
-  "Com IA escrevendo código, construir fica rápido, e dá vontade de fazer tudo. A manutenção não some, e a fila cresce. Priorizar é dizer não e avisar quem pediu."
+  "A história mostrou que a fila não se resolve por ordem de chegada. Sempre há mais pedidos do que tempo, e cada um precisa ser comparado por duas coisas: o valor que entrega e o que custa.",
+  "Valor é quem sofre e quanto perde enquanto espera. Por isso a primeira pergunta não é quanto demora fazer, e sim o que acontece se não fizer. Sem essa resposta, ganha quem pede mais alto. Custo é o tempo de construir mais o de manter depois: cada tela nova precisa ser corrigida e explicada. Um item barato que quase ninguém usa ainda cobra esse preço todo mês.",
+  "Com o valor e o custo na mesa, encha o tempo que existe, com folga. O que dói muito e custa pouco vem primeiro. O que dói muito e custa muito pode ser cortado em partes, entregando antes a que mais dói. Prazo de lei e falha de segurança grave entram na conta mesmo sem ninguém reclamando.",
+  "Com IA escrevendo código, construir fica rápido e dá vontade de fazer tudo. A manutenção não some. Por isso a escolha só termina quando quem ficou de fora ouve um não, um depois ou uma proposta menor."
  ],
- "exemplo": "Um time tem 10 dias de trabalho e seis pedidos. Corrigir o erro que faz clientes desistirem da compra leva 3 dias. Um relatório que ninguém abre há meses levaria 5. O erro vem primeiro.",
  "figuras": [
   {
    "tipo": "matriz",
@@ -55,12 +55,27 @@
  ],
  "erros": [
   "Medir a prioridade pela facilidade de fazer, e não pelo valor que entrega.",
-  "Deixar a fila crescer só porque construir ficou barato."
+  "Deixar a fila crescer só porque construir ficou barato.",
+  "Cortar um pedido em silêncio e deixar quem pediu esperando."
  ],
  "desafio": {
   "pergunta": "O erro na compra agora atinge um cliente por mês, que compra por telefone. Outro pedido, também de 3 dias, poupa meia hora diária de cada atendente. O erro ainda vem primeiro?",
   "resposta": "Não. O custo é o mesmo, e o valor mudou: quase ninguém sofre com o erro, enquanto o atendimento perde tempo todo dia. Faça o outro pedido e avise quem esperava o conserto."
  },
+ "problema": "Um mercado com entrega aceita cada pedido que chega. Todos começam, nenhum termina, e o erro que faz clientes desistirem da compra espera atrás de um relatório que ninguém abre.",
+ "exemplo": {
+  "cena": "Caio tem 10 dias de trabalho e seis pedidos que somam 24. Os tempos são inventados.",
+  "passos": [
+   "Ele pergunta quem sofre com cada um. O erro que faz clientes desistirem da compra pega gente todo dia e leva 3 dias.",
+   "O aviso de atraso por mensagem leva 4 dias e poupa ligações diárias. A busca sem acento leva 2.",
+   "O relatório que ninguém abre há meses levaria 5 dias. O cupom novo levaria 6 e a tela de cadastro, 4, sem dor conhecida.",
+   "Caio escolhe erro, aviso e busca: 9 dias, com 1 de folga. Aos outros três, diz que ficam fora e quando vai rever."
+  ]
+ },
+ "partes": {
+  "dec-nao": "é o que transforma o corte da fila numa resposta clara a quem pediu, com o que dá para fazer"
+ },
+ "comecar": "Liste os pedidos abertos e escreva ao lado de cada um quem perde e quanto, se ele esperar um mês. O que ficar em branco precisa de pergunta antes de entrar.",
  "padrao": true,
  "origem": {
   "tipo": "criado",

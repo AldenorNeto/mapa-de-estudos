@@ -1,0 +1,29 @@
+{
+ "id": "dec-leigo",
+ "nome": "Explicar para quem não é técnico",
+ "pai": "dec",
+ "ordem": 18,
+ "lugar": "Fica dentro de Decisão e responsabilidade porque quem decide ou é afetado só pode agir sobre aquilo que entendeu.",
+ "patente": 7,
+ "motivo": "Quem depende do sistema e não entende o recado faz a coisa errada, mesmo com tudo tecnicamente certo.",
+ "frase": "Explicar para quem não é técnico é contar o que muda para a pessoa e o que ela precisa fazer, sem esconder o risco.",
+ "explicacao": [
+  "Comece pelo efeito e pelo pedido, não pela peça por dentro. Trocar jargão por palavra comum não basta se o texto segue a sua ordem de ideias, e não a dela.",
+  "Dê aos números uma referência, como metade de uma manhã comum. Uma comparação ajuda se não promete o que o sistema não faz. Diga o que você não sabe e quando vai saber.",
+  "No fim, peça que a pessoa conte o que vai fazer, avisando que o teste é da sua explicação, não dela. Um entendi não mostra o que ficou."
+ ],
+ "exemplo": "Nina ia escrever à bibliotecária: migração do banco sábado. Escreveu: sábado, das 8h às 10h, o computador não registra empréstimo. Anote no papel e lance depois. Devem ser uns 30, metade de uma manhã comum.",
+ "erros": [
+  "Tirar o jargão e junto tirar o risco, deixando tudo parecer garantido.",
+  "Perguntar entendeu? e aceitar o sim como prova."
+ ],
+ "desafio": {
+  "pergunta": "A bibliotecária pergunta se é seguro. Nina sabe que a mudança pode falhar e passar das 10h. Basta dizer pode ficar tranquila?",
+  "resposta": "Não. Ela diz que pode passar das 10h, que nesse caso o papel continua em uso e que avisa às 9h30 como está. Depois pede que a bibliotecária conte o que vai fazer se o aviso trouxer atraso."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

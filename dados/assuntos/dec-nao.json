@@ -1,0 +1,29 @@
+{
+ "id": "dec-nao",
+ "nome": "Dizer não e negociar um pedido",
+ "pai": "dec-prio",
+ "ordem": 1,
+ "lugar": "Fica dentro de Priorização do que construir porque a lista de prioridades só vale se quem ficou de fora souber disso.",
+ "patente": 7,
+ "motivo": "Pedido aceito sem dizer o que sai da frente vira atraso em tudo, e com IA é mais fácil prometer do que manter.",
+ "frase": "Dizer não e negociar um pedido é recusar ou reduzir o que foi pedido, mostrando o motivo e o que dá para fazer.",
+ "explicacao": [
+  "Antes, descubra a dor por trás: ela pode ter solução mais barata que a pedida.",
+  "Depois mostre a troca: o que sai da frente se isto entrar. Ofereça menor, depois ou outro caminho, e diga quem decide se vocês discordarem. Fale cedo, para a pessoa poder se virar. Um talvez faz ela contar com você. Se o pedido for exigência de lei ou falha de segurança, não recuse sozinho: leve a quem decide.",
+  "Com IA, a primeira versão sai rápido, e manter fica com você. Diga sim logo quando for pequeno, fácil de desfazer, da sua alçada e sem empurrar nada."
+ ],
+ "exemplo": "Numa transportadora, o atendimento pede um mapa ao vivo das entregas: 15 dias. Bia descobre que os clientes só perguntam se chega hoje. Propõe um aviso às 8h, de 2 dias.",
+ "erros": [
+  "Responder vamos ver, para evitar o desconforto, quando a resposta já é não.",
+  "Recusar sem dizer o que ficaria atrasado nem o que dá para entregar."
+ ],
+ "desafio": {
+  "pergunta": "O atendimento insiste: com IA, Bia faz o mapa num dia, sem atrasar nada. O que ela responde?",
+  "resposta": "Que a tela pode sair rápido, mas alguém terá de manter a posição dos caminhões certa todo dia. Mantém o aviso das 8h, combina contar as ligações por duas semanas e, se discordarem, leva a escolha a quem decide as prioridades."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

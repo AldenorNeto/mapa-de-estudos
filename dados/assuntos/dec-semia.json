@@ -1,0 +1,116 @@
+{
+ "id": "dec-semia",
+ "nome": "Quando não usar IA",
+ "pai": "dec",
+ "ordem": 17,
+ "lugar": "Fica dentro de Decisão e responsabilidade porque escolher a ferramenta, ou nenhuma, vem antes de responder pelo resultado.",
+ "patente": 8,
+ "motivo": "Pôr um modelo onde uma regra resolve traz resposta que varia, custo por uso e um erro difícil de perceber.",
+ "frase": "Saber quando não usar IA é reconhecer a tarefa que uma regra, uma consulta ou um processo melhor resolve com menos risco.",
+ "explicacao": [
+  "Um modelo pode responder diferente ao mesmo pedido. Se dá para escrever a regra e o resultado tem de ser sempre igual, use código. A IA pode ajudar a escrevê-lo. Teste, e depois ele roda sem ela.",
+  "Desconfie também quando o erro custa caro e passa despercebido, quando conferir dá mais trabalho que fazer, ou quando o dado não pode ir aonde o modelo roda. Às vezes a saída é melhorar o formulário ou tirar a etapa.",
+  "Ela compensa quando a entrada é livre e variada, como um recado escrito de qualquer jeito, e conferir a saída é barato."
+ ],
+ "exemplo": "Um mercado quer que a IA dê o desconto de cada iogurte perto de vencer. A regra cabe em duas linhas: faltando 2 dias, 30%; faltando 1, 50%. Vira código, testado nos dois casos.",
+ "erros": [
+  "Chamar um modelo a cada vez para aplicar uma conta ou regra que não muda.",
+  "Automatizar uma etapa que ninguém precisava fazer."
+ ],
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Regra, IA ou pessoa?",
+   "nos": [
+    [
+     "tarefa",
+     "dado",
+     "Tarefa",
+     "O que se quer automatizar."
+    ],
+    [
+     "regra",
+     "decisao",
+     "Dá para escrever a regra?",
+     "O desconto por dias para vencer cabe numa regra."
+    ],
+    [
+     "codigo",
+     "fim",
+     "Código",
+     "Aplica a regra sempre do mesmo jeito."
+    ],
+    [
+     "confere",
+     "decisao",
+     "Conferir sai barato?",
+     "Também exige que o dado possa sair."
+    ],
+    [
+     "ia",
+     "fim",
+     "IA com conferência",
+     "Sugere, e alguém confere."
+    ],
+    [
+     "pessoa",
+     "fim",
+     "Pessoa",
+     "Decide sem o modelo."
+    ]
+   ],
+   "fileiras": [
+    [
+     "tarefa"
+    ],
+    [
+     "regra"
+    ],
+    [
+     "codigo",
+     "confere"
+    ],
+    [
+     "ia",
+     "pessoa"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "tarefa",
+     "regra",
+     "Começa pela pergunta mais barata."
+    ],
+    [
+     "regra",
+     "codigo",
+     "Sim: o desconto vira código."
+    ],
+    [
+     "regra",
+     "confere",
+     "Não: a entrada é livre."
+    ],
+    [
+     "confere",
+     "ia",
+     "Sim, e o dado pode sair."
+    ],
+    [
+     "confere",
+     "pessoa",
+     "Não, ou o dado não pode sair."
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "O mercado agora quer que os recados dos repositores, como rótulo rasgado, também mudem o desconto. Continua sem IA?",
+  "resposta": "Não por inteiro. A IA pode sugerir o tipo de problema no texto livre, e uma pessoa confirma. O desconto continua saindo de regra fixa. Antes, veja se uma lista de opções já resolve."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
