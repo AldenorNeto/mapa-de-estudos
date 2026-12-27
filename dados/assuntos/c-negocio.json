@@ -1,0 +1,30 @@
+{
+ "id": "c-negocio",
+ "nome": "Aprender o negócio",
+ "pai": "carr",
+ "ordem": 6,
+ "lugar": "Fica dentro de Carreira porque entender como a empresa funciona acompanha você em qualquer linguagem e faz o seu trabalho valer mais.",
+ "patente": 8,
+ "motivo": "A IA escreve o código, mas não sabe como a sua empresa perde dinheiro nem as exceções do balcão; quem sabe decide o que pedir.",
+ "padrao": true,
+ "frase": "Aprender o negócio é entender como a empresa ganha e perde dinheiro, vendo o trabalho real.",
+ "exemplo": "Numa padaria, quem programa segue uma encomenda de bolo até a retirada. Aprende que \"sinal\" é a parte paga adiantada e conta de volta: \"só produz com sinal?\". A dona corrige: \"freguês antigo não paga\".",
+ "explicacao": [
+  "Siga um pedido do início ao fim, ao lado de quem faz. Anote as palavras que usam, os desvios e as exceções. Veja também um dia cheio e uma reclamação.",
+  "Pergunte onde o dinheiro entra e vaza: bolo não retirado, entrega refeita, desconto dado no balcão. Veja que números a chefia olha.",
+  "Conte de volta com um caso e deixe corrigir. Guarde tudo num caderno seu, onde a empresa permite, sem dados de clientes e nunca em repositório público.",
+  "Em ferramenta aprovada, o caderno vira contexto para a IA. Na próxima tarefa, veja um caso antes de pedir."
+ ],
+ "erros": [
+  "Estudar o negócio só pelas tabelas do banco.",
+  "Ouvir só a chefia."
+ ],
+ "desafio": {
+  "pergunta": "A dona pede um sistema para perder menos bolos, e a atendente diz que quase nenhum se perde. O que você faz antes de programar?",
+  "resposta": "Pergunto o que cada uma chama de perdido. Conto os casos recentes, custo e motivo, ou peço que anotem. Só então vejo se paga um sistema."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

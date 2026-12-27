@@ -1,0 +1,52 @@
+{
+ "id": "dec-novid",
+ "nome": "Avaliar uma ferramenta nova",
+ "pai": "dec-build",
+ "ordem": 1,
+ "lugar": "Fica dentro de Construir, comprar ou adotar porque é o teste que vem antes de trazer uma peça nova para dentro do trabalho.",
+ "patente": 7,
+ "motivo": "A demonstração usa os casos fáceis de quem vende; sem critério escrito antes, a equipe adota pelo encanto e descobre o resto depois.",
+ "padrao": true,
+ "frase": "Avaliar uma ferramenta nova é testar, nos seus casos e contra um critério escrito antes, se ela resolve melhor que o jeito atual.",
+ "exemplo": "Uma transportadora digita à mão os comprovantes de entrega, com 97 acertos em cada 100. Uma IA promete ler as fotos. O corte, escrito antes: acertar 97 em 100 comprovantes reais. Acerta 84. Não entra.",
+ "explicacao": [
+  "Comece pelo seu problema. Sem um incômodo que você saiba medir, pode ignorar o anúncio. Sobre um estudo favorável, pergunte quem pagou e quais casos mediu.",
+  "Escreva o critério antes de ver a ferramenta funcionar, e inclua o erro que você não aceita. Teste com casos difíceis, na proporção em que aparecem, e meça o jeito atual do mesmo modo. Diferença de poucos casos em cem pode ser sorte: amplie o teste.",
+  "Dê prazo curto e, antes do primeiro envio, confira se aquele dado pode sair. Some também o tempo de aprender, conferir e, se precisar, voltar atrás. Anote problema e corte antes da demonstração."
+ ],
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Onde a leitura das fotos falhou",
+   "unidade": "%",
+   "max": 100,
+   "itens": [
+    [
+     "80 fotos nítidas",
+     95
+    ],
+    [
+     "20 amassadas ou escuras",
+     40
+    ],
+    [
+     "As 100 juntas",
+     84
+    ]
+   ],
+   "nota": "Números inventados. 76 de 80 é 95%; 8 de 20 é 40%; 76 + 8 = 84 de 100."
+  }
+ ],
+ "erros": [
+  "Testar com os exemplos escolhidos pelo vendedor.",
+  "Supor que o jeito atual não erra."
+ ],
+ "desafio": {
+  "pergunta": "O vendedor diz que uma versão nova acerta 98% nas fotos nítidas e pede para aprovar só para elas. Você aprova?",
+  "resposta": "Não pelo número dele. Testo em fotos novas nossas, com regra escrita antes: quem separa, quanto custa e qual acerto basta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

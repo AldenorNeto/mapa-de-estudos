@@ -8,12 +8,23 @@
  "motivo": "Com a IA escrevendo código depressa, construir parece de graça, mas quem responde por corrigir e atualizar continua sendo o time.",
  "padrao": true,
  "frase": "Construir, comprar ou adotar é escolher entre escrever uma peça, contratar um serviço pronto ou usar um software livre.",
+ "problema": "Uma academia precisa de login para os alunos. O agente escreve um em uma tarde, e ninguém pergunta quem vai corrigir as falhas e atualizar isso nos próximos anos.",
+ "exemplo": {
+  "cena": "A academia quer lançar treinos montados por aluno, e antes precisa que cada um entre com a própria conta. Caso inventado.",
+  "passos": [
+   "Separa o que a faz ser escolhida, a montagem de treinos, do que é igual em toda parte, o login.",
+   "Lista o que o login próprio exigiria para sempre: senha esquecida, defesa contra ataques e segundo fator.",
+   "Procura um serviço pronto e um software livre, e testa os dois em contas de teste, com as situações que os alunos vivem.",
+   "Confere preço, licença, quem operaria, onde ficam os dados dos alunos e como levaria as contas embora.",
+   "Contrata o serviço de login, anota a saída e usa o tempo que sobrou na montagem de treinos."
+  ]
+ },
  "explicacao": [
-  "Comece pelo que diferencia o seu produto. O que é igual em toda empresa costuma valer mais pronto; o que faz a sua ser escolhida justifica código próprio.",
-  "Compare o custo de ter, não o de começar: falhas para corrigir, versões para atualizar e gente que entenda. Comprar traz preço que muda e dificuldade de sair. Adotar não tem mensalidade, mas operar fica com você.",
-  "Leia a licença antes. A GPL exige entregar o código modificado a quem recebe o programa; a AGPL estende isso a quem o usa pela rede."
+  "O primeiro corte é o que diferencia o seu produto. O que é igual em toda empresa costuma valer mais pronto. O que faz a sua ser escolhida justifica código próprio. Já um trecho pequeno e simples pode pesar menos escrito que uma dependência nova.",
+  "Depois compare o custo de ter, não o de começar: falhas para corrigir, versões para atualizar e gente que entenda. A IA barateia a primeira versão, mas a responsabilidade continua sua.",
+  "Cada caminho cobra de um jeito. Comprar traz preço que muda e dificuldade de sair. Adotar não cobra licença de uso, mas instalar e operar ficam com você. Construir dá controle, e toda falha também.",
+  "Antes de decidir, teste o pronto com casos seus e leia a licença. Se você distribui o programa, a GPL exige oferecer o código-fonte a quem o recebe. A AGPL exige o mesmo para quem usa pela rede uma versão que você modificou."
  ],
- "exemplo": "Uma academia precisa de login para os alunos. O agente escreve um em uma tarde. Mas senha esquecida, ataques e segundo fator seriam do time para sempre. Ela contrata um serviço de login e escreve só a montagem de treinos.",
  "figuras": [
   {
    "tipo": "comparar",
@@ -36,17 +47,22 @@
     [
      "Adotar",
      [
-      "sem mensalidade",
+      "sem pagar licença",
       "você instala e atualiza"
      ]
     ]
    ]
   }
  ],
+ "partes": {
+  "dec-novid": "testa nos seus casos a novidade que promete poupar trabalho, antes de a escolha virar dependência"
+ },
  "erros": [
   "Comparar o preço da mensalidade com o custo de só escrever a primeira versão.",
-  "Adotar uma biblioteca sem ver se alguém ainda a mantém."
+  "Adotar uma biblioteca sem ver se alguém ainda a mantém.",
+  "Escrever uma peça comum porque o agente a entregou depressa."
  ],
+ "comecar": "Na próxima vez que o agente se oferecer para escrever uma peça, pergunte se ela diferencia o produto e quem vai cuidar dela daqui a um ano.",
  "desafio": {
   "pergunta": "O serviço de login da academia triplica o preço. Vale pedir ao agente que escreva um próprio?",
   "resposta": "Em geral não. Primeiro comparo outro fornecedor e um software livre mantido, somando o custo da mudança. Escrever o próprio traz de volta todas as falhas de segurança para o time."
