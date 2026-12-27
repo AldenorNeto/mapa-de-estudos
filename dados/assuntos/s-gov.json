@@ -3,25 +3,90 @@
  "nome": "Governança de dados",
  "pai": "dados",
  "ordem": 6,
- "lugar": "Cuida de como os dados são classificados, acessados e guardados. O controle de acesso é uma das ferramentas dela, e a ligação ficou como lateral.",
+ "lugar": "Fica em Bancos de dados porque são as regras sobre o que está guardado: quem responde, quem vê, o que vale e quando sai.",
  "patente": 6,
- "motivo": "Define quem pode ver cada dado, questão que cresce quando a IA consulta a base.",
+ "motivo": "Sem regra por dado, um relatório ou um assistente de IA ligado à base entrega a qualquer um o que devia ser restrito.",
  "padrao": true,
- "frase": "Governança de dados define quem pode acessar cada dado, como ele é classificado e por quanto tempo fica guardado.",
+ "frase": "Governança de dados é decidir, para cada dado, quem responde por ele, quem pode ver, qual registro vale e quando ele sai.",
  "explicacao": [
-  "Em um data lake, muitas equipes leem a mesma base, então o acesso precisa ser controlado na própria camada de dados. Ferramentas como Lake Formation, na AWS, e Unity Catalog, no Databricks, aplicam permissões por tabela e por tags.",
-  "O catálogo guarda metadados que orientam a segurança: a classificação, máscaras para colunas sensíveis e o tempo de retenção. A classificação marca o dado como pessoal (PII) ou de cartão (PCI). A retenção apaga o dado quando a finalidade acaba, salvo exceções que a LGPD prevê.",
-  "Na prática, o acesso passa por quatro passos: autenticar o usuário, aplicar a permissão por tag, executar a consulta já filtrada e gravar a auditoria."
+  "A história começa pelo responsável, porque as outras regras são escolhas que alguém precisa fazer. Sem ele, o acesso vira o que a ferramenta permitir, e quem programa decide sem saber.",
+  "Depois vem a classificação. Marcar uma coluna como pessoal (PII, na sigla em inglês) ou de cartão (PCI) permite escrever a regra por etiqueta, em vez de tabela por tabela. Ferramentas como o Lake Formation, da AWS, e o Unity Catalog, do Databricks, aplicam permissões por etiquetas. A etiqueta também pode mandar mascarar a coluna, isto é, esconder o valor de quem não precisa dele.",
+  "A regra precisa ficar onde o dado é lido. Se só a tela filtra, o relatório, a planilha e o agente de IA passam por outro caminho. O pedido segue quatro passos: identificar quem pede, aplicar a permissão, executar a consulta já filtrada e registrar.",
+  "Ver não basta se o dado está errado ou sobrando. O cadastro repetido pede um registro que vale. A retenção apaga o que perdeu a finalidade, salvo exceções que a lei prevê, como uma obrigação legal de guardar. Não comece por tudo. Comece pelo dado que mais machuca se vazar ou estiver errado, e cresça conforme os pedidos."
  ],
- "exemplo": "Uma analista do Nordeste tem leitura na tabela de vendas do país inteiro. A permissão filtra por região, então a consulta devolve só as linhas do Nordeste. Caso inventado para ilustrar.",
+ "exemplo": {
+  "cena": "A mesma rede guarda vendas do país inteiro numa base que várias equipes leem. A analista do Nordeste precisa do faturamento da região, e o marketing quer avisar clientes de uma campanha. Caso inventado.",
+  "passos": [
+   "Cada tabela ganha um responsável, que decide quem pede acesso e por quê.",
+   "As colunas são classificadas: e-mail e CPF como dado pessoal, o remédio comprado como dado de saúde.",
+   "A analista lê só as linhas do Nordeste, sem nome, CPF, e-mail ou remédio.",
+   "O marketing recebe o e-mail apenas de quem aceitou campanhas, sem a lista de remédios.",
+   "Um cliente com dois cadastros, confirmado como a mesma pessoa, tinha recusado num e aceitado no outro. Os dois são juntados antes do envio, e a recusa é respeitada.",
+   "Cada consulta fica registrada, e cada dado ganha um prazo para sair."
+  ]
+ },
  "erros": [
-  "Controlar acesso só na aplicação, deixando de fora outras ferramentas que leem o lake.",
-  "Guardar dado pessoal sem classificação, e por isso sem máscara nem prazo de retenção."
+  "Controlar o acesso só na tela e deixar livres os outros caminhos até a base.",
+  "Guardar dado pessoal sem classificação, e por isso sem máscara nem prazo.",
+  "Escrever a política num documento que nenhuma ferramenta aplica e ninguém revisa."
  ],
  "desafio": {
-  "pergunta": "A equipe de marketing quer ver o e-mail dos clientes, só para campanhas autorizadas. Que controle você aplica primeiro?",
-  "resposta": "Classifique o e-mail como dado pessoal e mascare a coluna para o marketing. A permissão por tag decide quem vê o valor real, e a auditoria registra cada acesso."
+  "pergunta": "O marketing da rede quer mandar um cupom só a quem compra remédio para pressão. Pede a lista com e-mails. O que você faz?",
+  "resposta": "Não entrego por conta própria: a lista revela um dado de saúde. Levo ao responsável e a quem cuida de privacidade a finalidade e se há base legal. Sem isso, a campanha usa outro critério."
  },
+ "problema": "Uma rede de farmácias liga um assistente de IA à base de vendas. Alguém do marketing pede os melhores clientes e recebe nome, e-mail e o remédio que cada um compra. Ninguém tinha dito quem podia ver aquilo.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Um pedido da analista do Nordeste",
+   "passos": [
+    [
+     "passo",
+     "Identificar",
+     "quem está pedindo"
+    ],
+    [
+     "decisao",
+     "Pode ver?",
+     "etiqueta da coluna e região"
+    ],
+    [
+     "passo",
+     "Consultar já filtrado",
+     "só Nordeste, sem identificar"
+    ],
+    [
+     "dado",
+     "Registro de acesso",
+     "quem, o quê e quando"
+    ]
+   ]
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Quem vê o quê na rede de farmácias",
+   "colunas": [
+    [
+     "Analista",
+     [
+      "vendas do Nordeste",
+      "sem nome, CPF, e-mail ou remédio"
+     ]
+    ],
+    [
+     "Marketing",
+     [
+      "e-mail de quem aceitou",
+      "sem remédio comprado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-dupl": "cuida de haver um só registro por cliente, para a recusa de campanha não se perder numa cópia"
+ },
+ "comecar": "Escolha a tabela mais sensível e escreva numa folha: quem responde, que colunas são pessoais, quem lê cada uma e por quanto tempo fica. Depois confira no banco quem consegue ler e quem de fato lê.",
  "origem": {
   "tipo": "anotacao",
   "issues": [

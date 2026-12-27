@@ -1,0 +1,54 @@
+{
+ "id": "pd-period",
+ "nome": "Comparar períodos",
+ "pai": "pd",
+ "ordem": 11,
+ "lugar": "Fica em Responder perguntas com dados porque quase todo número só diz algo quando posto ao lado de outro período.",
+ "patente": 6,
+ "motivo": "Um mês com menos dias abertos pode parecer queda de demanda e levar a cortar equipe sem motivo.",
+ "frase": "Comparar períodos é pôr dois intervalos lado a lado sem que o calendário faça um parecer melhor ou pior que o outro.",
+ "explicacao": [
+  "Comparar com o mesmo mês do ano anterior cuida da estação, mas não de feriado móvel como o carnaval, fim de semana a mais ou evento único.",
+  "Quando o movimento depende de estar aberto, divida pelos dias abertos. A média engana se segunda é mais cheia que sexta, ou se o feriado só empurrou pacientes para outros dias.",
+  "Mês incompleto se compara com o mesmo trecho do outro, em dias equivalentes, não com o mês inteiro. O acumulado do ano suaviza e atrasa o aviso de mudança. De 2 para 4 é alta de 100% com dois casos a mais."
+ ],
+ "exemplo": "Uma clínica fez 600 atendimentos em fevereiro de 2025 e 576 em 2026, queda de 4%. Com o carnaval, houve 18 dias abertos, não 20: por dia, subiu de 30 para 32.",
+ "padrao": true,
+ "erros": [
+  "Comparar o mês em andamento com o mês passado fechado.",
+  "Anunciar alta em porcentagem sem dizer de quantos para quantos."
+ ],
+ "desafio": {
+  "pergunta": "Em 13 de março de 2026 há 330 atendimentos; março de 2025 fechou com 570, e a gerente vê queda de 42%. Os 10 primeiros dias abertos de 2025 tiveram 300. O que responde?",
+  "resposta": "Até dia 13 também são 10 dias abertos: 330 contra 300, alta de 10%. Os 570 são o mês inteiro, 19 dias."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Fevereiro contra fevereiro",
+   "colunas": [
+    [
+     "Total do mês",
+     [
+      "2025: 600",
+      "2026: 576",
+      "caiu 4%"
+     ]
+    ],
+    [
+     "Por dia aberto",
+     [
+      "2025: 600 / 20 = 30",
+      "2026: 576 / 18 = 32",
+      "subiu cerca de 7%"
+     ]
+    ]
+   ],
+   "nota": "Atendimentos inventados. A clínica fecha segunda e terça de carnaval."
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "val-unid",
+ "nome": "Unidades de medida",
+ "pai": "val",
+ "ordem": 4,
+ "lugar": "Fica em Valores que enganam porque o número parece completo e a unidade, que dá o sentido, ficou fora dele.",
+ "patente": 6,
+ "motivo": "Somar caixas com unidades não dá erro na tela, só um estoque ou uma compra de tamanho errado.",
+ "frase": "Unidade de medida é o que diz se um número conta peças ou caixas, gramas ou quilos, minutos ou horas.",
+ "explicacao": [
+  "O computador soma quaisquer números. A unidade vai no nome do campo, como peso_g, ou numa coluna ao lado.",
+  "Escolha uma unidade base e converta num só lugar, na entrada. O fator da caixa muda por produto e com o tempo: não o fixe no código. Grave em cada entrada o que chegou e o fator usado, como 10 caixas de 12, para poder refazer a conta.",
+  "Porcentagem tem a mesma armadilha. Uma margem que vai de 10% para 12% subiu 2 pontos percentuais, ou 20%.",
+  "Teste com ordem de grandeza: pedido muito acima da venda semanal pede confirmação. Diga à IA a unidade de cada campo."
+ ],
+ "exemplo": "Um mercado recebe 10 caixas de leite, com 12 cada, e 30 caixinhas avulsas. A soma da IA dá 40. São 10 x 12 + 30 = 150 unidades.",
+ "padrao": true,
+ "erros": [
+  "Fixar 12 por caixa no código para todos os produtos.",
+  "Converter na tela, no relatório e na integração, cada um do seu jeito."
+ ],
+ "desafio": {
+  "pergunta": "O fornecedor de leite do mercado passa a mandar caixas com 10. Basta trocar o 12 por 10 no cadastro do produto?",
+  "resposta": "Não. O passado recalculado mudaria, e na transição há caixas dos dois tamanhos. Guarde o fator de cada recebimento."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

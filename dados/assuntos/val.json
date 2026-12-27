@@ -62,7 +62,8 @@
  "partes": {
   "val-data": "decide em que dia a encomenda das 22h30 entra, com fuso, turno e limites do período",
   "val-num": "decide como o desconto dos pães é arredondado e em que tipo o dinheiro é guardado",
-  "val-texto": "garante que o nome vindo do arquivo seja reconhecido como o mesmo cliente"
+  "val-texto": "garante que o nome vindo do arquivo seja reconhecido como o mesmo cliente",
+  "val-unid": "diz se o número conta caixas ou unidades quando a padaria compra e confere o estoque"
  },
  "erros": [
   "Aceitar código gerado só porque o teste com valores comuns passou.",

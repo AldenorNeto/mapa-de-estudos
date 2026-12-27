@@ -1,0 +1,29 @@
+{
+ "id": "b-logica",
+ "nome": "Exclusão lógica",
+ "pai": "dados",
+ "ordem": 18,
+ "lugar": "Fica em Bancos de dados porque é uma forma de modelar a tabela, e toda consulta sobre ela passa a depender disso.",
+ "patente": 6,
+ "motivo": "Permite desfazer uma exclusão, mas cada consulta que esquece o filtro traz de volta quem deveria ter sumido.",
+ "frase": "Exclusão lógica é marcar o registro como excluído, em vez de apagar a linha, para manter o histórico e poder voltar.",
+ "explicacao": [
+  "Uma coluna como excluido_em guarda a data. Relatório, busca e integração precisam filtrar, e basta um esquecer. Uma visão, consulta salva já filtrada, reduz o risco.",
+  "A chave única enxerga a linha excluída e impede o recadastro. O índice único parcial, só onde excluido_em está vazio, libera, mas cria outra linha, e reativar a antiga esbarra nela. Marcar é alterar, então a chave estrangeira não barra: o código precisa bloquear a exclusão de quem tem empréstimo aberto.",
+  "Marcar não elimina. Quando a eliminação de dado pessoal é devida, apague ou anonimize, salvo obrigação de guardar. Outra saída é mover para uma tabela de arquivo, sem apagar em cascata o que aponta para a linha."
+ ],
+ "exemplo": "Uma biblioteca marca a leitora Lia como excluída. Ela volta, e o cadastro recusa o e-mail já usado. E o aviso mensal, sem filtro, ainda escreve para ela.",
+ "padrao": true,
+ "erros": [
+  "Acrescentar a coluna e não revisar as consultas que já existiam.",
+  "Responder que o dado foi apagado quando ele só está marcado."
+ ],
+ "desafio": {
+  "pergunta": "Lia quer voltar ao cadastro da biblioteca, com o histórico. Você cria outra linha ou reativa a antiga?",
+  "resposta": "Se a biblioteca pode guardar o histórico, reative a antiga, após confirmar quem ela é. Outra linha partiria o histórico."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

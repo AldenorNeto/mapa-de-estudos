@@ -1,0 +1,62 @@
+{
+ "id": "b-dupl",
+ "nome": "Cadastro duplicado",
+ "pai": "s-gov",
+ "ordem": 1,
+ "lugar": "Fica em Governança de dados porque alguém precisa responder por qual registro vale e quem pode juntar dois.",
+ "patente": 7,
+ "motivo": "Com a mesma pessoa em dois cadastros, o histórico se parte, e juntar os errados mistura dados de gente diferente.",
+ "frase": "Cadastro duplicado é a mesma pessoa, empresa ou coisa registrada duas vezes, com o histórico repartido entre as duas.",
+ "explicacao": [
+  "Nasce quando cadastrar é mais fácil que achar: busca que falha com acento, atendente com pressa, integração que cria em vez de atualizar, falta de um identificador confiável.",
+  "Previna na entrada: busque antes de criar, mostre os parecidos e ponha chave única no que de fato identifica. Parecido é sugestão, não prova: dois tutores podem ter o mesmo nome.",
+  "Para juntar, quem responde pelo cadastro escolhe o principal e, campo a campo, o que vale. Alergia ou recusa de contato não se escolhe: somam-se. Mova o histórico, aponte o registro antigo para o novo e anote o que mudou de lugar, para poder separar; o que entrar depois se separa à mão. Comece pela entrada, senão a limpeza se repete."
+ ],
+ "exemplo": "Numa clínica veterinária, o cão Thor tem duas fichas. A vacina está numa, a alergia na outra, e a veterinária abre só a da vacina.",
+ "padrao": true,
+ "erros": [
+  "Apagar a ficha repetida junto com o histórico dela.",
+  "Juntar automaticamente só porque o nome é igual."
+ ],
+ "desafio": {
+  "pergunta": "Duas fichas de cão chamado Thor têm tutores com o mesmo nome e telefones diferentes. Junta?",
+  "resposta": "Ainda não. Nome de cão e de tutor repetem. Confirme com o tutor ou compare algo que identifique, como o número do microchip. Se errar a junção, um cão herda o prontuário do outro."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Juntar as duas fichas do Thor com volta",
+   "passos": [
+    [
+     "decisao",
+     "É o mesmo cão?",
+     "confirme; se não for, pare"
+    ],
+    [
+     "passo",
+     "Escolher a ficha principal",
+     "quem responde pelo cadastro decide"
+    ],
+    [
+     "passo",
+     "Mover vacina e alergia",
+     "anotando de onde vieram"
+    ],
+    [
+     "dado",
+     "Ficha antiga",
+     "fica apontando para a principal"
+    ],
+    [
+     "fim",
+     "Um histórico só",
+     "e dá para separar de novo"
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

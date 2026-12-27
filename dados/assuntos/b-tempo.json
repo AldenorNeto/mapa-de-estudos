@@ -1,0 +1,53 @@
+{
+ "id": "b-tempo",
+ "nome": "Valor que muda com o tempo",
+ "pai": "dados",
+ "ordem": 17,
+ "lugar": "Fica em Bancos de dados porque é na escolha de colunas e tabelas que o passado é guardado ou perdido.",
+ "patente": 8,
+ "motivo": "Sobrescrever um preço ou um responsável muda relatórios antigos sem erro nenhum, e o valor anterior não volta.",
+ "frase": "Valor que muda com o tempo é o preço, cadastro ou responsável cujo valor antigo ainda importa depois da troca.",
+ "explicacao": [
+  "Sobrescrever apaga quanto era na época. Há duas saídas: copiar no pedido o preço cobrado, ou guardar vigência, uma linha por valor com início e fim.",
+  "Inclua o início e exclua o fim; o preço atual tem fim vazio, que a consulta precisa aceitar. Impeça sobreposição, que dá dois preços, e buraco, que não dá nenhum. No PostgreSQL, uma restrição de exclusão barra só a sobreposição.",
+  "Um reajuste digitado dia 5, valendo desde o dia 1, pede as duas datas e a linha antiga guardada, para explicar o relatório do dia 3. O preço já copiado nos pedidos não muda sozinho: decida se há acerto. Se ninguém vai perguntar pelo passado, como na cor do tema, sobrescreva."
+ ],
+ "exemplo": "Uma lavanderia lavou 100 edredons em fevereiro a R$ 30 e subiu para R$ 36 em março. Refeito com o cadastro de hoje, fevereiro mostra 3.600. Entraram 3.000.",
+ "padrao": true,
+ "erros": [
+  "Guardar no pedido só o código do serviço.",
+  "Corrigir por cima, sem registrar quando."
+ ],
+ "desafio": {
+  "pergunta": "A lavanderia já guarda o preço em cada pedido. Precisa também da tabela com vigência?",
+  "resposta": "Só o pedido não agenda o preço do mês que vem nem diz o de um dia sem venda. Se precisar disso, sim."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Duas formas de não perder o preço de fevereiro",
+   "colunas": [
+    [
+     "Copiar no pedido",
+     [
+      "o pedido leva R$ 30",
+      "relatório não depende do cadastro",
+      "só existe onde houve venda"
+     ]
+    ],
+    [
+     "Tabela com vigência",
+     [
+      "R$ 30 de 1/1 até antes de 1/3",
+      "R$ 36 a partir de 1/3",
+      "responde por qualquer data"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

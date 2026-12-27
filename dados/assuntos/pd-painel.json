@@ -1,0 +1,59 @@
+{
+ "id": "pd-painel",
+ "nome": "Painel que leva a uma ação",
+ "pai": "pd-entrega",
+ "ordem": 2,
+ "lugar": "Fica em Entrega com margem de dúvida porque o painel é uma entrega que se repete, lida sem quem a fez por perto.",
+ "patente": 7,
+ "motivo": "Um painel sem limite nem dono é olhado nas primeiras semanas, e o problema cresce nele sem ninguém agir.",
+ "frase": "Painel que leva a uma ação é uma tela em que cada número tem quem olha, um limite e o que fazer quando ele é passado.",
+ "explicacao": [
+  "Para cada número, escreva quem olha, quando, qual valor muda o dia e o que fazer. Número sem resposta sai da tela.",
+  "Mostre a hora do dado. Uma carga que falhou deixa números de ontem com cara de agora.",
+  "Painel depende de alguém abrir. Ação urgente pede aviso; tratar caso a caso pede lista com responsável.",
+  "Depois, anote que decisões saíram dele. Se o limite passou sem ação, ou ninguém abre, pergunte por quê e troque ou aposente. Limite nunca passado pode ser bom sinal."
+ ],
+ "exemplo": "Uma loja online tinha 14 gráficos de atendimento e clientes sem resposta há três dias. Ficou uma regra: se há pedido parado há mais de 24 horas às 9h, Rita redistribui a fila.",
+ "padrao": true,
+ "erros": [
+  "Pedir à IA um painel com tudo o que o banco tem.",
+  "Pôr cor vermelha sem dizer quem faz o quê quando ela aparece."
+ ],
+ "desafio": {
+  "pergunta": "Na loja online, um pedido de cancelamento precisa de resposta em uma hora, e Rita só abre o painel às 9h. O que você muda?",
+  "resposta": "Avisar o turno assim que o pedido chega, com o link, e um substituto se ninguém pegar em meia hora. O painel fica para acompanhar o volume."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três formas de entregar, pela ação que pedem",
+   "colunas": [
+    [
+     "Painel",
+     [
+      "olhar em hora marcada",
+      "decidir sobre o conjunto"
+     ]
+    ],
+    [
+     "Aviso",
+     [
+      "não pode esperar",
+      "chama uma pessoa"
+     ]
+    ],
+    [
+     "Lista de casos",
+     [
+      "tratar um por um",
+      "cada caso com responsável"
+     ]
+    ]
+   ]
+  }
+ ],
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

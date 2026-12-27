@@ -185,7 +185,9 @@
   "b-qualid": "cuida para o pedido e o estoque guardados estarem certos",
   "sql": "como ler a consulta antes de confiar no número que o painel ou o relatório mostra",
   "b-corrige": "como consertar pedidos gravados errado sabendo o que mudou e podendo voltar",
-  "b-dicio": "diz o que cada coluna de pedido e estoque significa, para ninguém adivinhar"
+  "b-dicio": "diz o que cada coluna de pedido e estoque significa, para ninguém adivinhar",
+  "b-tempo": "guarda o preço que valia em cada pedido, para o relatório do mês passado não mudar",
+  "b-logica": "marca o pedido ou cliente como excluído sem apagar, e cobra o filtro de quem consulta"
  },
  "erros": [
   "Usar o mesmo banco para a operação e para relatórios pesados, e travar as vendas na hora de pico.",
