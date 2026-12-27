@@ -111,7 +111,8 @@
   "sinais": "os tipos de dado que o sistema emite sobre si mesmo, cada um para uma pergunta diferente",
   "g-sentry": "a parte que captura os erros de produção e os agrupa para priorizar a correção",
   "o-alerta": "o aviso que chama uma pessoa quando o usuário está sendo afetado e há o que fazer",
-  "o-sint": "o robô que testa o caminho do usuário mesmo quando ninguém está usando"
+  "o-sint": "o robô que testa o caminho do usuário mesmo quando ninguém está usando",
+  "o-silenc": "o aviso pela falta de sinal, para a rotina que não roda e por isso não gera erro"
  },
  "erros": [
   "Achar que ter logs já é observabilidade, sem métrica para alerta e sem trace para seguir a operação.",

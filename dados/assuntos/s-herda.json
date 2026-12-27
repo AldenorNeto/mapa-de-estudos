@@ -1,0 +1,71 @@
+{
+ "id": "s-herda",
+ "nome": "Permissão herdada",
+ "pai": "s-autz",
+ "ordem": 4,
+ "lugar": "Fica em Autorização porque é um dos jeitos de a permissão ser decidida: pelo lugar onde a coisa está, e não por ela mesma.",
+ "patente": 6,
+ "motivo": "O arquivo nasce aberto a quem vê a pasta, sem ninguém compartilhar nada, e uma busca boa acha o que estava esquecido ali.",
+ "frase": "Permissão herdada é o acesso que um item recebe da pasta, do grupo ou do projeto onde está, sem alguém conceder direto a ele.",
+ "explicacao": [
+  "Herdar faz do local uma decisão de acesso. Grupo dentro de grupo estica a lista. Olhe o acesso efetivo, quem de fato abre o item, e não só a regra escrita.",
+  "No Windows com NTFS, a cópia recebe as permissões do destino, mas mover no mesmo volume pode manter as antigas. Ao ir para um drive compartilhado do Google, o arquivo perde o que herdava da pasta e passa aos membros do drive, mas mantém os convites diretos.",
+  "Dê ao sigiloso uma pasta própria, fora da aberta, com poucos nomes. Assistente de IA que respeita permissões ainda mostra o que já estava aberto demais."
+ ],
+ "exemplo": "Numa escola, a coordenadora salva o laudo de um aluno na pasta Secretaria, que um grupo abre a todos os professores. Ninguém compartilhou nada, mas uma busca pelo nome do aluno traz o laudo.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "No NTFS, com que acesso o arquivo chega?",
+   "linhas": [
+    "Copiar",
+    "Mover no mesmo volume"
+   ],
+   "colunas": [
+    "Aberta para restrita",
+    "Restrita para aberta"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Fica restrito",
+      "vale o destino"
+     ],
+     [
+      "erro",
+      "Fica aberto",
+      "vale o destino"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Pode seguir aberto",
+      "confira"
+     ],
+     [
+      "certo",
+      "Pode seguir restrito",
+      "confira"
+     ]
+    ]
+   ],
+   "nota": "Vale para NTFS. Nuvens e outros sistemas têm regras próprias."
+  }
+ ],
+ "erros": [
+  "Conferir os convidados do arquivo e esquecer quem chega pela pasta.",
+  "Achar que mover sempre fecha o acesso antigo.",
+  "Copiar para a pasta restrita e deixar o original na aberta."
+ ],
+ "desafio": {
+  "pergunta": "A coordenadora move o laudo para uma pasta restrita, no mesmo volume de um servidor Windows. Pode avisar que está resolvido?",
+  "resposta": "Ainda não. O arquivo pode ter levado as permissões antigas. Veja o acesso efetivo de um professor e corrija. Cópia já feita continua com quem a fez."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

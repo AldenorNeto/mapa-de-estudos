@@ -1,0 +1,95 @@
+{
+ "id": "o-silenc",
+ "nome": "Rotina que parou em silêncio",
+ "pai": "obs",
+ "ordem": 5,
+ "lugar": "Fica em Observabilidade porque trata do sinal que não chega: quando nada roda, não há erro, log nem métrica nova para olhar.",
+ "patente": 8,
+ "motivo": "O lembrete, a cópia ou o fechamento que deixa de rodar não reclama, e o atraso cresce até alguém sentir o estrago.",
+ "frase": "Uma rotina parou em silêncio quando deixou de fazer o trabalho e nada avisou, porque o aviso dependia dela própria.",
+ "explicacao": [
+  "Quem falha grava erro. Quem nem começou não grava nada: agendamento apagado, máquina desligada. Por isso o alerta se inverte e dispara pela falta do sucesso.",
+  "Meça a idade do último resultado bom contra o prazo esperado mais uma tolerância. O sinal é gravado só depois de concluir, e o vigia roda fora da rotina, de preferência em outra máquina. Exija sinal dele também.",
+  "Zero itens pode ser normal ou uma fonte vazia, então compare com o esperado. O aviso vai para alguém com nome. Teste: pause a rotina e veja se ele chega."
+ ],
+ "exemplo": "Uma biblioteca avisa às 18h quem deve devolver livro no dia seguinte. O computador reinicia, o agendamento não volta e por seis dias ninguém é avisado. Um vigia que exige um sucesso nas últimas 25 horas chamaria já na primeira noite.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Quem percebe que o aviso não saiu",
+   "nos": [
+    [
+     "rotina",
+     "passo",
+     "Rotina de avisos",
+     "Roda às 18h e manda os lembretes de devolução."
+    ],
+    [
+     "sinal",
+     "dado",
+     "Último sucesso",
+     "A hora e a quantidade da última execução que terminou bem."
+    ],
+    [
+     "vigia",
+     "passo",
+     "Vigia",
+     "Roda fora do computador da rotina e olha a idade do sinal."
+    ],
+    [
+     "pessoa",
+     "pessoa",
+     "Bibliotecária",
+     "Recebe o aviso e sabe religar o envio."
+    ]
+   ],
+   "fileiras": [
+    [
+     "rotina"
+    ],
+    [
+     "sinal"
+    ],
+    [
+     "vigia"
+    ],
+    [
+     "pessoa"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "rotina",
+     "sinal",
+     "Grava 18h e 42 avisos, só depois de enviar."
+    ],
+    [
+     "sinal",
+     "vigia",
+     "Informa quando foi o último envio que deu certo.",
+     "dado"
+    ],
+    [
+     "vigia",
+     "pessoa",
+     "Avisa quando o último sucesso passa de 25 horas."
+    ]
+   ],
+   "nota": "24 horas entre execuções mais 1 de tolerância. Números inventados."
+  }
+ ],
+ "erros": [
+  "Fazer a própria rotina mandar o aviso de que parou.",
+  "Alertar só quando aparece erro no log.",
+  "Gravar o sinal de sucesso antes de o trabalho terminar."
+ ],
+ "desafio": {
+  "pergunta": "Na biblioteca, o sinal chega todo dia às 18h, mas há três dias informa zero avisos. O vigia deve chamar?",
+  "resposta": "Consulte os empréstimos que vencem no dia seguinte. Se há algum e saiu zero, chame. Se não há, zero está certo. O sinal no prazo só prova que rodou."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

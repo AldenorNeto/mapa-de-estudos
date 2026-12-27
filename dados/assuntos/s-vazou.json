@@ -1,0 +1,71 @@
+{
+ "id": "s-vazou",
+ "nome": "Segredo que vazou",
+ "pai": "i-segr",
+ "ordem": 1,
+ "lugar": "Fica em Gestão de segredos porque guardar bem inclui saber o que fazer quando o segredo sai do lugar onde devia estar.",
+ "patente": 7,
+ "motivo": "Enquanto a chave exposta vale, quem a copiou age como dono, e apagar o arquivo ou a mensagem não muda isso.",
+ "frase": "Segredo vazado é senha, chave ou token que foi parar onde não devia e deve ser tratado como conhecido por estranhos.",
+ "explicacao": [
+  "Vale para repositório, chamado, log e conversa com IA. Troque primeiro: limpar o histórico do Git não alcança cópias já feitas.",
+  "Para não parar o sistema, crie a chave nova, mude todos que usam a antiga, teste e desligue a antiga. Com risco alto, desligue já. Chave que cifra dados não se apaga antes de cifrá-los de novo.",
+  "Depois veja no fornecedor o que a chave fez, até chaves ou contas que criou. Feche o caminho do vazamento, avise o dono e a segurança, e quem cuida de dados pessoais se eles podem ter sido acessados. Previna com cofre, escopo curto e bloqueio antes do envio."
+ ],
+ "exemplo": "Uma atendente de padaria cola num chat de IA um erro que traz a chave do serviço de mensagens. Apaga a conversa, mas a padaria mesmo assim troca a chave e confere os envios do dia.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Desligar a chave antiga já ou depois de trocar?",
+   "linhas": [
+    "Pública ou com uso estranho",
+    "Restrita, sem sinal de uso"
+   ],
+   "colunas": [
+    "Aceita duas chaves",
+    "Aceita uma só"
+   ],
+   "celulas": [
+    [
+     [
+      "certo",
+      "Troque e desligue",
+      "em minutos"
+     ],
+     [
+      "certo",
+      "Desligue já",
+      "o serviço para até trocar"
+     ]
+    ],
+    [
+     [
+      "certo",
+      "Nova, troca, desliga",
+      "sem parada"
+     ],
+     [
+      "certo",
+      "Marque troca curta",
+      "no mesmo dia"
+     ]
+    ]
+   ],
+   "nota": "Ponto de partida. Chave que abre algo grave pode pedir desligar já."
+  }
+ ],
+ "erros": [
+  "Apagar o histórico e deixar a chave valendo.",
+  "Criar a nova e não desligar a antiga.",
+  "Colar a chave nova no chamado do vazamento."
+ ],
+ "desafio": {
+  "pergunta": "A chave apareceu num repositório público, há envios que ninguém fez e o serviço só aceita uma chave. O que fazer?",
+  "resposta": "Desligar já e avisar que as mensagens vão parar, porque cada minuto aumenta o estrago. Depois gerar a nova, testar e levantar o que foi enviado."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

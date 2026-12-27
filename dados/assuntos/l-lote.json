@@ -1,0 +1,56 @@
+{
+ "id": "l-lote",
+ "nome": "Classificar textos em lote com IA",
+ "pai": "llm",
+ "ordem": 12,
+ "lugar": "Fica em Sistemas com LLM porque o modelo é só a peça que lê: o resultado depende das categorias, da amostra e do código em volta.",
+ "patente": 7,
+ "motivo": "A contagem por categoria parece exata e pode mandar a equipe consertar o problema errado sem ninguém notar.",
+ "frase": "Classificar textos em lote com IA é pedir ao modelo que marque milhares de textos livres com categorias que depois se contam.",
+ "explicacao": [
+  "Defina as categorias com quem vai decidir, cada uma com um exemplo, mais outro e não dá para saber. Peça saída estruturada, com lista fechada. Antes do lote, uma pessoa rotula uma amostra sem ver a resposta do modelo.",
+  "Compare categoria por categoria, porque o acerto geral esconde um erro que sempre vai para o mesmo lado e desloca a contagem. Categoria rara pede mais casos. Ajuste a instrução numa parte e meça em outra.",
+  "Guarde texto, categoria, versão do modelo e da instrução. Se falhar, repita só o que faltou. Mascare dado pessoal e estime o custo pela amostra."
+ ],
+ "exemplo": "Um mercado tem 4.000 reclamações. Em 200 rotuladas por uma pessoa, o modelo acerta 188, ou 94%. Mas os 12 erros são cobranças marcadas como atraso: ele vê 28 cobranças onde há 40.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Nas mesmas 200 reclamações",
+   "max": 120,
+   "itens": [
+    [
+     "Cobrança pela pessoa",
+     40
+    ],
+    [
+     "Cobrança pelo modelo",
+     28
+    ],
+    [
+     "Atraso pela pessoa",
+     90
+    ],
+    [
+     "Atraso pelo modelo",
+     102
+    ]
+   ],
+   "nota": "Números inventados. 188 de 200 é 94%; em cobrança, 28 de 40 é 70%."
+  }
+ ],
+ "erros": [
+  "Deixar o modelo inventar categorias diferentes a cada leva.",
+  "Forçar uma categoria em texto que não diz o bastante.",
+  "Comparar meses classificados com instruções diferentes."
+ ],
+ "desafio": {
+  "pergunta": "O mercado melhora a instrução e, no mês seguinte, as cobranças sobem. Dá para dizer que o problema piorou?",
+  "resposta": "Não ainda. A régua mudou junto com o mês. Classifique o mês anterior com a instrução nova e confira a nova versão em casos rotulados que não serviram para ajustá-la. Só então compare os dois meses."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

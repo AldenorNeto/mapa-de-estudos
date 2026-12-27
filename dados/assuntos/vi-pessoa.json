@@ -1,0 +1,30 @@
+{
+ "id": "vi-pessoa",
+ "nome": "Conhecimento numa pessoa só",
+ "pai": "vida",
+ "ordem": 9,
+ "lugar": "Fica em Vida do sistema em uso porque o sistema segue rodando depois da entrega apoiado em coisas que só alguém lembra.",
+ "patente": 7,
+ "motivo": "Férias, doença ou saída de uma pessoa param a cobrança ou o fechamento, mesmo com o código todo no repositório.",
+ "frase": "Conhecimento numa pessoa só é quando um acesso, uma regra, um contato ou um improviso necessário ao trabalho existe apenas com alguém.",
+ "explicacao": [
+  "Pergunte: se essa pessoa sair de férias por um mês, o que para ou sai errado? Olhe o que chega só a ela, o que roda em conta pessoal e o que corrige à mão.",
+  "O passo a passo omite o que o autor faz sem perceber. Por isso quem recebe executa sozinho, com acesso próprio, enquanto a pessoa observa. Cada travada vira linha no passo a passo.",
+  "A IA ajuda a descrever o código, mas o porquê de uma exceção não está nele: pergunte e anote. Não é culpa de quem sabe."
+ ],
+ "exemplo": "Numa escola de música, só Rosa fecha as mensalidades. Ela calcula de cabeça o desconto de irmãos e envia os boletos do e-mail pessoal. Duda fecha o mês com Rosa ao lado, trava nos dois pontos, e a escola cria uma conta própria.",
+ "padrao": true,
+ "erros": [
+  "Pedir um documento na última semana e dar a passagem por feita.",
+  "Deixar o substituto só assistir.",
+  "Culpar quem concentra o saber."
+ ],
+ "desafio": {
+  "pergunta": "Duda fechou o mês sozinha usando a senha de Rosa. O teste das férias passou?",
+  "resposta": "Não. O acesso continua numa pessoa: se a senha mudar, Duda para. Ela precisa repetir o fechamento com acesso próprio e ver casos raros, como matrícula cancelada no meio do mês."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

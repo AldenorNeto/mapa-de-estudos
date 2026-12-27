@@ -6,27 +6,106 @@
  "lugar": "Segredos fazem parte da infraestrutura porque é ela que decide onde e como o serviço recebe a credencial para rodar.",
  "patente": 6,
  "motivo": "Vazar uma senha de acesso dá a quem a achou o mesmo poder do dono, por isso ela não pode morar no código.",
- "frase": "Gestão de segredos é guardar senhas, chaves e tokens num cofre próprio, fora do código, e controlar quem e o que pode lê-los.",
+ "frase": "Gestão de segredos é guardar senhas, chaves e tokens fora do código, controlar quem e o que pode lê-los e saber trocá-los.",
  "explicacao": [
-  "Segredos são credenciais que dão acesso a algo: senha de banco, chave de API, token de nuvem. Se entram no código, ficam no histórico do Git e chegam a quem tem acesso ao repositório, mesmo depois de apagados do arquivo.",
-  "Um gerenciador de segredos guarda esses valores e entrega cada um só ao serviço que precisa, na hora de rodar. O código lê o segredo de uma variável ou arquivo montado, e o valor não aparece no repositório nem na imagem.",
-  "Também é preciso rotacionar. A senha é trocada em intervalos ou logo após um vazamento, e o sistema precisa aceitar a troca sem parar."
+  "Segredo é o que dá acesso a algo: quem o tem faz o que o dono faria. Escrito no código, ele vai junto para cada cópia do repositório e fica no histórico mesmo depois de apagado. Por isso o código guarda só o nome da chave, e o valor é entregue ao serviço na hora de rodar, sem ir dentro da imagem publicada.",
+  "O lugar do valor costuma ser um cofre, um serviço que guarda segredos, decide quem lê cada um e registra as leituras. O serviço ainda precisa provar quem é para o cofre, de preferência pela identidade que a plataforma já dá, senão só se troca um segredo por outro. A partida passa a depender do cofre, e quem só lê o valor ao iniciar precisa reiniciar depois de uma troca. Sem cofre, um arquivo fora do repositório, lido só pela conta do serviço, já é um começo.",
+  "Guardar bem não basta, porque o valor ainda passa por memória, log e tela. Separe chaves de teste das de produção, dê a cada uma o menor poder possível e mantenha uma lista com dono, uso e jeito de trocar. Troque quando alguém que leu o valor sai, quando há suspeita e nos prazos que a equipe definir. Uma troca nunca ensaiada tende a parar o sistema no pior dia.",
+  "Com IA no trabalho, há um caminho a mais para sair: o agente que lê o arquivo de configuração ou a pessoa que cola o erro inteiro na conversa. Não deixe valor real ao alcance de quem só precisa do nome."
  ],
- "exemplo": "Um time tem uma chave de API de pagamento. Em vez de colar a chave no código, o serviço pede a chave ao cofre quando inicia. Quando um dev sai da equipe, o time troca a chave, e o serviço pega a nova sem mexer no código.",
+ "exemplo": {
+  "cena": "A floricultura resolve tirar a chave de pagamento do código, com o programador ainda disponível para explicar onde ela é usada.",
+  "passos": [
+   "A equipe anota onde a chave é usada: o site e a rotina que confere os pagamentos à noite.",
+   "O valor vai para o cofre, e o código passa a guardar apenas o nome chave_pagamento.",
+   "Os dois serviços ganham permissão para ler essa chave, e o ambiente de teste usa outra, sem dinheiro real.",
+   "Como o valor antigo está no histórico, cria-se uma chave nova, os dois serviços passam a usá-la e a antiga é desligada.",
+   "O programador sai, o acesso dele ao cofre e ao repositório é retirado e, se ele viu o valor novo, a chave é trocada outra vez."
+  ]
+ },
  "padrao": true,
+ "erros": [
+  "Apagar a senha num commit novo e achar que acabou. O valor continua no histórico e precisa ser trocado.",
+  "Pôr o segredo em variável de CI sem mascaramento, que pode vazar nos logs.",
+  "Usar a mesma chave em teste e produção, de modo que um descuido no teste mexe em dinheiro real.",
+  "Guardar no cofre e não saber quais serviços quebram quando o valor muda."
+ ],
+ "desafio": {
+  "pergunta": "Outro programador da floricultura vai embora. Ele tinha o repositório, já sem a chave em uso, e o cofre. A equipe retira os acessos. Basta?",
+  "resposta": "Não. Quem podia ler o cofre pode ter copiado o valor, e retirar o acesso não apaga a cópia. Troque a chave. Se ele só tivesse o repositório e nunca tivesse visto o valor atual, retirar o acesso bastaria."
+ },
+ "problema": "Uma floricultura tem a chave do meio de pagamento escrita no código do site. O programador contratado termina o serviço, e ninguém sabe dizer quantas cópias da chave existem nem como trocá-la sem parar as vendas.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde a chave passa depois da mudança",
+   "nos": [
+    [
+     "repo",
+     "dado",
+     "Repositório",
+     "Guarda o código e o nome da chave, nunca o valor."
+    ],
+    [
+     "cofre",
+     "dado",
+     "Cofre",
+     "Guarda o valor, diz quem pode ler e registra cada leitura."
+    ],
+    [
+     "site",
+     "passo",
+     "Site",
+     "Roda o código e pede a chave quando inicia."
+    ],
+    [
+     "pag",
+     "passo",
+     "Pagamento",
+     "Serviço externo que aceita cobranças de quem tem a chave."
+    ]
+   ],
+   "fileiras": [
+    [
+     "repo",
+     "cofre"
+    ],
+    [
+     "site"
+    ],
+    [
+     "pag"
+    ]
+   ],
+   "ligacoes": [
+    [
+     "repo",
+     "site",
+     "Publica o código, que cita só chave_pagamento."
+    ],
+    [
+     "cofre",
+     "site",
+     "Entrega o valor ao serviço autorizado, na partida.",
+     "dado"
+    ],
+    [
+     "site",
+     "pag",
+     "Cobra o pedido de flores usando a chave."
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "s-vazou": "o que fazer quando uma chave foi parar onde não devia: trocar primeiro, limpar e investigar depois"
+ },
+ "comecar": "Escolha a chave que causaria mais estrago nas mãos erradas e anote onde ela está, quem a lê, quem responde por ela e como trocá-la. Se alguma resposta faltar, é por ali que se começa.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
    69
   ],
   "exemploDaIA": true
- },
- "erros": [
-  "Apagar a senha num commit novo e achar que acabou. O valor continua no histórico e precisa ser trocado.",
-  "Pôr o segredo em variável de CI sem mascaramento, que pode vazar nos logs."
- ],
- "desafio": {
-  "pergunta": "Uma chave de API foi commitada num repositório público por uma hora. O que fazer primeiro?",
-  "resposta": "Trocar a chave. Apagar o commit não resolve, porque ela pode ter sido copiada nesse intervalo."
  }
 }
