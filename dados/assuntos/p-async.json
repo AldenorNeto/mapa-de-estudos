@@ -1,0 +1,59 @@
+{
+ "id": "p-async",
+ "nome": "Programação assíncrona",
+ "pai": "cod",
+ "ordem": 3,
+ "lugar": "Fica em Concorrência porque várias tarefas ficam em andamento juntas: enquanto uma espera resposta, o programa toca as outras.",
+ "patente": 7,
+ "motivo": "Uma espera esquecida faz o programa anunciar sucesso antes de terminar, e a falha que vem depois fica sem quem a trate.",
+ "frase": "Programação assíncrona é pedir algo demorado, como um envio pela rede, e seguir com outras coisas até a resposta chegar.",
+ "explicacao": [
+  "No JavaScript, a chamada devolve uma promessa, o recibo de um resultado futuro. O await pausa só aquela função. Sem await, o código segue antes do fim, e a falha escapa do try em volta.",
+  "Há uma escolha de ritmo. Uma por vez é lento e simples. Todas juntas é rápido, mas pode estourar o limite do serviço. O meio é um grupo de tamanho fixo.",
+  "Se uma delas falha no meio, Promise.all avisa na primeira recusa, mas as outras continuam rodando. Promise.allSettled espera todas e diz quais deram certo.",
+  "Assíncrono não é paralelo: esperar rede rende, mas uma conta pesada em JavaScript continua ocupando a thread."
+ ],
+ "exemplo": "Uma clínica envia 5 lembretes com forEach e uma função async, e a tela diz Enviados. Naquele instante nenhum envio terminou, porque forEach não espera. Depois, 4 saem e o do terceiro paciente é recusado. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Os 5 lembretes, com o terceiro recusado",
+   "colunas": [
+    [
+     "forEach com async",
+     [
+      "não espera ninguém",
+      "a recusa fica sem tratamento"
+     ]
+    ],
+    [
+     "Promise.all",
+     [
+      "avisa na primeira recusa",
+      "os outros envios continuam"
+     ]
+    ],
+    [
+     "Promise.allSettled",
+     [
+      "espera os 5",
+      "informa 4 enviados e 1 recusado"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que async deixa um cálculo mais rápido.",
+  "Repetir o lote inteiro após uma falha e reenviar o que já tinha saído."
+ ],
+ "desafio": {
+  "pergunta": "Agora são 3.000 lembretes, e o provedor aceita 10 envios ao mesmo tempo. Promise.all com todos serve?",
+  "resposta": "Não. Dispara os 3.000 juntos e passa do limite. Envie com no máximo 10 em andamento, guarde o resultado de cada um e repita só os recusados. Sem resposta, pode ter saído: confira."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

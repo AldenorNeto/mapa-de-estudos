@@ -1,0 +1,30 @@
+{
+ "id": "ux-form",
+ "nome": "Formulário",
+ "pai": "ux",
+ "ordem": 3,
+ "lugar": "Fica em Usabilidade porque é o ponto em que a pessoa entrega dados à tela, e o desenho decide quão fácil é errar.",
+ "patente": 7,
+ "motivo": "O dado errado nasce no campo mal pensado, e depois de gravado custa muito mais para achar e consertar.",
+ "frase": "Formulário é o conjunto de campos em que a pessoa informa dados, e cada campo pode ajudar a acertar ou convidar ao erro.",
+ "explicacao": [
+  "Peça só o que alguém vai usar. Campo obrigatório que a pessoa não sabe preencher vira zero, ponto ou invenção.",
+  "Use o campo certo: data próxima num calendário, escolha conhecida numa lista com a opção Outro. Valor já preenchido passa sem leitura: não chute.",
+  "Avise o erro ao sair do campo ou ao enviar, sem apagar o digitado. Repita a conferência no servidor. Contra envio dobrado, desative o botão durante o envio, reative se falhar e proteja também o servidor.",
+  "Ao pedir a tela à IA, diga quem preenche e para que serve cada dado."
+ ],
+ "exemplo": "Numa padaria, o pedido de bolo abre com a retirada marcada para hoje. A atendente, com fila, não troca, e a cozinha faz no dia errado um bolo de sábado. A tela nova deixa a data vazia e mostra o dia da semana. Caso inventado.",
+ "erros": [
+  "Apagar o formulário inteiro porque um campo está errado.",
+  "Usar texto livre para o sabor e depois não conseguir somar os pedidos."
+ ],
+ "desafio": {
+  "pergunta": "A dona quer tornar o e-mail obrigatório no pedido de bolo para fazer propaganda depois. Muitos clientes não têm. O que você propõe?",
+  "resposta": "Opcional, com autorização separada para propaganda. Obrigatório geraria e-mails inventados. Para o pedido, peça o telefone."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

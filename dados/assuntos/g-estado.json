@@ -1,0 +1,111 @@
+{
+ "id": "g-estado",
+ "nome": "Estados e transições",
+ "pai": "g-modelo",
+ "ordem": 5,
+ "lugar": "Fica em Modelagem de domínio porque as fases de uma encomenda e as passagens permitidas são regras do negócio.",
+ "patente": 8,
+ "motivo": "Sem a lista de passagens, o código aceita entregar uma encomenda cancelada, e a IA preenche cada caso omisso com um palpite.",
+ "frase": "Estados e transições são a lista das situações em que algo pode estar e de quais passagens entre elas são permitidas, e por quem.",
+ "explicacao": [
+  "Três campos sim ou não, como paga, entregue e cancelada, permitem 8 combinações, várias absurdas. Um campo de estado só aceita um valor por vez. Pagamento, que anda em paralelo, ganha o próprio estado.",
+  "Depois escreva a tabela: de onde, para onde, quem pode e quando. Ela especifica para a IA e vira teste: cada passagem permitida deve funcionar, e cada ausente deve ser recusada.",
+  "A regra mora num só lugar do código, e o banco ajuda com restrição ou gatilho. Contra dois pedidos simultâneos, grave só se o estado ainda for o que foi lido: se nenhuma linha mudar, releia, porque o estado já é outro, talvez por tentativa sua."
+ ],
+ "exemplo": "Numa padaria, o cliente cancela a encomenda enquanto a cozinha marca Em preparo. As duas telas leram Recebida. Cada gravação exige que ainda esteja Recebida, então só a primeira vale. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "grafo",
+   "titulo": "Por onde a encomenda pode passar",
+   "nos": [
+    [
+     "rec",
+     "passo",
+     "Recebida",
+     "Pedido anotado, ainda pode mudar."
+    ],
+    [
+     "pre",
+     "passo",
+     "Em preparo",
+     "A cozinha começou."
+    ],
+    [
+     "can",
+     "fim",
+     "Cancelada",
+     "Fim do caminho normal."
+    ],
+    [
+     "pro",
+     "passo",
+     "Pronta",
+     "Esperando retirada."
+    ],
+    [
+     "ent",
+     "fim",
+     "Entregue",
+     "Fim do caminho normal."
+    ]
+   ],
+   "fileiras": [
+    [
+     "rec"
+    ],
+    [
+     "pre",
+     "can"
+    ],
+    [
+     "pro",
+     null
+    ],
+    [
+     "ent",
+     null
+    ]
+   ],
+   "ligacoes": [
+    [
+     "rec",
+     "pre",
+     "A cozinha começa."
+    ],
+    [
+     "rec",
+     "can",
+     "O cliente desiste."
+    ],
+    [
+     "pre",
+     "can",
+     "Só o gerente cancela."
+    ],
+    [
+     "pre",
+     "pro",
+     "A cozinha termina."
+    ],
+    [
+     "pro",
+     "ent",
+     "O balcão entrega."
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Conferir a passagem só na tela, deixando a integração gravar qualquer estado.",
+  "Esquecer a volta: como se corrige uma entrega marcada por engano?"
+ ],
+ "desafio": {
+  "pergunta": "O balcão marcou como Entregue a encomenda errada e quer voltar para Pronta. Você libera a edição do campo?",
+  "resposta": "Não livremente. Crie a passagem de Entregue para Pronta como correção, só para o gerente, com motivo e registro de quem fez. A edição livre abriria também as outras passagens proibidas."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

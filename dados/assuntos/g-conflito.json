@@ -1,0 +1,56 @@
+{
+ "id": "g-conflito",
+ "nome": "Conflito de merge",
+ "pai": "g-git",
+ "ordem": 4,
+ "lugar": "Fica em Controle de versão porque nasce quando duas linhas de trabalho são juntadas no histórico.",
+ "patente": 6,
+ "motivo": "Resolver escolhendo um lado apaga sem aviso o pedido do outro, e junção sem conflito ainda pode sair quebrada.",
+ "frase": "Conflito de merge é quando o Git não consegue juntar duas mudanças sozinho e pede que alguém decida como o trecho fica.",
+ "explicacao": [
+  "O Git compara três versões: a base, que é o ancestral comum, e os dois lados. Se só um lado mudou um trecho, fica a mudança dele. Se os dois mudaram a mesma região de formas diferentes, ele para e marca o arquivo.",
+  "Antes de editar, descubra o que cada lado queria. O estilo diff3 mostra também a base. Na dúvida, git merge --abort desiste da junção, seguro se começou com tudo em commit.",
+  "O Git só vê texto. Se um lado passa a esperar horas, e outro cria uma chamada com dias, junta limpo e calcula errado. Teste depois de juntar.",
+  "Para evitar, junte mudanças pequenas e dê áreas separadas a cada agente."
+ ],
+ "exemplo": "Numa biblioteca, a multa é dias vezes 1 real. Uma branch passa para 2 reais por dia. A outra põe teto de 10 reais. O certo é o menor entre dias vezes 2 e 10. Caso inventado.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "As três versões da linha da multa",
+   "colunas": [
+    [
+     "Base",
+     [
+      "dias vezes 1"
+     ]
+    ],
+    [
+     "Lado A: novo preço",
+     [
+      "dias vezes 2"
+     ]
+    ],
+    [
+     "Lado B: teto",
+     [
+      "menor entre dias vezes 1 e 10"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Aceitar um lado inteiro para os marcadores sumirem.",
+  "Pedir à IA que resolva sem dizer o que cada branch queria."
+ ],
+ "desafio": {
+  "pergunta": "A IA resolve ficando com o lado do teto, e os testes antigos passam. Um atraso de 3 dias cobra 3 reais. Aceita?",
+  "resposta": "Não. O preço novo sumiu: seriam 6 reais. Junte as regras e teste 3 dias, que dá 6, e 8 dias, que dá 10."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

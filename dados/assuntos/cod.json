@@ -72,7 +72,8 @@
  ],
  "partes": {
   "sinc": "o caminho em que as threads dividem o dado e o programa controla quem mexe e quando",
-  "semmem": "o caminho em que cada dado tem um só dono, e os demais mandam mensagens em vez de alterar"
+  "semmem": "o caminho em que cada dado tem um só dono, e os demais mandam mensagens em vez de alterar",
+  "p-async": "deixa atender outras compras enquanto o pagamento não responde, sem confirmar antes da resposta"
  },
  "erros": [
   "Achar que o programa está certo porque funcionou com um usuário de cada vez.",

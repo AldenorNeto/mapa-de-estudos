@@ -1,0 +1,57 @@
+{
+ "id": "sql-cte",
+ "nome": "Subconsulta e CTE",
+ "pai": "sql",
+ "ordem": 5,
+ "lugar": "Fica em Consulta SQL porque é o modo de montar uma pergunta em etapas, usando o resultado de uma consulta dentro de outra.",
+ "patente": 6,
+ "motivo": "Consulta longa da IA só se confere em pedaços, e um NOT IN mal posto devolve lista vazia sem erro.",
+ "frase": "Subconsulta é uma consulta dentro de outra, e CTE é uma subconsulta escrita antes, com um nome, depois de WITH.",
+ "explicacao": [
+  "A CTE deixa testar cada etapa: rode só o miolo e veja o que é cada linha.",
+  "Uma subconsulta correlacionada usa um valor da linha de fora, como se rodasse para cada linha. Já NOT IN não devolve nada se a lista tiver um nulo; NOT EXISTS não tem essa armadilha.",
+  "CTE não é tabela temporária: só vale dentro daquele comando. Calcular uma vez ou refazer a cada citação varia com o banco, a versão e a consulta."
+ ],
+ "exemplo": "Um mercado quer os clientes que gastaram acima da média. A CTE gasto soma por cliente: 400, 100 e 100, com média 200. Só um passa. A média por venda seria outra pergunta. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Cada etapa pode ser conferida sozinha",
+   "passos": [
+    [
+     "dado",
+     "Vendas com cliente",
+     "o balcão sem cadastro fica fora"
+    ],
+    [
+     "passo",
+     "CTE gasto",
+     "uma linha por cliente: 400, 100, 100"
+    ],
+    [
+     "passo",
+     "Média do gasto",
+     "600 dividido por 3 dá 200"
+    ],
+    [
+     "fim",
+     "Acima da média",
+     "um cliente"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Conferir só o resultado final de uma consulta com várias etapas.",
+  "Supor que dar nome a um passo faz o banco calculá-lo uma vez só."
+ ],
+ "desafio": {
+  "pergunta": "Numa versão da IA, a média vem direto das vendas: o cliente de 400 fez 8 compras de 50, os outros, uma de 100. Quantos passam, e como achar o erro?",
+  "resposta": "Passam os três, porque a média por venda é 600 dividido por 10, ou 60. Rode a etapa da média sozinha: deveria dar 200. Calcule-a sobre a CTE gasto, não sobre as vendas."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

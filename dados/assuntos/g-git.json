@@ -66,7 +66,8 @@
  "partes": {
   "g-atom": "faz cada registro conter uma mudança só, para desfazer o cupom sem levar o resto",
   "g-merge": "escolhe como juntar a branch do cupom, sem reescrever o que outros já usam",
-  "g-bisect": "acha no histórico o commit que quebrou, quando ninguém sabe qual foi"
+  "g-bisect": "acha no histórico o commit que quebrou, quando ninguém sabe qual foi",
+  "g-conflito": "trata o caso em que duas branches mudam o mesmo trecho, como a regra do cupom"
  },
  "erros": [
   "Deixar um agente mexer no projeto com mudanças suas ainda sem commit.",
