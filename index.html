@@ -47,8 +47,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #zoom button{width:46px;height:46px;border:0;background:none;display:grid;place-items:center}
 #zoom button[hidden]{display:none}#zoom button+button{border-top:1px solid var(--linha)}#zoom button:hover{background:var(--fundo)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#quanto{position:fixed;right:calc(66px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:52px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
-#quanto[hidden]{display:none}#faixa{writing-mode:vertical-lr;direction:rtl;width:40px;height:200px;margin:0;accent-color:var(--latao);touch-action:none}
+#quanto{position:fixed;right:calc(66px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:240px;padding:10px 4px 4px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:8px}
+#quanto[hidden]{display:none}#quanto label{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px}#quanto span{color:var(--suave)}
+#quanto input{writing-mode:vertical-lr;direction:rtl;width:44px;height:180px;margin:0;accent-color:var(--latao);touch-action:none}
+#padraoVisual{grid-column:1/-1;min-height:40px;border:0;border-top:1px solid var(--linha);background:none}
 #carregando{position:fixed;inset:0;margin:auto;height:max-content;text-align:center;color:var(--suave);pointer-events:none}
 dialog{padding:0;margin:auto;width:min(720px,calc(100vw - 48px));max-width:none;max-height:min(86vh,900px);color:var(--tinta);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
@@ -131,11 +133,14 @@ figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--
 <button id="info" class="caixa" aria-label="Patentes e revisão"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
 <p id="carregando">Carregando o mapa…</p>
 <div id="quanto" class="caixa" hidden>
- <b id="valorQuanto"></b>
- <input id="faixa" type="range" min="0" max="10" step="1" aria-label="Quantidade de informação">
+ <label><span>Info</span><b></b><input type="range" data-ajuste="info" aria-label="Quantidade de informação"></label>
+ <label><span>Ponto</span><b></b><input type="range" data-ajuste="ponto" aria-label="Tamanho dos pontos"></label>
+ <label><span>Patente</span><b></b><input type="range" data-ajuste="patente" aria-label="Opacidade da patente"></label>
+ <label><span>Espaço</span><b></b><input type="range" data-ajuste="distancia" aria-label="Distância entre os pontos"></label>
+ <button id="padraoVisual" type="button">Voltar ao padrão</button>
 </div>
 <div id="zoom" class="caixa">
- <button id="botaoQuanto" aria-label="Quantidade de informação" aria-expanded="false" aria-controls="quanto"><svg viewBox="0 0 24 24"><path d="M6 6h.01M18 5h.01M12 12h.01M5 17h.01M17 18h.01M19 11h.01M11 4h.01M11 20h.01" style="stroke-width:3.2"/></svg></button>
+ <button id="botaoQuanto" aria-label="Ajustar a visualização" aria-expanded="false" aria-controls="quanto"><svg viewBox="0 0 24 24"><path d="M6 6h.01M18 5h.01M12 12h.01M5 17h.01M17 18h.01M19 11h.01M11 4h.01M11 20h.01" style="stroke-width:3.2"/></svg></button>
  <button id="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <button id="menos" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
  <button id="tudo" aria-label="Ver o mapa inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -288,10 +293,14 @@ const MINZ=ASSUNTOS.map((a,i)=>{const n=PATENTE[i],nv=NIVEL[i],v=nv<=2?0:(nv===3
 for(let k=T-1;k>0;k--){const i=ORDEM[k];MINZ[PAI[i]]=Math.min(MINZ[PAI[i]],MINZ[i])}
 /* Cada assunto entra aos poucos, conforme o zoom se aproxima do dele (MINZ): primeiro um toco de linha saindo do pai, depois a linha inteira,
    depois um pontinho, e por fim a bolinha com a patente e o nome. Assim dá para ver que existe mais coisa ali antes de aproximar. */
-/* Quantidade de informação, de 0 a 10: adianta o aparecimento de tudo. No 10, o mapa inteiro aparece já no zoom mais afastado. */
-const MAIOR_MINZ=MINZ.reduce((a,b)=>Math.max(a,b)),CHAVE_QUANTO='mapa-quanto';let quanto=0;
-try{quanto=Math.min(10,Math.max(0,Math.round(+localStorage.getItem(CHAVE_QUANTO)||0)))}catch{}
-const folga=()=>Math.pow(Math.max(1,MAIOR_MINZ*1.12/zMin),quanto/10);
+/* Ajustes da visualização, guardados neste aparelho. Cada um: [padrão, mínimo, máximo, passo].
+   info adianta o aparecimento de tudo (no 10, o mapa inteiro aparece já no zoom mais afastado);
+   ponto, patente e distancia são porcentagens: tamanho do ponto, opacidade da patente e distância entre os pontos. */
+const FAIXAS={info:[0,0,10,1],ponto:[100,50,200,10],patente:[100,0,100,10],distancia:[100,60,200,10]},CHAVE_VISUAL='mapa-visual',VIS={};
+let guardado={};try{guardado=JSON.parse(localStorage.getItem(CHAVE_VISUAL))||{info:+localStorage.getItem('mapa-quanto')||0}}catch{}
+for(const k in FAIXAS){const [padrao,min,max]=FAIXAS[k],v=guardado[k];VIS[k]=Number.isFinite(v)?Math.min(max,Math.max(min,v)):padrao}
+const MAIOR_MINZ=MINZ.reduce((a,b)=>Math.max(a,b));
+const folga=()=>Math.pow(Math.max(1,MAIOR_MINZ*1.12/zMin),VIS.info/10);
 const etapa=(i,z,de,ate)=>MINZ[i]?Math.min(1,Math.max(0,(z*folga()/MINZ[i]-de)/(ate-de))):1;
 const linhaAte=(i,z)=>.3+.7*etapa(i,z,.35,.7),ponto=(i,z)=>etapa(i,z,.66,.78),surge=(i,z)=>etapa(i,z,.86,1.12);
 
@@ -308,7 +317,7 @@ function medir(){for(let i=0;i<T;i++){c.font=`${peso(i)} ${corpoLetra(i)}px ${FO
   let m=[nome],l=c.measureText(nome).width;
   if(l>max&&ps.length>1){for(let k=1;k<ps.length;k++){const a=ps.slice(0,k).join(' '),b=ps.slice(k).join(' '),w=Math.max(c.measureText(a).width,c.measureText(b).width);if(w<l){l=w;m=[a,b]}}}
   LINHAS[i]=m;LARG[i]=l}nomesPorZoom.clear()}
-const raioTela=(i,z)=>[19,15,12,10.5,9.5,9][Math.min(NIVEL[i],5)]*Math.min(1.35,.34+z*.95);
+const raioTela=(i,z)=>[19,15,12,10.5,9.5,9][Math.min(NIVEL[i],5)]*Math.min(1.35,.34+z*.95)*VIS.ponto/100;
 /* Quais nomes cabem em cada zoom. Vale para o mapa todo, então nada pisca ao arrastar. */
 const PRIOR=[...ORDEM].sort((a,b)=>NIVEL[a]-NIVEL[b]||TAM[b]-TAM[a]);
 /* O nome do centro é o que menos informa: cede lugar às áreas logo abaixo dele. */
@@ -351,7 +360,8 @@ function desenhar(){
  if(f>=0){c.setLineDash([6,5]);c.lineWidth=2;c.strokeStyle=LATAO;c.globalAlpha=.95;LIGA[f].forEach(l=>curva(f,l[0]));c.setLineDash([])}
  for(let k=T-1;k>=0;k--){const i=ORDEM[k],x=tx(i),y=ty(i);const pt=ponto(i,z);if(!pt||!dentro(x,y))continue;const sg=surge(i,z),r=3+(raioTela(i,z)-3)*sg,op=(apaga&&!perto.has(i)?.2:1);
   c.globalAlpha=op*pt;c.fillStyle=FUNDO;if(r>3){c.beginPath();c.arc(x,y,r+1.5,0,7);c.fill()}
-  if(sg<1){c.fillStyle=cor(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}if(PATENTE[i]&&IMG_PAT[PATENTE[i]].complete){c.globalAlpha=op*sg;c.drawImage(IMG_PAT[PATENTE[i]],x-r,y-r,r*2,r*2)}else{c.fillStyle=cor(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  const img=PATENTE[i]&&IMG_PAT[PATENTE[i]].complete;if(!img||sg<1||VIS.patente<100){c.fillStyle=cor(i);c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  if(img){c.globalAlpha=op*sg*VIS.patente/100;c.drawImage(IMG_PAT[PATENTE[i]],x-r,y-r,r*2,r*2)}
   if(feitos.has(ASSUNTOS[i].id)){c.strokeStyle=LATAO;c.lineWidth=Math.min(3,1+r*.2);c.beginPath();c.arc(x,y,r+c.lineWidth+1,0,7);c.stroke();
    if(r>5){c.strokeStyle=FUNDO;c.lineWidth=Math.max(1.5,r*.2);c.beginPath();c.moveTo(x-r*.42,y);c.lineTo(x-r*.1,y+r*.34);c.lineTo(x+r*.45,y-r*.32);c.stroke()}}
   if(i===f){c.strokeStyle=TINTA;c.lineWidth=2;c.beginPath();c.arc(x,y,r+6,0,7);c.stroke()}}
@@ -368,7 +378,9 @@ const PARES=PONTES.map(p=>[POS.get(p[0]),POS.get(p[1])]);
 /* Em tela pequena o mapa abre em volta do maior galho, já com os nomes das áreas. */
 const CENTRO=FILHOS[RAIZ].reduce((a,b)=>TAM[b]>TAM[a]?b:a);
 function limites(){let a=1/0,b=-1/0,d=1/0,e=-1/0;for(let i=0;i<T;i++){a=Math.min(a,X[i]);b=Math.max(b,X[i]);d=Math.min(d,Y[i]);e=Math.max(e,Y[i])}return{a,b,d,e}}
-const LIM=limites();
+const BASE_X=X.slice(),BASE_Y=Y.slice();
+function espalhar(){const k=VIS.distancia/100;for(let i=0;i<T;i++){X[i]=BASE_X[i]*k;Y[i]=BASE_Y[i]*k}}
+espalhar();let LIM=limites();
 function enquadre(){const topo=70,z=Math.min((W-50)/(LIM.b-LIM.a+60),(H-topo-40)/(LIM.e-LIM.d+60));return{z,x:(LIM.a+LIM.b)/2,y:(LIM.d+LIM.e)/2-(topo-30)/2/z}}
 function prender(){cam.z=Math.min(ZMAX,Math.max(zMin,cam.z));cam.x=Math.min(LIM.b,Math.max(LIM.a,cam.x));cam.y=Math.min(LIM.e,Math.max(LIM.d,cam.y))}
 function zoomEm(x,y,z){z=Math.min(ZMAX,Math.max(zMin,z));const mx=cam.x+(x-W/2)/cam.z,my=cam.y+(y-H/2)/cam.z;cam.z=z;cam.x=mx-(x-W/2)/z;cam.y=my-(y-H/2)/z;prender();sujo=true}
@@ -419,14 +431,26 @@ addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 tela.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);zoomSuave(e.clientX,e.clientY,Math.exp(-Math.max(-300,Math.min(300,d))*(e.ctrlKey?.014:.003)))},{passive:false});
 /* No Android o toque longo também dispara contextmenu: o menu só é refeito no mesmo lugar. */
 tela.addEventListener('contextmenu',e=>{e.preventDefault();if(abrirMenu(e.clientX,e.clientY,e.pointerType==='touch')&&gesto)gesto.moveu=true});
-addEventListener('keydown',e=>{if(e.key==='Escape'){fecharMenu();abrirQuanto(false)}if(e.target===$('faixa'))return;if($('modal').open||painel.open||e.ctrlKey||e.metaKey||e.altKey)return;
+addEventListener('keydown',e=>{if(e.key==='Escape'){fecharMenu();abrirQuanto(false)}if($('quanto').contains(e.target))return;if($('modal').open||painel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.target===$('busca'))return;if(e.key==='/'){e.preventDefault();$('busca').focus();return}
  const p=90/cam.z,m={ArrowLeft:[-p,0],ArrowRight:[p,0],ArrowUp:[0,-p],ArrowDown:[0,p]}[e.key];
  if(m){e.preventDefault();voo=inercia=null;cam.x+=m[0];cam.y+=m[1];prender();sujo=true}
  else if(e.key==='+'||e.key==='=')zoomSuave(W/2,H/2,1.5);else if(e.key==='-')zoomSuave(W/2,H/2,1/1.5);else if(e.key==='0')voar(enquadre())});
 $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/2,H/2,1/1.7);$('tudo').onclick=()=>voar(enquadre());
-const faixa=$('faixa'),mostrarQuanto=()=>{$('valorQuanto').textContent=quanto};faixa.value=quanto;mostrarQuanto();
-faixa.oninput=()=>{quanto=+faixa.value;mostrarQuanto();nomesPorZoom.clear();sujo=true;try{localStorage.setItem(CHAVE_QUANTO,quanto)}catch{mostrarErro('não consegui salvar a quantidade de informação.')}};
+let esperaSalvar=0;
+function salvarVisual(){if(!esperaSalvar)return;clearTimeout(esperaSalvar);esperaSalvar=0;try{localStorage.setItem(CHAVE_VISUAL,JSON.stringify(VIS))}catch{mostrarErro('não consegui salvar os ajustes da visualização.')}}
+const ENTRADAS=[...$('quanto').querySelectorAll('input')];
+const mostrarVisual=()=>{for(const e of ENTRADAS){const k=e.dataset.ajuste,t=VIS[k]+(k==='info'?'':'%');e.value=VIS[k];e.previousElementSibling.textContent=t;e.setAttribute('aria-valuetext',t)}};
+function mudarVisual(novo){const antes=VIS.distancia;Object.assign(VIS,novo);
+ if(VIS.distancia!==antes){const r=VIS.distancia/antes;voo=alvoZ=inercia=null;espalhar();LIM=limites();zMin=enquadre().z*.7;cam.x*=r;cam.y*=r;prender()}
+ mostrarVisual();nomesPorZoom.clear();sujo=true;
+ /* só grava 5 segundos depois de parar de mexer */
+ clearTimeout(esperaSalvar);esperaSalvar=setTimeout(salvarVisual,5000)}
+for(const e of ENTRADAS){const [,min,max,passo]=FAIXAS[e.dataset.ajuste];e.min=min;e.max=max;e.step=passo;e.oninput=()=>mudarVisual({[e.dataset.ajuste]:+e.value})}
+mostrarVisual();
+$('padraoVisual').onclick=()=>mudarVisual(Object.fromEntries(Object.entries(FAIXAS).map(([k,f])=>[k,f[0]])));
+/* Fechou o app antes dos 5 segundos: grava na saída. */
+addEventListener('pagehide',salvarVisual);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')salvarVisual()});
 const abrirQuanto=v=>{$('quanto').hidden=!v;$('botaoQuanto').setAttribute('aria-expanded',v)};
 $('botaoQuanto').onclick=()=>abrirQuanto($('quanto').hidden);
 addEventListener('pointerdown',e=>{if(!$('quanto').contains(e.target)&&!$('botaoQuanto').contains(e.target))abrirQuanto(false)},true);
@@ -529,7 +553,7 @@ function montarRevisao(){const q=$('listaRev'),ids=[...feitos].reverse().map(k=>
  total.append(el('b','',ids.length),` de ${T-1} entendidos`);barra.max=T-1;barra.value=ids.length;barra.setAttribute('aria-label','Assuntos entendidos');q.replaceChildren(total,barra);
  if(!ids.length)q.append(el('p','','Nada marcado ainda. Abra um assunto e toque em "Entendi".'));
  else{const s=el('div','nivel revisao'),u=el('ul');ids.forEach(i=>{const l=el('li'),k=botao('',()=>abrir(i));k.style.borderLeftColor=cor(i);k.append(el('b','',ASSUNTOS[i].nome),el('small','',caminho(i).slice(1,-1).map(p=>ASSUNTOS[p].nome).join(' › ')));l.append(k);u.append(l)});s.append(u);q.append(s)}
- const leg=el('div','legenda');leg.innerHTML='<span><i class="cheia"></i>está dentro de</span><span><i></i>se relaciona com</span>';leg.append(el('span','','Versão 2026-12-28.1'));q.append(leg)}
+ const leg=el('div','legenda');leg.innerHTML='<span><i class="cheia"></i>está dentro de</span><span><i></i>se relaciona com</span>';leg.append(el('span','','Versão 2026-12-28.2'));q.append(leg)}
 function mostrarAba(rev){$('listaPat').hidden=rev;$('listaRev').hidden=!rev;$('abaPat').setAttribute('aria-selected',!rev);$('abaRev').setAttribute('aria-selected',rev);if(rev)montarRevisao()}
 $('abaPat').onclick=()=>mostrarAba(false);$('abaRev').onclick=()=>mostrarAba(true);
 $('info').onclick=()=>{if(!$('listaPat').childElementCount)montarPainel();mostrarAba(false);abrirPainel($('patentes'),'listaPat')};
@@ -599,7 +623,7 @@ return {assuntos:ASSUNTOS,abrir:id=>abrir(POS.get(id)),figura,irPara:c=>{voo=alv
 </script>
 <script>
 /* ===== APP INSTALÁVEL E ATUALIZAÇÃO ===== */
-const VERSAO='2026-12-28.1',FORMATO=1;let mapa=null;
+const VERSAO='2026-12-28.2',FORMATO=1;let mapa=null;
 async function buscarJson(nome){const r=await fetch(nome,{cache:'no-cache'});if(!r.ok)throw new Error('não consegui baixar '+nome+'.');return r.json()}
 (async()=>{
   const [dados,posicoes]=await Promise.all([buscarJson('dados.json'),buscarJson('posicoes.json').catch(()=>null)]);
