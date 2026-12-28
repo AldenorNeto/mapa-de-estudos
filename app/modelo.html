@@ -47,6 +47,8 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #zoom button{width:46px;height:46px;border:0;background:none;display:grid;place-items:center}
 #zoom button[hidden]{display:none}#zoom button+button{border-top:1px solid var(--linha)}#zoom button:hover{background:var(--fundo)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#quanto{position:fixed;right:calc(66px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:52px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+#quanto[hidden]{display:none}#faixa{writing-mode:vertical-lr;direction:rtl;width:40px;height:200px;margin:0;accent-color:var(--latao);touch-action:none}
 #carregando{position:fixed;inset:0;margin:auto;height:max-content;text-align:center;color:var(--suave);pointer-events:none}
 dialog{padding:0;margin:auto;width:min(720px,calc(100vw - 48px));max-width:none;max-height:min(86vh,900px);color:var(--tinta);overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}
@@ -128,7 +130,12 @@ figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--
 <button id="pend" class="caixa" aria-label="Lista de pendências"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M4 18h2"/></svg><span id="qtdPend" hidden></span></button>
 <button id="info" class="caixa" aria-label="Patentes e revisão"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
 <p id="carregando">Carregando o mapa…</p>
+<div id="quanto" class="caixa" hidden>
+ <b id="valorQuanto"></b>
+ <input id="faixa" type="range" min="0" max="10" step="1" aria-label="Quantidade de informação">
+</div>
 <div id="zoom" class="caixa">
+ <button id="botaoQuanto" aria-label="Quantidade de informação" aria-expanded="false" aria-controls="quanto"><svg viewBox="0 0 24 24"><path d="M6 6h.01M18 5h.01M12 12h.01M5 17h.01M17 18h.01M19 11h.01M11 4h.01M11 20h.01" style="stroke-width:3.2"/></svg></button>
  <button id="mais" aria-label="Aproximar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
  <button id="menos" aria-label="Afastar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
  <button id="tudo" aria-label="Ver o mapa inteiro"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -183,8 +190,8 @@ const caminho=i=>{const c=[];for(;i>=0;i=PAI[i])c.unshift(i);return c};
    Não usa sorteio: o mapa sai igual em toda abertura. */
 const X=new Float64Array(T),Y=new Float64Array(T),RAIO=new Float64Array(T);
 for(let i=0;i<T;i++)RAIO[i]=i===RAIZ?42:3.2+1.75*Math.sqrt(TAM[i]);
-const MEIA_L=47,MEIA_A=25;
-const AJ={a:44,b:28,c:5,d:200,q:5000,m:.6,s:.65};
+const MEIA_L=54,MEIA_A=30;
+const AJ={a:80,b:40,c:5,d:300,q:12000,m:.6,s:.65};
 function posicionar(){
  const passo=60+7*Math.sqrt(T);
  (function leque(i,a0,a1,r){const a=(a0+a1)/2;X[i]=Math.cos(a)*r;Y[i]=Math.sin(a)*r;
@@ -224,7 +231,7 @@ function posicionar(){
   if(t>voltas*AJ.s)afastar(.5);
  }
  for(let k=0;k<120;k++)if(!afastar(1))break;
- if(T<1500)for(let k=0;k<4;k++){if(!descruzar())break;for(let j=0;j<60;j++)if(!afastar(1))break}
+ if(T<1500)for(let k=0;k<10;k++){if(!descruzar())break;for(let j=0;j<60;j++)if(!afastar(1))break}
  const rx=X[RAIZ],ry=Y[RAIZ];for(let i=0;i<T;i++){X[i]-=rx;Y[i]-=ry}
 }
 /* Gira galhos pequenos em volta do pai quando uma linha cruza outra ou passa por cima de um nó. */
@@ -239,7 +246,7 @@ function descruzar(){
     if(lado(u,v,x,y,xj,yj)*lado(u,v,x,y,uj,vj)<0&&lado(xj,yj,uj,vj,u,v)*lado(xj,yj,uj,vj,x,y)<0)n+=2}}return n};
  const raspa=(a,b,c,d,x,y)=>{const e=c-a,f=d-b,k=((x-a)*e+(y-b)*f)/(e*e+f*f||1);if(k<=.03||k>=.97)return 0;return Math.hypot(a+e*k-x,b+f*k-y)<20?1:0};
  let mudou=0;
- for(let k=T-1;k>0;k--){const i=ORDEM[k];if(TAM[i]>45||NIVEL[i]<2)continue;const g=galho(i);let melhor=custo(g);if(melhor<1)continue;
+ for(let k=T-1;k>0;k--){const i=ORDEM[k];if(TAM[i]>250||NIVEL[i]<2)continue;const g=galho(i);let melhor=custo(g);if(melhor<1)continue;
   const p=PAI[i],px=X[p],py=Y[p],bx=g.map(j=>X[j]-px),by=g.map(j=>Y[j]-py);let op=null;
   const ex=bx[0],ey=by[0];
   for(const e of [1,1.35,.8,1.8])for(let a=-11;a<=12;a++)for(const inv of [0,1]){if(!a&&e===1&&!inv)continue;const co=Math.cos(a*Math.PI/12),se=Math.sin(a*Math.PI/12);
@@ -281,7 +288,11 @@ const MINZ=ASSUNTOS.map((a,i)=>{const n=PATENTE[i],nv=NIVEL[i],v=nv<=2?0:(nv===3
 for(let k=T-1;k>0;k--){const i=ORDEM[k];MINZ[PAI[i]]=Math.min(MINZ[PAI[i]],MINZ[i])}
 /* Cada assunto entra aos poucos, conforme o zoom se aproxima do dele (MINZ): primeiro um toco de linha saindo do pai, depois a linha inteira,
    depois um pontinho, e por fim a bolinha com a patente e o nome. Assim dá para ver que existe mais coisa ali antes de aproximar. */
-const etapa=(i,z,de,ate)=>MINZ[i]?Math.min(1,Math.max(0,(z/MINZ[i]-de)/(ate-de))):1;
+/* Quantidade de informação, de 0 a 10: adianta o aparecimento de tudo. No 10, o mapa inteiro aparece já no zoom mais afastado. */
+const MAIOR_MINZ=MINZ.reduce((a,b)=>Math.max(a,b)),CHAVE_QUANTO='mapa-quanto';let quanto=0;
+try{quanto=Math.min(10,Math.max(0,Math.round(+localStorage.getItem(CHAVE_QUANTO)||0)))}catch{}
+const folga=()=>Math.pow(Math.max(1,MAIOR_MINZ*1.12/zMin),quanto/10);
+const etapa=(i,z,de,ate)=>MINZ[i]?Math.min(1,Math.max(0,(z*folga()/MINZ[i]-de)/(ate-de))):1;
 const linhaAte=(i,z)=>.3+.7*etapa(i,z,.35,.7),ponto=(i,z)=>etapa(i,z,.66,.78),surge=(i,z)=>etapa(i,z,.86,1.12);
 
 const tela=$('mapa'),c=tela.getContext('2d'),escuro=matchMedia('(prefers-color-scheme:dark)'),semMov=matchMedia('(prefers-reduced-motion:reduce)');
@@ -309,7 +320,7 @@ function nomes(z){const q=Math.floor(Math.log2(z)*5+1e-6);let s=nomesPorZoom.get
  z=Math.pow(2,q/5);s=new Uint8Array(T);const cel=170,g=new Map(),cadaCelula=(b,f)=>{for(let u=Math.floor(b[0]/cel);u<=Math.floor(b[2]/cel);u++)for(let v=Math.floor(b[1]/cel);v<=Math.floor(b[3]/cel);v++)if(f(u*100003+v))return true;return false};
  const cabe=b=>!cadaCelula(b,k=>(g.get(k)||[]).some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])),guardar=b=>{cadaCelula(b,k=>{const l=g.get(k);l?l.push(b):g.set(k,[b])})};
  let amplos=0,postos=0;for(let i=0;i<T;i++)if(NIVEL[i]<3)amplos++;
- for(const i of PRIOR){const p=PAI[i];if(z<MINZ[i])continue;
+ for(const i of PRIOR){const p=PAI[i];if(z*folga()<MINZ[i])continue;
   /* Os específicos só aparecem depois que quase todos os amplos já têm lugar. */
   if(PATENTE[i]<8&&NIVEL[i]>2&&postos<amplos*.7)continue;if(PATENTE[i]<8&&p>=0&&p!==RAIZ&&(!s[p]||z<2.6&&Math.hypot(X[i]-X[p],Y[i]-Y[p])*z<(NIVEL[i]<3?40:36+7*(NIVEL[i]-2))))continue;
   const r=raioTela(i,z),h=LINHAS[i].length*corpoLetra(i)*1.15,px=X[i]*z,py=Y[i]*z,l=LARG[i];
@@ -348,7 +359,7 @@ function desenhar(){
  const escrever=(i,op)=>{const s=corpoLetra(i),r=raioTela(i,z),n=LINHAS[i].length*s*1.15,q=LADO[i],x=tx(i)+(q===3?r+5+LARG[i]/2:q===4?-r-5-LARG[i]/2:0),y=ty(i)+(q===1?r+2+(i===(foco>=0?foco:marcado)?6:feitos.has(ASSUNTOS[i].id)?3:0):q===2?-r-n-1:-n/2);c.font=`${peso(i)} ${s}px ${FONTE}`;c.globalAlpha=op;c.strokeStyle=FUNDO;c.lineWidth=4;
   LINHAS[i].forEach((l,k)=>c.strokeText(l,x,y+k*s*1.15));c.fillStyle=TINTA;LINHAS[i].forEach((l,k)=>c.fillText(l,x,y+k*s*1.15))};
  for(let k=T-1;k>=0;k--){const i=PRIOR[k],q=vis[i]?1:0;if(q)LADO[i]=vis[i];if(OPAC[i]!==q){OPAC[i]+=Math.sign(q-OPAC[i])*(semMov.matches?1:.17);OPAC[i]=Math.min(1,Math.max(0,OPAC[i]));if(OPAC[i]!==q)anima=true}
-  if(!OPAC[i]||i===foco||z<MINZ[i])continue;const x=tx(i),y=ty(i);if(x<-120||x>W+120||y<-90||y>H+20)continue;escrever(i,OPAC[i]*(apaga&&!perto.has(i)?.22:1))}
+  if(!OPAC[i]||i===foco||z*folga()<MINZ[i])continue;const x=tx(i),y=ty(i);if(x<-120||x>W+120||y<-90||y>H+20)continue;escrever(i,OPAC[i]*(apaga&&!perto.has(i)?.22:1))}
  if(foco>=0)escrever(foco,1);
  c.globalAlpha=1;return anima}
 const PARES=PONTES.map(p=>[POS.get(p[0]),POS.get(p[1])]);
@@ -373,7 +384,7 @@ function quadro(t){const dt=Math.min(50,t-ultimo||16);ultimo=t;
  if(sujo){sujo=false;if(desenhar())sujo=true}
  requestAnimationFrame(quadro)}
 function botao(t,f){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=f;return b}
-function ajustar(){const v=W;W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);tela.width=W*d;tela.height=H*d;const e=enquadre();zMin=e.z*.7;if(!v){Object.assign(cam,e);if(cam.z<.15)Object.assign(cam,{z:.24,x:X[CENTRO],y:Y[CENTRO]})}prender();sujo=true}
+function ajustar(){const v=W;W=innerWidth;H=innerHeight;const d=Math.min(2,devicePixelRatio||1);tela.width=W*d;tela.height=H*d;const e=enquadre();zMin=e.z*.7;nomesPorZoom.clear();if(!v){Object.assign(cam,e);if(cam.z<.15)Object.assign(cam,{z:.24,x:X[CENTRO],y:Y[CENTRO]})}prender();sujo=true}
 
 /* ===== GESTOS ===== */
 function achar(x,y,toque){let m=-1,md=1/0;const vis=nomes(cam.z);
@@ -408,12 +419,17 @@ addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 tela.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);zoomSuave(e.clientX,e.clientY,Math.exp(-Math.max(-300,Math.min(300,d))*(e.ctrlKey?.014:.003)))},{passive:false});
 /* No Android o toque longo também dispara contextmenu: o menu só é refeito no mesmo lugar. */
 tela.addEventListener('contextmenu',e=>{e.preventDefault();if(abrirMenu(e.clientX,e.clientY,e.pointerType==='touch')&&gesto)gesto.moveu=true});
-addEventListener('keydown',e=>{if(e.key==='Escape')fecharMenu();if($('modal').open||painel.open||e.ctrlKey||e.metaKey||e.altKey)return;
+addEventListener('keydown',e=>{if(e.key==='Escape'){fecharMenu();abrirQuanto(false)}if(e.target===$('faixa'))return;if($('modal').open||painel.open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.target===$('busca'))return;if(e.key==='/'){e.preventDefault();$('busca').focus();return}
  const p=90/cam.z,m={ArrowLeft:[-p,0],ArrowRight:[p,0],ArrowUp:[0,-p],ArrowDown:[0,p]}[e.key];
  if(m){e.preventDefault();voo=inercia=null;cam.x+=m[0];cam.y+=m[1];prender();sujo=true}
  else if(e.key==='+'||e.key==='=')zoomSuave(W/2,H/2,1.5);else if(e.key==='-')zoomSuave(W/2,H/2,1/1.5);else if(e.key==='0')voar(enquadre())});
 $('mais').onclick=()=>zoomSuave(W/2,H/2,1.7);$('menos').onclick=()=>zoomSuave(W/2,H/2,1/1.7);$('tudo').onclick=()=>voar(enquadre());
+const faixa=$('faixa'),mostrarQuanto=()=>{$('valorQuanto').textContent=quanto};faixa.value=quanto;mostrarQuanto();
+faixa.oninput=()=>{quanto=+faixa.value;mostrarQuanto();nomesPorZoom.clear();sujo=true;try{localStorage.setItem(CHAVE_QUANTO,quanto)}catch{mostrarErro('não consegui salvar a quantidade de informação.')}};
+const abrirQuanto=v=>{$('quanto').hidden=!v;$('botaoQuanto').setAttribute('aria-expanded',v)};
+$('botaoQuanto').onclick=()=>abrirQuanto($('quanto').hidden);
+addEventListener('pointerdown',e=>{if(!$('quanto').contains(e.target)&&!$('botaoQuanto').contains(e.target))abrirQuanto(false)},true);
 
 /* ===== ENTENDI ===== */
 const CHAVE='mapa-conhecimento';
