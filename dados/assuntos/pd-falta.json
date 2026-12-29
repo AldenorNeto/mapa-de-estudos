@@ -1,0 +1,28 @@
+{
+ "id": "pd-falta",
+ "nome": "Dado que não foi preenchido",
+ "pai": "pd-orig",
+ "ordem": 3,
+ "lugar": "Fica dentro de Origem do dado porque é o buraco que a consulta trata sem avisar.",
+ "patente": 7,
+ "motivo": "Vazios somem de médias e filtros, e o resultado fala só de quem preencheu.",
+ "frase": "Dado que não foi preenchido é o campo vazio num registro que deveria ter valor, e que a consulta costuma ignorar.",
+ "explicacao": [
+  "Vazio não é zero. Média, soma e filtro tratam o vazio de modos diferentes, e às vezes o deixam de fora sem avisar. O resultado passa a falar só de quem preencheu.",
+  "Antes de confiar numa média, conte quantos registros estão vazios em cada coluna. Se a parte vazia for grande, mostre a média dos preenchidos e diga quantos ficaram de fora."
+ ],
+ "exemplo": "Em 100 clientes, 40 não têm idade cadastrada. A média dos 60 preenchidos é 35 anos. Contando os vazios como zero, a média cai para 21. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Tomar a média dos preenchidos como média da base inteira.",
+  "Trocar vazio por zero para o número fechar com a meta."
+ ],
+ "desafio": {
+  "pergunta": "Faltam 40 idades no cadastro. Um colega troca os vazios por zero para a média bater com a meta. O que responder?",
+  "resposta": "Não trocar. Mostrar a média dos 60 preenchidos, dizer que 40 estão vazios e pedir o preenchimento."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

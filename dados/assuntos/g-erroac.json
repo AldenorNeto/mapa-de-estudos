@@ -1,0 +1,28 @@
+{
+ "id": "g-erroac",
+ "nome": "Critério para quando dá errado",
+ "pai": "g-aceite",
+ "ordem": 4,
+ "lugar": "Fica dentro de Critérios de aceitação porque é a parte do aceite sobre falhas.",
+ "patente": 8,
+ "motivo": "Só o caminho feliz escrito deixa cada um inventar o comportamento na falha.",
+ "frase": "Critério para quando dá errado é a regra escrita sobre a falha: o que a pessoa vê, o que fica gravado e se ela pode tentar de novo.",
+ "explicacao": [
+  "Sem essa regra, cada um inventa a falha. Um mostra erro técnico, outro some com a tela, outro grava só metade do pedido. Escrever o comportamento de falha tira essa escolha do gerador de código.",
+  "Um critério de falha tem três partes: a mensagem, o que fica gravado e se a ação pode ser repetida. Liste as falhas que mais custam, como rede caída no meio da gravação, serviço de pagamento fora do ar ou dado inválido. Cada uma ganha uma linha."
+ ],
+ "exemplo": "Uma compra de ingresso em que a confirmação do pagamento não volta. A mensagem é Não conseguimos confirmar seu pagamento. O ingresso não é emitido, e a próxima tentativa confere o débito antes de cobrar outra vez.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever só a mensagem de erro, sem dizer o que ficou gravado.",
+  "Deixar a falha de rede sem critério, porque ela parece rara."
+ ],
+ "desafio": {
+  "pergunta": "O débito passa, mas a confirmação não volta. A pessoa tenta de novo. O que o critério deve dizer?",
+  "resposta": "Se a confirmação não voltou, o ingresso não é emitido. Na nova tentativa, o sistema confere se o débito já existe antes de cobrar, para não cobrar duas vezes."
+ }
+}

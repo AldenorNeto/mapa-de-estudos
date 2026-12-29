@@ -1,0 +1,25 @@
+{
+ "id": "dec-nada",
+ "nome": "Custo de não decidir",
+ "pai": "dec-inc",
+ "ordem": 10,
+ "lugar": "Fica dentro de Decisão sob incerteza porque é o preço de esperar mais informação.",
+ "patente": 7,
+ "motivo": "Adiar parece seguro, mas a situação segue andando e opções vencem.",
+ "frase": "Custo de não decidir é o que se perde enquanto se espera, porque a situação continua andando sem a escolha.",
+ "explicacao": [
+  "Adiar parece seguro, porque nada muda enquanto não se escolhe. O tempo, porém, não para. Um prazo de fornecedor, uma janela de mercado ou um cliente que espera continuam correndo.",
+  "Uma loja pode fechar um lote com 8 por cento de desconto até o dia 15. Cada semana sem decidir deixa de vender 200 reais. Esperar duas semanas custa 400 reais, e o desconto pode acabar antes da dúvida. Números inventados para o exemplo.",
+  "Por isso, antes de esperar mais informação, escreva a data em que a decisão deixa de ser barata e o que se perde por semana. Esperar vale enquanto a informação nova custa menos do que a perda."
+ ],
+ "exemplo": "Um fornecedor oferece 8 por cento de desconto até o dia 15. A loja espera mais uma semana por dúvida e deixa de vender 200 reais. Duas semanas custam 400 reais.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que adiar é neutro, quando o prazo segue correndo.",
+  "Esperar sem saber quanto custa cada semana de espera."
+ ]
+}

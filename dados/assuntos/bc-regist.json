@@ -1,0 +1,28 @@
+{
+ "id": "bc-regist",
+ "nome": "Registro da correção",
+ "pai": "b-corrige",
+ "ordem": 8,
+ "lugar": "Fica dentro de Correção de dados em produção porque é o que conta depois o que foi mudado e por quê.",
+ "patente": 6,
+ "motivo": "Sem registro, meses depois ninguém sabe se um valor estranho é erro ou ajuste feito à mão.",
+ "frase": "Anote cada correção: quem fez, quando, por quê, com qual script e quantas linhas mudaram.",
+ "explicacao": [
+  "O registro pode ser uma tabela de auditoria ou um arquivo guardado junto do script. O essencial é ficar fora da tabela corrigida, para não ser alterado pela própria correção.",
+  "Escreva o registro antes de rodar e feche depois, com a contagem real. Se a correção parar no meio, o registro mostra até onde ela foi."
+ ],
+ "exemplo": "Registro de março: o motivo era 150 em vez de 130, o arquivo do script, a data e o número 340 linhas. Quando alguém perguntar por que a consulta mudou, a resposta está lá.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Registrar só o script, sem a contagem real.",
+  "Guardar o registro na própria tabela corrigida, onde pode ser alterado de novo."
+ ],
+ "desafio": {
+  "pergunta": "Um ano depois, um valor 130 aparece sem registro. É erro ou ajuste manual?",
+  "resposta": "Sem registro, não dá para saber. Procure a correção de março pela data e pela chave. Se não existir, trate como caso aberto."
+ }
+}

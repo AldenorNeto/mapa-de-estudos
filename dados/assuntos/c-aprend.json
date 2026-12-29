@@ -6,54 +6,66 @@
  "lugar": "Fica em Carreira porque é o que mantém seu valor: saber decidir e conferir quando a IA escreve o código.",
  "patente": 8,
  "motivo": "Quem só aceita o código da IA não acha o erro dela, e a habilidade perdida não aparece até fazer falta.",
- "frase": "É usar a IA de um jeito em que você continua pensando: tentar antes, explicar de volta e treinar sem ajuda.",
+ "frase": "Aprender com IA sem perder a habilidade é usar a IA de um jeito em que você continua pensando: tentar antes, explicar de volta e treinar sem ajuda.",
  "explicacao": [
   "Tente primeiro, mesmo mal: escreva o que acha que acontece. O erro mostra a lacuna, e a pergunta à IA fica específica. Peça uma dica ou o porquê antes de pedir a solução pronta.",
   "Depois explique de volta, sem olhar: por que há espera entre as tentativas? Se travar, não aprendeu. No dia seguinte, refaça o trecho sem ajuda. Puxar da memória costuma fixar mais que reler.",
   "Um estudo preliminar e pequeno com programadores aprendendo uma biblioteca nova achou notas menores logo depois em quem teve IA. Quem pedia explicações se saiu melhor que quem delegou tudo.",
   "Nem tudo pede esse esforço. Em tarefa descartável ou que você já domina, delegue e confira."
  ],
- "exemplo": "Você precisa repetir chamadas que falham, numa biblioteca que não conhece. Caso inventado.",
+ "exemplo": {
+  "cena": "Você precisa repetir chamadas que falham, numa biblioteca que não conhece. Caso inventado.",
+  "passos": [
+   "Você escreve a sua tentativa, mesmo errada, e registra o que acha que acontece.",
+   "A IA responde com uma dica sobre a espera entre as tentativas, não com o código pronto.",
+   "Você explica de volta, sem olhar, por que a espera existe, e refaz o trecho no dia seguinte."
+  ]
+ },
  "figuras": [
   {
    "tipo": "fluxo",
-   "titulo": "Aprender um trecho novo",
+   "titulo": "Como usar a IA sem perder a prática",
    "passos": [
     [
      "passo",
-     "Tentar",
-     "escreva o seu palpite"
+     "Tenta sozinho",
+     "escreve o que acha que acontece"
     ],
     [
      "passo",
-     "Perguntar",
-     "dica e porquê"
+     "Pede uma dica",
+     "pergunta o porquê, não a solução"
     ],
     [
-     "decisao",
-     "Sabe explicar?",
-     "sem olhar o código"
+     "passo",
+     "Explica de volta",
+     "sem olhar, no dia seguinte"
     ],
     [
      "fim",
-     "Refazer depois",
-     "sem ajuda"
+     "Refaz sem ajuda",
+     "fixa mais que reler"
     ]
-   ],
-   "volta": "Se não sabe explicar, volta a perguntar."
+   ]
   }
  ],
  "erros": [
-  "Achar que entendeu porque o código rodou.",
-  "Ler a explicação da IA e nunca testar se lembra dela."
+  "Ler a solução pronta e achar que aprendeu porque entendeu na hora.",
+  "Usar a IA em tudo, inclusive no que você precisa dominar."
  ],
  "desafio": {
-  "pergunta": "O trecho de repetição precisa ir ao ar hoje, e é a primeira vez que você o vê. O que faz?",
-  "resposta": "Entrego com IA, mas leio, testo o caso de falha e sei explicar. Anoto a lacuna e refaço sem ajuda depois. O prazo adia o treino, não a conferência."
+  "pergunta": "A mesma biblioteca, mas a chamada só falha às sextas. Você cola a solução ou tenta antes?",
+  "resposta": "Tenta antes: escreve o que acha que acontece, pede a dica do porquê e explica de volta depois."
  },
  "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Você pede a solução pronta, ela funciona, e na semana seguinte um erro parecido te deixa sem saída. Sem ter tentado, você não aprendeu o que estava no código.",
+ "partes": {
+  "c-antes": "Mostra a tentativa que vem antes do pedido, e o que ela revela.",
+  "c-explica": "Confirma que o código aceito é entendido, não só lido."
+ },
+ "comecar": "Na próxima tarefa que você precisa dominar, escreva uma tentativa antes de abrir a IA, mesmo que não funcione."
 }

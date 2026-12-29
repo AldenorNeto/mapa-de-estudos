@@ -1,0 +1,28 @@
+{
+ "id": "g-porque",
+ "nome": "Ler o histórico da linha",
+ "pai": "g-leitura",
+ "ordem": 3,
+ "lugar": "Fica dentro de Leitura de código porque responde por que o código é assim.",
+ "patente": 7,
+ "motivo": "Apagar o que parece estranho reabre um defeito já resolvido.",
+ "frase": "Ler o histórico da linha é ver quem mudou uma linha de código, quando, e qual motivo ficou registrado no controle de versão.",
+ "explicacao": [
+  "Antes de mexer numa linha estranha, pergunte quem a escreveu e em qual mudança. O histórico responde com o registro da mudança e a mensagem que o autor deixou.",
+  "Se a mudança tiver um pedido ligado, leia também. A discussão costuma dizer qual defeito a linha corrigiu, e apagá-la pode reabrir esse defeito."
+ ],
+ "exemplo": "Um boleto só começa a contar juros depois de 5 dias de atraso. Parece erro, mas o histórico mostra a mudança que criou essa regra para corrigir uma cobrança indevida.",
+ "erros": [
+  "Apagar a linha só porque ninguém entende o motivo.",
+  "Ler só a última mudança, sem ver a que criou a linha."
+ ],
+ "desafio": {
+  "pergunta": "A regra dos 5 dias veio de uma mudança de três anos atrás, e a mensagem diz só ajuste. O que você faz?",
+  "resposta": "Não apaga. Procura o pedido ligado a essa mudança ou pergunta a quem a fez. Se o motivo sumiu, teste a regra com um caso real antes de trocá-la."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

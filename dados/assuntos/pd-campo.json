@@ -1,0 +1,28 @@
+{
+ "id": "pd-campo",
+ "nome": "Campo que mudou de significado",
+ "pai": "pd-orig",
+ "ordem": 1,
+ "lugar": "Fica dentro de Origem do dado porque é uma armadilha do lugar de onde o dado vem.",
+ "patente": 7,
+ "motivo": "A consulta roda sem erro e mistura dois sentidos da mesma coluna.",
+ "frase": "Campo que mudou de significado é uma coluna que passou a guardar outra coisa, sem que o nome tenha mudado.",
+ "explicacao": [
+  "Uma loja tinha a coluna situação com 'enviado' para o pedido que saía do estoque. Em março, a equipe passou a usar 'enviado' para o pedido já recebido pelo cliente. O nome continuou o mesmo, e a consulta roda sem erro.",
+  "Antes de somar, descubra em que data a regra mudou e quem a alterou. Compare o total antes e depois dessa data. Se o número dá um salto naquele dia, a coluna pode ter mudado de sentido."
+ ],
+ "exemplo": "Uma loja conta os pedidos 'enviados' por mês. Em março, o total salta de 800 para 1.100. O movimento não mudou: a coluna passou a incluir pedidos já entregues. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Somar a coluna nos dois períodos como se dissesse a mesma coisa.",
+  "Tomar o salto de uma data como crescimento de vendas, sem olhar a regra."
+ ],
+ "desafio": {
+  "pergunta": "A loja diz que as vendas de março subiram de 800 para 1.100, e a coluna 'enviado' é a base. Qual é a primeira coisa a conferir?",
+  "resposta": "A data da mudança de regra. Se ela cai em março, os dois meses contam coisas diferentes, e a comparação precisa ser refeita."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

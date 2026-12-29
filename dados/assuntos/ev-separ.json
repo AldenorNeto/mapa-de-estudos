@@ -1,0 +1,28 @@
+{
+ "id": "ev-separ",
+ "nome": "Casos guardados à parte",
+ "pai": "ev-dados",
+ "ordem": 5,
+ "lugar": "Fica dentro de Conjunto de avaliação porque é a parte do conjunto que não se usa para ajustar.",
+ "patente": 7,
+ "motivo": "Ajustar o prompt olhando os mesmos casos da nota decora a prova.",
+ "frase": "Casos guardados à parte são testes que ficam fora do uso diário, e são consultados só poucas vezes para medir.",
+ "explicacao": [
+  "Se o time olha os mesmos casos a cada ajuste do prompt, o prompt passa a servir aqueles casos e não o uso real. A nota sobe, mas o agente não melhora fora da prova. Os casos guardados à parte evitam isso.",
+  "Eles são medidos poucas vezes, em momentos marcados, e os resultados são registrados. Quando um caso guardado é visto, ele sai da reserva e passa ao conjunto de trabalho, e um caso novo entra na reserva no lugar."
+ ],
+ "exemplo": "Um time separa 15 casos de reserva. Eles só rodam antes de cada versão publicada. Durante a semana, ninguém os usa para ajustar o prompt.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Ajustar o prompt olhando os casos guardados a cada rodada.",
+  "Guardar os casos sem registrar quando foram vistos."
+ ],
+ "desafio": {
+  "pergunta": "Um caso guardado foi usado para ajustar o prompt. O que fazer?",
+  "resposta": "Tirá-lo da reserva, registrar que foi visto e colocar outro caso no lugar. Sem isso, a nota desse caso deixa de medir o agente."
+ }
+}

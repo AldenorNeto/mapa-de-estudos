@@ -1,0 +1,28 @@
+{
+ "id": "dec-regrafix",
+ "nome": "Quando uma regra fixa basta",
+ "pai": "dec-semia",
+ "ordem": 1,
+ "lugar": "Fica dentro de Quando não usar IA porque é o caso em que o código comum resolve melhor que o modelo.",
+ "patente": 7,
+ "motivo": "Quando a mesma entrada precisa dar sempre a mesma saída, uma regra escrita garante isso e o modelo não.",
+ "frase": "Uma regra fixa basta quando a mesma entrada deve sempre dar a mesma saída, e a regra pode ser escrita em código comum.",
+ "explicacao": [
+  "Se a conta ou a condição está escrita com clareza, um programa comum resolve. Ele dá o mesmo resultado sempre, é fácil de testar e não cobra por uso.",
+  "Um modelo entra quando a regra não pode ser escrita de antemão. Usá-lo onde a regra já existe traz custo, espera e respostas que podem variar."
+ ],
+ "exemplo": "Uma loja dá 30% de desconto para produtos que vencem em 2 dias e 50% para 1 dia. São duas linhas de código, testadas com os dois casos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Chamar um modelo para aplicar uma conta que não muda.",
+  "Esperar resposta de modelo por algo que um teste comum confere."
+ ],
+ "desafio": {
+  "pergunta": "A loja quer que o desconto varie conforme a opinião de cada caixa. Continua sendo regra fixa?",
+  "resposta": "Não. Opinião não se escreve como condição, então a regra não pode ser fixa. Antes de usar modelo, veja se uma lista de opções resolve."
+ }
+}

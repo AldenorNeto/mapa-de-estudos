@@ -1,0 +1,28 @@
+{
+ "id": "g-testdoc",
+ "nome": "Testes como explicação",
+ "pai": "g-leitura",
+ "ordem": 4,
+ "lugar": "Fica dentro de Leitura de código porque mostram o comportamento esperado com exemplos.",
+ "patente": 6,
+ "motivo": "Um teste diz o que o autor quis garantir, mais direto que a implementação.",
+ "frase": "Testes como explicação é ler o nome e os casos de um teste para entender o que o código deve fazer.",
+ "explicacao": [
+  "Leia o nome do teste e os valores de entrada e saída. Um teste chamado multa por dia já diz a regra antes de você abrir a função.",
+  "Um teste também pode estar desatualizado. Ele só passa se o código cumpre o que afirma, então confira se a afirmação ainda é a regra do negócio."
+ ],
+ "exemplo": "Um teste chamado multa por dia usa 3 dias de atraso e espera 3 cobranças. Com isso, a regra aparece sem ler a função de cálculo.",
+ "erros": [
+  "Tomar o teste como prova de que a regra está certa.",
+  "Ignorar um teste que falha, achando que ele está velho."
+ ],
+ "desafio": {
+  "pergunta": "Um teste espera uma cobrança para 3 dias, mas o nome diz multa única por atraso. Em qual dos dois você confia?",
+  "resposta": "Em nenhum, sem conferir a regra do negócio. Se a cobrança é por dia, o nome está errado. Corrija o teste ou o código conforme a regra."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

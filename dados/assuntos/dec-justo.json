@@ -1,0 +1,28 @@
+{
+ "id": "dec-justo",
+ "nome": "Erro que pesa mais em um grupo",
+ "pai": "dec-afeta",
+ "ordem": 3,
+ "lugar": "Fica dentro de Decisão automática que afeta pessoas porque é olhar o erro separado por tipo de pessoa.",
+ "patente": 7,
+ "motivo": "A taxa geral pode ser boa e um grupo ser recusado muito mais.",
+ "frase": "Erro que pesa mais em um grupo é quando a taxa geral parece boa, mas um tipo de pessoa é recusado muito mais que os outros.",
+ "explicacao": [
+  "Uma média esconde a diferença. Se o sistema erra pouco no total, ainda pode errar muito mais com um grupo específico, e a média não avisa.",
+  "Para ver isso, conte os erros separados por grupo e compare as taxas. Só depois de olhar por grupo é que se decide se a diferença é justa."
+ ],
+ "exemplo": "Num exemplo com números inventados, o sistema analisa 200 pedidos de cada grupo e erra 20 do grupo A e 5 do grupo B. A taxa geral é de 6,25%, mas a do grupo A é 10% e a do B, 2,5%.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Olhar só a taxa geral de erro.",
+  "Comparar grupos sem saber quantos pedidos tem cada um."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o grupo A tem 10% de erro e o B, 2,5%. Isso prova discriminação?",
+  "resposta": "Não prova sozinho. Antes de concluir, veja se os grupos têm dados parecidos e se a diferença se repete em outros períodos."
+ }
+}

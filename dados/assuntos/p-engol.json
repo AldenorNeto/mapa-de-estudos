@@ -1,0 +1,29 @@
+{
+ "id": "p-engol",
+ "nome": "Erro engolido",
+ "pai": "p-erro",
+ "ordem": 2,
+ "lugar": "Fica dentro de Tratamento de erros porque é capturar o erro e seguir como se nada houvesse.",
+ "patente": 8,
+ "motivo": "O sistema diz que deu certo e o dado não foi salvo.",
+ "frase": "Erro engolido é capturar uma falha e seguir como se nada tivesse acontecido.",
+ "explicacao": [
+  "Um bloco que captura tudo e não faz nada deixa o programa seguir com dado faltando. A tela mostra sucesso, e o prejuízo aparece depois, longe da causa.",
+  "Quem captura precisa escolher uma de três saídas: tratar de verdade, registrar e marcar o caso, ou repassar para quem pode decidir."
+ ],
+ "exemplo": "Ao salvar uma venda, o banco recusa. O código captura a falha, não faz nada e mostra 'Venda salva'. O cliente sai achando que pagou, e o pedido nunca existiu.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever um bloco de captura vazio só para o programa não parar.",
+  "Registrar o erro e continuar como se o dado estivesse certo.",
+  "Mostrar sucesso na tela quando a operação falhou."
+ ],
+ "desafio": {
+  "pergunta": "Se o banco recusa a venda, o que o bloco de captura deve fazer?",
+  "resposta": "Repassar a falha e mostrar 'Venda não salva, tente de novo', sem marcar o pedido como concluído."
+ }
+}

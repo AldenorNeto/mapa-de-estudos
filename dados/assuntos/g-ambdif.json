@@ -1,0 +1,24 @@
+{
+ "id": "g-ambdif",
+ "nome": "Funciona aqui e falha lá",
+ "pai": "g-repro",
+ "ordem": 2,
+ "lugar": "Fica dentro de Reproduzir a falha porque é a falha que depende do ambiente.",
+ "patente": 7,
+ "motivo": "A diferença entre as máquinas é a pista, e procurar no código não adianta.",
+ "frase": "Funciona aqui e falha lá é um defeito que só aparece em um dos ambientes, mesmo com o mesmo código.",
+ "explicacao": [
+  "Quando o código é o mesmo, a diferença está no que cerca o programa. Compare, um de cada vez, a versão, a configuração, os dados e a permissão de quem roda.",
+  "Cada diferença encontrada vira um teste: copie uma delas para o ambiente que funciona, ou leve a outra para o que falha. Se a falha muda de lado, a diferença está provada."
+ ],
+ "exemplo": "O relatório roda sem erro no computador da equipe e falha no servidor. O código é o mesmo. Ao comparar, a biblioteca de datas tem a mesma versão, mas o servidor está em outro fuso horário.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Procurar o defeito no código, que é igual nos dois lados.",
+  "Concluir que o servidor está quebrado sem comparar a configuração."
+ ]
+}

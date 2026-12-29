@@ -1,0 +1,28 @@
+{
+ "id": "g-passos",
+ "nome": "Plano em passos que se conferem",
+ "pai": "g-planop",
+ "ordem": 1,
+ "lugar": "Fica dentro de Plano antes do código porque divide o plano em pedaços com prova própria.",
+ "patente": 6,
+ "motivo": "Um passo grande demais só revela o desvio no fim.",
+ "frase": "Plano em passos que se conferem é a divisão de uma mudança em partes, cada uma com uma prova própria.",
+ "explicacao": [
+  "Um plano com um passo só diz mude o cálculo e rode os testes. Quando a prova falha, não se sabe qual parte errou. Com passos menores, cada um termina em algo que se confere antes do próximo.",
+  "Escreva cada passo com o arquivo e a verificação. O passo termina quando a verificação passa, e só então começa o seguinte. Um passo sem verificação é um desejo, não um passo."
+ ],
+ "exemplo": "Pedido: somar o frete ao total do carrinho. Passo 1: a função de frete devolve o valor certo para o CEP de teste, e a prova é o teste de frete. Passo 2: o total soma o frete, e a prova é o pedido de 200 mais 15 que dá 215. A tela só muda no passo 3.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever um passo que muda três arquivos e tem uma prova só no fim.",
+  "Marcar o passo como feito sem rodar a verificação dele."
+ ],
+ "desafio": {
+  "pergunta": "No passo 2, a soma dá 214 em vez de 215. Você volta ao passo 1 ou mexe na prova?",
+  "resposta": "Confere primeiro o passo 1, que pode ter arredondado o frete. A prova do passo 2 fica como está, porque o valor esperado vem do pedido, não do código."
+ }
+}

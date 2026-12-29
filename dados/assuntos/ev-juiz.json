@@ -5,9 +5,9 @@
  "ordem": 2,
  "lugar": "É um tipo de avaliador, que usa outro modelo.",
  "patente": 8,
- "motivo": "Permite avaliar o que é aberto em escala, mas só presta com quem sabe os vícios dele.",
+ "motivo": "Avalia critérios abertos em grande volume, mas só merece confiança quando a equipe conhece os vícios dele.",
  "padrao": true,
- "frase": "Juiz LLM é um modelo que recebe a saída do agente e um critério, e devolve uma nota com o motivo.",
+ "frase": "Juiz LLM é um modelo que recebe a saída do agente e um critério, e devolve passou ou falhou, com o motivo.",
  "problema": "Um agente escreve a descrição de um tênis para a vitrine. O texto é bonito e claro, mas diz que o produto é impermeável, e a ficha técnica não diz isso. Nenhum código pega essa frase, e ler todas as descrições não cabe no dia.",
  "exemplo": {
   "cena": "O juiz recebe a descrição do agente, a ficha técnica e uma pergunta: a descrição afirma algo que não está na ficha? Ele responde sim ou não e cita o trecho.",
@@ -75,7 +75,8 @@
  ],
  "partes": {
   "ev-rubrica": "o texto de critérios que o juiz lê antes de julgar cada saída",
-  "ev-calib": "a medida de quanto o juiz concorda com pessoas, feita antes de confiar nele"
+  "ev-calib": "a medida de quanto o juiz concorda com pessoas, feita antes de confiar nele",
+  "ev-pares": "a comparação entre duas respostas, feita com a ordem trocada para o juiz não premiar a posição"
  },
  "erros": [
   "Achar que o juiz é neutro, quando ele pode premiar o texto longo ou favorecer uma posição na comparação.",

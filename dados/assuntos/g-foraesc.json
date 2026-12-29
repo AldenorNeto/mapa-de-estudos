@@ -1,0 +1,28 @@
+{
+ "id": "g-foraesc",
+ "nome": "O que fica de fora",
+ "pai": "g-objet",
+ "ordem": 1,
+ "lugar": "Fica dentro de Objetivo e contexto da tarefa porque é a parte do objetivo que diz onde parar.",
+ "patente": 7,
+ "motivo": "Sem isso o agente arruma o que não foi pedido e o diff cresce.",
+ "frase": "O que fica de fora é a lista do que o agente não deve mexer, mesmo que pareça melhorar.",
+ "explicacao": [
+  "Todo pedido deixa espaço para o agente melhorar o que vê pelo caminho. Um nome de variável, uma função vizinha ou um estilo diferente parecem ganhos pequenos, e cada um aumenta o diff.",
+  "Escreva a lista de fora junto do objetivo. Diga o que fica como está e o motivo. Por exemplo: o formato do arquivo de exportação é lido por outro sistema. Com o motivo, o agente sabe por que não pode tocar nele."
+ ],
+ "exemplo": "Pedido: corrigir o cálculo do frete no carrinho. O agente percebe que a tela de pagamento tem o mesmo cálculo copiado, reescreve as duas e renomeia a função. A tela de pagamento não estava no pedido, e a revisão passa a cobrir duas telas e uma função renomeada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever a lista de fora como proibições secas, sem o motivo.",
+  "Deixar de fora só o que parece óbvio e esquecer a função vizinha que o pedido também toca."
+ ],
+ "desafio": {
+  "pergunta": "O pedido é corrigir o frete só no carrinho. A tela de pagamento copia a mesma regra. O agente deve mudar as duas?",
+  "resposta": "Não. Ele corrige o carrinho e avisa que existe a cópia. Quem pediu decide se a tela de pagamento vira uma nova tarefa."
+ }
+}

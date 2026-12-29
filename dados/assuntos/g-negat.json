@@ -1,0 +1,29 @@
+{
+ "id": "g-negat",
+ "nome": "O que não pode acontecer",
+ "pai": "g-aceite",
+ "ordem": 5,
+ "lugar": "Fica dentro de Critérios de aceitação porque é o critério escrito como proibição.",
+ "patente": 7,
+ "motivo": "Sem dizer o proibido, uma entrega atende tudo e vaza ou apaga o que não devia.",
+ "frase": "O que não pode acontecer é o critério escrito como proibição: a entrega pode passar nos testes do caminho certo e ainda assim fazer o que não devia.",
+ "explicacao": [
+  "Os critérios de sim dizem o que a entrega faz. Eles não dizem o que ela nunca pode fazer. Uma tela pode mostrar os pedidos certos e também os de outra pessoa, e nenhum teste do caminho feliz acusa isso.",
+  "Escreva a proibição com a mesma forma de um critério: a situação, a ação e o que nunca pode aparecer. Quando alguém abre o próprio histórico, então nunca aparece pedido de outra conta.",
+  "Escolha as proibições que causam dano: vazar dado, cobrar duas vezes, apagar o que não devia. Uma lista curta, de três ou quatro, é mais útil que uma longa que ninguém lê."
+ ],
+ "exemplo": "Um app de pedidos de comida. Quando um cliente abre seu histórico, nunca aparece pedido de outro cliente. Quando ele toca duas vezes em Pagar, o pedido nunca é cobrado duas vezes. ",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever só o que deve acontecer e deixar o proibido implícito.",
+  "Confiar que o teste do caminho feliz pega o vazamento."
+ ],
+ "desafio": {
+  "pergunta": "O histórico da tela só lista os pedidos do cliente. Mas ele troca o número na barra de endereço e vê o pedido de outra pessoa. O que faltou no critério?",
+  "resposta": "Dizer que a proibição vale para toda forma de acesso, não só para a lista da tela."
+ }
+}

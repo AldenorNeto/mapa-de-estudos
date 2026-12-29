@@ -1,0 +1,25 @@
+{
+ "id": "pd-selec",
+ "nome": "Quem ficou de fora dos dados",
+ "pai": "pd",
+ "ordem": 12,
+ "lugar": "Fica dentro de Responder perguntas com dados porque é o que a base não mostra ao responder a pergunta.",
+ "patente": 8,
+ "motivo": "A conclusão sobre todos sai de quem sobrou na tabela.",
+ "frase": "Quem ficou de fora dos dados são as pessoas e os pedidos que sumiram antes de chegar à tabela, e eles mudam a conclusão.",
+ "explicacao": [
+  "Antes de concluir sobre todos, pergunte quem não entrou na base. Cliente que cancelou, pedido que falhou no meio e conta que nunca foi aberta somem sem deixar linha, e a consulta não tem como reclamar deles.",
+  "Quem sobrou é um grupo escolhido pelo próprio processo. Se a pergunta é sobre todos, a média de quem ficou pode parecer boa justamente porque o grupo que saiu era o que estava insatisfeito.",
+  "Para medir o tamanho do grupo ausente, compare quem entrou com quem deveria ter entrado, como os pedidos abertos e os pedidos chegados ao fim. Se a diferença for grande, diga isso junto com o número."
+ ],
+ "exemplo": "Uma loja quer saber se a nota média subiu. A pesquisa tem 300 respostas, mas 120 pedidos falharam antes e nunca chegaram a ela. Números inventados.",
+ "erros": [
+  "Tratar a tabela como se fosse a população inteira.",
+  "Achar que a ausência é zero, quando ninguém mediu o que faltou."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "dec-base",
+ "nome": "Taxa base",
+ "pai": "dec-inc",
+ "ordem": 7,
+ "lugar": "Fica dentro de Decisão sob incerteza porque é o ponto de partida antes de olhar o caso.",
+ "patente": 7,
+ "motivo": "Um sinal chamativo faz esquecer o quanto aquilo é raro.",
+ "frase": "Taxa base é a proporção de casos reais num grupo, antes de olhar qualquer sinal de alerta.",
+ "explicacao": [
+  "Um teste de fraude acerta 95 em cada 100 compras fraudulentas e marca como suspeitas 5 em cada 100 compras normais. Parece quase infalível. Mas a maioria das compras não é fraude, e isso muda a conta.",
+  "Suponha 100 mil compras, com 1 fraude em cada 1.000. São 100 fraudes, e o teste pega 95 delas. Entre as 99.900 compras boas, ele marca 5 por cento, ou 4.995. Total de alertas: 5.090, dos quais só 95 são fraude. Ou seja, menos de 2 em cada 100 alertas são fraude de verdade. Números inventados para o exemplo.",
+  "A taxa base é esse 1 em 1.000. Sem ela, o alerta parece confirmar a fraude. Com ela, o alerta diz apenas que vale checar."
+ ],
+ "exemplo": "Uma loja analisa 100 mil compras, com 1 fraude em cada 1.000. O alerta pega 95 fraudes e dispara em 4.995 compras boas. Só 95 de 5.090 alertas são fraude.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Olhar só a chance de acerto do teste e esquecer quantos casos reais existem.",
+  "Tratar o alerta como confirmação, quando ele só pede uma checagem."
+ ]
+}

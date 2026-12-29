@@ -8,16 +8,60 @@
  "motivo": "Sem análise, o mesmo tipo de erro volta. Sem culpa, as pessoas contam o que de fato aconteceu.",
  "padrao": true,
  "frase": "Postmortem sem culpa é a análise do que aconteceu depois de um incidente, focada no sistema e não nas pessoas.",
+ "problema": "Um agente envia dez mensagens com um desconto que não existe. O time corrige o agente e segue em frente, sem entender por que ele conseguiu fazer isso. Meses depois, outro agente repete o mesmo erro.",
  "explicacao": [
-  "Depois que o incidente foi contido, o time escreve o que aconteceu, em ordem. Quais decisões foram tomadas, com qual informação e o que o sistema fez em cada passo.",
+  "Depois que o incidente foi contido, o time escreve o que aconteceu, em ordem, com o que cada pessoa sabia em cada momento. Sem essa base factual, a análise parte de lembranças que já se reorganizaram.",
+  "Com os fatos em ordem, a pergunta é por que o sistema deixou o erro acontecer. Quase nunca há uma causa só. A configuração, o que faltou na revisão e o que o sistema permitia costumam pesar juntos. Parar na primeira causa encontrada deixa as outras portas abertas.",
   "A pergunta é por que o sistema permitiu o erro, e não quem apertou o botão. Se a análise aponta uma pessoa, quem viu o problema tende a calar, e a causa real fica sem aparecer.",
-  "O resultado é uma lista de ações que mudam o sistema: um limite novo, um alerta, uma regra escrita. Sem essas ações, o mesmo erro volta com outro nome."
+  "O resultado precisa ser uma lista de ações que mudam o sistema: um limite novo, um alerta, uma regra escrita. Cada ação tem um dono e um prazo. Sem isso, o mesmo erro volta com outro nome."
  ],
- "exemplo": "Um agente enviou dez mensagens com um desconto que não existia. O postmortem mostrou que o agente podia escrever descontos sem limite. A ação foi bloquear desconto fora da lista. Ninguém foi punido, e a lista passou a ser revisada.",
+ "exemplo": {
+  "cena": "Depois do incidente com descontos falsos, o time se reúne para o postmortem. Antes de discutir o que mudar, precisa saber o que aconteceu, e em que ordem.",
+  "passos": [
+   "A linha do tempo mostra a hora de cada mensagem e de cada decisão tomada.",
+   "Os fatores são listados: o agente podia escrever descontos sem limite, e nenhuma revisão pegava isso.",
+   "Cada fator vira uma ação com dono e prazo, como bloquear desconto fora da lista.",
+   "Ninguém é apontado como culpado. A pergunta é por que o sistema permitiu o erro."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do fato à ação",
+   "passos": [
+    [
+     "dado",
+     "Linha do tempo",
+     "o que aconteceu, em ordem"
+    ],
+    [
+     "passo",
+     "Fatores",
+     "as condições que juntas deixaram o erro passar"
+    ],
+    [
+     "passo",
+     "Ações",
+     "mudam o sistema, com dono e prazo"
+    ],
+    [
+     "fim",
+     "Postmortem",
+     "sem culpado, com correções"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-linha": "Põe os fatos em ordem, com horário e o que se sabia em cada momento, antes de qualquer interpretação.",
+  "dec-fatores": "Lista as condições que juntas deixaram o erro passar, para não parar na primeira causa encontrada.",
+  "dec-acoes": "Transforma a análise em mudanças concretas, cada uma com dono, prazo e forma de verificar."
+ },
  "erros": [
   "Buscar culpado, o que faz as pessoas esconderem o que viram.",
   "Escrever o postmortem sem criar nenhuma ação, deixando o erro sem correção."
  ],
+ "comecar": "Ao terminar um incidente, marque a reunião do postmortem e abra a linha do tempo antes de falar em causa.",
  "desafio": {
   "pergunta": "No postmortem, um colega diz que o erro foi culpa de quem configurou o agente. O que você responde, e que pergunta faz em seguida?",
   "resposta": "Respondo que a análise busca por que o sistema deixou a configuração errada entrar, sem julgar a pessoa. Pergunto qual checagem faltou para pegar esse erro antes de ir ao ar."

@@ -5,11 +5,19 @@
  "ordem": 6,
  "lugar": "Fica em Revisão de código gerado por IA porque é a revisão de um código cujo erro não fica no programa: fica nos dados.",
  "patente": 8,
- "motivo": "Quem aprova um comando que parece filtrar pode liberar a alteração de 600 mensalidades quando o pedido eram 40.",
+ "motivo": "Quem aprova um comando que parece filtrar pode liberar a alteração de 600 mensalidades quando foram pedidas 40.",
  "frase": "Revisar SQL que altera dados é decidir se um comando escrito pela IA muda exatamente o que foi pedido, nada além, e se há volta.",
- "exemplo": "Uma academia quer cancelar as mensalidades de dezembro de 40 alunos com plano congelado. O UPDATE da IA testa se há algum congelamento, sem ligar ao aluno, e pega as 600 em aberto.",
+ "exemplo": {
+  "cena": "Uma academia quer cancelar as mensalidades de dezembro de 40 alunos com plano congelado. O UPDATE da IA testa se há algum congelamento, sem ligar ao aluno, e pega as 600 em aberto.",
+  "passos": [
+   "O revisor anota: 40 mensalidades, nenhuma paga.",
+   "O filtro da IA não liga a mensalidade ao aluno, e pega as 600 em aberto de dezembro.",
+   "O revisor pede o comando rodado numa cópia, com a contagem por aluno.",
+   "Com a condição ligada ao aluno, o comando pega 40 linhas e a alteração tem volta."
+  ]
+ },
  "explicacao": [
-  "Anote o que o negócio diz: os 40 pedidos, nenhuma paga. Veja no SET que colunas mudam e para que valor, e se há outro comando.",
+  "Anote o que o negócio diz: os 40 mensalidades, nenhuma paga. Veja no SET que colunas mudam e para que valor, e se há outro comando.",
   "Um SELECT com o mesmo filtro pode enganar: no PostgreSQL, repetir no FROM a tabela alterada, sem ligá-la ao alvo, pode mudar a tabela toda. Peça o comando rodado numa cópia e compare chaves e valores.",
   "Junção, subconsulta ou CTE (bloco nomeado com WITH) podem parecer filtro e não amarrar nada. Um WITH pode até apagar num comando que termina em SELECT.",
   "A contagem pode omitir cascatas e gatilhos: pergunte quais existem. Só aprove com volta, como os valores antigos guardados. A execução fica em Correção de dados em produção."
@@ -39,11 +47,16 @@
  ],
  "desafio": {
   "pergunta": "Corrigido, o comando afeta na cópia exatamente 40 linhas, nenhuma paga. Aprova?",
-  "resposta": "Ainda não. Podem ser 40 erradas: compare as chaves com os pedidos. Leia o SET, porque a linha certa pode receber valor errado. Se tudo bater e houver volta, aprove."
+  "resposta": "Ainda não. Podem ser 40 erradas: compare as chaves com a lista de alunos. Leia o SET, porque a linha certa pode receber valor errado. Se tudo bater e houver volta, aprove."
  },
  "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um comando pronto pede para cancelar mensalidades, e vem com um filtro que pega mais do que o pedido. Ninguém lê o SQL, e o comando roda em produção.",
+ "partes": {
+  "g-rvwhere": "é a checagem de quantas linhas o filtro pega, antes de qualquer outra leitura do comando"
+ },
+ "comecar": "Antes de ler o comando, anote quantas linhas o negócio espera e quais colunas devem mudar. Depois peça o mesmo comando rodado numa cópia e compare."
 }

@@ -1,0 +1,28 @@
+{
+ "id": "dec-avisar",
+ "nome": "Comunicar durante o incidente",
+ "pai": "dec-incid",
+ "ordem": 7,
+ "lugar": "Fica dentro de Resposta a incidentes porque é manter quem depende informado enquanto se resolve.",
+ "patente": 7,
+ "motivo": "O silêncio gera interrupções a quem está consertando e decisões no escuro.",
+ "frase": "Comunicar durante o incidente é manter informadas as pessoas que dependem do sistema enquanto o problema não está resolvido.",
+ "explicacao": [
+  "Durante um incidente, quem conserta precisa de foco, e quem depende do sistema precisa saber o que esperar. Um aviso curto e regular atende às duas necessidades, e evita que a equipe seja interrompida a cada minuto.",
+  "Cada aviso diz três coisas: o que se sabe, o que se está fazendo e quando vem o próximo aviso. Quando a causa ainda não é conhecida, o aviso diz isso, sem inventar uma explicação."
+ ],
+ "exemplo": "Às 9h10, o time avisa os atendentes: cobrança duplicada em andamento, rota desligada, próximo aviso às 9h40. Às 9h40, o aviso repete o que mudou, mesmo que tenha sido pouco.",
+ "erros": [
+  "Esperar ter a causa para avisar, e deixar as pessoas no escuro por horas.",
+  "Prometer um prazo de correção que o time não controla."
+ ],
+ "desafio": {
+  "pergunta": "Um atendente pergunta a cada dez minutos se o problema foi resolvido. O que o responsável pelo aviso deve fazer?",
+  "resposta": "Publicar um aviso fixo com o estado atual e o horário do próximo, para que ninguém precise perguntar. Assim o time conserta sem ser interrompido."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "padrao": true
+}

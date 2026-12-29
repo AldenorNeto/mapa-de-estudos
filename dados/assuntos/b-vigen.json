@@ -1,0 +1,28 @@
+{
+ "id": "b-vigen",
+ "nome": "Vigência com início e fim",
+ "pai": "b-tempo",
+ "ordem": 1,
+ "lugar": "Fica dentro de Valor que muda com o tempo porque é guardar desde quando e até quando um valor vale.",
+ "patente": 7,
+ "motivo": "Sobrescrever o preço apaga o que valia ontem.",
+ "frase": "Vigência é o período em que um valor vale, guardado com uma data de início e uma de fim, para responder por qualquer dia.",
+ "explicacao": [
+  "Cada valor vira uma linha com início e fim. O valor atual tem fim vazio, e a consulta precisa aceitar esse vazio como ainda vale.",
+  "Duas linhas não podem se sobrepor, senão a mesma data teria dois preços. Também não pode haver buraco entre elas, senão uma data não teria preço nenhum."
+ ],
+ "exemplo": "A lavanderia cobra R$ 30 de 1 de janeiro até antes de 1 de março, e R$ 36 a partir daí. Uma consulta sobre 15 de fevereiro retorna R$ 30.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Guardar só a data de início, sem dizer até quando o valor vale.",
+  "Permitir duas linhas com datas que se cruzam."
+ ],
+ "desafio": {
+  "pergunta": "Um reajuste de R$ 36 para R$ 40 é digitado dia 5, mas vale desde dia 10 de abril. Qual linha muda?",
+  "resposta": "A linha de R$ 36 passa a terminar no dia 10, e a nova começa no dia 10 com R$ 40. Assim não há sobreposição nem buraco."
+ }
+}

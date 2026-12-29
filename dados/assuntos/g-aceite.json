@@ -77,11 +77,13 @@
  "partes": {
   "g-gwt": "dá a cada regra um exemplo com situação, ação e resultado, que pode virar teste automático",
   "g-borda": "procura o vazio, o limite, o repetido, o fora de ordem e o simultâneo antes que o usuário ache",
-  "g-nfr": "põe número e condição em tempo, volume, segurança e disponibilidade, para também poderem reprovar a entrega"
+  "g-nfr": "põe número e condição em tempo, volume, segurança e disponibilidade, para também poderem reprovar a entrega",
+  "g-erroac": "descreve a falha: o que a pessoa vê, o que fica gravado e se pode tentar de novo, para ninguém inventar isso na hora",
+  "g-negat": "lista o que nunca pode acontecer, como ver dado de outro ou cobrar duas vezes, para a entrega não passar só pelo caminho certo"
  },
  "comecar": "Para a próxima tarefa, escreva o caso que dá certo, um que deve ser recusado e uma borda. Mostre a quem pediu antes de construir.",
  "desafio": {
-  "pergunta": "No login, um usuário erra 5 vezes e, durante a espera, digita a senha certa. O agente o deixou entrar. Isso cumpre os critérios?",
-  "resposta": "O critério não deixa claro. O esperado é recusar, senão um ataque continua testando senhas durante a espera. Reescreva: na espera, até a senha certa é recusada."
+  "pergunta": "No login, um usuário erra 5 vezes e, durante a espera, digita a senha certa. O critério escrito diz se ele entra?",
+  "resposta": "Não diz. O esperado é recusar, senão um ataque continua testando senhas durante a espera. Escreva: na espera, até a senha certa é recusada."
  }
 }

@@ -5,14 +5,21 @@
  "ordem": 6,
  "lugar": "É parte de programar: decidir, em cada passo que pode falhar, se o programa continua, para ou pede ajuda.",
  "patente": 8,
- "motivo": "Um erro engolido não derruba nada: o dado errado é gravado como certo e só aparece quando alguém reclama.",
+ "motivo": "Sem decidir o que cada falha faz, um preço ilegível pode virar zero, ser gravado como certo e só aparecer na reclamação.",
  "frase": "Tratamento de erros é decidir o que o programa faz quando um passo falha: corrigir, pular, parar ou avisar quem pode agir.",
  "explicacao": [
   "Separe o erro esperado, como um preço em branco, do inesperado, um defeito do código. O primeiro tem resposta prevista: recusar a linha e dizer qual. O segundo para a operação. Falha de fora, como rede caída, pede poucas tentativas ou parada.",
-  "Capture onde dá para decidir, em geral na borda, como a rota. No meio, acrescente contexto e deixe subir. Registrar em cada camada repete o log.",
+  "Capture onde dá para decidir, em geral na borda, na rota que recebe o pedido. No meio, acrescente contexto e deixe subir. Registrar em cada camada repete o log.",
   "No trabalho pela metade, desfaça ou anote onde parou. A IA costuma capturar tudo para não quebrar: peça a lista das capturas."
  ],
- "exemplo": "Um mercado importa 200 preços do fornecedor. O código da IA captura qualquer falha e devolve preço zero. A linha 120 vem com texto no lugar do número, e o produto é publicado de graça. Caso inventado.",
+ "exemplo": {
+  "cena": "Um mercado importa 200 preços do fornecedor. O código da IA captura qualquer falha e devolve preço zero. A linha 120 vem com texto no lugar do número, e o produto é publicado de graça. Caso inventado.",
+  "passos": [
+   "A importação lê a linha 120 e encontra texto no lugar do preço.",
+   "O código captura a falha e devolve preço zero, sem avisar ninguém.",
+   "O produto entra na loja com preço zero e é vendido de graça."
+  ]
+ },
  "figuras": [
   {
    "tipo": "matriz",
@@ -54,16 +61,25 @@
   }
  ],
  "erros": [
-  "Capturar tudo e devolver zero, vazio ou lista vazia, que parecem respostas normais.",
-  "Testar só o caminho em que nada falha."
+  "Capturar tudo com um bloco vazio, só para o programa não parar.",
+  "Registrar o mesmo erro em cada camada, e o log fica repetido.",
+  "Tratar um defeito como erro esperado e recusar a linha em silêncio."
  ],
  "desafio": {
-  "pergunta": "A conexão com o banco cai na linha 120, com 119 preços já gravados. Pular a linha e seguir serve?",
-  "resposta": "Não. A falha não é daquela linha. Pare e confira no banco o que entrou, pois uma gravação sem resposta pode ter valido. Desfaça ou retome, e avise quem pediu."
+  "pergunta": "Uma linha de preço vem em branco. Ela é erro esperado ou defeito?",
+  "resposta": "Erro esperado: preço em branco tem resposta prevista. A linha é recusada e a mensagem diz qual campo falhou."
  },
  "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Uma linha de preço chega com texto no lugar do número. Se ninguém decidiu o que fazer, o programa segue e o dado errado vai para a loja.",
+ "partes": {
+  "p-cedo": "Recusa o valor ruim na entrada, antes de ele andar pelo sistema.",
+  "p-engol": "Mostra o que acontece quando a falha é capturada e não tratada.",
+  "p-ctx": "Diz o que a falha tinha quando chegou ao ponto de decidir.",
+  "p-esper": "Separa a falha prevista do defeito, que pede outra resposta."
+ },
+ "comecar": "Liste os passos que podem falhar e, para cada um, escreva se o erro é esperado, de fora ou defeito, e quem decide."
 }

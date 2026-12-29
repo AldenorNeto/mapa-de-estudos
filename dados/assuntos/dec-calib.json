@@ -1,0 +1,25 @@
+{
+ "id": "dec-calib",
+ "nome": "Calibrar a própria certeza",
+ "pai": "dec-inc",
+ "ordem": 9,
+ "lugar": "Fica dentro de Decisão sob incerteza porque é dizer a chance em número e conferir depois.",
+ "patente": 7,
+ "motivo": "Quem diz 90 por cento de certeza e acerta só 60 leva o time a não se proteger.",
+ "frase": "Calibrar a própria certeza é dizer uma chance em número antes do fato e conferir depois quantas acertou.",
+ "explicacao": [
+  "Quem diz “tenho certeza” costuma errar mais do que imagina. Para medir isso, anote cada previsão com uma porcentagem antes de saber o resultado. Por exemplo: “entrego até sexta, com 90 por cento de chance”.",
+  "Depois de dez previsões feitas com 90 por cento de confiança, conte quantas se confirmaram. Se só seis deram certo, a confiança real é de 60 por cento, e a certeza estava inflada. Números inventados para o exemplo.",
+  "Com o tempo, agrupe as previsões por faixa de confiança e compare. Se as de 90 por cento acertam seis em dez, ajuste as próximas para baixo. O objetivo não é saber menos, e sim ter uma chance que dê para conferir."
+ ],
+ "exemplo": "Um gestor diz “tenho 90 por cento de certeza” em dez previsões e acerta seis. A certeza real dele era de 60 por cento.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever só “provável” ou “certo”, sem número que possa ser conferido.",
+  "Conferir só as previsões que deram certo e esquecer as que erraram."
+ ]
+}

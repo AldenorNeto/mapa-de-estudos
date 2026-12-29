@@ -1,0 +1,28 @@
+{
+ "id": "pd-denom",
+ "nome": "Numerador e denominador",
+ "pai": "pd-metr",
+ "ordem": 1,
+ "lugar": "Fica dentro de Definição da métrica porque são as duas partes de qualquer taxa.",
+ "patente": 7,
+ "motivo": "Mudar quem entra na base muda o percentual sem nada ter acontecido no mundo.",
+ "frase": "Numerador e denominador são as duas partes de uma taxa: o que se conta em cima e o grupo sobre o qual se divide.",
+ "explicacao": [
+  "Uma taxa compara duas contagens. O numerador é o que se conta, e o denominador é o grupo de referência. Os dois precisam falar do mesmo período e de quem está na mesma base.",
+  "Se a base muda, a taxa muda, mesmo sem nada ter acontecido. Um cadastro que passa a incluir alunos trancados faz a taxa cair, e o número parece pior sem que ninguém tenha faltado."
+ ],
+ "exemplo": "Uma academia mede a presença: alunos que foram à aula sobre alunos matriculados. Em março, 240 de 400 foram, ou 60%. Em abril, o cadastro passa a incluir 100 trancados, e a conta vira 240 de 500, ou 48%. Números inventados.",
+ "erros": [
+  "Dividir o numerador de um mês pelo denominador de outro.",
+  "Mudar a base do cadastro e comparar a taxa com a de antes sem avisar."
+ ],
+ "desafio": {
+  "pergunta": "A taxa de abril caiu de 60% para 48%. Os alunos ficaram menos assíduos?",
+  "resposta": "Não necessariamente. O denominador cresceu com os 100 trancados. Refaça a conta com a mesma base nos dois meses antes de concluir."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

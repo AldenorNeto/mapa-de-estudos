@@ -1,0 +1,28 @@
+{
+ "id": "ev-tam",
+ "nome": "Quantos casos o conjunto precisa",
+ "pai": "ev-dados",
+ "ordem": 4,
+ "lugar": "Fica dentro de Conjunto de avaliação porque é a dúvida sobre o tamanho do conjunto.",
+ "patente": 6,
+ "motivo": "Com poucos casos, um único acerto a mais parece melhora.",
+ "frase": "Quantos casos o conjunto precisa é a decisão de quantas tarefas de teste bastam para medir uma mudança com segurança.",
+ "explicacao": [
+  "Com poucos casos, cada acerto pesa muito. Num conjunto de 20 casos, um caso a mais vale 5 pontos. Uma diferença de 5 pontos pode ser sorte, e não melhora do agente.",
+  "Por isso, o conjunto precisa de casos suficientes para cobrir os tipos de tarefa que importam. Cada tipo deve ter pelo menos alguns casos. Sem essa cobertura, a nota alta esconde justamente o tipo que falha."
+ ],
+ "exemplo": "Um agente de atendimento acerta 9 de 10 perguntas simples e nenhuma das 2 perguntas sobre reembolso. No total são 9 de 12, ou 75 por cento, e a média esconde a falha.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Comparar duas versões com 10 casos e declarar que uma é melhor.",
+  "Encher o conjunto com muitos casos do mesmo tipo fácil."
+ ],
+ "desafio": {
+  "pergunta": "Um conjunto tem 20 casos, e a versão nova acerta 1 a mais. Dá para dizer que melhorou?",
+  "resposta": "Não com segurança. Um caso vale 5 pontos, e essa diferença pode ser sorte. Vale repetir a medição ou aumentar o conjunto antes de decidir."
+ }
+}

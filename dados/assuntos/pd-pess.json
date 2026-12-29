@@ -1,0 +1,28 @@
+{
+ "id": "pd-pess",
+ "nome": "Dado pessoal na consulta",
+ "pai": "pd-segura",
+ "ordem": 2,
+ "lugar": "Fica dentro de Consulta segura em produção porque é o cuidado com o que sai do banco junto com a resposta.",
+ "patente": 7,
+ "motivo": "Planilha com nome e documento circula sem controle e não volta.",
+ "frase": "Dado pessoal na consulta é a informação que identifica uma pessoa e que a resposta não precisa trazer para responder à pergunta.",
+ "explicacao": [
+  "Uma consulta traz as colunas que o banco tem, e a planilha de resposta costuma ser copiada, enviada e esquecida. Nome, documento e telefone só entram se a pergunta exige.",
+  "Quando a conta precisa do cliente, some ou mascare antes de sair do banco. Assim o número fica certo e a lista de nomes nunca chega à planilha."
+ ],
+ "exemplo": "Um gerente pede quantos clientes compraram mais de três vezes no mês. A primeira consulta traz nome, documento e e-mail de cada um. A segunda conta direto no banco e devolve só o total.",
+ "erros": [
+  "Exportar a tabela inteira para depois filtrar no computador.",
+  "Mascarar o nome na tela, mas deixar o documento no arquivo exportado."
+ ],
+ "desafio": {
+  "pergunta": "O gerente pede a lista para contatar os clientes. O que você responde?",
+  "resposta": "Que a lista com dados pessoais é um pedido próprio, com quem pode guardá-la e por quanto tempo. A contagem continua sem nomes."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

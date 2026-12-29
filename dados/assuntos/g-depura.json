@@ -72,7 +72,9 @@
   "g-parada": "para o programa no ponto da suposição, para ler o valor real sem repetir o caso",
   "g-intermit": "trata a falha que não repete na hora, classificando a condição antes de declarar qualquer conserto",
   "g-regteste": "fecha a depuração: o teste que falhava antes da correção passa a guardar o caso",
-  "g-diario": "guarda o que já caiu, para que a próxima suposição não comece do zero"
+  "g-diario": "guarda o que já caiu, para que a próxima suposição não comece do zero",
+  "g-mensag": "lê a mensagem de erro inteira antes de qualquer hipótese, para não perder o nome do arquivo nem o valor",
+  "g-causraiz": "segue o valor errado para trás até a origem, em vez de tratar só o ponto onde a falha aparece"
  },
  "comecar": "Escreva em uma linha o que se esperava e o que aconteceu. Depois ache uma entrada que provoque a diferença quando você quiser.",
  "desafio": {

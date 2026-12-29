@@ -28,22 +28,55 @@
    "tipo": "comparar",
    "titulo": "O mesmo pedido de exportação",
    "colunas": [
-    ["Vago", ["exporte os pedidos", "formato fica por conta do agente", "pronto é quando parece pronto"]],
-    ["Especificado", ["objetivo: abrir na planilha do financeiro", "limite: não mudar a tela de pedidos", "exemplo: 1.250,90 em uma só coluna", "prova: teste da exportação passa"]]
+    [
+     "Vago",
+     [
+      "exporte os pedidos",
+      "formato fica por conta do agente",
+      "pronto é quando parece pronto"
+     ]
+    ],
+    [
+     "Especificado",
+     [
+      "objetivo: abrir na planilha do financeiro",
+      "limite: não mudar a tela de pedidos",
+      "exemplo: 1.250,90 em uma só coluna",
+      "prova: teste da exportação passa"
+     ]
+    ]
    ]
   },
   {
    "tipo": "fluxo",
    "titulo": "Como a especificação entra na delegação",
    "passos": [
-    ["dado", "Pedido vago", "só diz o que quer"],
-    ["passo", "Escreve os blocos", "objetivo, limites, exemplos e prova"],
-    ["decisao", "Sobrou dúvida?", "pergunta antes de supor"],
-    ["fim", "Entrega conferida", "pela prova escrita"]
+    [
+     "dado",
+     "Pedido vago",
+     "só diz o que quer"
+    ],
+    [
+     "passo",
+     "Escreve os blocos",
+     "objetivo, limites, exemplos e prova"
+    ],
+    [
+     "decisao",
+     "Sobrou dúvida?",
+     "pergunta antes de supor"
+    ],
+    [
+     "fim",
+     "Entrega conferida",
+     "pela prova escrita"
+    ]
    ]
   }
  ],
  "partes": {
+  "g-apont": "Aponta um arquivo parecido do projeto, para o agente copiar o padrão em vez de inventar outro.",
+  "g-restr": "Lista as regras que só quem pede conhece, para o agente não as quebrar sem saber.",
   "g-objet": "Diz para que a mudança serve, para o agente escolher quando o texto não previu.",
   "g-exemp": "Mostra uma entrada e a saída exata, para fixar o formato sem descrevê-lo.",
   "g-limit": "Lista o que não pode mudar, para a mudança ficar do tamanho do pedido.",

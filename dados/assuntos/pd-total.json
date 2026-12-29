@@ -1,0 +1,28 @@
+{
+ "id": "pd-total",
+ "nome": "Total que tem de fechar",
+ "pai": "pd-confere",
+ "ordem": 1,
+ "lugar": "Fica dentro de Conferência por outra fonte porque é a conferência mais barata de um número.",
+ "patente": 7,
+ "motivo": "Partes que não somam o todo denunciam filtro ou junção errada.",
+ "frase": "Total que tem de fechar é a conferência em que as partes de um número somam o todo, sem sobra nem falta.",
+ "explicacao": [
+  "Um total se divide em categorias que não se sobrepõem, como pedidos entregues, cancelados e em aberto. Some as partes e compare com o total, que vem de outra consulta.",
+  "Se sobra ou falta, há filtro, junção ou categoria esquecida. A diferença mostra o tamanho do erro e ajuda a achar onde ele está."
+ ],
+ "exemplo": "Uma loja teve 300 pedidos no mês: 240 entregues, 35 cancelados e 25 em aberto. Somadas, as partes dão 300. Se a soma desse 285, faltariam 15 pedidos para investigar. Números inventados.",
+ "padrao": true,
+ "erros": [
+  "Comparar o total só com o número de quem fez a consulta.",
+  "Ignorar uma diferença pequena, que pode ser uma categoria que ficou de fora."
+ ],
+ "desafio": {
+  "pergunta": "Entregues mais cancelados mais em aberto dão 300, mas a consulta diz 315. Por onde começar?",
+  "resposta": "Procurar 15 pedidos que aparecem em duas categorias ao mesmo tempo, como um cancelado que também entrou em aberto."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

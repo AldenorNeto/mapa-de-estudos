@@ -8,11 +8,19 @@
  "motivo": "A mesma frase admite contagens diferentes, e a consulta escolhe uma sem avisar qual.",
  "padrao": true,
  "frase": "Definição da métrica é a regra escrita que diz exatamente o que entra na conta, em que unidade e em que instante.",
- "exemplo": "Um serviço de aluguel pergunta quantas das 100 bicicletas estão rodando agora. São 30 alugadas, 5 no caminhão que redistribui, 8 em conserto, 4 sem sinal e 53 paradas em estação. A definição escolhida foi: alugada por um cliente neste minuto.",
+ "problema": "Alguém pergunta quantas bicicletas estão rodando, e a consulta responde com um número. Ninguém escreveu se as alugadas, as do caminhão e as em conserto entram na conta.",
+ "exemplo": {
+  "cena": "Um serviço de aluguel pergunta quantas das 100 bicicletas estão rodando agora. A resposta depende de uma regra que ainda não existe.",
+  "passos": [
+   "São 30 alugadas, 5 no caminhão que redistribui, 8 em conserto, 4 sem sinal e 53 paradas em estação.",
+   "A equipe escreve a definição escolhida: alugada por um cliente neste minuto.",
+   "Com a regra escrita, a consulta conta só as 30 alugadas, e o número bate com a pergunta."
+  ]
+ },
  "explicacao": [
   "Uma pergunta falada deixa escolhas abertas. Qual é a unidade, o que significa o verbo, em que instante, quem entra e quem sai? Se você não escolhe, a IA escolhe pelo nome das colunas.",
   "Numa taxa, são duas regras. O numerador é o que se conta, e o denominador é sobre o que se divide. Os dois precisam falar do mesmo grupo e do mesmo período.",
-  "Escreva a definição em uma frase, com um caso que entra e outro que não entra. Mostre a quem opera, porque é quem conhece a exceção que o banco não revela. Se ela mudar, registre a data."
+  "Escreva a definição em uma frase, com um caso que entra e outro que não entra. Mostre a quem opera, porque é quem conhece a exceção que os dados não mostram. Se ela mudar, registre a data."
  ],
  "figuras": [
   {
@@ -37,10 +45,15 @@
    "nota": "Números inventados. 30 + 5 = 35. 100 menos 8 em conserto e 4 sem sinal = 88."
   }
  ],
+ "partes": {
+  "pd-denom": "Separa o que se conta do que se divide, para que a taxa use dois grupos que combinam.",
+  "pd-unidc": "Diz se a conta é de pessoas, pedidos ou itens, para que o resultado tenha uma unidade só."
+ },
  "erros": [
   "Dividir as alugadas de agora pela frota do ano passado.",
   "Deixar a exceção combinada só de boca, fora do texto e da consulta."
  ],
+ "comecar": "Antes de consultar, escreva a definição em uma frase, com um caso que entra e outro que não entra, e mostre essa regra a quem opera.",
  "desafio": {
   "pergunta": "O dono quer a taxa de uso: alugadas sobre bicicletas. Divide as 30 por 100 ou por 88?",
   "resposta": "Depende da pergunta. Por 88 mede o uso das bicicletas em condição de uso, cerca de 34%. Por 100 mede quanto da frota rende, 30%. Escreva qual é."

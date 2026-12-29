@@ -1,0 +1,24 @@
+{
+ "id": "dec-result",
+ "nome": "Julgar a decisão pelo resultado",
+ "pai": "dec-vies",
+ "ordem": 3,
+ "lugar": "Fica dentro de Vieses de decisão porque confunde sorte com escolha boa.",
+ "patente": 6,
+ "motivo": "Uma decisão ruim que deu certo vira método, e o azar pune quem decidiu bem.",
+ "frase": "Julgar a decisão pelo resultado é avaliar uma escolha só pelo que aconteceu depois, e não pelo que se sabia na hora.",
+ "explicacao": [
+  "Um resultado depende da escolha e também da sorte. Quando a sorte ajuda, uma decisão ruim parece boa. Quando ela atrapalha, uma boa parece ruim. Quem olha só o desfecho aprende a lição errada.",
+  "Por isso, registre o que se sabia e o que se esperava antes de agir. Assim a decisão é julgada pelo processo, e o azar não pune quem decidiu bem. Uma decisão ruim que deu certo ainda merece revisão."
+ ],
+ "exemplo": "Um time lança uma mudança sem testar. Ela dá certo por acaso, e o time passa a lançar sem testar. Na vez seguinte, o mesmo atalho quebra o sistema.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Repetir um método só porque deu certo uma vez.",
+  "Punir quem decidiu bem e teve azar, sem olhar o que se sabia na hora."
+ ]
+}

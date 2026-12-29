@@ -8,7 +8,17 @@
  "motivo": "Um script que roda sozinho para sem fazer barulho, e quem esperava o resultado conclui que está tudo bem.",
  "padrao": true,
  "frase": "Passar do script avulso à rotina é fazer a resposta se repetir sem depender de quem a fez da primeira vez.",
- "exemplo": "Toda segunda, a responsável por uma farmácia pede a lista de remédios que vencem em 60 dias. A rotina passa a mandar a lista às 7h, inclusive quando há zero itens, e o sistema avisa se nada foi enviado até as 8h.",
+ "problema": "Um script guardado na conta de quem o escreveu roda toda segunda. Um dia essa pessoa sai da equipe, a conta é desligada e a lista para de chegar. Ninguém percebe por semanas, porque a ausência não faz barulho.",
+ "exemplo": {
+  "cena": "A responsável por uma farmácia pede toda segunda a lista de remédios que vencem em 60 dias.",
+  "passos": [
+   "A rotina roda às 7h e manda a lista, mesmo quando ela vem vazia.",
+   "Numa segunda, a consulta devolve zero itens. A lista chega com a data e o total zero.",
+   "A responsável lê o zero e sabe que a rotina rodou e olhou a base.",
+   "Em outra segunda, nada chega até as 8h. O aviso de fora do script dispara e alguém checa.",
+   "A causa é o cadastro de validade, que parou de ser preenchido. Corrigido, a lista volta a sair com itens."
+  ]
+ },
  "explicacao": [
   "Na segunda ou terceira vez que a pergunta volta, decida: vira rotina ou continua sob pedido. Vale automatizar quando alguém age sobre o resultado com frequência.",
   "Repetível quer dizer o script guardado com histórico, a definição ao lado, o período como parâmetro e sem passo feito de memória. Cada execução registra quando rodou, quantas linhas leu e o que devolveu.",
@@ -54,10 +64,15 @@
    ]
   }
  ],
+ "partes": {
+  "pd-versq": "guarda o script com histórico, parâmetros e data de referência, para que o mesmo pedido dê o mesmo número",
+  "pd-aviso": "avisa de fora do script quando a rotina não roda ou o número sai do esperado"
+ },
  "erros": [
   "Deixar a rotina no computador e na conta pessoal de quem escreveu.",
   "Automatizar antes de alguém ter usado a resposta uma vez."
  ],
+ "comecar": "Liste as perguntas que voltaram nas últimas semanas. Para a que mais se repete, decida agora: vira rotina com dono e data de revisão, ou continua sob pedido.",
  "desafio": {
   "pergunta": "Na revisão, a lista da farmácia mostra zero itens há três meses. Dá para apagar a rotina?",
   "resposta": "Não só por isso. Confira se o cadastro de validade continua sendo preenchido e se a consulta acha um item de teste. Apague se ninguém mais precisa agir."

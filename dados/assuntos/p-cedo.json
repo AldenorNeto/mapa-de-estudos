@@ -1,0 +1,30 @@
+{
+ "id": "p-cedo",
+ "nome": "Falhar cedo",
+ "pai": "p-erro",
+ "ordem": 1,
+ "lugar": "Fica dentro de Tratamento de erros porque é recusar o valor ruim na entrada.",
+ "patente": 7,
+ "motivo": "O erro que anda pelo sistema quebra longe de onde nasceu.",
+ "frase": "Falhar cedo é recusar um valor ruim logo na entrada, dizendo qual campo está errado e por quê.",
+ "explicacao": [
+  "Validar na entrada é conferir o dado assim que ele chega. Se o preço está vazio, negativo ou tem letras, a função para ali e diz qual campo falhou.",
+  "A mensagem diz o que faltou, sem despejar o rastro técnico. Quem usa sabe o que corrigir, e quem mantém sabe onde olhar.",
+  "Quanto mais cedo a recusa, menos lugares o valor ruim alcança. Ele não entra no banco, não chega ao cálculo e não sai no relatório."
+ ],
+ "exemplo": "Um cadastro de produto recebe preço vazio. A função recusa na hora e responde: 'Preço em branco. Informe um valor maior que zero.'",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Deixar a validação para o banco, que aceita o dado e falha depois.",
+  "Recusar com mensagem genérica, como 'erro inesperado', que não diz o campo.",
+  "Validar só na tela e esquecer a rota que recebe o dado por fora."
+ ],
+ "desafio": {
+  "pergunta": "No cadastro, o preço chega como zero. Ele deve ser recusado na entrada ou aceito?",
+  "resposta": "Recusado: preço zero não serve para venda. A mensagem diz que o preço deve ser maior que zero."
+ }
+}

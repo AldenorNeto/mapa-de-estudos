@@ -1,0 +1,28 @@
+{
+ "id": "dec-linha",
+ "nome": "Linha do tempo do incidente",
+ "pai": "dec-post",
+ "ordem": 1,
+ "lugar": "Fica dentro de Postmortem sem culpa porque é a base factual do postmortem.",
+ "patente": 6,
+ "motivo": "Sem horários, a memória reorganiza os fatos e a análise parte do errado.",
+ "frase": "A linha do tempo do incidente é a lista, com horário, do que aconteceu e do que se fez em cada momento.",
+ "explicacao": [
+  "A linha do tempo anota cada fato com a hora em que aconteceu ou foi percebido. Registrar durante o incidente é mais confiável do que reconstruir depois, porque a memória reorganiza a ordem dos fatos.",
+  "Cada entrada separa o que foi visto do que foi suposto. Um alerta disparado às 9h02 é fato. Achar que a fila travou é suposição, e fica marcada como não confirmada até alguém verificar."
+ ],
+ "exemplo": "Num incidente de cobrança duplicada, a linha do tempo registra: 9h02, primeiro alerta; 9h05, rota desligada; 9h20, contador de duplicadas para de subir. A suspeita sobre a fila fica marcada como não confirmada.",
+ "erros": [
+  "Anotar a hora de memória, depois do fato, sem registrar quando ele realmente aconteceu.",
+  "Misturar a suposição com o fato, e tratar a hipótese como causa confirmada."
+ ],
+ "desafio": {
+  "pergunta": "Um colega lembra que o alerta disparou antes da mudança de versão, mas a linha do tempo dele diz o contrário. O que você faz?",
+  "resposta": "Confere os registros com horário do alerta e da mudança, e anota o que é lembrança e o que é registro. Só o registro entra como fato."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "padrao": true
+}

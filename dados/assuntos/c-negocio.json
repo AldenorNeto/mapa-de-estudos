@@ -8,7 +8,14 @@
  "motivo": "A IA escreve o código, mas não sabe como a sua empresa perde dinheiro nem as exceções do balcão; quem sabe decide o que pedir.",
  "padrao": true,
  "frase": "Aprender o negócio é entender como a empresa ganha e perde dinheiro, vendo o trabalho real.",
- "exemplo": "Numa padaria, quem programa segue uma encomenda de bolo até a retirada. Aprende que \"sinal\" é a parte paga adiantada e conta de volta: \"só produz com sinal?\". A dona corrige: \"freguês antigo não paga\".",
+ "exemplo": {
+  "cena": "Numa padaria, quem programa segue uma encomenda de bolo até a retirada. Aprende que 'sinal' é a parte paga adiantada e pergunta de volta: 'só produz com sinal?'. A dona corrige: 'freguês antigo não paga'.",
+  "passos": [
+   "Acompanha a encomenda de bolo do pedido até a retirada.",
+   "Anota o que sinal quer dizer e pergunta se só produz com sinal.",
+   "A dona corrige: freguês antigo não paga. A regra muda no código."
+  ]
+ },
  "explicacao": [
   "Siga um pedido do início ao fim, ao lado de quem faz. Anote as palavras que usam, os desvios e as exceções. Veja também um dia cheio e uma reclamação.",
   "Pergunte onde o dinheiro entra e vaza: bolo não retirado, entrega refeita, desconto dado no balcão. Veja que números a chefia olha.",
@@ -16,15 +23,51 @@
   "Em ferramenta aprovada, o caderno vira contexto para a IA. Na próxima tarefa, veja um caso antes de pedir."
  ],
  "erros": [
-  "Estudar o negócio só pelas tabelas do banco.",
-  "Ouvir só a chefia."
+  "Programar só a regra escrita e ignorar o que acontece no balcão.",
+  "Guardar dados de clientes no caderno de anotações."
  ],
  "desafio": {
-  "pergunta": "A dona pede um sistema para perder menos bolos, e a atendente diz que quase nenhum se perde. O que você faz antes de programar?",
-  "resposta": "Pergunto o que cada uma chama de perdido. Conto os casos recentes, custo e motivo, ou peço que anotem. Só então vejo se paga um sistema."
+  "pergunta": "Na padaria, o bolo fica parado sem retirada. Que dinheiro vaza, e o que você pergunta?",
+  "resposta": "O bolo já produzido e o sinal pago. Pergunte o que a loja faz com o sinal quando a retirada não acontece."
  },
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um sistema segue a regra escrita e erra no balcão, porque a regra real tinha uma exceção que ninguém contou a quem programou.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como aprender o negócio",
+   "passos": [
+    [
+     "passo",
+     "Acompanha um pedido",
+     "do início à retirada"
+    ],
+    [
+     "passo",
+     "Anota palavras e exceções",
+     "no seu caderno"
+    ],
+    [
+     "passo",
+     "Conta de volta",
+     "e deixa corrigir"
+    ],
+    [
+     "fim",
+     "Entende a regra real",
+     "antes de pedir código"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "c-vocab": "Junta as palavras que a empresa usa, com o sentido que têm lá.",
+  "c-dinheiro": "Mostra onde o dinheiro entra e onde vaza no trabalho real.",
+  "c-usuario": "Mostra como quem usa trabalha, que nem sempre é o que pediu.",
+  "c-excec": "Traz para o texto as regras que só quem trabalha conhece."
+ },
+ "comecar": "Escolha um pedido real da semana e acompanhe do começo ao fim, anotando as palavras que aparecem."
 }

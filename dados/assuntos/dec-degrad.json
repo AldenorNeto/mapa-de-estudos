@@ -1,0 +1,28 @@
+{
+ "id": "dec-degrad",
+ "nome": "Desligar parte para salvar o resto",
+ "pai": "dec-mitig",
+ "ordem": 2,
+ "lugar": "Fica dentro de Mitigação porque é reduzir o serviço para ele continuar de pé.",
+ "patente": 7,
+ "motivo": "Manter tudo ligado sob falha pode derrubar até o que estava funcionando.",
+ "frase": "Desligar parte para salvar o resto é cortar a função com defeito para o restante do serviço continuar de pé.",
+ "explicacao": [
+  "Quando uma parte do sistema falha ou consome recursos demais, ela pode arrastar as outras. Desligar essa parte, ou deixá-la só para leitura, isola o estrago antes da correção.",
+  "O corte deve ser o menor pedaço que contém o problema. Desligar o sistema inteiro é mais seguro contra o erro, mas derruba também o que ainda funciona. As funções mais comuns para cortar são as pesadas e as que escrevem dados."
+ ],
+ "exemplo": "Um relatório de vendas faz consultas pesadas no banco de dados. Num dia de pico, ele trava o banco, e a finalização de compras para junto. O time desliga só o relatório, e as compras voltam a passar.",
+ "erros": [
+  "Manter tudo ligado sob falha, esperando a causa aparecer, e deixar a falha derrubar o que funcionava.",
+  "Desligar o sistema inteiro quando só uma função falha."
+ ],
+ "desafio": {
+  "pergunta": "O relatório foi desligado, mas as compras continuam travando. O que isso indica?",
+  "resposta": "Que o relatório não era a única fonte de carga, ou que o corte atingiu a parte errada. Vale conferir outra parte do sistema antes de religar o relatório."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "padrao": true
+}

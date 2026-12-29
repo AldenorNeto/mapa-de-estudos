@@ -1,0 +1,28 @@
+{
+ "id": "c-antes",
+ "nome": "Tentar antes de pedir",
+ "pai": "c-aprend",
+ "ordem": 1,
+ "lugar": "Fica dentro de Aprender com IA sem perder a habilidade porque é pensar uma resposta antes de ver a da IA.",
+ "patente": 7,
+ "motivo": "Ler uma solução pronta dá sensação de saber sem ter praticado.",
+ "frase": "Tentar antes de pedir é escrever uma primeira versão, mesmo errada, antes de abrir a IA ou qualquer solução pronta.",
+ "explicacao": [
+  "A tentativa curta, de poucos minutos, mostra a lacuna. Ao errar, você sabe o que não entende, e a pergunta à IA fica específica.",
+  "Compare a sua tentativa com a resposta depois. A diferença mostra o que faltou aprender, e é isso que vale guardar."
+ ],
+ "exemplo": "Uma chamada devolve erro 429 depois de cinco pedidos. Antes de perguntar, a pessoa escreve uma espera de um segundo entre cada um e vê que o erro some só em parte.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Esperar ter a solução certa antes de tentar, e nunca tentar.",
+  "Comparar a tentativa só com a resposta, sem anotar o que faltou."
+ ],
+ "desafio": {
+  "pergunta": "A tentativa de espera fixa de um segundo ainda falha. Você pede a solução pronta ou tenta mais uma vez?",
+  "resposta": "Tenta mais uma vez, com espera que cresce a cada erro, e só então pergunta à IA o porquê do limite."
+ }
+}

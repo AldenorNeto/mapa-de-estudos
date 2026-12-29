@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a parte da especificação que diz para que serve o pedido.",
  "patente": 7,
- "motivo": "É o que orienta o agente nas escolhas que o texto não previu.",
+ "motivo": "Sem o objetivo, o agente escolhe entre aumentar o botão e mudar a barra, e nada no pedido diz qual efeito conta.",
  "padrao": true,
  "frase": "Objetivo e contexto da tarefa é a parte do pedido que diz para que a mudança serve e em que situação ela vai rodar.",
  "explicacao": [
@@ -13,14 +13,36 @@
   "Escreva o resultado que se quer e o uso real: quem usa a tela, em que aparelho e em que momento. Isso é o contexto que o código não mostra.",
   "Objetivo não é a lista de passos. Diga o que precisa ser verdade no fim e deixe o caminho para quem escreve o código."
  ],
- "exemplo": "Pedido: deixar o botão Pagar mais visível no celular. Sem objetivo, o agente aumenta o botão e muda a cor da barra inteira. Com o objetivo de concluir a compra sem rolar a tela, ele mexe só no que serve a isso.",
+ "exemplo": {
+  "cena": "Pedido: deixar o botão Pagar mais visível no celular. Quem compra usa o aparelho com uma mão, no fim da lista de produtos.",
+  "passos": [
+   "Sem objetivo, o agente aumenta o botão e muda a cor da barra inteira, porque são duas formas de deixá-lo visível.",
+   "A tela de produtos fica diferente, e quem estava perto da lista perde o ponto de referência.",
+   "Com o objetivo escrito, concluir a compra sem rolar a tela, o agente mexe só na posição e no tamanho do botão.",
+   "A compra conclui no celular sem rolagem, e nenhuma outra tela muda."
+  ]
+ },
  "figuras": [
   {
    "tipo": "comparar",
    "titulo": "O mesmo pedido do botão",
    "colunas": [
-    ["Sem objetivo", ["aumenta o botão", "muda a cor da barra inteira", "pronto quando compila"]],
-    ["Com objetivo", ["objetivo: concluir a compra sem rolar", "limite: não mudar o resto da tela", "pronto quando a compra conclui no celular"]]
+    [
+     "Sem objetivo",
+     [
+      "aumenta o botão",
+      "muda a cor da barra inteira",
+      "pronto quando compila"
+     ]
+    ],
+    [
+     "Com objetivo",
+     [
+      "objetivo: concluir a compra sem rolar",
+      "limite: não mudar o resto da tela",
+      "pronto quando a compra conclui no celular"
+     ]
+    ]
    ]
   }
  ],
@@ -35,5 +57,10 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um pedido diz deixe o botão Pagar mais visível. O agente aumenta o botão, troca a cor da barra e muda o espaçamento da tela inteira. Ninguém pediu isso, mas nada no pedido dizia que não podia.",
+ "partes": {
+  "g-foraesc": "Diz onde parar, para o agente não arrumar o que ninguém pediu."
+ },
+ "comecar": "Antes de pedir a mudança, escreva em uma frase o resultado que deve valer no fim e para quem ele serve."
 }

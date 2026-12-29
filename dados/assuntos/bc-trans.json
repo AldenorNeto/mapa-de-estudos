@@ -1,0 +1,28 @@
+{
+ "id": "bc-trans",
+ "nome": "Correção dentro de transação",
+ "pai": "b-corrige",
+ "ordem": 4,
+ "lugar": "Fica dentro de Correção de dados em produção porque é a forma de conferir o efeito antes de ele valer.",
+ "patente": 7,
+ "motivo": "Permite cancelar quando o número de linhas alteradas não bate com o previsto.",
+ "frase": "Uma transação deixa a correção pendente até você confirmar que o número de linhas está certo.",
+ "explicacao": [
+  "Abra a transação, rode o UPDATE e leia quantas linhas mudaram. Se bater com a contagem prévia, confirme com COMMIT. Se não bater, desfaça com ROLLBACK.",
+  "Enquanto a transação está aberta, o banco segura as linhas com travas. Outros usuários podem esperar, por isso confirme ou desfaça logo. Em autocommit, cada comando já é definitivo."
+ ],
+ "exemplo": "O UPDATE das consultas de março devia mudar 340 linhas. Mudou 340, e o COMMIT foi dado. Se tivesse mudado 360, o ROLLBACK teria desfeito tudo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Deixar a transação aberta enquanto sai para almoçar.",
+  "Confirmar sem olhar o número de linhas que mudaram."
+ ],
+ "desafio": {
+  "pergunta": "O UPDATE mudou 362 linhas, mas o previsto era 340. O que você faz com a transação?",
+  "resposta": "Faz ROLLBACK e procura a causa. Não confirma, porque 22 linhas fora do previsto já foram alteradas."
+ }
+}

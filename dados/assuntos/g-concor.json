@@ -1,0 +1,29 @@
+{
+ "id": "g-concor",
+ "nome": "Duas ações ao mesmo tempo",
+ "pai": "g-borda",
+ "ordem": 3,
+ "lugar": "Fica dentro de Casos de borda porque é o caso de borda que não aparece com um usuário só.",
+ "patente": 7,
+ "motivo": "Duas pessoas leem o mesmo estoque antes de qualquer gravação, e a segunda grava por cima da primeira.",
+ "frase": "Duas ações ao mesmo tempo acontecem quando dois pedidos leem o mesmo dado antes de qualquer um gravar a mudança.",
+ "explicacao": [
+  "Duas pessoas leem 5 canecas livres. Cada uma tenta comprar 3. Se as duas gravarem sem conferir de novo, o estoque fica em -1, e a loja vendeu mais do que tinha.",
+  "Conferir antes da gravação não basta, porque entre ler e gravar passa tempo, e outro pedido pode entrar nesse intervalo. A proteção fica no ponto da gravação: a mudança só vale se o estoque ainda tiver 3 canecas, e a segunda compra recebe um aviso.",
+  "Quem decide é o negócio: a segunda compra pode ser recusada ou entrar numa fila. Escreva a escolha antes, porque cada uma leva a um código diferente."
+ ],
+ "exemplo": "Restam 5 canecas. A pessoa A pede 3 e a pessoa B pede 3, no mesmo segundo. A primeira gravação passa, sobram 2. A segunda vê 2 e recusa, com o aviso Só restam 2.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que conferir antes da gravação basta.",
+  "Testar só com um pedido por vez, o que nunca mostra o problema."
+ ],
+ "desafio": {
+  "pergunta": "Restam 5 canecas. Duas pessoas pedem 3 cada, no mesmo segundo. Quantas compras podem ser feitas?",
+  "resposta": "Uma só. A segunda vê 2 restantes depois da primeira gravação e recebe o aviso. Peça que a gravação só aconteça se o estoque ainda tiver a quantidade pedida."
+ }
+}

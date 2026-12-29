@@ -8,19 +8,62 @@
  "motivo": "A decisão que vai usar o número define a precisão, o prazo e até se vale consultar.",
  "padrao": true,
  "frase": "Ir da pergunta à decisão é descobrir quem vai fazer o quê com o número antes de buscá-lo.",
- "exemplo": "A diretora de uma biblioteca pergunta quantas pessoas a usam à noite. Na conversa aparece a decisão: fechar às 20h em vez de 22h se a média depois das 20h for menor que 15. Duas semanas na porta dão média de 4, e isso basta.",
+ "problema": "Alguém pede um número para decidir algo, e a consulta sai antes de a escolha existir. Depois ninguém sabe o que o número deveria ajudar a decidir.",
+ "exemplo": {
+  "cena": "A diretora de uma biblioteca pergunta quantas pessoas a usam à noite. Na conversa aparece a decisão: fechar às 20h, em vez de 22h, se a média depois das 20h for menor que 15.",
+  "passos": [
+   "A decisão é fechar às 20h, em vez de 22h, se a média depois das 20h for menor que 15.",
+   "O corte de 15 fica escrito antes de a contagem começar.",
+   "Duas semanas na porta dão média de 4. Isso basta para decidir, sem medir por mais tempo."
+  ]
+ },
  "explicacao": [
-  "Um pedido de número quase sempre esconde uma escolha. Pergunte quem decide, entre quais opções, até quando, e que resultado faria escolher cada uma. Com o valor de corte escrito antes, ninguém ajusta a régua depois de ver o resultado.",
-  "O corte diz a precisão necessária. Longe dele, uma contagem grosseira resolve. Perto dele, é preciso medir melhor ou aceitar uma decisão que dê para desfazer.",
+  "A história mostra a ordem certa: primeiro a decisão, depois o corte e só então a contagem. Um pedido de número quase sempre esconde uma escolha. Pergunte quem decide, entre quais opções e até quando.",
+  "Com o corte escrito antes, ninguém ajusta a régua depois de ver o resultado. O corte também diz a precisão necessária. Longe dele, uma contagem grosseira resolve. Perto dele, é preciso medir melhor ou aceitar uma decisão que dê para desfazer.",
   "Às vezes não vale responder: nenhum resultado mudaria a ação, a escolha já foi feita, ou apurar custa mais que errar. Diga isso e proponha a pergunta que mudaria algo. A IA facilita produzir número que ninguém usa."
  ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Da pergunta ao número",
+   "passos": [
+    [
+     "dado",
+     "Pergunta",
+     "quantas pessoas usam à noite"
+    ],
+    [
+     "decisao",
+     "Muda alguma ação?",
+     "fechar às 20h ou às 22h"
+    ],
+    [
+     "passo",
+     "Escreve o corte",
+     "média depois das 20h, abaixo de 15"
+    ],
+    [
+     "fim",
+     "Conta",
+     "só então, com o corte já escrito"
+    ]
+   ],
+   "volta": "Se nenhuma escolha mudar, não consulte."
+  }
+ ],
+ "partes": {
+  "pd-palpite": "Transforma a expectativa em número escrito, para que uma surpresa seja notada logo.",
+  "pd-criterio": "Fixa a regra de decisão antes do resultado, para que ninguém a ajuste depois."
+ },
  "erros": [
   "Consultar primeiro e só depois perguntar para que o número servia.",
-  "Buscar casas decimais quando o resultado está muito longe do corte."
+  "Buscar casas decimais quando o resultado está muito longe do corte.",
+  "Trocar o corte depois de ver a contagem, para que ela caiba na decisão."
  ],
+ "comecar": "Antes de abrir qualquer consulta, escreva numa linha quem decide, entre quais opções, até quando, e qual resultado leva a cada uma.",
  "desafio": {
-  "pergunta": "A contagem da biblioteca dá 14 pessoas, e o corte é 15. A diretora fecha às 20h?",
-  "resposta": "Não só por isso. Um dia atípico pode inverter o resultado. Conte por mais semanas ou teste o fechamento por um mês, com volta se houver reclamação."
+  "pergunta": "Na segunda semana, a média depois das 20h subiu para 14, e o corte é 15. A diretora fecha às 20h?",
+  "resposta": "A regra escrita manda fechar, mas 14 está perto de 15. Perto do corte, um dia atípico pode inverter o resultado. Conte mais semanas, ou teste o fechamento por um mês, com volta se houver reclamação."
  },
  "origem": {
   "tipo": "criado",

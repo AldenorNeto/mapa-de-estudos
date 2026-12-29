@@ -1,0 +1,28 @@
+{
+ "id": "dec-reverte",
+ "nome": "Voltar a última mudança",
+ "pai": "dec-mitig",
+ "ordem": 1,
+ "lugar": "Fica dentro de Mitigação porque é o primeiro remédio quando o problema começou depois de uma entrega.",
+ "patente": 7,
+ "motivo": "Voltar costuma ser mais rápido que entender, e o usuário sofre menos.",
+ "frase": "Voltar a última mudança é desfazer a entrega recente para o dano parar antes de achar a causa.",
+ "explicacao": [
+  "Quando o problema começou logo depois de uma entrega, a saída mais rápida costuma ser voltar para a versão anterior. O sistema volta a funcionar como funcionava antes, e ninguém precisa achar o trecho errado agora.",
+  "Voltar só é seguro se a versão anterior ainda existe e consegue lidar com o que a versão nova já fez. Um dado gravado no formato novo, por exemplo, pode não ser lido pela versão antiga. Antes de voltar, confira essa troca."
+ ],
+ "exemplo": "Uma equipe publica uma nova versão do site de pedidos. Pouco depois, o botão de pagamento some para parte dos clientes. Voltar para a versão anterior leva cinco minutos; achar o trecho errado levaria horas.",
+ "erros": [
+  "Voltar sem conferir se a versão antiga consegue ler os dados que a nova já gravou.",
+  "Corrigir o trecho errado dentro da versão nova, quando a volta levaria minutos."
+ ],
+ "desafio": {
+  "pergunta": "A nova versão gravou pedidos num formato que a versão antiga não lê. Dá para voltar agora?",
+  "resposta": "Não de imediato. Antes é preciso ajustar a versão antiga para ler esse formato, ou usar outra mitigação, como desligar só a parte com defeito."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "padrao": true
+}

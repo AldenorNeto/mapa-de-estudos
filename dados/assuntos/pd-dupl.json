@@ -1,0 +1,28 @@
+{
+ "id": "pd-dupl",
+ "nome": "Linha contada duas vezes na junção",
+ "pai": "pd-orig",
+ "ordem": 2,
+ "lugar": "Fica dentro de Origem do dado porque é o erro de origem que aparece ao juntar tabelas.",
+ "patente": 7,
+ "motivo": "A junção de um para muitos infla somas e parece um número plausível.",
+ "frase": "Linha contada duas vezes na junção é o registro que aparece mais de uma vez ao juntar duas tabelas, e infla a soma.",
+ "explicacao": [
+  "Juntar um pedido com seus itens repete o total do pedido em cada linha de item. Somar essa coluna depois da junção conta o pedido de novo para cada item.",
+  "Confira antes e depois da junção: o número de pedidos e o valor somado devem bater com a tabela original. Se a soma subiu sem que a quantidade de pedidos tenha subido, há linha dobrada."
+ ],
+ "exemplo": "Um pedido de 100 reais tem dois itens, de 60 e de 40. Juntado aos itens, ele aparece duas vezes, e somar o valor dá 200 reais, não 100. Valores inventados.",
+ "padrao": true,
+ "erros": [
+  "Somar o valor do pedido depois de juntar com os itens.",
+  "Confiar numa soma que subiu sem que a quantidade de pedidos tenha mudado."
+ ],
+ "desafio": {
+  "pergunta": "Depois de juntar pedidos e itens, o relatório continua com 500 pedidos distintos, mas a soma é o dobro do que deveria. Qual é a correção?",
+  "resposta": "Contar pedidos distintos, ou somar o valor do pedido antes de juntar com os itens."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

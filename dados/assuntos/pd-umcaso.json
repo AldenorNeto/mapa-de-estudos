@@ -1,0 +1,28 @@
+{
+ "id": "pd-umcaso",
+ "nome": "Seguir um caso até a fonte",
+ "pai": "pd-confere",
+ "ordem": 2,
+ "lugar": "Fica dentro de Conferência por outra fonte porque é a conferência de um registro do começo ao fim.",
+ "patente": 7,
+ "motivo": "Um caso lido na tela do sistema revela erro que o total esconde.",
+ "frase": "Seguir um caso até a fonte é escolher um registro e conferir cada passo, da consulta até o sistema de onde o dado veio.",
+ "explicacao": [
+  "Escolha um atendimento comum e outro estranho, como remarcação ou cancelamento. Procure os dois na consulta e depois no sistema de origem.",
+  "Compare campo a campo: data, valor e situação. A diferença costuma aparecer num passo só, e o total sozinho esconde isso."
+ ],
+ "exemplo": "Uma consulta aparece no relatório para 3 de maio. Na agenda, ela foi remarcada para 10 de maio, e a data antiga ficou registrada. Nomes e datas inventados.",
+ "padrao": true,
+ "erros": [
+  "Conferir só o total e dar o número por certo.",
+  "Escolher só casos normais, que nunca mostram a falha."
+ ],
+ "desafio": {
+  "pergunta": "Ao seguir o caso, o relatório conta a remarcação como um atendimento novo. Qual é a correção mais provável?",
+  "resposta": "Contar pela data do atendimento real, ou tirar a versão antiga quando houver remarcação."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

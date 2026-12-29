@@ -1,0 +1,28 @@
+{
+ "id": "g-rvauto",
+ "nome": "Revisar o próprio diff antes",
+ "pai": "g-revisao",
+ "ordem": 5,
+ "lugar": "Fica dentro de Revisão de código porque é a primeira leitura, feita por quem escreveu.",
+ "patente": 7,
+ "motivo": "Sobra de teste e arquivo alheio chegam ao colega quando ninguém releu.",
+ "frase": "Revisar o próprio diff antes é ler a mudança como se fosse de outra pessoa, antes de pedir que alguém a leia.",
+ "explicacao": [
+  "Quem escreve lê o que pretendia e pula o que já sabe. Um arquivo de teste esquecido, um comando de depuração ou uma troca de nome feita sem querer passam despercebidos por quem escreveu.",
+  "Abra o diff inteiro e leia como um estranho. Todo arquivo que aparece precisa de um motivo ligado ao pedido. O que não tem motivo sai antes de a mudança seguir."
+ ],
+ "exemplo": "Antes de pedir revisão, a colega do cupom vê no diff um arquivo de teste antigo e uma troca de nome que não estava no pedido. Os dois saem, e a mudança fica só com o cupom.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pedir revisão sem ler o próprio diff.",
+  "Deixar arquivo alheio na mudança porque o editor o alterou sozinho."
+ ],
+ "desafio": {
+  "pergunta": "No diff aparece um ajuste de espaços em um arquivo que o pedido não mencionava. Mantém ou tira?",
+  "resposta": "Tira. Ele não tem motivo ligado ao pedido e gasta a atenção do revisor. Se for necessário, vai em uma mudança própria."
+ }
+}

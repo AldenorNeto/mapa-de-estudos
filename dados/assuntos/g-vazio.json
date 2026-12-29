@@ -1,0 +1,29 @@
+{
+ "id": "g-vazio",
+ "nome": "Vazio, zero e nulo",
+ "pai": "g-borda",
+ "ordem": 1,
+ "lugar": "Fica dentro de Casos de borda porque são os casos de borda que aparecem em quase toda entrada.",
+ "patente": 7,
+ "motivo": "O código escrito para uma lista cheia quebra ou mente quando não há nada.",
+ "frase": "Vazio, zero e nulo são três entradas diferentes que o programa pode receber no lugar do valor esperado.",
+ "explicacao": [
+  "Texto vazio é um campo que existe, mas sem letra. Zero é um número que existe e vale nada. Nulo é a ausência de valor: o campo nem foi preenchido. Para o programa, são três situações, e cada uma pede uma resposta própria.",
+  "Uma lista vazia de pedidos não é erro. É um estado normal, e a tela deve dizer que não há nenhum pedido. Zero no total de uma compra pode ser válido ou não, conforme a regra do negócio. Nulo na data de entrega costuma pedir um aviso antes de gravar.",
+  "Escreva, para cada um, o que mostrar ou recusar. Uma resposta escrita antes evita que o gerador de código escolha sozinho na hora."
+ ],
+ "exemplo": "Um carrinho com 0 itens. Mostrar a tela com o aviso Seu carrinho está vazio é o certo. Mostrar um total de 0 com o botão Pagar deixa passar uma compra sem nada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tratar vazio, zero e nulo como se fossem a mesma coisa.",
+  "Deixar a tela quebrar quando a lista chega sem nenhum item."
+ ],
+ "desafio": {
+  "pergunta": "O campo telefone chega nulo, porque ninguém o preencheu. O que a tela deve fazer?",
+  "resposta": "Depende da regra. Se o telefone é obrigatório, peça antes de gravar. Se é opcional, grave como não informado, sem trocar por texto em branco."
+ }
+}

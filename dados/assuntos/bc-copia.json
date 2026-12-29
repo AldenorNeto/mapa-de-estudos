@@ -1,0 +1,28 @@
+{
+ "id": "bc-copia",
+ "nome": "Cópia das linhas antes",
+ "pai": "b-corrige",
+ "ordem": 3,
+ "lugar": "Fica dentro de Correção de dados em produção porque é o que permite desfazer a correção.",
+ "patente": 7,
+ "motivo": "Sem o valor antigo guardado, uma correção errada vira perda definitiva.",
+ "frase": "Antes de alterar, copie as linhas que vão mudar para uma tabela à parte, com o valor antigo.",
+ "explicacao": [
+  "Guarde a chave e o valor atual de cada linha afetada, em tabela separada ou em arquivo. Sem essa cópia, desfazer depende de lembrar o que estava escrito.",
+  "Com a cópia, o script de volta é simples: para cada chave, grava o valor guardado. Teste esse script numa cópia do banco antes de precisar dele."
+ ],
+ "exemplo": "As 340 consultas de março ganham uma tabela com a chave e o valor 150. Se a correção sair errada, o script devolve 150 para cada chave.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Guardar só a chave e esquecer o valor antigo.",
+  "Guardar a cópia só na memória do script, que some se ele parar."
+ ],
+ "desafio": {
+  "pergunta": "Você copiou 340 linhas, e depois descobre que 20 delas já tinham mudado por outro processo. Você volta todas?",
+  "resposta": "Não. Volte só as linhas que ainda estão com o valor corrigido e que ninguém mudou depois da cópia."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "c-explica",
+ "nome": "Explicar o código que aceitou",
+ "pai": "c-aprend",
+ "ordem": 2,
+ "lugar": "Fica dentro de Aprender com IA sem perder a habilidade porque é a prova de que se entendeu o que entrou.",
+ "patente": 7,
+ "motivo": "Código que ninguém explica vira problema no primeiro defeito.",
+ "frase": "Explicar o código que aceitou é dizer, com as suas palavras, o que cada parte faz e por que está ali.",
+ "explicacao": [
+  "Código aceito sem explicação vira problema no primeiro defeito. Quem não sabe o que cada linha faz não sabe onde procurar.",
+  "Explique linha a linha em voz alta ou por escrito. Se travar numa parte, pergunte à IA só sobre essa parte, e não sobre o todo."
+ ],
+ "exemplo": "A IA escreveu uma função que ordena preços. A pessoa explica para o colega: compara dois valores e troca de lugar se o primeiro for maior. Ao travar no 'se', pergunta o que acontece quando os valores são iguais.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aceitar o código porque roda, sem saber o que ele faz quando falha.",
+  "Pedir a explicação de tudo de uma vez, e a resposta vira texto que ninguém lê."
+ ],
+ "desafio": {
+  "pergunta": "A função ordena preços, mas um valor vazio quebra a comparação. O que você explica antes de corrigir?",
+  "resposta": "O que a comparação faz com cada valor e por que o vazio não tem como ser comparado."
+ },
+ "duvidas": []
+}

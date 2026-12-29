@@ -1,0 +1,28 @@
+{
+ "id": "b-separa",
+ "nome": "Cópia fora do alcance",
+ "pai": "b-backup",
+ "ordem": 3,
+ "lugar": "Fica dentro de Backup e restauração porque é guardar a cópia onde o mesmo acidente não chega.",
+ "patente": 7,
+ "motivo": "Quem apaga o banco com a mesma conta apaga a cópia junto.",
+ "frase": "Cópia fora do alcance é guardar a cópia em outra conta e outro lugar, para que o acidente que atinge o banco não a atinja.",
+ "explicacao": [
+  "Uma cópia na mesma conta e no mesmo servidor cai junto com o banco. Quem consegue apagar o banco costuma conseguir apagar a cópia, se as duas dependem da mesma permissão.",
+  "Mantenha pelo menos uma cópia em outra conta, num lugar que o mesmo acesso não alcance. Se o serviço permitir, use uma forma que não possa ser apagada antes do prazo."
+ ],
+ "exemplo": "O administrador de um servidor apaga o banco por engano. A cópia guardada na mesma conta some junto, e a cópia de outra conta continua lá.",
+ "erros": [
+  "Guardar a cópia na mesma conta do banco e achar que ela está separada.",
+  "Dar à conta da cópia o poder de apagar as cópias antigas."
+ ],
+ "desafio": {
+  "pergunta": "A cópia fica numa pasta da mesma conta que faz as cópias. O que muda se essa conta for comprometida?",
+  "resposta": "Quem entrar pode apagar as cópias junto com o banco. Guarde uma cópia em outra conta, com permissão só para gravar, sem apagar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

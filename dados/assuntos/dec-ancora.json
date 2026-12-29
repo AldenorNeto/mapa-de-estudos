@@ -1,0 +1,24 @@
+{
+ "id": "dec-ancora",
+ "nome": "Ancoragem",
+ "pai": "dec-vies",
+ "ordem": 1,
+ "lugar": "Fica dentro de Vieses de decisão porque é o viés do primeiro número ouvido.",
+ "patente": 6,
+ "motivo": "A primeira estimativa dita na sala puxa todas as outras.",
+ "frase": "Ancoragem é ficar preso ao primeiro número ouvido, mesmo quando ele não tem base.",
+ "explicacao": [
+  "Quando alguém diz um número na sala, os outros estimam perto dele, mesmo que o número não tenha base. O primeiro valor vira o ponto de partida, e os ajustes depois ficam pequenos demais.",
+  "Uma equipe ouve “deve levar uns dois dias” e planeja em torno disso. Mesmo quem olha os dados depois tende a ficar perto de dois dias. Contra a âncora, cada um anota a sua estimativa antes de ouvir os outros."
+ ],
+ "exemplo": "Um gestor abre a reunião dizendo dois dias. A equipe discute em cima disso, e ninguém pergunta quanto levaram correções parecidas.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a primeira estimativa só informa, sem puxar as outras.",
+  "Ajustar o número dado por outra pessoa, em vez de estimar do zero."
+ ]
+}

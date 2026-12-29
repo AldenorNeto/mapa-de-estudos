@@ -1,0 +1,28 @@
+{
+ "id": "c-vocab",
+ "nome": "Vocabulário do negócio",
+ "pai": "c-negocio",
+ "ordem": 1,
+ "lugar": "Fica dentro de Aprender o negócio porque são as palavras que a área usa e o que cada uma quer dizer.",
+ "patente": 7,
+ "motivo": "Mesma palavra com dois sentidos vira regra errada no código.",
+ "frase": "Vocabulário do negócio é a lista das palavras que a empresa usa, com o sentido que cada uma tem lá.",
+ "explicacao": [
+  "A mesma palavra pode ter dois sentidos. Na loja, 'pedido' é o que o cliente encomendou; na cozinha, pode ser a fornada do dia. Quem programa escolhe um e segue.",
+  "Anote cada termo com o significado do balcão, não o do dicionário. Junte também os nomes que a equipe usa para a mesma coisa, porque o sistema precisa de um só."
+ ],
+ "exemplo": "Na padaria, 'sinal' é a parte paga antes da retirada. Quem programou tratou 'sinal' como desconto, e o relatório de caixa saiu errado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar no código a palavra do dicionário e não a da empresa.",
+  "Deixar duas palavras para a mesma coisa, e o sistema guarda as duas."
+ ],
+ "desafio": {
+  "pergunta": "Na cozinha, 'pedido' é a fornada do dia. Qual nome você dá no código?",
+  "resposta": "Um nome só para cada sentido, com a definição escrita ao lado, como 'encomenda' e 'fornada'."
+ }
+}

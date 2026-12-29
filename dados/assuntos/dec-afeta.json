@@ -8,12 +8,19 @@
  "motivo": "Recusar crédito, vaga ou benefício muda a vida de alguém, e a lei dá a essa pessoa o direito de contestar.",
  "frase": "É a decisão tomada por sistema que muda o acesso de alguém a crédito, vaga ou benefício, e precisa ser contestável.",
  "explicacao": [
-  "Quem é recusado não vê a regra nem os dados. Se um deles estiver errado, talvez só ele saiba, e só se o sistema disser o que pesou.",
+  "Na história, Ana só viu a recusa. Ela não via a regra nem os dados, e só descobriu o erro porque o sistema disse o que pesou.",
   "No Brasil, o artigo 20 da LGPD permite pedir revisão de decisão tomada só por tratamento automatizado, e saber os critérios usados, respeitado o segredo comercial.",
   "A lei brasileira já não exige revisão feita por pessoa. A europeia prevê intervenção humana em certos casos. Confirme com o jurídico o que vale.",
   "No código, guarde dados usados, versão da regra e motivos. Dê um canal de contestação e, como boa prática, um revisor com poder de mudar o resultado."
  ],
- "exemplo": "Um aplicativo recusa aumentar o limite de Ana. Ela pede revisão. O registro mostra que pesou uma dívida já paga, ainda marcada como aberta. A analista corrige o dado e refaz a decisão.",
+ "exemplo": {
+  "cena": "Um aplicativo recusa aumentar o limite de Ana. Ela pede revisão, e o registro mostra que pesou uma dívida já paga, ainda marcada como aberta.",
+  "passos": [
+   "Ana contesta e anexa o comprovante de quitação.",
+   "A analista confere o dado e o corrige no sistema.",
+   "O sistema refaz a decisão e mostra o novo resultado a Ana."
+  ]
+ },
  "erros": [
   "Responder só que o sistema não aprovou.",
   "Usar um modelo cujos motivos ninguém consegue reconstruir depois."
@@ -59,5 +66,12 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Uma pessoa é recusada por um sistema e não sabe o motivo. Se o dado que pesou estiver errado, só ela pode notar o erro, e não tem como provar.",
+ "partes": {
+  "dec-contest": "Dá à pessoa o caminho para pedir revisão e para quem revê mudar o resultado.",
+  "dec-expl": "Diz o que pesou na decisão, para a contestação ter base.",
+  "dec-justo": "Mostra se o erro cai mais sobre um grupo de pessoas."
+ },
+ "comecar": "Antes de pôr o sistema para decidir, escreva quem revê uma recusa e o que a pessoa pode pedir. Guarde dados, versão da regra e motivos em cada decisão."
 }

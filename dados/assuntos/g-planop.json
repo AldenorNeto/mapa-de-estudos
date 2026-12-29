@@ -13,17 +13,45 @@
   "O plano mostra o mal-entendido cedo. Se o agente lê o pedido como mudança de tela, e não de cálculo, o erro aparece na lista de arquivos, e não depois de cem linhas mudadas.",
   "Aprove o plano, não o código que virá. Ele vira o critério de conferência, e um desvio aparece como mudança que ninguém pediu."
  ],
- "exemplo": "Pedido: corrigir o total do carrinho quando há desconto e frete juntos. O plano cita a função de total e um teste com os dois valores. A pessoa lê e vê que a tela de pagamento também mostra esse total e não está na lista. Pede a conferência dela antes de começar.",
+ "exemplo": {
+  "cena": "Pedido: corrigir o total do carrinho quando há desconto e frete juntos.",
+  "passos": [
+   "O agente lê o pedido e encontra a função de total do carrinho.",
+   "Ele escreve o plano: a função de total, um teste com desconto e frete, e a tela do carrinho.",
+   "A pessoa lê o plano e vê que a tela de pagamento também mostra o total e não está na lista.",
+   "A pessoa manda incluir a tela de pagamento, e o agente só começa a editar depois disso."
+  ]
+ },
  "figuras": [
   {
    "tipo": "fluxo",
    "titulo": "Do pedido à entrega",
    "passos": [
-    ["passo", "Lê o pedido e o código", "lista os arquivos"],
-    ["passo", "Escreve o plano", "poucas linhas"],
-    ["decisao", "A pessoa aprova?", "confere a lista"],
-    ["passo", "Escreve o código", "só o que está no plano"],
-    ["fim", "Entrega conferida", "contra o plano aprovado"]
+    [
+     "passo",
+     "Lê o pedido e o código",
+     "lista os arquivos"
+    ],
+    [
+     "passo",
+     "Escreve o plano",
+     "poucas linhas"
+    ],
+    [
+     "decisao",
+     "A pessoa aprova?",
+     "confere a lista"
+    ],
+    [
+     "passo",
+     "Escreve o código",
+     "só o que está no plano"
+    ],
+    [
+     "fim",
+     "Entrega conferida",
+     "contra o plano aprovado"
+    ]
    ]
   }
  ],
@@ -38,5 +66,10 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um agente recebe o pedido de corrigir o total e começa a editar no mesmo minuto. Ao fim, o total está certo no carrinho, mas a tela de pagamento continua com o valor antigo, e ninguém percebeu.",
+ "partes": {
+  "g-passos": "Divide o plano em passos, cada um com uma verificação própria antes do seguinte."
+ },
+ "comecar": "Peça ao agente a lista de arquivos e o que será verificado em cada um, antes de qualquer edição."
 }

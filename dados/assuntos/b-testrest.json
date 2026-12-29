@@ -1,0 +1,28 @@
+{
+ "id": "b-testrest",
+ "nome": "Testar a restauração",
+ "pai": "b-backup",
+ "ordem": 1,
+ "lugar": "Fica dentro de Backup e restauração porque é a única prova de que a cópia serve.",
+ "patente": 8,
+ "motivo": "Cópia que nunca voltou pode estar incompleta, e se descobre na emergência.",
+ "frase": "Testar a restauração é restaurar a cópia num lugar separado, conferir o resultado e medir o tempo que levou.",
+ "explicacao": [
+  "Uma cópia que nunca voltou pode estar incompleta, e isso só aparece na emergência. Por isso o teste faz a restauração de verdade, num servidor separado do banco original.",
+  "Confira o resultado com contagens e uma amostra de linhas recentes contra a origem. Anote quanto tempo levou, porque esse tempo é o que a escola vai esperar numa emergência."
+ ],
+ "exemplo": "A equipe restaura a cópia das 2h num servidor de teste e descobre que o processo levou 4 horas, mais que o prazo combinado com a escola.",
+ "erros": [
+  "Achar que a cópia está boa porque o arquivo existe.",
+  "Testar uma vez e nunca repetir, mesmo depois de mudar o banco."
+ ],
+ "desafio": {
+  "pergunta": "A cópia restaurada abre sem erro, mas faltam matrículas de ontem. A cópia está boa?",
+  "resposta": "Não. Falta dado. Descubra por que as matrículas não entraram na cópia, restaure de novo e compare contagens e uma amostra com a origem."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

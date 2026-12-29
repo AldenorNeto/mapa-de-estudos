@@ -1,0 +1,28 @@
+{
+ "id": "bc-deriv",
+ "nome": "Dados calculados a partir do erro",
+ "pai": "b-corrige",
+ "ordem": 7,
+ "lugar": "Fica dentro de Correção de dados em produção porque é a parte da correção que fica fora da linha corrigida.",
+ "patente": 7,
+ "motivo": "Totais, cópias e relatórios continuam errados mesmo com a origem arrumada.",
+ "frase": "Dados calculados com o valor errado continuam errados até serem recalculados.",
+ "explicacao": [
+  "Um total, um saldo ou uma cópia em outra tabela foi montado com o valor de 150. Corrigir a origem não muda esses números guardados.",
+  "Liste antes tudo que lê o dado errado. Depois da correção, recalcule cada item na ordem em que foi calculado e confira o total final."
+ ],
+ "exemplo": "O total de março foi guardado com 340 vezes 150, ou 51 mil reais. O certo é 340 vezes 130, ou 44.200 reais. A diferença de 6.800 reais continua no relatório até o recálculo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Corrigir a linha e esquecer o total que já foi somado.",
+  "Recalcular só o total e não as cópias em outras tabelas."
+ ],
+ "desafio": {
+  "pergunta": "Depois de recalcular o total, o relatório ainda mostra 51 mil. Onde procurar?",
+  "resposta": "Em cópias do total, como uma tabela de resumo ou um relatório salvo. Elas também precisam ser recalculadas."
+ }
+}

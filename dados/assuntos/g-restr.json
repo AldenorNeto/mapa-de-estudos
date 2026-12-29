@@ -1,0 +1,28 @@
+{
+ "id": "g-restr",
+ "nome": "Restrições que o código não mostra",
+ "pai": "g-spec",
+ "ordem": 9,
+ "lugar": "Fica dentro de Especificação para o agente porque são as regras que só quem pede conhece.",
+ "patente": 7,
+ "motivo": "O agente respeita o que lê, e o que está só na cabeça ele quebra.",
+ "frase": "Restrições que o código não mostra são as regras que estão só na cabeça de quem pede.",
+ "explicacao": [
+  "O agente lê o código e os arquivos que você indicar. Não lê a conversa da equipe, o contrato com um cliente nem o prazo de uma migração. Quando uma regra não está escrita, o agente a ignora sem saber.",
+  "Escreva cada restrição com o motivo e com o que fazer se ela não puder ser cumprida. Por exemplo: o campo data_pedido é lido por uma planilha de outro setor, então não muda de nome, mesmo que o nome pareça errado."
+ ],
+ "exemplo": "Pedido: renomear o campo de data do pedido para data_emissao. O código fica mais claro, mas a planilha do financeiro busca a coluna pelo nome antigo. Sem a restrição escrita, a planilha para de atualizar sem aviso.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Supor que o agente conhece regras que só existem numa reunião ou numa conversa.",
+  "Escrever a restrição sem o motivo, o que faz o agente tratá-la como detalhe."
+ ],
+ "desafio": {
+  "pergunta": "O pedido troca o formato de data, e a planilha do financeiro é lida por máquina. O que a especificação deve dizer?",
+  "resposta": "Que o formato antigo fica como está, com o motivo da leitura automática. Se a troca for necessária, a especificação pede uma conversa com o setor antes de qualquer código."
+ }
+}

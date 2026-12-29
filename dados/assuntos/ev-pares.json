@@ -1,0 +1,28 @@
+{
+ "id": "ev-pares",
+ "nome": "Comparação em pares",
+ "pai": "ev-juiz",
+ "ordem": 3,
+ "lugar": "Fica dentro de Juiz LLM porque é pedir ao juiz qual de duas respostas é melhor.",
+ "patente": 6,
+ "motivo": "Costuma ser mais fácil de julgar que dar nota, e a posição da resposta pode influenciar.",
+ "frase": "Comparação em pares é pedir ao juiz que escolha a melhor entre duas respostas, em vez de dar uma nota a cada uma.",
+ "explicacao": [
+  "Escolher entre duas respostas costuma ser mais fácil do que dar uma nota absoluta. O juiz recebe as respostas A e B e o critério, e responde qual é melhor. O resultado é uma preferência, não um número.",
+  "Um risco é o juiz preferir a resposta que aparece em primeiro lugar. Para reduzir isso, a comparação é feita duas vezes, com a ordem trocada. Se a escolha muda com a ordem, o resultado vira empate."
+ ],
+ "exemplo": "O juiz escolhe a resposta A em uma ordem e, depois de trocar as posições, escolhe de novo a que está na primeira posição. Esse caso vira empate.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Comparar uma única vez, sem trocar a ordem das respostas.",
+  "Tratar a preferência como nota, e somar pontos como se fossem medidos."
+ ],
+ "desafio": {
+  "pergunta": "Na primeira ordem, o juiz prefere A. Na ordem trocada, prefere de novo a resposta que está em primeiro. O que registrar?",
+  "resposta": "Um empate. A escolha seguiu a posição, e não o conteúdo, então o caso não deve contar como vitória de nenhuma das duas."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "s-trilha",
+ "nome": "Registro do que o agente fez",
+ "pai": "s-limite",
+ "ordem": 10,
+ "lugar": "Fica dentro de Limites do agente porque é o que permite auditar e desfazer as ações dele.",
+ "patente": 7,
+ "motivo": "Sem registro, um estrago é percebido e ninguém sabe o que mais foi mexido.",
+ "frase": "O registro do que o agente fez guarda cada ação, com o alvo, a hora e o resultado, num lugar que o agente não altera.",
+ "explicacao": [
+  "Quando algo dá errado, a primeira pergunta é o que o agente fez. Sem registro, a pessoa precisa adivinhar, e não sabe se outros arquivos também foram mexidos. Cada linha do registro diz a ação, o alvo, a hora e o resultado.",
+  "O registro só serve se o agente não puder apagá-lo nem editá-lo. Ele fica fora do alcance do agente, em um lugar que só a pessoa responsável lê. Assim, um erro do modelo não consegue apagar a própria trilha."
+ ],
+ "exemplo": "Um agente de arquivos renomeia 12 pastas numa tarde. O registro mostra cada renomeação, com a hora e o nome antigo, e a pessoa desfaz tudo em minutos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Guardar o registro na mesma pasta que o agente pode editar.",
+  "Registrar só que a tarefa terminou, sem dizer o que cada passo fez."
+ ],
+ "desafio": {
+  "pergunta": "O agente apagou um arquivo e o registro diz só que a tarefa terminou. O que falta?",
+  "resposta": "Falta a linha de cada ação: o arquivo apagado, a hora e o resultado. Sem ela, não dá para saber se o arquivo podia ser restaurado nem onde procurar."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "pd-versq",
+ "nome": "Consulta guardada com versão",
+ "pai": "pd-rotina",
+ "ordem": 1,
+ "lugar": "Fica dentro de Do script avulso à rotina porque é o primeiro passo para o script virar rotina.",
+ "patente": 6,
+ "motivo": "Sem versão, o mesmo relatório dá números diferentes e ninguém sabe o que mudou.",
+ "frase": "Consulta guardada com versão é a pergunta salva no repositório, com seus parâmetros e a data de referência, para ser rodada de novo.",
+ "explicacao": [
+  "Uma consulta solta no editor some quando a janela fecha, e a versão de amanhã pode ter outro filtro. Guardada no repositório, ela fica com nome, histórico de alterações e quem a mudou por último.",
+  "O período vira parâmetro. Em vez de escrever 1 de março no meio do código, a consulta recebe a data de início e a data de fim. Assim, rodar em abril e rodar de novo em maio usam a mesma régua.",
+  "Cada execução anota a data de referência, quantas linhas leu e o resultado. Quando dois números não batem, o registro mostra se a diferença veio da consulta ou dos dados."
+ ],
+ "exemplo": "Um relatório de vendas mudou de 1.200 para 1.150 sem ninguém tocar nele. O histórico mostrou que a versão de março excluía devoluções, e a de abril, não. Números inventados.",
+ "erros": [
+  "Guardar só o resultado e perder a consulta que o gerou.",
+  "Deixar a data de referência de fora, e comparar um dia fechado com um dia em andamento."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

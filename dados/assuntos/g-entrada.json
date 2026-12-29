@@ -1,0 +1,28 @@
+{
+ "id": "g-entrada",
+ "nome": "Começar pela entrada",
+ "pai": "g-leitura",
+ "ordem": 1,
+ "lugar": "Fica dentro de Leitura de código porque é o ponto de partida de uma leitura.",
+ "patente": 7,
+ "motivo": "Abrir arquivo ao acaso gasta horas sem mostrar como o pedido anda.",
+ "frase": "Entrada é o ponto por onde o código começa a agir: uma rota, um botão ou um teste que dispara o caminho inteiro.",
+ "explicacao": [
+  "Ache a entrada pela pergunta, não pela pasta. Se a pergunta é o que acontece no vencimento, procure o texto da tela, a rota de cobrança ou a tarefa agendada que a dispara.",
+  "Depois anote o caminho da entrada até o primeiro resultado visível. Esse esqueleto mostra quais funções importam e quais só ajudam."
+ ],
+ "exemplo": "Um boleto vence. Você procura o aviso de vencido na tela, chega à rota de cobrança e vê que ela chama a função de multa.",
+ "erros": [
+  "Abrir o primeiro arquivo da pasta e ler até cansar.",
+  "Começar por uma função de utilidade, que serve a tudo e não mostra o pedido."
+ ],
+ "desafio": {
+  "pergunta": "O aviso de vencido aparece, mas a multa não é calculada. Qual entrada você confere primeiro?",
+  "resposta": "A rota que monta a tela de cobrança, porque é ela que decide se o cálculo roda. Confira se ela chega à função de multa antes de ler o cálculo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

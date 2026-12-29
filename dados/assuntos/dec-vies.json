@@ -5,19 +5,61 @@
  "ordem": 3,
  "lugar": "Fica dentro de Decisão sob incerteza porque é quando falta informação que o atalho mental preenche o vazio sem avisar.",
  "patente": 7,
- "motivo": "Confirmação, âncora e otimismo entram em diagnósticos, prazos e escolhas todo dia, e quem os tem não percebe.",
+ "motivo": "Confirmação, âncora e julgar pelo resultado entram em diagnósticos, prazos e escolhas todo dia, e quem os tem não percebe.",
  "frase": "Vieses de decisão são desvios previsíveis do julgamento, que empurram a escolha para um lado sem a pessoa notar.",
+ "problema": "Uma equipe precisa achar a causa de um problema e tem uma pista que ninguém testou. Cada um lê os fatos a partir do que já pensa, e o tempo se perde num palpite.",
+ "exemplo": {
+  "cena": "A página de compra ficou lenta, e a equipe precisa achar a causa.",
+  "passos": [
+   "Alguém diz que a culpa é do banco de dados. A equipe passa dois dias olhando consultas.",
+   "Nenhuma medição mostrou o banco como causa. A dúvida foi tratada como fato, e o palpite ganhou força.",
+   "Uma medição do tempo por etapa, feita no começo, mostraria que a demora estava no cálculo do frete."
+  ]
+ },
  "explicacao": [
-  "Confirmação é procurar o que apoia o palpite e ler o resto como exceção. Ancoragem é ficar preso ao primeiro número ouvido. Excesso de otimismo é planejar como se nada fosse atrasar.",
+  "Confirmação é procurar o que apoia o palpite e ler o resto como exceção. Ancoragem é ficar preso ao primeiro número ouvido. Julgar pelo resultado é chamar de boa a escolha só porque deu certo.",
   "Saber o nome deles protege pouco, porque por dentro cada um parece bom senso. A proteção está no processo, antes de ver a resposta.",
-  "Contra a confirmação, diga o que derrubaria o palpite e olhe isso primeiro. Contra a âncora, cada um anota sua estimativa antes de ouvir os outros. Contra o otimismo, compare com trabalhos parecidos.",
+  "Contra a confirmação, diga o que derrubaria o palpite e olhe isso primeiro. Contra a âncora, cada um anota sua estimativa antes de ouvir os outros. Contra o julgamento pelo resultado, registre o que se sabia na hora de decidir.",
   "Perguntar à IA \"o problema é o banco, certo?\" entrega o palpite e tende a trazer argumentos a favor dele."
  ],
- "exemplo": "A página de compra ficou lenta. Alguém diz que é o banco, e a equipe passa dois dias olhando consultas. Uma medição do tempo por etapa, feita no começo, mostraria que a demora estava no cálculo do frete.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como um palpite chega à decisão",
+   "passos": [
+    [
+     "dado",
+     "Alguém dá o palpite",
+     "o primeiro número ou a primeira causa"
+    ],
+    [
+     "decisao",
+     "Há dado antes de decidir?",
+     "se não, o palpite manda"
+    ],
+    [
+     "passo",
+     "Anota a sua estimativa",
+     "antes de ouvir os outros"
+    ],
+    [
+     "fim",
+     "Decisão com os fatos",
+     "o palpite vira hipótese"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-ancora": "é o viés que faz o primeiro número pesar mais que os dados que vêm depois",
+  "dec-confirm": "é o viés que faz buscar só as provas que apoiam o palpite",
+  "dec-result": "é o viés que julga a escolha pelo que aconteceu, e não pelo que se sabia"
+ },
  "erros": [
   "Achar que experiência imuniza contra viés.",
   "Pedir à IA que confirme a ideia, em vez de pedir o que a derrubaria."
  ],
+ "comecar": "Antes de ouvir qualquer opinião, escreva a sua estimativa e o que a derrubaria. Só depois compare com a dos outros.",
  "desafio": {
   "pergunta": "O gestor abre a reunião dizendo que a correção da lentidão deve levar uns dois dias. Em seguida pede a estimativa de cada um. O que você muda?",
   "resposta": "Os dois dias viraram âncora. Peça que cada um estime sozinho, olhando quanto levaram correções parecidas, e só então compare."

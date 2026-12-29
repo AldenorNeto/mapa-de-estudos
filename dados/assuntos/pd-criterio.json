@@ -1,0 +1,28 @@
+{
+ "id": "pd-criterio",
+ "nome": "Critério antes do resultado",
+ "pai": "pd-perg",
+ "ordem": 2,
+ "lugar": "Fica dentro de Da pergunta à decisão porque fixa o que se fará com cada resposta possível.",
+ "patente": 7,
+ "motivo": "Escolher o corte depois de ver o dado faz o número confirmar o que já se queria.",
+ "frase": "Critério antes do resultado é escrever, antes da consulta, o que se faz se o número passar do corte e o que se faz se ficar abaixo.",
+ "explicacao": [
+  "A regra tem a forma se passar de X, faço A; senão, faço B. Ela precisa existir antes de o número chegar, porque depois dele qualquer corte parece justo para o resultado que apareceu.",
+  "Um bom critério diz também o que não muda. Se a regra diz passar de 120 e saem 120, ela já responde que nada muda, e ninguém precisa discutir o empate."
+ ],
+ "exemplo": "Uma rede de farmácias decide repor o estoque de vitaminas se a venda semanal passar de 120 caixas. Escreve isso antes de consultar. Saem 118, e a reposição fica para a semana seguinte, sem novo corte.",
+ "erros": [
+  "Escolher o corte olhando o gráfico, para que ele separe os dois grupos com clareza.",
+  "Escrever o critério só na cabeça, em que ele muda sem que ninguém perceba."
+ ],
+ "desafio": {
+  "pergunta": "A rede escreveu o corte de 120 e saiu 118. Um gerente pede para baixar o corte para 115, porque a semana foi boa. O que você responde?",
+  "resposta": "Que o corte foi escrito antes e só muda com uma razão nova registrada. Se a razão existe, como uma mudança de preço, mude a regra e anote a data."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

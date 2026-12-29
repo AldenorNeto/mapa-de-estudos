@@ -1,0 +1,28 @@
+{
+ "id": "g-segdado",
+ "nome": "Seguir um dado",
+ "pai": "g-leitura",
+ "ordem": 2,
+ "lugar": "Fica dentro de Leitura de código porque é acompanhar um valor da tela ao banco.",
+ "patente": 7,
+ "motivo": "Sem seguir o valor até a gravação, um arredondamento que muda a multa passa despercebido.",
+ "frase": "Seguir um dado é acompanhar um valor desde o ponto em que entra no sistema até o ponto em que é guardado ou devolvido.",
+ "explicacao": [
+  "Escolha um campo que importa, como o valor da multa. Anote cada lugar em que ele é lido, somado, trocado ou gravado, na ordem em que acontece.",
+  "Não pare na primeira função que recebe o valor. Ele pode passar pelo cálculo, pelo arredondamento e pela tela antes de chegar ao banco, e cada passagem pode mudar o número."
+ ],
+ "exemplo": "A tela mostra 9 reais de multa para 3 dias de atraso. Seguindo o campo, você acha o mesmo valor no banco, mas arredondado antes de gravar.",
+ "erros": [
+  "Seguir só o nome da variável, que muda a cada função.",
+  "Parar no primeiro lugar que lê o valor, sem ver onde ele é gravado."
+ ],
+ "desafio": {
+  "pergunta": "A tela mostra 9 reais, mas o banco grava 6. Por onde começa a busca?",
+  "resposta": "Pelo último ponto antes da gravação, onde o número muda. Confira cada passagem para achar qual delas troca o valor."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

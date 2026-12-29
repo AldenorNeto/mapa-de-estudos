@@ -1,0 +1,25 @@
+{
+ "id": "g-causraiz",
+ "nome": "Do sintoma à origem",
+ "pai": "g-depura",
+ "ordem": 11,
+ "lugar": "Fica dentro de Depuração por hipóteses porque é o caminho de volta do lugar onde quebrou até onde o erro nasceu.",
+ "patente": 8,
+ "motivo": "Tratar o sintoma no ponto da quebra deixa o defeito vivo para quebrar em outro lugar.",
+ "frase": "Do sintoma à origem é seguir um valor errado para trás, desde onde ele aparece até a linha que o produziu.",
+ "explicacao": [
+  "O sintoma é o lugar onde o erro aparece, como uma tela com total zero. A origem é o ponto mais antigo onde o valor já estava errado. Quase sempre são lugares diferentes.",
+  "Para seguir o valor, pergunte de onde veio cada entrada da conta. Se a entrada está certa, a conta também está. Se está errada, repita a pergunta para ela até achar onde nasceu.",
+  "Tratar o sintoma no ponto da quebra, por exemplo trocando o zero por um valor padrão, deixa o defeito vivo. Ele volta a quebrar em outro lugar."
+ ],
+ "exemplo": "Uma tela mostra total zero. A conta recebeu o preço vazio. O preço vazio veio da leitura do arquivo de produtos, que deixou a coluna de preço em branco.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar o zero por um valor padrão e dar o caso por resolvido.",
+  "Seguir o valor só até a conta, sem voltar até a entrada."
+ ]
+}

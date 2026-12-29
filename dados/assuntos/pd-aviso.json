@@ -1,0 +1,25 @@
+{
+ "id": "pd-aviso",
+ "nome": "Aviso quando o número quebra",
+ "pai": "pd-rotina",
+ "ordem": 2,
+ "lugar": "Fica dentro de Do script avulso à rotina porque faz a rotina falar quando algo sai do esperado.",
+ "patente": 6,
+ "motivo": "Rotina que falha calada entrega número velho ou zerado como se fosse de hoje.",
+ "frase": "Aviso quando o número quebra é a checagem automática que confere volume, frescor e faixa antes de entregar o resultado.",
+ "explicacao": [
+  "Volume é quantas linhas a consulta leu e devolveu, comparadas com o normal dos dias anteriores. Zero num dia em que sempre há centenas já é um sinal, mesmo que a consulta tenha rodado sem erro.",
+  "Frescor é a data do registro mais recente que entrou na conta. Se o último lançamento tem três dias e a rotina diz que é de hoje, o número está velho, e isso também precisa aparecer.",
+  "Faixa é o intervalo em que o número costuma ficar. Quando ele sai dali, a rotina não envia como se fosse normal: ela avisa e deixa claro o que mudou. Sair da faixa não prova erro, mas pede olhar antes de agir."
+ ],
+ "exemplo": "Uma lista de cobranças veio com 3 registros, quando a média é de 400. O volume caiu, o aviso disparou, e a causa foi uma importação que não rodou. Números inventados.",
+ "erros": [
+  "Checar só se a consulta deu erro, e deixar passar o zero, o número velho e o número fora da faixa.",
+  "Mandar o aviso pelo mesmo canal que a rotina usa, que também pode estar parado."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

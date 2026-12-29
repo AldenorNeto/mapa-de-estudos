@@ -1,0 +1,28 @@
+{
+ "id": "bc-ensaio",
+ "nome": "Contar antes de alterar",
+ "pai": "b-corrige",
+ "ordem": 2,
+ "lugar": "Fica dentro de Correção de dados em produção porque é a conferência de quais linhas a correção vai pegar.",
+ "patente": 8,
+ "motivo": "Uma condição larga demais altera registros certos, e a contagem prévia mostra isso antes do estrago.",
+ "frase": "Antes de alterar, rode o mesmo filtro como consulta e compare a contagem com o número esperado.",
+ "explicacao": [
+  "Troque o UPDATE por um SELECT COUNT com a mesma condição. Se o número for muito diferente do que você calculou, a condição está larga ou errada, e nada foi alterado ainda.",
+  "Leia também algumas linhas da amostra. A contagem mostra o tamanho do problema, e a amostra mostra se são as linhas certas."
+ ],
+ "exemplo": "Para trocar 150 por 130 nas consultas de março de um convênio, a condição, já sem as faturadas, devia dar 340 linhas. O SELECT deu 980, porque o filtro não tinha o mês. Nada mudou ainda.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Contar com outra condição, que pega outras linhas.",
+  "Ler só o número e não abrir nenhuma linha da amostra."
+ ],
+ "desafio": {
+  "pergunta": "O SELECT dá 340, como esperado, mas a amostra mostra consultas de abril. O que você faz?",
+  "resposta": "Não roda o UPDATE. Corrige o filtro, conta de novo e confere a amostra até ela bater com março."
+ }
+}

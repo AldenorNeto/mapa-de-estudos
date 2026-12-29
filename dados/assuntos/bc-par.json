@@ -1,0 +1,28 @@
+{
+ "id": "bc-par",
+ "nome": "Segunda pessoa na correção",
+ "pai": "b-corrige",
+ "ordem": 9,
+ "lugar": "Fica dentro de Correção de dados em produção porque é a conferência independente de um comando que altera produção.",
+ "patente": 7,
+ "motivo": "Quem escreveu o script lê o que quis dizer e não o que escreveu.",
+ "frase": "Antes de rodar, outra pessoa lê a condição, a contagem e o plano de volta.",
+ "explicacao": [
+  "Quem escreveu o filtro costuma ler o que pretendia. Outra pessoa lê o que está escrito e pergunta por que cada condição existe.",
+  "A revisão cobre três coisas: a condição, o número esperado e o script de volta. Quem revisa anota a data e o nome no registro, e só então a correção roda."
+ ],
+ "exemplo": "O filtro do convênio tinha só o mês 3. Um colega lendo viu que faltava o ano, e o filtro pegaria março de outros anos também. A correção foi adiada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pedir revisão só para ler o script, sem conferir a contagem.",
+  "Aceitar a revisão sem a pessoa ver o número de linhas."
+ ],
+ "desafio": {
+  "pergunta": "O revisor aprova a condição, mas a contagem dá 500 e não 412. O que ele faz?",
+  "resposta": "Não aprova. Pede para rever a condição e contar de novo, porque a diferença de 88 linhas ainda não foi explicada."
+ }
+}

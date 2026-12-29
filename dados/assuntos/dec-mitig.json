@@ -8,16 +8,63 @@
  "motivo": "Sem mitigação, o dano cresce enquanto a equipe procura a causa. Por isso é a ação mais urgente.",
  "padrao": true,
  "frase": "Mitigação é parar o estrago primeiro, antes de achar a causa do problema.",
+ "problema": "Um agente de atendimento passa a informar prazos de entrega que não existem. Cada conversa nova recebe a informação errada, e a equipe ainda não sabe se a falha está na regra ou no modelo.",
  "explicacao": [
-  "Quando um sistema causa dano, cada minuto conta. Achar a causa pode levar horas, e o dano continua enquanto isso. A mitigação corta o dano agora, mesmo sem saber o motivo.",
-  "A boa mitigação é simples e reversível. Desligar uma função, pausar um agente ou voltar para uma versão anterior são exemplos. Ela não precisa ser a correção definitiva, só precisa parar a piora.",
-  "Depois que o dano parou, aí sim o time investiga. Quem mitiga bem ganha tempo para pensar e não corre o risco de apagar pistas com uma correção apressada."
+  "Quando um sistema causa dano, cada minuto conta. Achar a causa pode levar horas, e o dano continua enquanto isso. Mitigar é cortar o dano agora, mesmo sem saber o motivo.",
+  "No exemplo, a pausa veio antes do diagnóstico. Ela não corrige nada, só impede que mais clientes recebam prazos falsos. Por isso a mitigação precisa ser simples e reversível. As duas formas mais comuns são voltar a última mudança e desligar só a parte com defeito. Ela não precisa ser a correção definitiva, só precisa parar a piora.",
+  "Depois que o dano parou, o time investiga. Quem mitiga bem ganha tempo para pensar e não corre o risco de apagar pistas com uma correção apressada. Os registros preservados mostram o que o agente fez antes da pausa, e a análise parte deles."
  ],
- "exemplo": "Um agente de atendimento começa a dar prazos errados. O time o pausa em dois minutos, sem saber por que ele errou. A investigação começa depois, com o agente parado e os registros preservados.",
+ "exemplo": {
+  "cena": "Numa manhã, o time percebe que o agente de atendimento dá prazos errados a clientes. Ninguém sabe ainda a causa, e cada conversa nova recebe um prazo falso.",
+  "passos": [
+   "Alguém confirma o erro em duas conversas e avisa o responsável pelo agente.",
+   "O responsável pausa o agente em dois minutos, sem saber por que ele errou.",
+   "Os registros das conversas ficam preservados para a investigação depois.",
+   "Com o agente parado, o time procura a causa com calma e corrige a regra."
+  ]
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como agir enquanto o dano continua",
+   "passos": [
+    [
+     "dado",
+     "Dano em curso",
+     "cada conversa recebe o erro"
+    ],
+    [
+     "decisao",
+     "A causa já é conhecida?",
+     "se não, para primeiro"
+    ],
+    [
+     "passo",
+     "Mitigação",
+     "pausa o agente"
+    ],
+    [
+     "passo",
+     "Investigação",
+     "com o dano parado"
+    ],
+    [
+     "fim",
+     "Correção",
+     "a regra é corrigida e o agente volta"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "dec-reverte": "Desfaz a última entrega quando o problema começou depois dela e voltar ainda é possível.",
+  "dec-degrad": "Corta só a parte com defeito, para que o resto do serviço continue funcionando."
+ },
  "erros": [
   "Corrigir o código às pressas antes de parar o dano, e errar a correção no meio da pressa.",
   "Achar que pausar é falhar, quando é justamente a ação que mantém o problema pequeno."
  ],
+ "comecar": "Antes de qualquer incidente, anote qual é a ação de parada do sistema e quem pode acioná-la.",
  "desafio": {
   "pergunta": "O agente de atendimento está dando prazos errados, e o time ainda não sabe se o erro vem da regra ou do modelo. Qual é o primeiro passo?",
   "resposta": "Pausar o agente e preservar os registros. Isso para o dano sem depender da causa, e os registros permitem investigar depois."

@@ -1,0 +1,25 @@
+{
+ "id": "pd-resposta",
+ "nome": "Resposta curta a quem perguntou",
+ "pai": "pd",
+ "ordem": 13,
+ "lugar": "Fica dentro de Responder perguntas com dados porque é o fim do caminho: dizer o que se achou.",
+ "patente": 7,
+ "motivo": "Uma tabela enviada sem conclusão devolve o trabalho a quem perguntou.",
+ "frase": "Resposta curta é a primeira frase com a conclusão, seguida do número, do grau de certeza e do que ficou de fora.",
+ "explicacao": [
+  "Quem perguntou quer saber o que fazer com o número, não ver a tabela inteira. A primeira frase responde à pergunta original, com as mesmas palavras que a pessoa usou.",
+  "Depois vem o número, com unidade e período, e uma frase sobre a certeza: se a faixa cruza o corte, se a conferência bateu, se faltam dados. O que não foi visto entra numa frase só.",
+  "O resto fica em anexo. Quem quiser conferir a conta encontra a definição e a consulta guardadas, e a resposta curta não precisa repeti-las."
+ ],
+ "exemplo": "A gerente perguntou se a campanha de janeiro trouxe clientes novos. A resposta: sim, cerca de 340 clientes, sem contar quem comprou pela loja física. Números inventados.",
+ "erros": [
+  "Começar pela tabela e deixar a conclusão para o fim.",
+  "Escrever tanta ressalva que a pessoa não sabe se o número serve."
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "p-esper",
+ "nome": "Erro esperado e defeito",
+ "pai": "p-erro",
+ "ordem": 4,
+ "lugar": "Fica dentro de Tratamento de erros porque separa o que o usuário resolve do que o programador precisa consertar.",
+ "patente": 7,
+ "motivo": "Tratar tudo igual mostra texto técnico ao usuário e esconde defeito do time.",
+ "frase": "Erro esperado é uma situação prevista, como um valor em branco. Defeito é um erro do próprio código, que não deveria acontecer.",
+ "explicacao": [
+  "O erro esperado tem resposta combinada: recusar a linha e dizer qual. Ele pede mensagem clara para quem usa, e não alarme para o time.",
+  "O defeito é diferente: a operação para, o rastro vai para quem mantém o código e o usuário vê uma mensagem simples, sem texto técnico.",
+  "Tratar tudo igual tem dois prejuízos. Ou quem preencheu um campo errado vê texto técnico, ou o defeito some no meio de avisos comuns."
+ ],
+ "exemplo": "Uma importação lê 200 linhas. A linha 14 tem preço em branco: é erro esperado, a linha é recusada e a tela diz 'linha 14: preço em branco'. Se a função quebra com índice fora do limite, é defeito: a importação para e o time recebe o rastro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Mostrar o rastro técnico para quem só preencheu um campo errado.",
+  "Tratar defeito como validação e recusar a linha sem avisar o time.",
+  "Engolir o defeito como se fosse um aviso comum e não investigar."
+ ],
+ "desafio": {
+  "pergunta": "Uma linha de importação quebra com erro de índice. Recusar só a linha basta?",
+  "resposta": "Não: índice fora do limite é defeito. A importação para, o rastro vai para o time e o usuário vê uma mensagem simples."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "dec-esper",
+ "nome": "Valor esperado",
+ "pai": "dec-inc",
+ "ordem": 8,
+ "lugar": "Fica dentro de Decisão sob incerteza porque pesa cada resultado pela chance dele.",
+ "patente": 6,
+ "motivo": "Ajuda a comparar apostas, e engana quando uma perda não dá para aguentar.",
+ "frase": "Valor esperado é a média dos resultados de uma escolha, cada um pesado pela chance de acontecer.",
+ "explicacao": [
+  "Uma proposta paga 2.000 reais com chance de 9 em 10. Com chance de 1 em 10, faz perder 10.000 reais. Para o valor esperado, multiplica-se cada resultado pela sua chance e soma-se tudo.",
+  "A conta dá 1.800 menos 1.000, ou 800 reais de ganho médio. Pela média, a proposta parece boa. Números inventados para o exemplo.",
+  "A média engana quando a perda não se aguenta. Se os 10.000 reais forem todo o caixa, a perda acaba com a empresa, e a média de muitas tentativas não ajuda. Nesse caso, o valor esperado precisa vir junto com o pior caso."
+ ],
+ "exemplo": "Uma proposta paga 2.000 reais com chance de 9 em 10, e faz perder 10.000 com chance de 1 em 10. O valor esperado é 800 reais, mas 10.000 são todo o caixa.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que um valor esperado positivo basta para aceitar qualquer aposta.",
+  "Ignorar a perda máxima quando ela é maior do que se aguenta perder."
+ ]
+}

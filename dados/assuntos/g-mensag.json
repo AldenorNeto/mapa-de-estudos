@@ -1,0 +1,24 @@
+{
+ "id": "g-mensag",
+ "nome": "Ler a mensagem de erro inteira",
+ "pai": "g-depura",
+ "ordem": 10,
+ "lugar": "Fica dentro de Depuração por hipóteses porque é o primeiro dado que a falha entrega.",
+ "patente": 8,
+ "motivo": "Pular para um palpite ignora o nome do arquivo e o valor que a mensagem já mostrou.",
+ "frase": "Ler a mensagem de erro inteira é olhar o tipo do erro, o texto dele e a primeira causa que ele aponta, copiados como aparecem.",
+ "explicacao": [
+  "A mensagem de erro diz o tipo da falha, traz um texto e, muitas vezes, o arquivo e a linha onde ela estourou. Copie tudo antes de qualquer palpite. Uma palavra trocada muda a busca e a leitura de quem vai ajudar.",
+  "Quem pula para um palpite ignora o nome do arquivo e o valor que a mensagem já mostrou. Leia até o fim e separe o que é dado do que é hipótese."
+ ],
+ "exemplo": "A mensagem diz: valor nulo no campo telefone, na linha 42 de pedidos.py. Quem lê a linha inteira vai ao campo telefone, e não ao cálculo do total.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar o texto da mensagem por uma frase de memória.",
+  "Ler só a primeira linha e não abrir o arquivo que ela cita."
+ ]
+}

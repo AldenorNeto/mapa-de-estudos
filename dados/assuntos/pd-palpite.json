@@ -1,0 +1,28 @@
+{
+ "id": "pd-palpite",
+ "nome": "Palpite antes de consultar",
+ "pai": "pd-perg",
+ "ordem": 1,
+ "lugar": "Fica dentro de Da pergunta à decisão porque obriga a dizer o que se espera antes de ver o número.",
+ "patente": 6,
+ "motivo": "Sem um palpite escrito, qualquer resultado parece razoável.",
+ "frase": "Palpite antes de consultar é anotar a faixa de número que se espera antes de ver o resultado.",
+ "explicacao": [
+  "Quem conhece a operação costuma ter uma expectativa. Escreva a faixa esperada antes de consultar, por exemplo entre 250 e 350. Sem essa faixa escrita, qualquer número parece aceitável.",
+  "Quando o resultado sai fora da faixa, não é erro automático. É pista: a régua pode ter mudado, um dado pode ter faltado ou a expectativa estava errada. Investigue antes de contar a história."
+ ],
+ "exemplo": "Um supermercado espera vender cerca de 300 cafés numa segunda-feira e anota a faixa de 250 a 350 antes da consulta. Sai 90. Antes de aceitar, a equipe procura se uma máquina ficou parada.",
+ "erros": [
+  "Escrever o palpite depois de ver o número, o que o transforma em desculpa.",
+  "Aceitar qualquer resultado porque ele parece plausível, sem comparar com a faixa."
+ ],
+ "desafio": {
+  "pergunta": "Você anotou entre 250 e 350, e saiu 90. Qual é o primeiro passo?",
+  "resposta": "Procurar a causa antes de corrigir o número: máquina parada, dia sem registro ou erro na consulta. Só depois decidir se a expectativa estava errada."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

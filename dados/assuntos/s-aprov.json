@@ -1,0 +1,28 @@
+{
+ "id": "s-aprov",
+ "nome": "Aprovação humana por ação",
+ "pai": "s-limite",
+ "ordem": 9,
+ "lugar": "Fica dentro de Limites do agente porque é o limite que passa pela pessoa antes do efeito.",
+ "patente": 7,
+ "motivo": "Pedir aprovação de tudo cansa a pessoa, e sem nenhuma aprovação o irreversível passa.",
+ "frase": "Aprovação humana por ação faz uma pessoa confirmar cada ação marcada antes de ela acontecer.",
+ "explicacao": [
+  "Algumas ações do agente não podem ser desfeitas: apagar um arquivo, enviar uma mensagem, publicar uma página. Para elas, o agente para e mostra à pessoa o que vai fazer. Só depois da aprovação a ação segue.",
+  "A tela de aprovação precisa mostrar o efeito concreto, com o alvo e o resultado esperado, e não só o nome da ação. Aprovar tudo cansa a pessoa, que passa a clicar sem ler. Por isso, só pedem aprovação as ações irreversíveis ou fora da tarefa."
+ ],
+ "exemplo": "Um agente de limpeza quer apagar 40 arquivos de uma pasta. A tela lista os arquivos e pergunta: apagar estes arquivos? Sem a confirmação, nada é apagado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pedir aprovação para tudo, e a pessoa passa a aprovar sem olhar.",
+  "Mostrar só o nome da ação, sem o alvo nem o efeito."
+ ],
+ "desafio": {
+  "pergunta": "O agente quer renomear um arquivo numa pasta de rascunhos. Precisa de aprovação?",
+  "resposta": "Depende de quanto custa desfazer. Renomear é fácil de voltar atrás e fica dentro da tarefa, então pode ser liberado e registrado. Se o arquivo for de outra pessoa, peça aprovação."
+ }
+}

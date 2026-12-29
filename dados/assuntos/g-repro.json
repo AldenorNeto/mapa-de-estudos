@@ -12,7 +12,15 @@
   "A falha intermitente depende de algo que você ainda não controla: ordem, horário, duas ações ao mesmo tempo, dado antigo em cache. Registre essas condições e force uma por vez.",
   "Se não dá para forçar, conte a frequência. Se falha 1 vez em 10, dez execuções limpas provam pouco: com execuções independentes, isso ainda acontece 35% das vezes."
  ],
- "exemplo": "O relatório falha às vezes. Com 2 pedidos, um deles sem data, falha sempre. Os outros 5.000 pedidos ficam de fora do teste.",
+ "exemplo": {
+  "cena": "O relatório tem 5.002 pedidos e a falha aparece às vezes. A equipe não sabe qual pedido causa o erro, nem se ele depende de data ou de ordem.",
+  "passos": [
+   "Anotam o que se esperava, o que aconteceu, a versão do sistema e a entrada.",
+   "Tiram registros, telas e serviços, um de cada vez. A falha continua, então eles não importavam.",
+   "Sobram 2 pedidos. Um deles não tem data, e com esses dois a falha acontece sempre.",
+   "Os outros 5.000 pedidos saem do teste. O caso de 2 pedidos passa a ser o teste."
+  ]
+ },
  "padrao": true,
  "origem": {
   "tipo": "criado",
@@ -48,5 +56,11 @@
    ],
    "nota": "Falha 1 em 10, execuções independentes: 0,9 elevado a 10, a 20 e a 30 dá cerca de 0,35, 0,12 e 0,04."
   }
- ]
+ ],
+ "problema": "O relatório de vendas erra o total de vez em quando. Ninguém consegue repetir o erro na frente da equipe. Cada conserto proposto é testado na esperança de que funcione, sem prova de que a falha foi embora.",
+ "comecar": "Anote, numa linha, o que se esperava, o que aconteceu, a versão e a entrada. Depois ache a menor entrada que provoca a falha quando você quiser.",
+ "partes": {
+  "g-minimo": "corta as peças em volta até sobrar só o que faz a falha acontecer",
+  "g-ambdif": "compara dois ambientes em que o mesmo código se comporta de modos diferentes"
+ }
 }

@@ -1,0 +1,28 @@
+{
+ "id": "g-rvpart",
+ "nome": "Dividir a mudança em partes",
+ "pai": "g-rvtam",
+ "ordem": 1,
+ "lugar": "Fica dentro de Tamanho da mudança porque é como deixar cada revisão pequena.",
+ "patente": 6,
+ "motivo": "Com a renomeação junto, a troca de regra some entre dezenas de nomes alterados.",
+ "frase": "Dividir a mudança em partes é separar o que só move código do que muda o comportamento, e entregar cada parte de uma vez.",
+ "explicacao": [
+  "Um commit com renomeação e mudança de regra mistura duas perguntas. A renomeação se confere por busca e compilação. A regra precisa de teste e de conta. Quem lê tudo junto não sabe qual parte olhar.",
+  "Separe por assunto, não por número de linhas. Primeiro a parte que só move ou renomeia, sem mudar o que o sistema faz. Depois a que muda o comportamento, com o teste dela. Cada parte precisa funcionar sozinha."
+ ],
+ "exemplo": "A IA renomeia a classe Cliente e muda a regra de juros no mesmo commit. Em dois commits, o primeiro só renomeia e o segundo muda a regra, com o teste.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Cortar por número de linhas e deixar uma parte que quebra o sistema sozinha.",
+  "Juntar a renomeação com a regra e dizer que é só arrumação."
+ ],
+ "desafio": {
+  "pergunta": "A renomeação já está feita, mas a regra ainda não tem teste. O teste entra na primeira parte ou fica com a regra?",
+  "resposta": "Fica com a regra, porque o teste mede comportamento. A renomeação segue sozinha, e nada do que o sistema faz muda."
+ }
+}

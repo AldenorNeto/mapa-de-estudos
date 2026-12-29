@@ -1,0 +1,24 @@
+{
+ "id": "g-minimo",
+ "nome": "Exemplo mínimo que falha",
+ "pai": "g-repro",
+ "ordem": 1,
+ "lugar": "Fica dentro de Reproduzir a falha porque é a reprodução reduzida ao que é necessário.",
+ "patente": 7,
+ "motivo": "Cada peça retirada sem a falha sumir elimina um suspeito.",
+ "frase": "Exemplo mínimo que falha é a menor entrada e o menor conjunto de passos que ainda fazem o defeito acontecer.",
+ "explicacao": [
+  "Comece com o caso completo. Corte metade das peças, como registros, telas ou dados, e rode de novo. Se a falha continua, a metade cortada não importava. Se sumiu, desfaça o corte e tire só uma parte dela.",
+  "Repita até não sobrar nada para tirar. O que restou é o exemplo mínimo. Ele vira o teste que falha antes da correção e passa depois."
+ ],
+ "exemplo": "Uma loja cobra frete errado. O pedido completo tem 40 produtos, 3 cidades e 2 cupons. Cortando sem parar, sobra um produto com peso zero, e a falha continua.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Cortar tudo de uma vez e não saber qual peça importava.",
+  "Parar com cinco peças ainda na mesa e chamar isso de mínimo."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "g-rvtest",
+ "nome": "Ler os testes que a IA escreveu",
+ "pai": "g-rvia",
+ "ordem": 7,
+ "lugar": "Fica dentro de Revisão de código gerado por IA porque é conferir se o teste verifica o pedido ou só o que o código faz.",
+ "patente": 8,
+ "motivo": "Teste que repete o erro do código dá verde e tranquiliza à toa.",
+ "frase": "Ler os testes que a IA escreveu é conferir o valor esperado contra o pedido, e não contra o código que o teste acompanha.",
+ "explicacao": [
+  "O mesmo gerador escreve o código e o teste, então os dois podem seguir o mesmo erro. Um teste verde só prova que o código faz o que o teste espera, e não diz se é isso que o pedido quer.",
+  "Leia cada valor esperado e refaça a conta a partir do pedido. Depois veja se o teste cobre um caso de borda, como o cupom maior que a compra. Se o valor esperado veio do próprio código, o teste não serve."
+ ],
+ "exemplo": "A IA escreve um teste de cupom que espera total de R$ -20,00 para compra de R$ 30,00 com cupom de R$ 50,00. O teste passa, porque repete o erro do código. O pedido diz que o total não fica abaixo de zero.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aceitar o teste verde sem saber de onde veio o valor esperado.",
+  "Achar que o teste basta só porque roda sem falhar."
+ ],
+ "desafio": {
+  "pergunta": "O teste agora espera R$ 0,00 para compra de R$ 30,00 com cupom de R$ 50,00, e passa. Basta para aprovar?",
+  "resposta": "Basta para este caso. Mas confira se há outro teste com cupom menor que a compra, porque a conta precisa dar certo dos dois lados."
+ }
+}

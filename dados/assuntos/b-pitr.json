@@ -1,0 +1,28 @@
+{
+ "id": "b-pitr",
+ "nome": "Voltar a um instante",
+ "pai": "b-backup",
+ "ordem": 2,
+ "lugar": "Fica dentro de Backup e restauração porque é restaurar o banco como estava logo antes do erro.",
+ "patente": 7,
+ "motivo": "A cópia da noite perde o dia inteiro de trabalho.",
+ "frase": "Voltar a um instante é restaurar o banco como estava logo antes de um erro, usando a cópia base e o registro de mudanças.",
+ "explicacao": [
+  "A cópia base é física e de um momento antes. O registro de mudanças guarda cada alteração depois dela, e a restauração reaplica essas alterações até o instante escolhido.",
+  "Para funcionar, o registro precisa ser arquivado sem parar. Se o arquivamento falha e o disco do servidor se perde, só dá para voltar até o último arquivo que chegou."
+ ],
+ "exemplo": "Às 14h20 um comando apaga a tabela de matrículas. A cópia das 2h, somada ao registro até 14h19, devolve quase todo o dia.",
+ "erros": [
+  "Achar que a cópia da noite basta quando o erro acontece à tarde.",
+  "Confiar que o registro está sendo arquivado sem conferir."
+ ],
+ "desafio": {
+  "pergunta": "O comando apagou a tabela às 14h20, mas o disco do servidor se perdeu e o registro só foi arquivado até 14h05. Até que horário dá para voltar?",
+  "resposta": "Até 14h05, que é o último ponto guardado. O que aconteceu entre 14h05 e 14h20 não ficou registrado e se perde."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

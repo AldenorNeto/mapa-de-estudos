@@ -1,0 +1,28 @@
+{
+ "id": "g-rvwhere",
+ "nome": "Condição que pega linhas demais",
+ "pai": "g-rvsql",
+ "ordem": 1,
+ "lugar": "Fica dentro de Revisar SQL que altera dados porque é o erro mais caro num comando que altera dados.",
+ "patente": 7,
+ "motivo": "Um filtro largo demais, que não liga a linha ao pedido, altera registros que ninguém quis mudar.",
+ "frase": "Condição que pega linhas demais é um filtro de WHERE que seleciona mais registros do que o pedido, e o comando altera todos eles.",
+ "explicacao": [
+  "Um comando de alteração só toca as linhas que a condição deixa passar. Se a condição é larga, ou se falta um filtro, o comando segue e muda linhas que ninguém pediu, sem erro na tela.",
+  "Antes de aprovar, conte quantas linhas a condição pega, com um SELECT do mesmo filtro, e compare com o número que o negócio espera. Uma diferença já é motivo para parar."
+ ],
+ "exemplo": "A academia quer cancelar as mensalidades de dezembro dos 40 alunos com plano congelado. O UPDATE da IA usa um filtro que não liga ao aluno, e pega 600 mensalidades em aberto.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Olhar só se há WHERE, sem ver o que a condição deixa passar.",
+  "Contar as linhas com o mesmo filtro errado e achar que o número bate."
+ ],
+ "desafio": {
+  "pergunta": "A condição foi corrigida e um SELECT mostra 40 linhas, todas de alunos congelados. Basta para aprovar?",
+  "resposta": "Não basta. Compare os números com a lista de alunos, porque 40 linhas podem ser outras pessoas. Só o conjunto que bate com a lista autoriza a mudança."
+ }
+}

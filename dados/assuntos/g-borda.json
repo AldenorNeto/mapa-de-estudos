@@ -8,11 +8,20 @@
  "motivo": "A IA escreve bem o caso comum, e o defeito costuma morar no vazio, no limite, no repetido e no simultâneo que ninguém pediu.",
  "frase": "Casos de borda são as entradas e situações nos extremos da regra, onde o programa costuma fazer o que ninguém combinou.",
  "explicacao": [
-  "Percorra cinco perguntas. E se vier vazio? E no limite exato, um a menos e um a mais? E repetido, como o mesmo clique duas vezes? E fora de ordem, como o cancelamento antes da confirmação? E simultâneo, duas pessoas pelo mesmo item?",
-  "Para cada uma, escreva o resultado esperado. Quem decide é o negócio, não o programador nem a IA: recusar, ignorar e avisar são respostas diferentes.",
+  "A história mostrou um defeito que o caminho feliz não acha. Para achar esse tipo de falha, percorra cinco perguntas. E se vier vazio? E no limite exato, um a menos e um a mais? E repetido, como o mesmo clique duas vezes? E fora de ordem, como o cancelamento antes da confirmação? E simultâneo, duas pessoas pelo mesmo item?",
+  "Para cada pergunta, escreva o resultado esperado. Quem decide é o negócio, não o programador nem a IA: recusar, ignorar e avisar são respostas diferentes. Cada resposta vira um teste.",
   "O simultâneo raramente aparece num teste manual, porque os pedidos chegam um depois do outro. Proteja no ponto onde o dado é gravado, por exemplo com uma condição na atualização, e não só conferindo antes."
  ],
- "exemplo": "Venda de ingressos com 1 lugar. Duas pessoas veem o lugar livre e compram juntas. Conferir antes não basta: a gravação só vende se o lugar ainda estiver livre.",
+ "exemplo": {
+  "cena": "Venda de ingressos para um show. Os números e os nomes são inventados.",
+  "passos": [
+   "Caminho comum: uma pessoa escolhe o lugar, paga e recebe o ingresso. O teste feliz passa.",
+   "Zero: depois do último ingresso, o botão Comprar deve mostrar Esgotado, e não deixar pagar.",
+   "Repetido: a mesma pessoa toca duas vezes em Comprar. Deve sair uma compra só, não duas.",
+   "Simultâneo: duas pessoas leem 1 lugar livre ao mesmo tempo. Conferir antes não basta.",
+   "Fim: a gravação só vende se o lugar ainda estiver livre. A segunda compra recebe o aviso de lugar esgotado."
+  ]
+ },
  "padrao": true,
  "origem": {
   "tipo": "criado",
@@ -20,10 +29,47 @@
  },
  "erros": [
   "Testar só o caminho em que tudo dá certo.",
-  "Deixar o gerador escolher o que fazer com o vazio."
+  "Deixar o gerador escolher o que fazer com o vazio.",
+  "Achar que o simultâneo só acontece com muitos usuários, quando duas compras já bastam."
  ],
  "desafio": {
   "pergunta": "A mesma pessoa toca duas vezes em Comprar e sobram 5 lugares. Que borda é essa e o que você pede?",
   "resposta": "Repetido. Peça que o mesmo pedido, identificado por um código, gere uma compra só. A sobra de lugares não protege contra cobrar duas vezes."
- }
+ },
+ "problema": "Uma loja de ingressos vendeu o último lugar duas vezes. O teste do caminho feliz tinha passado: uma pessoa, um lugar, uma compra. O defeito só apareceu quando duas pessoas compraram juntas, ou quando alguém tocou duas vezes em Comprar.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Duas compras pelo mesmo lugar",
+   "passos": [
+    [
+     "dado",
+     "Lugar livre",
+     "1 lugar sobrando"
+    ],
+    [
+     "passo",
+     "Pessoa A compra",
+     "confere e grava na mesma ação"
+    ],
+    [
+     "decisao",
+     "Ainda livre?",
+     "a pergunta é feita na gravação"
+    ],
+    [
+     "fim",
+     "Compra feita",
+     "o lugar fica vendido"
+    ]
+   ],
+   "volta": "Se o lugar já foi vendido, a pessoa B recebe o aviso de esgotado."
+  }
+ ],
+ "partes": {
+  "g-vazio": "trata o que chega sem valor, com texto vazio, zero ou nulo, que o código feito para o caso cheio não prevê",
+  "g-limval": "fixa o valor na fronteira exata da regra e nos dois vizinhos, onde maior e maior ou igual decidem",
+  "g-concor": "cuida de dois pedidos que gravam por cima um do outro, como duas compras do mesmo lugar"
+ },
+ "comecar": "Para a próxima tela de compra, liste as cinco perguntas e escreva ao lado de cada uma o que deve acontecer. Mostre a lista a quem decide antes de construir."
 }

@@ -1,0 +1,28 @@
+{
+ "id": "pd-unidc",
+ "nome": "O que conta como um",
+ "pai": "pd-metr",
+ "ordem": 2,
+ "lugar": "Fica dentro de Definição da métrica porque é a escolha da unidade antes de contar.",
+ "patente": 7,
+ "motivo": "Contar pedidos, clientes ou itens dá números diferentes para a mesma frase.",
+ "frase": "O que conta como um é a escolha da unidade antes de contar: pessoa, pedido ou item, e o que faz cada um entrar na conta.",
+ "explicacao": [
+  "Uma mesma pergunta pode ser respondida contando pessoas, pedidos ou itens. Um cliente que comprou três vezes conta uma vez como pessoa e três vezes como pedido. Escolha a unidade e escreva.",
+  "Diga a unidade no próprio resultado, ao lado do número. Assim, quem lê não compara pedidos com clientes sem perceber."
+ ],
+ "exemplo": "Uma loja pergunta quantas vendas teve na semana. Ana comprou três vezes e Bruno uma vez. São 2 clientes, 4 pedidos ou 6 itens, conforme o que se conta. A equipe escolhe pedidos e escreve isso no resultado. Números inventados.",
+ "erros": [
+  "Contar linhas da tabela como se cada linha fosse um cliente.",
+  "Mostrar o número sem a unidade ao lado."
+ ],
+ "desafio": {
+  "pergunta": "O relatório mostra 4.210 e não diz se é pedido ou pessoa. O que falta?",
+  "resposta": "A unidade. Sem ela, o número não serve para decidir, mesmo que a conta esteja certa. Confirme a unidade com quem pediu e escreva ao lado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

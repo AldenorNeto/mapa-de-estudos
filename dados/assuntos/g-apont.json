@@ -1,0 +1,28 @@
+{
+ "id": "g-apont",
+ "nome": "Apontar arquivos e padrão a seguir",
+ "pai": "g-spec",
+ "ordem": 8,
+ "lugar": "Fica dentro de Especificação para o agente porque dá ao agente o ponto de partida certo.",
+ "patente": 7,
+ "motivo": "Sem referência ele inventa um jeito novo do que o projeto já tem.",
+ "frase": "Apontar arquivos e padrão a seguir é dizer ao agente qual arquivo do projeto ele deve imitar.",
+ "explicacao": [
+  "Sem um ponto de partida, o agente cria um jeito novo de fazer algo que o projeto já faz. O resultado funciona, mas diverge: outro botão, outro nome de arquivo, outra forma de tratar erro.",
+  "Cite um arquivo parecido que já está no repositório, com o caminho e a parte que deve ser copiada. Diga também o que não copiar, como um trecho que existe só numa versão antiga."
+ ],
+ "exemplo": "Pedido: criar a tela de histórico de compras. O agente recebe o caminho da tela de pedidos, que já lista itens com filtro por data. Ele reaproveita a mesma estrutura, e a tela nova trata lista vazia do mesmo jeito.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pedir uma tela nova sem citar nenhuma existente, para o agente escolher o estilo sozinho.",
+  "Citar um arquivo antigo, que já foi trocado no projeto, e fazer o agente copiar o jeito errado."
+ ],
+ "desafio": {
+  "pergunta": "O projeto tem duas listas parecidas, uma antiga e uma nova. Qual você aponta ao agente?",
+  "resposta": "A nova, que o projeto usa hoje. Confira se a antiga ainda é importada em algum lugar e diga no pedido qual das duas não copiar."
+ }
+}

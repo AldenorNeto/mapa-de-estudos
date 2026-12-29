@@ -1,0 +1,28 @@
+{
+ "id": "dec-acoes",
+ "nome": "Ações com dono e prazo",
+ "pai": "dec-post",
+ "ordem": 3,
+ "lugar": "Fica dentro de Postmortem sem culpa porque é o que faz o postmortem mudar alguma coisa.",
+ "patente": 7,
+ "motivo": "Lista de boas intenções sem dono garante a repetição.",
+ "frase": "Ações com dono e prazo são as mudanças que saem do postmortem, cada uma com um responsável e uma data.",
+ "explicacao": [
+  "Uma análise só serve se algo muda. Cada ação precisa de três coisas: o que muda, quem é o dono e até quando. Sem dono, ninguém a faz. Sem prazo, ela fica para depois do próximo erro.",
+  "Também vale dizer como verificar que a ação funcionou. Um limite novo, por exemplo, se confere com um teste que tenta passar do limite. Poucas ações bem feitas valem mais que uma lista longa que ninguém acompanha."
+ ],
+ "exemplo": "Depois do caso dos descontos, a ação é bloquear desconto fora da lista, com dono na equipe de atendimento e prazo de duas semanas. A verificação é um teste que tenta criar um desconto novo e espera ser barrado.",
+ "erros": [
+  "Escrever ações vagas, como melhorar a revisão, que ninguém sabe quando terminaram.",
+  "Criar uma lista longa de ações sem dono, que vira enfeite do documento."
+ ],
+ "desafio": {
+  "pergunta": "O postmortem tem sete ações e nenhuma tem dono. O que você faz antes de fechar a reunião?",
+  "resposta": "Corta a lista para as poucas que importam e pede um dono para cada uma antes de sair. O que ninguém aceita fica de fora, para não virar enfeite."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "padrao": true
+}

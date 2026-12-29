@@ -10,9 +10,16 @@
  "explicacao": [
   "Um modelo pode responder diferente ao mesmo pedido. Se dá para escrever a regra e o resultado tem de ser sempre igual, use código. A IA pode ajudar a escrevê-lo. Teste, e depois ele roda sem ela.",
   "Desconfie também quando o erro custa caro e passa despercebido, quando conferir dá mais trabalho que fazer, ou quando o dado não pode ir aonde o modelo roda. Às vezes a saída é melhorar o formulário ou tirar a etapa.",
-  "Ela compensa quando a entrada é livre e variada, como um recado escrito de qualquer jeito, e conferir a saída é barato."
+  "A IA compensa quando a entrada é livre e variada, como um recado escrito de qualquer jeito, e conferir a saída é barato."
  ],
- "exemplo": "Um mercado quer que a IA dê o desconto de cada iogurte perto de vencer. A regra cabe em duas linhas: faltando 2 dias, 30%; faltando 1, 50%. Vira código, testado nos dois casos.",
+ "exemplo": {
+  "cena": "Um mercado quer que a IA dê o desconto de cada iogurte perto de vencer. A regra cabe em duas linhas: faltando 2 dias, 30%; faltando 1, 50%.",
+  "passos": [
+   "A equipe pensa em pôr o modelo para calcular o desconto.",
+   "Percebe que a regra é fixa e tem só duas condições.",
+   "Escreve o código, testa os dois casos e deixa o modelo de fora."
+  ]
+ },
  "erros": [
   "Chamar um modelo a cada vez para aplicar uma conta ou regra que não muda.",
   "Automatizar uma etapa que ninguém precisava fazer."
@@ -112,5 +119,12 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Uma equipe põe um modelo para decidir tudo, inclusive contas fixas. Depois, o mesmo pedido sai com respostas diferentes, cada uso custa e ninguém percebe o erro a tempo.",
+ "partes": {
+  "dec-regrafix": "Mostra quando uma regra escrita em código resolve sem modelo.",
+  "dec-semconf": "Mostra quando o erro passa sem ninguém ver e o modelo não deve responder sozinho."
+ },
+ "comecar": "Liste as tarefas que a equipe quer automatizar e pergunte, para cada uma, se a regra pode ser escrita antes de rodar.",
+ "duvidas": []
 }

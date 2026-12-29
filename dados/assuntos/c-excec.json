@@ -1,0 +1,28 @@
+{
+ "id": "c-excec",
+ "nome": "Regra que só está na cabeça",
+ "pai": "c-negocio",
+ "ordem": 4,
+ "lugar": "Fica dentro de Aprender o negócio porque são as exceções que ninguém escreveu.",
+ "patente": 7,
+ "motivo": "O sistema trata o caso comum e a operação segue resolvendo o resto à mão.",
+ "frase": "Regra que só está na cabeça é a exceção que quem trabalha conhece, mas que não está escrita em lugar nenhum.",
+ "explicacao": [
+  "Toda operação tem regras que ninguém escreveu. Elas aparecem no caso raro, como um cliente antigo que não paga adiantado. Quem não as conhece programa o caso comum e deixa o resto para depois.",
+  "Quando achar uma regra assim, pergunte se ela vale sempre ou só em certo caso. Anote a condição, quem decide e um exemplo real."
+ ],
+ "exemplo": "Na padaria, 'freguês antigo não paga' valia só para quem tinha conta em dia. A regra estava na cabeça da dona, e o sistema cobrava todo mundo. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Codificar a regra que você imaginou, sem perguntar a quem decide.",
+  "Deixar a exceção fora do sistema e resolver à mão, sem registro."
+ ],
+ "desafio": {
+  "pergunta": "O freguês antigo não paga adiantado, mas só se a conta estiver em dia. O que você pergunta antes de codificar?",
+  "resposta": "Quanto tempo conta como antiga, e o que acontece quando a conta atrasa, e quem decide cada caso."
+ }
+}

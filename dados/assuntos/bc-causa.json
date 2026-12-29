@@ -1,0 +1,28 @@
+{
+ "id": "bc-causa",
+ "nome": "Estancar a origem antes de corrigir",
+ "pai": "b-corrige",
+ "ordem": 1,
+ "lugar": "Fica dentro de Correção de dados em produção porque é o passo que impede o dado errado de voltar.",
+ "patente": 8,
+ "motivo": "Corrigir as linhas com a falha ainda ativa faz o erro reaparecer no dia seguinte.",
+ "frase": "Antes de corrigir os dados, pare o programa ou o processo que os está gravando errado.",
+ "explicacao": [
+  "Se uma tela, um job ou uma integração grava o valor errado, cada correção dura até o próximo registro. Por isso o primeiro passo é achar quem grava e pausar ou corrigir essa fonte.",
+  "Pausar pode ser suspender o job, desativar o gatilho ou bloquear a rota. Anote o horário e o motivo antes de mexer, para saber depois quais linhas nasceram com a falha."
+ ],
+ "exemplo": "Uma clínica gravou 150 reais em vez de 130. A tela de convênio ainda usava a regra antiga. Só depois de pausar a tela, a equipe corrigiu as consultas de março.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Corrigir os dados e só depois procurar o programa que errava.",
+  "Deixar a fonte rodando porque o erro parece pequeno."
+ ],
+ "desafio": {
+  "pergunta": "A correção de março está pronta, mas a tela ainda grava 150 nas consultas novas. O que fazer primeiro?",
+  "resposta": "Pausar ou corrigir a tela de convênio antes de rodar o UPDATE. Senão, as consultas novas entram erradas logo depois."
+ }
+}

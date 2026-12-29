@@ -1,0 +1,29 @@
+{
+ "id": "p-ctx",
+ "nome": "Erro com contexto",
+ "pai": "p-erro",
+ "ordem": 3,
+ "lugar": "Fica dentro de Tratamento de erros porque é a mensagem que diz o que se tentava fazer.",
+ "patente": 6,
+ "motivo": "Uma falha sem identificador nem operação não dá para investigar.",
+ "frase": "Erro com contexto é uma falha que chega com dados suficientes para investigar: o que tentou, com qual identificador e em que passo.",
+ "explicacao": [
+  "Uma mensagem como 'falha ao salvar' não diz qual pedido, qual cliente nem qual passo. Quem recebe perde tempo procurando.",
+  "Ao subir a falha, embrulhe o erro original numa mensagem que diz a operação e o identificador, como o número do pedido. O erro original fica dentro, para a causa não se perder."
+ ],
+ "exemplo": "Ao importar o pedido 4812, o servidor de preços não responde. A mensagem diz: 'Falha ao importar pedido 4812: servidor de preços sem resposta'. A causa original segue junto.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar o erro original por uma frase genérica e perder a causa.",
+  "Pôr senha ou token na mensagem, que vai parar no log.",
+  "Repetir o mesmo contexto em cada camada, e o log fica ilegível."
+ ],
+ "desafio": {
+  "pergunta": "Num login que falha, o que a mensagem deve dizer para o suporte?",
+  "resposta": "Que o login falhou e qual é o identificador do usuário, mas nunca a senha digitada."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "c-dinheiro",
+ "nome": "De onde vem o dinheiro",
+ "pai": "c-negocio",
+ "ordem": 2,
+ "lugar": "Fica dentro de Aprender o negócio porque é saber quem paga, pelo quê, e o que custa.",
+ "patente": 7,
+ "motivo": "Sem isso todo pedido parece ter o mesmo peso.",
+ "frase": "De onde vem o dinheiro é ver quais ações da empresa geram receita, quais geram custo e o que acontece se parar.",
+ "explicacao": [
+  "Nem todo pedido tem o mesmo peso. O sinal de um bolo encomendado ajuda a pagar a produção; um pedido cancelado depois de feito custa ingredientes e tempo.",
+  "Pergunte onde o dinheiro entra e onde vaza: bolo não retirado, entrega refeita, desconto dado no balcão. Esses são os pontos que o sistema deve cuidar primeiro."
+ ],
+ "exemplo": "Numa padaria, um bolo de festa sem retirada custa a massa, o recheio e uma tarde da confeitaria. O sinal cobre só uma parte. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tratar todo pedido com o mesmo peso e não priorizar o que dá perda.",
+  "Olhar só a receita e esquecer o custo do que foi feito e não entregue."
+ ],
+ "desafio": {
+  "pergunta": "Um cliente desiste do bolo depois de pronto. O sistema deve tratar isso como venda perdida ou como custo?",
+  "resposta": "Como custo: a massa e o recheio já foram gastos, e o sinal decide quanto volta ao cliente."
+ }
+}

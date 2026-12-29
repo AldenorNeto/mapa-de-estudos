@@ -1,0 +1,28 @@
+{
+ "id": "g-saida",
+ "nome": "Pedir a saída do comando",
+ "pai": "g-comando",
+ "ordem": 1,
+ "lugar": "Fica dentro de Prova executável porque é exigir a evidência junto do aviso de pronto.",
+ "patente": 7,
+ "motivo": "Dizer que os testes passaram não é o mesmo que mostrar.",
+ "frase": "Pedir a saída do comando é exigir a linha de resultado junto com o aviso de pronto.",
+ "explicacao": [
+  "Dizer que os testes passaram não prova nada, porque ninguém vê quais rodaram. A saída mostra o comando, o número de casos e o resultado, e quem lê confere sem refazer a execução.",
+  "Peça três coisas: o comando completo, a saída colada e o ambiente, como a versão da ferramenta. Se a saída não vier, a entrega não conta como pronta."
+ ],
+ "exemplo": "Pedido: corrigir o teste do cupom. O agente responde que os testes passam. Com o pedido de saída, ele cola a linha: 1 passou, 0 falhou, com o comando usado. Só então a pessoa aceita a entrega.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aceitar a frase os testes passaram sem ver a saída.",
+  "Aceitar um trecho da saída sem o comando, que não diz o que foi rodado."
+ ],
+ "desafio": {
+  "pergunta": "A saída colada mostra 0 falhas, mas só três casos de quarenta. O que isso diz?",
+  "resposta": "Que rodou um recorte, não a suíte inteira. Peça o comando completo e a saída com o total de casos antes de aceitar."
+ }
+}

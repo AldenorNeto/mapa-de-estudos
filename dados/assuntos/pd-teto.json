@@ -1,0 +1,28 @@
+{
+ "id": "pd-teto",
+ "nome": "Limite de linhas e de tempo",
+ "pai": "pd-segura",
+ "ordem": 1,
+ "lugar": "Fica dentro de Consulta segura em produção porque é a trava que impede a consulta de pesar no sistema.",
+ "patente": 6,
+ "motivo": "Sem tempo máximo, uma única soma sobre milhões de linhas ocupa o banco por minutos.",
+ "frase": "Limite de linhas e de tempo é a trava que faz uma consulta parar antes de pesar demais no banco ou demorar além do aceitável.",
+ "explicacao": [
+  "Uma consulta sem limite pode ler milhões de linhas e segurar o banco por minutos. Defina um número máximo de linhas e um tempo máximo antes de rodar, e confirme que o banco aplica os dois.",
+  "O limite de linhas corta só a resposta. Somar ou ordenar pode continuar pesando depois do corte, por isso o tempo máximo é a trava que sempre precisa existir."
+ ],
+ "exemplo": "Uma consulta do histórico de compras de todos os clientes deveria trazer algumas mil linhas. Sem limite, ela tenta ler 40 milhões. Com tempo máximo de 30 segundos, para no meio e avisa. Números inventados.",
+ "erros": [
+  "Confiar só no limite de linhas e esquecer o tempo.",
+  "Testar a consulta no horário de pico, quando o banco está mais cheio."
+ ],
+ "desafio": {
+  "pergunta": "Uma consulta com limite de mil linhas ainda demora dez minutos. Por quê?",
+  "resposta": "Porque o trabalho de somar ou ordenar acontece antes do corte. Defina um tempo máximo, e teste primeiro numa janela curta, fora do pico."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

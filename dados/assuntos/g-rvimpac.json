@@ -1,0 +1,28 @@
+{
+ "id": "g-rvimpac",
+ "nome": "Quem usa o que mudou",
+ "pai": "g-revisao",
+ "ordem": 6,
+ "lugar": "Fica dentro de Revisão de código porque é o que o diff não mostra.",
+ "patente": 8,
+ "motivo": "A linha alterada pode estar certa e quebrar um chamador que não aparece na revisão.",
+ "frase": "Quem usa o que mudou são as partes do sistema que chamam, leem ou gravam o código alterado, mesmo que não estejam no diff.",
+ "explicacao": [
+  "A linha alterada pode estar certa e ainda assim quebrar quem a chama em outro lugar. O revisor vê só o diff, então precisa procurar o que depende dele: chamadas, contratos e dados gravados.",
+  "Para cada função, campo ou tabela que mudou, procure os usos com busca no projeto. Se a assinatura, o formato ou o valor guardado mudou, confira quem lê esse dado, inclusive relatórios e outros sistemas."
+ ],
+ "exemplo": "A colega muda o campo valor do cupom, de texto para número. O diff mostra só o modelo, mas a tela de pedidos e o relatório mensal também leem esse campo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Conferir só o arquivo que apareceu no diff.",
+  "Achar que dado antigo guardado não importa porque o código novo funciona."
+ ],
+ "desafio": {
+  "pergunta": "O relatório mensal ainda lê o campo como texto, mas os testes passam. A mudança deve entrar?",
+  "resposta": "Não. Os testes não cobrem o relatório. Peça a correção do relatório na mesma mudança ou antes, com um teste que leia o campo."
+ }
+}

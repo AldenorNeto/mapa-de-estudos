@@ -1,0 +1,28 @@
+{
+ "id": "dec-contest",
+ "nome": "Direito de contestar",
+ "pai": "dec-afeta",
+ "ordem": 1,
+ "lugar": "Fica dentro de Decisão automática que afeta pessoas porque é o caminho de quem foi afetado por uma decisão automática.",
+ "patente": 7,
+ "motivo": "Sem revisão por alguém, o erro do sistema vira definitivo para a pessoa.",
+ "frase": "Contestar é pedir que alguém revise uma decisão automática, com poder de mudá-la, quando ela afeta o acesso de uma pessoa.",
+ "explicacao": [
+  "Quem recebe uma recusa precisa de um caminho para dizer que o dado está errado. Sem ele, o erro do sistema vira definitivo, mesmo quando é fácil de corrigir.",
+  "O canal deve dizer quem revê, em quanto tempo e o que a revisão pode mudar. Uma revisão que só confirma o resultado anterior não serve, porque repete o erro."
+ ],
+ "exemplo": "Ana contesta a recusa do limite e anexa o comprovante de quitação. Uma analista lê o pedido, corrige o dado e refaz a decisão.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pedir revisão a quem só repete a mesma regra.",
+  "Não dizer à pessoa por onde contestar."
+ ],
+ "desafio": {
+  "pergunta": "A empresa quer que a revisão seja feita pelo mesmo sistema, com a mesma regra. Basta para contestar?",
+  "resposta": "Não. Com o mesmo dado errado, sai a mesma recusa. A revisão precisa de alguém que confira o dado e possa mudar o resultado."
+ }
+}

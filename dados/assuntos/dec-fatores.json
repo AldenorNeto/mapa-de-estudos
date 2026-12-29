@@ -1,0 +1,28 @@
+{
+ "id": "dec-fatores",
+ "nome": "Fatores que contribuíram",
+ "pai": "dec-post",
+ "ordem": 2,
+ "lugar": "Fica dentro de Postmortem sem culpa porque são as condições que juntas deixaram a falha acontecer.",
+ "patente": 7,
+ "motivo": "Parar na primeira pessoa ou linha de código deixa as outras portas abertas.",
+ "frase": "Fatores que contribuíram são as condições que, juntas, deixaram a falha acontecer sem ser barrada.",
+ "explicacao": [
+  "Um erro raramente tem uma causa só. Ele passa quando várias condições coincidem: uma configuração errada, uma revisão que não olhou aquele ponto e um sistema que permitia o erro sem avisar.",
+  "Para achar os fatores, pergunte o que faltou em cada barreira: o que deveria ter avisado, o que deveria ter barrado e o que deveria ter limitado o estrago. Cada resposta vira um fator."
+ ],
+ "exemplo": "No caso do agente com descontos, os fatores foram três: a configuração permitia desconto sem limite, a revisão não olhava essa parte e nenhum alerta marcava descontos altos.",
+ "erros": [
+  "Parar no primeiro fator encontrado, como uma linha de código, e deixar os outros sem análise.",
+  "Tratar um fator como culpa de alguém, em vez de condição do sistema."
+ ],
+ "desafio": {
+  "pergunta": "Um time encontra uma pessoa que não viu um aviso e quer encerrar a análise por aí. O que você pergunta?",
+  "resposta": "O que deveria ter barrado o erro e o que deveria ter limitado o estrago. O aviso não visto é um fator, e costuma haver outros nas demais barreiras."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "padrao": true
+}

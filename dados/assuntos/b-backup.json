@@ -8,7 +8,16 @@
  "motivo": "Um backup que nunca foi restaurado pode falhar justo quando é a única cópia dos dados.",
  "padrao": true,
  "frase": "Backup é uma cópia guardada à parte, e restauração é transformar essa cópia de volta em um banco que funciona.",
- "exemplo": "Às 14h20 um comando sem filtro apaga a tabela de matrículas de uma escola. A cópia completa é das 2h.",
+ "problema": "Um comando sem filtro apaga uma tabela inteira no meio da tarde. Sem uma cópia que volte de fato, a equipe não tem como devolver os dados.",
+ "exemplo": {
+  "cena": "Às 14h20 um comando sem filtro apaga a tabela de matrículas de uma escola. A cópia completa é das 2h.",
+  "passos": [
+   "A cópia das 2h, sozinha, perderia 12 horas e 20 minutos de matrículas.",
+   "O registro de mudanças, arquivado sem parar, cobre o que veio depois dela.",
+   "A equipe restaura a cópia em outro servidor e aplica o registro até 14h19.",
+   "Confere a contagem e uma amostra, e devolve só as matrículas que sumiram."
+  ]
+ },
  "explicacao": [
   "Só a cópia das 2h perderia 12 horas e 20 minutos. A recuperação no ponto do tempo parte dela e reaplica o registro de mudanças, o WAL no PostgreSQL, até 14h19. Para isso o registro precisa ser arquivado sem parar, e a cópia de partida tem que ser física, dos arquivos. Um dump lógico não serve.",
   "Restaure em outro servidor, confira e devolva só o que sumiu. Voltar o banco inteiro apagaria o que entrou depois.",
@@ -19,33 +28,23 @@
    "tipo": "fluxo",
    "titulo": "Voltar as matrículas sem perder o resto do dia",
    "passos": [
-    [
-     "dado",
-     "Cópia das 2h",
-     "mais o registro de mudanças"
-    ],
-    [
-     "passo",
-     "Restaura à parte",
-     "até 14h19, em outro servidor"
-    ],
-    [
-     "decisao",
-     "Os dados conferem?",
-     "contagem e amostra"
-    ],
-    [
-     "fim",
-     "Devolve as matrículas",
-     "só o que foi apagado"
-    ]
+    ["dado", "Cópia das 2h", "mais o registro de mudanças"],
+    ["passo", "Restaura à parte", "até 14h19, em outro servidor"],
+    ["decisao", "Os dados conferem?", "contagem e amostra"],
+    ["fim", "Devolve as matrículas", "só o que foi apagado"]
    ]
   }
  ],
+ "partes": {
+  "b-testrest": "É a única prova de que a cópia serve, feita antes da emergência.",
+  "b-pitr": "Permite voltar ao instante logo antes do erro, sem perder o trabalho do dia.",
+  "b-separa": "Guarda a cópia onde o mesmo acidente não alcança, em outra conta e outro lugar."
+ },
  "erros": [
   "Achar que a réplica serve de backup, quando ela copia o apagamento.",
   "Conferir só se o arquivo existe, sem nunca restaurar."
  ],
+ "comecar": "Descubra quando foi a última cópia completa e se ela já foi restaurada em outro servidor. Se não foi, agende um teste de restauração esta semana.",
  "desafio": {
   "pergunta": "A escola descobre o apagamento três semanas depois, e as cópias ficam guardadas por 7 dias. O que dá para fazer?",
   "resposta": "Por essas cópias, nada: todas já são posteriores ao erro. Resta procurar outras fontes, como exportações e relatórios, e depois definir retenção pelo tempo que um erro leva para ser notado."

@@ -1,0 +1,28 @@
+{
+ "id": "s-ensaio",
+ "nome": "Modo de ensaio",
+ "pai": "s-limite",
+ "ordem": 11,
+ "lugar": "Fica dentro de Limites do agente porque deixa o agente mostrar o que faria sem fazer.",
+ "patente": 6,
+ "motivo": "Ler a lista do que o agente pretende mudar permite cortar um item errado antes de ele ser aplicado.",
+ "frase": "O modo de ensaio mostra as mudanças que o agente faria, sem aplicar nenhuma, para a pessoa conferir antes.",
+ "explicacao": [
+  "No ensaio, o agente faz a parte de planejamento e para antes de mexer em qualquer coisa. A lista de mudanças mostra o que seria criado, alterado ou apagado. A pessoa lê a lista e decide se aplica.",
+  "Aplicar depois é uma segunda etapa, com a mesma lista como entrada. Assim, o que foi conferido é exatamente o que será feito. Se a lista mudar, a conferência vale de novo."
+ ],
+ "exemplo": "Um agente de organização de fotos diz que vai mover 300 arquivos para outra pasta. A pessoa vê a lista, percebe que 20 deles são de outro projeto, e pede para tirá-los antes de aplicar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o ensaio testa o resultado, quando ele só lista a intenção.",
+  "Aplicar a partir de uma lista antiga, feita antes de o estado mudar."
+ ],
+ "desafio": {
+  "pergunta": "Depois de conferir a lista, a pasta mudou e há arquivos novos. O que fazer?",
+  "resposta": "Gerar a lista de novo e conferir de novo. A aprovação anterior se refere ao estado antigo, então não serve para os arquivos novos."
+ }
+}

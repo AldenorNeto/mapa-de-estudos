@@ -1,0 +1,28 @@
+{
+ "id": "dec-expl",
+ "nome": "Explicar uma decisão automática",
+ "pai": "dec-afeta",
+ "ordem": 2,
+ "lugar": "Fica dentro de Decisão automática que afeta pessoas porque é conseguir dizer por que aquela pessoa recebeu aquele resultado.",
+ "patente": 7,
+ "motivo": "Sem a versão da regra guardada, a recusa de ontem fica sem explicação depois que a regra muda.",
+ "frase": "Explicar uma decisão automática é guardar o que pesou nela, para dizer à pessoa e ao revisor por que o resultado saiu.",
+ "explicacao": [
+  "Para explicar um resultado depois, é preciso guardar, junto com ele, os dados usados, a versão da regra e os motivos. Sem isso, a empresa só sabe o resultado, não o caminho.",
+  "Quando o modelo muda, a versão antiga some se ninguém a guardou. Por isso o registro deve dizer qual regra decidiu naquele dia, e não só qual regra roda hoje."
+ ],
+ "exemplo": "Um sistema recusa um crédito a Caio. O registro mostra três itens: renda de março, uma dívida em aberto e a regra da versão 2. Com isso, a equipe responde o que pesou.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Guardar só o resultado, sem os dados que o geraram.",
+  "Trocar a regra sem registrar a versão usada."
+ ],
+ "desafio": {
+  "pergunta": "Se a regra mudou na semana passada, como explicar a recusa de ontem?",
+  "resposta": "Pelo registro da versão usada ontem. Sem ele, a explicação seria a regra atual, que pode não ser a que decidiu."
+ }
+}

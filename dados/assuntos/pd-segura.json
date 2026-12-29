@@ -5,10 +5,18 @@
  "ordem": 4,
  "lugar": "É o passo em que a consulta toca o banco que a operação está usando.",
  "patente": 8,
- "motivo": "Uma leitura também pode parar quem está gravando, e o erro aparece no balcão, não na tela de quem consultou.",
+ "motivo": "Uma consulta pesada no banco dos caixas atrasa a venda, e o prejuízo aparece no balcão, não na tela de quem consultou.",
  "padrao": true,
  "frase": "Consulta segura em produção é buscar o número sem conseguir alterar dados nem atrapalhar quem está trabalhando.",
- "exemplo": "Um mercado quer o total vendido por produto no ano. A primeira versão varre todas as vendas às 18h, e os caixas começam a demorar. A segunda roda numa réplica, com usuário de leitura, um mês por vez e tempo máximo de 30 segundos.",
+ "problema": "Alguém pede o total de vendas do ano, e a consulta roda no mesmo banco que os caixas usam. Os caixas começam a demorar, e ninguém percebe que a consulta foi a causa.",
+ "exemplo": {
+  "cena": "Um mercado quer o total vendido por produto no ano. A primeira versão roda no banco dos caixas, às 18h, e começa a demorar.",
+  "passos": [
+   "A primeira versão varre todas as vendas do ano no banco dos caixas, no horário de pico.",
+   "A segunda usa um usuário de leitura, roda numa réplica, um mês por vez, com tempo máximo de 30 segundos.",
+   "Os caixas voltam ao normal, e o total sai completo, mês a mês."
+  ]
+ },
  "explicacao": [
   "Use um usuário que só tem permissão de leitura. Pedir à IA apenas SELECT é intenção, não trava.",
   "Ler também pesa. No SQL Server (não no Azure SQL), a leitura usa de fábrica bloqueios que podem segurar gravações. O NOLOCK evita essa espera, mas pode errar o total. No PostgreSQL, a leitura comum não barra a gravação, mas disputa disco e processador.",
@@ -38,13 +46,18 @@
    ]
   }
  ],
+ "partes": {
+  "pd-teto": "Impõe o tempo e o tamanho da resposta, para que uma consulta grande pare antes de pesar no banco.",
+  "pd-pess": "Traz só os dados pessoais necessários, para que a consulta não espalhe informação de cliente."
+ },
  "erros": [
   "Usar a conta de administrador porque já estava configurada.",
   "Acrescentar NOLOCK sem avisar que o total pode conter venda desfeita."
  ],
+ "comecar": "Antes de rodar qualquer consulta, confirme que o usuário só lê, que ela roda numa cópia e que tem tempo máximo.",
  "desafio": {
   "pergunta": "A réplica do mercado está duas horas atrasada, e o gerente quer a venda até este minuto. O que você faz?",
-  "resposta": "Diga a hora até onde a réplica vai. Se isso não basta, consulte no principal só o trecho que falta, com usuário de leitura, filtro curto e tempo máximo."
+  "resposta": "Diga a hora até onde a réplica vai. Se isso não basta, espere uma janela fora do pico e consulte no principal só o trecho que falta, com usuário de leitura, filtro curto e tempo máximo."
  },
  "origem": {
   "tipo": "criado",

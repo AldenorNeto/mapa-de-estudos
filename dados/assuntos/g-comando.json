@@ -13,7 +13,15 @@
   "Escreva o comando completo, com o caminho do arquivo. Rode os testes deixa o agente escolher quais, e ele tende a escolher os que já passam.",
   "Diga também o que fazer se a prova falhar. Sem isso, o agente troca a saída esperada pela nova, e a prova passa sem provar nada."
  ],
- "exemplo": "Pedido: aceitar cupom de 10 por cento em compras acima de 100. O comando roda só o teste do cupom. A saída esperada: pedido de 200 com cupom dá 180. Se der 190, o agente volta ao código e não mexe na saída esperada.",
+ "exemplo": {
+  "cena": "Pedido: aceitar cupom de 10 por cento em compras acima de 100.",
+  "passos": [
+   "O comando roda só o teste do cupom, não a suíte inteira.",
+   "A saída esperada foi escrita antes: pedido de 200 com cupom dá 180.",
+   "O código devolve 190, porque aplica o desconto só sobre parte do valor.",
+   "O agente volta ao código, sem mexer na saída esperada, e a prova passa com 180."
+  ]
+ },
  "figuras": [
   {
    "tipo": "fluxo",
@@ -54,5 +62,10 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um agente diz pronto depois de mudar o código, sem rodar nada. Quem recebe não tem como saber se o cupom funciona, e a conferência volta a ser manual, com o mesmo risco de sempre.",
+ "partes": {
+  "g-saida": "Pede a saída do comando junto do aviso de pronto, para a prova não ser só uma frase."
+ },
+ "comecar": "Escreva o comando que roda só o teste da mudança e a linha de saída esperada, antes de pedir o código."
 }

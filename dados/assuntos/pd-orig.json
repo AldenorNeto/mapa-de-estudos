@@ -8,10 +8,20 @@
  "motivo": "O banco guarda o que foi registrado, que pode ser menos, mais tarde ou diferente do que aconteceu.",
  "padrao": true,
  "frase": "Origem do dado é quem criou cada registro, em que momento e o que deixa de ser registrado.",
- "exemplo": "O dono de uma padaria quer saber quantos pães sobram por dia. Em 30 dias, há 22 lançamentos, somando 880 pães. Nos outros 8, o movimento foi grande e ninguém anotou. Tratar esses dias como zero baixa a média de 40 para cerca de 29.",
+ "problema": "O dono de uma padaria quer saber quantos pães sobram por dia, para assar menos. O relatório mostra 40 de sobra por dia, e ele decide cortar 40 da fornada.",
+ "exemplo": {
+  "cena": "A padaria tem 30 dias no relatório. Números inventados.",
+  "passos": [
+   "Há 22 dias com lançamento, somando 880 pães de sobra.",
+   "Nos outros 8 dias, o movimento foi grande e ninguém anotou. O sistema não tem linha para eles.",
+   "A média dos dias anotados é 880 dividido por 22, ou 40 pães por dia.",
+   "Se os 8 dias sem anotação forem contados como zero, a média vira 880 dividido por 30, cerca de 29.",
+   "O 40 pode estar alto, porque os dias cheios são justamente os que faltam no registro."
+  ]
+ },
  "explicacao": [
   "Antes de somar uma coluna, descubra quem a preenche: pessoa, aparelho ou sistema. A hora do registro pode ser a da digitação, e não a do fato, e dados enviados em lote chegam atrasados.",
-  "Veja a cobertura: todos os casos passam por ali? Havendo dois sistemas, combine qual é o oficial. Contador que zera também engana.",
+  "Veja a cobertura: todos os casos passam por ali? Havendo dois sistemas, combine qual é o oficial. Um contador que volta a zero também engana.",
   "Ausência de registro não é zero. Zero quer dizer que alguém mediu e não havia nada. Vazio quer dizer que você não sabe. Trocar um pelo outro muda a média sem nada ter mudado. Aqui faltam os dias cheios, então 40 pode estar alto."
  ],
  "figuras": [
@@ -32,10 +42,16 @@
    "nota": "Números inventados. 880 / 22 = 40. 880 / 30 é cerca de 29."
   }
  ],
+ "partes": {
+  "pd-campo": "Mostra a coluna cujo sentido mudou no meio do caminho, que a consulta lê como se fosse sempre a mesma coisa.",
+  "pd-dupl": "Mostra o registro que aparece mais de uma vez depois de juntar tabelas, e que infla somas sem avisar.",
+  "pd-falta": "Mostra o vazio que a consulta trata como zero ou deixa de fora, e que muda médias sem nada ter mudado."
+ },
  "erros": [
   "Confiar na hora gravada sem saber se ela é a do fato ou a da digitação.",
   "Ler falta de anotação como sobra zero."
  ],
+ "comecar": "Antes de somar, pergunte quem preenche a coluna, em que hora, e se todos os casos passam por ela.",
  "desafio": {
   "pergunta": "Entre os 8 dias sem anotação estão todos os sábados do mês. A média de 40 serve para decidir quanto assar no sábado?",
   "resposta": "Não. Os sábados ficaram de fora. Diga que não há dado de sábado e peça a anotação, mesmo quando a sobra for zero."

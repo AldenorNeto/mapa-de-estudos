@@ -70,7 +70,10 @@
  "partes": {
   "g-rvia": "o que muda quando o autor é uma ferramenta: valores esperados seus, dependências conferidas e teste sob suspeita",
   "g-rvtam": "mantém cada pedido do tamanho que o revisor consegue ler inteiro, separando arrumação de mudança de regra",
-  "g-rvcom": "leva o achado de volta ao autor dizendo se impede a entrada, por quê e como resolver a discordância"
+  "g-rvcom": "leva o achado de volta ao autor dizendo se impede a entrada, por quê e como resolver a discordância",
+  "g-rvdesc": "diz o que muda, por que e como foi testado, para o revisor não julgar só o estilo",
+  "g-rvauto": "faz o autor ler o próprio diff antes, como se fosse de outra pessoa",
+  "g-rvimpac": "procura quem chama, lê ou grava o que mudou, porque o diff não mostra tudo"
  },
  "comecar": "Antes de abrir o código, leia o pedido e anote dois casos com o resultado esperado, um comum e um de borda. Depois confira se a mudança os cumpre.",
  "desafio": {

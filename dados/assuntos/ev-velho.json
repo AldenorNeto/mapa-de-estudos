@@ -1,0 +1,28 @@
+{
+ "id": "ev-velho",
+ "nome": "Conjunto que envelhece",
+ "pai": "ev-dados",
+ "ordem": 6,
+ "lugar": "Fica dentro de Conjunto de avaliação porque é a perda de validade dos casos com o tempo.",
+ "patente": 6,
+ "motivo": "O uso muda e a nota alta passa a medir um produto que não existe mais.",
+ "frase": "Conjunto que envelhece é o conjunto de testes que deixa de representar o uso real, porque o produto, os usuários ou os dados mudaram.",
+ "explicacao": [
+  "Um conjunto montado para uma versão antiga mede o que essa versão fazia. Quando o agente ganha novas ferramentas ou o público muda, os casos antigos deixam de cobrir o uso atual. A nota continua alta, mas mede um produto que não existe mais.",
+  "Por isso o conjunto precisa de revisão periódica. Casos que não se encaixam mais saem, e casos novos vindos do uso real entram. Cada troca fica registrada com a versão do produto a que ela se refere."
+ ],
+ "exemplo": "Um agente de suporte foi testado com perguntas sobre um plano que já foi retirado. Depois de o produto mudar, a nota segue alta, mas as perguntas reais são sobre o plano novo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Confiar na nota de um conjunto que não é revisado há meses.",
+  "Trocar casos sem registrar a versão do produto a que eles se referem."
+ ],
+ "desafio": {
+  "pergunta": "O conjunto foi montado para a versão 1 e o agente agora tem 3 ferramentas novas. A nota alta basta?",
+  "resposta": "Não. Os casos antigos não tocam nas ferramentas novas. Vale revisar o conjunto e incluir casos que usem as ferramentas novas, com a versão registrada."
+ }
+}

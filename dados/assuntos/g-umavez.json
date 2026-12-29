@@ -1,0 +1,24 @@
+{
+ "id": "g-umavez",
+ "nome": "Mudar uma coisa por vez",
+ "pai": "g-isolar",
+ "ordem": 1,
+ "lugar": "Fica dentro de Isolar a causa porque é o que permite saber qual mudança teve efeito.",
+ "patente": 7,
+ "motivo": "Três mudanças juntas que consertam não ensinam nada e podem esconder o defeito.",
+ "frase": "Mudar uma coisa por vez é alterar um único ponto do programa, observar o resultado e desfazer a mudança se ela não ajudou.",
+ "explicacao": [
+  "Cada alteração responde a uma pergunta. Se duas mudanças entram juntas e a falha some, não se sabe qual delas resolveu, nem se a outra escondeu um problema novo.",
+  "Depois de cada alteração, observe o mesmo caso mínimo. Se a falha continua, desfaça a mudança antes da próxima. Assim o código volta ao ponto de partida e a pista continua limpa."
+ ],
+ "exemplo": "Três mudanças em um cálculo de desconto, feitas juntas, fazem o erro sumir. Para saber qual foi, a equipe refaz uma de cada vez: só o arredondamento corrige a falha. As outras duas são desfeitas.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aplicar três correções de uma vez porque uma delas, talvez, resolva.",
+  "Esquecer de desfazer a mudança que não ajudou."
+ ]
+}

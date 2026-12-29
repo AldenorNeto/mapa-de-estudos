@@ -12,7 +12,14 @@
   "Inclua o início e exclua o fim; o preço atual tem fim vazio, que a consulta precisa aceitar. Impeça sobreposição, que dá dois preços, e buraco, que não dá nenhum. No PostgreSQL, uma restrição de exclusão barra só a sobreposição.",
   "Um reajuste digitado dia 5, valendo desde o dia 1, pede as duas datas e a linha antiga guardada, para explicar o relatório do dia 3. O preço já copiado nos pedidos não muda sozinho: decida se há acerto. Se ninguém vai perguntar pelo passado, como na cor do tema, sobrescreva."
  ],
- "exemplo": "Uma lavanderia lavou 100 edredons em fevereiro a R$ 30 e subiu para R$ 36 em março. Refeito com o cadastro de hoje, fevereiro mostra 3.600. Entraram 3.000.",
+ "exemplo": {
+  "cena": "Uma lavanderia lavou 100 edredons em fevereiro a R$ 30 e subiu para R$ 36 em março. Refeito com o cadastro de hoje, fevereiro mostra R$ 3.600. Entraram R$ 3.000.",
+  "passos": [
+   "O cadastro muda o preço de 30 para 36, sem guardar o antigo.",
+   "O relatório de fevereiro é refeito e soma 100 vezes 36.",
+   "Fevereiro mostra R$ 3.600, mas entraram R$ 3.000, e ninguém sabe o motivo."
+  ]
+ },
  "padrao": true,
  "erros": [
   "Guardar no pedido só o código do serviço.",
@@ -49,5 +56,12 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Uma lavanderia troca o preço de um serviço, e o relatório de fevereiro passa a mostrar o valor de março. Ninguém vê erro, mas o número do mês anterior mudou.",
+ "partes": {
+  "b-vigen": "Guarda até quando cada valor valeu, sem apagar o anterior.",
+  "b-foto": "Grava no pedido o valor do momento, para ele não mudar depois."
+ },
+ "comecar": "Liste os valores do sistema que mudam e pergunte, para cada um, se alguém vai precisar do valor antigo depois.",
+ "duvidas": []
 }

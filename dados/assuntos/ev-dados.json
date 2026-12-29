@@ -5,13 +5,13 @@
  "ordem": 1,
  "lugar": "É a primeira peça de uma eval: sem casos não há o que medir.",
  "patente": 9,
- "motivo": "Sem bons casos, qualquer nota engana. Escolher o que testar é julgamento seu, não do modelo.",
+ "motivo": "Sem bons casos, qualquer nota engana. Escolher o que testar é julgamento de quem monta o conjunto, não do modelo.",
  "frase": "O conjunto de avaliação é a lista de tarefas que o agente precisa resolver, com o critério de acerto de cada uma.",
  "explicacao": [
   "Na loja, a nota subiu porque o conjunto não tinha nenhum cancelamento. A nota só mede o que está no conjunto, e não o que o agente faz no uso real.",
   "A eval vale o que os casos valem. Um conjunto pequeno e parecido com o uso real informa mais que um grande e artificial. Vinte a cinquenta casos tirados de falhas reais já são um bom começo. Quando o agente amadurece, o conjunto precisa crescer, porque as melhorias ficam menores e mais difíceis de notar.",
   "Cada caso precisa de entrada, estado inicial do ambiente e um critério de acerto que duas pessoas julgariam do mesmo jeito.",
-  "Há um limite: quem ajusta o prompt olhando os casos acaba moldando o agente a eles. Guarde uma parte que ninguém abre durante o ajuste e compare as duas notas. Se só a dos casos conhecidos sobe, o ganho não se confirma. Casos também vencem: quando a regra da loja muda, um critério antigo passa a reprovar o agente certo."
+  "Há um limite: quem ajusta o prompt olhando os casos acaba moldando o agente a eles. Guarde uma parte que ninguém abre durante o ajuste e compare as duas notas. Se só a dos casos conhecidos sobe, o ganho não se confirma. Casos também perdem a validade: quando a regra da loja muda, um critério antigo passa a reprovar o agente certo."
  ],
  "exemplo": {
   "cena": "Um agente cancela pedidos de uma loja. O conjunto tem quarenta perguntas sobre prazo de entrega e nenhum caso de cancelamento. O número quarenta é inventado para o exemplo.",
@@ -113,7 +113,10 @@
  "partes": {
   "ev-ref": "a régua estável, com resposta revisada à mão, que mostra se o agente piorou de fato",
   "ev-prod": "os casos que nascem de falhas reais, para o conjunto acompanhar o uso e não a imaginação do time",
-  "ev-adv": "os casos que tentam quebrar o agente, em que o acerto costuma ser não agir"
+  "ev-adv": "os casos que tentam quebrar o agente, em que o acerto costuma ser não agir",
+  "ev-tam": "a conta de quantos casos bastam, para que uma diferença pequena não seja tomada por melhora",
+  "ev-separ": "os casos reservados, medidos poucas vezes e nunca usados para ajustar o agente",
+  "ev-velho": "a revisão do conjunto conforme o produto muda, para a nota continuar medindo o uso atual"
  },
  "erros": [
   "Achar que um conjunto grande é melhor, mesmo quando os casos são artificiais.",

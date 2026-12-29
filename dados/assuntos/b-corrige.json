@@ -9,12 +9,22 @@
  "padrao": true,
  "frase": "Corrigir dados em produção é mudar registros em uso, sabendo o que mudou e podendo voltar.",
  "explicacao": [
-  "Conte antes, com o mesmo filtro, e olhe uma amostra. Guarde à parte a chave e o valor antigo de cada linha. Ensaie numa cópia.",
-  "Abra uma transação, mude só as chaves guardadas que ainda atendem ao filtro e compare as linhas afetadas com a contagem. Se diferir, faça ROLLBACK. Em autocommit, padrão no MySQL e no SQL Server, cada comando é definitivo. Transação aberta segura travas: decida logo.",
-  "Em volume grande, vá em lotes que peguem só o que ainda está errado, para poder repetir. Para voltar, restaure apenas linhas que ninguém mudou depois.",
-  "Voltar no banco não recolhe o que já saiu, como fatura ou mensagem. Antes, liste quem usa o dado, peça autorização a quem responde por ele e registre o comando."
+  "A história mostra a ordem. Primeiro a clínica conta as linhas com o mesmo filtro que usaria no UPDATE e olha uma amostra. A contagem revela se o filtro é largo demais antes de qualquer dado mudar.",
+  "Então estanca a origem. A tela que grava 150 precisa parar ou ser corrigida, senão as consultas novas entram erradas logo depois da correção. Achar quem grava é o que impede o erro de voltar. Depois a clínica guarda a chave e o valor antigo de cada linha, em cópia separada, para poder voltar.",
+  "A mudança vai numa transação: altera, compara o número de linhas com a contagem e só confirma se bater. Em autocommit, cada comando já é definitivo, e uma transação aberta segura travas, por isso ela deve ser curta. Em volume grande, use lotes que peguem só o que ainda está errado, para poder repetir sem duplicar.",
+  "Voltar no banco não recolhe o que já saiu. As 72 consultas faturadas ficam fora do UPDATE e pedem acerto à parte. Por isso, antes de mexer, liste o que lê o dado e peça autorização a quem responde por ele. Registre o comando, quem revisou e quantas linhas mudaram."
  ],
- "exemplo": "Uma clínica gravou 150 reais em vez de 130 nas consultas de março de um convênio. São 412, mas 72 já foram faturadas e pedem acerto à parte. Restam 340.",
+ "exemplo": {
+  "cena": "Uma clínica gravou 150 reais em vez de 130 nas consultas de março de um convênio. São 412 linhas, mas 72 já foram faturadas e pedem acerto à parte. Restam 340 para corrigir.",
+  "passos": [
+   "Conta as 412 com o mesmo filtro e olha uma amostra.",
+   "Pausa a tela que ainda grava 150, para a conta não voltar a errar.",
+   "Guarda a chave e o valor antigo de cada uma das 340.",
+   "Roda o UPDATE numa transação, só nas 340 ainda não faturadas.",
+   "Confere se mudaram 340. Se não, faz ROLLBACK.",
+   "Confirma, registra o que fez e avisa o faturamento sobre as 72."
+  ]
+ },
  "figuras": [
   {
    "tipo": "fluxo",
@@ -28,12 +38,12 @@
     [
      "dado",
      "Guardar o antigo",
-     "chave e 150 das 340"
+     "chave e valor antigo das 340"
     ],
     [
      "passo",
      "UPDATE em transação",
-     "só chaves guardadas, ainda 150 e não faturadas"
+     "só as 340 ainda em 150"
     ],
     [
      "decisao",
@@ -50,6 +60,7 @@
  ],
  "erros": [
   "Ir direto ao UPDATE, sem contar antes.",
+  "Corrigir os dados e deixar a tela que gravava o erro rodando.",
   "Contar com o backup geral para desfazer uma correção pequena."
  ],
  "desafio": {
@@ -59,5 +70,18 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Uma clínica percebe que as consultas de março de um convênio foram gravadas com 150 reais em vez de 130. Quem faz a correção tem pressa, roda um UPDATE sem olhar o filtro e altera linhas que não deveria.",
+ "partes": {
+  "bc-causa": "Vem antes de tudo: sem parar a origem, a correção dura só até o próximo erro.",
+  "bc-ensaio": "Mostra o tamanho da mudança antes dela acontecer, com um número para conferir.",
+  "bc-copia": "Dá o caminho de volta: sem ela, um erro na correção não tem remédio.",
+  "bc-trans": "Dá a chance de desfazer tudo se a contagem não bater, antes de confirmar.",
+  "bc-lote": "Torna a correção de volume segura de interromper e de retomar.",
+  "bc-idem": "Garante que rodar de novo não piore o que já foi corrigido.",
+  "bc-deriv": "Cuida do que foi copiado ou somado com o erro, que a origem não alcança.",
+  "bc-regist": "Deixa a correção explicável meses depois, para quem não estava lá.",
+  "bc-par": "Pega o erro de quem escreveu o filtro, que é o mais difícil de ver sozinho."
+ },
+ "comecar": "Achar quem grava o valor errado e pausar essa origem. Depois, contar as linhas com o mesmo filtro e guardar o valor antigo."
 }

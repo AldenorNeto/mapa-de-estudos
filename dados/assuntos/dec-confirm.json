@@ -1,0 +1,24 @@
+{
+ "id": "dec-confirm",
+ "nome": "Viés de confirmação",
+ "pai": "dec-vies",
+ "ordem": 2,
+ "lugar": "Fica dentro de Vieses de decisão porque é procurar só o que apoia o que já se pensa.",
+ "patente": 7,
+ "motivo": "Na investigação faz ignorar a pista que derrubaria a hipótese.",
+ "frase": "Viés de confirmação é procurar o que apoia o palpite e ler o resto como exceção.",
+ "explicacao": [
+  "Quem já tem uma hipótese lê com mais atenção o que a confirma. Uma prova que a contraria vira exceção, ou um erro de medição. Assim o palpite sai da investigação sem ser testado.",
+  "A proteção é perguntar antes: o que derrubaria esta ideia? Procure esse dado primeiro, e só depois os que a apoiam. Pedir à IA que confirme a ideia tende a trazer só argumentos a favor."
+ ],
+ "exemplo": "Uma equipe acha que o erro está no banco de dados. Os registros que apontam o cálculo do frete são lidos como ruído, e a investigação segue no banco por dois dias.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Buscar só dados que confirmam e não procurar o que refutaria a ideia.",
+  "Tratar a prova contrária como erro de medição sem conferir."
+ ]
+}

@@ -105,7 +105,7 @@
      "limita o estrago se algo escapar"
     ]
    ],
-   "nota": "Cada camada tem o seu próprio assunto nesta área."
+   "nota": "Cada camada cobre um risco diferente, e nenhuma basta sozinha."
   }
  ],
  "partes": {
@@ -116,7 +116,10 @@
   "s-egress": "o corte sobre para onde o agente pode mandar dados",
   "s-teto": "o corte sobre quanto o agente pode consumir antes de parar",
   "s-parar": "o botão que uma pessoa aciona para parar a execução",
-  "s-soma": "a revisão do total, para que acréscimos pequenos não somem um acesso amplo"
+  "s-soma": "a revisão do total, para que acréscimos pequenos não somem um acesso amplo",
+  "s-aprov": "a pausa que pede a confirmação de uma pessoa antes de ações irreversíveis",
+  "s-trilha": "o registro de cada ação, fora do alcance do agente, para conferir depois o que ele fez",
+  "s-ensaio": "a lista de mudanças previstas, mostrada antes de qualquer alteração"
  },
  "erros": [
   "Achar que uma frase no prompt já é um limite.",

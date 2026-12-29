@@ -12,7 +12,15 @@
   "Observe o estado, não imagine: registro, depurador ou consulta mostram o que há ali. Mude uma coisa por vez: duas podem se compensar ou esconder qual resolveu.",
   "O método supõe uma causa num caminho em sequência. Com corrida entre tarefas, o próprio registro pode mudar o tempo e sumir com a falha. Com duas causas, a metade descartada pode esconder a segunda. Se o defeito surgiu entre duas versões, divida o histórico com o git bisect."
  ],
- "exemplo": "O total da nota sai errado depois de 8 etapas. Na etapa 4 está certo, na 6 errado, na 5 errado. O defeito está na etapa 5, o cálculo do desconto.",
+ "exemplo": {
+  "cena": "O total de uma nota sai errado depois de 8 etapas, do carrinho ao total final. A etapa 4 está certa e a 6 está errada.",
+  "passos": [
+   "A equipe confere a etapa 4, que está certa, e a 6, que está errada. O defeito fica entre elas.",
+   "Ela olha a etapa 5, o meio do caminho. O valor já está errado ali.",
+   "O defeito está entre a 4 e a 5, portanto na etapa 5, o cálculo do desconto.",
+   "Ao corrigir só o desconto, a nota sai certa. Nenhuma outra etapa precisou de mudança."
+  ]
+ },
  "padrao": true,
  "origem": {
   "tipo": "criado",
@@ -23,8 +31,8 @@
   "Parar no primeiro valor estranho sem ver de onde ele veio."
  ],
  "desafio": {
-  "pergunta": "Na nota, o valor na etapa 4 já está errado. Onde você olha em seguida, e por quê?",
-  "resposta": "Na etapa 2, o meio do que sobrou antes. Se estiver certa, o defeito está na 3 ou na 4. Se errada, está na 1 ou na 2."
+  "pergunta": "Na etapa 4 o valor está certo e na 6 está errado. Onde você olha em seguida, e por quê?",
+  "resposta": "Na etapa 5, que é o meio do que sobrou entre elas. Se ela estiver errada, o defeito está entre a 4 e a 5, ou seja, na 5. Se estiver certa, o defeito está na 6."
  },
  "figuras": [
   {
@@ -53,5 +61,10 @@
     ]
    ]
   }
- ]
+ ],
+ "problema": "Um total sai errado no fim de um caminho com oito etapas. Ler cada etapa linha por linha custa horas. Quem muda três coisas de uma vez e vê o erro sumir não sabe qual delas resolveu.",
+ "comecar": "Escolha um ponto no meio do caminho e veja o valor ali, com um registro ou um depurador. Repita o corte no lado que ainda pode conter o defeito.",
+ "partes": {
+  "g-umavez": "garante que cada observação responda a uma só pergunta, para que a pista não se perca"
+ }
 }

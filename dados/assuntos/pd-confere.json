@@ -8,7 +8,17 @@
  "motivo": "Uma consulta errada roda sem erro, e só um caminho que não repita a mesma suposição revela isso.",
  "padrao": true,
  "frase": "Conferir por outra fonte é chegar ao número, ou perto dele, por um caminho que não depende do primeiro.",
- "exemplo": "Uma clínica tem 3 médicos, cada um com 8 horários por dia, em 21 dias de março. Cabem 504 consultas. A consulta ao banco diz 610. Seguindo dez fichas, vê-se que cada remarcação virou uma consulta a mais. Corrigida, dá 470.",
+ "problema": "Uma clínica pede o número de consultas de março. A consulta ao banco diz 610, e a gerente já pensa em contratar mais um médico para dar conta.",
+ "exemplo": {
+  "cena": "A clínica tem 3 médicos, cada um com 8 horários por dia, em 21 dias de março. Números inventados.",
+  "passos": [
+   "A agenda comporta 3 vezes 8 vezes 21, ou 504 consultas. 610 não cabe nesse teto.",
+   "A consulta ao banco roda sem erro e diz 610. Ela não mostra por que o número passou do teto.",
+   "Seguindo dez fichas, vê-se que cada remarcação entrou no banco como uma consulta a mais.",
+   "Contando cada consulta uma vez só, o número cai para 470, que cabe na agenda.",
+   "A gerente deixa a contratação para depois e pede que a remarcação conte uma vez só no relatório."
+  ]
+ },
  "explicacao": [
   "Pedir à IA para reescrever a consulta não confere nada: as duas versões partem da mesma tabela e da mesma suposição. Independente é outro registro, como o caixa ou o papel, ou outro processo, como contar as fichas à mão. Relatório do mesmo sistema não serve.",
   "Comece barato. Faça a ordem de grandeza: o resultado cabe no que é fisicamente possível? Teste um limite em que a resposta é conhecida, como um domingo fechado, que deve dar zero.",
@@ -37,10 +47,15 @@
    "nota": "Números inventados. 3 x 8 x 21 = 504."
   }
  ],
+ "partes": {
+  "pd-total": "Mostra a conferência mais barata: as partes precisam somar o todo, e a diferença já aponta o erro.",
+  "pd-umcaso": "Mostra o caminho que leva um caso da consulta até a fonte, onde a diferença aparece num passo só."
+ },
  "erros": [
   "Dar como conferido porque duas consultas parecidas deram o mesmo total.",
   "Seguir só os casos comuns, que quase nunca mostram o defeito."
  ],
+ "comecar": "Antes de confiar em qualquer número, escreva quanto ele deve dar por uma conta simples, e compare com a consulta.",
  "desafio": {
   "pergunta": "Os 470 cabem na agenda da clínica. Isso prova que o número está certo?",
   "resposta": "Não. O limite só derruba o impossível. Compare com outro registro, como as presenças da recepção, e siga alguns casos onde os dois discordam."

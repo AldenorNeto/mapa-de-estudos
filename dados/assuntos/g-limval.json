@@ -1,0 +1,29 @@
+{
+ "id": "g-limval",
+ "nome": "Valor bem no limite",
+ "pai": "g-borda",
+ "ordem": 2,
+ "lugar": "Fica dentro de Casos de borda porque é o caso exatamente na fronteira da regra.",
+ "patente": 7,
+ "motivo": "Maior ou maior e igual decide quem é aceito, e o pedido raramente diz.",
+ "frase": "Valor bem no limite é o número exato em que a regra muda de lado, testado junto com o valor logo abaixo e logo acima.",
+ "explicacao": [
+  "Uma regra com corte tem uma fronteira. Compras de 100 reais ou mais ganham desconto. Se 100 entra ou não, decide a palavra do pedido: maior, ou maior e igual. Essa palavra raramente aparece.",
+  "Por isso o teste precisa de três valores: o exato, um centavo abaixo e um centavo acima. Testar só 50 ou 150 não mostra onde a regra mora, e o defeito fica justo no corte.",
+  "Escreva o resultado de cada um antes de pedir o código. Se a palavra da regra for ambígua, a pergunta vai para quem decide, não para o gerador."
+ ],
+ "exemplo": "Desconto de 10% para compras de 100 reais ou mais. Testa-se 99,99, que não ganha; 100,00, que ganha; e 100,01, que ganha. Se 100,00 não ganha, o cliente que gastou exatamente 100 reais reclama.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Testar só valores longe do corte, como 50 e 150.",
+  "Supor que o limite entra na faixa sem perguntar."
+ ],
+ "desafio": {
+  "pergunta": "A taxa de entrega some para pedidos acima de 50 reais. Um pedido de exatamente 50 reais paga taxa ou não?",
+  "resposta": "Depende da palavra da regra. Acima de 50 deixa o 50 de fora, então paga taxa. Peça que o texto diga se o 50 entra e teste o 50, o 49,99 e o 50,01."
+ }
+}

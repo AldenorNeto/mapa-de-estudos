@@ -1,0 +1,28 @@
+{
+ "id": "c-usuario",
+ "nome": "Ver quem usa trabalhando",
+ "pai": "c-negocio",
+ "ordem": 3,
+ "lugar": "Fica dentro de Aprender o negócio porque é observar o usuário fazer a tarefa real.",
+ "patente": 7,
+ "motivo": "O que a pessoa pede e o que ela faz costumam diferir.",
+ "frase": "Ver quem usa trabalhando é observar a pessoa fazendo a tarefa real, em vez de confiar só no que ela pediu.",
+ "explicacao": [
+  "O que a pessoa pede e o que ela faz costumam diferir. Ela pede uma tela bonita, mas usa um atalho anotado num papel ao lado do computador.",
+  "Observe, pergunte no meio do trabalho e anote os atalhos. Pergunte o porquê de cada passo que parece errado, porque ele geralmente tem um motivo."
+ ],
+ "exemplo": "Um caixa digita o desconto num papel antes de lançar. Ao observar, a equipe vê que a tela recusa o número sem vírgula. O atalho do papel mostra o defeito real. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Confiar só no pedido escrito e não ver o trabalho real.",
+  "Corrigir o atalho sem perguntar por que ele existe."
+ ],
+ "desafio": {
+  "pergunta": "O caixa digita o desconto no papel, mas a tela aceita o número com vírgula. Você ainda pergunta por que o papel existe?",
+  "resposta": "Sim: pode ser hábito antigo ou outro motivo. Pergunte antes de tirar o papel do fluxo."
+ }
+}

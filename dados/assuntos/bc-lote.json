@@ -1,0 +1,28 @@
+{
+ "id": "bc-lote",
+ "nome": "Correção em lotes",
+ "pai": "b-corrige",
+ "ordem": 5,
+ "lugar": "Fica dentro de Correção de dados em produção porque é como se corrige muita linha sem parar o sistema.",
+ "patente": 6,
+ "motivo": "Um comando único sobre milhões de linhas trava a tabela e é difícil de interromper.",
+ "frase": "Dividir a correção em pedaços pequenos, com pausa entre eles e um ponto para retomar.",
+ "explicacao": [
+  "Em vez de um comando sobre milhões de linhas, pegue um lote de algumas centenas ou milhares. Cada lote é uma transação curta, que libera as travas logo.",
+  "Depois de cada lote, grave até onde chegou. Se parar no meio, retome dali. A condição de cada lote deve pegar só o que ainda está errado."
+ ],
+ "exemplo": "As 340 consultas de março saem em lotes de 100. No terceiro lote, a conexão cai. Ao voltar, a correção pega só as 140 que ainda estão em 150.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar lotes tão grandes que seguram a tabela por muito tempo.",
+  "Rodar o lote sem registrar até onde ele chegou."
+ ],
+ "desafio": {
+  "pergunta": "Um lote de 100 falha no meio, e você não sabe quais linhas entraram. Como retomar sem duplicar?",
+  "resposta": "Retome pela condição: pegue só as linhas que ainda estão no valor errado. As já corrigidas saem do filtro."
+ }
+}

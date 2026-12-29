@@ -1,0 +1,28 @@
+{
+ "id": "bc-idem",
+ "nome": "Correção que pode rodar duas vezes",
+ "pai": "b-corrige",
+ "ordem": 6,
+ "lugar": "Fica dentro de Correção de dados em produção porque protege o script que é interrompido e precisa continuar.",
+ "patente": 6,
+ "motivo": "Um script que soma de novo ao ser repetido cria um segundo erro em cima do primeiro.",
+ "frase": "Escreva a correção de modo que, se rodar de novo, ela não altere o que já está certo.",
+ "explicacao": [
+  "Um script que acrescenta 20 reais a cada consulta de março, se rodar duas vezes, põe 40 reais a mais em cada uma. Em vez de somar, escreva a condição pelo estado: troque só o que ainda vale 150 por 130.",
+  "Assim, a segunda execução não encontra linhas e não faz nada. Teste a repetição numa cópia antes de rodar no banco de verdade."
+ ],
+ "exemplo": "A correção troca 150 por 130 só nas linhas que ainda têm 150. Rodada duas vezes, a segunda passada acha zero linhas e termina sem alterar nada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar soma ou acréscimo, que acumula a cada execução.",
+  "Filtrar só pela data, sem olhar o valor que ainda está errado."
+ ],
+ "desafio": {
+  "pergunta": "O script caiu no meio e você não sabe quantas linhas ele já mudou. Dá para rodar de novo?",
+  "resposta": "Dá, se a condição for o valor errado. Ele pega só o que ainda está em 150 e não mexe no que já virou 130."
+ }
+}

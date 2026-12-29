@@ -1,0 +1,28 @@
+{
+ "id": "g-rvdesc",
+ "nome": "Descrição da mudança",
+ "pai": "g-revisao",
+ "ordem": 4,
+ "lugar": "Fica dentro de Revisão de código porque é o que o revisor lê antes do código.",
+ "patente": 6,
+ "motivo": "Sem saber a intenção, só dá para julgar estilo.",
+ "frase": "Descrição da mudança é o texto que diz o que muda, por que muda, como foi testado e onde o revisor deve olhar primeiro.",
+ "explicacao": [
+  "Sem a descrição, o revisor só vê as linhas e não sabe a intenção. Ele julga o estilo e perde o que importa: se a mudança faz o que devia.",
+  "Uma boa descrição tem cinco partes curtas: o que muda, por que, como foi testado, onde olhar e o que ficou de fora, para o revisor não procurar o que não existe."
+ ],
+ "exemplo": "A colega abre a mudança do cupom com a descrição: o cupom agora tem valor fixo, o total nunca fica abaixo de zero, e a função de total é o lugar para olhar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Descrever o que o código faz, linha por linha, sem dizer o porquê.",
+  "Escrever só Ajustes, sem dizer o que muda."
+ ],
+ "desafio": {
+  "pergunta": "A descrição diz que o teste passou, mas não diz qual caso ele cobre. O revisor deve aprovar?",
+  "resposta": "Não ainda. Peça o caso testado, como a compra menor que o cupom. Sem ele, o teste verde não prova a regra."
+ }
+}

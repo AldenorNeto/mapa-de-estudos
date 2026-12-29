@@ -1,0 +1,28 @@
+{
+ "id": "dec-semconf",
+ "nome": "Quando ninguém consegue conferir",
+ "pai": "dec-semia",
+ "ordem": 2,
+ "lugar": "Fica dentro de Quando não usar IA porque é o caso em que o erro passaria sem ser visto.",
+ "patente": 8,
+ "motivo": "Resposta que não se verifica e tem consequência não deve sair de um modelo sozinho.",
+ "frase": "É quando a resposta de um modelo tem consequência séria e ninguém tem como conferir se ela está certa.",
+ "explicacao": [
+  "Um erro que ninguém percebe não é corrigido. Se a saída afeta alguém e a conferência custa mais que refazer o trabalho, o modelo não deve responder sozinho.",
+  "Antes de usar, compare o custo do erro com o custo de conferir. Se o erro custa caro e conferir é difícil, a saída pode ser uma pessoa decidindo, com o modelo só ajudando."
+ ],
+ "exemplo": "Um sistema resume reclamações de clientes para decidir quem recebe reembolso. O resumo sai pronto, sem a fonte marcada, e ninguém tem tempo de abrir cada reclamação.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Confiar no resumo porque ele parece bem escrito.",
+  "Deixar o modelo decidir sem uma pessoa poder olhar o caso."
+ ],
+ "desafio": {
+  "pergunta": "Se a equipe checar só uma resposta em dez, basta?",
+  "resposta": "Não, se o erro for caro. Uma amostra mostra a taxa de erro, mas não protege o caso que passou sem olhar. Decida pelo custo do erro."
+ }
+}

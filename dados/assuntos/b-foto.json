@@ -1,0 +1,28 @@
+{
+ "id": "b-foto",
+ "nome": "Copiar o valor no momento",
+ "pai": "b-tempo",
+ "ordem": 2,
+ "lugar": "Fica dentro de Valor que muda com o tempo porque é gravar no pedido o preço daquele dia.",
+ "patente": 7,
+ "motivo": "Pedido antigo que lê o preço atual muda de valor sozinho.",
+ "frase": "Copiar o valor no momento é gravar num registro o preço ou dado usado naquela hora, para ele não mudar quando o cadastro mudar.",
+ "explicacao": [
+  "Um pedido guarda o preço que foi cobrado. Assim, mudar o cadastro depois não altera o que já foi vendido.",
+  "Copiar tem custo: o dado fica repetido e, se o erro for descoberto, precisa de acerto. Use a cópia quando o valor antigo importa; caso contrário, referencie o cadastro."
+ ],
+ "exemplo": "Um pedido de 100 edredons é fechado a R$ 30. No mês seguinte, o cadastro sobe para R$ 36. O pedido continua mostrando R$ 30, porque o preço foi copiado nele.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Ler o preço do cadastro em pedido antigo.",
+  "Copiar valores que ninguém vai usar para explicar o passado."
+ ],
+ "desafio": {
+  "pergunta": "Um pedido copiou o preço errado por um erro de digitação. Basta corrigir o cadastro?",
+  "resposta": "Não. O cadastro corrigido não muda o pedido, que tem a cópia errada. Decida se o pedido também é corrigido e registre quando e por quê."
+ }
+}
