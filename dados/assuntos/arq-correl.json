@@ -1,0 +1,29 @@
+{
+ "id": "arq-correl",
+ "nome": "Falha correlacionada",
+ "pai": "arq-disp",
+ "ordem": 3,
+ "lugar": "Fica dentro de Disponibilidade porque é o motivo de cópias caírem juntas.",
+ "patente": 7,
+ "motivo": "A conta de redundância mente quando as cópias dividem energia, código ou configuração.",
+ "padrao": true,
+ "frase": "Falha correlacionada é quando duas cópias caem juntas por causa de uma mesma causa, e a conta de redundância deixa de valer.",
+ "explicacao": [
+  "Duas cópias de 99 por cento dão 99,99 por cento só se as falhas forem independentes. Se estão no mesmo rack, na mesma rede ou na mesma versão de software, um defeito derruba as duas de uma vez.",
+  "As causas comuns são previsíveis: a mesma fonte de energia, o mesmo certificado que vence na mesma hora, a mesma configuração errada publicada para todas.",
+  "Para separar as cópias, ponha cada uma com energia e rede próprias e atualize uma de cada vez. Depois teste: derrube uma de propósito e veja se a outra segue sozinha."
+ ],
+ "exemplo": "As duas cópias do banco de dados ficam no mesmo rack. Numa queda de energia, as duas param juntas, e o pagamento espera até a energia voltar.",
+ "erros": [
+  "Somar cópias sem perguntar onde elas ficam, quem as atualiza e de quem dependem.",
+  "Separar as cópias de lugar, mas atualizá-las juntas, com a mesma configuração errada."
+ ],
+ "desafio": {
+  "pergunta": "As cópias estão em racks diferentes, mas um script as atualiza no mesmo minuto. A conta de 99,99 por cento ainda vale?",
+  "resposta": "Não totalmente. Os racks são diferentes, mas o script leva o mesmo defeito às duas, então a falha é correlacionada. É preciso atualizar uma de cada vez e testar a volta."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

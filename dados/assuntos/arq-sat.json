@@ -1,0 +1,29 @@
+{
+ "id": "arq-sat",
+ "nome": "Teto de escalabilidade",
+ "pai": "arq-escala",
+ "ordem": 4,
+ "lugar": "Fica dentro de Escalabilidade porque é o limite que aparece quando somar máquinas deixa de render.",
+ "patente": 5,
+ "motivo": "Explica por que dobrar máquinas não dobra a capacidade, o que muda a conta do orçamento.",
+ "frase": "Teto de escalabilidade é o ponto em que somar máquinas deixa de ajudar, ou até atrapalha, por causa da disputa e da coordenação.",
+ "explicacao": [
+  "Algumas partes do trabalho disputam um recurso comum, como uma fila, um banco ou um bloqueio. Quanto mais máquinas esperam por ele, menor o ganho de cada nova máquina. A curva sobe, depois achata.",
+  "Coordenar também custa. As máquinas precisam trocar mensagens para manter os dados iguais, e essa conversa cresce mais depressa que o número delas. Com o tempo, a soma pode deixar o sistema mais lento.",
+  "Por isso é preciso medir antes de comprar. Meça a vazão com uma máquina, duas, quatro e oito, e veja onde a curva deixa de subir."
+ ],
+ "exemplo": "Uma equipe testa um sistema com 1, 2, 4 e 8 máquinas. Com uma, aguenta 100 pedidos por segundo. Com duas, 190. Com quatro, 300. Com oito, 280. A partir de quatro, somar máquinas deixou de ajudar. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que cada máquina nova dá o mesmo ganho que a anterior.",
+  "Descobrir o teto só depois de comprar as máquinas."
+ ],
+ "desafio": {
+  "pergunta": "Com oito máquinas, o sistema atende menos pedidos por segundo que com quatro. Qual é a primeira coisa a investigar?",
+  "resposta": "O recurso comum ou a coordenação entre as máquinas. Confira se todas disputam a mesma fila ou o mesmo bloqueio."
+ }
+}

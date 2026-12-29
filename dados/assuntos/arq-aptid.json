@@ -1,0 +1,28 @@
+{
+ "id": "arq-aptid",
+ "nome": "Função de aptidão",
+ "pai": "arq-evol",
+ "ordem": 1,
+ "lugar": "Fica dentro de Arquitetura evolutiva porque é o teste que vigia uma qualidade enquanto a arquitetura muda.",
+ "patente": 6,
+ "motivo": "Transforma regra de arquitetura em verificação que barra também o código gerado por IA.",
+ "padrao": true,
+ "frase": "Função de aptidão é um teste automático que mede uma qualidade da arquitetura e falha quando ela piora.",
+ "explicacao": [
+  "Uma regra escrita num documento é lida uma vez e esquecida. Uma função de aptidão transforma a regra em teste que roda a cada mudança. Se a camada de tela passa a chamar o banco direto, o teste falha antes de o código chegar à produção.",
+  "Ela mede coisas objetivas: uma dependência proibida entre pastas, um tempo de resposta acima de um limite, ou o número de ligações de um módulo. O teste roda no CI, e a mesma verificação barra o código escrito à mão e o gerado por IA. O teste precisa seguir a chamada real, porque ler só o import deixa passar o acesso feito por outra pasta."
+ ],
+ "exemplo": "O time proíbe que a pasta de telas importe a pasta do banco, e fixa um limite de tempo para a resposta da busca. O CI falha a mudança que passa de um dos dois.",
+ "erros": [
+  "Escrever a regra num documento e esperar que alguém a lembre na revisão.",
+  "Medir uma qualidade que não se mede de forma objetiva, como elegância, e chamar isso de teste."
+ ],
+ "desafio": {
+  "pergunta": "A tela passa a chamar o banco por uma função auxiliar de outra pasta. O teste de importação ainda pega?",
+  "resposta": "Não, se ele só olha o import direto. A função de aptidão precisa medir a dependência real, pelas chamadas, e não só pelo texto da importação."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

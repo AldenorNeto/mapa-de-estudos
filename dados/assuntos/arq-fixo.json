@@ -1,0 +1,28 @@
+{
+ "id": "arq-fixo",
+ "nome": "Custo fixo e custo por uso",
+ "pai": "arq-custo",
+ "ordem": 1,
+ "lugar": "Fica dentro de Custo de operação porque são as duas parcelas que formam a conta mensal.",
+ "patente": 6,
+ "motivo": "A escolha entre pagar ligado ou por uso vira ou desvira conforme o volume, e a conta precisa ser feita.",
+ "frase": "Custo fixo é o que se paga todo mês, use ou não. Custo por uso cresce a cada requisição, pedido ou cliente atendido.",
+ "explicacao": [
+  "Um servidor ligado 24 horas custa o mesmo se ninguém usa. Esse é custo fixo. Já um serviço cobrado por requisição custa zero sem uso e sobe junto com o volume.",
+  "Para decidir, ache o ponto em que as duas contas empatam. Acima dele, o fixo sai mais barato. Abaixo, o por uso compensa. A conta é simples: custo fixo dividido pelo custo por uso de cada item."
+ ],
+ "exemplo": "Números inventados para ilustrar. Um servidor fixo custa 300 reais por mês. Um serviço por uso cobra 0,02 real por requisição. Os dois empatam em 15.000 requisições, porque 300 dividido por 0,02 dá 15.000.",
+ "erros": [
+  "Comparar só o preço unitário, sem olhar quantas requisições entram no mês.",
+  "Achar que o por uso é sempre mais barato porque cobra pouco no início."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, com 40.000 requisições por mês, qual opção sai mais barata?",
+  "resposta": "O fixo, a 300 reais. O por uso sairia a 800 reais, porque 40.000 vezes 0,02 dá 800."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

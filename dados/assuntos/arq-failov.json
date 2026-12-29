@@ -1,0 +1,29 @@
+{
+ "id": "arq-failov",
+ "nome": "Troca automática para a reserva",
+ "pai": "arq-disp",
+ "ordem": 4,
+ "lugar": "Fica dentro de Disponibilidade porque é o passo que transforma uma cópia parada em disponibilidade.",
+ "patente": 7,
+ "motivo": "A troca pode falhar, perder gravações ou deixar dois donos, e quase nunca é testada.",
+ "padrao": true,
+ "frase": "Troca automática para a reserva é quando o próprio sistema percebe a queda da peça principal, promove a cópia e manda o tráfego para ela.",
+ "explicacao": [
+  "A troca tem três passos. Detectar: o sistema percebe que a principal parou, geralmente porque os sinais de vida deixam de chegar. Promover: a cópia passa a ser a principal. Redirecionar: o tráfego vai para ela, sem alguém mudar endereço na mão.",
+  "Três coisas dão errado. Se a cópia estava atrasada, perde as gravações mais recentes. Se a principal só estava lenta, as duas podem gravar ao mesmo tempo, o que se chama split brain. E a troca pode simplesmente não funcionar.",
+  "Por isso a troca precisa de teste regular, com queda provocada em horário combinado. Um teste que passou uma vez não garante que a próxima passa."
+ ],
+ "exemplo": "A cópia do banco de dados percebe que a principal parou de responder e se promove. Em poucos segundos, o tráfego do pagamento já vai para ela.",
+ "erros": [
+  "Confiar que a troca funciona porque ela nunca foi testada com uma queda de verdade.",
+  "Promover a cópia sem garantir que a principal antiga não volta a gravar."
+ ],
+ "desafio": {
+  "pergunta": "A principal não caiu, só ficou lenta, e a cópia se promoveu. Quem grava agora?",
+  "resposta": "As duas podem gravar: é o split brain. A troca precisa tirar a antiga do jogo antes de a cópia assumir. Se não tirar, as gravações de um lado se perdem no outro."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

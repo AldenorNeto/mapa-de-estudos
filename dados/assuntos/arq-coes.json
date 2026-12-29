@@ -5,15 +5,23 @@
  "ordem": 1,
  "lugar": "Fica dentro de Fronteiras entre componentes porque é o critério para julgar se um corte ficou no lugar certo.",
  "patente": 8,
- "motivo": "Código gerado costuma copiar uma regra em vez de reaproveitar, e a cópia escondida só aparece quando um lado muda e o outro não.",
+ "motivo": "Dá o critério para julgar se um corte ficou no lugar certo: junto o que muda pelo mesmo motivo, separado o resto.",
  "padrao": true,
  "frase": "Coesão é o quanto o que está junto muda pelo mesmo motivo; acoplamento é o quanto uma parte precisa mudar quando outra muda.",
+ "problema": "Uma loja muda o limite do frete grátis de 200 para 250 reais, e só a tela do carrinho acompanha a mudança. O e-mail continua prometendo frete grátis a partir de 200, e o cliente reclama do valor cobrado.",
  "explicacao": [
-  "O alvo é coesão alta e acoplamento baixo: o que muda junto fica junto. A dependência que aparece no código, como uma chamada ou um import, é a fácil de ver.",
+  "O alvo é coesão alta e acoplamento baixo: o que muda junto fica junto. A dependência que aparece no código, como uma chamada ou um import, é a fácil de ver. No caso do frete, o limite aparece nos dois arquivos, e quem muda um esquece o outro.",
   "A difícil não deixa rastro no código. Dois módulos leem a mesma tabela, e renomear uma coluna quebra o outro. Os dois sabem que o código 3 significa cancelado. Um só funciona se o outro rodar antes. A mesma regra foi escrita duas vezes.",
   "Para achar, veja no histórico do repositório quais arquivos mudam no mesmo commit. É só pista: reformatar mistura tudo. A saída é dar um dono à regra ou ao dado e deixar os outros pedirem a ele."
  ],
- "exemplo": "Uma loja calcula o frete grátis no carrinho e, em outro arquivo, no e-mail. O limite sobe de 200 para 250 reais só no carrinho, e o e-mail promete o que a compra não dá.",
+ "exemplo": {
+  "cena": "Uma loja calcula o frete grátis no carrinho e, em outro arquivo, no e-mail de confirmação.",
+  "passos": [
+   "O limite sobe de 200 para 250 reais, mas só no carrinho.",
+   "O e-mail segue prometendo frete grátis a partir de 200 reais.",
+   "Um cliente compra por 220 reais, recebe o e-mail com frete grátis e paga o frete no pedido."
+  ]
+ },
  "figuras": [
   {
    "tipo": "matriz",
@@ -54,10 +62,17 @@
    ]
   }
  ],
+ "partes": {
+  "arq-oculto": "Mostra a dependência que não aparece no código, a mais perigosa porque não deixa rastro.",
+  "arq-direc": "Decide qual lado conhece o outro, para que o estável não dependa do que muda muito.",
+  "arq-ciclo": "Mostra o caso em que duas partes não podem ser entendidas nem mudadas em separado.",
+  "arq-conw": "Explica de onde vem parte do acoplamento: o desenho copia a comunicação entre os times."
+ },
  "erros": [
   "Juntar dois trechos só porque se parecem.",
   "Achar que separar em dois serviços desacopla o que muda junto."
  ],
+ "comecar": "Antes de cortar, liste no histórico do repositório os arquivos que mudam juntos e veja quem é o dono de cada regra.",
  "desafio": {
   "pergunta": "Na loja, o carrinho passa a chamar o serviço de e-mail só para ler o limite do frete. Resolveu?",
   "resposta": "Acabou a cópia, mas o dono ficou errado: a compra agora depende do e-mail. A regra deve morar no módulo de frete, e carrinho e e-mail perguntam a ele."

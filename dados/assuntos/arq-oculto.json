@@ -1,0 +1,28 @@
+{
+ "id": "arq-oculto",
+ "nome": "Acoplamento escondido",
+ "pai": "arq-coes",
+ "ordem": 1,
+ "lugar": "Fica dentro de Acoplamento e coesão porque é o tipo de dependência que o código não mostra.",
+ "patente": 7,
+ "motivo": "Quebra em produção sem erro de compilação, e a IA que só lê um arquivo não o enxerga.",
+ "frase": "Acoplamento escondido é a dependência entre partes que não aparece no código, como dois módulos que leem o mesmo número com o mesmo sentido.",
+ "explicacao": [
+  "Um import ou uma chamada aparece na leitura do código. A dependência escondida não deixa rastro: nada no texto liga os dois lados.",
+  "No exemplo, o número 3 significa cancelado nos dois módulos. A regra não está escrita em nenhum lugar que os dois leiam, e um lado quebra se o outro mudar o número sozinho."
+ ],
+ "exemplo": "Um sistema de pedidos grava o status como número, e o painel de vendas lê o mesmo número. Quando a equipe de pedidos troca o 3 por 5, o painel mostra pedidos cancelados como ativos, e nenhum teste de compilação avisa.",
+ "erros": [
+  "Procurar só imports, porque a dependência escondida não aparece neles.",
+  "Achar que o código compila, então está tudo certo: o número errado passa sem aviso."
+ ],
+ "desafio": {
+  "pergunta": "Na história do pedido, a equipe quer trocar o 3 por 7 e avisar o painel depois. O que pode dar errado?",
+  "resposta": "Durante o intervalo, o painel lê 3 como cancelado e os pedidos cancelados com 7 aparecem como ativos. Atualizar o painel antes da troca evita o erro."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

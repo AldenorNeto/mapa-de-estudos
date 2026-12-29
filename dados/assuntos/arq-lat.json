@@ -5,14 +5,22 @@
  "ordem": 3,
  "lugar": "Fica dentro de Atributos de qualidade porque mede o tempo que o usuário sente em cada ação.",
  "patente": 7,
- "motivo": "A lentidão é a queixa mais comum e a mais difícil de corrigir depois.",
+ "motivo": "A lentidão costuma aparecer com o sistema já em uso, e tirar saltos do caminho depois é caro.",
  "padrao": true,
  "frase": "Latência é o tempo que um pedido leva desde o clique até a resposta chegar à tela.",
  "explicacao": [
   "Cada parte pela qual o pedido passa soma tempo: a rede, a fila, a consulta ao banco. Medir cada trecho mostra onde o tempo se perde, o que é mais útil do que um número único.",
-  "Por isso a divisão afeta a latência. Cada salto entre duas partes separadas custa uma viagem pela rede. Partes demais para uma única ação deixam a resposta lenta, mesmo que cada parte seja rápida sozinha."
+  "Por isso a divisão afeta a latência. Cada salto entre duas partes separadas custa uma viagem pela rede. Partes demais para uma única ação deixam a resposta lenta, mesmo que cada parte seja rápida sozinha.",
+  "Medir também pede cuidado. Uma média só não diz quanto espera a ponta lenta, e é ela que o cliente mais azarado sente. Os assuntos de dentro mostram como olhar a espera típica e a ponta lenta. Eles também mostram como repartir a meta entre os trechos."
  ],
- "exemplo": "Um botão de comprar faz quatro chamadas em sequência: estoque, preço, imposto e pagamento. Cada chamada leva 80 milissegundos, então juntas levam 320 milissegundos. Se as duas primeiras forem em paralelo, e as outras duas também, o tempo cai para cerca de 160. Números inventados para o exemplo.",
+ "exemplo": {
+  "cena": "Um botão de comprar faz quatro chamadas em sequência: estoque, preço, imposto e pagamento. Números inventados para o exemplo.",
+  "passos": [
+   "Cada chamada leva 80 milissegundos, então as quatro juntas levam 320.",
+   "A equipe junta as duas primeiras em paralelo, e as outras duas também.",
+   "O tempo cai para cerca de 160 milissegundos, sem mudar nenhuma regra da compra."
+  ]
+ },
  "figuras": [
   {
    "tipo": "barras",
@@ -43,5 +51,12 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Uma tela demora três segundos para abrir. O time de produto diz que está lenta, mas cada parte do sistema afirma que a sua responde rápido. Ninguém sabe onde o tempo se perde.",
+ "partes": {
+  "arq-perc": "Como medir a espera pelo típico e pela ponta lenta, sem usar média.",
+  "arq-orclat": "Como repartir a meta total entre os trechos, com a conta fechando.",
+  "arq-leque": "Por que muitas chamadas em paralelo deixam a resposta mais lenta do que parece."
+ },
+ "comecar": "Escolha uma ação do usuário e liste os trechos que ela atravessa. Meça o tempo de cada um, no caso típico e no pior caso."
 }

@@ -1,0 +1,28 @@
+{
+ "id": "arq-conw",
+ "nome": "Lei de Conway",
+ "pai": "arq-coes",
+ "ordem": 4,
+ "lugar": "Fica dentro de Acoplamento e coesão porque explica de onde vem parte do acoplamento: o desenho copia quem conversa com quem.",
+ "patente": 6,
+ "motivo": "Cortar o sistema contra a divisão dos times gera fila e reunião em toda mudança.",
+ "frase": "A Lei de Conway diz que o desenho de um sistema tende a copiar a forma como as pessoas que o criam se comunicam.",
+ "explicacao": [
+  "Duas equipes que quase não se falam costumam criar dois módulos que quase não se falam. Cada time faz a sua parte e o contrato entre eles vira o ponto de atrito.",
+  "Por isso, cortar o sistema em partes que não batem com os times cria fila: cada mudança passa por reunião entre equipes que não têm dono comum. Para mudar o desenho, muitas vezes é preciso mudar primeiro quem fala com quem."
+ ],
+ "exemplo": "Um time de pagamentos e um time de entregas dividem um módulo de frete. Cada mudança no frete exige reunião entre os dois, e o módulo cresce torto, com regras de dois donos. Quando o frete passa para o time de entregas, a fila some.",
+ "erros": [
+  "Achar que a lei é uma regra de qualidade, quando é só uma tendência observada.",
+  "Tentar cortar o sistema sem olhar a divisão dos times, e esperar que o time se ajuste depois."
+ ],
+ "desafio": {
+  "pergunta": "No caso do frete, o time de entregas assume o módulo, mas o time de pagamentos ainda precisa do cálculo. Qual é o passo seguinte?",
+  "resposta": "Definir uma interface de cálculo que o pagamento usa, e deixar só o time de entregas mudar o que está por trás dela."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

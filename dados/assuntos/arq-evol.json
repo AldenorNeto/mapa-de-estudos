@@ -8,18 +8,60 @@
  "motivo": "Sem verificação automática, cada mudança, sua ou da IA, pode furar uma fronteira sem ninguém notar, até a divisão existir só no desenho.",
  "padrao": true,
  "frase": "Arquitetura evolutiva é mudar a estrutura de um sistema em passos pequenos, com testes automáticos que avisam quando uma qualidade piora.",
+ "problema": "Um time muda a estrutura do sistema em grandes saltos. Um mês depois, o módulo de pedidos já lê as tabelas de cobrança, e ninguém percebe que a divisão existia só no desenho.",
+ "exemplo": {
+  "cena": "Uma loja não sabe se precisa de um broker de mensagens. Ela envia os avisos por uma interface própria, apoiada numa tabela do banco.",
+  "passos": [
+   "A loja envia os avisos pela interface própria, e a tabela do banco guarda a fila por enquanto.",
+   "Um teste de dependência reprova qualquer módulo que leia a tabela de avisos sem passar pela interface.",
+   "O atraso dos avisos passa a ser medido. Quando ele passa de 1 minuto, a troca por um broker deixa de poder esperar."
+  ]
+ },
  "explicacao": [
+  "A história mostrou que a loja não precisou decidir no começo. Ela isolou a escolha atrás de uma interface e deixou um teste guardar a divisão.",
   "Não se acerta tudo no começo, porque a necessidade muda com o uso. O objetivo é que errar custe pouco: passos pequenos que podem ser desfeitos.",
-  "Cada qualidade importante vira uma função de aptidão: uma verificação objetiva de que ela ainda vale. Por exemplo, um teste que reprova quando pedidos importa o interior de cobrança, ou um limite de tempo no teste de carga. Na integração contínua, ela barra o erro antes de juntar o código. Ela só protege o que mede.",
-  "Também se adia a decisão até o último momento responsável, quando esperar mais começa a fechar opções. Isso pede isolar o ponto atrás de uma interface e dizer qual sinal obriga a decidir."
+  "Cada qualidade importante vira uma função de aptidão, uma verificação objetiva de que ela ainda vale. Na integração contínua, ela barra o erro antes de juntar o código. Ela só protege o que mede.",
+  "A decisão se adia até o último momento responsável. Isso pede isolar o ponto atrás de uma interface e dizer qual sinal obriga a decidir."
  ],
- "exemplo": "Uma loja não sabe se precisa de um broker de mensagens. Ela envia os avisos por uma interface própria, apoiada numa tabela do banco, e decide trocar quando o atraso passar de 1 minuto.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O ciclo de uma mudança pequena",
+   "passos": [
+    [
+     "passo",
+     "Muda um pedaço",
+     "um passo pequeno, que pode ser desfeito"
+    ],
+    [
+     "passo",
+     "Roda as verificações",
+     "no CI, antes de juntar o código"
+    ],
+    [
+     "decisao",
+     "Alguma qualidade piorou?",
+     "se sim, a mudança para"
+    ],
+    [
+     "fim",
+     "Mudança aceita",
+     "a divisão segue valendo"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "arq-aptid": "verifica no CI cada qualidade que a arquitetura promete, e barra a mudança que a quebra",
+  "arq-adiar": "mostra quando a decisão deixa de poder esperar e como guardar a escolha atrás de uma interface"
+ },
  "erros": [
   "Escrever a regra num documento, sem teste que avise quando ela deixa de valer.",
   "Criar interface para tudo por medo de mudar."
  ],
+ "comecar": "Escolha uma qualidade que não pode piorar, como dependência entre módulos. Escreva um teste que a reprova e rode no CI antes de juntar o código.",
  "desafio": {
-  "pergunta": "Um agente de IA faz o módulo de pedidos da loja ler direto as tabelas de cobrança, e os testes passam. O que faltava?",
+  "pergunta": "Um agente de IA faz o envio de avisos ler direto a tabela de avisos, e os testes passam. O que faltava?",
   "resposta": "Uma função de aptidão que reprova o acesso às tabelas de outro módulo, por teste ou por permissão no banco."
  },
  "origem": {

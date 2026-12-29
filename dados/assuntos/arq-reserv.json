@@ -1,0 +1,29 @@
+{
+ "id": "arq-reserv",
+ "nome": "Reserva para perder uma máquina",
+ "pai": "arq-capac",
+ "ordem": 2,
+ "lugar": "Fica dentro de Planejamento de capacidade porque é a folga planejada para a capacidade sobreviver a uma falha.",
+ "patente": 6,
+ "motivo": "O conjunto que aguenta o pico inteiro pode cair em cascata quando uma única máquina sai.",
+ "frase": "Manter uma máquina a mais, para que o pico caiba no que sobra quando uma delas para.",
+ "explicacao": [
+  "Uma máquina para por falha, implantação ou manutenção. Se a capacidade era exatamente o pico, a carga não cabe no que sobra.",
+  "A regra N+1 acrescenta uma máquina além do necessário. Conta-se quanto sobra depois de uma queda: se a soma do que resta cobre o pico, a perda de uma não derruba o sistema.",
+  "Sem essa folga, vem a cascata. As que sobram recebem mais carga, passam do limite e também caem, uma após a outra."
+ ],
+ "exemplo": "Com pico de 50 pedidos por segundo, a loja tinha três máquinas de 20 cada. Uma parou, e as duas restantes somam 40, menos que o pico. Com quatro máquinas, a soma sem uma é 60, que cobre o pico e ainda sobra 10.",
+ "erros": [
+  "Contar a máquina extra como folga, sem conferir o que resta depois de uma falha.",
+  "Dimensionar exatamente para o pico e achar que a queda de uma máquina é improvável."
+ ],
+ "desafio": {
+  "pergunta": "Com quatro máquinas de 20 por segundo e pico de 50, quantas podem parar antes de faltar capacidade?",
+  "resposta": "Uma. Sem uma máquina sobram 60, que cobrem o pico. Sem duas, sobram 40, e a carga não cabe."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

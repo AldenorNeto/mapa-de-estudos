@@ -1,0 +1,28 @@
+{
+ "id": "arq-subst",
+ "nome": "Substituir uma decisão",
+ "pai": "arq-adr",
+ "ordem": 2,
+ "lugar": "Fica dentro de Registro de decisão de arquitetura porque é o que acontece com o registro quando o contexto muda.",
+ "patente": 5,
+ "motivo": "Apagar o registro antigo apaga o motivo e faz o time repetir a discussão.",
+ "padrao": true,
+ "frase": "Substituir uma decisão é escrever um registro novo quando a escolha muda, e marcar o antigo como substituído, sem apagá-lo.",
+ "explicacao": [
+  "Quando o contexto muda, a decisão antiga pode deixar de valer. Não se edita o registro antigo, porque ele guarda o motivo de quando foi tomado. Escreve-se um registro novo, que diz o que mudou e por quê.",
+  "O registro antigo recebe a marca de substituído, com o número do novo. Quem chega depois vê a história inteira. Um sinal para revisar: o volume ou o custo passam do que o registro previa."
+ ],
+ "exemplo": "O time usava um só banco para tudo. Quando o volume cresceu, um registro novo separa a leitura, e o antigo passa a apontar para ele.",
+ "erros": [
+  "Editar o registro antigo para dizer a decisão nova, e perder o motivo da primeira.",
+  "Apagar o registro substituído, porque parece lixo."
+ ],
+ "desafio": {
+  "pergunta": "O registro novo foi escrito, mas o antigo não recebeu a marca. O que quem lê o antigo entende?",
+  "resposta": "Pode achar que a decisão ainda vale e seguir o caminho errado. A marca no antigo é o que avisa que ele não manda mais."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

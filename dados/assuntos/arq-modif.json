@@ -1,0 +1,29 @@
+{
+ "id": "arq-modif",
+ "nome": "Modificabilidade",
+ "pai": "arq-qual",
+ "ordem": 5,
+ "lugar": "Fica dentro de Atributos de qualidade porque é o atributo de qualidade sobre o custo de mudar.",
+ "patente": 7,
+ "motivo": "Pesa aos poucos, quando as mudanças se acumulam, e quase não aparece numa demonstração, que não muda nada.",
+ "frase": "Modificabilidade é quanto custa, em tempo e em risco, fazer uma mudança que é provável acontecer no futuro.",
+ "explicacao": [
+  "Ela se mede com cenários de mudança. Um cenário diz o que muda, quem pede e quanto se aceita gastar. Por exemplo: trocar o provedor de pagamento em duas semanas, sem parar a loja.",
+  "A mudança fica barata quando cada regra mora num lugar só. Quando a mesma regra aparece em muitos pontos, cada mudança exige achar todos eles, e é aí que os erros entram.",
+  "Esse atributo quase não aparece numa demonstração, porque a demonstração não muda nada. Ele pesa aos poucos, quando as mudanças se acumulam e cada uma custa mais que a anterior."
+ ],
+ "exemplo": "Uma loja quer aceitar um novo tipo de pagamento. Se a regra está num módulo só, a mudança toca um arquivo. Se está copiada em seis telas, a mudança leva semanas e cada tela pode quebrar.",
+ "erros": [
+  "Medir só o custo de construir e nunca o de mudar depois.",
+  "Achar que código limpo dispensa dizer qual mudança é provável."
+ ],
+ "desafio": {
+  "pergunta": "A loja precisa aceitar mais um tipo de pagamento. Quantos lugares você espera mexer, se a regra estiver num módulo só?",
+  "resposta": "Um. A regra fica no módulo de pagamento, e as telas chamam esse módulo. Se a regra estivesse copiada em seis telas, a conta subiria para seis."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

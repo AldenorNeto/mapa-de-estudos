@@ -1,0 +1,28 @@
+{
+ "id": "arq-unit",
+ "nome": "Custo por pedido",
+ "pai": "arq-custo",
+ "ordem": 2,
+ "lugar": "Fica dentro de Custo de operação porque traduz a conta mensal para o tamanho do que o negócio vende.",
+ "patente": 6,
+ "motivo": "Mostra o custo de cada venda, que o total do mês esconde, e deixa comparar meses com volumes diferentes.",
+ "frase": "Custo por pedido é a conta do mês dividida pelo número de pedidos, e mostra quanto cada venda custa para manter o sistema.",
+ "explicacao": [
+  "O total do mês diz quanto se gastou, mas não diz se cada venda dá lucro. Dividir a conta pelo volume mostra o custo de um pedido. Assim dá para comparar meses com volumes diferentes.",
+  "Antes de dividir, escolha as parcelas que entram. Custos que sobem com cada pedido, como a taxa de pagamento, entram sempre. Os que não mudam com o volume, como o aluguel, entram só se a pergunta for quanto custa manter a operação inteira."
+ ],
+ "exemplo": "Números inventados para ilustrar. A conta do mês soma 12.000 reais e a loja faz 1.200 pedidos. Dividindo 12.000 por 1.200, cada pedido custa 10 reais.",
+ "erros": [
+  "Dividir por um só dos custos e chamar o resultado de custo do pedido.",
+  "Comparar meses sem olhar se o volume de pedidos mudou entre eles."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo exemplo, a loja chega a 1.500 pedidos e a conta sobe para 13.500 reais. O custo por pedido subiu ou caiu?",
+  "resposta": "Caiu, de 10 para 9 reais, porque 13.500 dividido por 1.500 dá 9. A conta cresceu menos que o volume."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

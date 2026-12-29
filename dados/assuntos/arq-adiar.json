@@ -1,0 +1,28 @@
+{
+ "id": "arq-adiar",
+ "nome": "Último momento responsável",
+ "pai": "arq-evol",
+ "ordem": 2,
+ "lugar": "Fica dentro de Arquitetura evolutiva porque é a regra de quando tomar uma decisão que ainda pode esperar.",
+ "patente": 5,
+ "motivo": "Decidir cedo demais trava opções, e tarde demais também.",
+ "padrao": true,
+ "frase": "Último momento responsável é adiar uma decisão até o ponto em que esperar mais custaria mais do que decidir.",
+ "explicacao": [
+  "Decidir cedo demais trava opções que ainda não se conhecem. Decidir tarde demais deixa o time sem saída quando a conta chega. A regra é adiar até o último momento em que a decisão ainda pode ser tomada com segurança.",
+  "Adiar não é deixar de pensar. Para a espera ser segura, a parte que muda precisa de uma interface que aceite as duas opções. E o time precisa saber qual sinal obriga a decidir, como um prazo, um custo ou um pedido que não cabe no modelo atual."
+ ],
+ "exemplo": "O time ainda não sabe qual banco usar. Cria uma interface de acesso aos dados. Quando o volume passa do que o banco atual aguenta, a decisão vira obrigatória.",
+ "erros": [
+  "Escolher a tecnologia no primeiro dia, só para ter uma resposta.",
+  "Adiar sem interface, de modo que a decisão adiada espalha dependências pelo código."
+ ],
+ "desafio": {
+  "pergunta": "A interface existe, mas a escolha do banco segue adiada há meses, sem sinal de mudança. Ainda vale esperar?",
+  "resposta": "Vale, enquanto o sinal não chegou e a interface isola a escolha. Se o volume já pede outro banco, a decisão deixou de poder esperar."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

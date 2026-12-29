@@ -1,0 +1,29 @@
+{
+ "id": "arq-contr",
+ "nome": "Contrato entre componentes",
+ "pai": "arq-front",
+ "ordem": 7,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque é o que um lado promete ao outro na fronteira.",
+ "patente": 7,
+ "motivo": "Sem promessa escrita e testada, qualquer mudança interna quebra quem depende.",
+ "frase": "Contrato entre componentes é a promessa escrita sobre o que um componente recebe e devolve, para que os outros dependam dela sem ler o código.",
+ "explicacao": [
+  "O contrato lista os campos de entrada e de saída, o tipo de cada um e o que significam. Também diz quais erros podem voltar. Quem depende dele não precisa saber como o serviço calcula o resultado.",
+  "Mudança compatível acrescenta algo novo que ninguém é obrigado a usar, como um campo opcional. Mudança incompatível renomeia, remove ou muda o tipo de um campo, e quebra quem já depende da forma antiga.",
+  "Para não quebrar ninguém, a mudança incompatível entra como versão nova, e a antiga segue no ar até os dependentes migrarem. Antes de publicar, a verificação roda os testes do contrato dos dois lados."
+ ],
+ "exemplo": "Um serviço de frete recebe o CEP e o peso e devolve o prazo em dias. O contrato diz esses nomes, esses tipos e que o prazo é um número inteiro. As lojas usam só essa forma.",
+ "erros": [
+  "Renomear um campo achando que só o próprio serviço usa.",
+  "Escrever o contrato depois do código, quando já não dá para voltar sem quebrar alguém."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de frete quer trocar o campo prazo por prazoDias, mas as lojas ainda leem prazo. O que fazer?",
+  "resposta": "Acrescentar prazoDias e manter prazo por uma versão, até as lojas migrarem. Só então remover o antigo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

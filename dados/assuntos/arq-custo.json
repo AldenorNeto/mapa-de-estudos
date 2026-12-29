@@ -12,10 +12,24 @@
   "Custo tem duas partes: o que se paga pelo uso, como máquinas e tráfego, e o que se paga por existir, como cópias ligadas sem ninguém usando. A segunda parte é a que passa despercebida.",
   "A arquitetura decide quanto dos dois custos é fixo. Um sistema que mantém tudo ligado paga pelo pico o ano inteiro. Um que cresce e encolhe paga pelo que usa, mas exige mais cuidado para escalar."
  ],
- "exemplo": "Uma equipe mantém oito servidores o ano inteiro para suportar dois dias de pico. Nos outros 363 dias, seis ficam quase parados. Desligar os ociosos nos dias calmos reduz a conta, se o sistema puder voltar a crescer a tempo. Números inventados para o exemplo.",
+ "problema": "O sistema fica caro sem que ninguém perceba, porque a máquina que ninguém usa continua cobrando todo mês e não aparece na conversa sobre o pico.",
+ "exemplo": {
+  "cena": "Números inventados para o exemplo: uma equipe mantém oito servidores o ano inteiro para suportar dois dias de pico.",
+  "passos": [
+   "Nos dois dias de pico, os oito servidores são usados.",
+   "Nos outros 363 dias, seis ficam quase parados.",
+   "Desligar os ociosos nos dias calmos reduz a conta, se o sistema puder voltar a crescer a tempo."
+  ]
+ },
+ "partes": {
+  "arq-fixo": "Separa a parcela que se paga mesmo sem uso da que cresce com ele.",
+  "arq-unit": "Divide a conta do mês pelo volume, para comparar meses com movimentos diferentes."
+ },
+ "comecar": "Liste as máquinas e serviços ligados e veja quais ficaram parados no último mês. Confira quais podem ser desligados sem prejudicar o pico.",
  "figuras": [
   {
    "tipo": "comparar",
+   "nota": "O atraso de cinco minutos é número inventado para ilustrar.",
    "titulo": "Manter ligado ou escalar conforme a demanda",
    "colunas": [
     [

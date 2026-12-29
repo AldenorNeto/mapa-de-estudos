@@ -75,7 +75,8 @@
   "arq-escala": "o atributo de aguentar mais carga acrescentando recursos, sem reescrever o sistema",
   "arq-disp": "a fração do tempo em que o sistema atende, medida e combinada antes de ser prometida",
   "arq-lat": "o tempo que um pedido leva do clique à resposta, e cada salto entre partes soma nesse tempo",
-  "arq-custo": "o dinheiro para manter o sistema no ar, que cresce com cada recurso ligado mesmo sem uso"
+  "arq-custo": "o dinheiro para manter o sistema no ar, que cresce com cada recurso ligado mesmo sem uso",
+  "arq-modif": "quanto custa mudar o sistema, a qualidade que só aparece com o tempo"
  },
  "erros": [
   "Dizer que o sistema é rápido ou confiável sem um número que permita testar.",

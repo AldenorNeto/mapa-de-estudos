@@ -5,14 +5,23 @@
  "ordem": 1,
  "lugar": "Fica dentro de Atributos de qualidade porque é a garantia de que o sistema cresce com a carga.",
  "patente": 8,
- "motivo": "Crescer sem reescrever é a cobrança mais comum quando o sistema dá certo.",
+ "motivo": "Crescer sem reescrever é a cobrança que chega quando o sistema dá certo e a carga sobe.",
  "padrao": true,
  "frase": "Escalabilidade é a capacidade de aguentar mais carga acrescentando recursos, sem reescrever o sistema.",
  "explicacao": [
-  "Escalar pode ser na vertical, dando mais força a uma máquina, ou na horizontal, somando máquinas. A vertical tem teto, e a horizontal exige que o sistema consiga repartir o trabalho entre elas.",
-  "Por isso a escalabilidade depende da divisão. Um pedido que guarda estado na memória de uma máquina só não se reparte sem cuidado. Antes de somar máquinas, é preciso saber se a carga pode ser dividida."
+  "Escalar pode ser na vertical, dando mais força a uma máquina, ou na horizontal, somando máquinas. A vertical é mais simples, mas tem teto. A horizontal não tem o mesmo teto de hardware, e exige que o sistema consiga repartir o trabalho entre as máquinas.",
+  "Por isso a escalabilidade depende da divisão. Um pedido que guarda estado na memória de uma máquina só não se reparte sem cuidado. Antes de somar máquinas, é preciso saber se a carga pode ser dividida.",
+  "Quando a divisão existe, ainda podem aparecer dois problemas. Um é o ponto quente, em que muitos pedidos batem na mesma chave. Outro é o teto de escalabilidade, em que as máquinas disputam um recurso comum e somar deixa de ajudar.",
+  "Antes de escolher um caminho, meça onde o sistema trava. Assim a soma de máquinas ataca o problema certo, e não a máquina que estava folgada."
  ],
- "exemplo": "Uma loja tem um servidor que aguenta mil pedidos por hora. Na promoção chegam três mil. Somar servidores só ajuda se cada pedido puder cair em qualquer um deles, sem depender do que o outro guardou. Números inventados para o exemplo.",
+ "exemplo": {
+  "cena": "Uma loja tem um servidor que aguenta mil pedidos por hora. Na promoção chegam três mil. Números inventados para o exemplo.",
+  "passos": [
+   "A equipe tenta a vertical: uma máquina com o dobro de força. Ganha fôlego, mas o teto continua perto.",
+   "Tenta a horizontal: três máquinas iguais. Elas somam, mas só ajudam se cada pedido puder cair em qualquer uma.",
+   "Descobre que o carrinho ficava na memória de uma máquina só. Sem tirar esse estado dali, as outras não ajudam."
+  ]
+ },
  "figuras": [
   {
    "tipo": "comparar",
@@ -46,5 +55,13 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um sistema aguenta bem com cem usuários e cai com mil. A primeira reação é comprar uma máquina maior, mas a queda continua, porque o gargalo está na forma como o trabalho é dividido.",
+ "partes": {
+  "arq-vert": "Os dois caminhos para acrescentar recursos, cada um com seu custo e seu limite.",
+  "arq-afin": "Um jeito de repartir o trabalho sem tirar o estado da máquina, com o custo de perder a sessão.",
+  "arq-quente": "O caso em que a divisão falha porque um dado concentra o acesso.",
+  "arq-sat": "O limite em que somar máquinas deixa de ajudar por causa da disputa e da coordenação."
+ },
+ "comecar": "Antes de comprar máquina, liste quais dados ficam na memória de uma máquina só. Essa lista mostra se a carga pode ser repartida."
 }

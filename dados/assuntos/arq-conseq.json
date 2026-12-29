@@ -1,0 +1,28 @@
+{
+ "id": "arq-conseq",
+ "nome": "Contexto e consequências",
+ "pai": "arq-adr",
+ "ordem": 1,
+ "lugar": "Fica dentro de Registro de decisão de arquitetura porque são as duas partes do registro que permitem rever a decisão depois.",
+ "patente": 6,
+ "motivo": "Sem elas sobra só a decisão, e ninguém sabe se o motivo ainda vale.",
+ "padrao": true,
+ "frase": "Contexto e consequências são as partes do registro que dizem por que a decisão foi tomada e o que ela custa.",
+ "explicacao": [
+  "O contexto conta o problema e as restrições do momento: prazo, equipe, dados e carga. Sem ele, quem lê não sabe se a escolha ainda faz sentido quando a situação muda. Escreva o que era verdade na época, não o que o time pensa hoje.",
+  "As consequências costumam ficar de fora, e têm dois lados. As boas dizem o que ganhamos. As ruins dizem o que passamos a pagar, como uma dependência nova ou um cliente esperando mais. Escrever só o lado bom faz a decisão parecer de graça."
+ ],
+ "exemplo": "O time decide guardar as sessões num cache. Em Consequências ruins, registra: se o cache cair, todos os usuários saem do sistema.",
+ "erros": [
+  "Escrever o contexto com o que o time pensa hoje, e não com o que era verdade na época.",
+  "Listar só as consequências boas e deixar o custo de fora."
+ ],
+ "desafio": {
+  "pergunta": "O cache agora tem uma réplica, então nunca cai. Essa consequência ruim ainda precisa ficar no registro?",
+  "resposta": "Sim. A réplica diminui a chance de queda, mas não a zera. Se o cache sair do ar, os usuários continuam saindo, e o registro precisa dizer isso para quem ler depois."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

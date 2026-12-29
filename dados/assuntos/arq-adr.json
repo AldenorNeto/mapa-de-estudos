@@ -5,25 +5,66 @@
  "ordem": 5,
  "lugar": "Fica dentro de Arquitetura de sistemas porque registra as escolhas de divisão e de qualidade feitas nesse nível.",
  "patente": 7,
- "motivo": "É um hábito barato que evita perder o raciocínio, mas não muda o sistema sozinho.",
+ "motivo": "Sem registro, a decisão é rediscutida do zero ou desfeita por quem não conhece o motivo.",
  "padrao": true,
  "frase": "Um documento curto que guarda por que o sistema foi construído de certo jeito.",
+ "problema": "Um time escolhe uma fila entre pedidos e envio. Seis meses depois, ninguém lembra o motivo, e um colega desfaz a fila sem saber que ela evitava envios duplicados.",
+ "exemplo": {
+  "cena": "O time decide usar uma fila entre pedidos e envio. Um ano depois, um colega quer tirar a fila. A história mostra como o registro muda essa conversa.",
+  "passos": [
+   "O envio cai nas horas de pico, e o time decide usar uma fila entre pedidos e envio.",
+   "O registro diz o contexto, a decisão, a chamada direta descartada por repetir pedidos e a consequência: o cliente espera mais pela confirmação.",
+   "Um ano depois, um colega quer tirar a fila. Lendo o registro, ele vê o risco e não tira."
+  ]
+ },
  "explicacao": [
   "Seis meses depois, ninguém lembra por que o time usou uma fila em vez de chamar o serviço direto. Sem registro, alguém a desfaz sem saber o motivo. Uma página resolve.",
-  "O registro tem quatro partes: o contexto, que é o problema e as restrições do momento; a decisão, em uma frase; as alternativas descartadas e por quê; e as consequências, boas e ruins. As consequências são o que mais falta.",
-  "Quando a decisão muda, escreve-se um registro novo, e o antigo fica marcado como substituído, sem ser apagado."
+  "A história mostrou que o registro só serve se disser o contexto: o envio cai nas horas de pico. Com isso, a fila deixa de ser um capricho e vira uma escolha com motivo. As alternativas descartadas mostram o que foi evitado.",
+  "Quando a decisão muda, escreve-se um registro novo, e o antigo fica marcado como substituído, sem ser apagado. Cada parte tem sua página dentro desta."
  ],
- "exemplo": "O time decide usar uma fila entre pedidos e envio. O registro diz: contexto, o envio cai nas horas de pico; decisão, usar fila; descartado, chamada direta com repetição, porque repetir pode enviar o mesmo pedido duas vezes; consequência, o cliente espera mais pela confirmação. Um ano depois, um colega quer tirar a fila. Lendo o registro, ele vê o risco.",
- "origem": {
-  "tipo": "criado",
-  "issues": []
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "O que acontece quando a decisão muda",
+   "passos": [
+    [
+     "dado",
+     "Contexto muda",
+     "o motivo antigo pode deixar de valer"
+    ],
+    [
+     "passo",
+     "Escreve registro novo",
+     "diz o que mudou e por quê"
+    ],
+    [
+     "passo",
+     "Marca o antigo",
+     "aponta para o novo"
+    ],
+    [
+     "fim",
+     "Histórico completo",
+     "nada é apagado"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "arq-conseq": "diz o que escrever no contexto e nas consequências boas e ruins, para o registro explicar a escolha",
+  "arq-subst": "mostra como trocar a decisão sem apagar o motivo da anterior"
  },
  "erros": [
   "Escrever só a decisão. Sem contexto, ninguém sabe se o motivo ainda vale.",
   "Editar o registro antigo quando a escolha muda, e perder a razão anterior."
  ],
+ "comecar": "Escreva o próximo registro com quatro títulos: contexto, decisão, alternativas descartadas e consequências. Numere e guarde num lugar fixo do repositório.",
  "desafio": {
   "pergunta": "O envio passa a ignorar pedidos repetidos, mas continua caindo nos picos. O colega já pode tirar a fila?",
   "resposta": "Não só por isso. A repetição deixou de duplicar envios, mas o problema do contexto continua: sem fila, o pedido depende do envio no pico. Se mudarem, escrevem um registro novo."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
  }
 }

@@ -1,0 +1,28 @@
+{
+ "id": "arq-direc",
+ "nome": "Direção das dependências",
+ "pai": "arq-coes",
+ "ordem": 2,
+ "lugar": "Fica dentro de Acoplamento e coesão porque decide qual das duas partes precisa mudar quando a outra muda.",
+ "patente": 7,
+ "motivo": "Seta para o lado errado faz a regra do negócio mudar toda vez que um detalhe técnico muda.",
+ "frase": "Direção das dependências é o sentido em que uma parte conhece a outra: quem importa quem decide quem precisa mudar junto.",
+ "explicacao": [
+  "Uma regra de negócio, como o cálculo de um desconto, muda pouco. Um detalhe técnico, como o formato de uma API ou o nome de um banco, muda muito. Por isso o estável não deve depender do volátil.",
+  "Quando o cálculo importa o banco, toda troca no banco obriga a mexer no cálculo. Invertendo a seta, o cálculo define uma interface que o banco implementa, e a troca fica do lado técnico."
+ ],
+ "exemplo": "Um app de loja calcula o desconto de fidelidade e chama direto o banco de dados de clientes. Quando o banco muda de nome de coluna, o cálculo quebra. Depois, o cálculo passa a pedir os dados por uma interface que o banco implementa, e a coluna pode mudar sem tocar no desconto.",
+ "erros": [
+  "Achar que a seta sempre vai do cliente para o servidor, sem pensar em qual parte muda mais.",
+  "Criar uma interface só para trocar o nome, sem que a regra tenha mudado de lado."
+ ],
+ "desafio": {
+  "pergunta": "Na loja, o cálculo do desconto importa a classe do banco. Qual dependência deve ser invertida?",
+  "resposta": "O cálculo deve depender de uma interface de clientes, e o banco implementa essa interface. Assim a troca de banco fica do lado técnico."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -8,12 +8,21 @@
  "motivo": "Separar cedo põe rede, falha parcial e operação em cada corte, e juntar de volta serviços já implantados é caro.",
  "padrao": true,
  "frase": "Monólito é um sistema implantado como um programa só; microsserviços são vários programas, cada um implantado sozinho, que conversam pela rede.",
+ "problema": "Um time decide dividir o sistema em serviços antes de entender as fronteiras. Cada chamada agora atravessa a rede, uma falha pela metade derruba o checkout, e nenhuma mudança ficou mais simples.",
  "explicacao": [
-  "Distribuir cobra um preço em cada corte. A chamada que era uma função demora mais e pode falhar pela metade. A transação que gravava tudo junto acaba. Cada serviço pede implantação e alerta próprios.",
-  "O monólito modular fica no meio: um programa só, com módulos que só se falam por interfaces e não leem as tabelas uns dos outros. Ele mostra onde as fronteiras estão erradas enquanto corrigir ainda é mover código.",
-  "Separar um módulo vale quando há motivo medido: ele precisa crescer muito mais que o resto, um time fica parado esperando a implantação dos outros, ou uma falha dele não pode derrubar os demais. Sem fronteira clara, separar só leva a confusão para a rede."
+  "A história mostra três decisões em ordem. Primeiro, um programa único com módulos que não leem as tabelas uns dos outros, para que a fronteira exista de verdade.",
+  "Depois, com a fronteira pronta, separar uma parte só vale quando há motivo medido: escala muito diferente, time bloqueado ou falha que não pode se espalhar.",
+  "Só então o banco passa a ser de cada serviço. Sem essa ordem, o serviço novo acrescenta a rede ao problema antigo, em vez de resolvê-lo."
  ],
- "exemplo": "Uma loja com seis programadores roda um monólito modular. Só a geração de relatórios precisa de muita memória e trava o checkout. Ela vira um serviço à parte; o resto fica junto.",
+ "exemplo": {
+  "cena": "Uma loja com seis programadores roda um monólito modular. Só a geração de relatórios precisa de muita memória e trava o checkout.",
+  "passos": [
+   "Os relatórios começam a ler direto a tabela do estoque, porque é mais rápido de escrever.",
+   "Um ajuste na tabela do estoque quebra a tela de relatórios, e ninguém sabe onde a regra mora.",
+   "O time mede o problema durante um mês e confirma que só os relatórios travam o checkout.",
+   "Os relatórios viram um serviço à parte, com fronteira definida e banco próprio. O resto fica junto."
+  ]
+ },
  "figuras": [
   {
    "tipo": "matriz",
@@ -54,10 +63,17 @@
    ]
   }
  ],
+ "partes": {
+  "arq-modul": "É o primeiro passo: o programa continua único, mas as fronteiras já estão no lugar para um corte futuro.",
+  "arq-mdist": "É o resultado ruim de separar sem fronteira: paga-se a rede sem ganhar independência.",
+  "arq-separ": "É a decisão de cortar, tomada só quando há motivo medido.",
+  "arq-bdserv": "É a regra que faz o serviço separado ser independente de verdade."
+ },
  "erros": [
   "Vários serviços no mesmo banco, implantados juntos: paga a rede sem ganhar independência.",
   "Separar sem dizer qual problema resolve."
  ],
+ "comecar": "Antes de separar qualquer coisa, listar o que cada módulo guarda e quem lê cada tabela, e desfazer as leituras que cruzam fronteiras.",
  "desafio": {
   "pergunta": "O time quer separar o carrinho, mas ele grava junto com o estoque na mesma transação. Qual o primeiro passo?",
   "resposta": "Não separar ainda. Ver se há motivo medido. Havendo, dar dono ao estoque e trocar a transação por passos reversíveis, ainda no monólito."

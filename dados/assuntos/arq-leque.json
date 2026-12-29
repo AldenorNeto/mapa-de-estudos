@@ -1,0 +1,29 @@
+{
+ "id": "arq-leque",
+ "nome": "Latência de cauda em leque",
+ "pai": "arq-lat",
+ "ordem": 3,
+ "lugar": "Fica dentro de Latência porque mostra como a latência piora quando um pedido chama muitas partes.",
+ "patente": 6,
+ "motivo": "Uma lentidão rara em cada parte vira rotina na resposta final, e isso não aparece testando uma parte só.",
+ "frase": "Latência de cauda em leque é o caso em que um pedido espera a resposta mais lenta entre várias chamadas feitas ao mesmo tempo.",
+ "explicacao": [
+  "Quando um pedido chama várias partes em paralelo, só fica pronto quando a última responde. A lentidão rara de cada parte vira espera do pedido.",
+  "A conta é simples. Cada chamada fica abaixo da meta em 99 de cada 100 vezes. Supondo que uma não atrase a outra, a chance de todas ficarem abaixo é 0,99 elevado ao número de chamadas. Com dez, dá cerca de 0,90: um pedido em cada dez pega uma lenta.",
+  "Remédios: chamar menos partes em paralelo, limitar a espera de cada chamada e, quando uma demora, pedir a mesma coisa a outra cópia."
+ ],
+ "exemplo": "Uma página chama dez serviços em paralelo. Cada um responde em menos de 200 milissegundos em 99 de cada 100 pedidos. A página inteira fica nessa faixa em cerca de 90 de cada 100. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que, se cada serviço é rápido na maioria das vezes, a página também é.",
+  "Chamar mais serviços em paralelo sem contar a chance de algum deles atrasar."
+ ],
+ "desafio": {
+  "pergunta": "A página passa a chamar vinte serviços, cada um com a mesma chance de 1 em 100 de atrasar. A chance de algum atrasar sobe ou cai?",
+  "resposta": "Sobe. 0,99 elevado a 20 dá cerca de 0,82, então a chance de algum atraso chega a cerca de 18 em 100."
+ }
+}

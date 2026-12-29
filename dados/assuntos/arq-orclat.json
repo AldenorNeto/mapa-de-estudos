@@ -1,0 +1,29 @@
+{
+ "id": "arq-orclat",
+ "nome": "Orçamento de latência",
+ "pai": "arq-lat",
+ "ordem": 2,
+ "lugar": "Fica dentro de Latência porque reparte o tempo total entre as partes do caminho.",
+ "patente": 6,
+ "motivo": "Sem uma fatia por parte, cada uma acha que está dentro e a soma estoura.",
+ "frase": "Orçamento de latência é a meta total de tempo de uma ação, dividida entre os trechos que ela atravessa, com a conta fechando.",
+ "explicacao": [
+  "A meta vem de quem usa: por exemplo, o pagamento precisa responder em até 300 milissegundos. Cada trecho recebe uma parte, e a soma das partes não pode passar do total. Sem essa conta, cada equipe acha que o seu trecho está bem.",
+  "Quando um trecho estoura, a conta mostra quanto falta. Para voltar à meta, há três saídas: reduzir o trecho que estourou, tirar tempo de outro trecho ou rever a meta com quem a definiu. Mudar a meta em silêncio é a pior delas.",
+  "Vale manter uma folga pequena no total, porque sempre aparece algum imprevisto."
+ ],
+ "exemplo": "Um pagamento tem meta de 300 milissegundos. Rede de entrada 20, pedidos 80, banco 120, pagamento 70 e folga 10 somam exatamente 300. Numa semana, o banco sobe para 180. A soma vai a 360, e o pedido passa 60 da meta. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Dividir a meta em partes iguais, sem olhar quanto cada trecho realmente gasta.",
+  "Ignorar a folga e descobrir o estouro no primeiro pico de uso."
+ ],
+ "desafio": {
+  "pergunta": "Com o banco em 180, a equipe quer voltar aos 300 milissegundos cortando só do pagamento. Quanto o pagamento precisa cair?",
+  "resposta": "De 70 para 10. A soma volta a 300, mas o pagamento fica sem nenhuma margem."
+ }
+}

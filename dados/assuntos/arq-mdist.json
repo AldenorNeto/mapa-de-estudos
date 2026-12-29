@@ -1,0 +1,29 @@
+{
+ "id": "arq-mdist",
+ "nome": "Monólito distribuído",
+ "pai": "arq-mono",
+ "ordem": 2,
+ "lugar": "Fica dentro de Monólito ou microsserviços porque é o resultado ruim de separar sem fronteira.",
+ "patente": 7,
+ "motivo": "Junta o custo da rede com a rigidez do monólito, e desfazer é caro.",
+ "frase": "Vários programas que, na prática, precisam ser implantados juntos e gravam no mesmo banco, então pagam a rede sem ganhar independência.",
+ "explicacao": [
+  "Cada peça roda em seu programa, mas nenhuma anda sozinha. Os sinais: implantar uma exige implantar as outras, todas usam o mesmo banco e uma ação passa por uma cadeia longa de chamadas.",
+  "Cada chamada agora pode falhar pela rede, e a lentidão de uma se espalha pela cadeia. O time paga o custo de vários programas sem ganhar a independência que eles prometiam.",
+  "Para sair, há dois caminhos: voltar a um monólito, ou separar de verdade, com fronteira, banco próprio e implantação independente para cada peça."
+ ],
+ "exemplo": "Uma loja separou pedido, pagamento e estoque em três programas. Para publicar uma correção no pagamento, o time implantou os três juntos, porque todos gravam na mesma tabela de pedidos.",
+ "erros": [
+  "Achar que separar em programas já é o mesmo que ter microsserviços.",
+  "Dividir o código sem dividir o banco e a implantação."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, a equipe quer publicar só a correção do pagamento. O que precisa ser verdade para isso ser possível?",
+  "resposta": "O pagamento precisa ser implantado sozinho, com contrato estável de chamadas e sem ler a tabela de pedidos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

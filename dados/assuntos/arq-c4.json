@@ -1,0 +1,29 @@
+{
+ "id": "arq-c4",
+ "nome": "Diagramas de arquitetura em níveis",
+ "pai": "arq",
+ "ordem": 8,
+ "lugar": "Fica dentro de Arquitetura de sistemas porque é como a divisão do sistema é mostrada e conversada.",
+ "patente": 6,
+ "motivo": "Um desenho que mistura níveis esconde a fronteira que se queria discutir.",
+ "frase": "Quatro níveis de desenho da mesma arquitetura, cada um para um público e uma pergunta: contexto, contêineres, componentes e código.",
+ "explicacao": [
+  "O primeiro nível mostra o sistema como uma caixa só, com quem o usa e de quem ele depende. Quem decide o escopo precisa só desse desenho, sem termos técnicos.",
+  "O segundo abre a caixa em programas e bancos, como app, API e banco. É o nível em que desenvolvedores e operação conversam sobre implantação e falha.",
+  "O terceiro mostra os componentes dentro de um programa. O quarto é o código, que quase nunca vale desenhar à mão, porque muda mais depressa que o desenho."
+ ],
+ "exemplo": "Uma loja de pedidos tem um app de celular, uma API e um banco. No nível 1 aparecem o cliente, a loja e o serviço de pagamento de terceiros. No nível 2, a caixa da loja se abre em app, API e banco. No nível 3, dentro da API, aparecem os módulos de pedido e de estoque.",
+ "erros": [
+  "Misturar os níveis no mesmo desenho, com pessoas e componentes lado a lado.",
+  "Desenhar cada classe do código, um desenho que envelhece antes de ser lido."
+ ],
+ "desafio": {
+  "pergunta": "Um desenho mostra o cliente, o pagamento de terceiros e o módulo de estoque dentro da API. O que está fora do lugar?",
+  "resposta": "O módulo de estoque. Ele faz parte da API, então pertence ao nível 3, dos componentes, e não ao contexto."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

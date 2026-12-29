@@ -50,7 +50,9 @@
  ],
  "partes": {
   "arq-spof": "acha as peças cuja queda derruba o pagamento, inclusive cópias que falham juntas",
-  "arq-noves": "traduz a meta em minutos e calcula o que sobra quando as peças se somam no caminho"
+  "arq-noves": "traduz a meta em minutos e calcula o que sobra quando as peças se somam no caminho",
+  "arq-correl": "o que faz as cópias caírem juntas e estraga a conta de redundância",
+  "arq-failov": "a passagem para a cópia quando a principal cai, que precisa ser testada"
  },
  "erros": [
   "Prometer uma porcentagem sem contar o tempo de parada que ela permite.",

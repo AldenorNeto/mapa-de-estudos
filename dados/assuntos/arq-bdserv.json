@@ -1,0 +1,29 @@
+{
+ "id": "arq-bdserv",
+ "nome": "Banco por serviço",
+ "pai": "arq-mono",
+ "ordem": 4,
+ "lugar": "Fica dentro de Monólito ou microsserviços porque é a regra que torna um serviço independente de verdade.",
+ "patente": 7,
+ "motivo": "Com tabela compartilhada a separação é só de fachada, e juntar dados de dois bancos muda o desenho todo.",
+ "frase": "Cada serviço é o único dono do próprio banco, e nenhum outro lê ou grava nas tabelas dele diretamente.",
+ "explicacao": [
+  "Quando dois serviços usam a mesma tabela, qualquer mudança de um pode quebrar o outro. Por isso, a regra é simples: o dono da tabela expõe os dados por uma interface, e os outros pedem por ela.",
+  "Quem precisa de dados de outro serviço tem três opções: pedir na hora pela interface, manter uma cópia local que se atualiza por eventos, ou aceitar um relatório com atraso. Cada uma troca rapidez, frescor e acoplamento.",
+  "O preço é que a transação que gravava tudo junto deixa de existir, e um join entre tabelas de bancos diferentes não roda mais no banco. Essas tarefas passam para o código, com etapas que podem ser desfeitas."
+ ],
+ "exemplo": "Na loja, o serviço de pedidos é dono da tabela de pedidos. O serviço de estoque não lê essa tabela: pede o status do pedido pela interface, ou recebe um evento quando o pedido é pago.",
+ "erros": [
+  "Dois serviços gravando na mesma tabela porque é mais rápido.",
+  "Achar que, ao separar os bancos, a transação continua funcionando como antes."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o estoque precisa saber se um pedido foi pago. Ele deve ler a tabela de pedidos ou pedir pela interface?",
+  "resposta": "Pela interface do serviço de pedidos, ou por um evento de pagamento. Ler a tabela direto acopla o estoque ao formato interno do pedido."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

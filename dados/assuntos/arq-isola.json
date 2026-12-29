@@ -1,0 +1,29 @@
+{
+ "id": "arq-isola",
+ "nome": "Modelos de isolamento de inquilino",
+ "pai": "arq-multi",
+ "ordem": 1,
+ "lugar": "Fica dentro de Sistemas multi-inquilino porque são as opções de quanto cada cliente divide com os outros.",
+ "patente": 6,
+ "motivo": "Trocar de modelo depois significa migrar dados de todos os clientes.",
+ "frase": "Modelo de isolamento é a forma como os dados de cada cliente são separados num sistema que atende vários, da tabela compartilhada até o banco próprio.",
+ "explicacao": [
+  "Na tabela compartilhada, todos os clientes dividem as mesmas tabelas, e uma coluna diz de quem é cada linha. É o mais barato, mas exige que todo acesso filtre pelo cliente certo.",
+  "No esquema por cliente, cada cliente tem seu conjunto de tabelas dentro de um mesmo banco. O isolamento fica mais claro e as permissões podem ser separadas, mas o banco passa a ter muitos esquemas para manter.",
+  "No banco por cliente, cada um tem um banco próprio. O isolamento é o maior, e é possível restaurar só os dados de um cliente. Em compensação, há muitos bancos para atualizar e monitorar."
+ ],
+ "exemplo": "Uma escola de idiomas atende três redes. Na tabela compartilhada, cada linha traz a rede dona. No esquema por rede, cada uma tem suas tabelas no mesmo banco. No banco por rede, cada uma tem o seu banco inteiro.",
+ "erros": [
+  "Escolher pelo custo do primeiro mês e não pensar no crescimento.",
+  "Achar que esquema separado dispensa testar o código, que ainda pode ler outro cliente."
+ ],
+ "desafio": {
+  "pergunta": "Uma das três redes exige restaurar só os seus dados de uma data passada. Qual modelo atende melhor, sem mudar as outras?",
+  "resposta": "Um banco próprio para essa rede. As outras continuam na tabela compartilhada, e o custo é manter dois modelos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "arq-quente",
+ "nome": "Ponto quente",
+ "pai": "arq-escala",
+ "ordem": 3,
+ "lugar": "Fica dentro de Escalabilidade porque é o que impede a carga de se repartir mesmo com máquinas de sobra.",
+ "patente": 6,
+ "motivo": "Comprar mais máquinas não ajuda quando quase todo o trabalho cai na mesma chave, e a média esconde isso.",
+ "frase": "Ponto quente é um dado, cliente ou linha do banco que concentra quase todo o acesso, e por isso não escala com mais máquinas.",
+ "explicacao": [
+  "Num sistema bem repartido, os pedidos se espalham. Mas se muitos deles batem na mesma chave, a máquina que atende essa chave fica ocupada, e as outras não ajudam, porque o gargalo está num só lugar.",
+  "Para perceber o ponto quente, olhe a distribuição dos acessos, não só a média. Se um pequeno número de chaves recebe quase todo o acesso, há um ponto quente. O remédio é separar a chave em partes, guardar cópias para leitura ou tirar a espera daquele dado do caminho do pedido."
+ ],
+ "exemplo": "Uma loja tem um contador de visitas numa única linha do banco. Mil pedidos por segundo tentam atualizar a mesma linha, e todos esperam uns pelos outros. Dividir o contador em dez linhas, e somar na hora de ler, deixa a espera bem menor.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que mais máquinas resolvem, quando o gargalo é a mesma linha.",
+  "Olhar só a média de uso e não ver que uma chave concentra o acesso."
+ ],
+ "desafio": {
+  "pergunta": "O contador de visitas virou ponto quente. Dividir em dez linhas torna a leitura do total mais cara?",
+  "resposta": "Sim, porque a leitura precisa somar dez linhas. Vale quando a escrita é o que trava e a leitura do total pode ser um pouco mais lenta."
+ }
+}

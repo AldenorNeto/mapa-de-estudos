@@ -1,0 +1,28 @@
+{
+ "id": "arq-ciclo",
+ "nome": "Dependência circular",
+ "pai": "arq-coes",
+ "ordem": 3,
+ "lugar": "Fica dentro de Acoplamento e coesão porque é o acoplamento em que duas partes não podem ser entendidas nem mudadas em separado.",
+ "patente": 6,
+ "motivo": "Trava a separação de módulos e é fácil de criar sem perceber num atalho.",
+ "frase": "Dependência circular acontece quando A usa B, e B, direta ou indiretamente, volta a usar A.",
+ "explicacao": [
+  "Sozinho, cada módulo parece simples. Mas para entender A é preciso ler B, e para entender B é preciso ler A. Nenhum dos dois pode ser testado nem trocado sem o outro.",
+  "A forma mais simples de achar o ciclo é seguir as setas de import até voltar ao ponto de partida. Quebrar o ciclo exige tirar uma das setas: a parte comum vai para um terceiro módulo, ou um evento avisa sem que um chame o outro, ou uma das pontas passa a depender de uma interface."
+ ],
+ "exemplo": "O módulo de pedidos chama o de estoque para reservar itens. O estoque, ao zerar um produto, chama o de pedidos para cancelar as compras pendentes. Agora mudar um lado obriga a rever o outro, e um teste de um deles já precisa carregar o outro.",
+ "erros": [
+  "Achar que o ciclo só existe quando A importa B diretamente, sem contar os caminhos mais longos.",
+  "Quebrar o ciclo criando um módulo que importa os dois, sem tirar a seta que volta."
+ ],
+ "desafio": {
+  "pergunta": "No caso do pedido e do estoque, o estoque passa a publicar um evento de produto zerado, e o pedido escuta esse evento. O ciclo foi quebrado?",
+  "resposta": "Sim, porque o estoque não chama mais o pedido. Só falta conferir se o pedido não chama o estoque de volta por outro caminho."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

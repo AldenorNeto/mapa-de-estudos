@@ -1,0 +1,29 @@
+{
+ "id": "arq-separ",
+ "nome": "Quando separar um serviço",
+ "pai": "arq-mono",
+ "ordem": 3,
+ "lugar": "Fica dentro de Monólito ou microsserviços porque decide, caso a caso, se uma parte do monólito vira um serviço separado.",
+ "patente": 8,
+ "motivo": "É uma das escolhas mais caras de voltar atrás, e a resposta pronta da IA tende a ignorar o time e a carga.",
+ "frase": "Tirar uma parte do programa e pô-la num serviço próprio, só quando há um motivo medido que o monólito não resolve.",
+ "explicacao": [
+  "Há três motivos comuns que justificam o corte: a parte precisa de escala muito diferente do resto, um time fica bloqueado esperando a implantação dos outros, ou uma falha dela não pode derrubar o sistema inteiro.",
+  "Antes de separar, precisa existir uma fronteira clara no código e uma forma de medir o problema. Sem isso, o serviço novo herda a confusão e ainda cobra o preço da rede.",
+  "Separar só depois de medir evita a troca cara. Juntar de volta serviços já implantados, com dados e chamadas espalhados, costuma levar mais tempo do que a separação levou."
+ ],
+ "exemplo": "Na loja, só a geração de relatórios consome muita memória e trava o checkout. O time mediu o problema durante um mês. Só então tirou os relatórios para um serviço próprio, com fronteira já definida.",
+ "erros": [
+  "Separar por moda, sem nenhum dos três motivos medidos.",
+  "Separar antes de existir fronteira clara entre as partes."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o checkout trava por causa dos relatórios. Qual é o primeiro passo antes de criar o serviço?",
+  "resposta": "Medir a carga e a falha, confirmar que o motivo existe e definir a fronteira dos relatórios no código."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

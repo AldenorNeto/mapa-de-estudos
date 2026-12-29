@@ -1,0 +1,29 @@
+{
+ "id": "arq-modul",
+ "nome": "Monólito modular",
+ "pai": "arq-mono",
+ "ordem": 1,
+ "lugar": "Fica dentro de Monólito ou microsserviços porque é a forma de ter fronteiras sem pagar o preço da rede.",
+ "patente": 7,
+ "motivo": "Costuma resolver o problema que se queria resolver com microsserviços, por muito menos.",
+ "frase": "Um programa só, dividido em módulos que se falam por interfaces e não leem as tabelas uns dos outros.",
+ "explicacao": [
+  "Um monólito modular é implantado de uma vez, como qualquer programa único. A diferença está por dentro: cada módulo mostra uma interface pública e guarda as próprias tabelas.",
+  "Quando o relatório lê direto a tabela do estoque, a fronteira existe só no papel. Mudar uma coluna do estoque obriga a revisar o relatório, e ninguém sabe mais onde a regra mora.",
+  "Com a fronteira respeitada, o módulo pode virar um serviço depois, com o corte já pronto. Enquanto isso, ele continua no mesmo programa, sem chamada pela rede e sem transação partida."
+ ],
+ "exemplo": "Uma loja com seis programadores tem um programa só, com os módulos de carrinho, estoque e relatórios. Os relatórios começaram a ler a tabela do estoque direto. Seis meses depois, mexer no estoque quebrava a tela de relatórios.",
+ "erros": [
+  "Chamar o sistema de microsserviços antes de separar qualquer coisa.",
+  "Deixar um módulo ler as tabelas do outro porque é mais rápido de escrever."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o relatório lê a tabela do estoque. O que muda se ele passar a pedir os dados por uma função do módulo de estoque?",
+  "resposta": "A regra do estoque fica num lugar só, e o relatório pode mudar sem quebrar o estoque. Essa é a fronteira que permite separar o módulo depois."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

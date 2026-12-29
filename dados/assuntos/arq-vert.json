@@ -1,0 +1,28 @@
+{
+ "id": "arq-vert",
+ "nome": "Escala vertical e horizontal",
+ "pai": "arq-escala",
+ "ordem": 1,
+ "lugar": "Fica dentro de Escalabilidade porque são os dois caminhos para acrescentar recursos a um sistema.",
+ "patente": 7,
+ "motivo": "Somar máquinas exige preparar o sistema antes, e descobrir isso no pico é tarde.",
+ "frase": "Escala vertical é dar mais força a uma máquina. Escala horizontal é somar máquinas. As duas acrescentam recursos ao sistema.",
+ "explicacao": [
+  "Na vertical, a máquina recebe mais memória, mais processador ou um disco mais rápido. É o caminho mais simples, porque o programa continua igual. Mas a máquina tem um teto: chega um ponto em que não há peça maior para comprar.",
+  "Na horizontal, entram mais máquinas iguais, e a carga se reparte entre elas. Aqui o teto deixa de ser uma máquina só. O sistema, porém, precisa aceitar que um pedido possa cair em qualquer uma delas."
+ ],
+ "exemplo": "Um site de receitas roda numa máquina que aguenta 500 acessos por minuto. Na vertical, a equipe troca a máquina por outra com o dobro de memória, e o site passa a aguentar 1.000. Na horizontal, põe duas máquinas iguais atrás de um balanceador, que reparte os acessos, e cada uma recebe metade. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a vertical resolve tudo, porque uma máquina maior sempre aguenta mais.",
+  "Somar máquinas sem repartir a carga, e cada uma continua fazendo o trabalho inteiro."
+ ],
+ "desafio": {
+  "pergunta": "No site de receitas, o cadastro do usuário fica na memória da máquina que o atendeu. Com duas máquinas, qual problema aparece?",
+  "resposta": "Quem cair na outra máquina não encontra o cadastro. Antes de somar máquinas, o cadastro precisa ficar fora delas, num banco ou serviço comum."
+ }
+}

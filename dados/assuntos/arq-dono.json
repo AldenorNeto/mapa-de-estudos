@@ -1,0 +1,29 @@
+{
+ "id": "arq-dono",
+ "nome": "Dono do dado",
+ "pai": "arq-front",
+ "ordem": 5,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque é a regra que dá sentido a uma fronteira.",
+ "patente": 8,
+ "motivo": "Dois donos para o mesmo dado geram divergência que se corrige à mão, registro por registro.",
+ "frase": "Dono do dado é o único componente que pode alterar uma informação, e os outros pedem a mudança ou guardam uma cópia com prazo.",
+ "explicacao": [
+  "Um pedido de compra tem o preço gravado no sistema de vendas. O sistema de estoque precisa desse preço, mas não deve ter um preço próprio para o mesmo produto.",
+  "Quem é dono escreve. Os outros leem uma cópia e pedem a mudança ao dono, em vez de editar direto. Assim não surgem duas versões do mesmo dado que divergem e precisam ser corrigidas à mão.",
+  "A cópia tem prazo: vale até um tempo combinado, e depois o componente busca o valor de novo. Se um aviso de mudança se perder, a cópia velha não fica para sempre."
+ ],
+ "exemplo": "Uma loja tem um sistema de vendas e um de estoque. Só o de vendas grava o preço. O de estoque guarda uma cópia e a troca quando recebe o aviso de mudança.",
+ "erros": [
+  "Achar que dois sistemas podem editar o mesmo dado sem gerar conflito.",
+  "Deixar a cópia sem prazo e nunca rever o valor."
+ ],
+ "desafio": {
+  "pergunta": "O sistema de estoque precisa mudar o preço para uma promoção. O que ele faz?",
+  "resposta": "Pede a mudança ao sistema de vendas, que é o dono. Enquanto isso, usa a cópia com prazo e não grava preço próprio."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "arq-vizin",
+ "nome": "Vizinho barulhento",
+ "pai": "arq-multi",
+ "ordem": 2,
+ "lugar": "Fica dentro de Sistemas multi-inquilino porque é o problema próprio de dividir recursos entre clientes.",
+ "patente": 6,
+ "motivo": "Um cliente grande degrada todos e, sem medir por cliente, ninguém descobre qual.",
+ "frase": "Vizinho barulhento é o cliente que consome tanto do sistema compartilhado que os outros passam a sentir lentidão ou falha.",
+ "explicacao": [
+  "O problema aparece quando o recurso é dividido e um cliente usa mais do que a parte que lhe cabe. Sem medir o consumo por cliente, a lentidão parece geral, e ninguém descobre quem a causa.",
+  "Medir cada cliente, pelo tempo de banco ou pelo número de pedidos, mostra quem consome. Com isso, dá para conversar com o cliente ou cobrar pelo uso acima do combinado.",
+  "Cotas por cliente limitam o consumo. Uma fila separada para tarefas pesadas, como relatórios, impede que elas tomem todas as conexões dos pedidos rápidos."
+ ],
+ "exemplo": "Uma rede de academias gera o relatório do ano no início do mês. Os pedidos das catracas das outras redes demoram, porque o banco está ocupado com o relatório.",
+ "erros": [
+  "Procurar a lentidão no servidor inteiro, sem medir por cliente.",
+  "Aumentar o recurso sem limite por cliente, e o vizinho consome todo o ganho."
+ ],
+ "desafio": {
+  "pergunta": "O relatório da rede de academias trava as catracas das outras. Qual mudança resolve sem tirar o relatório?",
+  "resposta": "Mandar o relatório para uma fila separada, com cota de consumo por cliente. As catracas seguem com os pedidos rápidos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

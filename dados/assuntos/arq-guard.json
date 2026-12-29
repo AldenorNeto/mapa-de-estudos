@@ -1,0 +1,29 @@
+{
+ "id": "arq-guard",
+ "nome": "Conta de guardanapo",
+ "pai": "arq-capac",
+ "ordem": 1,
+ "lugar": "Fica dentro de Planejamento de capacidade porque é o primeiro passo para estimar quanta máquina a carga vai pedir.",
+ "patente": 7,
+ "motivo": "Em um minuto mostra se um desenho proposto está dez vezes acima ou abaixo do necessário.",
+ "frase": "Uma conta simples, feita num guardanapo, que estima quanta carga chega e quantas máquinas ela pede.",
+ "explicacao": [
+  "A conta começa pelo volume total, como pedidos por dia, e divide pelo tempo para chegar à média por segundo.",
+  "A média engana, porque o movimento se concentra em poucos minutos. Por isso a conta usa o pico, não a média.",
+  "O resultado é uma ordem de grandeza. Ela basta para decidir entre uma, três ou trinta máquinas, sem precisar de precisão."
+ ],
+ "exemplo": "A loja recebe 864 mil pedidos por dia. Dividindo pelos 86.400 segundos, a média é de 10 pedidos por segundo. No pico, o movimento é cinco vezes maior: 50 por segundo. Cada máquina aguenta 20 por segundo, então o pico pede três máquinas.",
+ "erros": [
+  "Usar a média em vez do pico e concluir que uma máquina basta.",
+  "Tratar a estimativa como medida exata."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o pico passa a ser oito vezes a média. Quantas máquinas são necessárias?",
+  "resposta": "Quatro. São 80 pedidos por segundo, e 80 dividido por 20 dá exatamente quatro."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

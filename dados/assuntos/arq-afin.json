@@ -1,0 +1,29 @@
+{
+ "id": "arq-afin",
+ "nome": "Afinidade de sessão",
+ "pai": "arq-escala",
+ "ordem": 2,
+ "lugar": "Fica dentro de Escalabilidade porque é a saída rápida quando o estado fica preso numa máquina e se quer somar outras.",
+ "patente": 5,
+ "motivo": "Ela esconde o estado preso: tudo parece funcionar até a máquina cair ou a carga se concentrar.",
+ "frase": "Afinidade de sessão é o balanceador mandar o mesmo usuário sempre para a mesma máquina.",
+ "explicacao": [
+  "Com afinidade, o balanceador guarda qual máquina atendeu cada usuário e repete a escolha. Assim, o que ficou na memória dela continua valendo, sem ser copiado para as outras.",
+  "O custo aparece quando a máquina cai ou fica cheia. Os usuários presos a ela perdem a sessão, e a carga pode ficar torta, porque quem usa mais pesa numa máquina só.",
+  "A alternativa é tirar o estado da máquina. Com a sessão num banco comum, qualquer máquina atende qualquer pedido, e a afinidade deixa de ser necessária."
+ ],
+ "exemplo": "Uma loja online guarda o carrinho na memória da máquina que atendeu a cliente. Quando essa máquina reinicia, o carrinho some, e a cliente precisa montar a compra de novo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a afinidade resolve o estado da sessão. Ela só faz o pedido voltar à mesma máquina.",
+  "Achar que a afinidade é grátis, quando troca facilidade de escalar por risco de perder a sessão."
+ ],
+ "desafio": {
+  "pergunta": "A loja passa a guardar o carrinho num banco comum. A afinidade ainda é necessária para o carrinho?",
+  "resposta": "Não, porque qualquer máquina lê o carrinho do banco. Pode servir para outros dados presos à memória, mas não para o carrinho."
+ }
+}

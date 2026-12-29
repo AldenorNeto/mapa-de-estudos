@@ -1,0 +1,29 @@
+{
+ "id": "arq-perc",
+ "nome": "Percentis de latência",
+ "pai": "arq-lat",
+ "ordem": 1,
+ "lugar": "Fica dentro de Latência porque são a forma de medir o tempo sem esconder quem sofre.",
+ "patente": 8,
+ "motivo": "A média aprova sistemas que deixam parte dos usuários esperando, e o relatório parece bom.",
+ "frase": "Percentil de latência mostra a espera abaixo da qual cai certa parte dos pedidos: o p50 é o caso típico e o p99 é a ponta lenta.",
+ "explicacao": [
+  "A média esconde a cauda. Se nove pedidos levam 100 milissegundos e um leva 2 segundos, a média fica em 290 milissegundos, e nenhum pedido levou exatamente isso.",
+  "Por isso se olha o p50, a mediana: metade dos pedidos é mais rápida que ele. O p95 e o p99 mostram a espera de quem fica na ponta lenta. O p99 é o que o cliente mais azarado sente.",
+  "Não se faz média de percentis. A média de dois p95 não é o p95 do conjunto. Para juntar medições, meça de novo sobre todos os pedidos."
+ ],
+ "exemplo": "Um serviço registra dez pedidos. Nove levam 100 milissegundos, e um leva 2 segundos. O p50 é 100, o p95 e o p99 são 2.000, e a média de 290 não representa nenhum deles. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Olhar só a média e concluir que o serviço está bem.",
+  "Tirar a média de vários p95 e dizer que é o p95 geral."
+ ],
+ "desafio": {
+  "pergunta": "Se três dos dez pedidos passarem a levar 2 segundos, o p50 muda?",
+  "resposta": "Não, se os outros sete continuam em 100 milissegundos: a metade de baixo não mudou. A média sobe para 670 milissegundos e o p95 segue em 2 segundos, por isso o p50 sozinho esconde o problema."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "arq-fila",
+ "nome": "Utilização e tempo de fila",
+ "pai": "arq-gargalo",
+ "ordem": 4,
+ "lugar": "Fica dentro de Análise de gargalos porque explica por que o gargalo piora de repente.",
+ "patente": 7,
+ "motivo": "Rodar perto de 100 por cento parece economia e faz o tempo de resposta disparar.",
+ "frase": "Utilização é a parte do tempo em que o atendente está ocupado. Perto do limite, a espera na fila cresce muito depressa.",
+ "explicacao": [
+  "Com um atendente que leva 2 segundos por pedido, a espera média na fila é de u dividido por (1 menos u) tempos de atendimento. O u é a utilização. Com 50 por cento de uso, a espera é de 1 tempo, ou 2 segundos. Com 80 por cento, sobe para 4 tempos, ou 8 segundos.",
+  "Por isso rodar perto do limite parece economia, mas faz a fila crescer. A conta é simples e vale para chegadas aleatórias num atendente só. Serve para ver a ordem de grandeza, não para dimensionar com precisão."
+ ],
+ "exemplo": "Números inventados para ilustrar: o atendente leva 2 segundos por pedido. Com ele ocupado 90 por cento do tempo, a espera média na fila é de 9 vezes 2 segundos, ou 18 segundos.",
+ "erros": [
+  "Achar que 90 por cento de uso deixa 10 por cento de folga, sem olhar a fila que se forma.",
+  "Medir a média de uso e ignorar os picos, que empurram a utilização para perto do limite."
+ ],
+ "desafio": {
+  "pergunta": "Com o mesmo atendente, o uso sobe de 80 para 95 por cento. Quanto sobe a espera média, em tempos de atendimento?",
+  "resposta": "De 4 para 19 tempos. A conta dá 0,8 dividido por 0,2 e 0,95 dividido por 0,05, então a espera quase quintuplica."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

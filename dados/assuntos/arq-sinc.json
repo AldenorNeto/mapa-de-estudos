@@ -1,0 +1,29 @@
+{
+ "id": "arq-sinc",
+ "nome": "Chamada direta ou mensagem",
+ "pai": "arq-front",
+ "ordem": 6,
+ "lugar": "Fica dentro de Fronteiras entre componentes porque decide como duas partes conversam através da fronteira.",
+ "patente": 8,
+ "motivo": "Define se a falha de uma parte derruba a outra e se o usuário vê o resultado na hora.",
+ "frase": "Chamada direta é quando um componente pede e espera a resposta. Mensagem é quando ele deixa o pedido numa fila e segue em frente.",
+ "explicacao": [
+  "Na chamada síncrona, quem pede espera. Se a outra parte demora ou cai, quem pediu também fica parado, e o usuário vê a tela travada ou um erro na hora.",
+  "Na mensagem assíncrona, quem pede deixa o pedido guardado e continua. O resultado chega depois, e o usuário não espera por ele. Em troca, é preciso guardar o que foi pedido e avisar quando o resultado sair.",
+  "Antes de escolher, pergunte se o usuário precisa do resultado agora. Depois, pergunte se a mesma mensagem pode chegar duas vezes ou fora de ordem. Se sim, quem recebe precisa aceitar repetição e saber a ordem."
+ ],
+ "exemplo": "Um site pede o saldo ao banco e fica parado até a resposta chegar. Já o envio de um e-mail entra numa fila, e o site responde ao cliente na hora, sem esperar o envio.",
+ "erros": [
+  "Tratar toda chamada como rápida e nunca prever a espera.",
+  "Usar fila sem tratar a mensagem repetida, que chega duas vezes."
+ ],
+ "desafio": {
+  "pergunta": "O cliente paga e o sistema precisa emitir a nota fiscal, que pode levar minutos. Chamada direta ou mensagem?",
+  "resposta": "Mensagem. O pagamento responde na hora, e a nota entra numa fila com aviso ao cliente quando ficar pronta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
