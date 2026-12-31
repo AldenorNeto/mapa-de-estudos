@@ -1,0 +1,36 @@
+{
+ "id": "n-gclip",
+ "nome": "Clipping de gradiente",
+ "pai": "n-otim",
+ "ordem": 5,
+ "lugar": "É um freio aplicado ao gradiente logo antes do passo do otimizador.",
+ "patente": 3,
+ "motivo": "Explica a perda que estoura em redes recorrentes e o remédio comum.",
+ "frase": "Clipping de gradiente limita o tamanho do gradiente antes do passo, para um valor enorme não jogar os pesos longe demais.",
+ "explicacao": [
+  "Em redes recorrentes, o gradiente pode crescer muito ao voltar pelos passos no tempo, e um valor enorme faz o peso dar um salto. Depois do salto, a perda pode estourar.",
+  "O corte por norma olha o tamanho do gradiente inteiro. Se passa do limite, o vetor é reduzido na mesma proporção, e a direção continua a mesma. Só o tamanho do passo muda."
+ ],
+ "exemplo": "Com limite 1, um gradiente de norma 10 é reduzido para norma 1, mantendo a direção. Um gradiente de norma 0,4 passa sem mudança. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o clipping corrige dados ruins. Ele só limita o passo.",
+  "Confundir com o corte por valor, que limita cada número separadamente e pode mudar a direção do vetor."
+ ],
+ "desafio": {
+  "pergunta": "Com limite 1, a perda dá NaN no passo 300. A norma medida antes do corte nunca passou de 1. Onde olhar?",
+  "resposta": "Em outra causa, porque o corte nunca agiu. Procure na ida uma conta inválida, como divisão por zero, e confira os dados do lote daquele passo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "dbd532a356",
+  "fontes": [
+   "https://raw.githubusercontent.com/pytorch/pytorch/main/torch/nn/utils/clip_grad.py"
+  ]
+ }
+}

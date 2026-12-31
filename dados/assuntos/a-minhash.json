@@ -1,0 +1,37 @@
+{
+ "id": "a-minhash",
+ "nome": "MinHash e LSH",
+ "pai": "a-prob",
+ "ordem": 7,
+ "lugar": "São estruturas probabilísticas para achar documentos parecidos.",
+ "patente": 2,
+ "motivo": "Comparar todos com todos não escala, e o limiar escolhido decide o que conta como duplicado.",
+ "frase": "MinHash estima o quanto dois conjuntos se parecem, e LSH acha pares parecidos sem comparar todos com todos.",
+ "explicacao": [
+  "Para achar textos quase iguais em milhões de documentos, comparar todos com todos não escala. Medir a parte em comum de cada par exato também custa caro.",
+  "MinHash guarda, para cada função de hash, o menor valor entre as palavras do texto. A chance de dois textos terem o mesmo mínimo é a parte comum dividida pela união. Com 100 funções, cada texto vira 100 números.",
+  "LSH divide essas assinaturas em faixas. Dois textos, como os dois artigos, viram candidatos se uma faixa inteira coincidir. Só os candidatos são comparados de verdade."
+ ],
+ "exemplo": "Dois artigos têm dez palavras distintas cada um, e oito são comuns. A união tem doze palavras, então a similaridade é oito sobre doze, que dá 0,67. Com 100 funções, cerca de 67 números coincidem entre as duas assinaturas.",
+ "erros": [
+  "Achar que o MinHash diz quais palavras são comuns. Ele guarda só o mínimo de cada função.",
+  "Trocar o número de faixas sem olhar o limiar. Com as mesmas funções, mais faixas deixam passar pares menos parecidos."
+ ],
+ "desafio": {
+  "pergunta": "Os dois artigos passam a ter só quatro palavras em comum, e o time marca como cópia quem passa de 0,5. O par é cópia?",
+  "resposta": "Não. A união passa a ter dezesseis palavras, e quatro sobre dezesseis dá 0,25, abaixo do limiar."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ac7fee3108",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/MinHash"
+  ]
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "id": "g-interp",
+ "nome": "Padrão Interpreter",
+ "pai": "g-padr",
+ "ordem": 5,
+ "lugar": "É um padrão de projeto para executar regras escritas como dados.",
+ "patente": 2,
+ "motivo": "Reconhecer que uma configuração virou linguagem própria permite parar antes de ela ficar impossível de testar.",
+ "frase": "Padrão Interpreter transforma regras escritas em objetos que o programa sabe avaliar, como uma pequena linguagem própria.",
+ "explicacao": [
+  "Um sistema de promoção começa com uma regra simples. Meses depois ela vira cliente novo e pedido acima de 200, ou cupom. Cada combinação nova pede mais um if no código, e o código passa a ser a única forma de mudar a regra.",
+  "O padrão cria um objeto para cada operação, como E, OU e um teste de valor. Cada objeto responde se o pedido passa. A regra vira uma árvore desses objetos, e avaliá-la é percorrer a árvore. A regra pode então vir de um arquivo ou de uma tela, sem novo deploy."
+ ],
+ "exemplo": "Regra da loja: cliente novo e pedido acima de 200, ou cupom BEMVINDO. Um pedido de 250 reais, de quem já comprou antes e sem cupom, não ganha o desconto. A árvore tem três testes, um E e um OU.",
+ "erros": [
+  "Achar que o padrão é só para compiladores. Ele serve a qualquer regra que muda sem mudar o código.",
+  "Montar uma linguagem para uma regra de duas linhas. Um if comum resolve, e o padrão só acrescenta peças."
+ ],
+ "desafio": {
+  "pergunta": "Se a regra virar (cliente novo ou pedido acima de 200) e cupom BEMVINDO, o que muda na árvore?",
+  "resposta": "Só a ordem: o E passa para o topo e o OU vai para baixo. Os testes continuam os mesmos, então a árvore é rearranjada, não reescrita."
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Quando o padrão compensa",
+   "colunas": [
+    [
+     "Vale a pena",
+     [
+      "regra escrita por quem não programa",
+      "regra que muda sem novo deploy"
+     ]
+    ],
+    [
+     "Não vale",
+     [
+      "poucas regras fixas",
+      "só quem programa mexe"
+     ]
+    ]
+   ]
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

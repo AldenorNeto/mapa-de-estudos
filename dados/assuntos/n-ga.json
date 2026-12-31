@@ -8,8 +8,8 @@
  "motivo": "Cruza e modifica soluções até melhorar. Bom quando só dá para dar nota, e não calcular o erro.",
  "frase": "Algoritmo genético é uma busca que mistura e altera as melhores soluções de um grupo, geração após geração.",
  "explicacao": [
-  "Cada solução da população é escrita como uma sequência de genes. A seleção escolhe as de nota alta como pais, o cruzamento junta pedaços de dois e a mutação troca um gene ao acaso.",
-  "O elitismo copia as melhores sem alteração, para não perdê-las. Só a nota é usada, sem gradiente. Nada garante achar a melhor solução possível. Um clássico da área é o livro de Goldberg."
+  "Cada solução da população é escrita como uma sequência de genes. A seleção escolhe os pais: no torneio, sorteia três candidatos e o de maior nota fica. Quanto maior o torneio, mais depressa os fracos somem. O cruzamento junta pedaços de dois, e a mutação troca um gene ao acaso.",
+  "O elitismo copia as melhores sem alteração, para não perdê-las. Só a nota é usada, sem gradiente. Nada garante achar a melhor solução possível."
  ],
  "exemplo": "Cada 1 ou 0 diz se um de seis pacotes vai num caminhão de 100 kg. Os pais 100100 e 011001 valem 75 cada. Um filho, 011100, vale 90. A mutação liga o último pacote: 011101, 90 kg, vale 100.",
  "padrao": true,

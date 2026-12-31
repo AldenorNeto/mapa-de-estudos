@@ -1,0 +1,37 @@
+{
+ "id": "i-multireg",
+ "nome": "Failover entre regiões e clusters",
+ "pai": "i-nuvem",
+ "ordem": 5,
+ "lugar": "É uma forma de usar a nuvem com o sistema em mais de uma região.",
+ "patente": 5,
+ "motivo": "Virar o tráfego sem saber onde está o dado pode gravar em dois lugares e não ter volta fácil.",
+ "frase": "Failover entre regiões é trocar o tráfego de uma região com falha para outra que já tem cópia do sistema e dos dados.",
+ "explicacao": [
+  "A região secundária pode guardar só cópia dos dados ou já rodar uma versão menor do sistema. Quanto mais pronta, mais rápido ela assume, e mais custa. O mesmo raciocínio vale entre dois clusters.",
+  "Dois números medem o quadro. O tempo de recuperação mostra quanto o serviço fica fora. O ponto de recuperação mostra quanto dado recente se perde, o que ainda não tinha chegado à cópia.",
+  "A replicação assíncrona não faz a gravação esperar a outra região, mas a cópia fica um pouco atrás. Ao virar, o que não chegou fica de fora. Quanta perda é aceitável é decisão do negócio."
+ ],
+ "exemplo": "Uma loja roda numa região e tem cópia em outra. A região principal cai às 14h. A equipe vira o tráfego para a cópia, que estava atrasada 3 minutos. Esses 3 minutos de pedidos não estão lá, e a loja precisa decidir como recuperá-los.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que cópia em outra região basta. Sem teste, ela pode nem subir.",
+  "Achar que virar não tem custo. Pode perder dados e deixar as duas regiões gravando."
+ ],
+ "desafio": {
+  "pergunta": "A região principal voltou após 20 minutos, e a cópia já aceitou pedidos novos. Qual das duas manda agora?",
+  "resposta": "Só uma pode aceitar escrita. Fica a cópia, recuperam-se os pedidos presos na principal e depois se devolve o tráfego."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "96ed9b7984",
+  "fontes": [
+   "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+  ]
+ }
+}

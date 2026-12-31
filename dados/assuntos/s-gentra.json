@@ -10,7 +10,8 @@
  "explicacao": [
   "A validação roda antes da chamada ao modelo. Cada validador cuida de uma coisa: dados pessoais, assunto fora do domínio ou manipulação.",
   "Muitas regras são determinísticas, como formato de CPF. Um classificador ajuda onde a regra não alcança, mas custa tempo.",
-  "Ela reduz o risco sem garantir: algo passa, e regra ruim barra pergunta legítima."
+  "A validação reduz o risco sem garantir: algo passa, e regra ruim barra pergunta legítima.",
+  "Fora do domínio é o caso de um assistente de loja recebendo pergunta sobre política. O validador de domínio reprova, e a resposta é uma recusa curta que diz o que o assistente faz. A reprovação fica registrada, para o time ver se a regra está apertada demais."
  ],
  "exemplo": "Numa loja de eletrônicos, o cliente escreve: Meu CPF é 111.222.333-44, pode ver meu pedido? O validador de dados pessoais encontra o CPF, e a mensagem para antes do modelo. O sistema pede que o cliente use o canal autenticado.",
  "padrao": true,

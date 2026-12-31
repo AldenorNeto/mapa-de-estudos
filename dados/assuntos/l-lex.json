@@ -9,6 +9,7 @@
  "frase": "Busca lexical procura os documentos que têm as mesmas palavras da pergunta, sem entender o sentido.",
  "explicacao": [
   "Ela trabalha com palavras. Um índice invertido guarda, para cada palavra, a lista dos documentos que a contêm. Na consulta, o sistema olha só as palavras da pergunta. O ranking mais usado é o BM25, que dá mais peso a termos frequentes no documento e raros no conjunto.",
+  "Antes de indexar, o texto é preparado: quebrado em palavras, sem palavras vazias como \"de\" e \"o\", com acentos e maiúsculas normalizados. Sem isso, \"configuração\" não acha \"configuracao\". Trocar o preparo muda o índice inteiro, então ele é refeito a cada mudança.",
   "Funciona bem e é rápida quando a pergunta usa as mesmas palavras do texto. Falha com sinônimos e paráfrases. Por isso muitos sistemas juntam essa busca com a busca vetorial."
  ],
  "exemplo": "Base de ajuda com o artigo \"Como redefinir a senha\". A pergunta \"redefinir senha\" acha o artigo. A pergunta \"esqueci meu acesso\" não acha, porque nenhuma palavra bate.",
@@ -21,7 +22,7 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que palavra rara sempre ajuda. Um erro de digitação faz o termo sumir.",
+  "Esquecer que um erro de digitação vira outra palavra, que não bate com o texto do artigo.",
   "Achar que ela entende o que a pessoa quis dizer. Ela só compara palavras."
  ],
  "desafio": {

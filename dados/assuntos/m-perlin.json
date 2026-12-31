@@ -7,13 +7,13 @@
  "patente": 1,
  "motivo": "É o ruído clássico de terrenos e nuvens, encontrado pronto em bibliotecas.",
  "padrao": true,
- "frase": "O ruído de Perlin é uma função que gera valores aleatórios que mudam aos poucos, bons para fazer relevo, nuvens e texturas.",
+ "frase": "O ruído de Perlin é uma função que gera valores de aparência aleatória que mudam aos poucos, bons para fazer relevo, nuvens e texturas.",
  "explicacao": [
-  "Sortear a altura de cada coluna do terreno sozinha cria espinhos. O ruído de Perlin, criado por Ken Perlin, sorteia uma inclinação em cada ponto inteiro de uma grade e interpola, isto é, faz a passagem suave entre eles.",
-  "O tamanho dos morros vem da escala da entrada. Dividir a posição por 100 faz cada quadrado da grade cobrir 100 colunas. Somar camadas com escalas menores e menos peso acrescenta detalhes.",
-  "O ruído simplex, do mesmo autor, usa triângulos no lugar de quadrados em 2D. Custa menos em muitas dimensões e mostra menos marcas alinhadas aos eixos."
+  "Sortear a altura de cada coluna do terreno sozinha cria espinhos. O ruído de Perlin, criado por Ken Perlin, sorteia uma inclinação em cada ponto de uma grade e faz a passagem suave entre eles.",
+  "O tamanho dos morros vem da escala da entrada. Dividir a posição por 100 faz cada quadrado da grade cobrir 100 colunas. Somar oitavas, camadas com frequência maior e peso menor, acrescenta detalhes: essa soma é o fBM, a base do relevo procedural.",
+  "O ruído simplex, do mesmo autor, troca quadrados por triângulos em 2D. Custa menos em muitas dimensões e mostra menos marcas alinhadas aos eixos."
  ],
- "exemplo": "Para quatro colunas vizinhas, o sorteio solto pode dar 10, 82, 5 e 90. O ruído de Perlin dá algo como 40, 46, 53 e 57, uma encosta.",
+ "exemplo": "Para quatro colunas vizinhas, o sorteio solto pode dar 10, 82, 5 e 90. O ruído de Perlin, com a posição dividida, dá algo como 40, 46, 53 e 57.",
  "figuras": [
   {
    "tipo": "comparar",

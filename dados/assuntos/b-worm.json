@@ -1,0 +1,38 @@
+{
+ "id": "b-worm",
+ "nome": "Armazenamento imutável (WORM)",
+ "pai": "guardar",
+ "ordem": 6,
+ "lugar": "É um tipo de armazenamento que não deixa apagar nem alterar durante o prazo.",
+ "patente": 3,
+ "motivo": "É o que impede invasor ou erro de destruir backup e prova antes da retenção acabar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Armazenamento imutável, ou WORM, é guardar dados de um jeito que aceita gravar uma vez e ler muitas, sem alterar nem apagar durante o prazo.",
+ "explicacao": [
+  "Num disco comum, quem tem permissão apaga ou troca qualquer arquivo. No modo WORM, o armazenamento recusa até o prazo de retenção acabar.",
+  "Isso protege backup e log de auditoria. No modo de conformidade, nem o administrador apaga antes da data. No modo de governança, quem tem uma permissão especial consegue.",
+  "Não serve para dado que muda com frequência."
+ ],
+ "exemplo": "Uma empresa guarda o backup diário do banco de pedidos por sete anos, em modo WORM. Em março, um script com erro tenta apagar os backups de três anos atrás, e o armazenamento recusa.",
+ "erros": [
+  "Achar que WORM é só um tipo de disco. Pode ser uma mídia ou uma regra do serviço.",
+  "Achar que dá para corrigir um dado WORM. Grava-se uma nova versão.",
+  "Escolher retenção longa demais e ficar preso a ela."
+ ],
+ "desafio": {
+  "pergunta": "Um backup WORM com retenção de sete anos tem três anos. Pode ser apagado agora, se o administrador tiver a senha?",
+  "resposta": "No modo de conformidade, não. No de governança, só se ele tiver a permissão especial de ignorar a trava. A senha sozinha não diz isso."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "606c63e4e2",
+  "fontes": [
+   "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+  ]
+ }
+}

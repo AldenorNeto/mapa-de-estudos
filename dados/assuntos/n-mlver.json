@@ -1,0 +1,37 @@
+{
+ "id": "n-mlver",
+ "nome": "Versionamento de modelo e dados",
+ "pai": "neu",
+ "ordem": 23,
+ "lugar": "É a parte do aprendizado de máquina que guarda o que gerou cada modelo.",
+ "patente": 6,
+ "motivo": "Sem saber dados e código do modelo no ar, não há como explicar uma decisão nem voltar atrás.",
+ "frase": "Versionamento de modelo e dados é guardar, para cada modelo no ar, o código, os dados e a configuração que o geraram.",
+ "explicacao": [
+  "Um modelo sai de um treino com três partes: o código, os dados de treino e os parâmetros. Mudar uma delas pode mudar o resultado.",
+  "Sem registro, ninguém sabe qual combinação está no ar. Se a resposta piora, não há como voltar a um modelo que funcionava.",
+  "Por isso cada versão recebe um número, e o registro liga esse número aos dados e ao código usados no treino."
+ ],
+ "exemplo": "Um modelo de crédito aprovou pedidos bem por três meses. Na semana em que entra uma versão nova, a taxa de aprovação cai. O time abre o registro e vê que o treino usou um arquivo com a coluna de renda vazia. Volta para a versão anterior enquanto corrige.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Guardar só o arquivo do modelo e esquecer dos dados usados para treinar.",
+  "Achar que fixar só a semente garante o mesmo modelo, quando dados, bibliotecas e máquina também podem mudar o resultado."
+ ],
+ "desafio": {
+  "pergunta": "A versão corrigida do modelo de crédito tem a mesma nota da anterior, mas ninguém anotou com quais dados foi treinada. Basta a nota para liberar?",
+  "resposta": "Não. Sem o registro dos dados, não dá para saber se a renda vazia saiu mesmo do treino, nem explicar uma decisão depois."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "49ec0a0aa2",
+  "fontes": [
+   "https://docs.pytorch.org/docs/main/notes/randomness.html"
+  ]
+ }
+}

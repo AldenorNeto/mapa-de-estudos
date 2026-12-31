@@ -12,7 +12,7 @@
   "Dado pessoal é qualquer informação sobre alguém identificado ou identificável. Não precisa de nome: um código de matrícula que se liga à pessoa também conta. Saúde e biometria são sensíveis e pedem mais cuidado.",
   "A primeira pergunta é a finalidade: para que este dado foi coletado. Ela decide o que se pode fazer depois, quanto coletar e por quanto tempo guardar. Entregar a ficha de saúde a quem prevê cancelamento foge do combinado.",
   "Definida a finalidade, corte o que sobra e separe o dado da pessoa sempre que der. Só então escolha a ferramenta, conferindo o que ela faz com o que recebe.",
-  "A pessoa mantém direitos, como ver, corrigir e pedir para apagar. Só dá para atender se você souber onde estão todas as cópias, inclusive as que foram para um modelo ou uma planilha."
+  "A pessoa mantém direitos, como ver, corrigir e, nos casos previstos na lei, pedir para apagar. Só dá para atender se você souber onde estão todas as cópias, inclusive as que foram para um modelo ou uma planilha."
  ],
  "exemplo": {
   "cena": "A academia precisa saber quais turmas perdem alunos, para mudar horários.",
@@ -63,7 +63,9 @@
   "s-anon": "afasta o dado da pessoa e mostra quanto ainda dá para voltar até ela",
   "s-minim": "reduz o que entra, e com isso o que pode vazar ou precisa ser apagado",
   "s-reten": "marca o fim de cada dado e alcança as cópias, inclusive backups",
-  "s-vazia": "cuida da saída para modelos e agentes, onde um colar apressado expõe muita gente"
+  "s-vazia": "cuida da saída para modelos e agentes, onde um colar apressado expõe muita gente",
+  "s-difer": "publica números de um grupo com ruído, para que a presença de uma pessoa mude pouco o resultado",
+  "s-mascar": "troca dados reais por falsos de mesmo formato, para o teste rodar sem expor ninguém"
  },
  "erros": [
   "Tratar privacidade como sinônimo de senha e criptografia: quem tem acesso também pode usar mal.",
@@ -79,5 +81,13 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "89c9243adb",
+  "fontes": [
+   "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  ]
  }
 }

@@ -12,7 +12,8 @@
  "explicacao": [
   "A primeira regra usa o papel: atendente pode estornar, visitante não. Isso é RBAC, controle por papéis. É simples, mas sozinho não separa a loja 2 da loja 5.",
   "Para isso entram atributos do usuário, do registro e do momento, como loja e valor. É o ABAC. O comum é combinar: o papel abre a porta e os atributos decidem o caso. As regras podem ficar no código ou num motor de políticas, como o OPA.",
-  "A decisão acontece no servidor, em toda rota e para cada registro, e nega quando nenhuma regra permite. Esconder o botão melhora a tela, mas quem chama a rota direto passa por cima."
+  "A decisão acontece no servidor, em toda rota e para cada registro, e nega quando nenhuma regra permite. Esconder o botão melhora a tela, mas quem chama a rota direto passa por cima.",
+  "Com agentes, a mesma checagem roda antes de cada ação. O ponto que executa a ação, chamado PEP, pergunta ao PDP, o ponto que decide. O PDP busca os atributos de quem pede e do registro numa fonte chamada PIP. Ele aplica as regras que o administrador mantém no PAP, o ponto de administração. A resposta é permitir ou negar, e o sistema pode ainda exigir aprovação de uma pessoa. Cada decisão fica registrada."
  ],
  "exemplo": {
   "cena": "Numa rede de lojas, a equipe escreve quem pode estornar o quê: atendente estorna até R$ 200 da própria loja, e acima disso é com o gerente da mesma loja.",
@@ -85,7 +86,8 @@
  "erros": [
   "Conferir o papel e esquecer de conferir de quem é o registro.",
   "Checar permissão só na tela.",
-  "Criar um papel novo para cada exceção, até ninguém saber o que cada um faz."
+  "Criar um papel novo para cada exceção, até ninguém saber o que cada um faz.",
+  "Tratar o que não foi proibido como permitido. Sem regra que libere a ação, a resposta é negar."
  ],
  "comecar": "Escolha a ação mais perigosa e escreva numa frase quem pode fazê-la e sobre quais registros. Depois faça um teste em que o usuário errado tenta e precisa receber não.",
  "desafio": {
@@ -98,5 +100,13 @@
    2
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "3351803646",
+  "fontes": [
+   "https://csrc.nist.gov/glossary/term/policy_administration_point"
+  ]
  }
 }

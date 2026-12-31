@@ -1,0 +1,36 @@
+{
+ "id": "w-driver",
+ "nome": "Drivers de dispositivo",
+ "pai": "so",
+ "ordem": 5,
+ "lugar": "É a parte do sistema operacional que conversa com cada hardware.",
+ "patente": 2,
+ "motivo": "Ajuda a separar defeito do programa de defeito do driver quando a GPU ou o disco falham.",
+ "frase": "Driver é o programa que conversa com um dispositivo, como placa de vídeo ou disco, e traduz os pedidos do sistema em comandos que o hardware entende.",
+ "explicacao": [
+  "Um programa não conhece os comandos de cada disco. Ele pede ao sistema para ler um bloco, e o sistema chama o driver. O driver escreve nos registradores do hardware e avisa quando a operação termina, muitas vezes por interrupção.",
+  "Na maioria dos sistemas, o driver roda em modo núcleo, com acesso total à máquina. Alguns rodam fora dele. Já um erro em modo núcleo pode derrubar o sistema inteiro, com tela azul ou kernel panic, enquanto um erro em programa comum só fecha esse programa."
+ ],
+ "exemplo": "Um servidor de renderização trava todo dia às 14h, com tela preta. A mesma cena em outra máquina, com driver mais novo, roda sem falha. Os registros mostram a versão antiga do driver, e atualizá-lo resolveu o problema.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que driver é só arquivo de configuração, sem código rodando no sistema.",
+  "Culpar o programa por toda falha de vídeo ou disco sem testar outro driver."
+ ],
+ "desafio": {
+  "pergunta": "Suponha o contrário: a falha começou depois da atualização e some na versão antiga, mas a nova traz uma correção de segurança. O que fazer?",
+  "resposta": "Voltar à antiga para parar a falha, anotar o risco de segurança e abrir chamado com o fornecedor, com os registros. Testar a próxima antes."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "98327869d1",
+  "fontes": [
+   "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode"
+  ]
+ }
+}

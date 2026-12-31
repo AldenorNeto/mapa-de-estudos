@@ -1,0 +1,29 @@
+{
+ "id": "n-feder",
+ "nome": "Aprendizado federado",
+ "pai": "neu",
+ "ordem": 21,
+ "lugar": "É uma forma de treinar sem juntar os dados num só lugar.",
+ "patente": 3,
+ "motivo": "Os dados ficarem no aparelho não garante privacidade, e é preciso saber o que ainda vaza.",
+ "frase": "Aprendizado federado é treinar um modelo com dados que ficam em cada aparelho, sem juntá-los num servidor.",
+ "explicacao": [
+  "No modo comum, todos os dados vão para um servidor, que treina o modelo. No federado, cada aparelho treina com os próprios dados.",
+  "O aparelho envia só as mudanças calculadas no modelo. O servidor junta essas mudanças numa versão nova e a devolve para todos.",
+  "Isso reduz o envio de dados brutos, mas as mudanças ainda podem revelar algo sobre quem as gerou. Por isso o método sozinho não garante privacidade."
+ ],
+ "exemplo": "Um teclado de celular aprende palavras novas. Cada celular treina com o que a pessoa digita e envia só o ajuste. O servidor combina os ajustes de muitos celulares e devolve um modelo melhor para todos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que dado que fica no aparelho está protegido por definição.",
+  "Confundir com dado anônimo: o ajuste enviado ainda carrega informação."
+ ],
+ "desafio": {
+  "pergunta": "Se o celular envia só o ajuste, o servidor fica livre do risco de vazar a digitação de alguém?",
+  "resposta": "Não. O ajuste ainda pode revelar traços do que foi digitado. É preciso outra proteção, como somar ruído ou juntar os ajustes de forma cifrada."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "m-algab",
+ "nome": "Estruturas algébricas",
+ "pai": "m-base",
+ "ordem": 3,
+ "lugar": "É um fundamento: conjuntos com operações e regras, como grupos e corpos.",
+ "patente": 2,
+ "motivo": "Ajuda a entender a linguagem de curvas elípticas e códigos sem tratá-la como mágica.",
+ "frase": "Estrutura algébrica é um conjunto com uma ou mais operações que obedecem a regras fixas, como grupo e corpo.",
+ "explicacao": [
+  "Um grupo é um conjunto com uma operação que devolve outro elemento dele, com neutro, inverso para cada elemento e regra associativa: agrupar de outro jeito não muda o resultado.",
+  "O relógio é um grupo, e os inteiros com a soma também: o neutro é zero e o inverso de 5 é -5.",
+  "Um corpo tem soma e multiplicação como nas contas comuns, e todo elemento diferente de zero tem inverso multiplicativo. Os racionais formam corpo. Os inteiros não, porque 2 não tem inverso inteiro.",
+  "Uma regra provada para a estrutura vale em todo caso que obedece às mesmas regras. Por isso curvas elípticas e códigos de correção de erro usam essa linguagem."
+ ],
+ "exemplo": "Relógio de 12 horas: 10 mais 5 dá 3, porque a conta volta ao começo. O neutro é 0 e o inverso de 5 é 7, já que 5 mais 7 dá 12, que é zero no relógio.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que toda operação forma grupo. Basta uma regra falhar, como a falta de inverso.",
+  "Pensar que o conjunto basta. A estrutura é o conjunto junto com a operação."
+ ],
+ "desafio": {
+  "pergunta": "Os números de 0 a 11, com multiplicação módulo 12, formam grupo?",
+  "resposta": "Não. Nem todo número tem inverso: 2 não tem, porque nenhum número vezes 2 deixa resto 1 na divisão por 12."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "m-esquema",
+ "nome": "Esquema de mensagens e registro de esquemas",
+ "pai": "msg",
+ "ordem": 6,
+ "lugar": "É o contrato do conteúdo que trafega na mensageria.",
+ "patente": 7,
+ "motivo": "Mudar um campo no produtor quebra consumidores que ele nem conhece, e a mensagem antiga continua na fila.",
+ "frase": "Esquema de mensagem é a descrição oficial do formato de uma mensagem, e o registro de esquemas guarda as versões dele para conferir mudanças.",
+ "explicacao": [
+  "Produtor e consumidor só se entendem se concordam com o formato: nomes de campos, tipos e o que é obrigatório. Sem um esquema escrito, o acordo fica na memória de quem programou.",
+  "Ao mudar um campo, o registro aplica a regra escolhida: a versão nova lê as mensagens antigas, as antigas leem a nova, ou as duas coisas. O que quebra a regra é recusado.",
+  "Mensagens antigas continuam na fila e nos logs por dias ou meses. Por isso uma mudança precisa conviver com o que já existe."
+ ],
+ "exemplo": "O campo valor foi trocado por valorCentavos, sem aviso. Um consumidor antigo não acha valor, lê zero e cobra errado. Um registro que exige que leitores antigos leiam o novo formato recusaria essa troca.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o formato é só documentação. Sem registro e checagem, ele muda sem ninguém ver.",
+  "Achar que todo campo novo é seguro. Um campo obrigatório novo quebra as mensagens antigas, que não o trazem."
+ ],
+ "desafio": {
+  "pergunta": "Quer mudar o campo valor de texto para número, com o mesmo nome. A regra de compatibilidade deixa?",
+  "resposta": "Em geral não, porque leitor e mensagem de versões diferentes esperam tipos diferentes. Crie um campo novo e mantenha o antigo até ninguém mais lê-lo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "573a5cb305",
+  "fontes": [
+   "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html"
+  ]
+ }
+}

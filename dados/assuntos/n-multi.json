@@ -47,7 +47,8 @@
   "n-ctde": "dá ao treino a visão dos dois robôs, sem que eles precisem dela ao jogar",
   "n-autoc": "é a escalada de chute e defesa, que ensina sem ninguém planejar as lições",
   "n-tom": "permite ao atacante estimar o que o defensor espera e fazer outra coisa",
-  "n-team": "regula, em um time, quanto cada robô se importa com a recompensa do grupo"
+  "n-team": "regula, em um time, quanto cada robô se importa com a recompensa do grupo",
+  "n-estig": "é a coordenação feita pelo ambiente, em que um agente deixa uma marca que outro lê, sem conversa direta"
  },
  "erros": [
   "Treinar um agente contra rival parado e esperar que ele vença um que aprende.",
@@ -66,5 +67,13 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "08b6039f07",
+  "fontes": [
+   "https://pettingzoo.farama.org/api/wrappers/supersuit_wrappers/"
+  ]
  }
 }

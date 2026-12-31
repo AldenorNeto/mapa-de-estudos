@@ -105,7 +105,9 @@
   "d-consenso": "Faz várias máquinas concordarem num mesmo valor, como qual delas responde pelo pedido, mesmo se uma cair.",
   "d-shard": "Divide os pedidos entre servidores quando eles já não cabem numa máquina só.",
   "d-falac": "Lembra que a rede entre a loja e a cobrança falha, demora e pode ser escutada, antes que o código suponha o contrário.",
-  "d-relog": "Define como saber qual mudança do pedido veio antes, já que cada servidor marca uma hora um pouco diferente."
+  "d-relog": "Define como saber qual mudança do pedido veio antes, já que cada servidor marca uma hora um pouco diferente.",
+  "d-chain": "Mostra o caso em que participantes sem confiança mútua mantêm o mesmo registro, com um custo que precisa ser justificado.",
+  "d-dht": "Mostra como achar um dado numa rede sem servidor central, dividindo as chaves entre os participantes."
  },
  "erros": [
   "Achar que uma máquina a mais deixa o sistema sempre mais rápido e mais seguro.",

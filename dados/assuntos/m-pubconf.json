@@ -1,0 +1,37 @@
+{
+ "id": "m-pubconf",
+ "nome": "Confirmação do produtor",
+ "pai": "entrega",
+ "ordem": 4,
+ "lugar": "É a metade da garantia de entrega que fica do lado de quem envia.",
+ "patente": 6,
+ "motivo": "Publicar sem esperar o broker confirmar perde mensagem em silêncio numa queda.",
+ "frase": "Confirmação do produtor é o aviso que o broker devolve ao publicador dizendo que guardou a mensagem, e só então o publicador a considera enviada.",
+ "explicacao": [
+  "Publicar uma mensagem não garante que ela chegou ao broker. Se a conexão cai antes da resposta, o publicador não sabe se ela foi guardada ou perdida.",
+  "Com a confirmação ligada, o publicador espera o aviso antes de dar a operação por feita. Sem aviso, ele reenvia ou registra a falha. O que o aviso garante, como gravação em disco ou cópias, depende da configuração.",
+  "Reenviar pode duplicar a mensagem. Por isso o consumidor precisa tolerar repetição, que é a outra metade da garantia de entrega."
+ ],
+ "exemplo": "Um pedido de compra é gravado no banco e depois publicado. A conexão cai logo depois do envio. Sem confirmação, o sistema acha que a mensagem foi, e o aviso de pagamento nunca sai. Com confirmação, o publicador vê o erro e tenta de novo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que confirmação é o mesmo que processamento. O broker confirma que guardou, não que o consumidor fez o trabalho.",
+  "Achar que a confirmação dispensa idempotência. Um reenvio depois de falha pode gravar a mesma mensagem duas vezes."
+ ],
+ "desafio": {
+  "pergunta": "A loja recebeu a confirmação do pedido, mas o broker caiu e a mensagem sumiu. Onde procurar o erro?",
+  "resposta": "Na configuração do broker e da fila: se a mensagem não era persistente, ou se não havia réplica, a confirmação prometia menos do que a loja supôs."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "02312525f0",
+  "fontes": [
+   "https://www.rabbitmq.com/docs/confirms"
+  ]
+ }
+}

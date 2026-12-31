@@ -1,0 +1,29 @@
+{
+ "id": "m-primos",
+ "nome": "Primos e os teoremas de Fermat e Euler",
+ "pai": "m-modular",
+ "ordem": 4,
+ "lugar": "São as propriedades da aritmética modular que fazem a potência voltar ao início.",
+ "patente": 2,
+ "motivo": "Explicam por que decifrar no RSA devolve a mensagem original.",
+ "frase": "Os teoremas de Fermat e Euler dizem que, em aritmética modular, certas potências voltam ao resto 1.",
+ "explicacao": [
+  "Se p é primo e a não é múltiplo de p, a elevado a p menos 1 deixa resto 1 na divisão por p. É o pequeno teorema de Fermat.",
+  "Euler usa fi de n, quantos números até n não têm divisor comum com ele. Se a também não tem, a elevado a fi de n deixa resto 1 na divisão por n.",
+  "No RSA, decifrar é elevar ao expoente d. Como e vezes d deixa resto 1 na divisão por fi de n, volta o número original. Euler prova isso se a mensagem e n não têm divisor comum; o resto sai por Fermat."
+ ],
+ "exemplo": "Com n igual a 10 e a igual a 3, 3 elevado a 4 é 81, que deixa resto 1 na divisão por 10. Fi de 10 é 4, porque 1, 3, 7 e 9 não têm divisor comum com 10.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que vale para qualquer módulo. Fermat exige módulo primo, e Euler exige que a e n não tenham divisor comum.",
+  "Confundir o expoente com o módulo. Em Fermat, o expoente é p menos 1, e o módulo é p."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, troque o módulo para o primo 13. Qual é o resto de 3 elevado a 12?",
+  "resposta": "É 1, porque 13 é primo, 3 não é múltiplo dele e o expoente é 13 menos 1."
+ }
+}

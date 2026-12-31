@@ -1,0 +1,29 @@
+{
+ "id": "i-work",
+ "nome": "Work como verbo e como substantivo",
+ "pai": "i-conf",
+ "ordem": 10,
+ "lugar": "Work verbo e work substantivo têm a mesma forma, mas seguem regras diferentes de s e de artigo.",
+ "patente": 1,
+ "motivo": "Trocar o papel de work muda o sentido de uma frase simples sobre o trabalho.",
+ "frase": "Work é uma palavra que pode ser verbo, com sentido de trabalhar ou funcionar, ou substantivo, com sentido de trabalho.",
+ "explicacao": [
+  "Como verbo, work quer dizer trabalhar ou funcionar. Diz o que alguém faz ou o que uma máquina faz. Na terceira pessoa ganha s: she works, the machine works.",
+  "Como substantivo, work quer dizer trabalho em geral, a atividade. Não tem plural e não vem com a: she has work, e não she has a work. Para falar de uma vaga, o certo é job.",
+  "Work também pode ser uma obra, como em a work of art, e aí é contável e tem plural, works. Quando a dúvida é o emprego, use job."
+ ],
+ "exemplo": "Marta works at a bank. Today she has a lot of work to do. (Marta trabalha num banco. Hoje ela tem muito trabalho a fazer.)",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Dizer I have a work tomorrow. Nesse sentido work não é contável: diga I have work tomorrow.",
+  "Usar work para vaga de emprego, como I want a work. A vaga é job: I want a job."
+ ],
+ "desafio": {
+  "pergunta": "Marta X at a bank, and she has a lot of Y today. Que forma vai no lugar de X e que forma vai no lugar de Y?",
+  "resposta": "No primeiro, works, porque é verbo com sentido de trabalhar. No segundo, work, porque é substantivo incontável, sem s e sem a."
+ }
+}

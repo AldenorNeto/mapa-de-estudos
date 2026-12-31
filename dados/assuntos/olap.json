@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "Descreve para que um banco é usado, e isso orienta a escolha de modelo e de motor.",
  "patente": 4,
- "motivo": "Separar os dois usos evita escolher o banco errado, e a ideia é simples.",
+ "motivo": "Distinguir a venda de um ingresso do relatório de vários anos evita escolher o banco errado, e a ideia é simples.",
  "padrao": true,
  "frase": "Carga de trabalho é o padrão do que se pede a um banco: muitas operações pequenas do dia a dia ou poucas análises grandes.",
  "problema": "Num cinema, o gerente pede a ocupação de todas as salas nos últimos três anos, no sábado às 20 horas. O relatório roda no banco das vendas, e a fila do caixa para.",
@@ -106,7 +106,8 @@
  ],
  "partes": {
   "oltp": "a carga da bilheteria, que precisa gravar cada venda rápido e por inteiro",
-  "olapn": "a carga do gerente, que lê anos de vendas e pode trabalhar numa cópia"
+  "olapn": "a carga do gerente, que lê anos de vendas e pode trabalhar numa cópia",
+  "b-htap": "o banco que atende as vendas e as análises pesadas sem a equipe manter uma cópia à parte"
  },
  "erros": [
   "Escolher o banco sem olhar o que será pedido a ele e com que frequência.",

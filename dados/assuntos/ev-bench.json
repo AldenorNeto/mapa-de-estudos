@@ -1,0 +1,39 @@
+{
+ "id": "ev-bench",
+ "nome": "Benchmarks de raciocínio (GSM8K, MATH, ARC-AGI)",
+ "pai": "l-evals",
+ "ordem": 7,
+ "lugar": "São conjuntos públicos de avaliação, um tipo de eval.",
+ "patente": 4,
+ "motivo": "Nota alta num benchmark pode ser dado vazado no treino e não diz como o modelo vai no seu caso.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Benchmark é um conjunto público de perguntas com resposta conhecida, usado para comparar modelos de raciocínio.",
+ "explicacao": [
+  "Um benchmark junta problemas com resposta conhecida e dá uma nota no fim. Assim dois modelos podem ser comparados nas mesmas perguntas.",
+  "A nota só diz o que o conjunto mede. GSM8K tem problemas de matemática escolar em texto, MATH tem problemas de competição, e ARC-AGI pede descobrir a regra por trás de grades coloridas.",
+  "O risco é o vazamento. Se as perguntas públicas entraram nos dados de treino, o modelo pode ter decorado respostas, e a nota sobe sem ganho real."
+ ],
+ "exemplo": "Um time testa um assistente de cálculo com 200 problemas de um benchmark público e acerta 90 de cada 100. Em 50 contas reais de clientes, o acerto cai para 60 de cada 100.",
+ "erros": [
+  "Escolher o modelo só pela nota pública.",
+  "Achar que nota alta no benchmark vale para o seu caso de uso."
+ ],
+ "desafio": {
+  "pergunta": "Outro modelo faz 85 no público e 80 nas contas dos clientes, contra 90 e 60 do primeiro. Qual o time escolhe?",
+  "resposta": "O segundo, se o erro custa igual. As contas reais são o uso do time, e ganhar 20 pontos ali pesa mais que perder 5 no público. Com só 50 casos, vale juntar mais."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "31af4a973d",
+  "fontes": [
+   "https://arxiv.org/abs/2110.14168",
+   "https://arxiv.org/abs/2103.03874",
+   "https://arxiv.org/abs/1911.01547"
+  ]
+ }
+}

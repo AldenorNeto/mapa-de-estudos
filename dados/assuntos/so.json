@@ -74,7 +74,8 @@
   "w-linux": "o sistema do exemplo, de onde vêm os processos, os namespaces e os cgroups",
   "w-cont": "o jeito de empacotar o relatório e rodá-lo cercado, com o seu próprio limite",
   "w-proc": "define o que roda separado, como a API e o relatório, e o que divide memória",
-  "w-virt": "dá a cada processo o seu mapa de memória e recorre ao disco quando a RAM aperta"
+  "w-virt": "dá a cada processo o seu mapa de memória e recorre ao disco quando a RAM aperta",
+  "w-driver": "a peça que faz o sistema operacional conversar com cada hardware, como disco e placa de vídeo"
  },
  "erros": [
   "Achar que um processo não pode atrapalhar outro porque a memória deles é separada.",
@@ -83,7 +84,7 @@
  ],
  "comecar": "Num servidor Linux, veja quais processos mais usam memória e processador, e anote qual deles pode parar sem derrubar o negócio.",
  "desafio": {
-  "pergunta": "Com o limite, a API segue no ar, mas o relatório precisa de 6 GB e é encerrado todo mês. O servidor continua com 8 GB. O que você faz?",
+  "pergunta": "Depois de um ajuste, o relatório passa a precisar de 6 GB. Com o limite de 4 GB, a API segue no ar, mas ele é encerrado todo mês. O servidor continua com 8 GB. O que você faz?",
   "resposta": "Há folga: a API usa 1 GB, então um limite de 6 GB deixa 1 GB para o sistema, mas apertado. Prefiro gerar o relatório em partes ou rodá-lo em outra máquina, sem tirar o limite."
  }
 }

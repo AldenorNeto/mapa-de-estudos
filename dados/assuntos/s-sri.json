@@ -1,0 +1,37 @@
+{
+ "id": "s-sri",
+ "nome": "Integridade de sub-recursos (SRI)",
+ "pai": "s-naveg",
+ "ordem": 4,
+ "lugar": "É um mecanismo de segurança do navegador para conferir arquivos vindos de fora.",
+ "patente": 4,
+ "motivo": "Sem o hash no script de terceiro, quem alterar o arquivo na CDN roda código dentro da sua página.",
+ "frase": "Integridade de sub-recursos é um atributo que faz o navegador conferir se um arquivo externo é o que a página espera.",
+ "explicacao": [
+  "Quem altera um arquivo servido por uma rede de distribuição (CDN) roda código dentro da sua página, com o mesmo acesso que ela tem.",
+  "Com SRI, a tag traz o hash esperado no atributo integrity. O navegador só executa o arquivo se o hash bater.",
+  "Para arquivo de outro domínio, a tag precisa também do atributo crossorigin, e o servidor precisa autorizar por CORS. Sem isso, o arquivo é bloqueado."
+ ],
+ "exemplo": "Uma loja carrega uma biblioteca de gráficos de uma CDN, com o hash da versão fixa na tag. Um dia a CDN serve um arquivo alterado, que lê os dados do formulário de pagamento. O navegador vê que o hash não bate e não roda o arquivo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que SRI protege contra quem altera a própria página. Ele pode trocar o hash também.",
+  "Trocar a versão na URL e esquecer o hash. O arquivo é bloqueado."
+ ],
+ "desafio": {
+  "pergunta": "A CDN troca o arquivo no mesmo endereço, sem mudar a versão na URL. O que acontece com a página que tem o hash antigo?",
+  "resposta": "O hash não bate, o arquivo é bloqueado e o que dependia dele para. Se a mudança for legítima, confira o arquivo novo e atualize o hash."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "dcaf103d1a",
+  "fontes": [
+   "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+  ]
+ }
+}

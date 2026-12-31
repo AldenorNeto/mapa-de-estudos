@@ -1,0 +1,36 @@
+{
+ "id": "n-init",
+ "nome": "Inicialização de pesos",
+ "pai": "n-treino",
+ "ordem": 10,
+ "lugar": "É o passo do treinamento que define de onde os pesos partem.",
+ "patente": 3,
+ "motivo": "Partida ruim faz o sinal sumir ou explodir, e o sintoma parece defeito dos dados.",
+ "frase": "Inicialização de pesos é a escolha dos valores de partida dos pesos, antes do primeiro passo do treino.",
+ "explicacao": [
+  "Se todos os pesos começam iguais, os neurônios de uma camada recebem o mesmo sinal e aprendem a mesma coisa. Por isso os pesos são sorteados.",
+  "A escala do sorteio importa. Pesos grandes demais fazem o sinal explodir a cada camada, e pequenos demais fazem o sinal sumir. As regras de He e de Xavier ajustam a faixa ao tamanho da camada."
+ ],
+ "exemplo": "Uma rede de 10 camadas com pesos em torno de 1 deixa o sinal passar de mil na saída. Com pesos em torno de 0,1, o sinal cai quase a zero. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Começar todos os pesos com zero, e os neurônios ficam iguais.",
+  "Achar que o sorteio é detalhe. Uma escala errada pode travar o treino antes da primeira época."
+ ],
+ "desafio": {
+  "pergunta": "Na rede de 10 camadas com pesos em torno de 1, a perda dá NaN logo no início, e os dados estão limpos. O que mudar primeiro?",
+  "resposta": "A escala do sorteio. O sinal cresce a cada camada até estourar. Vale usar uma regra como a de He ou a de Xavier e conferir a saída de cada camada."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "14d4562fca",
+  "fontes": [
+   "https://raw.githubusercontent.com/pytorch/pytorch/main/torch/nn/init.py"
+  ]
+ }
+}

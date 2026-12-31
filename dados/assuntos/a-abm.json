@@ -8,11 +8,20 @@
  "motivo": "Mostra como regras simples em cada indivíduo produzem um padrão coletivo que nenhuma regra escreveu.",
  "frase": "Simulação baseada em agentes roda muitos indivíduos com regras simples, um por um, e observa que padrão coletivo aparece no fim.",
  "explicacao": [
+  "A história mostra que nenhum motorista quis o congestionamento. Cada um seguiu só a regra de frear perto do carro da frente, e a parada se espalhou pelo grupo.",
   "O modelo escreve só a regra de cada indivíduo, que tem estado próprio, olha os vizinhos e muda a cada passo. O comportamento do grupo surge da soma dessas escolhas.",
   "Serve para testar ideias sobre trânsito, epidemias ou práticas sociais. Roda-se muitas vezes, variando parâmetros. Um padrão que aparece em quase todas as rodadas é candidato a explicação, não prova.",
   "O custo cresce com o número de agentes e de vizinhos. A ordem em que os agentes são atualizados também muda o resultado, por isso o modelo precisa dizer qual ordem usou."
  ],
- "exemplo": "Mil carros numa pista circular. Cada motorista freia se o carro da frente está a menos de 10 metros. Sem nenhuma regra de congestionamento, depois de 200 passos surge uma onda de parada que anda para trás.",
+ "exemplo": {
+  "cena": "Mil carros numa pista circular. Cada motorista freia se o carro da frente está a menos de 10 metros e volta a acelerar quando há espaço. Nenhuma regra de congestionamento existe. Números inventados para o exemplo.",
+  "passos": [
+   "No começo, os mil carros andam espaçados e na mesma velocidade.",
+   "Um carro freia mais forte do que devia por um instante, e o de trás precisa frear também.",
+   "Depois de 200 passos, a parada virou uma onda que anda para trás pela pista.",
+   "Ninguém escreveu congestionamento. Ele apareceu da soma das freadas."
+  ]
+ },
  "erros": [
   "Achar que agente de simulação é agente de IA que aprende sozinho. Aqui cada agente segue regras escritas.",
   "Achar que, com a mesma regra, o grupo sempre se comporta igual. Sorteios e a ordem de atualização mudam o resultado."
@@ -28,5 +37,38 @@
  "desafio": {
   "pergunta": "Numa única rodada com a freada a 20 metros, a onda de parada não apareceu. Já dá para recomendar essa distância?",
   "resposta": "Não. Uma rodada pode ter saído assim por sorteio ou pela ordem de atualização. Rode muitas vezes e compare com a de 10 metros, na mesma ordem."
- }
+ },
+ "problema": "Um engarrafamento aparece numa pista sem obra, sem acidente e sem semáforo. Ninguém decidiu parar o trânsito, e a equipe não sabe por que a onda começou.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a onda de parada nasce",
+   "passos": [
+    [
+     "passo",
+     "Carro olha o da frente",
+     "freia se a distância for menor que 10 m"
+    ],
+    [
+     "passo",
+     "A freada se espalha",
+     "o carro de trás também freia"
+    ],
+    [
+     "passo",
+     "A onda anda para trás",
+     "a parada chega aos carros de trás"
+    ],
+    [
+     "fim",
+     "Congestionamento",
+     "sem nenhuma regra escrita para ele"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "a-emerg": "é o padrão do grupo que nenhuma regra descreve, o resultado que o modelo observa no fim"
+ },
+ "comecar": "Escreva a regra de um único indivíduo e rode com poucos agentes. Só depois aumente o número e varie um parâmetro por vez."
 }

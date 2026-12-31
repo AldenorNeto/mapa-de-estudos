@@ -119,7 +119,8 @@
  ],
  "partes": {
   "n-rf": "muitas árvores independentes votam, e a academia ganha um resultado mais estável que o de uma só",
-  "n-gbm": "árvores em fila corrigem o que falta, o que deu a melhor lista de ligações no exemplo"
+  "n-gbm": "árvores em fila corrigem o que falta, o que deu a melhor lista de ligações no exemplo",
+  "n-arvdec": "a peça básica, uma árvore só, que serve de bloco para os conjuntos de árvores que vêm depois"
  },
  "erros": [
   "Deixar a árvore crescer até acertar todo o treino.",
@@ -135,5 +136,13 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "5f7f655aea",
+  "fontes": [
+   "https://arxiv.org/abs/2207.08815"
+  ]
  }
 }

@@ -1,0 +1,38 @@
+{
+ "id": "b-mdl",
+ "nome": "Trava de metadados",
+ "pai": "lock",
+ "ordem": 4,
+ "lugar": "É a trava que protege a estrutura da tabela enquanto alguém a lê ou altera.",
+ "patente": 6,
+ "motivo": "Um ALTER TABLE atrás de uma consulta longa enfileira todas as outras e derruba o sistema.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Trava de metadados protege a estrutura de uma tabela, como as colunas, enquanto uma operação a usa.",
+ "explicacao": [
+  "Toda consulta usa a tabela com uma trava de metadados compartilhada. Uma mudança de estrutura pede a trava exclusiva, e as duas não convivem, então a mudança espera as consultas que já estão rodando.",
+  "A espera forma uma fila. Em muitos bancos, a mudança que espera bloqueia as consultas novas que chegam depois.",
+  "Por isso uma consulta longa, com a transação aberta, segura a trava até o fim. O ALTER TABLE espera atrás dela, e tudo que chega depois espera atrás do ALTER."
+ ],
+ "exemplo": "Um relatório de vendas roda há dez minutos, com a transação ainda aberta. Um ALTER TABLE para acrescentar uma coluna chega e espera. Depois dele, até um SELECT simples da tela de pedidos fica parado.",
+ "erros": [
+  "Achar que o ALTER TABLE é o problema. Ele só espera a consulta que já estava lá.",
+  "Achar que só escrita trava. Leitura longa também segura essa trava.",
+  "Deixar a transação aberta sem COMMIT, o que prende a trava até o fim."
+ ],
+ "desafio": {
+  "pergunta": "Um ALTER TABLE está esperando há cinco minutos. Qual o primeiro lugar a olhar: a consulta que começou antes dele, ou a que chegou depois?",
+  "resposta": "A que começou antes. Ela segura a trava enquanto a transação estiver aberta, mesmo parada. A consulta que chegou depois só espera na fila atrás do ALTER."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "c7a73a6246",
+  "fontes": [
+   "https://dev.mysql.com/doc/refman/8.4/en/metadata-locking.html"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "s-movel",
+ "nome": "Permissões perigosas no celular",
+ "pai": "seg",
+ "ordem": 14,
+ "lugar": "É a parte de segurança que trata do aparelho onde o usuário está.",
+ "patente": 3,
+ "motivo": "Acessibilidade, sobreposição e instalação fora da loja explicam golpes que o servidor não enxerga.",
+ "frase": "Permissões perigosas no celular são acessos poderosos que um app pede ao sistema, como ler a tela ou desenhar por cima de outros apps.",
+ "explicacao": [
+  "Essas permissões têm uso legítimo, como leitor de tela. Num app falso, o mesmo acesso lê o que aparece e toca no lugar da pessoa.",
+  "No Android, perigosas também nomeia as permissões pedidas durante o uso, como câmera e contatos. Sobreposição é uma permissão especial, e acessibilidade é um serviço ligado nas configurações.",
+  "A tela falsa captura a senha, e a acessibilidade age no app verdadeiro. O banco vê um acesso comum, do aparelho de sempre."
+ ],
+ "exemplo": "Uma pessoa instala no Android um app recebido por mensagem. Ele pede acessibilidade e sobreposição. Uma tela falsa cobre o app do banco, e ela digita a senha. Depois o app falso faz uma transferência no próprio aparelho.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o servidor sempre percebe um golpe feito no celular.",
+  "Pedir todas as permissões na abertura. O pedido deve vir quando a pessoa usa a função."
+ ],
+ "desafio": {
+  "pergunta": "Seu app só precisa de foto para anexar, mas pede sobreposição na abertura. Qual mudança reduz o risco e mantém a função?",
+  "resposta": "Tirar a sobreposição, que anexar foto não exige. O seletor de fotos do Android dispensa permissão: o app recebe só a imagem escolhida."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "2359ce126a",
+  "fontes": [
+   "https://developer.android.com/guide/topics/permissions/overview"
+  ]
+ }
+}

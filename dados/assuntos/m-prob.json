@@ -83,7 +83,8 @@
  "partes": {
   "m-dist": "os formatos prontos para variáveis como o número de espadas, para não calcular cada caso do zero",
   "m-bayes": "corrige a chance quando aparece uma pista, como o aviso de que o baú era de um evento especial",
-  "m-entro": "mede quanta incerteza há sobre o que vai sair do baú antes de abrir"
+  "m-entro": "mede quanta incerteza há sobre o que vai sair do baú antes de abrir",
+  "m-markov": "o modelo para sequências em que só o estado atual pesa no próximo passo, útil para simular decisões sem memória"
  },
  "erros": [
   "Somar as chances de tentativas independentes como se cinco de 10% dessem 50%.",

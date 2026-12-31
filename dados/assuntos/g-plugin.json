@@ -1,0 +1,28 @@
+{
+ "id": "g-plugin",
+ "nome": "Arquitetura de plugins",
+ "pai": "g-padr",
+ "ordem": 8,
+ "lugar": "É um padrão para estender o sistema sem abrir o núcleo.",
+ "patente": 3,
+ "motivo": "O ponto de extensão vira contrato público que não se muda sem quebrar quem o usa.",
+ "frase": "Arquitetura de plugins é um núcleo que carrega peças externas por um contrato fixo, para ganhar função sem editar o próprio núcleo.",
+ "explicacao": [
+  "O contador de palavras do exemplo foi escrito por quem não mexe no núcleo, e o núcleo não o conhece. Ele só chama, em momentos marcados como ao salvar, as funções previstas no contrato.",
+  "O contrato é o ponto de extensão. Ele diz nome, entrada e saída de cada função. Esse contrato vira promessa pública: renomear um campo quebra todos os plugins existentes. Mudança incompatível pede versão nova, sem apagar a antiga de uma vez."
+ ],
+ "exemplo": "O editor avisa, ao salvar, o texto de cada arquivo. Um plugin de contagem de palavras escuta esse aviso e mostra o número na barra. Um mês depois o núcleo troca o campo texto por conteudo. O plugin para, e quem o escreveu não foi avisado.",
+ "erros": [
+  "Achar que plugin é só organizar pastas. O que importa é o contrato que os outros passam a usar.",
+  "Mudar o contrato sem versão e sem aviso. Quem usa quebra sem ver a causa."
+ ],
+ "desafio": {
+  "pergunta": "O núcleo passa a precisar do idioma do documento. O que se faz com o contrato?",
+  "resposta": "Acrescentar o campo idioma sem tirar nem renomear nada. Plugins antigos seguem funcionando, e os novos podem usá-lo."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

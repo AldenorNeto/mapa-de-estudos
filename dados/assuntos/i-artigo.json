@@ -1,0 +1,37 @@
+{
+ "id": "i-artigo",
+ "nome": "Artigos e plural",
+ "pai": "i-gram",
+ "ordem": 7,
+ "lugar": "É um ponto de gramática sobre a, an, the e o plural.",
+ "patente": 3,
+ "motivo": "O artigo diz se é um item qualquer ou aquele de que já se falou, e trocar isso muda o que o leitor entende de um texto em inglês.",
+ "frase": "Artigo é a palavra a, an ou the que vem antes do substantivo e mostra se ele é qualquer um ou um específico.",
+ "explicacao": [
+  "Em inglês, o artigo vem antes do substantivo e não muda com o gênero. Use a ou an com um substantivo contável no singular, citado pela primeira vez ou que pode ser qualquer item de um grupo.",
+  "A escolha entre a e an depende do som da palavra, não da letra. Diz-se an hour porque hour começa com som de vogal, e a university porque university começa com som de consoante.",
+  "The entra quando quem ouve já sabe qual é a coisa. No plural, a maioria dos substantivos ganha s, como cat e cats. Muitos terminados em s, x, ch ou sh ganham es, como box e boxes."
+ ],
+ "exemplo": "Ana bought a car at the fair. The car was red. (Ana comprou um carro na feira. O carro era vermelho.)",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a ou an depende da letra inicial. Dizer an university está errado, porque o som é de consoante.",
+  "Pôr s em palavra incontável, como informations. Information não tem plural e não vem com a ou an."
+ ],
+ "desafio": {
+  "pergunta": "Ana bought X old car at the fair. Qual artigo vai no lugar de X?",
+  "resposta": "An, porque old começa com som de vogal. A regra é o som da palavra, não a letra inicial."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "4eceb9651f",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/English_articles"
+  ]
+ }
+}

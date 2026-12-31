@@ -9,8 +9,9 @@
  "padrao": true,
  "frase": "epoll é o recurso do Linux que entrega a um programa só as conexões prontas, sem ele ter de testar todas.",
  "explicacao": [
-  "O programa cria a instância com epoll_create1, registra cada conexão com epoll_ctl e espera em epoll_wait. O kernel guarda o conjunto. Já select e poll recebem a lista inteira a cada chamada, e select não aceita descritor de número 1024 ou maior.",
-  "Ele avisa que dá para ler, mas quem lê é o programa. No modo padrão, o aviso se repete enquanto sobrar dado. No modo edge-triggered, vem na mudança: use socket não bloqueante e leia até o erro EAGAIN."
+  "O programa cria a instância, registra cada conexão com epoll_ctl e espera em epoll_wait. O kernel guarda o conjunto. Já select e poll recebem a lista inteira a cada chamada, e select só aceita descritores abaixo de 1024.",
+  "Ele avisa que dá para ler, mas quem lê é o programa. No modo padrão, o aviso se repete enquanto sobrar dado. No modo edge-triggered, vem na mudança: use socket não bloqueante e leia até o erro EAGAIN.",
+  "Se vários processos vigiam o mesmo socket de escuta, cada um com seu epoll, uma conexão nova pode acordar todos: é o thundering herd. EPOLLEXCLUSIVE evita acordar todos; SO_REUSEPORT dá um socket a cada um."
  ],
  "exemplo": "Um servidor de conversa tem 10 mil conexões, e só 3 receberam texto. A chamada epoll_wait devolve essas 3, e o servidor lê apenas elas.",
  "erros": [
@@ -28,5 +29,13 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "abe3cb0075",
+  "fontes": [
+   "https://man7.org/linux/man-pages/man2/epoll_ctl.2.html"
+  ]
  }
 }

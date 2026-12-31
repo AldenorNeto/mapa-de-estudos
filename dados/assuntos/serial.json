@@ -5,11 +5,11 @@
  "ordem": 4,
  "lugar": "Serializable é o nível mais forte da escada de isolamento, e fica sob isolamento como o ponto final dela.",
  "patente": 6,
- "motivo": "É a garantia mais forte. Vale conhecer o custo para saber quando pedir.",
+ "motivo": "Evita a dupla reserva que os níveis mais fracos deixam passar, mas cobra repetições. Vale saber quando pedir.",
  "frase": "Serializable é o nível em que o resultado de transações simultâneas é o mesmo que o de alguma execução delas uma de cada vez.",
  "explicacao": [
   "O nível não roda uma transação por vez. Ele garante que o resultado poderia ter saído de uma fila. Com duas buscas vazias e duas inserções, nenhuma fila explica o resultado, então uma delas não pode valer.",
-  "O PostgreSQL deixa as duas andarem, anota o que cada uma leu e aborta quando as dependências formam um ciclo perigoso. O SQL Server trava o intervalo lido: as inserções se esperam, vira deadlock e uma é escolhida para falhar.",
+  "O PostgreSQL usa a técnica SSI (Serializable Snapshot Isolation): deixa as duas andarem, anota o que cada uma leu e aborta uma quando as dependências formam um ciclo perigoso. O SQL Server trava o intervalo lido: as inserções se esperam, vira deadlock e uma é escolhida para falhar.",
   "Nos dois casos, falhar faz parte do contrato. A aplicação precisa repetir a transação inteira, inclusive a busca, e não só o último comando.",
   "A garantia vale entre transações que usam o nível. Uma reserva feita em READ COMMITTED fica fora da proteção. O preço são repetições e menos paralelismo."
  ],
@@ -64,7 +64,16 @@
  ],
  "comecar": "Escolha as transações que decidem com base numa busca. Ponha todas no nível, deixe-as curtas e crie uma rotina que repete a transação inteira um número limitado de vezes.",
  "desafio": {
-  "pergunta": "As reservas passam a ser sempre de horas cheias, e a equipe quer voltar ao READ COMMITTED. Que proteção no banco ainda evita a dupla reserva?",
+  "pergunta": "As reservas passam a ser sempre de uma hora cheia, e a equipe quer voltar ao READ COMMITTED. Que proteção no banco ainda evita a dupla reserva?",
   "resposta": "Uma restrição de unicidade em sala, dia e hora. A segunda inserção falha com erro de chave duplicada, e a aplicação informa que a sala está ocupada."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "891e327df4",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/transaction-iso.html",
+   "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+  ]
  }
 }

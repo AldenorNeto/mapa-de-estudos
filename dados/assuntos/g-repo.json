@@ -1,0 +1,28 @@
+{
+ "id": "g-repo",
+ "nome": "Padrão Repository",
+ "pai": "g-padr",
+ "ordem": 7,
+ "lugar": "É um padrão de projeto que isola o acesso aos dados.",
+ "patente": 3,
+ "motivo": "Envolver o ORM sem ganho esconde consultas caras, e é preciso julgar quando o isolamento vale.",
+ "frase": "Padrão Repository é uma classe que reúne as buscas e gravações de um tipo de dado e esconde como o banco é consultado.",
+ "explicacao": [
+  "Se cada tela escreve a própria consulta de pedidos, a regra de filtro se repete em vários lugares. Mudar um filtro vira caça às cópias.",
+  "O repositório guarda as consultas de um tipo num lugar só. Quem chama pede pedidosRecentes(cliente) e recebe objetos prontos, sem saber se vieram de SQL ou de outro lugar. Um método que só repete o ORM, porém, não ganha nada e pode esconder consulta cara. O isolamento vale quando há regra de busca compartilhada ou teste que precisa trocar o banco."
+ ],
+ "exemplo": "A tela de histórico e a de relatório copiam o filtro de pedidos dos últimos 30 dias. Uma delas esquece de tirar os cancelados. Com pedidosRecentes(cliente) no repositório, a regra fica num lugar só.",
+ "erros": [
+  "Achar que todo projeto precisa de repositório. Um CRUD pequeno com ORM dispensa a camada.",
+  "Devolver a consulta aberta para quem chama montar o filtro. O isolamento some."
+ ],
+ "desafio": {
+  "pergunta": "O relatório anual tem dezenas de milhares de pedidos. O método pedidosRecentes serve para ele?",
+  "resposta": "Não. Ele só traz os últimos 30 dias, e o relatório pede o ano. Crie outro método, que devolve o total já somado pelo banco em vez de carregar todos os pedidos."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

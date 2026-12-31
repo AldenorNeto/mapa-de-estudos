@@ -8,9 +8,9 @@
  "motivo": "Conferir com algo de fora do modelo é mais confiável do que pedir para ele revisar.",
  "frase": "Verificação externa confere a resposta com uma fonte independente, e não só com o próprio modelo.",
  "explicacao": [
-  "Revisar sozinho tende a aumentar a confiança sem aumentar o acerto. No pedido, o modelo não tinha informação nova, então só defendeu o que já dissera. A correção veio de algo de fora.",
+  "Sem informação nova, pedir que o modelo revise sozinho nem sempre melhora o acerto, e pode até piorar. No pedido, o modelo não tinha informação nova, então só defendeu o que já dissera. A correção veio de algo de fora.",
   "Essa fonte pode ser um cálculo por código, um solver, uma base de fatos, um simulador ou outro modelo. O caminho fica: gerar, verificar e, quando preciso, pedir aprovação humana.",
-  "Em áreas críticas, como medicina, direito e finanças, prefere-se a checagem determinística, que dá o mesmo resultado para a mesma entrada e pode ser auditada. Ela só vale se a entrada e a regra estiverem certas.",
+  "Onde o erro custa caro e existe uma regra exata, vale preferir a checagem determinística, que dá o mesmo resultado para a mesma entrada e pode ser auditada. Ela só vale se a entrada e a regra estiverem certas.",
   "Cada verificador soma espera e custo. Acione conforme o risco da resposta: um imposto cobrado do cliente merece; uma saudação, não."
  ],
  "exemplo": {
@@ -82,7 +82,8 @@
  "partes": {
   "l-debate": "usa outros modelos como críticos quando não há cálculo nem documento que decida",
   "l-formal": "prova com um solver que uma regra, como o teto de desconto, não é quebrada",
-  "l-ground": "prende cada afirmação a um trecho ou dado que possa ser conferido"
+  "l-ground": "prende cada afirmação a um trecho ou dado que possa ser conferido",
+  "l-neurosim": "junta uma rede que lê o caso com regras fixas que conferem os campos preenchidos"
  },
  "erros": [
   "Chamar de verificação externa o mesmo modelo relendo a própria resposta.",
@@ -100,5 +101,13 @@
    27
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "05ef9f29e8",
+  "fontes": [
+   "https://arxiv.org/abs/2310.01798"
+  ]
  }
 }

@@ -1,0 +1,29 @@
+{
+ "id": "l-aberto",
+ "nome": "Modelos abertos auto-hospedados",
+ "pai": "l-serv",
+ "ordem": 5,
+ "lugar": "É uma forma de servir o LLM na própria infraestrutura.",
+ "patente": 6,
+ "motivo": "Quando o dado não pode sair, a escolha envolve custo de GPU, qualidade e quem mantém.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Modelo aberto auto-hospedado é um modelo cujos pesos você baixa e roda na sua própria infraestrutura, em vez de chamar uma API.",
+ "explicacao": [
+  "Quando o dado não pode sair da empresa, chamar uma API externa fica fora de questão. Um modelo aberto roda em servidores próprios, e os textos e pedidos ficam dentro da casa.",
+  "O custo muda de lugar. Em vez de pagar por token, você paga por GPU, memória e pessoas para manter o serviço no ar, atualizar a versão e tratar falhas.",
+  "Antes de decidir, compare o modelo aberto com um modelo de API usando os seus casos de teste, e some o custo de operação. A escolha depende de qualidade, custo e de quem mantém, e não só de privacidade."
+ ],
+ "exemplo": "Um hospital quer resumir laudos, mas os laudos não podem sair do servidor. O time sobe um modelo aberto numa máquina interna. Os resumos ficam dentro da rede, mas agora o time cuida das atualizações, dos picos de uso e do que fazer quando o servidor cai.",
+ "erros": [
+  "Achar que modelo aberto sai de graça, sem custo de GPU e de manutenção.",
+  "Escolher o menor modelo para economizar sem testar a qualidade na tarefa."
+ ],
+ "desafio": {
+  "pergunta": "Os laudos têm 3 páginas e o servidor interno tem pouca memória. Trocar por um modelo menor resolve?",
+  "resposta": "Pode resolver a memória, mas teste antes. Se o resumo perder fatos dos laudos, a troca só muda o problema de lugar."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "s-deser",
+ "nome": "Desserialização insegura",
+ "pai": "s-ataq",
+ "ordem": 13,
+ "lugar": "É um tipo de ataque em que o dado recebido vira objeto e executa código.",
+ "patente": 5,
+ "motivo": "Um desserializador aceito sem olhar pode entregar o servidor inteiro a quem controla a entrada.",
+ "frase": "Desserialização insegura é ler um dado recebido e criar objetos a partir dele sem limitar quais tipos podem ser criados.",
+ "explicacao": [
+  "Serializar transforma um objeto em bytes para guardar ou enviar. Em alguns formatos, o próprio dado diz qual classe criar, e quem escreve o dado escolhe o que o sistema constrói.",
+  "A proteção simples é não desserializar dado de fora em formato que carrega tipos. Um JSON lido para campos fixos não cria classes. Quando não der, a lista de tipos aceitos deve ser explícita."
+ ],
+ "exemplo": "Um painel guarda as preferências do usuário como objeto binário num cookie. Um atacante troca o cookie por um objeto que, ao ser lido, faz o servidor rodar um comando dele. Nenhum erro aparece.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que só formato binário é perigoso. Um YAML lido por um carregador inseguro também cria objetos arbitrários.",
+  "Confiar no dado porque passou pelo navegador. Cookie e campo oculto podem ser editados por qualquer um."
+ ],
+ "desafio": {
+  "pergunta": "A equipe troca o binário por JSON, mas o código ainda cria um objeto do tipo que vem no campo tipo. A troca resolveu o risco?",
+  "resposta": "Não totalmente. O campo tipo ainda escolhe o que o sistema instancia. A correção é aceitar só uma lista pequena de tipos conhecidos e recusar o resto."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "71c2290e09",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+  ]
+ }
+}

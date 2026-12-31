@@ -8,9 +8,10 @@
  "motivo": "Impede que uma resposta errada ou um comando perigoso chegue ao usuário ou ao banco.",
  "frase": "Checagem feita sobre a resposta do modelo antes de ela ser entregue ao usuário ou executada por um sistema.",
  "explicacao": [
-  "Roda depois que o modelo responde e antes de o texto chegar ao usuário ou o comando ser executado.",
-  "Num SQL, olhar a primeira palavra não basta. Analise o comando inteiro: um só, apenas leitura, em tabelas permitidas. A conta do banco também só lê, caso o validador erre.",
-  "Para saber se um texto inventa algo, compare com uma fonte. Se ele aparece enquanto é gerado, segure o trecho até passar."
+  "Roda antes de o texto ser entregue ou o comando executado.",
+  "Num SQL, olhar a primeira palavra não basta. Analise o comando inteiro: um só, apenas leitura, em tabelas permitidas. A conta do banco também só lê e só enxerga o que aquele usuário pode ver, caso o validador erre.",
+  "Para saber se um texto inventa algo, compare com uma fonte. Em resposta aos poucos, segure cada trecho até passar.",
+  "Duas checagens comuns na saída: menção a concorrente e linguagem ofensiva. Se cita marca rival, o validador troca o trecho por frase neutra. Insulto cai numa lista de termos."
  ],
  "exemplo": "Alguém pede: limpe os pedidos antigos. O modelo gera DELETE FROM pedidos WHERE ano < 2020. O validador bloqueia e pede confirmação de uma pessoa.",
  "padrao": true,

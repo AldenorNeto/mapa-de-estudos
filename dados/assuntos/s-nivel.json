@@ -9,14 +9,14 @@
  "padrao": true,
  "frase": "Níveis de isolamento do sandbox são as formas de conter o agente, do processo restrito à máquina virtual.",
  "explicacao": [
-  "Processo restrito roda com um usuário sem poderes e sem acesso às pastas do sistema. É o mais leve, mas segue no mesmo sistema operacional da máquina.",
-  "Container tem arquivos e recursos próprios, mas usa o núcleo da máquina onde roda. O assunto Containers explica como ele é feito. Aqui importa o que ele deixa de conter.",
-  "Máquina virtual tem núcleo próprio, então um erro dentro dela chega com mais dificuldade ao sistema de origem. É a caixa mais forte, e também a mais pesada.",
-  "A escolha depende do que o código pode fazer se escapar. Código de terceiros pede a caixa mais forte."
+  "Processo restrito roda com um usuário sem poderes e sem acesso às pastas do sistema. É o mais leve, mas segue no sistema da máquina.",
+  "Container tem arquivos e recursos próprios, mas compartilha o núcleo da máquina onde roda.",
+  "Há meios-termos. O gVisor cria um núcleo em espaço de usuário, longe do real. A microVM, como o Firecracker, tem núcleo próprio e custo baixo. O WASM só acessa o que o programa hospedeiro libera.",
+  "Máquina virtual tem núcleo próprio, então um erro dentro dela chega com mais dificuldade ao sistema de origem. É mais forte e mais pesada. A escolha depende do que o código pode fazer se escapar."
  ],
- "exemplo": "Uma equipe roda um agente que executa código enviado por pessoas de fora, num container. Um código malicioso tenta explorar uma falha do núcleo, que é compartilhado com a máquina. Essa história é inventada para o exemplo.",
+ "exemplo": "Uma equipe roda, num container, um agente que executa código de fora. Um código malicioso tenta explorar uma falha do núcleo, que é compartilhado com a máquina. História inventada para o exemplo.",
  "erros": [
-  "Achar que container e máquina virtual são a mesma coisa, porque os dois isolam.",
+  "Achar que container e máquina virtual são a mesma coisa.",
   "Escolher o nível pelo custo, sem perguntar o que o código faria se escapasse."
  ],
  "figuras": [
@@ -53,11 +53,19 @@
   }
  ],
  "desafio": {
-  "pergunta": "Um agente de análise roda código de um fornecedor desconhecido. Um processo restrito basta?",
-  "resposta": "Não. Código de fora pede a caixa mais forte, porque o processo restrito divide o sistema com a máquina toda. Uma máquina virtual separada contém melhor."
+  "pergunta": "Para economizar, alguém propõe trocar o container da equipe por um processo restrito. O código de fora continua contido?",
+  "resposta": "Menos. Ele também usa o núcleo da máquina, com menos barreiras. Para código de fora, suba para microVM ou máquina virtual."
  },
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "fd5cf8f6ce",
+  "fontes": [
+   "https://gvisor.dev/docs/"
+  ]
  }
 }

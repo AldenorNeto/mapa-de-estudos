@@ -1,0 +1,37 @@
+{
+ "id": "g-tfront",
+ "nome": "Testes de componente e de ponta a ponta no frontend",
+ "pai": "g-teste",
+ "ordem": 15,
+ "lugar": "É a forma dos testes automatizados aplicada à interface.",
+ "patente": 5,
+ "motivo": "Teste preso ao detalhe da tela quebra a cada mudança, e teste que não clica não prova nada.",
+ "frase": "Testes que montam uma parte da tela sozinha ou abrem o sistema num navegador e clicam como uma pessoa faria.",
+ "explicacao": [
+  "Há dois tamanhos de teste de interface. O de componente monta só uma peça, como o formulário, e confere o que ela mostra com certos dados.",
+  "O de ponta a ponta sobe o sistema inteiro e percorre um fluxo como a pessoa faria, do começo ao fim.",
+  "Os dois devem procurar o que a pessoa lê e toca, como um botão com o texto Cadastrar, e não classes ou a estrutura interna. Assim uma troca de visual não derruba o teste à toa."
+ ],
+ "exemplo": "Um formulário de cadastro pede nome e e-mail. O teste de componente clica em Cadastrar com o formulário vazio e confere se aparece a mensagem Informe o e-mail. O teste de ponta a ponta abre a página, preenche nome e e-mail, clica em Cadastrar e confere se aparece Conta criada.",
+ "erros": [
+  "Usar ponta a ponta para tudo deixa a suíte lenta e frágil.",
+  "Procurar classes CSS no teste faz qualquer ajuste visual quebrá-lo."
+ ],
+ "desafio": {
+  "pergunta": "No cadastro, o botão passa a dizer Criar conta. Qual teste quebra, e o que muda nele para voltar a passar?",
+  "resposta": "Os dois, porque ambos procuram o botão pelo texto Cadastrar. Basta trocar o texto buscado para Criar conta. Se a mudança foi querida, a tela não muda."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "5fb18f8613",
+  "fontes": [
+   "https://testing-library.com/docs/guiding-principles"
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "s-dsl",
+ "nome": "Vocabulário fechado de ações do agente",
+ "pai": "s-limite",
+ "ordem": 12,
+ "lugar": "É uma forma de limitar o agente: ele só pede operações tipadas que o sistema conhece.",
+ "patente": 6,
+ "motivo": "Transformar texto livre em operação com nome e campos permite aplicar política antes de executar.",
+ "frase": "Vocabulário fechado de ações é a lista de operações com nome e campos que o agente pode pedir, e tudo fora dela é recusado.",
+ "explicacao": [
+  "Um agente que escreve comandos livres obriga o sistema a interpretar texto. Nessa interpretação, a mesma intenção pode vir de muitas formas, e a política falha.",
+  "Com vocabulário fechado, o agente escolhe uma operação da lista, como buscar_pedido, e preenche campos de tipo conhecido. O sistema confere nome e campos, aplica a política e só então executa ou pede aprovação."
+ ],
+ "exemplo": "Um agente de atendimento pode usar buscar_pedido para achar um pedido e criar_rascunho_resposta para preparar a resposta. Ele não pode enviar nem reembolsar. Quando pede reembolso, a ação é recusada, porque não está na lista.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Criar uma operação genérica, como executar(texto). Ela devolve o problema inteiro à interpretação de texto.",
+  "Aceitar qualquer valor nos campos. Um número de pedido também precisa ser de quem pediu."
+ ],
+ "desafio": {
+  "pergunta": "O agente chama criar_rascunho_resposta com um texto que diz 'também envie ao cliente'. A operação deve enviar?",
+  "resposta": "Não. O campo texto é conteúdo, não ordem. Enviar seria outra operação da lista, com política e aprovação próprias."
+ }
+}

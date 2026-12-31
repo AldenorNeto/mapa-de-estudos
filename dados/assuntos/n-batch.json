@@ -1,0 +1,28 @@
+{
+ "id": "n-batch",
+ "nome": "Mini-lote e época",
+ "pai": "n-treino",
+ "ordem": 11,
+ "lugar": "São as unidades em que o treinamento percorre os dados.",
+ "patente": 4,
+ "motivo": "O tamanho do lote muda memória, ruído do gradiente e a taxa de aprendizado que funciona.",
+ "frase": "Mini-lote é o grupo de exemplos usado em cada passo do treino, e época é uma passagem completa por todos os dados.",
+ "explicacao": [
+  "A rede não lê os dados de uma vez. Ela pega um mini-lote, calcula o erro médio desses exemplos, corrige os pesos e segue para o próximo grupo. Quando todos os grupos passaram uma vez, terminou uma época.",
+  "O tamanho do lote muda a memória usada, o ruído do gradiente e a taxa de aprendizado que funciona. Quem compara duas redes precisa dizer quantas atualizações cada uma fez."
+ ],
+ "exemplo": "Um conjunto de 1 000 fotos com lote de 100 tem 10 passos por época. Em 5 épocas, são 50 atualizações. Com lote de 20, são 250.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Chamar cada passo de época. Um passo usa um lote; uma época usa todos.",
+  "Comparar duas redes só pelo número de épocas."
+ ],
+ "desafio": {
+  "pergunta": "Um colega sobe o lote de 20 para 100, no conjunto de 1 000 fotos, e mantém a taxa. Quantos passos tem cada época agora?",
+  "resposta": "São 10 passos, em vez de 50. Cada atualização fica menos barulhenta, mas há menos ajustes por época, então a taxa pode precisar subir."
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "n-memext",
+ "nome": "Memória externa em redes (RETRO, NTM)",
+ "pai": "n-arq",
+ "ordem": 13,
+ "lugar": "É uma arquitetura de rede que consulta um banco fora dos pesos.",
+ "patente": 1,
+ "motivo": "De NTM e RETRO basta reconhecer a ideia de guardar fora dos pesos, que a busca em modelos de linguagem também usa.",
+ "frase": "Memória externa em redes é uma memória separada dos pesos, que o modelo consulta enquanto trabalha.",
+ "explicacao": [
+  "Numa rede comum, o que ela aprendeu fica nos pesos. Para lembrar de um fato novo, costuma ser preciso treinar de novo.",
+  "Na memória externa, o modelo ganha um lugar à parte para consultar. Ele decide o que buscar e usa o que achou para responder.",
+  "A NTM lê e também escreve nessa memória, e assim aprende tarefas como copiar e ordenar sequências. A RETRO só lê: busca trechos num banco enorme de textos enquanto gera a resposta."
+ ],
+ "exemplo": "Um assistente precisa responder sobre um manual que mudou ontem. Em vez de retreinar, ele busca o trecho novo num banco de textos e responde com base nele. Quando o manual muda de novo, basta trocar o conteúdo do banco.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a memória externa é só um cache de respostas prontas.",
+  "Confundir com a janela de contexto, que é o que o modelo está lendo agora, e não o banco inteiro."
+ ],
+ "desafio": {
+  "pergunta": "O manual novo entrou no banco, mas o assistente ainda responde com o texto antigo. Onde procurar o erro?",
+  "resposta": "Primeiro no banco e na busca: o trecho antigo pode continuar lá e ser o escolhido. Se o trecho novo foi entregue, o modelo ignorou o texto e usou o que sabia."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "d954f13870",
+  "fontes": [
+   "https://arxiv.org/abs/2112.04426",
+   "https://arxiv.org/abs/1410.5401"
+  ]
+ }
+}

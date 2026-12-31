@@ -8,11 +8,11 @@
  "motivo": "Mostra por que uma similaridade alta não significa, sozinha, que dois itens são parecidos.",
  "frase": "Colapso de embeddings é quando os vetores de um modelo se concentram em poucas direções, e quase tudo parece parecido.",
  "explicacao": [
-  "Um embedding transforma um texto ou uma imagem num vetor de muitos números. No colapso, os vetores se espremem numa faixa estreita do espaço, e o cosseno fica alto até para itens sem relação.",
-  "Esse fenômeno se chama anisotropia: poucas direções concentram quase toda a variância. Autovalores da matriz de covariância muito dominados por poucos deles mostram isso.",
-  "Antes de mudar o índice de busca, vale olhar a distribuição dos vetores."
+  "No colapso, os vetores se espremem numa faixa estreita.",
+  "Esse fenômeno se chama anisotropia: poucas direções concentram quase toda a variância.",
+  "Antes de mudar o índice, olhe a distribuição dos vetores. Se estiver colapsada, o whitening centra e reescala os vetores, e pede transformar os vetores e refazer o índice. No treino do encoder, o aprendizado contrastivo, que afasta textos sem relação, reduz o problema."
  ],
- "exemplo": "Um modelo gera vetores de 768 números para frases. Ao comparar pares de frases sem relação, a similaridade do cosseno sai perto de 0,85 quase sempre. Um sistema de busca então recomenda qualquer coisa. Número inventado para ilustrar.",
+ "exemplo": "Um modelo gera vetores de 768 números para frases. Ao comparar pares de frases sem relação, a similaridade do cosseno sai perto de 0,85 quase sempre. Um sistema de busca então recomenda qualquer coisa. Número inventado.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -28,5 +28,13 @@
  "desafio": {
   "pergunta": "O modelo A dá 0,20 a pares sem relação e 0,60 a pares do mesmo assunto. O modelo B dá 0,85 e 0,87. Qual você põe na busca?",
   "resposta": "O A. A busca depende de separar o que serve do que não serve: a folga é de 0,40 no A e de 0,02 no B. O 0,87 parece melhor, mas quase empata com frases sem relação. Confirmo medindo a busca com perguntas reais."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "94c007f10e",
+  "fontes": [
+   "https://arxiv.org/abs/2104.08821"
+  ]
  }
 }

@@ -5,10 +5,10 @@
  "ordem": 1,
  "lugar": "Fica sob preparo dos documentos porque o corte acontece antes da indexação e define a unidade que será buscada.",
  "patente": 4,
- "motivo": "Afeta a busca e se resolve testando algumas opções.",
+ "motivo": "Onde o texto é cortado decide se a regra e a exceção chegam juntas, e um teste com poucas perguntas resolve.",
  "frase": "Chunking divide documentos em trechos, e o tamanho e o corte afetam a busca.",
  "explicacao": [
-  "Antes da busca, o documento é dividido em trechos, e cada um vira um vetor, uma lista de números que representa o seu sentido. A busca devolve trechos, não o documento. Por isso o corte define o que o sistema consegue encontrar.",
+  "Antes da busca, o documento é dividido em trechos, e, na busca por sentido, cada um vira um vetor, uma lista de números que representa o seu sentido. A busca devolve trechos, não o documento. Por isso o corte define o que o sistema consegue encontrar.",
   "Trecho pequeno demais perde o contexto, como a exceção separada da regra. Trecho grande demais mistura assuntos e leva ao modelo texto que não responde a pergunta. Não há tamanho que sirva para todos os casos.",
   "O corte pode se guiar por três coisas. Pelo tamanho, contando tokens, os pedacinhos de palavra que o modelo lê. Pela estrutura, como parágrafos e títulos. Ou pelo sentido, com embeddings ou um modelo apontando onde o assunto muda.",
   "Também dá para buscar num trecho pequeno e entregar ao modelo o trecho maior que o contém. A escolha sai de um teste com perguntas reais, como o da loja, e não da opção mais sofisticada."
@@ -58,7 +58,8 @@
   "l-crec": "o ponto de partida usual, que aproveita parágrafos sem estourar o tamanho",
   "l-cest": "a saída para documentos organizados, como a política de trocas da loja",
   "l-cllm": "o recurso caro para poucos documentos difíceis que os outros cortes partem mal",
-  "l-cpai": "separa o trecho usado para achar do trecho entregue ao modelo"
+  "l-cpai": "separa o trecho usado para achar do trecho entregue ao modelo",
+  "l-cprop": "É o corte mais fino, por fato, para perguntas que pedem um dado isolado e cabem no custo do preparo."
  },
  "erros": [
   "Escolher o tamanho por costume, sem testar com perguntas reais.",

@@ -126,7 +126,8 @@
   "ev-alvo": "Define o que se julga: o estado final e a ordem das ações. No exemplo, entram a consulta ao prazo e o pagamento.",
   "ev-metr": "Resume as execuções em números que se comparam entre versões, como o placar da figura.",
   "ev-momento": "Diz quando a eval roda, antes de publicar ou com o sistema em uso, e como uma alimenta a outra.",
-  "ev-armad": "Lista os jeitos de a nota subir sem o agente estar bom. Os casos guardados existem para isso."
+  "ev-armad": "Lista os jeitos de a nota subir sem o agente estar bom. Os casos guardados existem para isso.",
+  "ev-bench": "É a medida pública de referência para comparar modelos, mas a nota dela não substitui a prova com os casos da loja."
  },
  "erros": [
   "Confiar na frase 'reembolso feito' em vez de conferir o banco.",
@@ -147,9 +148,9 @@
   "completado": true
  },
  "conferido": {
-  "em": "2026-12-26",
-  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
-  "marca": "6e470c2dab",
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "be64b617b2",
   "fontes": [
    "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
   ]

@@ -5,17 +5,19 @@
  "ordem": 2,
  "lugar": "É um tipo de repositório analítico, o que guarda o dado já organizado.",
  "patente": 3,
- "motivo": "Aparece ao consultar dados com IA, mas é mantido por outra especialidade.",
+ "motivo": "Quem consulta números do negócio com IA acaba lendo um warehouse, mas modelar e manter esse repositório é trabalho de engenharia de dados.",
  "frase": "Data warehouse é um repositório onde o dado entra já organizado, pronto para relatórios e consultas em SQL.",
  "explicacao": [
   "O esquema, que são as tabelas, colunas e tipos, é definido antes de gravar. Isso se chama esquema na escrita: o dado fora do formato é tratado antes de entrar.",
-  "Por isso a consulta de BI, os relatórios e painéis do negócio, fica simples e rápida. O preço é que mudar a estrutura dá mais trabalho."
+  "Por isso a consulta de BI, os relatórios e painéis do negócio, fica simples e rápida. O preço é que mudar a estrutura dá mais trabalho.",
+  "Em muitos serviços, armazenamento e consulta são separados. A capacidade para sozinha sem consultas (auto-stop) e religa quando chega uma. Assim o processamento é pago pelo tempo ligado, e o dado guardado é cobrado à parte. A primeira consulta depois da pausa costuma ser mais lenta."
  ],
  "exemplo": "O time comercial de uma rede de livrarias consulta a tabela vendas_mensais, com mês, loja e total. A soma já chega pronta, sem vasculhar cada venda.",
  "padrao": true,
  "erros": [
-  "Jogar arquivo bruto no warehouse esperando que alguém organize depois. O trabalho de organizar vem antes.",
-  "Usar o warehouse para registrar cada venda no caixa. Isso é papel do banco da aplicação."
+  "Jogar arquivo bruto no warehouse esperando que alguém organize depois. Organizar vem antes.",
+  "Usar o warehouse para registrar cada venda no caixa. Isso é papel do banco da aplicação.",
+  "Deixar a capacidade ligada a noite toda: o custo cresce mesmo sem nenhuma consulta."
  ],
  "desafio": {
   "pergunta": "O comercial quer separar vendas_mensais por canal, loja física ou site. O que muda antes de o relatório funcionar?",
@@ -28,5 +30,13 @@
    53
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "0d702ac2b6",
+  "fontes": [
+   "https://docs.snowflake.com/en/user-guide/cost-understanding-overall"
+  ]
  }
 }

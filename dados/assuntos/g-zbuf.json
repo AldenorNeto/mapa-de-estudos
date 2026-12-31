@@ -1,0 +1,38 @@
+{
+ "id": "g-zbuf",
+ "nome": "Z-buffer e oclusão",
+ "pai": "w-gpipe",
+ "ordem": 2,
+ "lugar": "É a etapa do pipeline gráfico que decide o que fica na frente.",
+ "patente": 2,
+ "motivo": "Explica superfícies que piscam ou se atravessam quando falta precisão de profundidade.",
+ "frase": "Z-buffer é uma memória que guarda, para cada pixel, a distância da superfície mais próxima já desenhada ali.",
+ "explicacao": [
+  "Para cada ponto, a GPU calcula a profundidade, que diz o quanto ele está longe da câmera. O Z-buffer guarda, para cada pixel, a menor já pintada.",
+  "Outro ponto no mesmo pixel é comparado com o valor guardado. Se estiver mais perto, pinta e troca o valor. Se não, descarta. Com objetos opacos em distâncias diferentes, a ordem de desenho não muda o resultado.",
+  "Esconder o que está atrás é a oclusão, e o Z-buffer a resolve pixel a pixel.",
+  "A profundidade tem precisão limitada. Superfícies quase à mesma distância podem ganhar uma em cada pixel, e a imagem pisca quando a câmera se mexe."
+ ],
+ "exemplo": "Uma mesa fica na frente de uma parede. Num pixel da ponta da mesa, a parede tem profundidade 0,8 e a mesa 0,3, valores de exemplo. Como 0,3 é menor, a mesa ganha o pixel.",
+ "erros": [
+  "Achar que o Z-buffer ordena os objetos antes de desenhar.",
+  "Achar que o piscar vem do objeto. Quase sempre é falta de precisão."
+ ],
+ "desafio": {
+  "pergunta": "Duas paredes quase no mesmo lugar piscam. Mudar a ordem de desenho resolve?",
+  "resposta": "Não de forma confiável. As duas profundidades são quase iguais. Separe um pouco as paredes ou aumente a precisão, por exemplo afastando o plano próximo da câmera."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "6ecd2c1cf0",
+  "fontes": [
+   "https://learnopengl.com/Advanced-OpenGL/Depth-testing"
+  ]
+ }
+}

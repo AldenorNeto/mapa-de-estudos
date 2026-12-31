@@ -1,0 +1,28 @@
+{
+ "id": "s-bots",
+ "nome": "Detecção de bots",
+ "pai": "s-ddos",
+ "ordem": 2,
+ "lugar": "Barra o tráfego de robôs que pode esgotar o serviço, como numa negação de serviço, e também outros abusos.",
+ "patente": 3,
+ "motivo": "Barrar robô demais expulsa cliente de verdade, e barrar de menos deixa raspagem e abuso passarem.",
+ "frase": "Detecção de bots separa o tráfego de robôs do tráfego de pessoas, para barrar o abuso sem travar quem usa o serviço de verdade.",
+ "explicacao": [
+  "Um robô pode enviar pedidos sem parar, num volume que uma pessoa não faria. A detecção observa sinais como frequência, sequência de cliques e dados da conexão, e junta esses sinais numa pontuação.",
+  "Quem passa de uma pontuação alta recebe um desafio extra ou tem os pedidos limitados. Nenhum sinal sozinho decide, porque usuários legítimos também pedem muito."
+ ],
+ "exemplo": "Uma loja abre a venda de ingressos às 10h. Às 9h59 chegam milhares de pedidos por minuto, vindos de poucas redes. A detecção marca esse tráfego e passa a limitar pedidos por conta. Quem compra com calma nem percebe.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que bloquear um endereço de IP resolve. Robôs trocam de endereço, e vários usuários podem dividir o mesmo.",
+  "Bloquear com força demais e perder venda de cliente real. O ajuste precisa medir os falsos bloqueios."
+ ],
+ "desafio": {
+  "pergunta": "Um fã usa um programa de acesso automático para comprar um ingresso. Isso é bot?",
+  "resposta": "Tecnicamente é automatizado. A decisão é da política do serviço: trate como abuso só o uso que prejudica outros compradores, e explique a regra ao cliente."
+ }
+}

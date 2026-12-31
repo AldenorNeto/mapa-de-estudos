@@ -93,7 +93,8 @@
  ],
  "partes": {
   "n-pomdp": "trata do que falta na observação e de como lembrar ou estimar o que não aparece",
-  "n-sensor": "decide o formato em que a medida do sensor entra na rede, o que muda custo e arquitetura"
+  "n-sensor": "decide o formato em que a medida do sensor entra na rede, o que muda custo e arquitetura",
+  "n-stack": "junta as últimas observações numa entrada só, para o agente perceber movimento e direção"
  },
  "erros": [
   "Trocar de algoritmo quando o problema é que a observação não distingue duas situações.",

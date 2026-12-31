@@ -1,0 +1,36 @@
+{
+ "id": "o-prom",
+ "nome": "Prometheus e Grafana",
+ "pai": "metr",
+ "ordem": 5,
+ "lugar": "São as ferramentas mais comuns para coletar e mostrar métricas.",
+ "patente": 4,
+ "motivo": "Consulta de taxa ou percentil escrita errada mostra um painel verde durante a falha.",
+ "frase": "Prometheus guarda métricas e as consulta com PromQL; Grafana desenha essas consultas em painéis para quem precisa olhar.",
+ "explicacao": [
+  "O Prometheus busca, em intervalos fixos, os números expostos pelos serviços numa página de métricas. Cada número recebe a hora da coleta e rótulos, como serviço e rota. A consulta PromQL calcula sobre essas séries no tempo.",
+  "Um contador só cresce, ou volta a zero quando o serviço reinicia. Então ninguém olha o valor bruto: usa-se rate, que mostra quantas requisições por segundo houve numa janela. A taxa de erro divide erros pelo total na mesma janela. Escrever o filtro ou o intervalo errado muda o número sem aviso."
+ ],
+ "exemplo": "Um serviço de pedidos tem um contador com rótulo de status. O painel de taxa de erro divide os erros pelo total, mas filtra um rótulo com nome errado. Para nunca ficar vazio, o painel troca resultado vazio por zero. Durante uma falha que gera 500, ele mostra zero.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Plotar um contador direto, sem rate, e ler um número que só sobe.",
+  "Usar média de latência em vez de percentil, e esconder as requisições mais lentas."
+ ],
+ "desafio": {
+  "pergunta": "O painel de taxa de erro fica verde durante a falha. Qual o primeiro item a conferir na consulta?",
+  "resposta": "O filtro de rótulos, para ver se ele casa com os valores que o serviço emite. Se não casa, a consulta não acha nada, e o zero posto no lugar do vazio esconde o erro."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "478acbe488",
+  "fontes": [
+   "https://prometheus.io/docs/prometheus/latest/querying/functions/"
+  ]
+ }
+}

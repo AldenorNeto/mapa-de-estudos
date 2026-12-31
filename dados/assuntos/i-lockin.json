@@ -1,0 +1,28 @@
+{
+ "id": "i-lockin",
+ "nome": "Dependência do provedor e multicloud",
+ "pai": "i-nuvem",
+ "ordem": 6,
+ "lugar": "É uma escolha da computação em nuvem sobre quanto se amarrar a um fornecedor.",
+ "patente": 6,
+ "motivo": "Cada serviço exclusivo adotado economiza agora e cobra na saída, e só quem responde pelo negócio pesa isso.",
+ "frase": "Dependência do provedor é o quanto um sistema só funciona com os serviços exclusivos de uma nuvem, e multicloud é usar mais de uma.",
+ "explicacao": [
+  "Um serviço exclusivo do provedor, como uma fila com regras próprias, costuma ser mais cômodo. Só que o código passa a depender do jeito como ele funciona, e trocar de nuvem depois exige reescrever essa parte.",
+  "Multicloud é o desenho em que o sistema roda em mais de um provedor. Ele reduz o risco de ficar preso, mas cobra caro: duas equipes de operação, duas formas de cobrança e uma camada comum para esconder as diferenças. Em sistemas pequenos, o custo costuma superar o ganho."
+ ],
+ "exemplo": "Uma loja de cursos usa a fila própria de uma nuvem, com regras que só ela entende. Três anos depois, o preço sobe, e migrar a fila exige reescrever os 4 módulos que a consomem.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que multicloud elimina o risco de fornecedor, quando só o divide.",
+  "Usar o serviço exclusivo sem anotar que ele custa caro para sair."
+ ],
+ "desafio": {
+  "pergunta": "A loja de cursos pode aceitar a fila exclusiva se ela economiza dois meses de trabalho agora?",
+  "resposta": "Pode, se a decisão ficar registrada e o custo de saída, estimado em semanas de reescrita, couber no risco aceito. Sem esse registro, a economia aparece só no começo."
+ }
+}

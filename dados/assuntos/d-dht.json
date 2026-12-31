@@ -1,0 +1,37 @@
+{
+ "id": "d-dht",
+ "nome": "Redes par a par e DHT",
+ "pai": "dist",
+ "ordem": 10,
+ "lugar": "É um sistema distribuído sem servidor central, em que cada nó guarda uma parte.",
+ "patente": 2,
+ "motivo": "Explica como achar um dado entre milhares de nós sem índice central, usando hash consistente.",
+ "frase": "Rede par a par com DHT é um conjunto de máquinas iguais em que cada chave tem um dono, achado sem um servidor central que saiba tudo.",
+ "explicacao": [
+  "Numa DHT, nós e chaves recebem números por uma função de hash. No Chord, um tipo conhecido, os números formam um anel, e cada chave pertence ao primeiro nó igual ou depois dela.",
+  "Quando um nó entra ou sai, só as chaves vizinhas mudam de dono. Isso evita reorganizar tudo a cada mudança.",
+  "Para achar uma chave, cada nó indica outro mais perto dela. No Chord, a busca passa por poucos nós, perto do logaritmo do total."
+ ],
+ "exemplo": "Mil computadores de voluntários guardam arquivos. O arquivo de número 4072 fica no computador 4100, o primeiro depois dele no anel. Se o 4100 sai, o responsável passa a ser o 4150, o seguinte.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que trocar o dono da chave traz o dado junto. Sem réplica, ele some com o nó.",
+  "Achar que a rede pode confiar nos nós. Um nó pode mentir, sumir ou responder devagar."
+ ],
+ "desafio": {
+  "pergunta": "O computador 4100 desliga sem avisar. O 4150 consegue entregar o arquivo 4072?",
+  "resposta": "Ele passa a ser o responsável, mas só entrega se tiver uma cópia. Por isso o sistema que usa a DHT costuma replicar cada arquivo em mais de um nó."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "14c5415800",
+  "fontes": [
+   "https://pdos.csail.mit.edu/papers/chord:sigcomm01/chord_sigcomm.pdf"
+  ]
+ }
+}

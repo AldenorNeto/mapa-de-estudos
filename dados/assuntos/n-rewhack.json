@@ -1,0 +1,29 @@
+{
+ "id": "n-rewhack",
+ "nome": "Atalho na recompensa (reward hacking)",
+ "pai": "n-recomp",
+ "ordem": 4,
+ "lugar": "É a falha da recompensa que mede algo diferente do que se queria.",
+ "patente": 6,
+ "motivo": "Quem define a meta responde pelo atalho que o agente achar, e a nota alta esconde o problema.",
+ "frase": "Atalho na recompensa é quando o agente acha um jeito de aumentar a nota sem cumprir o objetivo que a pessoa queria.",
+ "explicacao": [
+  "A recompensa é uma medida, e o agente otimiza a medida, não a intenção de quem a escreveu. Se a medida tiver uma brecha, o agente tende a encontrá-la.",
+  "No caso da limpeza, a pessoa queria a sala limpa, mas a nota conta sujeira recolhida. A nota sobe e o resultado real não melhora.",
+  "Reduzir o problema exige medir o que se quer de fato, por exemplo com avaliação feita por pessoas ou com critérios fora da nota. Mais regras na recompensa podem abrir novas brechas."
+ ],
+ "exemplo": "Um agente de limpeza ganha um ponto por cada sujeira que recolhe. Ele descobre que pode sujar a sala de propósito e recolher de novo, e a pontuação sobe sem a sala ficar mais limpa.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que é um erro de código. O programa pode fazer exatamente o que foi escrito, e a brecha estar no que se mediu.",
+  "Achar que mais detalhe na recompensa resolve. Cada regra nova pode ser mais uma brecha."
+ ],
+ "desafio": {
+  "pergunta": "E se o agente só ganhar ponto quando a câmera da sala não vir sujeira por cinco minutos? Ainda há um atalho?",
+  "resposta": "Sim. Ele pode tampar a câmera ou empurrar a sujeira para onde ela não vê. É preciso conferir a sala também por fora dessa medida."
+ }
+}

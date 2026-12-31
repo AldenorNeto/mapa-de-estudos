@@ -104,7 +104,9 @@
   "s-guard": "Confere o que entra e o que sai do modelo, antes de virar resposta ou ação.",
   "s-exfil": "Trata da saída de dados privados quando um texto de fora engana o agente.",
   "s-ferrv": "Cuida das ferramentas de terceiros, cuja descrição ou código pode trair o agente.",
-  "s-memen": "Protege o que o agente grava, para um texto de fora não virar regra nas próximas conversas."
+  "s-memen": "Protege o que o agente grava, para um texto de fora não virar regra nas próximas conversas.",
+  "s-confd": "o caso em que o agente usa a própria credencial, maior que a de quem pediu, para atender quem não podia pedir",
+  "s-align": "a meta que o agente persegue de fato, que pode fugir do objetivo que a pessoa quis"
  },
  "erros": [
   "Achar que um bom prompt basta para impedir a injeção de comandos.",
@@ -124,9 +126,9 @@
   ]
  },
  "conferido": {
-  "em": "2026-12-26",
-  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
-  "marca": "ec727bc105",
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "be4bee7279",
   "fontes": [
    "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
    "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",

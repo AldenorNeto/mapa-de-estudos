@@ -19,9 +19,10 @@
   ]
  },
  "explicacao": [
-  "A transferência funciona quando as tarefas têm algo em comum. Os pesos treinados guardam habilidades ou padrões gerais, e o novo treino parte deles. No ajuste fino, as primeiras camadas, mais gerais, podem receber um passo de aprendizado menor que as últimas.",
+  "A transferência funciona quando as tarefas têm algo em comum. Os pesos treinados guardam habilidades ou padrões gerais, e o novo treino parte deles.",
   "Há um risco: continuar só com dados novos pode apagar o antigo, como se viu no mapa pequeno. Misturar os dois reduz o esquecimento.",
-  "Em reforço é mais difícil, porque origem e destino costumam diferir na física ou nas regras. Dá para treinar já com essas variações, ou, se a rede precisar mudar, levar os pesos para a nova."
+  "No ajuste fino, cada camada pode ter a sua taxa de aprendizado. No ajuste fino discriminativo, as camadas iniciais, mais gerais, recebem taxa menor, e as finais, mais específicas, taxa maior. No refinamento progressivo, treina-se primeiro só a última camada e, a cada etapa, libera-se mais uma. Assim as camadas gerais mudam pouco, o que protege o que já sabiam.",
+  "Em reforço costuma ser mais delicado, porque origem e destino costumam diferir na física ou nas regras. Dá para treinar já com essas variações, ou, se a rede precisar mudar, levar os pesos para a nova."
  ],
  "figuras": [
   {
@@ -90,5 +91,13 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ae77c7ec64",
+  "fontes": [
+   "https://ar5iv.labs.arxiv.org/html/1801.06146"
+  ]
  }
 }

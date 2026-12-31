@@ -1,0 +1,37 @@
+{
+ "id": "w-wasm",
+ "nome": "WebAssembly na borda",
+ "pai": "w-borda",
+ "ordem": 3,
+ "lugar": "É uma forma de rodar código próprio nos servidores da borda.",
+ "patente": 3,
+ "motivo": "Saber os limites de tempo, memória e estado evita pôr na borda lógica que não cabe lá.",
+ "frase": "WebAssembly é um formato de código portátil e isolado que, na borda, roda perto do usuário e começa a executar quase na hora.",
+ "explicacao": [
+  "Na borda, um pedido pode ser tratado por uma função que roda no servidor mais próximo, sem ir até a origem. Com WebAssembly, essa função pode ser escrita em várias linguagens e roda isolada.",
+  "Esse ambiente impõe limites. Cada pedido tem tempo de CPU e memória máximos, e em geral não há disco nem processo de longa duração. Estado que precisa durar fica num banco ou cache à parte, não na memória da função.",
+  "Por isso a borda serve bem para decidir cedo: reescrever um cabeçalho, escolher a versão do site, validar um token. Cálculo pesado ou que precisa de muita memória fica na origem."
+ ],
+ "exemplo": "Um site de notícias quer mostrar a versão em inglês ou português conforme o idioma do pedido. Uma função em WebAssembly na borda lê o cabeçalho e redireciona, sem chamar a origem.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Levar para a borda um cálculo longo, que estoura o tempo máximo de CPU.",
+  "Guardar a sessão do usuário na memória da função, que some quando ela é descartada."
+ ],
+ "desafio": {
+  "pergunta": "Antes de redirecionar, a função do site agora precisa consultar o estoque num banco. Ela pode ficar na borda?",
+  "resposta": "Pode chamar o banco pela rede, mas a espera aumenta o tempo de resposta. Se a consulta for lenta ou falhar, a função precisa de um plano B, como cópia guardada."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "60a81ad2a7",
+  "fontes": [
+   "https://developers.cloudflare.com/workers/platform/limits/"
+  ]
+ }
+}

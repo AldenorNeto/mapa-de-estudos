@@ -1,0 +1,29 @@
+{
+ "id": "s-mascar",
+ "nome": "Mascaramento de dados em teste",
+ "pai": "s-priv",
+ "ordem": 7,
+ "lugar": "É um cuidado de privacidade quando dado real vai para ambiente de desenvolvimento.",
+ "patente": 6,
+ "motivo": "Copiar o banco de produção para testar espalha dado pessoal onde quase não há controle de acesso.",
+ "frase": "Mascaramento de dados em teste troca os dados reais por valores falsos que mantêm o formato, para o time testar sem expor pessoas.",
+ "explicacao": [
+  "Copiar o banco de produção para o ambiente de teste parece prático. Mas o teste costuma ter mais gente com acesso, mais cópias e menos registro. Um vazamento ali atinge clientes reais que ninguém quis expor.",
+  "O mascaramento troca nome, documento e e-mail por valores fictícios do mesmo formato, então telas e validações continuam funcionando. Também se pode gerar dados sintéticos, criados do zero. Nos dois casos, a meta é testar sem dado que identifique alguém."
+ ],
+ "exemplo": "Uma equipe precisa testar a tela de cadastro com 10 mil clientes. O script troca cada CPF por um número válido fictício, cada nome por um nome gerado e cada e-mail por um endereço de teste. Os formatos continuam os mesmos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que mudar só o nome basta. Endereço, data de nascimento e histórico de compra ainda podem identificar a pessoa.",
+  "Esquecer os logs e os backups do teste. Dado real vaza também por eles.",
+  "Achar que um CPF inventado com formato válido é de ninguém. Ele pode coincidir com o de uma pessoa, então não o envie a serviço externo."
+ ],
+ "desafio": {
+  "pergunta": "O mascaramento trocou o nome, mas manteve o CEP e a data de nascimento. Isso já basta?",
+  "resposta": "Não. Essa combinação pode identificar muita gente. Trate também esses campos, por exemplo guardando só o ano de nascimento, e revise o resultado."
+ }
+}

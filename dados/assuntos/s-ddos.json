@@ -13,7 +13,7 @@
   "O alvo é a disponibilidade, não o sigilo nem a integridade dos dados. O recurso esgotado pode ser rede, CPU, memória, conexões ou processos de atendimento.",
   "Há dois jeitos de esgotar: muito volume de pedidos baratos, ou poucos pedidos muito caros. No segundo, um gráfico de tráfego parece normal, e o sinal está no tempo de resposta e na CPU.",
   "Contra o pedido caro, limite o tamanho, o tempo e a quantidade por usuário. Isole o trabalho pesado numa fila própria, para que a falha dele não leve o resto junto.",
-  "Quando o volume vem de muitas origens ao mesmo tempo, vira DDoS, e a contenção precisa começar antes do seu servidor, na CDN e no provedor."
+  "Quando o ataque vem de muitas origens ao mesmo tempo, vira DDoS, e a contenção precisa começar antes do seu servidor, na CDN e no provedor."
  ],
  "exemplo": {
   "cena": "O servidor tem 8 processos de atendimento, usados por matrículas e relatórios. Cada relatório anual leva 3 minutos.",
@@ -51,7 +51,8 @@
   }
  ],
  "partes": {
-  "ddos": "a versão com muitas origens, em que bloquear a máquina de onde vem já não resolve"
+  "ddos": "a versão com muitas origens, em que bloquear a máquina de onde vem já não resolve",
+  "s-bots": "separa robô de pessoa, para barrar o abuso sem travar quem usa o serviço de verdade"
  },
  "erros": [
   "Achar que só tráfego enorme derruba um serviço.",

@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "É um tipo de sistema com LLM, o que responde consultando um banco.",
  "patente": 4,
- "motivo": "É um uso concreto e procurado, embora seja uma aplicação entre muitas.",
+ "motivo": "Perguntar ao banco em linguagem comum é um uso procurado, e uma consulta errada roda sem avisar.",
  "frase": "Conversar com dados é perguntar em linguagem comum e receber de um sistema a consulta ao banco, a análise e o relatório.",
  "explicacao": [
   "A pessoa fala em termos do negócio e o banco fala em tabelas e colunas. O sistema precisa atravessar essa distância sem inventar: saber o que cada termo significa, onde o dado está e o que falta perguntar.",
@@ -121,7 +121,8 @@
   "l-semant": "diz o que viagem significa e como contá-la, para que todos recebam o mesmo número",
   "l-schema": "aponta em que tabela e coluna está cada termo da pergunta",
   "l-sql": "transforma o pedido já esclarecido em consulta, confere e executa",
-  "l-slot": "pergunta o que falta, como saída ou chegada, antes de consultar"
+  "l-slot": "pergunta o que falta, como saída ou chegada, antes de consultar",
+  "l-corref": "descobre o que a pergunta nova herda da anterior, como o período, e o que a pessoa trocou"
  },
  "erros": [
   "Ligar o modelo direto ao banco sem definir os termos do negócio.",
@@ -129,8 +130,8 @@
  ],
  "comecar": "Escolha um assunto pequeno do banco, escreva as definições com quem cuida do negócio e monte uma lista de perguntas reais com respostas conferidas para testar.",
  "desafio": {
-  "pergunta": "Agora perguntam só qual estação teve mais viagens, contando pela saída, sem dizer o período. O agente consulta o mês passado?",
-  "resposta": "Não sem combinar. O período é obrigatório e ele pergunta qual. Se a equipe tiver um padrão acordado, pode usá-lo, avisando na resposta."
+  "pergunta": "Outra pessoa abre uma conversa nova e pergunta qual estação teve mais viagens, contando pela saída, sem dizer o período. O agente consulta o mês passado?",
+  "resposta": "Não deve supor. Numa conversa nova não há de onde herdar o período, e o mês muda o resultado. Ele pergunta qual, ou usa um padrão combinado pela equipe, avisando na resposta."
  },
  "padrao": true,
  "origem": {

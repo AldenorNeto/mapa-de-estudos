@@ -87,42 +87,27 @@
    ]
   },
   {
-   "tipo": "matriz",
-   "titulo": "Quem pode alterar uma nota",
-   "linhas": [
-    "É professor",
-    "Não é professor"
-   ],
+   "tipo": "comparar",
+   "titulo": "As duas conferências antes de alterar uma nota",
    "colunas": [
-    "Turma dele",
-    "Outra turma"
-   ],
-   "celulas": [
     [
+     "Conferir o papel",
      [
-      "certo",
-      "Permite",
-      "e registra a alteração"
-     ],
-     [
-      "certo",
-      "Nega",
-      "se passar, é IDOR"
+      "quem pede é professor?",
+      "nega a conta da secretaria",
+      "se faltar, há ganho de privilégio"
      ]
     ],
     [
+     "Conferir a turma",
      [
-      "certo",
-      "Nega",
-      "se passar, ganhou privilégio"
-     ],
-     [
-      "certo",
-      "Nega",
-      "falham as duas conferências"
+      "a turma é deste professor?",
+      "nega o número trocado",
+      "se faltar, é IDOR"
      ]
     ]
-   ]
+   ],
+   "nota": "A alteração só passa com as duas, e fica registrada."
   }
  ],
  "partes": {
@@ -137,7 +122,8 @@
   "s-escal": "amplia o que uma conta já dentro consegue fazer",
   "s-click": "desvia o clique da pessoa para um botão escondido de outro site",
   "s-path": "usa um nome de arquivo para sair da pasta permitida",
-  "s-idor": "troca o identificador de um pedido para alcançar o registro de outra pessoa"
+  "s-idor": "troca o identificador de um pedido para alcançar o registro de outra pessoa",
+  "s-deser": "mostra como um dado recebido pode criar objetos que o programa não queria criar"
  },
  "erros": [
   "Achar que HTTPS protege contra falhas da aplicação ou contra golpes.",
@@ -153,6 +139,14 @@
   "tipo": "anotacao",
   "issues": [
    2
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "6c56461047",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
   ]
  }
 }

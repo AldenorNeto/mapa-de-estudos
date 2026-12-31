@@ -1,0 +1,37 @@
+{
+ "id": "l-cprop",
+ "nome": "Chunking por proposição",
+ "pai": "l-chunk",
+ "ordem": 7,
+ "lugar": "É uma estratégia de chunking que corta o texto em afirmações soltas.",
+ "patente": 3,
+ "motivo": "Ganha precisão na busca e perde contexto, além de custar uma chamada de modelo no preparo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Chunking por proposição quebra o texto em frases autônomas, cada uma com um fato que se entende sozinho.",
+ "explicacao": [
+  "Um trecho de texto pode misturar vários fatos. Se a pergunta toca em só um, o trecho inteiro entra na resposta e traz ruído. Por proposição, cada parte diz um fato completo.",
+  "Cada proposição precisa ser entendida sozinha, então o nome do item aparece por extenso. Isso custa: um modelo reescreve o texto antes de indexar. A busca acha o fato exato, mas perde o tom e a ordem do original.",
+  "Use quando o documento tem muitos fatos curtos, como ficha de produto ou norma."
+ ],
+ "exemplo": "Uma loja tem um manual com regras de garantia. O trecho diz que o prazo é de 90 dias, exceto para baterias. Ele vira duas proposições: a garantia do aparelho é de 90 dias; a garantia de 90 dias do aparelho não vale para a bateria. Assim, a pergunta sobre bateria acha a segunda.",
+ "erros": [
+  "Reescrever a proposição sem o nome do item, que fica sem sentido sozinha.",
+  "Usar proposição em texto corrido, onde a ideia depende da frase anterior."
+ ],
+ "desafio": {
+  "pergunta": "Alguém pergunta quanto dura a garantia da bateria, e a busca acha a segunda proposição. O que o sistema deve responder?",
+  "resposta": "Que os 90 dias não valem para a bateria e que o trecho não diz o prazo dela. Não pode inventar um número; é preciso achar o prazo em outra parte do manual."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "7f854c2660",
+  "fontes": [
+   "https://arxiv.org/abs/2312.06648"
+  ]
+ }
+}

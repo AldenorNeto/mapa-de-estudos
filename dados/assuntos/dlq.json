@@ -9,8 +9,8 @@
  "padrao": true,
  "frase": "DLQ, ou dead letter queue, é uma fila à parte para mensagens que falharam vezes demais e não devem mais girar na fila principal.",
  "explicacao": [
-  "Depois do limite de tentativas, a mensagem vai para a DLQ com o contexto do erro. A fila principal volta a andar.",
-  "A DLQ isola, mas não resolve. Alguém precisa ver o alerta, descobrir a causa, corrigir e fazer o replay, que é reenviar a mensagem à fila principal.",
+  "Depois do limite de tentativas, a mensagem vai para a DLQ com o motivo anotado. O erro do programa, o consumidor precisa registrar. Outras causas: rejeição sem reenfileirar, prazo (TTL) vencido, fila cheia ou limite de entregas passado. A fila principal volta a andar. Para tentar de novo com espera, usa-se uma fila com prazo que devolve a mensagem à principal.",
+  "A DLQ isola, mas não resolve. Alguém precisa ver o alerta, descobrir a causa, corrigir e reenviar a mensagem, o replay.",
   "O replay só é seguro se o consumidor for idempotente, ou seja, se repetir a mensagem não repetir o efeito."
  ],
  "exemplo": "Um deploy quebra a leitura de datas e 40 cadastros caem na DLQ com o erro \"data inválida\". O alerta avisa, o time corrige o código e reenvia os 40. Números inventados para o exemplo.",
@@ -54,6 +54,14 @@
   "tipo": "separado",
   "issues": [
    65
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "0aa455bd0c",
+  "fontes": [
+   "https://www.rabbitmq.com/docs/dlx"
   ]
  }
 }

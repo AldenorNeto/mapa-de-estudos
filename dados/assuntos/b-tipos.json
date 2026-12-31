@@ -1,0 +1,30 @@
+{
+ "id": "b-tipos",
+ "nome": "Armazenamento em bloco, arquivo e objeto",
+ "pai": "guardar",
+ "ordem": 8,
+ "lugar": "São os três tipos de armazenamento que a nuvem oferece.",
+ "patente": 5,
+ "motivo": "Escolher o tipo errado define o custo, a latência e o jeito de alterar o dado, e migrar depois é caro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "São três formas de guardar dados: em blocos de disco, em pastas com arquivos e em objetos identificados por uma chave.",
+ "explicacao": [
+  "No bloco, o sistema vê um disco cru, dividido em pedaços de tamanho fixo. Quem usa esse disco monta um sistema de arquivos por cima. É o modo de um banco de dados ou de uma máquina virtual.",
+  "No arquivo, os dados ficam em pastas com nomes e permissões, e vários computadores montam a mesma árvore pela rede.",
+  "No objeto, cada dado é um pacote com seu conteúdo, seus metadados e uma chave única, sem pastas de verdade. Em geral não se troca um pedaço: grava-se o objeto inteiro de novo. Serve bem para fotos e backups."
+ ],
+ "exemplo": "Uma empresa guarda o banco de pedidos num disco de bloco, as planilhas numa pasta de arquivos e as fotos de produtos num repositório de objetos.",
+ "erros": [
+  "Achar que objeto é uma pasta mais barata. Não há pastas de verdade, só chaves.",
+  "Pôr um banco de dados em objetos e esperar que atualizar uma linha só seja rápido.",
+  "Escolher o tipo pelo preço por gigabyte e não pelo jeito de acessar o dado."
+ ],
+ "desafio": {
+  "pergunta": "O banco de pedidos da empresa precisa mudar uma linha por vez, milhares de vezes por segundo. Qual dos três tipos encaixa melhor, e por quê?",
+  "resposta": "Bloco, porque regrava no lugar só o pedaço que mudou. Em objetos, em geral se troca o objeto inteiro."
+ }
+}

@@ -7,7 +7,7 @@
  "patente": 5,
  "motivo": "Sem tempo de evento e janelas, a soma de vendas por minuto muda conforme a rede atrasa, e ninguém percebe.",
  "frase": "Processar stream é calcular resultados sobre um fluxo de eventos que não termina, enquanto os eventos chegam, em vez de sobre um lote já fechado.",
- "problema": "Um painel soma as vendas de cada minuto. Um celular perdeu sinal por dois minutos e só enviou as vendas depois. O painel conta cada venda pela hora em que chegou, e o total daquele minuto fica errado.",
+ "problema": "O painel de uma cafeteria soma as vendas de cada minuto. Um caixa perde a rede por quatro minutos e só envia a venda depois. O painel conta cada venda pela hora em que chegou, e o total das 10h00 fica errado.",
  "exemplo": {
   "cena": "Uma cafeteria conta as vendas por minuto para o painel do gerente. Uma venda feita às 10h00 chega às 10h04 por causa de uma falha de rede.",
   "passos": [
@@ -19,7 +19,7 @@
   ]
  },
  "explicacao": [
-  "Num stream, os dados não param de chegar, então nunca dá para somar tudo e fechar a conta de uma vez. O sistema divide o tempo em pedaços e fecha cada um quando tem certeza de que não falta nada. Para isso ele usa duas horas: a do processamento, que é quando o dado foi recebido, e a do evento, que é quando ele aconteceu de verdade.",
+  "Num stream, os dados não param de chegar, então nunca dá para somar tudo e fechar a conta de uma vez. O sistema divide o tempo em pedaços e fecha cada um quando estima que não falta mais nada. Para isso ele usa duas horas: a do processamento, que é quando o dado foi recebido, e a do evento, que é quando ele aconteceu de verdade.",
   "A hora do evento é a que importa para o negócio, porque a rede atrasa e reordena as mensagens. A marca d'água é a estimativa de até onde a hora do evento já avançou. Quando ela passa do fim de uma janela, a janela fecha e o resultado sai. Um evento que chega depois é atrasado, e a regra decide se ele entra, se é descartado ou se vai para outro lugar.",
   "O estado, como o total parcial de cada janela, fica guardado enquanto o fluxo roda. Ele precisa sobreviver a uma queda, e isso leva ao checkpoint. Ferramentas como Apache Flink e Spark Structured Streaming fazem esse trabalho, cada uma com seu modelo. O custo é a complexidade: tempo, estado e reprocessamento precisam estar certos ao mesmo tempo."
  ],
@@ -36,7 +36,7 @@
     [
      "decisao",
      "Ainda dentro da tolerância?",
-     "a janela aceita até 10h06"
+     "até a marca chegar a 10h06"
     ],
     [
      "passo",
@@ -55,7 +55,8 @@
  "partes": {
   "d-janela": "Define os pedaços de tempo em que os eventos são agrupados e fechados.",
   "d-ckpt": "Salva o estado e a posição do fluxo para a conta voltar depois de uma falha.",
-  "marca": "Estima até que hora os eventos já chegaram, para saber quando fechar uma janela."
+  "marca": "Estima até que hora os eventos já chegaram, para saber quando fechar uma janela.",
+  "d-kappa": "Mostra a alternativa de tratar todo o processamento como fluxo, sem manter uma via em lote separada para o mesmo cálculo."
  },
  "erros": [
   "Usar a hora de processamento achando que é a hora em que o evento aconteceu.",
@@ -64,8 +65,8 @@
  ],
  "comecar": "Escolha qual hora conta para o negócio, a do evento ou a do processamento, e escreva isso antes de montar qualquer janela. Depois defina quanto atraso o sistema aceita.",
  "desafio": {
-  "pergunta": "Uma venda das 10h00 chegou às 10h04, e a marca d'água já tinha passado de 10h01. A janela aceita atraso de cinco minutos. A venda entra no total?",
-  "resposta": "Sim. A janela das 10h00 só fecha de verdade depois de 10h06, então a venda entra e o total é corrigido. Se a tolerância fosse de um minuto, ela ficaria de fora."
+  "pergunta": "Quando a venda das 10h00 chega, a marca d'água está em 10h03. A janela aceita atraso de cinco minutos. A venda entra no total?",
+  "resposta": "Sim. A janela das 10h00 termina em 10h01 e aceita atrasados até a marca chegar a 10h06. A venda entra e o total é corrigido. Com tolerância de um minuto, ela ficaria de fora."
  },
  "padrao": true,
  "origem": {
@@ -75,5 +76,13 @@
    27
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "c41be4669d",
+  "fontes": [
+   "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/"
+  ]
  }
 }

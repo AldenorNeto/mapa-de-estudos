@@ -8,9 +8,10 @@
  "motivo": "Descumprir a lei gera sanção e obriga a refazer telas, bancos e contratos, e quem programa decide boa parte disso.",
  "frase": "A LGPD, Lei 13.709 de 2018, é a lei brasileira que diz quando e como dados de pessoas podem ser usados.",
  "explicacao": [
-  "Cada uso precisa de uma base legal, isto é, um motivo que a lei aceita. O artigo 7 lista dez, como consentimento, contrato, obrigação legal e legítimo interesse. Dado sensível, como saúde ou biometria, segue a lista mais estreita do artigo 11.",
-  "O controlador decide sobre o tratamento; o operador trata em nome dele. O titular, a pessoa dos dados, pode pedir acesso, correção e eliminação, entre outros direitos. A declaração completa de acesso tem prazo de 15 dias.",
-  "Vazamento com risco ou dano relevante vai à autoridade, a ANPD, e aos titulares, em regra em três dias úteis. Isto não é parecer jurídico: consulte quem responde por privacidade."
+  "Cada uso precisa de uma base legal, isto é, um motivo que a lei aceita. O artigo 7 lista dez, como consentimento, contrato, obrigação legal e legítimo interesse.",
+  "O controlador decide sobre o tratamento; o operador trata em nome dele. O titular, a pessoa dos dados, pode pedir acesso, correção e eliminação. A declaração completa de acesso tem prazo de 15 dias.",
+  "Vazamento com risco ou dano relevante vai à autoridade, a ANPD, e aos titulares, em regra em três dias úteis. Isto não é parecer jurídico: consulte quem responde por privacidade.",
+  "Na Europa, a GDPR tem a mesma lógica, com seis bases legais em vez de dez."
  ],
  "exemplo": "Uma livraria virtual fictícia usa o endereço para entregar, com base no contrato. Guarda a nota fiscal por obrigação legal. Manda promoções só com consentimento. A empresa que dispara os e-mails é operadora.",
  "erros": [
@@ -25,5 +26,14 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "df7399b579",
+  "fontes": [
+   "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm",
+   "https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/comunicado-de-incidente-de-seguranca-cis"
+  ]
  }
 }

@@ -1,0 +1,37 @@
+{
+ "id": "l-corref",
+ "nome": "Correferência na conversa",
+ "pai": "l-dados",
+ "ordem": 5,
+ "lugar": "É o passo de conversar com dados que entende a que a pergunta curta se refere.",
+ "patente": 3,
+ "motivo": "Herdar o filtro errado da pergunta anterior dá um número certo para a pergunta errada.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Correferência na conversa é descobrir a que a pergunta atual se refere quando ela diz esse, o mesmo ou do mês passado.",
+ "explicacao": [
+  "Correferência é quando duas expressões apontam para a mesma coisa. Aqui o nome cobre também o que a pergunta omite: em e no Sul?, o sistema precisa recuperar o mês anterior.",
+  "Há dois erros possíveis: herdar tudo, mesmo quando o assunto mudou, ou não herdar nada. Os dois dão uma resposta com cara de normal.",
+  "Por isso mostre a pergunta reescrita junto do número, para a pessoa corrigir o filtro antes de usar o resultado."
+ ],
+ "exemplo": "Uma pessoa do time comercial pergunta quanto foi vendido em março no Sul e recebe o total. Depois pergunta e no Nordeste?, e o sistema troca só a região, mantendo março. Na terceira, e em abril?, ele mantém o Nordeste, porque a pessoa falou só da data.",
+ "erros": [
+  "Herdar o filtro antigo quando a pergunta já mudou de assunto.",
+  "Responder sem mostrar a pergunta reescrita, e a pessoa não vê o filtro usado."
+ ],
+ "desafio": {
+  "pergunta": "Na terceira pergunta, a pessoa escreve e o total do ano? O filtro de Nordeste deve ser mantido?",
+  "resposta": "Depende. A frase não fala de região, então o mais provável é manter o Nordeste. O sistema deve mostrar o filtro usado e perguntar se a pessoa quer o país todo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "6d75802268",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Coreference"
+  ]
+ }
+}

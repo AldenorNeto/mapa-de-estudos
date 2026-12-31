@@ -123,7 +123,10 @@
   "motores": "define como esses registros são gravados, o que pesa quando há muita escrita ou análise",
   "b-blob": "tira os PDFs de dentro do banco e deixa lá só o endereço de cada um",
   "b-tier": "move os laudos pouco abertos para discos mais baratos, aceitando mais espera",
-  "b-part": "divide uma tabela que só cresce em pedaços por data, para descartar os antigos de uma vez"
+  "b-part": "divide uma tabela que só cresce em pedaços por data, para descartar os antigos de uma vez",
+  "b-worm": "guarda backups e provas num formato que não aceita alteração até o prazo acabar",
+  "b-distfs": "arquivos compartilhados entre máquinas, que podem falhar quando o programa supõe disco local",
+  "b-tipos": "a escolha entre bloco, arquivo e objeto, que define custo, latência e como o dado é alterado"
  },
  "erros": [
   "Guardar arquivos grandes no banco sem contar o peso deles no backup e nas leituras.",

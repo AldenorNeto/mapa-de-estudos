@@ -10,7 +10,8 @@
  "explicacao": [
   "Escrever SQL simples costuma sair bem. O risco maior está em juntar tabelas e agregar: a consulta é válida, mas responde outra pergunta. Por isso o trabalho é dividido em etapas, e cada uma procura um tipo de erro.",
   "Primeiro vem o plano, que registra o que se quer medir. Depois o modelo escreve o SQL, e a validação confere escrita e nomes antes de rodar. A execução acontece com barreiras, e o erro que o banco levantar volta para correção.",
-  "Nenhuma etapa garante que o número está certo. A junção com parcelas passou por todas, porque não havia erro de escrita nem de nome. Só a comparação com o plano e com casos de resposta conhecida a revela."
+  "Nenhuma etapa garante que o número está certo. A junção com parcelas passou por todas, porque não havia erro de escrita nem de nome. Só a comparação com o plano e com casos de resposta conhecida a revela.",
+  "Benchmarks públicos, como Spider e BIRD, são perguntas com resposta conhecida em bases abertas. O acerto medido neles costuma cair numa base privada, com nomes confusos, valores sujos e regras de negócio fora do esquema. Por isso o número de um benchmark não diz quanto o sistema acerta na base da empresa."
  ],
  "exemplo": {
   "cena": "Pergunta: quantas consultas cada médica fez em março? O banco da clínica tem tabelas de médicas, consultas e parcelas. Nomes e números inventados.",
@@ -19,7 +20,7 @@
    "A primeira versão usa a coluna medica, que não existe. A validação barra, e o modelo troca por id_medica.",
    "A consulta roda só com leitura e tempo máximo. Um registro com data mal escrita faz a conversão falhar.",
    "O erro do banco volta ao modelo, que ajusta o tratamento da data e tenta de novo.",
-   "A médica A aparece com 50, mas fez 40: dez consultas pagas em duas parcelas viraram duas linhas. Comparando com o plano, o SQL passa a contar cada consulta uma vez."
+   "A médica A aparece com 50, mas a agenda dela mostra 40: dez consultas pagas em duas parcelas viraram duas linhas cada. Como o plano manda contar consultas, o SQL passa a contar cada uma só uma vez."
   ]
  },
  "problema": "Uma clínica pergunta quantas consultas cada médica fez em março. O modelo escreve um SQL que roda sem reclamar, mas conta duas vezes as consultas pagas em duas parcelas. O número errado chega com cara de certo.",
@@ -107,7 +108,8 @@
  },
  "erros": [
   "Achar que consulta que roda sem erro respondeu à pergunta.",
-  "Gerar o SQL direto, sem plano, e não ter com o que comparar o resultado."
+  "Gerar o SQL direto, sem plano, e não ter com o que comparar o resultado.",
+  "Tomar o acerto de um benchmark público como garantia para a base da empresa."
  ],
  "comecar": "Junte perguntas reais com a resposta já conferida à mão. Rode cada uma pelo sistema e anote em que etapa o erro apareceu, ou se passou por todas.",
  "desafio": {
@@ -119,6 +121,14 @@
   "tipo": "anotacao",
   "issues": [
    43
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "b8443c45b7",
+  "fontes": [
+   "https://arxiv.org/abs/2411.07763"
   ]
  }
 }

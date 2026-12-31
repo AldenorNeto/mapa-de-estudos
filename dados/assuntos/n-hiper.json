@@ -1,0 +1,28 @@
+{
+ "id": "n-hiper",
+ "nome": "Ajuste de hiperparâmetros",
+ "pai": "n-treino",
+ "ordem": 12,
+ "lugar": "É a parte do treinamento que escolhe o que a rede não aprende sozinha.",
+ "patente": 5,
+ "motivo": "Escolher o ajuste olhando o conjunto de teste infla o resultado, e código escrito por IA pode fazer isso sem avisar.",
+ "frase": "Ajuste de hiperparâmetros é a busca pelos valores escolhidos antes do treino, como a taxa de aprendizado e a força da regularização.",
+ "explicacao": [
+  "Os pesos são aprendidos, mas a taxa de aprendizado, o número de camadas e a regularização vêm de fora. Essas escolhas são os hiperparâmetros. O treino não escolhe entre elas.",
+  "A regra é testar as combinações no conjunto de validação. Depois de escolher, mede-se uma única vez no conjunto de teste. Se o teste guia a escolha, ele deixa de medir o modelo e o resultado sai otimista."
+ ],
+ "exemplo": "A taxa de aprendizado tem três candidatas: 0,1, 0,01 e 0,001. A de 0,001 ganha na validação, com 91%, e só então é medida no teste, uma vez, com 89%. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escolher a melhor configuração olhando o conjunto de teste. O número final sai inflado.",
+  "Relatar só a combinação que deu certo, sem dizer quantas foram tentadas."
+ ],
+ "desafio": {
+  "pergunta": "Em vez de três taxas, você testou 50 combinações. A melhor deu 91% na validação e 84% no teste. Que número você informa?",
+  "resposta": "O 84%, medido uma vez no teste, dizendo quantas combinações foram tentadas. O 91% já serviu para escolher."
+ }
+}

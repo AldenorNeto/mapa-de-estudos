@@ -1,0 +1,37 @@
+{
+ "id": "g-semver",
+ "nome": "Versionamento semântico e Conventional Commits",
+ "pai": "g-git",
+ "ordem": 6,
+ "lugar": "É uma convenção para dar número à versão e nome ao commit.",
+ "patente": 4,
+ "motivo": "Um número que promete compatibilidade e não cumpre quebra quem atualizou confiando nele.",
+ "frase": "Versionamento semântico dá a cada versão um número de três partes. Conventional Commits escreve os commits de um jeito que a máquina consegue ler.",
+ "explicacao": [
+  "Na versão 2.4.1, a primeira parte é a maior, a segunda a menor e a última a correção. Mudar a maior avisa que algo quebrou. Mudar a menor acrescenta função sem quebrar. Quem atualiza confia nessa promessa.",
+  "Conventional Commits faz o mesmo com a mensagem do commit. Ela começa com um tipo, como feat ou fix, e marca as quebras com um ponto de exclamação depois do tipo ou com a nota BREAKING CHANGE. Uma ferramenta lê essas mensagens e calcula a próxima versão. A regra só vale se o commit disser a verdade: uma troca que quebra a API marcada como fix engana quem usa."
+ ],
+ "exemplo": "Um serviço de frete devolve o prazo em número de dias. Um commit feat acrescenta a transportadora. Depois outro commit troca o prazo para texto, com a marca de quebra. A próxima versão sai com a maior mudando.",
+ "erros": [
+  "Achar que o número mostra qualidade. Ele mostra só o que o autor declarou.",
+  "Marcar como fix uma mudança que quebra quem usa. A versão promete compatibilidade e não cumpre."
+ ],
+ "desafio": {
+  "pergunta": "Agora o serviço de frete tira da resposta um campo que alguém usava. Qual parte do número deve subir?",
+  "resposta": "A maior, porque quem usa o campo vai quebrar. Se o campo só foi acrescentado, a menor já basta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "04a8b2af3f",
+  "fontes": [
+   "https://semver.org/",
+   "https://www.conventionalcommits.org/en/v1.0.0/"
+  ]
+ }
+}

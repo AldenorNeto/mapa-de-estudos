@@ -1,0 +1,38 @@
+{
+ "id": "b-escal",
+ "nome": "Escalonamento de locks",
+ "pai": "lock",
+ "ordem": 3,
+ "lugar": "É um comportamento do travamento: muitas travas de linha viram uma trava de tabela.",
+ "patente": 5,
+ "motivo": "Uma correção grande numa transação só pode parar todo mundo que usa a tabela.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Escalonamento de locks é trocar muitas travas de linha por uma trava só na tabela inteira, para poupar memória do banco.",
+ "explicacao": [
+  "Cada trava ocupa memória, e uma transação que mexe em muitas linhas acumula milhares delas.",
+  "Para caber, o SQL Server tenta trocá-las por uma trava na tabela quando um comando acumula cerca de 5 mil travas numa tabela, ou quando ocupam memória demais. O PostgreSQL não faz isso.",
+  "O ganho é a memória. O custo é a espera de quem precisa da tabela, até nas linhas que a correção não tocava."
+ ],
+ "exemplo": "Uma loja corrige o preço de 200 mil produtos com um único UPDATE, numa transação só. No SQL Server, na configuração padrão, a vitrine espera até o fim da correção, porque a tabela inteira ficou travada.",
+ "erros": [
+  "Achar que todo banco escalona travas.",
+  "Achar que a trava de tabela dura só o comando. Ela segue até o fim da transação.",
+  "Fazer um lote gigante numa transação só."
+ ],
+ "desafio": {
+  "pergunta": "Se o lote de 200 mil linhas for dividido em partes de mil, com COMMIT em cada uma, o que muda nas travas?",
+  "resposta": "Cada parte fica abaixo do limite, e cada COMMIT solta as travas dela, então a troca tende a não acontecer. Em compensação, por um tempo convivem preços novos e antigos."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "e2612dd8e4",
+  "fontes": [
+   "https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/performance/resolve-blocking-problems-caused-lock-escalation"
+  ]
+ }
+}

@@ -8,8 +8,8 @@
  "motivo": "Mostra uma forma de rede que lembra padrões descendo até o mais próximo, em vez de classificar por camadas. Ajuda a ver que nem toda rede trabalha em camadas.",
  "frase": "Redes de energia são modelos que atribuem um valor de energia a cada configuração: as configurações compatíveis ficam com energia baixa.",
  "explicacao": [
-  "Uma rede de energia tem uma função de energia, que dá um número para cada configuração possível. Os estados que a rede deve aceitar têm energia baixa. Para lembrar um padrão, a rede parte de uma entrada incompleta e desce até um mínimo de energia.",
-  "O Hopfield guarda padrões como mínimos de energia. Uma entrada com pouco ruído costuma descer até o padrão guardado mais parecido. A Boltzmann é parecida, mas tem ruído aleatório: sorteia estados com probabilidade maior para energia baixa, e serve para aprender distribuições."
+  "Os estados que a rede deve aceitar têm energia baixa. Para lembrar um padrão, parte de uma entrada incompleta e desce até um mínimo. Na rede de Hopfield clássica, o inverso de um padrão guardado também é um mínimo.",
+  "O Hopfield guarda padrões como mínimos de energia. A máquina de Boltzmann é probabilística: sorteia estados com mais chance para energia baixa, e liga todas as unidades, o que atrasa o treino. A RBM, ou Boltzmann restrita, só liga unidades de camadas diferentes, e treina melhor. Foi base do pré-treino de redes profundas."
  ],
  "exemplo": "Uma rede de Hopfield guarda a letra A em 25 pixels. Se 5 dos 25 pixels chegam trocados, a rede desce para o mínimo de A e devolve a letra limpa. Número inventado para o exemplo.",
  "padrao": true,
@@ -21,8 +21,8 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que energia é algo físico. É um número que a rede define para comparar configurações.",
-  "Confundir Hopfield com Boltzmann. O primeiro é determinístico; a segunda é estocástica."
+  "Achar que energia é algo físico. É só um número para comparar configurações.",
+  "Confundir Hopfield com Boltzmann. Um é determinístico; a outra, estocástica."
  ],
  "desafio": {
   "pergunta": "A mesma rede, que só guarda o A, recebe agora 20 dos 25 pixels trocados. Ela devolve a letra A limpa?",

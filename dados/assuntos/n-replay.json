@@ -1,0 +1,37 @@
+{
+ "id": "n-replay",
+ "nome": "Replay de experiência",
+ "pai": "n-valor",
+ "ordem": 3,
+ "lugar": "É um mecanismo dos métodos de valor que reaproveita transições antigas.",
+ "patente": 3,
+ "motivo": "Sortear passos antigos quebra a sequência parecida que faz a nota oscilar, ao custo de memória.",
+ "frase": "Replay de experiência guarda os passos que o agente viveu e sorteia lotes deles para treinar, em vez de usar só o último.",
+ "explicacao": [
+  "Um agente que aprende só com o passo mais recente vê dados parecidos em sequência. A nota aprendida oscila, porque cada passo puxa a estimativa para um lado.",
+  "O replay resolve isso guardando cada passo, com situação, ação, recompensa e próxima situação, numa memória. Em cada treino, o método sorteia um lote dessa memória.",
+  "O custo é a memória, que cresce com os passos guardados. Passos muito antigos podem vir de situações que o agente quase não visita mais, e por isso a memória tem limite."
+ ],
+ "exemplo": "Um robô de depósito guarda os últimos dez mil passos. Em vez de treinar só com o passo de agora, sorteia cem passos de dias diferentes, e a nota de cada corredor passa a oscilar menos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o replay guarda só os acertos. Guarda todos os passos, bons e ruins, senão a nota fica otimista.",
+  "Achar que o replay é de graça. A memória cresce e precisa de limite e de regra para descartar."
+ ],
+ "desafio": {
+  "pergunta": "O robô mudou muito o jeito de andar, mas a memória nunca descarta nada. O que pode dar errado?",
+  "resposta": "Boa parte dos lotes vem de caminhos que ele já não faz, e o treino demora a melhorar onde ele anda hoje. Limitar a memória e descartar os passos mais velhos ajuda."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "8d4c914c5f",
+  "fontes": [
+   "https://arxiv.org/pdf/1312.5602"
+  ]
+ }
+}

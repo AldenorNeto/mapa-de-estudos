@@ -1,0 +1,65 @@
+{
+ "id": "l-neurosim",
+ "nome": "Integração neuro-simbólica",
+ "pai": "l-verif",
+ "ordem": 4,
+ "lugar": "É uma verificação em que regras formais conferem a saída da rede.",
+ "patente": 2,
+ "motivo": "Ajuda a julgar quando uma regra conferível vale mais que outra opinião de modelo.",
+ "frase": "Integração neuro-simbólica combina redes neurais, que aprendem padrões, com regras ou lógica explícitas, por exemplo para conferir o que a rede produziu.",
+ "explicacao": [
+  "A rede lê o caso bagunçado e preenche campos, como quantidade, preço e total. Ela entende texto livre, mas pode errar sem avisar.",
+  "As regras desta forma simples são fixas: o total precisa bater com a soma dos itens, e a entrega não pode vir antes do pedido. Elas não leem o texto, só conferem os campos que receberam.",
+  "A regra só protege o que cobre. Campo sem regra passa sem conferência, então a lista de regras precisa crescer com os erros reais."
+ ],
+ "exemplo": "Um pedido diz: três canecas a 25 reais, total 90. A rede preenche quantidade 3, preço 25 e total 90. A regra multiplica e acha 75, então o caso vai para revisão com a conta mostrada.",
+ "padrao": true,
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a rede e as regras dividem o pedido",
+   "passos": [
+    [
+     "passo",
+     "Rede lê o pedido",
+     "preenche os campos"
+    ],
+    [
+     "decisao",
+     "As regras batem?",
+     "total contra quantidade e preço"
+    ],
+    [
+     "fim",
+     "Sai o pedido",
+     "campos conferidos"
+    ],
+    [
+     "fim",
+     "Vai para revisão",
+     "com a conta que falhou"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que a regra prova que o texto foi lido certo.",
+  "Deixar a rede escrever regras novas sem revisão humana."
+ ],
+ "desafio": {
+  "pergunta": "A rede leu a quantidade como 2 e o total como 50. A regra aprova o caso. Por que isso não prova que o pedido está certo?",
+  "resposta": "A regra só confere a conta entre os campos. Se a leitura errou a quantidade, os números podem bater entre si e continuar errados. Por isso a regra não dispensa conferir com o texto original."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "d8bf840954",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Neuro-symbolic_AI"
+  ]
+ }
+}

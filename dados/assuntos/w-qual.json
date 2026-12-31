@@ -10,16 +10,16 @@
  "explicacao": [
   "Funcionar hoje não basta. A escola sentiu dois problemas diferentes: o boleto errado, que as famílias viram, e o código confuso, que só a equipe via.",
   "O primeiro é qualidade externa: correção, disponibilidade, desempenho, segurança. O segundo é interna: legibilidade, facilidade de testar e de mudar. O confuso tornou o erro mais provável.",
-  "Não existe uma nota única. Cada dimensão se observa de um jeito, e parte se mede por ferramenta, desde a aparência do código. Um quality gate usa essas medidas para barrar a mudança fora do mínimo.",
+  "Não existe uma nota única. Cada dimensão se observa de um jeito, e só parte delas uma ferramenta consegue medir. Um quality gate usa essas medidas para barrar a mudança fora do mínimo.",
   "As defesas se completam: a ferramenta pega o padrão conhecido, o teste pega o resultado errado e a revisão julga se a mudança faz sentido."
  ],
  "exemplo": {
-  "cena": "A função que calcula a mensalidade tem 150 linhas dentro de um if e parâmetros do tipo any, que aceitam qualquer coisa. Funciona, até precisar mudar.",
+  "cena": "A função que calcula a mensalidade tem 150 linhas de ifs aninhados e parâmetros do tipo any, que aceitam qualquer coisa. Funciona, até precisar mudar.",
   "passos": [
    "A escola pede que o vencimento de fim de semana passe para o próximo dia útil.",
    "A alteração quebra o desconto de irmãos, e as famílias recebem boletos errados.",
    "A equipe escreve testes que fixam os valores corretos e separa a função em partes com tipos claros.",
-   "A verificação automática passa a barrar any novo, e outra pessoa revisa cada mudança."
+   "A verificação automática passa a barrar novos usos de any, e outra pessoa revisa cada mudança."
   ]
  },
  "origem": {
@@ -77,7 +77,8 @@
   "w-ferr": "a checagem mais barata, que aponta problemas conhecidos sozinha",
   "g-teste": "a prova repetível de que o resultado continua certo depois de mexer",
   "g-revisao": "o julgamento de outra pessoa sobre o que ferramenta e teste não enxergam",
-  "g-complex": "o sinal de onde o código ficou difícil de entender e de testar"
+  "g-complex": "o sinal de onde o código ficou difícil de entender e de testar",
+  "g-limpo": "o cuidado do dia a dia com o código que os outros vão ler, para a mudança seguinte custar menos"
  },
  "erros": [
   "Tratar software que funciona como software de qualidade.",

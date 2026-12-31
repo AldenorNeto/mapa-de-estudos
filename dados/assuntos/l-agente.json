@@ -93,7 +93,7 @@
     [
      "codigo",
      "cliente",
-     "Depois da aprovação, avisa que o reenvio foi feito."
+     "Depois da aprovação, entrega a resposta do modelo: reenvio feito."
     ],
     [
      "modelo",
@@ -176,7 +176,8 @@
   "Usar agente numa tarefa que tem sempre os mesmos passos.",
   "Achar que o modelo executa a ação. Ele pede, e o código decide se faz.",
   "Escrever o limite só no prompt, onde um texto malicioso pode contorná-lo.",
-  "Deixar o laço sem número máximo de voltas nem limite de gasto."
+  "Deixar o laço sem número máximo de voltas nem limite de gasto.",
+  "Achar que o agente só age quando alguém pergunta. Em segundo plano, o limite de voltas e de gasto é a única trava."
  ],
  "comecar": "Escreva os passos da tarefa numa folha. Se couberem num caminho fixo, faça um workflow. Se não, comece com um agente de poucas ferramentas de leitura e um limite de voltas.",
  "desafio": {
@@ -192,9 +193,9 @@
   "exemploDaIA": true
  },
  "conferido": {
-  "em": "2026-12-26",
-  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
-  "marca": "00112496d5",
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "35dbf07e14",
   "fontes": [
    "https://www.anthropic.com/engineering/building-effective-agents"
   ]

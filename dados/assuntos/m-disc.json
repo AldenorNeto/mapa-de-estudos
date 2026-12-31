@@ -55,7 +55,8 @@
  "partes": {
   "m-grafo": "representa quem se liga com quem e permite calcular se há caminho e qual é o menor",
   "m-comb": "conta os casos antes de testar, para saber se dá para conferir todos",
-  "m-hamm": "mede em quantas posições dois códigos diferem, e com isso se um erro será percebido"
+  "m-hamm": "mede em quantas posições dois códigos diferem, e com isso se um erro será percebido",
+  "m-sat": "a ferramenta que decide se um conjunto de regras pode ser satisfeito, para verificar casos que o teste só amostra"
  },
  "erros": [
   "Tentar testar todos os casos sem contar antes quantos são.",

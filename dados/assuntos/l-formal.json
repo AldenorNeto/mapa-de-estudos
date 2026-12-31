@@ -9,7 +9,8 @@
  "frase": "Verificação formal checa a resposta com solvers SAT ou SMT e provas simbólicas.",
  "explicacao": [
   "Solvers SAT e SMT são programas que decidem se um conjunto de condições lógicas pode ser satisfeito. Em vez de opinar, eles procuram um caso que quebre a regra. Se não existe nenhum, a regra está provada para aquele modelo do problema.",
-  "O uso comum é híbrido: o modelo propõe, o solver verifica e o modelo ajusta. O custo está em traduzir o problema para a linguagem formal. Uma tradução errada prova a coisa errada, então a técnica fica para tarefas críticas."
+  "O uso comum é híbrido: o modelo propõe, o solver verifica e o modelo ajusta. O custo está em traduzir o problema para a linguagem formal. Uma tradução errada prova a coisa errada, então a técnica fica para tarefas críticas.",
+  "Na prática, a regra vira um contrato. A pré-condição diz o que vale antes, como cupom e fidelidade informados. A pós-condição diz o que vale depois: desconto até 30%. O invariante diz o que nunca muda: preço não fica negativo."
  ],
  "exemplo": "A regra é desconto máximo de 30%. O modelo propõe somar 20% de cupom com 15% de fidelidade. O solver acha o caso em que o cliente tem os dois: 35%.",
  "padrao": true,

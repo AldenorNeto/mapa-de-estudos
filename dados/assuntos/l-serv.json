@@ -50,7 +50,8 @@
   "l-kv": "é a memória de cada conversa, que limita o tamanho do histórico e o número de alunos",
   "l-batch": "divide a placa entre os pedidos e encurta a fila do horário de pico",
   "l-stream": "mostra o texto enquanto é escrito e reduz a espera que o aluno sente",
-  "l-fallb": "mantém o tutor respondendo quando a placa ou o provedor falham"
+  "l-fallb": "mantém o tutor respondendo quando a placa ou o provedor falham",
+  "l-aberto": "É a alternativa quando o dado não pode sair da casa: a conta de GPU e a manutenção entram no lugar da API."
  },
  "erros": [
   "Medir com um usuário só e esperar o mesmo com quarenta.",

@@ -57,7 +57,9 @@
  ],
  "partes": {
   "m-kl": "mede o que se perde ao supor chances erradas, como o código fixo que trata os quatro estados como iguais",
-  "m-huff": "o método que transforma as chances dos estados em códigos curtos para os comuns"
+  "m-huff": "o método que transforma as chances dos estados em códigos curtos para os comuns",
+  "m-xent": "é a perda que um classificador tenta baixar: mede o quanto a previsão fica longe da resposta certa",
+  "m-bottle": "é a passagem estreita que guarda só o que ajuda a prever o alvo, a ideia por trás da camada estreita"
  },
  "erros": [
   "Achar que entropia alta quer dizer mais conteúdo útil. Ela mede imprevisibilidade, não valor.",

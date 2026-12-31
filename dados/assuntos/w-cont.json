@@ -9,7 +9,8 @@
  "frase": "Container é um processo isolado, com suas próprias dependências, que usa o kernel do host em vez de ser uma máquina virtual.",
  "explicacao": [
   "A imagem empacota a aplicação com o que ela precisa. No Linux, namespaces limitam o que o processo enxerga, e cgroups limitam quanto de CPU e memória ele usa. Não há hardware emulado.",
-  "Docker é o conjunto de ferramentas para construir e executar containers. No Windows e no macOS, o Docker Desktop roda os containers Linux dentro de uma máquina virtual.",
+  "Docker é o conjunto de ferramentas que constrói e executa containers. No Windows e no macOS, o Docker Desktop roda containers Linux numa máquina virtual.",
+  "Se um container falha, investigue em ordem: docker ps mostra se ele está de pé, docker logs o que escreveu, docker inspect a configuração e docker exec um shell, só enquanto roda.",
   "Com muitos containers, distribuir, escalar e recuperar vira orquestração, papel do Kubernetes."
  ],
  "exemplo": "Uma API em Node.js funciona no notebook e falha no servidor, que tem outra versão do Node. Numa imagem, a versão vai junto. O cache Redis roda em outro container, no mesmo host.",
@@ -52,5 +53,13 @@
  "desafio": {
   "pergunta": "Agora a API precisa executar código enviado por estranhos. Um container comum no mesmo host basta?",
   "resposta": "Eu não confiaria só nele: o kernel é compartilhado, e uma falha no kernel atinge o host. Coloque uma camada mais forte, como uma máquina virtual separada."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "62b3ee7d9d",
+  "fontes": [
+   "https://docs.docker.com/get-started/docker-overview/"
+  ]
  }
 }

@@ -8,9 +8,10 @@
  "motivo": "Paga um pouco ao agente para não se fechar cedo numa ação só. É um peso pequeno na conta do PPO.",
  "frase": "Bônus de entropia é um pequeno prêmio dado à política que mantém as ações variadas, para ela não se fechar cedo numa só.",
  "explicacao": [
-  "Entropia mede quanto a distribuição de ações é espalhada: alta quando as chances são parecidas, perto de zero quando uma ação leva quase tudo.",
-  "No PPO, a perda a minimizar é a perda da política, mais c1 vezes a perda do valor, menos c2 vezes a entropia. O sinal de menos faz a entropia alta baixar a perda. Aqui a perda da política é o ganho cortado com o sinal trocado.",
-  "O peso c2 é pequeno, como 0,01, para o prêmio não mandar mais que a recompensa."
+  "Entropia é alta quando as ações têm chances parecidas e perto de zero quando uma leva quase tudo.",
+  "No PPO, a perda a minimizar é a da política, mais c1 vezes a do valor, menos c2 vezes a entropia. O sinal de menos faz a entropia alta baixar a perda.",
+  "O peso c2 é pequeno, como 0,01, para o prêmio não passar da recompensa.",
+  "Entropia perto de zero em poucas rodadas é colapso. Com ações contínuas, observe o log_std, o log do desvio padrão: muito baixo, quase não explora."
  ],
  "exemplo": "Com 4 ações a 25% cada, a entropia é cerca de 1,39. Se uma tem 97% e as outras 1% cada, cai para 0,17. Com c2 = 0,01, o bônus vale 0,0139 contra 0,0017.",
  "origem": {

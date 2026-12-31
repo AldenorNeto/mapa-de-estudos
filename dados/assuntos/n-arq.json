@@ -54,7 +54,7 @@
      "Ligações ou conjunto",
      [
       "átomos de uma molécula: GNN",
-      "lista de personagens: encoder por entidade"
+      "caixas de uma carga: encoder por entidade"
      ]
     ]
    ],
@@ -73,7 +73,9 @@
   "n-moe": "divide a rede em especialistas e ativa poucos, para ter mais capacidade por conta feita",
   "n-ebm": "descem até um estado de baixa energia, como ao completar um padrão com ruído",
   "n-som": "arruma dados sem rótulos numa grade em que parecidos ficam perto",
-  "n-snn": "representam a informação no momento em que cada pulso acontece"
+  "n-snn": "representam a informação no momento em que cada pulso acontece",
+  "n-memext": "a família que junta uma rede a uma memória externa, para consultar informação guardada fora dos pesos",
+  "n-classicas": "arquiteturas antigas ou de nicho, que ajudam a entender ideias de origem e casos muito específicos"
  },
  "erros": [
   "Escolher a arquitetura pela moda. Para tabela pequena, um modelo simples pode ganhar de um Transformer.",

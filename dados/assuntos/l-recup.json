@@ -13,7 +13,7 @@
   "A recuperação roda a cada pergunta. O retriever, a parte que busca, recebe a consulta e devolve os K trechos mais parecidos. Só o que está nessa lista pode virar contexto.",
   "Antes de buscar, vale preparar o pedido: reescrever o que depende da conversa e filtrar o que não pode aparecer. A busca em si pode ser por palavras, por sentido ou pelas duas.",
   "O alvo aqui é o recall, ou seja, não deixar passar um candidato bom, mesmo que venham alguns ruins. Por isso K costuma ser maior que o número de trechos usados na resposta.",
-  "O reranking vem depois e limpa a lista. Quando a resposta junta fatos de documentos diferentes, uma rodada não basta, e a busca se repete em etapas."
+  "O reranking vem depois e limpa a lista. Quando a resposta junta fatos de documentos diferentes, uma rodada pode não bastar, e a busca se repete em etapas."
  ],
  "exemplo": {
   "cena": "Depois de falar de frete expresso, o cliente escreve: e para o Norte, demora quanto? A base guarda regras atuais e antigas. Números inventados.",
@@ -124,7 +124,8 @@
   "l-consulta": "melhora a pergunta antes da busca, com o que a conversa já disse",
   "l-multihop": "repete a busca quando a resposta depende do que a anterior trouxe",
   "l-filtro": "limita os trechos por data, área ou permissão, como tirar tabelas antigas",
-  "l-grag": "segue ligações entre entidades quando a pergunta é sobre relações ou o todo"
+  "l-grag": "segue ligações entre entidades quando a pergunta é sobre relações ou o todo",
+  "l-cemb": "Poupa a geração do vetor de perguntas repetidas, e precisa ser descartado quando o modelo de embedding muda."
  },
  "erros": [
   "Trocar o modelo que responde quando o trecho certo nem chegou até ele.",

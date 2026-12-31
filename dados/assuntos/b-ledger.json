@@ -1,0 +1,38 @@
+{
+ "id": "b-ledger",
+ "nome": "Banco de registro imutável (ledger)",
+ "pai": "modelos",
+ "ordem": 6,
+ "lugar": "É um modelo de banco em que só se acrescenta e a alteração é detectável.",
+ "patente": 2,
+ "motivo": "Serve para julgar se um requisito de auditoria pede isso ou só um log de auditoria comum.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Banco de registro imutável, ou ledger, é um banco em que cada gravação entra no fim da história e nada do que já entrou pode ser alterado.",
+ "explicacao": [
+  "Num banco comum, um UPDATE troca o valor antigo, e o registro anterior pode sumir. No ledger, a correção entra como registro novo, e o antigo continua lá.",
+  "Cada registro, ou bloco deles, leva um resumo criptográfico ligado ao anterior. Mudar um item do meio faz a conferência falhar.",
+  "Quem controla a máquina ainda poderia refazer todos os resumos. Por isso o resumo mais recente é guardado fora do banco, onde essa pessoa não consegue mexer."
+ ],
+ "exemplo": "Um estoque registra cada entrada e saída como linha nova. Todo dia, o resumo mais recente é guardado fora do banco. Na auditoria de março, os resumos são recalculados e comparados.",
+ "erros": [
+  "Achar que ledger é só um banco com backup. A regra é não alterar o que já foi gravado.",
+  "Achar que o encadeamento sozinho prova tudo, sem guardar um resumo fora do banco.",
+  "Usar ledger para tudo, mesmo quando o dado precisa ser corrigido o tempo todo."
+ ],
+ "desafio": {
+  "pergunta": "O administrador do estoque pode editar o banco. O auditor quer saber se uma saída de março foi apagada. Um log comum basta?",
+  "resposta": "Não, porque o próprio administrador pode editar o log. É preciso o registro encadeado e um resumo guardado fora do alcance dele, para comparar na auditoria."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "30a3a8fe32",
+  "fontes": [
+   "https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-overview"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "w-ebpf",
+ "nome": "eBPF",
+ "pai": "w-linux",
+ "ordem": 3,
+ "lugar": "É um mecanismo do Linux para rodar programas pequenos e verificados dentro do kernel.",
+ "patente": 3,
+ "motivo": "Explica ferramentas de rede e observação que dispensam sidecar e o privilégio que elas exigem.",
+ "frase": "eBPF deixa rodar pequenos programas dentro do kernel do Linux, verificados antes de entrar, sem alterar o kernel nem reiniciar a máquina.",
+ "explicacao": [
+  "Sem eBPF, observar o tráfego pode exigir mudar cada programa ou pôr um proxy ao lado, o sidecar. Com ele, o programa se liga a um ponto do kernel, como a chegada de um pacote.",
+  "Antes de entrar, o verificador do kernel confere se o programa termina e se não acessa memória fora do permitido. Só então ele é compilado para a máquina e executado a cada evento. Por isso é rápido e arrisca menos a estabilidade do sistema que um módulo comum do kernel."
+ ],
+ "exemplo": "Um time quer saber quais serviços conversam com o banco, sem colocar um proxy em cada um. Um programa eBPF preso à abertura de conexões no kernel conta quantas cada processo faz e envia o resumo ao painel.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que eBPF é uma biblioteca que cada aplicação carrega sozinha, sem privilégio.",
+  "Achar que eBPF lê o conteúdo cifrado de toda conexão sem nenhum ajuste."
+ ],
+ "desafio": {
+  "pergunta": "Para carregar o programa do exemplo num servidor de produção, um time pede acesso root. Como reduzir esse privilégio?",
+  "resposta": "Em kernel 5.8 ou mais novo, dar as capacidades CAP_BPF e CAP_PERFMON, usadas para programas de observação, em vez de root. O programa ainda precisa de revisão."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "cd72dc5d2d",
+  "fontes": [
+   "https://ebpf.io/what-is-ebpf/",
+   "https://raw.githubusercontent.com/torvalds/linux/master/include/uapi/linux/capability.h"
+  ]
+ }
+}

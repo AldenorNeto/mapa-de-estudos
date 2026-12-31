@@ -1,0 +1,29 @@
+{
+ "id": "d-kappa",
+ "nome": "Arquitetura Kappa e tabelas em fluxo",
+ "pai": "d-stream",
+ "ordem": 4,
+ "lugar": "É uma forma de montar o processamento de fluxo sem um caminho em lote separado.",
+ "patente": 3,
+ "motivo": "Manter duas versões da mesma regra, uma em lote e uma em fluxo, é onde os números passam a discordar.",
+ "frase": "Arquitetura Kappa processa tudo como fluxo, sem uma segunda via em lote, e recalcula o passado relendo o registro de eventos.",
+ "explicacao": [
+  "Outra arquitetura, chamada Lambda, mantém dois caminhos: um em lote para a conta correta e outro em fluxo para a resposta rápida. A mesma regra escrita duas vezes tende a divergir.",
+  "A Kappa guarda os eventos num registro ordenado, como um log. A regra é escrita uma vez, como fluxo. Quando ela muda, um novo processamento relê o log desde o início e gera a tabela de novo.",
+  "O log precisa guardar eventos por tempo suficiente, e a tabela de saída precisa ser trocada sem parar as consultas. Sem isso, a Kappa vira um fluxo sem volta."
+ ],
+ "exemplo": "Uma loja tem um fluxo de vendas com regra de total por hora que ignorava devoluções. O time corrige a regra e manda reler o log desde o primeiro dia. O painel antigo segue no ar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que reprocessar é instantâneo. Reler um log longo pode levar horas.",
+  "Achar que reler o log é o mesmo que ler o banco atual. O estado vem da regra aplicada aos eventos."
+ ],
+ "desafio": {
+  "pergunta": "Uma devolução da loja chegou ao log com dois dias de atraso. O total daquela hora ainda vai ficar certo?",
+  "resposta": "Só se o fluxo aceitar tanto atraso. Se ele descarta atrasados, é preciso ampliar a tolerância e reler o log."
+ }
+}

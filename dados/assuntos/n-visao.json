@@ -1,0 +1,29 @@
+{
+ "id": "n-visao",
+ "nome": "Visão computacional: detecção e segmentação",
+ "pai": "neu",
+ "ordem": 20,
+ "lugar": "É um ramo do aprendizado de máquina que aprende a partir de imagens.",
+ "patente": 4,
+ "motivo": "Caixa, máscara e classe têm erros diferentes, e a métrica geral esconde o objeto que não foi visto.",
+ "frase": "Em visão computacional, detecção diz o que há na imagem e onde está, e segmentação marca os pixels de cada coisa.",
+ "explicacao": [
+  "Detecção responde onde está cada objeto, com um retângulo ao redor dele, chamado caixa. Cada caixa vem com uma classe, como pacote comum ou pacote amassado.",
+  "Segmentação vai além. Ela marca cada pixel que pertence ao objeto, com uma máscara que segue o contorno.",
+  "Um modelo pode acertar a classe e errar a caixa, ou acertar a caixa e errar a classe ou a máscara. Por isso cada parte é medida à parte."
+ ],
+ "exemplo": "Uma câmera olha uma esteira com pacotes. Um pacote amassado aparece meio coberto por outro. O modelo acha o pacote, mas a máscara sai pela metade e a classe sai como pacote comum.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Olhar só a nota geral e achar que o modelo está bom para todos os objetos.",
+  "Confundir a caixa com a máscara: uma marca a área retangular, a outra marca o contorno."
+ ],
+ "desafio": {
+  "pergunta": "Na esteira, a caixa do pacote amassado está boa, mas a classe sai como pacote comum. Dá para confiar no modelo para separar pacotes com dano?",
+  "resposta": "Não. Quem separa é a classe, e ela saiu errada. A caixa boa só diz onde o pacote está. Meça o acerto da classe nos pacotes amassados e cobertos."
+ }
+}

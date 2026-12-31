@@ -1,0 +1,37 @@
+{
+ "id": "b-htap",
+ "nome": "HTAP",
+ "pai": "olap",
+ "ordem": 3,
+ "lugar": "É um tipo de carga que junta transação e análise no mesmo banco.",
+ "patente": 3,
+ "motivo": "Ajuda a julgar a promessa de relatório pesado no banco de produção sem afetar quem está vendendo.",
+ "frase": "HTAP é um banco que atende as operações do dia a dia e roda análises pesadas sobre dados atuais, sem uma carga separada para outro sistema.",
+ "explicacao": [
+  "Num arranjo comum, o caixa grava num banco e a análise lê em outro, depois de uma cópia feita de madrugada. O HTAP tira essa carga do seu caminho.",
+  "Isso tem um risco. Uma consulta pesada disputa processador, memória e disco com as gravações, e a venda pode ficar lenta.",
+  "Por isso alguns produtos mantêm por dentro uma segunda cópia, organizada por colunas e atualizada pelo próprio banco. A análise lê essa cópia, e a venda grava na outra."
+ ],
+ "exemplo": "Uma loja de roupas registra vendas o dia inteiro. O gerente quer agora o ranking por produto dos últimos três anos, sem esperar a carga da noite. O mesmo banco responde, e o caixa continua vendendo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que HTAP é só ter um banco rápido. Ele exige que a consulta pesada não derrube a gravação.",
+  "Achar que a análise no banco de produção é tão completa quanto a de um armazém. Costuma ser mais limitada."
+ ],
+ "desafio": {
+  "pergunta": "A consulta do gerente deixou o caixa lento só no fim do mês. O que medir primeiro?",
+  "resposta": "Medir o tempo de gravação com a consulta rodando e comparar com o tempo sem ela. Se a venda atrasa, a separação das cargas precisa mudar antes de liberar a consulta."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "a094c57a4f",
+  "fontes": [
+   "https://docs.pingcap.com/tidb/stable/explore-htap/"
+  ]
+ }
+}

@@ -12,7 +12,7 @@
  "explicacao": [
   "Mensageria é a troca assíncrona de mensagens entre produtores e consumidores, por um broker. O produtor publica e segue. Ele não espera o consumidor responder, então a lentidão de um serviço não atrasa o outro. Isso reduz a dependência de tempo, mas não a de contrato: o formato da mensagem ainda precisa ser combinado.",
   "No pedido 318, a loja não precisa saber quem vai ler o evento, nem quando. Por isso o estoque lento não trava a confirmação, e a falha do e-mail não desfaz a venda. Um risco sobra: salvar o pedido e publicar são duas ações, e a loja pode cair entre elas. O padrão outbox grava o evento junto com o pedido, na mesma transação, e publica depois.",
-  "Três decisões aparecem aqui. O broker escolhe entre fila, que entrega e remove, e log, que retém e permite releitura. A entrega define se uma mensagem pode se perder ou se repetir. Os workers definem quantos consumidores rodam e quanto cada um processa. Escolher a ferramenta só pela velocidade anunciada deixa essas três decisões de fora.",
+  "Três decisões aparecem aqui. A primeira é o tipo de broker: fila, que entrega e remove, ou log, que retém e permite releitura. A entrega define se uma mensagem pode se perder ou se repetir. Os workers definem quantos consumidores rodam e quanto cada um processa. Escolher a ferramenta só pela velocidade anunciada deixa essas três decisões de fora.",
   "Costuma-se entregar pelo menos uma vez, com consumidor idempotente, porque perder um pedido é pior que repetir. A fila também não cria capacidade. Se chegam 3 pedidos por segundo e a cobrança conclui 2, sobram 3600 em uma hora. Vigie a idade da mensagem mais antiga e a fila de erro. Se a loja precisa da resposta para continuar, como o valor do frete antes de fechar o pedido, chame direto, com prazo."
  ],
  "exemplo": {
@@ -141,7 +141,8 @@
   "entrega": "a regra que decide se uma mensagem pode se perder ou se repetir",
   "workers": "os consumidores que processam o trabalho e decidem a capacidade do sistema",
   "d-claim": "como mandar só uma referência ao dado pesado, e deixar o conteúdo fora da fila",
-  "d-stream": "como calcular resultados sobre um fluxo de eventos que não para de chegar"
+  "d-stream": "como calcular resultados sobre um fluxo de eventos que não para de chegar",
+  "m-esquema": "o contrato do formato das mensagens, que confere se uma mudança ainda deixa ler as antigas"
  },
  "erros": [
   "Achar que a mensagem entregue já é trabalho feito. Entregar não é processar.",

@@ -99,7 +99,9 @@
  ],
  "partes": {
   "s-modexp": "faz a ida: cada pessoa calcula depressa a potência com resto, mesmo com números enormes",
-  "s-logd": "é a volta que o terceiro teria de fazer para achar um segredo, e o custo dela protege a chave"
+  "s-logd": "é a volta que o terceiro teria de fazer para achar um segredo, e o custo dela protege a chave",
+  "m-euclides": "o método de divisões em cadeia que acha o inverso de um número, peça que o RSA usa para montar a chave privada",
+  "m-primos": "as regras que garantem que decifrar no RSA volta à mensagem original, por isso a conta fecha"
  },
  "erros": [
   "Usar primo pequeno: com 23, basta testar os expoentes um a um.",

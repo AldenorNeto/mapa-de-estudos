@@ -77,7 +77,9 @@
  ],
  "partes": {
   "b-pess": "o uso deliberado da trava para reservar uma linha antes de decidir com base nela",
-  "b-intent": "o aviso na tabela que faz o ALTER saber que há trava abaixo sem conferir linha por linha"
+  "b-intent": "o aviso na tabela que faz o ALTER saber que há trava abaixo sem conferir linha por linha",
+  "b-escal": "mostra quando o banco troca muitas travas de linha por uma só na tabela, e quem espera por ela",
+  "b-mdl": "protege a estrutura da tabela, e é ela que faz o ALTER esperar atrás de uma consulta longa"
  },
  "erros": [
   "Culpar o ALTER TABLE pela parada sem procurar a transação antiga que o faz esperar.",
@@ -87,5 +89,13 @@
  "desafio": {
   "pergunta": "Na próxima publicação, o relatório pode estar aberto de novo. O que fazer para o ALTER TABLE não parar a loja?",
   "resposta": "Definir um lock_timeout curto na sessão que faz o ALTER. Se não conseguir a trava, ele desiste, a fila anda e a publicação tenta de novo depois."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "1499fe9f51",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/explicit-locking.html"
+  ]
  }
 }

@@ -109,7 +109,8 @@
  "partes": {
   "s-auto": "a primeira peneira, que roda a cada mudança e pega cedo os padrões de falha já conhecidos",
   "s-pentest": "prova, com autorização e escopo, o que um atacante conseguiria fazer no sistema rodando",
-  "s-red": "provoca mau comportamento de propósito, sobretudo do agente, e alimenta a lista de casos de teste"
+  "s-red": "provoca mau comportamento de propósito, sobretudo do agente, e alimenta a lista de casos de teste",
+  "s-devsec": "leva os testes para dentro da entrega, para que cada mudança passe pela mesma peneira"
  },
  "erros": [
   "Trocar o teste manual pela ferramenta. Falha de regra de negócio, como o cupom repetido, costuma passar pela análise automática.",
@@ -120,5 +121,13 @@
   "pergunta": "O agente de atendimento da loja passa a poder aplicar descontos sozinho, e a análise automática segue sem alertas. O que fazer antes de liberar?",
   "resposta": "Fazer red teaming do agente, tentando obter descontos fora da regra por várias formas de pedir, e limitar no servidor o valor que ele pode aplicar. Cada ataque que funcionar vira teste fixo."
  },
- "padrao": true
+ "padrao": true,
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "578d3ead22",
+  "fontes": [
+   "https://wstg.owasp.org/latest/"
+  ]
+ }
 }

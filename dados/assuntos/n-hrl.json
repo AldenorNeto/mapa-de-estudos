@@ -9,7 +9,7 @@
  "padrao": true,
  "frase": "RL hierárquico divide uma tarefa longa em níveis: um escolhe a meta do momento e outro escolhe as ações para cumpri-la.",
  "explicacao": [
-  "No RL hierárquico, o nível alto escolhe uma meta, como minerar a pedra, e o nível baixo escolhe as ações que a cumprem, como mover, girar e agarrar. Quando a meta termina ou falha, o nível alto escolhe a próxima.",
+  "No RL hierárquico, o nível alto escolhe uma meta, como minerar a pedra, e o nível baixo escolhe as ações que a cumprem, como mover, girar e agarrar. No modelo mais conhecido, cada meta é uma opção: tem onde pode começar, a regra de ações que segue e a condição que a encerra. Quando a meta termina ou falha, o nível alto escolhe a próxima.",
   "A vantagem é encurtar a distância até a recompensa: o nível alto decide poucas vezes, em passos longos. Cada meta pode ser treinada separadamente ou junto com o resto. O preço é alguém definir boas metas ou fazer o agente aprendê-las."
  ],
  "exemplo": "Um personagem de jogo precisa trazer uma pedra. São 4 metas: ir até a pedra, minerar, voltar e entregar. Cada meta leva cerca de 50 ações, e o nível alto decide 4 vezes em vez de 200. Números inventados.",
@@ -83,5 +83,13 @@
  "desafio": {
   "pergunta": "Para reagir mais rápido a imprevistos, alguém propõe que o nível alto escolha a meta de novo a cada ação. O que se perde?",
   "resposta": "O nível alto passa a decidir 200 vezes em vez de 4, e a recompensa volta a ficar muitas decisões longe dele. A reação melhora, mas some o principal ganho. Melhor encerrar a meta quando ela falhar."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "eade206e44",
+  "fontes": [
+   "https://people.cs.umass.edu/~barto/courses/cs687/Sutton-Precup-Singh-AIJ99.pdf"
+  ]
  }
 }

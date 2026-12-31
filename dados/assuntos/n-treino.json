@@ -9,7 +9,7 @@
  "frase": "Treinamento é o ciclo de prever, medir o erro e corrigir os pesos, repetido até a rede responder bem.",
  "explicacao": [
   "Cada volta usa um lote, um punhado de exemplos. A rede prevê, a função de custo mede o erro e o backpropagation calcula a parte de cada peso nele.",
-  "O otimizador usa esse cálculo para mudar os pesos, num passo cujo tamanho é o learning rate. Passar uma vez por todos os dados é uma época.",
+  "O otimizador usa esse cálculo para mudar os pesos, num passo cujo tamanho é controlado pelo learning rate. Passar uma vez por todos os dados é uma época.",
   "Erro de treino baixo não basta: a rede pode estar decorando. Por isso se mede também em dados separados, chamados de validação, e se regulariza.",
   "Quando algo não anda, olham-se os gradientes e as ativações. E o estado é salvo de tempos em tempos, para não perder horas de trabalho."
  ],
@@ -94,7 +94,11 @@
   "n-regul": "segura a rede quando o erro de treino cai e o de validação não",
   "n-norm": "mantém os valores internos numa escala que deixa o ciclo estável",
   "n-debug": "mostra por que o erro não cai, olhando gradientes e ativações",
-  "n-ckpt": "guarda o estado para retomar ou voltar à melhor época"
+  "n-ckpt": "guarda o estado para retomar ou voltar à melhor época",
+  "n-autograd": "calcula sozinho o gradiente de cada peso, sem derivar a rede inteira à mão",
+  "n-init": "escolhe os valores de partida dos pesos, para que os neurônios não aprendam a mesma coisa",
+  "n-batch": "define quantos exemplos entram em cada correção e quantas correções formam uma época",
+  "n-hiper": "procura os valores escolhidos antes do treino, como a taxa e a força da regularização, usando a validação"
  },
  "erros": [
   "Parar pelo erro de treino. Ele pode continuar caindo enquanto o modelo piora.",

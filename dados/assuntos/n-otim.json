@@ -14,7 +14,7 @@
   "passos": [
    "No gradiente descendente com passo 0,1, o primeiro vai a 1,0 - 0,1 x 0,2 = 0,98.",
    "O segundo vai a 1,0 - 0,1 x 0,002 = 0,9998, cem vezes menos.",
-   "Com momentum, o segundo acelera se o gradiente continuar apontando para o mesmo lado.",
+   "Com momentum, os dois ganham velocidade se os gradientes mantiverem o sentido, mas a diferença de cem vezes continua.",
    "Com Adam e passo 0,001, os dois andam cerca de 0,001 já no primeiro passo, apesar da diferença de gradiente."
   ]
  },
@@ -57,7 +57,8 @@
   "n-sgd": "o ponto de partida: passo simples com um lote pequeno, ao qual os outros acrescentam memória",
   "n-adam": "a escolha comum quando se quer passo por peso sem muito ajuste",
   "n-geo": "o caminho que usa a curvatura quando um passo melhor compensa a conta maior",
-  "n-rms": "dão um passo próprio a cada peso pelo histórico dos gradientes, ideia que o Adam aproveita"
+  "n-rms": "dão um passo próprio a cada peso pelo histórico dos gradientes, ideia que o Adam aproveita",
+  "n-gclip": "o freio do passo: impede que um gradiente enorme jogue os pesos longe demais, sobretudo em redes recorrentes"
  },
  "erros": [
   "Trocar de otimizador sem rever o passo. O mesmo valor significa coisas diferentes em cada um.",

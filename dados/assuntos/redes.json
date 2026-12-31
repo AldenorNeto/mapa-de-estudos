@@ -162,7 +162,8 @@
   "i-ws": "o que deixa o servidor avisar o celular sem novo pedido",
   "i-ip": "o endereço que leva o pacote até a máquina e separa redes",
   "i-fw": "o filtro que só deixa passar as conexões permitidas",
-  "i-httpb": "o pedido e a resposta do cardápio, com o status que aponta de quem é o erro"
+  "i-httpb": "o pedido e a resposta do cardápio, com o status que aponta de quem é o erro",
+  "i-ssh": "é o canal cifrado para administrar máquinas à distância, no lugar de um acesso aberto"
  },
  "erros": [
   "Culpar o programa pela demora sem medir quanto é rede.",
@@ -173,5 +174,14 @@
  "desafio": {
   "pergunta": "O servidor agora leva 2000 milissegundos para montar o cardápio, na mesma rede. A equipe quer migrar para HTTP/3 para acelerar. Vale começar por aí?",
   "resposta": "Não. Numa conexão nova, o total cairia só de 2300 para 2200 milissegundos. O tempo está no servidor: descubra por que ele demora antes de mexer no protocolo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "556698ccb4",
+  "fontes": [
+   "https://www.rfc-editor.org/rfc/rfc9114.html",
+   "https://www.rfc-editor.org/rfc/rfc8446.html"
+  ]
  }
 }

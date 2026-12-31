@@ -171,7 +171,13 @@
   "n-arv": "o modelo de perguntas em sequência, forte em dados de tabela como o de vendas",
   "n-interp": "mostra o que pesou no preço sugerido, sem provar que aquilo é a causa",
   "n-justo": "mede se o erro é maior em um grupo, como um bairro, mesmo com bom total",
-  "n-recom": "escolhe o que mostrar a cada pessoa, como os imóveis de uma busca"
+  "n-recom": "escolhe o que mostrar a cada pessoa, como os imóveis de uma busca",
+  "n-svm": "a alternativa clássica que separa duas classes pela faixa mais larga possível, útil com poucos dados bem organizados",
+  "n-visao": "a aplicação que leva o aprendizado de máquina para imagens, achando onde estão os objetos e qual é cada um",
+  "n-feder": "a forma de treinar sem juntar os dados num servidor, quando eles não podem sair de cada aparelho",
+  "n-advml": "o lado de segurança: mostra como uma entrada alterada quase sem ser notada pode enganar o modelo",
+  "n-mlver": "a disciplina de guardar código, dados e configuração de cada modelo no ar, para saber o que gerou cada resposta",
+  "n-retreino": "a regra que decide quando treinar de novo, para o modelo acompanhar um mundo que já mudou"
  },
  "erros": [
   "Achar que erro baixo no treino garante erro baixo em casos novos.",

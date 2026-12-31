@@ -13,7 +13,7 @@
   "As duas redes podem ser separadas ou dividir camadas, o que poupa cálculo, mas faz os dois objetivos disputarem os mesmos pesos. Com vários agentes, o crítico pode ver o estado global no treino, e cada ator só o que ele observa."
  ],
  "exemplo": {
-  "cena": "O robô está perto da vaga. O crítico dá a essa posição o valor 4. O ator gira o volante, o robô recebe 1 ponto e chega a uma posição de valor 5. Gama é 0,9. Números inventados para o exemplo.",
+  "cena": "O robô está perto da vaga. O crítico dá a essa posição o valor 4. O ator gira o volante, o robô recebe 1 ponto e chega a uma posição de valor 5. O desconto do futuro, chamado gama, é 0,9. Números inventados para o exemplo.",
   "passos": [
    "O ator olha a posição e sorteia um movimento pela política atual.",
    "O ambiente devolve a recompensa 1 e a nova posição.",
@@ -85,7 +85,8 @@
   }
  ],
  "partes": {
-  "n-ppo": "a versão que limita quanto o ator muda a cada atualização, para o treino não desandar"
+  "n-ppo": "a versão que limita quanto o ator muda a cada atualização, para o treino não desandar",
+  "n-twin": "a correção para um crítico que superestima, usando dois críticos e ficando com o valor menor"
  },
  "erros": [
   "Achar que o crítico escolhe a ação. Ele só avalia; quem age é o ator.",

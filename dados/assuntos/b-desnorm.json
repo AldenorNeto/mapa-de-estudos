@@ -1,0 +1,30 @@
+{
+ "id": "b-desnorm",
+ "nome": "Desnormalização",
+ "pai": "modelos",
+ "ordem": 7,
+ "lugar": "É o modelo de guardar dado repetido de propósito, ao lado da normalização.",
+ "patente": 6,
+ "motivo": "Cada cópia criada para ler mais rápido vira obrigação de atualizar, e quem esquece gera dado divergente.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Desnormalização é repetir de propósito um dado em mais de uma tabela, para ler mais rápido e pagar com a obrigação de manter as cópias iguais.",
+ "explicacao": [
+  "Na normalização, cada fato fica num só lugar: o nome do cliente aparece na tabela de clientes, e os pedidos guardam só o número dele. Para mostrar o nome, a consulta junta as tabelas.",
+  "Se a junção fica cara, a tabela de pedidos pode receber uma cópia do nome. A leitura passa a ser numa tabela só, e fica mais rápida.",
+  "A cópia tem um preço. Quando o cliente troca de nome, é preciso atualizar em todos os lugares. Quem esquece deixa o dado divergente, e o relatório mostra dois nomes para a mesma pessoa."
+ ],
+ "exemplo": "Uma loja copia o nome do cliente em cada pedido, para listar pedidos sem consultar o cadastro. Um cliente corrige o nome, e só o cadastro é atualizado. A lista segue mostrando o nome errado.",
+ "erros": [
+  "Achar que desnormalizar é descuido. Pode ser a escolha certa, se a leitura pesa mais.",
+  "Copiar o dado sem decidir quem atualiza a cópia.",
+  "Atualizar um valor que o pedido deve guardar como era, como o preço pago."
+ ],
+ "desafio": {
+  "pergunta": "A lista de pedidos da loja, que junta cinco tabelas, está lenta. Antes de copiar dados, o que vale medir?",
+  "resposta": "Se a junção é mesmo o gargalo, ou se falta índice ou a consulta está mal escrita. Só depois se decide copiar uma coluna."
+ }
+}

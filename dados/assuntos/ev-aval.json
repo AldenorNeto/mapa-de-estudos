@@ -161,7 +161,8 @@
  "partes": {
   "ev-codigo": "o avaliador de regra exata, que cobre tudo o que tem resposta conferível",
   "ev-juiz": "o avaliador de outro modelo, para o que é aberto e precisa de rubrica e calibração",
-  "ev-humano": "a referência que calibra os outros dois e mostra falhas que nenhuma métrica prevê"
+  "ev-humano": "a referência que calibra os outros dois e mostra falhas que nenhuma métrica prevê",
+  "ev-kappa": "Mede se duas pessoas julgam do mesmo jeito, condição para a revisão humana servir de referência aos outros avaliadores."
  },
  "erros": [
   "Usar juiz LLM para o que dá para conferir por código, pagando mais por um resultado menos firme.",

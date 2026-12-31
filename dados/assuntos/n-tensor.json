@@ -1,0 +1,28 @@
+{
+ "id": "n-tensor",
+ "nome": "Tensores",
+ "pai": "n-rede",
+ "ordem": 6,
+ "lugar": "São a estrutura de dados que entra, circula e sai de uma rede neural.",
+ "patente": 5,
+ "motivo": "Forma ou eixo trocado pode rodar sem erro e treinar o modelo com os dados embaralhados.",
+ "frase": "Tensor é uma grade de números com formato definido, como uma tabela, uma pilha de tabelas ou um cubo de números.",
+ "explicacao": [
+  "A rede não enxerga foto, frase ou planilha. Ela recebe um tensor. Uma foto de 28 por 28 pixels, com vermelho, verde e azul, vira um tensor de formato 3 × 28 × 28, ou seja, 2 352 números.",
+  "Cada eixo tem um sentido: foto, cor, linha ou coluna. Uma camada que exige 3 canais acusa o eixo trocado. Já forçar o formato, só repartindo os números, roda sem erro e embaralha os pixels."
+ ],
+ "exemplo": "Um lote de 32 fotos coloridas de 28 por 28 pixels vira um tensor de formato 32 × 3 × 28 × 28, com 75 264 números.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que 28 × 28 × 3 e 3 × 28 × 28 são o mesmo formato. Os números são os mesmos, mas caem em lugares diferentes.",
+  "Conferir só se o código roda. Um formato errado que encaixa passa sem aviso."
+ ],
+ "desafio": {
+  "pergunta": "Um lote chega com formato 32 × 28 × 28 × 3, e a rede espera 32 × 3 × 28 × 28. O que fazer antes de treinar?",
+  "resposta": "Trocar a ordem dos eixos para o canal vir depois do lote. Só mudar o formato declarado, sem mover os eixos, embaralharia os pixels."
+ }
+}

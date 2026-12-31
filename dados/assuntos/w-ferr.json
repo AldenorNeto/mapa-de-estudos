@@ -57,7 +57,8 @@
  "partes": {
   "w-form": "tira a aparência da discussão, para a revisão olhar o que o código faz",
   "linter": "aponta enquanto se escreve os padrões suspeitos que as regras conhecem",
-  "g-tipos": "confere antes de rodar se cada valor é usado como seu tipo permite"
+  "g-tipos": "confere antes de rodar se cada valor é usado como seu tipo permite",
+  "g-sanit": "a rede de segurança que pega erro de memória com o programa rodando, no caso que a leitura do código não enxerga"
  },
  "erros": [
   "Achar que ferramenta sem alerta significa regra de negócio certa.",
@@ -74,6 +75,14 @@
   "issues": [
    11,
    69
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "011c4aeed9",
+  "fontes": [
+   "https://biomejs.dev/reference/cli/"
   ]
  }
 }

@@ -1,0 +1,29 @@
+{
+ "id": "m-xent",
+ "nome": "Entropia cruzada",
+ "pai": "m-entro",
+ "ordem": 3,
+ "lugar": "É uma medida de entropia entre a distribuição real e a prevista.",
+ "patente": 5,
+ "motivo": "É a perda que a maioria dos classificadores minimiza, e lê-la errado esconde um modelo confiante no erro.",
+ "frase": "Entropia cruzada mede a perda média de usar uma distribuição prevista no lugar da real.",
+ "explicacao": [
+  "Para cada resultado, ela multiplica a chance real pelo logaritmo da chance prevista, soma tudo e troca o sinal. Quando a previsão é igual à real, ela vale a própria entropia.",
+  "Quando a previsão erra, o valor sobe. A diferença entre a entropia cruzada e a entropia é a divergência KL.",
+  "Num classificador, a real é 1 para a classe certa e 0 para as outras. A perda vira menos o logaritmo da chance dada à classe certa."
+ ],
+ "exemplo": "Uma foto de gato, com o modelo dando 0,9 ao gato: perda de cerca de 0,105. Em outra foto de gato, ele dá 0,01: a perda sobe para cerca de 4,6. Contas com logaritmo natural.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Comparar perdas calculadas em bases de logaritmo diferentes. Só se comparam na mesma base.",
+  "Ler só a acurácia. Um modelo pode acertar quase tudo e dar chance quase zero nos erros, e a perda mostra isso."
+ ],
+ "desafio": {
+  "pergunta": "Se o modelo dá 0,5 à classe certa em todos os casos, quanto vale a perda média em base natural?",
+  "resposta": "Menos o logaritmo natural de 0,5, cerca de 0,69. É a perda de um cara ou coroa entre duas classes: o modelo não está distinguindo uma da outra."
+ }
+}

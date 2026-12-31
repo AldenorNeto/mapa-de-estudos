@@ -8,7 +8,8 @@
  "motivo": "É a forma de evitar join caro, relevante só com dados particionados.",
  "frase": "Co-location é dividir os dados de modo que as linhas que costumam ser juntadas fiquem no mesmo shard.",
  "explicacao": [
-  "Um shard é um pedaço do banco, em um servidor. Se as tabelas usam a mesma chave de divisão, as linhas relacionadas caem no mesmo pedaço, e o join acontece ali, sem atravessar a rede. No Citus, extensão do PostgreSQL, isso tem esse nome.",
+  "Um shard é um pedaço do banco. Se as tabelas usam a mesma chave de divisão, as linhas relacionadas caem no mesmo pedaço, e o join acontece ali, sem atravessar a rede. No Citus, extensão do PostgreSQL, isso tem esse nome.",
+  "Com várias regiões, linhas ficam na região de quem mais as usa, e a tabela pequena de consulta é copiada em todas. No CockroachDB, são REGIONAL BY ROW e GLOBAL.",
   "Tabela que não tem essa chave pede outra saída: copiá-la inteira em todos os shards, se for pequena e mudar pouco; gravar o dado repetido na linha; ou consultar em duas etapas. O preço é um desenho mais rígido."
  ],
  "exemplo": "Uma rede de academias divide alunos e treinos pelo código do aluno. A lista de 300 exercícios é copiada em todos os shards. A ficha de treino sai de um shard só.",
@@ -24,7 +25,15 @@
  ],
  "desafio": {
   "pergunta": "A academia quer a lista dos alunos que fizeram agachamento, em toda a rede. A co-location por aluno resolve em um shard?",
-  "resposta": "Não. Os alunos estão espalhados, então a consulta vai a todos os shards. O join com exercícios continua local em cada um, porque a tabela é replicada."
+  "resposta": "Não. Os alunos estão espalhados, então a consulta vai a todos os shards. Mas cada join continua local."
  },
- "padrao": true
+ "padrao": true,
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "a64ca916a7",
+  "fontes": [
+   "https://docs.citusdata.com/en/stable/sharding/data_modeling.html"
+  ]
+ }
 }

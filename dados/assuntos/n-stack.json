@@ -1,0 +1,37 @@
+{
+ "id": "n-stack",
+ "nome": "Empilhamento de frames",
+ "pai": "n-obs",
+ "ordem": 3,
+ "lugar": "É uma forma de montar a observação com os últimos quadros.",
+ "patente": 2,
+ "motivo": "Sem ele o agente não vê velocidade nem direção, e falha parecendo problema de treino.",
+ "frase": "Empilhamento de frames junta as últimas observações numa entrada só, para o agente perceber movimento que uma foto sozinha não mostra.",
+ "explicacao": [
+  "Uma imagem mostra onde está a bola, mas não para onde ela vai. Com uma só observação, duas situações parecidas podem pedir ações opostas.",
+  "O método guarda as últimas observações, por exemplo três, e entrega tudo à rede como uma entrada só. A diferença entre elas dá a velocidade e a direção.",
+  "Cada frame a mais aumenta o custo do treino, e o número certo se testa com o problema real."
+ ],
+ "exemplo": "Um agente aprende a rebater uma bola num jogo de tela. Com uma só imagem, não sabe se a bola sobe ou desce. Com as últimas três imagens, a trajetória aparece e ele rebate no lugar certo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que mais frames sempre ajudam. Frames demais deixam o treino mais lento sem trazer informação nova.",
+  "Achar que o problema está na rede quando falta histórico. Sem as observações anteriores, nenhuma rede vê a velocidade."
+ ],
+ "desafio": {
+  "pergunta": "A bola para no ar por mais tempo que as três imagens guardadas. O agente ainda sabe para onde ela ia?",
+  "resposta": "Não por essas imagens. As três ficam iguais, e a direção de antes sumiu. Seria preciso guardar um histórico mais longo ou usar uma rede com memória."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "5d7918af58",
+  "fontes": [
+   "https://arxiv.org/pdf/1312.5602"
+  ]
+ }
+}

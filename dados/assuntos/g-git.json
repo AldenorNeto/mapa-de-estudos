@@ -67,7 +67,9 @@
   "g-atom": "faz cada registro conter uma mudança só, para desfazer o cupom sem levar o resto",
   "g-merge": "escolhe como juntar a branch do cupom, sem reescrever o que outros já usam",
   "g-bisect": "acha no histórico o commit que quebrou, quando ninguém sabe qual foi",
-  "g-conflito": "trata o caso em que duas branches mudam o mesmo trecho, como a regra do cupom"
+  "g-conflito": "trata o caso em que duas branches mudam o mesmo trecho, como a regra do cupom",
+  "g-gitflow": "um modelo de organização dos ramos para equipes que mantêm versões em paralelo e precisam separar o que sai do que segue",
+  "g-semver": "o combinado que faz o número da versão e a mensagem do commit dizerem sozinhos o que mudou"
  },
  "erros": [
   "Deixar um agente mexer no projeto com mudanças suas ainda sem commit.",
@@ -83,5 +85,13 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "466121907d",
+  "fontes": [
+   "https://git-scm.com/docs/git-reflog"
+  ]
  }
 }

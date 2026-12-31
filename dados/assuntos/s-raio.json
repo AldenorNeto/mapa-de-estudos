@@ -1,0 +1,28 @@
+{
+ "id": "s-raio",
+ "nome": "Raio de dano de uma falha de segurança",
+ "pai": "risco",
+ "ordem": 3,
+ "lugar": "É uma pergunta da análise de risco: quanto se perde se uma barreira cair.",
+ "patente": 7,
+ "motivo": "Separar contas, limites e ambientes decide se um vazamento atinge um cliente ou todos.",
+ "frase": "Raio de dano é a medida de quanto se perde quando uma barreira de segurança falha, contando quem e o que fica exposto junto.",
+ "explicacao": [
+  "Toda barreira pode falhar. A pergunta útil é: se a conta deste serviço for tomada, o que o invasor alcança? Se a resposta é tudo, a falha de um ponto vira incidente de todos os clientes.",
+  "Reduzir o raio exige separação. Cada serviço usa uma conta só com as permissões de que precisa. Clientes ficam isolados uns dos outros. Ambientes de teste não enxergam produção."
+ ],
+ "exemplo": "Um app de pedidos guarda os dados de todas as lojas num único banco, com uma conta de administração usada pelo sistema inteiro. Um erro numa tela dá acesso a essa conta. Com uma conta por loja, o mesmo erro atingiria só uma.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que uma barreira boa torna o raio irrelevante. Toda barreira pode falhar, então o raio precisa ser pequeno mesmo assim.",
+  "Medir o raio só pelos dados. Conta também o que o invasor consegue fazer, como desligar o serviço ou mudar regras."
+ ],
+ "desafio": {
+  "pergunta": "Uma equipe pequena não consegue separar tudo. Por onde começar?",
+  "resposta": "Pela conta com mais poder e pelo banco com dado de todos os clientes. Separar essas duas coisas já reduz muito o raio."
+ }
+}

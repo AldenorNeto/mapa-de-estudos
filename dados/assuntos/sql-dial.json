@@ -1,0 +1,38 @@
+{
+ "id": "sql-dial",
+ "nome": "Dialetos de SQL",
+ "pai": "sql",
+ "ordem": 6,
+ "lugar": "É a variação da linguagem de consulta entre um banco e outro.",
+ "patente": 5,
+ "motivo": "SQL gerado para o banco errado pode rodar e devolver outra resposta, sem erro nenhum.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Dialeto é a variação de SQL que cada banco acrescenta ao padrão, com funções, palavras e sintaxe próprias.",
+ "explicacao": [
+  "As partes principais do SQL, como SELECT, FROM e WHERE, são iguais em quase todo banco. Mudam as funções e alguns detalhes, como o jeito de limitar linhas.",
+  "Para pegar só três linhas, o PostgreSQL e o MySQL escrevem LIMIT 3 no fim da consulta, e o SQL Server escreve TOP 3 logo depois do SELECT.",
+  "O pior erro não interrompe nada. No MySQL, por padrão, o || é o OU lógico, e não a junção de textos. Então 'a' || 'b' devolve 0, com apenas um aviso que o programa costuma ignorar."
+ ],
+ "exemplo": "Um relatório monta o nome completo do cliente com || e sai certo no PostgreSQL. No MySQL, o mesmo relatório roda sem erro, só com avisos, e mostra 0 no lugar do nome.",
+ "erros": [
+  "Achar que uma consulta escrita para um banco roda igual em outro.",
+  "Confiar que um resultado sem erro está certo, sem conferir o dialeto.",
+  "Copiar TOP do SQL Server para um banco que só entende LIMIT."
+ ],
+ "desafio": {
+  "pergunta": "Para juntar nome e sobrenome no MySQL, qual função usar no lugar do ||?",
+  "resposta": "CONCAT(nome, ' ', sobrenome). Ela junta os textos no MySQL. Se algum campo for nulo, o resultado inteiro é nulo, então trate esse caso."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "29fee153af",
+  "fontes": [
+   "https://dev.mysql.com/doc/refman/8.4/en/logical-operators.html"
+  ]
+ }
+}

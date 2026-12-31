@@ -11,9 +11,9 @@
  "exemplo": "Uma venda de ingressos roda em 4 cópias, cada uma com pool de 50, num PostgreSQL que aceita 100 conexões.",
  "explicacao": [
   "Abrir conexão custa: há rede, autenticação e, no PostgreSQL, um processo novo no servidor. Reaproveitar evita pagar isso a cada pedido.",
-  "O limite vale para a soma. São 4 vezes 50, ou 200, contra 100: no pico, parte é recusada. Com 20 por cópia, são 80 e sobra folga para manutenção. Mais cópias automáticas mudam a conta.",
-  "Aumentar o pool nem sempre acelera, porque o processador do banco é limitado. Um ponto de partida para o total, somando as cópias, é perto de duas vezes os núcleos do banco, ajustado com teste de carga.",
-  "O esgotamento também vem de consulta lenta ou de conexão que não volta, como num erro sem fechamento."
+  "O limite vale para a soma. São 4 vezes 50, ou 200, contra 100: no pico, parte é recusada. Com 20 por cópia, são 80 e sobra folga para manutenção. O autoscaling que cria pods também soma conexões, e pode estourar o banco sozinho.",
+  "Aumentar o pool nem sempre acelera, porque o processador do banco é limitado.",
+  "O esgotamento também vem de consulta lenta ou de conexão que não volta, como num erro sem fechamento. Um agrupador como o PgBouncer divide poucas conexões reais entre as cópias. No modo por transação, a conexão volta a cada transação, e estado de sessão, como SET, pode vazar para o cliente seguinte."
  ],
  "figuras": [
   {
@@ -43,10 +43,18 @@
  ],
  "desafio": {
   "pergunta": "A venda passa de 4 para 10 cópias no dia do show, com pool de 20. O que acontece e o que você muda?",
-  "resposta": "São 200 conexões para um limite de 100, e parte falha. Reduza o pool por cópia, para até 8, ou use um agrupador de conexões entre as cópias e o banco."
+  "resposta": "São 200 conexões para um limite de 100. Reduza o pool por cópia, para até 8, ou use um agrupador entre as cópias e o banco."
  },
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "6fc41972f4",
+  "fontes": [
+   "https://www.pgbouncer.org/features.html"
+  ]
  }
 }

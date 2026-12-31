@@ -76,7 +76,8 @@
   "s-hib": "é o arranjo do envio ao laboratório: chave pública no começo, simétrica nos dados",
   "s-class": "mostra por que esconder o método não protege, só a chave",
   "s-privcomp": "entra quando se quer calcular ou provar algo sem abrir o dado",
-  "s-posq": "troca os algoritmos de chave pública que um computador quântico quebraria"
+  "s-posq": "troca os algoritmos de chave pública que um computador quântico quebraria",
+  "s-criptoan": "mostra por que uma cifra costuma falhar no modo de uso, e não na matemática"
  },
  "erros": [
   "Confundir codificar, como em Base64, com cifrar. Codificação se desfaz sem chave.",
@@ -88,5 +89,13 @@
   "pergunta": "O atendimento da clínica quer informar a senha a quem a esqueceu e propõe guardá-la cifrada com AES, no lugar do hash. Você aceita?",
   "resposta": "Não. Quem obtiver a chave lê todas as senhas. Mantenha o hash lento com salt e ofereça redefinição por link temporário: ninguém precisa saber a senha antiga."
  },
- "padrao": true
+ "padrao": true,
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "25af394e6c",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+  ]
+ }
 }

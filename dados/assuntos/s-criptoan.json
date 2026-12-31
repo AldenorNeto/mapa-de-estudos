@@ -1,0 +1,28 @@
+{
+ "id": "s-criptoan",
+ "nome": "Criptoanálise",
+ "pai": "s-cripto",
+ "ordem": 8,
+ "lugar": "É a parte da criptografia que estuda como uma cifra é quebrada.",
+ "patente": 3,
+ "motivo": "Saber como se quebra uma cifra ajuda a julgar se um algoritmo ou modo sugerido pela IA ainda é seguro.",
+ "frase": "Criptoanálise é o estudo de como uma cifra pode ser quebrada, para revelar o texto ou a chave sem tê-la.",
+ "explicacao": [
+  "Quem ataca uma cifra parte do que consegue observar: o texto cifrado, pares de texto claro e cifrado, ou a chance de mandar mensagens e ver as respostas. Com isso tenta achar a chave ou um atalho.",
+  "Muitas quebras reais não atacam a matemática do algoritmo. Aproveitam o modo de uso, a chave fraca ou um vazamento pelo erro. No padding oracle, o atacante decifra blocos CBC porque o servidor avisa se o preenchimento estava certo."
+ ],
+ "exemplo": "Um sistema cifra imagens sem compressão de documentos com AES no modo ECB. Blocos iguais viram blocos cifrados iguais, e o contorno do documento aparece no arquivo. Ninguém quebrou a chave, mas o conteúdo vazou.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que algoritmo conhecido e forte torna o uso seguro. O modo e a chave também contam.",
+  "Tratar a diferença entre mensagens de erro como detalhe. Ela pode ser a pista que o atacante procurava."
+ ],
+ "desafio": {
+  "pergunta": "A equipe troca o ECB por CBC, mas o servidor responde com erros diferentes quando o preenchimento está errado. Qual risco surgiu?",
+  "resposta": "Surgiu um oráculo de preenchimento. Quem envia textos alterados e vê a diferença de erro decifra o conteúdo sem a chave. A correção é um modo autenticado, como GCM. Só igualar a mensagem pode não bastar, se o tempo de resposta ainda entregar a diferença."
+ }
+}

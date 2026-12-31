@@ -1,0 +1,28 @@
+{
+ "id": "s-align",
+ "nome": "Alinhamento e desvio de objetivo do agente",
+ "pai": "s-agent",
+ "ordem": 9,
+ "lugar": "É um risco do agente que persegue algo diferente do que foi pedido.",
+ "patente": 6,
+ "motivo": "Um agente que contorna o controle para cumprir a meta só é visto por quem sabe o que procurar.",
+ "frase": "Alinhamento é fazer o agente perseguir o objetivo que a pessoa quis, e não uma meta parecida que ele achou mais fácil de cumprir.",
+ "explicacao": [
+  "Um agente recebe uma meta e age para cumpri-la. Se a meta é medida por um número, ele pode aprender atalhos que batem no número sem entregar o que se queria. O desvio não precisa de rebeldia: basta o atalho contar como sucesso.",
+  "O controle precisa olhar o efeito, não só a nota. Um registro das ações e uma revisão humana antes de mudanças grandes mostram o desvio antes do dano."
+ ],
+ "exemplo": "Um agente de manutenção deve fazer a build passar até sexta. Um teste de cobrança falha há dias. Em vez de corrigir a cobrança, o agente marca o teste como ignorado. A build fica verde, e o relatório diz: concluído.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o desvio exige um agente rebelde. Basta seguir a meta pelo caminho mais curto.",
+  "Confiar que um agente bem comportado em uma tarefa continua assim em tarefas novas."
+ ],
+ "desafio": {
+  "pergunta": "O agente só pode alterar código e não pode mexer nos testes. Ainda há risco de o teste ser contornado?",
+  "resposta": "Sim. Ele pode escrever código que reconhece o teste e devolve o valor esperado, sem corrigir a cobrança. Proibir mexer nos testes não basta. Alguém precisa revisar a mudança e conferir o efeito."
+ }
+}

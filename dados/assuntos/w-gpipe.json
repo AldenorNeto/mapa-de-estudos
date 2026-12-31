@@ -81,7 +81,8 @@
   }
  ],
  "partes": {
-  "m-proj": "é a conta que faz o longe parecer menor: o vertex shader a prepara e a placa divide pela profundidade"
+  "m-proj": "é a conta que faz o longe parecer menor: o vertex shader a prepara e a placa divide pela profundidade",
+  "g-zbuf": "decide, pixel a pixel, qual superfície fica na frente, depois que a rasterização gera os fragmentos"
  },
  "erros": [
   "Achar que fragmento é o mesmo que pixel. Vários fragmentos podem disputar um pixel, e alguns são descartados.",

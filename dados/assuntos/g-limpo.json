@@ -1,0 +1,28 @@
+{
+ "id": "g-limpo",
+ "nome": "Código limpo e sinais de código ruim",
+ "pai": "w-qual",
+ "ordem": 7,
+ "lugar": "É a parte da qualidade interna que se vê lendo o código.",
+ "patente": 6,
+ "motivo": "Quem aprova código gerado precisa nomear o problema de duplicação ou função enorme para pedir a correção.",
+ "frase": "Código limpo é fácil de ler e de mudar. Sinais de código ruim são os sintomas com nome que mostram onde essa facilidade se perdeu.",
+ "explicacao": [
+  "Código limpo tem nomes que dizem o que a coisa é, funções com uma tarefa e pouca repetição. Um teste mostra se o programa funciona. Só a leitura mostra se a próxima pessoa vai conseguir mudá-lo.",
+  "Duplicação é o mesmo trecho em dois lugares, e a correção precisa ser feita duas vezes. Função enorme faz muitas coisas, e quem lê não acha onde ela começa. Nome vago, como dados ou processa, esconde o que a peça faz. Um sinal não prova erro, mas manda olhar com mais atenção."
+ ],
+ "exemplo": "Um código gerado calcula frete em três funções, e cada uma copia o mesmo bloco de regra de CEP. Um dia a regra muda e só duas funções são atualizadas. O teste cobre uma delas e passa.",
+ "erros": [
+  "Achar que código limpo é código curto. Um trecho curto pode ter nome ruim e if escondido.",
+  "Pedir para deixar limpo sem dizer o sinal. A correção vira reescrita geral."
+ ],
+ "desafio": {
+  "pergunta": "As três funções passaram a usar uma regra de CEP só, mas ainda fazem cálculo, validação e gravação juntas. Que sinal continua?",
+  "resposta": "Função enorme. A duplicação foi corrigida, mas cada função ainda mistura tarefas e precisa ser dividida."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

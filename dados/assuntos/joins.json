@@ -54,7 +54,8 @@
  ],
  "partes": {
   "coloc": "deixa clientes, pedidos e a cópia de produtos no mesmo shard, para o join não usar a rede",
-  "scatter": "atende a pergunta que a chave não cobre, consultando os 4 shards e juntando as partes"
+  "scatter": "atende a pergunta que a chave não cobre, consultando os 4 shards e juntando as partes",
+  "b-redist": "a passagem das linhas pela rede para o servidor certo antes de juntar, quando as que casam estão em máquinas diferentes"
  },
  "erros": [
   "Dividir o banco antes de saber quais consultas cruzam os pedaços.",

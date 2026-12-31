@@ -1,0 +1,37 @@
+{
+ "id": "g-sanit",
+ "nome": "Sanitizadores de memória (ASan, UBSan)",
+ "pai": "w-ferr",
+ "ordem": 4,
+ "lugar": "É um tipo de verificação automática que observa o programa rodando.",
+ "patente": 3,
+ "motivo": "Erro de memória em C e C++ passa nos testes e só aparece em produção, às vezes como falha de segurança.",
+ "frase": "Sanitizadores de memória são ferramentas que observam o programa rodando e acusam erros como um acesso inválido à memória.",
+ "explicacao": [
+  "Em C e C++, erro de memória pode não avisar. Ler além do fim de uma lista ou usar uma área já liberada pode dar o resultado certo por acaso. O teste passa assim mesmo.",
+  "O ASan, de AddressSanitizer, para o programa quando um acesso sai da área certa. O UBSan detecta comportamento indefinido, como certos estouros de inteiro. Por padrão, o UBSan avisa e deixa o programa seguir. Os dois deixam o programa mais lento e usam mais memória, por isso rodam em teste."
+ ],
+ "exemplo": "Um módulo guarda um nome numa área de 16 bytes. Um nome de 20 letras escreve cinco bytes além do fim, contando o que marca o fim do texto. O programa segue, e o erro só aparece dias depois. O ASan para na linha da cópia.",
+ "erros": [
+  "Achar que o teste comum pega esse erro. Sem observar a memória, o teste pode passar com o erro escondido.",
+  "Deixar o sanitizador ligado em produção. Ele custa lentidão e serve para achar erro em teste."
+ ],
+ "desafio": {
+  "pergunta": "O ASan parou um teste na linha da cópia do nome. O que você olha primeiro no relatório?",
+  "resposta": "A linha indicada e o lugar onde a área foi criada ou liberada. Isso mostra o que foi violado."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "757f5aa3c5",
+  "fontes": [
+   "https://clang.llvm.org/docs/AddressSanitizer.html",
+   "https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html"
+  ]
+ }
+}

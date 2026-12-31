@@ -9,8 +9,9 @@
  "frase": "Reverse proxy fica na frente dos servidores, recebe os pedidos de fora e decide qual servidor interno atende cada um.",
  "explicacao": [
   "Ele age do lado de quem serve. O cliente acha que fala com o destino final e não enxerga a rede interna.",
-  "Além de encaminhar, pode guardar cópias, comprimir respostas, repartir carga e terminar o TLS, ou seja, cuidar da conexão cifrada no lugar dos servidores.",
-  "Quando a rota é fixa, basta configurar, e o NGINX é uma escolha comum. Quando entram regras de API, como cota por cliente, o mesmo lugar costuma ser ocupado por um API gateway."
+  "Além de encaminhar, pode guardar cópias, comprimir respostas, repartir carga e terminar o TLS, a conexão cifrada.",
+  "Quando a rota é fixa, basta configurar, e o NGINX é uma escolha comum. Quando entram regras de API, como cota por cliente, o mesmo lugar costuma ser ocupado por um API gateway.",
+  "Atrás dele, a app vê o endereço do proxy, não o do cliente. O cabeçalho X-Forwarded-For leva o endereço original, mas qualquer um pode forjá-lo. A app só confia no trecho escrito pelos seus proxies."
  ],
  "exemplo": "Um Nginx recebe os pedidos de uma loja. O que começa com /api vai para api.internal:3000, e o restante vai para o servidor do site.",
  "figuras": [
@@ -87,6 +88,14 @@
   "tipo": "anotacao",
   "issues": [
    11
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "3709ed69c4",
+  "fontes": [
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For"
   ]
  }
 }

@@ -1,0 +1,37 @@
+{
+ "id": "a-emerg",
+ "nome": "Comportamento emergente",
+ "pai": "a-abm",
+ "ordem": 1,
+ "lugar": "É o que uma simulação de agentes mostra e nenhuma regra escreveu.",
+ "patente": 2,
+ "motivo": "Comportamento de grupo não se confere lendo a regra de um agente, só observando o conjunto.",
+ "frase": "Comportamento emergente é o padrão do grupo que aparece da interação das regras, mesmo quando nenhuma regra o descreve.",
+ "explicacao": [
+  "Numa simulação, cada agente segue uma regra local, como manter distância do vizinho. Ninguém escreveu uma fila ou um bando, mas eles aparecem depois de muitos passos.",
+  "Por isso o teste certo é olhar o conjunto. Ler a regra de um indivíduo diz pouco sobre o padrão que o grupo forma.",
+  "O padrão se mede com números do conjunto, como a velocidade média ou o tamanho do maior grupo. A comparação usa várias rodadas de cada versão, com a mesma ordem de atualização."
+ ],
+ "exemplo": "Mil pássaros seguem três regras: não bater no vizinho, andar na direção média dos vizinhos e ficar perto deles. No fim, o bando faz curvas juntos. Nenhuma regra fala em curvas.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o padrão está escrito em algum agente. Ele surge do conjunto de regras e das interações.",
+  "Achar que o padrão é sempre igual. Uma pequena mudança na regra pode fazer o bando se dispersar."
+ ],
+ "desafio": {
+  "pergunta": "Numa rodada, o bando se espalhou ao aumentar a distância mínima entre pássaros. Antes de concluir que essa mudança causou o efeito, o que você faria?",
+  "resposta": "Rodaria as duas versões várias vezes, com pontos de partida variados e a mesma ordem de atualização, e compararia o tamanho do maior bando em cada uma."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "583827f1e5",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Boids"
+  ]
+ }
+}

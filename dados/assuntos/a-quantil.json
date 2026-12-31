@@ -1,0 +1,37 @@
+{
+ "id": "a-quantil",
+ "nome": "Esboço de quantis (t-digest)",
+ "pai": "a-prob",
+ "ordem": 5,
+ "lugar": "É uma estrutura probabilística que estima percentis de um fluxo.",
+ "patente": 4,
+ "motivo": "Média de percentis de várias máquinas é errada, e juntar os esboços é o jeito certo.",
+ "frase": "Esboço de quantis, como o t-digest, guarda um resumo pequeno dos valores e estima percentis, como a mediana e o p99, com erro pequeno.",
+ "explicacao": [
+  "Um serviço mede o tempo de resposta em várias máquinas. A média dos percentis de cada máquina não dá o percentil do conjunto, e o erro pode ser enorme.",
+  "O t-digest guarda um conjunto pequeno de centroides, cada um com uma média e uma contagem. Perto dos extremos os centroides são menores, por isso o p99 sai mais preciso que a mediana.",
+  "Cada máquina manda o seu esboço, e a central junta os centroides. O percentil sai do conjunto inteiro, sem a lista completa."
+ ],
+ "exemplo": "O servidor A respondeu 1000 pedidos, com mediana de 100 ms. O servidor B respondeu 10 pedidos, com mediana de 900 ms. A média das medianas dá 500 ms, mas quase todos os pedidos foram rápidos, então a mediana real fica perto de 100 ms.",
+ "erros": [
+  "Tirar a média dos percentis de cada máquina e chamar o resultado de percentil do conjunto.",
+  "Achar que o t-digest guarda todos os valores. Ele guarda só os centroides."
+ ],
+ "desafio": {
+  "pergunta": "Agora o servidor B respondeu 5000 pedidos, e os tempos de cada servidor ficam quase todos perto da própria mediana. Onde cai a mediana do conjunto?",
+  "resposta": "Perto de 900 ms. São 6000 pedidos, e o do meio é o de número 3000. Os 1000 de A vêm antes, então o do meio já é um pedido de B."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "a616e5ca13",
+  "fontes": [
+   "https://arxiv.org/abs/1902.04023"
+  ]
+ }
+}

@@ -129,7 +129,8 @@
   "w-cmd": "a lista onde o motor grava o trabalho de cada quadro antes de enviar",
   "filagpu": "a porta por onde as listas gravadas entram na GPU",
   "w-gsync": "declara o que precisa esperar o quê, entre passos da GPU e entre GPU e CPU",
-  "g-objs": "a preparação inicial: instância, GPU escolhida, dispositivo lógico e memória"
+  "g-objs": "a preparação inicial: instância, GPU escolhida, dispositivo lógico e memória",
+  "g-descset": "liga os buffers e imagens que o shader usa, e precisa bater com a declaração feita no shader"
  },
  "erros": [
   "Confundir Vulkan com a placa de vídeo: ele é a API que dá trabalho a ela.",

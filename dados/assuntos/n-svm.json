@@ -1,0 +1,29 @@
+{
+ "id": "n-svm",
+ "nome": "Máquina de vetores de suporte (SVM)",
+ "pai": "neu",
+ "ordem": 19,
+ "lugar": "É um tipo de modelo supervisionado clássico que busca a maior margem.",
+ "patente": 2,
+ "motivo": "Basta reconhecer a reta de margem mais larga como alternativa a uma rede quando há poucos dados.",
+ "frase": "SVM é um modelo que separa duas classes com uma reta, ou um plano, deixando a maior faixa vazia possível entre elas.",
+ "explicacao": [
+  "Imagine pontos azuis e vermelhos num papel. Há infinitas retas que separam as cores. A SVM escolhe a de rua mais larga, porque uma reta colada num ponto tende a errar um ponto novo parecido.",
+  "Só os pontos na beira da rua, os vetores de suporte, decidem onde ela fica. Se há pontos misturados, a SVM tolera erros, e os de dentro da rua ou do lado errado também contam.",
+  "Quando uma reta não separa os grupos, um núcleo, ou kernel, leva os pontos para um espaço com mais dimensões, onde dá para separar. Nem é preciso calcular esse espaço de forma explícita."
+ ],
+ "exemplo": "Dez clientes aparecem num gráfico com renda e número de atrasos, uns que pagaram e outros que não. A SVM traça a reta com a rua mais larga entre os dois grupos. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a SVM sempre vence uma rede. Com muitos dados e imagens, a rede costuma ganhar.",
+  "Usar a SVM sem escalar as colunas. A distância entre pontos muda com a unidade, e a rua sai torta."
+ ],
+ "desafio": {
+  "pergunta": "Se você tirar um cliente que está longe da rua, do lado certo, o que muda na reta?",
+  "resposta": "Nada. Ele não é vetor de suporte, então não participa da decisão da reta."
+ }
+}

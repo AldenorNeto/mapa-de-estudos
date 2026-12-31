@@ -8,14 +8,15 @@
  "motivo": "Decide quem vê quem em jogos de stealth e de tiro, e um teste mal feito deixa o inimigo cego ou vendo através da parede.",
  "frase": "Linha de visão é o teste que responde se um ponto enxerga outro, ou seja, se o segmento entre eles não bate em nenhum obstáculo.",
  "explicacao": [
-  "O teste mais simples lança um raio do olho do personagem até o alvo. Se algum obstáculo for atingido antes, a visão está bloqueada.",
-  "Testar contra toda a geometria é caro. O jogo descarta antes alvos fora do cone de visão, longe demais ou parados. Estruturas como BVH e grades reduzem os obstáculos testados.",
-  "Testar com frequência dá reação rápida, mas gasta processador. Testar pouco economiza, mas o inimigo pode perder um movimento rápido. Muitos jogos testam menos o que está longe."
+  "O teste mais simples lança um raio do olho até o alvo. Se algum obstáculo for atingido antes, a visão está bloqueada.",
+  "Em grade 2D, o raio vira o algoritmo de Bresenham, que anda célula por célula com inteiros. Para ver tudo ao redor, a varredura angular gira o raio e para no obstáculo mais próximo; os pontos alcançados formam o polígono de visibilidade.",
+  "Testar toda a geometria é caro, então o jogo descarta antes alvos fora do cone de visão, ou longe demais.",
+  "Poupam processador: espalhar os testes entre quadros (time-slicing), guardar o resultado (cache) e testar menos o que está longe (LOD)."
  ],
- "exemplo": "Um guarda a 20 metros do jogador, com uma parede de 3 metros entre eles. O raio bate na parede e o guarda não vê. Quando o jogador anda 2 metros para o lado, o raio passa e o guarda vê.",
+ "exemplo": "O jogador está a 20 metros do guarda, atrás de uma parede de 3 metros. O raio bate e o guarda não vê. Dois metros para o lado, o raio passa e ele vê.",
  "erros": [
-  "Achar que linha de visão é o mesmo que oclusão. A linha de visão é o teste; oclusão é o resultado dele.",
-  "Achar que só paredes bloqueiam. Móveis, árvores e o próprio terreno também contam."
+  "Confundir com campo de visão. O campo diz para onde o guarda olha; a linha diz se há algo no caminho.",
+  "Achar que só paredes bloqueiam. Móveis e terreno também."
  ],
  "padrao": true,
  "origem": {
@@ -27,6 +28,6 @@
  },
  "desafio": {
   "pergunta": "Sem parede nenhuma, o jogador passa a 2 metros, mas atrás do guarda. O raio chega limpo. O guarda deve vê-lo?",
-  "resposta": "Não. O raio só diz que não há obstáculo. O alvo está fora do cone de visão, e por isso deve ser descartado antes de qualquer raio."
+  "resposta": "Não. O raio só checa obstáculos. O alvo está fora do cone de visão e deve ser descartado antes de qualquer raio."
  }
 }

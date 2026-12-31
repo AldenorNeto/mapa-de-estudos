@@ -1,0 +1,37 @@
+{
+ "id": "a-cuckoo",
+ "nome": "Cuckoo filter",
+ "pai": "a-prob",
+ "ordem": 6,
+ "lugar": "É uma estrutura probabilística parecida com o Bloom filter que permite remover.",
+ "patente": 2,
+ "motivo": "Deixa apagar sem refazer o filtro, o que decide a escolha quando itens saem do conjunto.",
+ "frase": "Cuckoo filter responde se um item talvez esteja num conjunto, como o Bloom filter, mas também aceita apagar itens.",
+ "explicacao": [
+  "Um rastreador guarda os endereços que já visitou, para não repetir. Com um Bloom filter comum dá para acrescentar endereços, mas não dá para tirar um que saiu do índice.",
+  "O cuckoo filter guarda uma impressão digital curta de cada item, em baldes. Cada item tem dois baldes possíveis. Se os dois estiverem cheios, uma impressão é empurrada para o seu outro balde, como o cuco que tira o ovo do ninho.",
+  "Para apagar, basta remover a impressão de um dos dois baldes. O filtro pode dar falso positivo, dizer que está o que não está. Se ficar cheio demais, a inserção falha."
+ ],
+ "exemplo": "O rastreador visita as páginas A, B e C. Depois a página B sai do índice. O filtro apaga B, e uma consulta por B passa a responder que não está, salvo um falso positivo.",
+ "erros": [
+  "Achar que o filtro guarda os endereços inteiros. Ele guarda só impressões curtas.",
+  "Apagar um item que nunca foi inserido. A impressão pode ser de outro item, e o errado some."
+ ],
+ "desafio": {
+  "pergunta": "Se o rastreador apagar a página D, que nunca entrou no filtro, o que pode acontecer com a página A?",
+  "resposta": "Ela pode sumir do filtro, se a impressão de D for igual à de A num dos baldes. Por isso só se apaga o que foi inserido."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "4c241ce37d",
+  "fontes": [
+   "https://www.cs.cmu.edu/~dga/papers/cuckoo-conext2014.pdf"
+  ]
+ }
+}

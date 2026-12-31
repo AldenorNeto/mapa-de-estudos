@@ -1,0 +1,37 @@
+{
+ "id": "m-bottle",
+ "nome": "Gargalo de informação",
+ "pai": "m-entro",
+ "ordem": 4,
+ "lugar": "É uma ideia da teoria da informação sobre guardar só o que ajuda a prever.",
+ "patente": 1,
+ "motivo": "Basta reconhecer como explicação de por que uma camada estreita força a rede a resumir.",
+ "frase": "Gargalo de informação é forçar uma passagem estreita que guarda só o que ajuda a prever o alvo.",
+ "explicacao": [
+  "No sensor, a entrada X é a temperatura, o alvo Y é se o alarme toca, e o resumo Z é o bit. O resumo deve manter o que ajuda a prever Y e carregar o mínimo de X.",
+  "Há um compromisso. Um Z grande guarda quase tudo, mas gasta espaço. Um Z pequeno economiza e perde detalhe. O gargalo procura o resumo curto que continua útil.",
+  "Uma camada estreita numa rede neural lembra essa ideia: o treino é empurrado a guardar o que reduz o erro."
+ ],
+ "exemplo": "Um sensor mede a temperatura a cada segundo, mas o alarme só quer saber se passou de 80 graus. Um bit, acima ou abaixo de 80, basta. Número inventado para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que é compressão sem perda. Aqui se mantém o que serve ao alvo, e o resto pode sumir.",
+  "Achar que uma camada estreita sempre melhora o modelo. Ela limita o que passa e pode descartar algo útil."
+ ],
+ "desafio": {
+  "pergunta": "Se o alarme passar a usar dois limites, 80 e 100 graus, um bit ainda basta?",
+  "resposta": "Não. Dois limites criam três faixas, e um bit só tem dois valores. São precisos 2 bits por leitura. Com faixas igualmente prováveis, a informação é de 1,58 bit."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "1c07a35ebd",
+  "fontes": [
+   "https://arxiv.org/abs/physics/0004057"
+  ]
+ }
+}

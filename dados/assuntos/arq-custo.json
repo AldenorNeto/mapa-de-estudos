@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "Fica dentro de Atributos de qualidade porque o custo também é algo que o sistema precisa garantir.",
  "patente": 7,
- "motivo": "O gasto cresce sem aviso quando ninguém o acompanha.",
+ "motivo": "O que a arquitetura deixa sempre ligado vira conta mensal, mesmo nos dias em que ninguém usa.",
  "padrao": true,
  "frase": "Custo de operação é o dinheiro necessário para manter o sistema no ar, todo mês, com a carga que ele tem.",
  "explicacao": [
@@ -23,7 +23,8 @@
  },
  "partes": {
   "arq-fixo": "Separa a parcela que se paga mesmo sem uso da que cresce com ele.",
-  "arq-unit": "Divide a conta do mês pelo volume, para comparar meses com movimentos diferentes."
+  "arq-unit": "Divide a conta do mês pelo volume, para comparar meses com movimentos diferentes.",
+  "arq-capex": "a divisão do dinheiro entre o investimento pago de uma vez e a despesa do dia a dia"
  },
  "comecar": "Liste as máquinas e serviços ligados e veja quais ficaram parados no último mês. Confira quais podem ser desligados sem prejudicar o pico.",
  "figuras": [
@@ -54,8 +55,8 @@
   "Cortar cópias para economizar, o que sobe o risco de parar e pode custar mais no fim."
  ],
  "desafio": {
-  "pergunta": "A equipe pode manter os oito servidores o ano todo, ou subir e descer conforme a demanda, com um atraso de cinco minutos para ligar. Qual escolhe?",
-  "resposta": "Se o atraso de cinco minutos não quebra o atendimento, subir e descer economiza. Se quebra, a conta fixa é o preço da segurança."
+  "pergunta": "O pico passa a chegar sem aviso, em um minuto, e ligar um servidor leva cinco. A equipe ainda desliga seis servidores nos dias calmos?",
+  "resposta": "Não todos. Mantenha ligado o que aguenta o começo do pico, até os novos entrarem, e desligue só o resto. Se o dia for conhecido, ligue antes."
  },
  "origem": {
   "tipo": "criado",

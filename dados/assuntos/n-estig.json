@@ -1,0 +1,37 @@
+{
+ "id": "n-estig",
+ "nome": "Estigmergia",
+ "pai": "n-multi",
+ "ordem": 6,
+ "lugar": "É um modo de coordenação entre agentes pelas marcas deixadas no ambiente.",
+ "patente": 2,
+ "motivo": "Basta reconhecer a coordenação por marcas, como o rastro das formigas, que dispensa canal de mensagens.",
+ "frase": "Estigmergia é a coordenação feita pelo ambiente: um agente deixa uma marca que outro lê e usa, sem trocar mensagem direta.",
+ "explicacao": [
+  "Formigas deixam feromônio no caminho até a comida. As outras seguem os rastros mais fortes e reforçam o caminho bom, sem que ninguém combine a rota.",
+  "No aprendizado multiagente, a marca pode ser um valor guardado num lugar compartilhado. Cada agente lê e atualiza essa marca enquanto age.",
+  "Quando a marca perde força com o tempo, rotas antigas deixam de pesar. O grupo se ajusta sem líder e sem canal de conversa."
+ ],
+ "exemplo": "Três robôs limpam um depósito. Cada um deixa uma marca em cada área já limpa, e a marca enfraquece com o tempo. Os outros evitam as áreas marcadas, sem que um robô dê ordem a outro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que estigmergia é troca de mensagens. A informação passa pelo ambiente, não por um canal entre agentes.",
+  "Achar que cada marca é um mapa completo. Cada uma diz pouco, e a coordenação vem da soma delas."
+ ],
+ "desafio": {
+  "pergunta": "Se as marcas nunca perdessem força, o que aconteceria com uma área limpa há muito tempo que voltou a sujar?",
+  "resposta": "Os robôs continuariam evitando a área, e ela não seria revisitada. A perda de força é o que faz o grupo voltar a olhar cada região."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "62cadcedca",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Stigmergy"
+  ]
+ }
+}

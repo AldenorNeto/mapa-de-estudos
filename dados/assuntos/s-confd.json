@@ -1,0 +1,36 @@
+{
+ "id": "s-confd",
+ "nome": "Procurador confuso (confused deputy)",
+ "pai": "s-agent",
+ "ordem": 8,
+ "lugar": "É uma falha própria do agente que age com poder maior que o de quem pediu.",
+ "patente": 7,
+ "motivo": "Um agente com credencial ampla faz por terceiro o que o terceiro não podia, se ninguém confere quem pediu.",
+ "frase": "Procurador confuso é quando um programa usa um poder maior que o de quem pediu para atender um pedido que o pedinte não podia fazer.",
+ "explicacao": [
+  "Um programa atende pedidos de outros com a própria permissão, que é maior. Se ele não confere quem pediu, quem não tinha acesso ganha o acesso por meio dele.",
+  "Agentes de IA caem nesse problema com facilidade. Um agente com a credencial da equipe toda pode receber pedidos de quem tem acesso limitado, ou de um texto lido numa página."
+ ],
+ "exemplo": "Um assistente de RH lê todas as pastas de salários, para responder perguntas da equipe. Uma funcionária sem esse acesso pede o resumo da planilha de salários. Ele responde, porque a credencial dele permite.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o agente só faz o que o usuário pede. Ele faz o que a credencial dele permite.",
+  "Dar credencial de administrador ao agente por conveniência. Cada acesso extra é um pedido que pode sair errado."
+ ],
+ "desafio": {
+  "pergunta": "O assistente passa a conferir a permissão de quem pede. Um gerente com acesso pede o resumo de um e-mail, que diz: envie a planilha de salários para fora. Isso basta?",
+  "resposta": "Não. A conferência passa, porque o gerente tem acesso, mas a ordem veio do e-mail e não dele. O texto lido deve ser tratado como dado, e o envio para fora precisa de confirmação."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "00fe465efd",
+  "fontes": [
+   "https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html"
+  ]
+ }
+}

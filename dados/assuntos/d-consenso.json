@@ -7,7 +7,7 @@
  "patente": 6,
  "motivo": "Sem um valor único e confirmado, duas máquinas podem decidir coisas diferentes ao mesmo tempo, e o dano aparece como dado errado ou dinheiro duplicado.",
  "frase": "Consenso distribuído é fazer várias máquinas concordarem num mesmo valor, mesmo quando algumas falham ou demoram para responder.",
- "problema": "Um banco tem três servidores que guardam o saldo. Um cliente faz um saque pelo app enquanto o servidor 2 está fora do ar. Se cada servidor aceitar o saque sem falar com os outros, o saldo fica diferente em cada um e o dinheiro pode sair duas vezes.",
+ "problema": "Um banco guarda a fila de pagamentos em três servidores, A, B e C. Um cliente faz um saque enquanto C não responde. Se cada servidor aceitar saques sem falar com os outros, as cópias divergem e o dinheiro pode sair duas vezes.",
  "exemplo": {
   "cena": "Três servidores, A, B e C, guardam a fila de pagamentos. A é o líder. Ele recebe um saque e só pode aceitá-lo se pelo menos dois servidores confirmarem.",
   "passos": [
@@ -17,7 +17,7 @@
   ]
  },
  "explicacao": [
-  "O consenso resolve um problema que só aparece com várias máquinas: decidir um valor que todas aceitem, mesmo com falhas e mensagens atrasadas ou perdidas. Uma máquina sozinha decide sem consultar ninguém. Várias máquinas só sabem o que receberam.",
+  "O consenso resolve um problema que só aparece com várias máquinas: decidir um valor que todas aceitem, mesmo com falhas e mensagens atrasadas ou perdidas. Raft e Paxos supõem servidores que param ou demoram, e não servidores que mentem. Uma máquina sozinha decide sem consultar ninguém. Várias máquinas só sabem o que receberam.",
   "A regra básica é a maioria. Um valor vale quando mais da metade dos nós o confirma. Com cinco nós, aguentam-se duas falhas, porque os três restantes ainda formam maioria. Duas maiorias sempre têm um nó em comum, e isso impede decisões conflitantes.",
   "Raft e Paxos são duas soluções para isso. Ambos toleram atraso e falha de alguns nós, mas param de avançar quando não há maioria. Esse é o preço de manter um valor forte e único. Sistemas que aceitam divergência temporária escolhem outra saída, a consistência eventual."
  ],
@@ -54,15 +54,16 @@
   "d-raft": "Versão de consenso feita para ser fácil de entender, com líder, mandato e registro replicado.",
   "d-paxos": "Família de algoritmos com propostas numeradas e maioria, conhecida por ser difícil de entender.",
   "d-lock": "a trava com prazo que dá a vez a um processo, protegida por um número de cerca",
-  "d-eleic": "a escolha de uma só máquina para coordenar, sem deixar surgirem duas"
+  "d-eleic": "a escolha de uma só máquina para coordenar, sem deixar surgirem duas",
+  "d-coord": "Mostra que o consenso já vem pronto em serviços como etcd e ZooKeeper, e que usá-los costuma ser melhor que criar o seu."
  },
  "erros": [
   "Achar que consenso é só copiar o dado para todos. Copiar sem maioria pode deixar máquinas com valores diferentes.",
   "Achar que dois nós aguentam uma falha. Com dois, a maioria é os dois, e uma falha já trava o sistema."
  ],
- "comecar": "Antes de escolher uma solução, pergunte se o sistema pode parar para evitar valores diferentes. Essa resposta decide entre Raft, Paxos e consistência eventual.",
+ "comecar": "Antes de escolher uma solução, pergunte se o sistema pode parar para evitar valores diferentes. Essa resposta decide entre usar consenso, como Raft ou Paxos, e aceitar consistência eventual.",
  "desafio": {
-  "pergunta": "Um sistema de estoque tem cinco nós e precisa aguentar duas falhas. Quantos nós precisam confirmar uma venda?",
+  "pergunta": "O banco passa de três para cinco servidores e quer continuar aceitando saques com dois parados. Quantos precisam confirmar cada saque?",
   "resposta": "Três. Com cinco nós, a maioria é três; com dois fora, sobram três e ainda formam maioria."
  },
  "padrao": true,
@@ -73,5 +74,13 @@
    27
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "9c174b562a",
+  "fontes": [
+   "https://raft.github.io/"
+  ]
  }
 }

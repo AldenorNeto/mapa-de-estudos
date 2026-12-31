@@ -5,13 +5,13 @@
  "ordem": 1,
  "lugar": "Fica dentro de engenharia social porque o golpe depende de convencer a pessoa, com o acesso remoto como técnica central.",
  "patente": 3,
- "motivo": "É alerta para a vida pessoal, pouco técnico.",
+ "motivo": "A vítima entrega a tela ou o controle por vontade própria, então a defesa é uma regra de conduta para a vida pessoal, pouco técnica.",
  "padrao": true,
  "frase": "Golpe do acesso remoto é convencer a vítima a mostrar ou entregar o controle do próprio aparelho para chegar ao dinheiro dela.",
  "explicacao": [
   "Também chamado de golpe da mão fantasma, começa com uma identidade falsa. A vítima é levada a instalar um aplicativo legítimo de acesso remoto ou a compartilhar a tela.",
-  "Muitas vezes nenhuma falha técnica é explorada, porque a própria pessoa dá as permissões. Antivírus não basta. Entrar numa videochamada não entrega o celular; o perigo está nas permissões extras e nas ações pedidas.",
-  "Defenda-se por regra: nada de acesso remoto para resolver assunto de banco. Limite de Pix reduz a perda, e um aparelho separado para o banco reduz o risco."
+  "A própria pessoa dá as permissões. Antivírus não basta, porque a ferramenta é legítima. Entrar numa videochamada não entrega o celular; o perigo está nas permissões extras e nas ações pedidas.",
+  "Defenda-se por regra: nada de acesso remoto para resolver assunto de banco. Limite de Pix reduz a perda."
  ],
  "exemplo": "Uma ligação de uma falsa central de segurança avisa de uma compra estranha e pede um aplicativo de suporte. A pessoa desliga e procura o banco pelo número do cartão.",
  "figuras": [
@@ -48,7 +48,7 @@
  ],
  "desafio": {
   "pergunta": "A pessoa já instalou o aplicativo e compartilhou a tela antes de desconfiar. O que fazer primeiro?",
-  "resposta": "Cortar o acesso, desligando a internet ou o aparelho. Depois, por outro aparelho, avisar o banco, bloquear contas e contestar Pix. Só então remover o aplicativo e trocar senhas."
+  "resposta": "Cortar o acesso, desligando a internet ou o aparelho. Depois, por outro aparelho, avisar o banco, bloquear contas e contestar o Pix pelo MED, o mecanismo especial de devolução. Há prazo de 80 dias, sem garantia de devolução. Só então remover o aplicativo e trocar senhas."
  },
  "origem": {
   "tipo": "anotacao",
@@ -57,5 +57,13 @@
    70
   ],
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ac89d23683",
+  "fontes": [
+   "https://www.bcb.gov.br/content/estabilidadefinanceira/pix/Guia_MED.pdf"
+  ]
  }
 }

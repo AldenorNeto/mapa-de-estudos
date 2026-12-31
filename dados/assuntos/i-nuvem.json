@@ -32,7 +32,7 @@
      "Máquina alugada",
      [
       "você instala e atualiza",
-      "controle total",
+      "controle do sistema",
       "mais fácil de mudar",
       "mais trabalho noturno"
      ]
@@ -50,10 +50,12 @@
   }
  ],
  "partes": {
-  "i-zona": "decide em que lugar e em quantos prédios isolados o site roda",
+  "i-zona": "decide em que lugar e em quantos lugares isolados o site roda",
   "i-compart": "separa o que o provedor protege do que continua sendo da escola",
   "i-iam": "limita o que cada pessoa e programa pode fazer na conta",
-  "i-finops": "mostra quem gasta e corta o que sobra ligado"
+  "i-finops": "mostra quem gasta e corta o que sobra ligado",
+  "i-lockin": "quanto o sistema fica preso a um fornecedor, e se vale usar mais de uma nuvem",
+  "i-multireg": "o que acontece quando uma região inteira cai, e como o tráfego passa para outra com cópia"
  },
  "erros": [
   "Achar que mudar para a nuvem torna o sistema disponível sem desenhar para falhas.",
@@ -63,7 +65,7 @@
  "comecar": "Liste o que o sistema usa hoje e quanto a carga varia na semana. Antes de criar qualquer recurso, ative um alerta de gasto e a autenticação em dois fatores na conta.",
  "desafio": {
   "pergunta": "A escola descobre que seus acessos agora são iguais o ano todo, sem pico de prova. A nuvem deixa de fazer sentido?",
-  "resposta": "Não necessariamente. Some o custo do aluguel e o de operar máquinas próprias, com energia, peças e gente. Sem variação, a elasticidade deixa de pesar, mas as outras vantagens continuam."
+  "resposta": "Não necessariamente. Some o custo do aluguel e o de operar máquinas próprias, com energia, peças e gente. Sem variação, a elasticidade deixa de pesar, mas trabalho poupado e outra zona de reserva ainda podem pagar a diferença."
  },
  "padrao": true,
  "origem": {

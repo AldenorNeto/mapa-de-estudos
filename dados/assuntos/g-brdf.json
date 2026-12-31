@@ -1,0 +1,30 @@
+{
+ "id": "g-brdf",
+ "nome": "Modelos de iluminação (BRDF)",
+ "pai": "graf",
+ "ordem": 3,
+ "lugar": "É a parte da computação gráfica que calcula como a superfície reflete a luz.",
+ "patente": 1,
+ "motivo": "Basta reconhecer para saber o que um material ou shader está ajustando.",
+ "frase": "BRDF, ou função de distribuição da refletância bidirecional, diz quanto da luz que chega a uma superfície sai em cada direção.",
+ "explicacao": [
+  "Uma superfície recebe luz de uma direção e devolve parte para outra. A BRDF diz quanto volta para cada par de direções. Ela decide se a superfície parece fosca, brilhante ou espelhada.",
+  "O modelo de Lambert é o mais simples. Ele espalha a luz igualmente em todas as direções, então a cor não muda com o ângulo de quem olha. Muda só com o ângulo da luz.",
+  "O modelo de Phong soma a esse espalhamento um brilho concentrado, que muda de lugar quando a câmera se mexe.",
+  "Um shader é o programa que faz essa conta em cada pixel. Ajustar um material é mexer nos números dela."
+ ],
+ "exemplo": "Uma bola de borracha e uma de metal polido têm a mesma forma. A borracha espalha a luz, e o metal concentra um reflexo forte.",
+ "erros": [
+  "Achar que a cor do objeto basta para descrever o material.",
+  "Achar que o brilho é um desenho fixo na superfície. Ele muda com a câmera, porque sai da conta."
+ ],
+ "desafio": {
+  "pergunta": "A bola de metal parece de plástico, com brilho largo e fraco. Qual parte ajustar: a cor base ou o brilho concentrado?",
+  "resposta": "O brilho concentrado. Um metal polido reflete de forma mais estreita e intensa, e essa parte controla isso."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

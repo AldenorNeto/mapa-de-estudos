@@ -1,0 +1,29 @@
+{
+ "id": "b-redist",
+ "nome": "Redistribuição de dados no join",
+ "pai": "joins",
+ "ordem": 3,
+ "lugar": "É o mecanismo do join distribuído quando as linhas que casam estão em máquinas diferentes.",
+ "patente": 4,
+ "motivo": "Copiar a tabela pequena ou embaralhar as duas decide se a consulta leva segundos ou satura a rede.",
+ "frase": "Redistribuição de dados no join é mandar as linhas pela rede para o servidor certo antes de juntar, de modo que as linhas que casam se encontrem.",
+ "explicacao": [
+  "Quando as duas tabelas estão em servidores diferentes, o motor tem duas saídas. A primeira copia a tabela pequena para todos os servidores, e cada um junta o que tem localmente.",
+  "A segunda embaralha as duas tabelas pelo valor da chave do join. Todas as linhas com o mesmo cliente_id vão para o mesmo servidor, e só então a junção acontece.",
+  "A escolha depende do tamanho. Copiar move a tabela pequena uma vez para cada servidor. Embaralhar move a maior parte das linhas das duas tabelas. Vale o que mandar menos dados e couber na memória."
+ ],
+ "exemplo": "Uma tabela de pedidos, com milhões de linhas em quatro servidores, junta com uma tabela de clientes de poucas centenas de linhas. Copiar os clientes para os quatro servidores custa pouco, e cada um junta os próprios pedidos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o join entre servidores custa o mesmo que o local.",
+  "Achar que embaralhar é sempre o certo. Para tabela pequena, copiar costuma gastar menos."
+ ],
+ "desafio": {
+  "pergunta": "A tabela de clientes passou a ter milhões de linhas, com os pedidos ainda nos quatro servidores. Ainda vale copiar os clientes para todos?",
+  "resposta": "Depende da conta: se copiar os clientes para cada servidor pesa mais que embaralhar as duas tabelas, ou não cabe na memória, embaralhe."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "n-advml",
+ "nome": "Ataques adversariais a modelos",
+ "pai": "neu",
+ "ordem": 22,
+ "lugar": "É um tipo de ataque contra o que o modelo aprendeu.",
+ "patente": 5,
+ "motivo": "Uma mudança que parece inofensiva na entrada troca a resposta, e quem usa o modelo para barrar fraude precisa saber.",
+ "frase": "Ataque adversarial é uma mudança pequena na entrada, feita de propósito, que leva o modelo a errar, às vezes com muita confiança.",
+ "explicacao": [
+  "O modelo aprende uma fronteira entre as respostas. Uma mudança pequena, espalhada pela entrada, pode empurrar o caso para o outro lado dessa fronteira.",
+  "Numa imagem digital, a mudança pode ser invisível para uma pessoa, e a nota de certeza continuar alta. No mundo físico, como num adesivo, ela costuma aparecer, mas passa por sujeira ou enfeite.",
+  "Quem usa o modelo para barrar fraude ou conteúdo proibido precisa testar essas mudanças antes de confiar nele."
+ ],
+ "exemplo": "Um portão lê placas e libera carros autorizados. Um adesivo discreto, que parece sujeira, faz o sistema ler a placa como outra, que é autorizada. O guarda não nota nada, e o portão abre.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o modelo só erra quando a entrada está ruim ou borrada.",
+  "Testar só com dados normais e supor que o modelo está seguro."
+ ],
+ "desafio": {
+  "pergunta": "Um atacante vê a nota de certeza do leitor de placas. Se o sistema esconder essa nota, o portão fica seguro?",
+  "resposta": "Não. Ver a nota facilita ajustar o adesivo aos poucos, mas há ataques que usam só a resposta final, como o portão abrir ou não."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "c27d1c0b0c",
+  "fontes": [
+   "https://arxiv.org/abs/1712.04248"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "m-sat",
+ "nome": "Solucionadores SAT e SMT",
+ "pai": "m-disc",
+ "ordem": 4,
+ "lugar": "É a parte da matemática discreta que procura valores que satisfaçam restrições.",
+ "patente": 3,
+ "motivo": "Prova sobre todas as combinações o que um teste só amostra, desde que a regra escrita seja a certa.",
+ "frase": "Um solucionador SAT decide se existe uma combinação de verdadeiro e falso que torna uma fórmula lógica verdadeira.",
+ "explicacao": [
+  "Cada variável a mais dobra o número de combinações: com 30, já passa de um bilhão, e com 100 não dá para testar uma a uma. O solucionador escolhe um valor, propaga as consequências e volta atrás ao achar conflito.",
+  "Em muitos casos práticos isso acha a resposta depressa, mas há fórmulas em que o tempo cresce muito. Quando a resposta é sim, ele devolve uma combinação que a confere. Quando é não, nenhuma combinação serve.",
+  "No SMT, a fórmula pode falar de somas, comparações e listas. O solucionador junta um motor SAT com teorias que resolvem cada tipo de restrição. Em alguns casos ele não consegue decidir e responde que não sabe."
+ ],
+ "exemplo": "Três reuniões, A, B e C, cada uma de manhã ou à tarde. A e B não podem ficar no mesmo turno, nem B e C. Uma escolha possível: A e C de manhã, B à tarde.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o solucionador adivinha. Ele faz uma busca sistemática, e a resposta é exata.",
+  "Achar que a resposta vale se a regra escrita estiver errada. Ele prova só o que foi escrito."
+ ],
+ "desafio": {
+  "pergunta": "Se C também não puder ficar no mesmo turno que A, ainda há escolha?",
+  "resposta": "Não. Com dois turnos, três reuniões que não podem repetir turno não cabem. O solucionador responde que não existe escolha."
+ }
+}

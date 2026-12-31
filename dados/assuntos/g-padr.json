@@ -125,7 +125,11 @@
   "g-strat": "cuida da parte que varia, para um plano novo não mexer na cobrança",
   "g-obsv": "leva o aviso do pagamento a quem se interessa, sem a cobrança conhecer cada um",
   "g-adapt": "segura na borda o formato do provedor de cartão, para ele não se espalhar",
-  "g-inj": "entrega as peças à cobrança, o que permite trocá-las e testar sem cobrar"
+  "g-inj": "entrega as peças à cobrança, o que permite trocá-las e testar sem cobrar",
+  "g-factory": "o ponto que escolhe qual peça criar, para quem pede o objeto não precisar saber qual foi escolhida",
+  "g-interp": "a forma de escrever uma regra que muda com o tempo como dado, e não como mais um if no código",
+  "g-plugin": "o jeito de crescer o sistema por fora, sem que cada função nova entre no núcleo",
+  "g-repo": "a porta única por onde o resto do código busca e grava um tipo de dado, sem saber do banco"
  },
  "erros": [
   "Escolher o padrão antes de saber o problema.",

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "Modelos ficam dentro de armazenamento porque definem a forma lógica dos dados que depois serão gravados em algum motor físico.",
  "patente": 5,
- "motivo": "Ajuda a escolher o banco pelo uso, decisão feita poucas vezes.",
+ "motivo": "Diz quando usar tabelas, documentos ou medições no tempo, uma escolha feita poucas vezes em cada sistema.",
  "frase": "Modelo de banco é a forma como os dados são organizados e consultados, como tabelas, documentos ou medições ao longo do tempo.",
  "explicacao": [
   "A escolha começou pelas perguntas que o sistema faz a cada dado, e não pelo nome do banco. Como o dado é escrito, como é lido e o que não pode dar errado dizem qual organização ajuda.",
@@ -66,7 +66,9 @@
   "nosql": "a alternativa quando o formato da consulta é conhecido e o esquema varia, como nas fichas",
   "b-serie": "o especialista para as visitas por minuto, quando o volume de medições pesa no banco comum",
   "b-norm": "como dividir as tabelas dos pedidos para cada fato ficar gravado em um só lugar",
-  "b-busca": "a cópia feita para achar as fichas por palavras, que pode atrasar em relação ao banco"
+  "b-busca": "a cópia feita para achar as fichas por palavras, que pode atrasar em relação ao banco",
+  "b-ledger": "o modelo em que só se acrescenta, para quando a auditoria exige provar que nada foi alterado",
+  "b-desnorm": "a cópia repetida de propósito, que acelera a leitura e obriga a manter todas as cópias iguais"
  },
  "erros": [
   "Escolher o banco pela fama ou só pelo volume, sem listar como o dado será lido e escrito.",

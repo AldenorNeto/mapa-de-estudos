@@ -1,0 +1,36 @@
+{
+ "id": "n-autograd",
+ "nome": "Diferenciação automática (autograd)",
+ "pai": "n-treino",
+ "ordem": 9,
+ "lugar": "É o mecanismo do treinamento que calcula os gradientes a partir das operações.",
+ "patente": 4,
+ "motivo": "Gradiente não zerado, ou cortado no meio da conta, estraga o treino sem levantar erro.",
+ "frase": "Diferenciação automática é o mecanismo que calcula sozinho, para cada peso, quanto ele contribuiu para o erro.",
+ "explicacao": [
+  "Treinar exige o gradiente: a direção em que cada peso deve mudar para o erro cair. Escrever essa derivada à mão, para uma rede grande, é impraticável. O autograd guarda cada operação da ida e percorre a conta de volta pela regra da cadeia.",
+  "Em bibliotecas como o PyTorch, o gradiente se acumula. Se não é zerado entre um passo e outro, o passo novo usa a soma com os antigos, e o treino anda errado sem avisar."
+ ],
+ "exemplo": "Um peso w multiplica a entrada 2. Com w igual a 3, a saída é 6, e o alvo é 4. A derivada do erro ao quadrado em relação a w é 2 × (6 - 4) × 2 = 8. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Esquecer de zerar o gradiente, e deixar o treino somar passos antigos.",
+  "Achar que a derivada é uma estimativa. O autograd aplica as regras de derivação, e só há o arredondamento normal dos números."
+ ],
+ "desafio": {
+  "pergunta": "No mesmo exemplo, o alvo passa a ser 8. O gradiente muda de sinal? O que o peso faz?",
+  "resposta": "Sim, vira 2 × (6 - 8) × 2 = -8. O peso sobe, porque aumentar w aproxima a saída do alvo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "26d06e11c0",
+  "fontes": [
+   "https://docs.pytorch.org/tutorials/recipes/recipes/zeroing_out_gradients.html"
+  ]
+ }
+}

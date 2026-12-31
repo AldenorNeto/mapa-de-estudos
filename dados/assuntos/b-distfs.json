@@ -1,0 +1,38 @@
+{
+ "id": "b-distfs",
+ "nome": "Arquivos em rede (NFS, SMB, Ceph)",
+ "pai": "guardar",
+ "ordem": 7,
+ "lugar": "É um tipo de armazenamento em que várias máquinas enxergam os mesmos arquivos.",
+ "patente": 3,
+ "motivo": "Travas, latência e cache de arquivos em rede quebram programas que supõem disco local.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Arquivos em rede são sistemas que deixam vários computadores ler e gravar os mesmos arquivos pela rede, como NFS, SMB ou CephFS.",
+ "explicacao": [
+  "Para o programa, o arquivo de rede parece local: ele abre, lê e grava com as mesmas chamadas. Por baixo, cada operação viaja pela rede e leva mais tempo.",
+  "A rede traz problemas que o disco local não tem. Uma falha no meio do caminho pode deixar um arquivo travado. Travas entre máquinas dependem de como a pasta foi montada. E o cache de uma máquina pode mostrar uma versão velha, que outra já trocou.",
+  "Por isso um programa que supõe disco local pode falhar na rede."
+ ],
+ "exemplo": "Um banco de dados é instalado numa pasta montada por NFS, porque o disco da máquina estava cheio. Dias depois, uma queda de rede deixa o arquivo de travas preso, e o banco não sobe mais.",
+ "erros": [
+  "Achar que arquivo de rede é tão rápido quanto o disco da máquina.",
+  "Achar que a trava feita numa máquina vale para as outras, sem testar.",
+  "Usar pasta de rede como disco de banco sem testar antes."
+ ],
+ "desafio": {
+  "pergunta": "Uma segunda máquina monta a mesma pasta e lê um relatório que a máquina do banco acaba de regravar. Por que ela pode ver o antigo?",
+  "resposta": "Ela pode estar lendo do próprio cache. No NFS, em geral, quem grava envia tudo ao fechar, e quem lê confere ao abrir."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "5c598af760",
+  "fontes": [
+   "https://man7.org/linux/man-pages/man5/nfs.5.html"
+  ]
+ }
+}

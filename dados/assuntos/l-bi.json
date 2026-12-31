@@ -10,7 +10,7 @@
  "frase": "Bi-encoder codifica a pergunta e cada documento separadamente e compara só os vetores.",
  "explicacao": [
   "A pergunta e o documento passam pelo modelo de forma independente, e cada um vira um vetor. A relevância é a proximidade entre os dois, como o cosseno.",
-  "Como os documentos não dependem da pergunta, seus vetores ficam prontos antes. Na hora, só a pergunta é codificada, e a busca alcança milhões de itens. Um modelo pequeno conhecido é o all-MiniLM-L6-v2.",
+  "Os vetores dos documentos ficam prontos antes. Por isso o modelo é treinado com pares de sentido parecido, como no Sentence-BERT. Comece com um modelo pronto feito para a língua dos textos; o conhecido all-MiniLM-L6-v2, por exemplo, é de inglês.",
   "O preço é comparar só depois de resumir cada texto num vetor. Detalhes como uma negação podem sumir. Por isso ele traz candidatos, e a escolha fina fica para outra etapa."
  ],
  "exemplo": "Numa loja, as fichas de produtos já têm vetor. A pergunta fone que não seja intra-auricular vira outro vetor, e um fone intra-auricular aparece em primeiro. Caso inventado.",
@@ -29,5 +29,13 @@
    54
   ],
   "exemploDaIA": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "cd25de756e",
+  "fontes": [
+   "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+  ]
  }
 }

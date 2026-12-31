@@ -1,0 +1,37 @@
+{
+ "id": "s-regsw",
+ "nome": "Leis de segurança de software (CRA, NIS2, DORA)",
+ "pai": "s-supply",
+ "ordem": 4,
+ "lugar": "São exigências legais sobre o software fornecido, inclusive sobre os componentes de terceiros que vêm dentro dele.",
+ "patente": 4,
+ "motivo": "Saber que a lei pede inventário de componentes e aviso em prazo curto muda o que o time precisa entregar ao vender.",
+ "frase": "CRA, NIS2 e DORA são normas europeias que cobram segurança de quem vende produto digital ou opera serviços importantes.",
+ "explicacao": [
+  "A CRA vale para produtos digitais vendidos na União Europeia. O fabricante cuida das falhas no período de suporte e mantém um inventário dos componentes, a SBOM.",
+  "A NIS2 cobre setores essenciais e importantes, e cada país a transforma em lei. A DORA cobre o setor financeiro e alcança, por contrato, quem fornece tecnologia a ele.",
+  "O dever de avisar da CRA vale desde setembro de 2026, e o restante dela a partir de dezembro de 2027. A DORA vale desde janeiro de 2025."
+ ],
+ "exemplo": "Uma empresa vende um painel que bancos europeus instalam nos próprios servidores. Um cliente pergunta quais bibliotecas ele usa e quem as corrige. A equipe não tem a lista, e a venda espera.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a lei só atinge empresa europeia. Quem vende na União Europeia também entra.",
+  "Achar que basta um documento. É preciso um processo que funcione e poder mostrar isso."
+ ],
+ "desafio": {
+  "pergunta": "Uma falha do painel está sendo explorada. O time quer avisar só quando a correção sair, em três dias. Pode?",
+  "resposta": "Não. A CRA pede um primeiro alerta em até 24 horas depois de saber da exploração, pela plataforma da ENISA, a agência europeia de cibersegurança. Os usuários afetados também precisam ser informados."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "cc3b958c68",
+  "fontes": [
+   "https://digital-strategy.ec.europa.eu/en/policies/cra-reporting"
+  ]
+ }
+}

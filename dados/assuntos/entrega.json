@@ -66,7 +66,9 @@
  "partes": {
   "ordem": "diz até onde a sequência das mensagens é mantida quando elas são divididas ou reenviadas",
   "poison": "a mensagem que sempre falha e que, sem limite de tentativas, volta para sempre e prende o consumidor",
-  "d-outbox": "grava a mensagem junto com o dado, para que o aviso não se perca antes de chegar à fila"
+  "d-outbox": "grava a mensagem junto com o dado, para que o aviso não se perca antes de chegar à fila",
+  "m-pubconf": "Mostra a metade da garantia que fica com quem publica: sem a confirmação do broker, a mensagem não pode ser dada como enviada.",
+  "m-pend": "Mostra como recuperar a mensagem de um consumidor que caiu: ela volta para outro consumidor quando o prazo vence."
  },
  "erros": [
   "Achar que escolher exatamente uma vez no broker protege um banco ou uma cobrança que estão fora dele.",

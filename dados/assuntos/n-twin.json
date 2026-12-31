@@ -1,0 +1,38 @@
+{
+ "id": "n-twin",
+ "nome": "Críticos duplos",
+ "pai": "n-ac",
+ "ordem": 2,
+ "lugar": "É uma variação do crítico no ator-crítico.",
+ "patente": 2,
+ "motivo": "Usar o menor de dois críticos contém o valor inflado que o ator aprende a explorar.",
+ "frase": "Críticos duplos usam dois críticos e ficam com a estimativa menor para reduzir o valor inflado que o ator poderia explorar.",
+ "explicacao": [
+  "O crítico estima quanto vale uma situação. Um crítico único tende a superestimar esse valor, e o ator aprende a explorar esse erro para a nota subir.",
+  "Com dois críticos, cada um estima o valor por conta própria. O cálculo do alvo de treino usa o menor dos dois, e a estimativa inflada de um deles deixa de guiar o ator.",
+  "O custo é treinar duas redes em vez de uma. Em troca, o ator recebe uma nota mais conservadora, mais difícil de enganar."
+ ],
+ "exemplo": "Um braço robótico aprende a empilhar caixas. O crítico A diz que a jogada vale 9. O crítico B diz 6. O alvo de treino usa 6, e o braço deixa de perseguir uma nota falsa de 9.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que os dois críticos são cópias do ator. Eles só estimam valor e não escolhem ações.",
+  "Achar que usar o maior valor é mais seguro. Isso puxa a estimativa para cima e piora o erro.",
+  "Achar que o menor valor acerta sempre. Ele pode errar para baixo."
+ ],
+ "desafio": {
+  "pergunta": "Se os dois críticos do braço derem sempre o mesmo valor, o truque do menor ainda ajuda?",
+  "resposta": "Não. O menor de dois números iguais é o próprio número. Ele só contém o excesso quando os dois críticos erram de jeitos diferentes."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ab3ec59550",
+  "fontes": [
+   "https://arxiv.org/abs/1802.09477"
+  ]
+ }
+}

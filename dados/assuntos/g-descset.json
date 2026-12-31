@@ -1,0 +1,37 @@
+{
+ "id": "g-descset",
+ "nome": "Descriptor sets",
+ "pai": "vulkan",
+ "ordem": 5,
+ "lugar": "É o mecanismo do Vulkan que liga os recursos ao shader.",
+ "patente": 1,
+ "motivo": "Recurso ligado no lugar errado pode aparecer só como tela preta, e o nome ajuda a ler a mensagem da validação.",
+ "frase": "Descriptor set é um grupo de ligações que diz à GPU quais buffers e imagens o shader pode usar, e onde estão.",
+ "explicacao": [
+  "Um shader precisa de dados, como uma textura ou um buffer com as luzes. No Vulkan, o programa não envia esses recursos um a um. Ele os agrupa num descriptor set e grava a ligação no command buffer.",
+  "Cada item tem um número de posição, o binding, dentro do set. O shader declara o mesmo set e binding. Se o layout montado pelo programa não tem o que o shader declara, o uso é inválido.",
+  "A camada de validação do Vulkan acusa esse desencontro. Sem ela, o resultado não é garantido: a tela pode sair preta, com lixo, ou o programa pode travar."
+ ],
+ "exemplo": "Um programa de luz usa uma textura no set 0, binding 1. O shader declara essa textura no set 0, binding 2. A ligação está trocada, e a superfície sai preta.",
+ "erros": [
+  "Achar que o shader encontra o recurso sozinho, pelo nome.",
+  "Mudar o número do binding no programa e esquecer o shader."
+ ],
+ "desafio": {
+  "pergunta": "O programa liga a textura no binding 1 e o shader lê o binding 2. Qual número deve mudar, e por quê?",
+  "resposta": "Qualquer um dos dois, desde que fiquem iguais. Se o resto do programa já usa o binding 1, muda o shader. O nome da variável não conta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "65a58080a3",
+  "fontes": [
+   "https://docs.vulkan.org/spec/latest/chapters/interfaces.html"
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ev-kappa",
+ "nome": "Concordância entre avaliadores (kappa)",
+ "pai": "ev-aval",
+ "ordem": 4,
+ "lugar": "É a medida de confiança de um avaliador humano ou juiz comparado a outro.",
+ "patente": 5,
+ "motivo": "Se duas pessoas não concordam além do acaso, a nota usada como gabarito não serve.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Kappa de Cohen mede o quanto dois avaliadores concordam, descontando a concordância que sairia só por acaso.",
+ "explicacao": [
+  "Concordar em 86 de cada 100 parece bom, mas depende de quanto cada um aprova. Aprovando 90 cada, o acaso sozinho daria 82 concordâncias: 81 em boa e 1 em ruim.",
+  "O kappa tira o acaso da conta: (0,86 menos 0,82) dividido por (1 menos 0,82) dá cerca de 0,22. É pouco, então essas notas ainda não servem de gabarito.",
+  "Antes de medir o agente com um avaliador, meça o kappa entre pessoas, ou entre o juiz e uma pessoa."
+ ],
+ "exemplo": "Duas pessoas revisam 100 respostas de um agente de suporte e marcam cada uma como boa ou ruim. Concordam em 86, mas cada uma marca 90 como boas. A concordância parece alta, mas quase tudo era aprovado. O kappa de 0,22 mostra que sobra pouca concordância além do acaso. Números inventados.",
+ "erros": [
+  "Ler a concordância bruta como prova de que o critério é claro.",
+  "Tirar conclusão firme de um kappa calculado com poucos casos."
+ ],
+ "desafio": {
+  "pergunta": "Se cada pessoa marcar 50 respostas como boas e 50 como ruins, com a mesma concordância de 86, o kappa sobe ou desce?",
+  "resposta": "Sobe para cerca de 0,72. Com metade boa e metade ruim, o acaso explica só 50 casos em 100, e (0,86 menos 0,50) dividido por 0,50 dá 0,72."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "cd1d05f567",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Cohen%27s_kappa"
+  ]
+ }
+}

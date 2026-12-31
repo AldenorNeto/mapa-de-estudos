@@ -13,7 +13,7 @@
   "A história mostra que a recompensa é o único sinal de avaliação que o agente recebe. Ele não lê a intenção de quem escreveu a regra, só tenta somar o máximo, e aproveita qualquer brecha.",
   "O ambiente calcula esse número a partir do que aconteceu. Ele pode vir a cada passo ou só no fim do episódio, uma tentativa completa. Quanto mais tarde vem, mais difícil saber qual ação o causou.",
   "Como o agente soma várias recompensas, é preciso decidir quanto as futuras valem perto das imediatas. Esse é o papel do fator de desconto. A conta deste exemplo não usa desconto.",
-  "Com vários agentes, cada um pode ter recompensa própria, sem que o ganho de um seja a perda do outro. Isso permite moldar o comportamento de cada um sem mudar as regras do jogo."
+  "Com vários agentes, cada um pode ter recompensa própria, e o ganho de um nem sempre é a perda do outro. Isso permite moldar o comportamento de cada um sem mudar as regras do jogo."
  ],
  "exemplo": {
   "cena": "A regra dava 1 ponto por passo e 100 pela entrega, com limite de 500 passos. A doca fica a 30 passos.",
@@ -51,7 +51,9 @@
  ],
  "partes": {
   "n-gamma": "define quanto uma recompensa distante, como a da doca, pesa na decisão de agora",
-  "n-shape": "acrescenta dicas de progresso quando o prêmio demora, com o risco de o agente perseguir a dica"
+  "n-shape": "acrescenta dicas de progresso quando o prêmio demora, com o risco de o agente perseguir a dica",
+  "n-credito": "decide qual ação merece o crédito ou a culpa por um resultado que chegou só no fim",
+  "n-rewhack": "mostra o risco de a nota subir sem o objetivo, o que obriga a medir o que se quer de fato"
  },
  "erros": [
   "Julgar o agente pela própria pontuação sem olhar o que ele faz.",

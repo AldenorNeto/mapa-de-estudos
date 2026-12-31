@@ -9,7 +9,7 @@
  "frase": "Métricas são medições numéricas tiradas ao longo do tempo, boas para mostrar tendência e disparar alertas.",
  "explicacao": [
   "Uma métrica responde perguntas de quantidade: quantos pedidos chegaram, qual a latência e se a taxa de erro subiu. Como guarda só números por intervalo, custa bem menos que guardar logs e traces de cada pedido.",
-  "O tipo depende da pergunta. O counter só cresce e conta pedidos ou erros. O gauge mostra o valor do momento, como itens numa fila. O histogram guarda a distribuição e permite calcular percentis como P50, P95 e P99.",
+  "O tipo depende da pergunta. O counter só cresce e conta pedidos ou erros. O gauge mostra o valor do momento, como itens numa fila. O histogram guarda a distribuição e permite estimar percentis como P50, P95 e P99.",
   "A métrica avisa que algo mudou, mas sozinha não explica a causa. Ela também tem um limite de detalhe: um rótulo com um valor por usuário multiplica as séries guardadas."
  ],
  "exemplo": {
@@ -54,7 +54,8 @@
  "partes": {
   "o-slo": "transforma um número medido em meta combinada e diz quanto o serviço ainda pode falhar",
   "o-golden": "as listas que dizem quais números olhar primeiro em serviços e recursos",
-  "o-card": "o que limita o detalhe: cada combinação de rótulos vira uma série a mais para guardar"
+  "o-card": "o que limita o detalhe: cada combinação de rótulos vira uma série a mais para guardar",
+  "o-prom": "a ferramenta que guarda essas medições e as mostra em painéis, para a equipe acompanhar a tendência sem ler código"
  },
  "erros": [
   "Acompanhar só a média de latência.",

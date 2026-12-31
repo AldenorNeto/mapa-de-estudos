@@ -1,0 +1,28 @@
+{
+ "id": "n-arvdec",
+ "nome": "Árvore de decisão",
+ "pai": "n-arv",
+ "ordem": 3,
+ "lugar": "É o modelo básico que floresta e boosting combinam.",
+ "patente": 5,
+ "motivo": "É o modelo que dá para ler regra por regra e conferir se ele decorou os dados.",
+ "frase": "Árvore de decisão é um modelo que responde com uma sequência de perguntas simples, e a resposta de cada uma leva à próxima.",
+ "explicacao": [
+  "Um banco quer saber se empresta. A árvore pergunta se a renda passa de certo valor. Conforme a resposta, faz outra pergunta, como se há dívida em atraso, até chegar a uma folha com a decisão.",
+  "O treino escolhe cada pergunta pelo corte que separa melhor os exemplos. Uma árvore funda demais decora o treino e erra o que é novo, por isso se limita a profundidade. A grande vantagem é ler a regra de cada caminho."
+ ],
+ "exemplo": "Um pedido de crédito passa pela pergunta renda acima de 3 mil reais? Não. Tem dívida em atraso? Sim. Resultado: negado. Valores inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a árvore testa todas as perguntas ao mesmo tempo. Ela escolhe uma por vez, de cima para baixo.",
+  "Confiar numa árvore profunda sem olhar dados novos."
+ ],
+ "desafio": {
+  "pergunta": "Se a árvore ficar com uma folha para cada cliente do treino, o que acontece com clientes novos?",
+  "resposta": "Tende a errar mais, porque decorou o treino. A saída é limitar a profundidade e medir o erro em clientes fora do treino."
+ }
+}

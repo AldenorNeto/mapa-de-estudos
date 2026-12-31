@@ -108,7 +108,9 @@
   "n-cam": "a organização em etapas, da entrada até a resposta",
   "n-treino": "o ciclo que acerta os pesos a partir dos exemplos",
   "n-arq": "os formatos prontos para cada tipo de dado, como as redes para imagem",
-  "n-uat": "o limite teórico: poder representar não é o mesmo que conseguir aprender"
+  "n-uat": "o limite teórico: poder representar não é o mesmo que conseguir aprender",
+  "n-tensor": "define a forma em que os dados entram na rede, com cada eixo tendo um sentido fixo",
+  "n-bayesnn": "mede o quanto a rede hesita, repetindo a previsão com o dropout ligado"
  },
  "erros": [
   "Imaginar que a rede funciona como um cérebro. A inspiração é distante.",

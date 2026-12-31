@@ -1,0 +1,37 @@
+{
+ "id": "m-ppl",
+ "nome": "Programação probabilística",
+ "pai": "m-bayes",
+ "ordem": 2,
+ "lugar": "É uma forma de aplicar Bayes escrevendo o modelo como programa.",
+ "patente": 2,
+ "motivo": "Serve a quem precisa de uma faixa de chances com várias incertezas ligadas, um caso menos comum no trabalho com software do que aplicar Bayes à mão.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Programação probabilística descreve um modelo com variáveis incertas e deixa um motor calcular as probabilidades a partir das evidências.",
+ "explicacao": [
+  "O atraso não é certo, então o modelo declara as variáveis, a chance de cada valor e como uma depende da outra.",
+  "Um caso comum é a rede bayesiana, um grafo sem ciclos em que as setas dizem o que depende de quê. Aqui, estoque, transportadora e dia apontam para atraso.",
+  "Na programação probabilística, o modelo é código, e um motor faz a conta, exata ou aproximada. Dá para perguntar sobre qualquer variável sem deduzir fórmula nova."
+ ],
+ "exemplo": "Uma equipe quer estimar a chance de um pedido atrasar. Ela declara o estoque, a transportadora e o dia da semana, e diz que o atraso depende deles. Quando chega a informação de que o estoque acabou, o motor recalcula a chance de atraso sem nova fórmula.",
+ "erros": [
+  "Tratar a saída como certeza, em vez de uma faixa de probabilidades.",
+  "Confundir o grafo do modelo com a ordem em que o programa executa."
+ ],
+ "desafio": {
+  "pergunta": "A equipe percebe que o dia da semana também afeta qual transportadora faz a entrega. O que precisa mudar no modelo?",
+  "resposta": "Acrescentar a seta do dia para a transportadora e declarar a chance de cada transportadora em cada dia. O resto do código fica igual, e o motor refaz as contas."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "acc5feeeb3",
+  "fontes": [
+   "https://pyro.ai/examples/intro_long.html"
+  ]
+ }
+}

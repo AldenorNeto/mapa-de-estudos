@@ -1,0 +1,28 @@
+{
+ "id": "m-pearson",
+ "nome": "Correlação de Pearson",
+ "pai": "m-estat",
+ "ordem": 13,
+ "lugar": "É uma medida estatística de quanto duas variáveis andam juntas em linha reta.",
+ "patente": 5,
+ "motivo": "Um coeficiente alto ou baixo engana com valor extremo ou relação curva, e a IA o apresenta como prova.",
+ "frase": "O coeficiente de Pearson é um número de -1 a 1 que mede o quanto duas variáveis andam juntas numa reta.",
+ "explicacao": [
+  "Ele compara cada valor com a média. Quando as duas variáveis sobem e descem juntas, os desvios têm o mesmo sinal, e o número fica perto de 1. Se uma sobe quando a outra desce, o sinal é negativo.",
+  "Mede só relação em linha reta. Uma relação curva, como uma parábola, pode dar perto de zero mesmo sendo forte. E um único valor extremo pode mudar o sinal."
+ ],
+ "exemplo": "Cinco alunos, com horas de estudo de 1 a 5 e notas 2, 4, 5, 4 e 5. A conta dá cerca de 0,77: relação forte, mas não perfeita. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que zero quer dizer que não há relação. Pode haver uma relação curva.",
+  "Tirar conclusão de causa só porque o número é alto."
+ ],
+ "desafio": {
+  "pergunta": "Se o aluno que estudou 5 horas tirasse 0, a correlação continua positiva?",
+  "resposta": "Não. O coeficiente cai para cerca de -0,32. Um único valor fora do padrão basta para virar o sinal."
+ }
+}

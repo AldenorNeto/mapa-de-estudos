@@ -1,0 +1,29 @@
+{
+ "id": "n-credito",
+ "nome": "Atribuição de crédito",
+ "pai": "n-recomp",
+ "ordem": 3,
+ "lugar": "É o problema da recompensa: saber qual ação causou o resultado.",
+ "patente": 3,
+ "motivo": "Recompensa que chega tarde ensina a ação errada, e isso explica a existência do crítico.",
+ "frase": "Atribuição de crédito é descobrir qual ação, entre muitas, merece o mérito ou a culpa por uma recompensa que chegou depois.",
+ "explicacao": [
+  "Num processo longo, a recompensa costuma chegar só no fim. Quando o resultado é ruim, não fica claro se a culpa foi do último passo ou de um anterior.",
+  "A distância entre a ação e o resultado torna o problema mais difícil. O fator de desconto reduz o peso do futuro, mas não diz quem merece o crédito.",
+  "Métodos que estimam valor, como os que usam um crítico, repassam o resultado de volta, passo a passo, para cada ação receber uma parte. É um jeito comum de atacar o problema."
+ ],
+ "exemplo": "Um robô de cozinha liga o fogo às 10h e só recebe o aviso de comida queimada às 10h30. Ele precisa descobrir se errou ao ligar o fogo ou ao esquecer a água.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a recompensa diz qual ação foi boa. Ela diz só o resultado de um conjunto de ações.",
+  "Achar que o fator de desconto resolve o crédito. Ele apenas define quanto o futuro pesa."
+ ],
+ "desafio": {
+  "pergunta": "Se o fator de desconto for zero, o robô ainda aprende que ligar o fogo levou à comida queimada?",
+  "resposta": "Não. Com zero, só a recompensa imediata conta, e o aviso de 10h30 não chega ao passo de ligar o fogo."
+ }
+}

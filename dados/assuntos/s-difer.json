@@ -1,0 +1,36 @@
+{
+ "id": "s-difer",
+ "nome": "Privacidade diferencial",
+ "pai": "s-priv",
+ "ordem": 6,
+ "lugar": "É uma técnica de privacidade que protege a pessoa dentro de um número publicado.",
+ "patente": 4,
+ "motivo": "Retirar o nome não impede descobrir alguém num agregado, e o ruído calibrado é a garantia que se pode cobrar.",
+ "frase": "Privacidade diferencial publica números de um grupo com um ruído calculado, para que seja difícil saber se uma pessoa específica está neles.",
+ "explicacao": [
+  "Retirar o nome não basta. Num agregado com poucos casos, a diferença entre dois resultados pode revelar quem entrou. A técnica soma ruído aleatório ao resultado, calibrado para que a presença ou a ausência de uma pessoa mude pouco a saída.",
+  "A garantia é matemática e tem um parâmetro, o épsilon. Quanto menor o épsilon, mais ruído e mais privacidade, e menos precisão. Escolher esse valor é uma decisão de negócio, e precisa ser registrada."
+ ],
+ "exemplo": "Um serviço de saúde publica quantas pessoas de um bairro tiveram certa doença. O real é 45 e, com ruído, sai 47. Mesmo quem conhece outros 44 casos não consegue concluir por esse número se o vizinho também é um.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que dado agregado é sempre anônimo. Um total pequeno ou um recorte com poucos casos pode identificar alguém.",
+  "Achar que o ruído é erro a corrigir. Ele dá a garantia, e tirá-lo para ficar mais exato desfaz a proteção."
+ ],
+ "desafio": {
+  "pergunta": "A equipe quer publicar a média de idade de um grupo de 3 pessoas com privacidade diferencial. Qual é o problema?",
+  "resposta": "Uma pessoa pesa demais numa média de três. O ruído que a esconde é tão grande que o número perde o sentido, e reduzir o ruído enfraquece a proteção. É melhor juntar mais gente ou não publicar o recorte."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "dacf52d06f",
+  "fontes": [
+   "https://csrc.nist.gov/pubs/sp/800/226/final"
+  ]
+ }
+}

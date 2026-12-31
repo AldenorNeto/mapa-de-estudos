@@ -10,9 +10,10 @@
  "frase": "Plano de execução é o roteiro que o banco monta para uma consulta: que tabelas lê, por qual caminho e como as junta.",
  "exemplo": "Um relatório de vendas leva 40 segundos. O plano esperava 10 pedidos de uma loja e encontrou 400 mil.",
  "explicacao": [
-  "O comando EXPLAIN mostra o plano com custos e linhas estimados. EXPLAIN ANALYZE também executa e mostra o real. Leia de dentro para fora e compare, em cada passo, linhas estimadas e reais.",
-  "Diferença grande explica escolhas ruins. Esperando poucas linhas, o banco usa o nested loop, que repete uma busca para cada linha. Com 400 mil repetições, um hash join, que monta uma tabela em memória, costuma ser melhor. Estatísticas velhas são uma causa; o comando ANALYZE as atualiza.",
-  "O valor de loops importa: tempo e linhas aparecem por repetição, então multiplique. Varredura sequencial nem sempre é erro, pois pode ser o mais barato quando se lê quase tudo."
+  "O comando EXPLAIN mostra o plano com custos e linhas estimados. EXPLAIN ANALYZE executa e mostra o real. Leia de dentro para fora e compare, em cada passo, linhas estimadas e reais.",
+  "Diferença grande explica escolhas ruins. Esperando poucas linhas, o banco usa o nested loop, que repete uma busca para cada linha. Com 400 mil repetições, um hash join, que monta uma tabela em memória, costuma ser melhor. Se as estatísticas estão velhas, ANALYZE as atualiza.",
+  "O otimizador escolhe pelo custo estimado, a partir das estatísticas. Há também o merge join, para listas já ordenadas. Lookup join é o nome que alguns bancos dão à busca por índice.",
+  "Varredura sequencial nem sempre é erro, pois pode ser o mais barato quando se lê quase tudo."
  ],
  "figuras": [
   {
@@ -43,5 +44,13 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ad3072092d",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/using-explain.html"
+  ]
  }
 }

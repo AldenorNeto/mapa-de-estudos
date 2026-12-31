@@ -57,7 +57,7 @@
      [
       "a chance de cada ação",
       "ajusta a política direto",
-      "exemplo: PPO"
+      "exemplo: REINFORCE"
      ]
     ],
     [
@@ -79,7 +79,8 @@
   "n-hrl": "quebra uma tarefa longa em metas, com um nível que escolhe e outro que executa",
   "n-multi": "o caso de vários robôs aprendendo juntos, em que cada um muda o ambiente dos outros",
   "n-escala": "a engenharia para gerar experiência e treinar em muitas máquinas ao mesmo tempo",
-  "n-mundo": "prevê o efeito das ações, para o agente testar caminhos antes de agir de verdade"
+  "n-mundo": "prevê o efeito das ações, para o agente testar caminhos antes de agir de verdade",
+  "n-alphazero": "um exemplo de agente que aprende só com as regras, combinando busca e rede em jogos de tabuleiro"
  },
  "erros": [
   "Achar que a recompensa descreve o que você quer. O agente maximiza o que foi escrito, mesmo que o resultado seja estranho.",

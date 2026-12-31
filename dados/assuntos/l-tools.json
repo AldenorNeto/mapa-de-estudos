@@ -13,7 +13,7 @@
   "O modelo só escreve texto. Para agir, ele devolve um pedido com o nome da ferramenta e os argumentos. Quem executa é o harness, e o resultado volta ao modelo como observação.",
   "Por isso a descrição e o schema são o manual que o modelo lê. Nome vago e campo livre deixam ele adivinhar. Tipos, opções fechadas e exemplos de uso reduzem o espaço para erro.",
   "Schema certo não prova valor certo: uma data bem formada pode ser a errada. Ação que muda ou apaga algo pede validação no código, permissão limitada e confirmação. O erro devolvido deve dizer o que corrigir.",
-  "Para não escrever a mesma ligação em cada agente, um protocolo como o MCP publica ferramentas de forma padronizada."
+  "Dois mecanismos se confundem aqui. No function calling comum, o modelo pede a ferramenta com argumentos que podem sair fora do schema. Nas saídas estruturadas, ou no modo estrito de alguns serviços, a geração é restrita ao schema. O formato sai válido, mas o valor ainda pode estar errado. Para não escrever a mesma ligação em cada agente, um protocolo como o MCP publica ferramentas de forma padronizada. Ele resolve o encaixe, não a segurança: limitar o que a ferramenta faz continua sendo tarefa do código."
  ],
  "exemplo": {
   "cena": "O cliente escreve: passe o banho do Bidu para sexta às 10h. O agente tem acesso à agenda por ferramentas.",
@@ -116,7 +116,8 @@
  "erros": [
   "Achar que o modelo executa a função; ele só pede.",
   "Expor uma ferramenta genérica que faz tudo, difícil de limitar e de confirmar.",
-  "Devolver apenas falhou, sem dizer o motivo que o agente poderia corrigir."
+  "Devolver apenas falhou, sem dizer o motivo que o agente poderia corrigir.",
+  "Achar que o MCP torna a ferramenta segura: ele padroniza a conexão, e o limite continua sendo do código."
  ],
  "comecar": "Escolha uma ação só, de leitura. Dê nome de verbo e objeto, escreva quando usar, feche os campos e teste com pedidos ambíguos.",
  "desafio": {
@@ -130,5 +131,13 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "197d7f0e65",
+  "fontes": [
+   "https://developers.openai.com/api/docs/guides/function-calling"
+  ]
  }
 }

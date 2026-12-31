@@ -1,0 +1,37 @@
+{
+ "id": "l-budget",
+ "nome": "Orçamento de raciocínio",
+ "pai": "l-custo",
+ "ordem": 3,
+ "lugar": "É o controle de quanto o modelo pensa, dentro do custo de raciocinar.",
+ "patente": 5,
+ "motivo": "Pensar mais custa tempo e dinheiro e às vezes piora, e o teto depende da tarefa.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Orçamento de raciocínio é o limite de tokens que o modelo pode gastar pensando antes de responder.",
+ "explicacao": [
+  "Raciocinar em etapas gasta tokens, que são cobrados, e deixa a resposta mais lenta. O orçamento define quanto o modelo pode gastar antes de responder.",
+  "Mais orçamento nem sempre melhora. No começo, a resposta costuma ganhar muito. Depois o ganho cai, enquanto a conta e a espera continuam subindo. Em tarefas simples, o excesso só atrasa.",
+  "Por isso o orçamento deve ser escolhido com medida. Teste a mesma tarefa com dois ou três níveis, conte o custo e o tempo, e fique com o menor que entrega a qualidade de que você precisa."
+ ],
+ "exemplo": "Um time configura um agente de triagem de chamados. Com orçamento baixo, ele acerta 80 de cada 100 chamados em 2 segundos. Com orçamento alto, acerta 83 em 20 segundos, e cada chamado custa cinco vezes mais. Para triagem, os 3 pontos a mais não compensam a espera. Números inventados.",
+ "erros": [
+  "Dar o orçamento máximo a toda pergunta.",
+  "Medir só a qualidade e esquecer o custo e a espera."
+ ],
+ "desafio": {
+  "pergunta": "E se o mesmo agente passasse a analisar contratos, em que um erro custa caro? O orçamento alto passa a valer a pena?",
+  "resposta": "Pode valer. Com erro caro, 3 pontos a mais podem compensar a espera e o custo. Meça quanto custa o erro e decida com a conta na mão."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "458e8bf4a7",
+  "fontes": [
+   "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"
+  ]
+ }
+}

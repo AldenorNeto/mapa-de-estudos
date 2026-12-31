@@ -1,0 +1,29 @@
+{
+ "id": "m-markov",
+ "nome": "Cadeias de Markov",
+ "pai": "m-prob",
+ "ordem": 4,
+ "lugar": "É um modelo de probabilidade em que o próximo estado depende só do atual.",
+ "patente": 3,
+ "motivo": "É a base para julgar modelos de decisão e simulações que supõem não haver memória.",
+ "frase": "Cadeia de Markov é um sistema que passa de um estado a outro, em que a chance do próximo depende só do estado atual.",
+ "explicacao": [
+  "Para prever o próximo passo, basta olhar o estado atual. O histórico não entra na conta. Essa é a propriedade de não ter memória.",
+  "As chances ficam numa tabela de transições, e cada linha soma 1. Repetindo a conta passo a passo, a distribuição muda aos poucos.",
+  "Em cadeias bem comportadas, a distribuição para de mudar. Esse ponto estável mostra a fração do tempo que o sistema passa em cada estado."
+ ],
+ "exemplo": "Um robô tem três estados: parado, limpando e carregando. Se está limpando, segue limpando com 70%, para com 20% e carrega com 10%. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o histórico entra na conta. Se o estado atual não basta, a cadeia simples está errada.",
+  "Esquecer que cada linha da tabela tem de somar 1."
+ ],
+ "desafio": {
+  "pergunta": "No exemplo, o robô está parado e a chance de ir a limpando é 50%. Essa chance muda se ele tiver parado ontem?",
+  "resposta": "Não, porque só o estado atual conta. Se o histórico muda a chance, a cadeia precisa de mais estados, como guardar também o estado anterior."
+ }
+}

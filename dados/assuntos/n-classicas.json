@@ -1,0 +1,29 @@
+{
+ "id": "n-classicas",
+ "nome": "Redes clássicas (Hopfield, cápsulas, RBF, ELM)",
+ "pai": "n-arq",
+ "ordem": 14,
+ "lugar": "São arquiteturas de rede antigas ou pouco usadas hoje.",
+ "patente": 1,
+ "motivo": "Hopfield, cápsulas, RBF e ELM aparecem em textos antigos: basta saber a ideia de cada uma e por que perdeu espaço.",
+ "frase": "Redes clássicas são arquiteturas antigas ou de nicho, como Hopfield, cápsulas, RBF e ELM, que hoje perderam espaço.",
+ "explicacao": [
+  "A rede Hopfield guarda padrões e recupera o completo a partir de um pedaço. Hoje é lembrada mais pela ideia do que pelo uso.",
+  "As cápsulas agrupam neurônios que representam a posição e a forma de uma parte, para não perder a relação entre as partes.",
+  "A RBF mede a distância até alguns centros. A ELM sorteia a parte escondida e treina só a saída. Ambas treinam rápido, mas perderam espaço para redes treinadas por inteiro em dados grandes."
+ ],
+ "exemplo": "Uma loja quer reconhecer um logo mesmo com metade dele apagado. Uma Hopfield guardaria o logo inteiro e completaria o pedaço. Hoje a mesma tarefa costuma ir para uma rede convolucional, que aprende os traços sozinha com muitos exemplos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que uma arquitetura antiga é errada ou inútil.",
+  "Usar Hopfield para classificar milhões de imagens, em vez de só recuperar padrões guardados."
+ ],
+ "desafio": {
+  "pergunta": "A loja agora quer separar fotos do logo dela das de outros, com poucas fotos, e sem ajustar a parte escondida da rede. Qual clássica encaixa?",
+  "resposta": "A ELM. Ela sorteia a parte escondida e treina só a saída, o que é rápido. Falta medir se acerta o bastante em fotos que não viu."
+ }
+}

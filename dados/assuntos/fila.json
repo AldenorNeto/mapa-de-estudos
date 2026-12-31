@@ -81,7 +81,7 @@
     [
      "worker",
      "fila",
-     "Manda o ACK com o PDF pronto, e o pedido sai da fila."
+     "Grava o PDF e manda o ACK, e o pedido sai da fila."
     ],
     [
      "fila",
@@ -92,7 +92,8 @@
   }
  ],
  "partes": {
-  "dlq": "o lugar para onde vai o boletim que sempre falha, até alguém corrigir a causa"
+  "dlq": "o lugar para onde vai o boletim que sempre falha, até alguém corrigir a causa",
+  "m-ttl": "Mostra o prazo de validade da mensagem na fila, que decide o que ainda vale processar quando ela demora demais."
  },
  "erros": [
   "Confirmar a mensagem assim que chega: uma queda no meio perde o trabalho.",
@@ -108,6 +109,14 @@
   "tipo": "anotacao",
   "issues": [
    53
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "f395b226b1",
+  "fontes": [
+   "https://www.rabbitmq.com/docs/queues"
   ]
  }
 }

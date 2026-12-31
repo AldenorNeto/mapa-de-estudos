@@ -3,16 +3,17 @@
  "nome": "Self-refine",
  "pai": "l-refl",
  "ordem": 1,
- "lugar": "Fica sob reflexão porque é a forma iterativa dela.",
+ "lugar": "Fica dentro de Reflexão porque é o caso em que o modelo critica a própria resposta e a refaz em voltas.",
  "patente": 3,
  "motivo": "É uma versão repetida da reflexão, com ganho incerto.",
  "frase": "Self-refine é o modelo gerar uma resposta, criticá-la, corrigi-la e repetir esse ciclo até parar de melhorar ou bater um limite.",
  "explicacao": [
   "São três papéis em voltas: rascunho, crítica e refino. Cada volta parte do que a anterior corrigiu, e o mesmo modelo pode fazer os três.",
-  "Criticar a si mesmo tem pontos cegos. Por isso o ciclo fica mais confiável com um juiz de fora: um validador de formato, a execução do código ou um modelo especializado em matemática ou fatos.",
-  "É preciso cortar o laço: num máximo de voltas, quando o ganho cai, quando trechos começam a se repetir ou quando o tempo acaba."
+  "Criticar a si mesmo tem pontos cegos. Por isso, ao fim das voltas, um juiz de fora, como um teste, dá mais confiança.",
+  "É preciso cortar o laço: num máximo de voltas, quando o ganho cai, quando trechos começam a se repetir ou quando o tempo acaba.",
+  "No self-refine puro a crítica sai do próprio modelo. O Reflexion é um parente próximo: usa um sinal de sucesso ou falha, anota a lição e a lê na tentativa seguinte."
  ],
- "exemplo": "O modelo escreve a função que soma um carrinho. O teste do carrinho vazio falha, pois esperava 0. A mensagem de erro volta, ele corrige, o teste passa e o laço para.",
+ "exemplo": "O modelo escreve a função que soma um carrinho. Ele relê e critica: com o carrinho vazio, ela quebra. Corrige para devolver 0. Na volta seguinte não acha mais problema e para. Só então o teste é rodado.",
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -26,7 +27,15 @@
   "Aceitar o aprovado do próprio modelo quando havia um teste que podia ser rodado."
  ],
  "desafio": {
-  "pergunta": "Na função do carrinho, o teste falha com a mesma mensagem por duas voltas seguidas, e o limite é cinco. Continua?",
-  "resposta": "Pare. A repetição mostra que o ganho acabou. Entregue o caso a uma pessoa com o código e o erro, que confere também se o teste espera o valor certo."
+  "pergunta": "Na função do carrinho, a crítica repete a mesma observação por duas voltas seguidas, e o limite é cinco. Continua?",
+  "resposta": "Pare. A repetição mostra que o ganho acabou. Rode o teste, que julga de fora. Se ele falhar, devolva o erro ao modelo ou leve o caso a uma pessoa."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "c505a08651",
+  "fontes": [
+   "https://arxiv.org/abs/2303.17651"
+  ]
  }
 }

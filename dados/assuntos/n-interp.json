@@ -9,8 +9,9 @@
  "frase": "Explicabilidade é o conjunto de técnicas para mostrar o que pesou nas previsões de um modelo, no geral ou num caso específico.",
  "exemplo": "Num aplicativo pago, o número de chamados é o que mais pesa na previsão de cancelamento. Alguém propõe esconder o botão de ajuda. Números inventados.",
  "explicacao": [
-  "Uma técnica comum embaralha uma coluna em dados separados e mede quanto o acerto cai. Queda grande diz que o modelo depende dela. Não diz que ela causa o resultado, e duas colunas parecidas podem ambas parecer pouco importantes, porque uma cobre a outra.",
-  "A explicação de um caso é outra pergunta: por que este cliente recebeu esta nota. Um método comum, o SHAP, reparte entre as colunas a diferença entre essa nota e a média. No Brasil, a LGPD permite pedir revisão de decisão só automatizada que afete a pessoa, e informações sobre os critérios."
+  "Uma técnica comum embaralha uma coluna e mede quanto o acerto cai. Queda grande diz que o modelo depende dela, não que ela causa o resultado.",
+  "A explicação de um caso é outra pergunta: por que este cliente recebeu esta nota. Um método comum, o SHAP, reparte entre as colunas a diferença entre essa nota e a média. No Brasil, a LGPD permite pedir revisão de decisão só automatizada que afete a pessoa, e informações sobre os critérios.",
+  "Em LLM, a explicação é o próprio texto do raciocínio, e ele pode não ser o motivo real. Pode ser reconstrução pós-hoc: um caminho plausível escrito depois da decisão. Teste trocando um passo do raciocínio: se a resposta não muda, é sinal de que aquele passo não pesou."
  ],
  "figuras": [
   {
@@ -45,11 +46,19 @@
  ],
  "desafio": {
   "pergunta": "No aplicativo, esconder o botão de ajuda zera os chamados. O cancelamento deve cair?",
-  "resposta": "Não há por que esperar isso. O chamado é sinal de um problema, e o problema continua. O modelo perde o sinal. Para saber a causa, investigue os chamados e teste uma correção num grupo sorteado."
+  "resposta": "Não. O chamado é sinal de um problema, e o problema continua. O modelo perde o sinal. Para saber a causa, teste uma correção num grupo sorteado."
  },
  "padrao": true,
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "70951e7ce3",
+  "fontes": [
+   "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  ]
  }
 }

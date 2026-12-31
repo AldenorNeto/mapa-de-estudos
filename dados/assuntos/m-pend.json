@@ -1,0 +1,37 @@
+{
+ "id": "m-pend",
+ "nome": "Mensagem pendente e reivindicação",
+ "pai": "entrega",
+ "ordem": 5,
+ "lugar": "É o mecanismo que recupera a mensagem entregue a um consumidor que caiu.",
+ "patente": 5,
+ "motivo": "Sem reivindicar o pendente, o trabalho fica preso para sempre e ninguém percebe.",
+ "frase": "Mensagem pendente é a que foi entregue e ainda não confirmada, e reivindicar é outro consumidor assumir essa mensagem depois de um prazo.",
+ "explicacao": [
+  "Quando um consumidor pega uma mensagem, ela não é apagada. Fica pendente, com um dono, para que outros não façam o mesmo trabalho.",
+  "Se o dono não confirma dentro do prazo, outro pode assumir. Em alguns sistemas a mensagem volta sozinha para a fila. Em outros, como o Redis Streams, um consumidor precisa pedir por ela.",
+  "O prazo tem que ser maior que o tempo normal de trabalho. Se for curto demais, dois consumidores pegam a mesma mensagem e o trabalho roda duas vezes."
+ ],
+ "exemplo": "Um serviço pega a nota 532 com prazo de 60 segundos. Ele emite, mas trava antes de confirmar. Vencido o prazo, outro serviço assume a mensagem. Por isso a emissão precisa checar se a nota já existe.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que pegar a mensagem já a remove. Sem confirmação, ela continua pendente.",
+  "Achar que prazo longo é sempre seguro. Ele evita repetição, mas o trabalho preso fica parado todo esse tempo."
+ ],
+ "desafio": {
+  "pergunta": "O prazo da nota é de 60 segundos e a emissão leva 40 em média, mas às vezes passa de 90. O que ajustar?",
+  "resposta": "Renovar o prazo enquanto o trabalho roda, em vez de aumentar o fixo, e checar se a nota já existe antes de emitir de novo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "a29da35f1c",
+  "fontes": [
+   "https://redis.io/docs/latest/commands/xautoclaim/"
+  ]
+ }
+}

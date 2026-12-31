@@ -1,0 +1,37 @@
+{
+ "id": "n-alphazero",
+ "nome": "AlphaZero",
+ "pai": "n-rl",
+ "ordem": 9,
+ "lugar": "É um método de aprendizado por reforço que junta busca em árvore e rede.",
+ "patente": 2,
+ "motivo": "Basta reconhecer como o exemplo de busca guiada por um modelo que aprende jogando contra si.",
+ "frase": "AlphaZero é um programa que aprende jogos como xadrez e go jogando contra si mesmo, a partir só das regras.",
+ "explicacao": [
+  "O programa conhece só as regras. Em cada jogada, uma busca testa os lances possíveis, guiada por uma rede que sugere os mais promissores e avalia a posição.",
+  "As partidas que ele joga contra si viram o material de treino. A rede aprende a sugerir os lances que a busca mais explorou e a prever o resultado final a partir de cada posição.",
+  "Na linguagem do ciclo agente-ambiente, o tabuleiro é o ambiente e a recompensa só aparece no fim: vitória, empate ou derrota."
+ ],
+ "exemplo": "Um programa começa jogando lances quase aleatórios. Depois de muitas partidas contra cópias de si mesmo, passa a preferir jogadas que ninguém tinha programado à mão.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o programa copia partidas de mestres. Ele aprende só jogando contra si mesmo.",
+  "Achar que a rede joga sozinha. Ela orienta a busca, que testa os lances antes de escolher um."
+ ],
+ "desafio": {
+  "pergunta": "O programa perdeu uma partida depois de uma boa jogada no meio. Essa jogada passa a ser vista como ruim só por causa disso?",
+  "resposta": "Não necessariamente. A rede aprende o lance pelo quanto a busca o explorou. O resultado final ajusta a nota das posições, e uma partida só pesa pouco entre muitas."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "d8c579799f",
+  "fontes": [
+   "https://arxiv.org/pdf/1712.01815"
+  ]
+ }
+}

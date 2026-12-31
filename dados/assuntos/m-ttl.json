@@ -1,0 +1,37 @@
+{
+ "id": "m-ttl",
+ "nome": "Expiração de mensagem (TTL)",
+ "pai": "fila",
+ "ordem": 2,
+ "lugar": "É uma propriedade da fila: a mensagem que espera demais é descartada ou desviada.",
+ "patente": 5,
+ "motivo": "Agir sobre um pedido vencido causa o dano que a fila deveria evitar, e o prazo depende do negócio.",
+ "frase": "Expiração de mensagem é o prazo de validade dado à mensagem: passado o tempo, ela deixa de ser processada e é descartada ou desviada.",
+ "explicacao": [
+  "Uma mensagem pode perder o sentido com o tempo. Um código de confirmação de cinco minutos não serve depois de meia hora, e processá-lo mesmo assim pode causar dano.",
+  "O TTL, sigla de time to live, é esse prazo. Muitos brokers descartam ou desviam a mensagem vencida, às vezes só quando ela chega à frente da fila. Sem isso, o consumidor compara a idade antes de agir.",
+  "O prazo é uma regra de negócio, não um detalhe técnico. Ele precisa ser escolhido por quem sabe por quanto tempo a ação continua valendo."
+ ],
+ "exemplo": "Um código de troca de senha vale 5 minutos e chega por mensagem. Um consumidor fica parado 40 minutos por falta de memória. Ao voltar, vê a idade de 40 minutos, descarta o código e registra o caso, em vez de liberar a troca.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a mensagem vencida sai da fila na hora. Alguns brokers só a removem na frente.",
+  "Achar que os relógios de quem envia e de quem recebe batem."
+ ],
+ "desafio": {
+  "pergunta": "Atrás do código vencido, na mesma fila, está o pedido de gravar a nova senha que dependia dele. Descartar só o código resolve?",
+  "resposta": "Não. A gravação também perdeu o sentido e precisa ser recusada. O usuário pede um código novo."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "2e9f50e6be",
+  "fontes": [
+   "https://www.rabbitmq.com/docs/ttl"
+  ]
+ }
+}

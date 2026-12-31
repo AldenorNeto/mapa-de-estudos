@@ -1,0 +1,36 @@
+{
+ "id": "a-reserv",
+ "nome": "Amostragem de reservatório",
+ "pai": "a-prob",
+ "ordem": 4,
+ "lugar": "É uma estrutura probabilística que mantém uma amostra de um fluxo.",
+ "patente": 2,
+ "motivo": "Permite sortear sem saber o total, enquanto pegar só as primeiras linhas distorce a amostra.",
+ "frase": "Amostragem de reservatório escolhe k itens ao acaso de um fluxo de tamanho desconhecido, numa só passada, guardando apenas k itens na memória.",
+ "explicacao": [
+  "Quando o total só se sabe no fim, ou nunca, não dá para sortear de uma lista pronta. O método lê cada item uma vez, à medida que chega.",
+  "Os primeiros k itens entram direto no reservatório. Depois, o item de número i entra com chance k sobre i, e, se entrar, troca um item antigo escolhido ao acaso. No fim, todos os itens têm a mesma chance de sobrar."
+ ],
+ "exemplo": "Um fluxo de dez itens, de A a J, e uma amostra de três. A, B e C entram direto. O item D entra com chance três sobre quatro e troca B. No fim, cada letra tem três em dez de chance de estar na amostra.",
+ "erros": [
+  "Achar que a amostra fica só com os primeiros itens. Os últimos também têm a mesma chance.",
+  "Achar que a memória cresce com o fluxo. O reservatório tem sempre k itens."
+ ],
+ "desafio": {
+  "pergunta": "O fluxo para logo depois do item D. A amostra de três ainda é justa entre A e D?",
+  "resposta": "Sim. D está com chance três sobre quatro. A só sai se D entrar e sortear A, três quartos vezes um terço, um quarto. Sobram três sobre quatro também."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "84b8d8c35d",
+  "fontes": [
+   "https://en.wikipedia.org/wiki/Reservoir_sampling"
+  ]
+ }
+}

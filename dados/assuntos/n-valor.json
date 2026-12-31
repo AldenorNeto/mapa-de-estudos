@@ -83,7 +83,8 @@
  ],
  "partes": {
   "n-ql": "o jeito de aprender as notas de cada ação passo a passo, sem precisar de um modelo do trânsito",
-  "n-fval": "a estimativa de quanto se espera ganhar a partir de um estado, que diz se a situação é boa antes do fim"
+  "n-fval": "a estimativa de quanto se espera ganhar a partir de um estado, que diz se a situação é boa antes do fim",
+  "n-replay": "guarda os passos já vividos e sorteia lotes deles, para a nota não oscilar a cada passo"
  },
  "erros": [
   "Escolher sempre a maior nota desde o começo. Sem explorar, a ação mal avaliada por azar nunca é testada de novo.",

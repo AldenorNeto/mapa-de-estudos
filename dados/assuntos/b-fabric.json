@@ -1,0 +1,37 @@
+{
+ "id": "b-fabric",
+ "nome": "Data fabric",
+ "pai": "analise",
+ "ordem": 8,
+ "lugar": "É uma forma de organizar o acesso analítico a dados espalhados.",
+ "patente": 2,
+ "motivo": "Saber o que o nome promete evita comprar uma camada que não resolve quem é dono do dado.",
+ "frase": "Data fabric é uma camada que liga dados espalhados em vários lugares, com catálogo e metadados, para achá-los e usá-los sem copiar tudo para um só repositório.",
+ "explicacao": [
+  "A empresa costuma ter dados em banco, arquivos, planilhas e na nuvem. Cada time copia o que precisa, e ninguém sabe qual cópia é a certa.",
+  "O data fabric é um modo de desenhar a arquitetura, não mais um depósito. Ele mantém um catálogo do que existe, onde está e quem pode usar. Com esses metadados, integra as fontes e só move dados quando precisa.",
+  "Ele reduz cópias, mas não elimina as regras. Quem define o que é cliente ativo continua sendo uma decisão humana."
+ ],
+ "exemplo": "Um analista pergunta quanto cada região comprou no trimestre. O pedido ficou em um banco, as devoluções em uma planilha e os cadastros em outro sistema. Em vez de copiar tudo para um novo lugar, a camada consulta o catálogo, encontra as três fontes e junta o resultado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que data fabric é um data lake com outro nome. Ele liga as fontes.",
+  "Achar que o catálogo resolve sozinho a qualidade. Ele mostra onde o dado está."
+ ],
+ "desafio": {
+  "pergunta": "No relatório por região, o cadastro e a planilha de devoluções dividem as regiões de jeitos diferentes. O data fabric resolve?",
+  "resposta": "Não sozinho. O catálogo ajuda a enxergar as duas definições, mas alguém precisa decidir qual vale para o negócio."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "d98284040d",
+  "fontes": [
+   "https://www.ibm.com/think/topics/data-fabric"
+  ]
+ }
+}

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É o intermediário mais próximo do usuário.",
  "patente": 3,
- "motivo": "Quase tudo se configura no provedor; basta saber o que dá para resolver antes do servidor.",
+ "motivo": "Cache, filtro e limite na borda se configuram no provedor; basta saber o que ela resolve antes de o pedido chegar à origem.",
  "frase": "Borda é a camada de servidores perto do usuário que recebe o tráfego primeiro, entrega cópias guardadas e barra pedidos abusivos.",
  "explicacao": [
   "A borda fica numa rede espalhada pelo mundo, então o pedido anda menos antes da primeira resposta. O que ela resolve sozinha não chega ao seu servidor.",
@@ -91,7 +91,8 @@
  ],
  "partes": {
   "w-cdn": "guarda perto do leitor as cópias das matérias e das imagens, e tira o pico de cima da origem",
-  "w-waf": "lê o conteúdo de cada pedido e recusa os que têm padrão de ataque"
+  "w-waf": "lê o conteúdo de cada pedido e recusa os que têm padrão de ataque",
+  "w-wasm": "a forma de rodar código próprio na borda, perto do usuário, sem esperar a origem"
  },
  "erros": [
   "Deixar a origem aceitar pedidos direto da internet. Quem descobre o endereço pula a borda.",

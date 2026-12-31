@@ -1,0 +1,65 @@
+{
+ "id": "g-gitflow",
+ "nome": "Git Flow e ramos de release",
+ "pai": "g-git",
+ "ordem": 5,
+ "lugar": "É um modo de organizar os ramos no controle de versão.",
+ "patente": 3,
+ "motivo": "Escolher entre ramos longos e tronco único decide quanto conflito e atraso o time vai carregar.",
+ "frase": "Git Flow é um modelo de ramos em que cada mudança nasce num ramo próprio e cada versão sai de um ramo de release.",
+ "explicacao": [
+  "Se tudo vai direto para o que está no ar, uma mudança meio pronta trava a publicação.",
+  "A main guarda o que está no ar. Um erro urgente nela é corrigido num ramo de hotfix, que sai da própria main. O develop junta o trabalho da próxima versão. Cada funcionalidade nasce de develop e volta por merge. O release só recebe correção até sair. Ramos longos conflitam mais e tarde, por isso times que publicam todo dia costumam preferir tronco único com ramos curtos."
+ ],
+ "exemplo": "A loja tem a versão 2.3 no ar. A equipe trabalha na 2.4 em develop, e o cupom fica num ramo próprio por três semanas. Quando a 2.4 entra no release, só recebe correções até a publicação.",
+ "erros": [
+  "Achar que o modelo é obrigatório. Tronco único com ramos curtos também funciona.",
+  "Corrigir o release e esquecer o develop. O erro volta na próxima versão."
+ ],
+ "desafio": {
+  "pergunta": "Uma correção feita para a 2.3 precisa chegar também à 2.4, que ainda não saiu. Por onde ela passa?",
+  "resposta": "Num ramo de hotfix saído da main. Ele entra na main como 2.3.1 e no develop. Se o release da 2.4 já estiver aberto, entra nele, e chega ao develop quando o release fechar."
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Por onde passa uma mudança",
+   "passos": [
+    [
+     "passo",
+     "Ramo de funcionalidade",
+     "uma mudança por ramo"
+    ],
+    [
+     "dado",
+     "develop",
+     "junta o trabalho da próxima versão"
+    ],
+    [
+     "passo",
+     "Ramo de release",
+     "só correções até sair"
+    ],
+    [
+     "fim",
+     "main",
+     "o que está no ar"
+    ]
+   ],
+   "volta": "A correção feita no release também volta para o develop."
+  }
+ ],
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ecd35acb3d",
+  "fontes": [
+   "https://nvie.com/posts/a-successful-git-branching-model/"
+  ]
+ }
+}

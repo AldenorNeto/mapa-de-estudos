@@ -6,13 +6,13 @@
  "lugar": "Fica dentro de Aprendizado de máquina porque acontece com qualquer modelo depois do treino, quando os dados que chegam mudam com o tempo.",
  "patente": 6,
  "motivo": "É o motivo de um modelo bom no lançamento piorar meses depois, sem ninguém mexer nele.",
- "frase": "Quando o mundo muda e um modelo treinado no passado passa a errar, mesmo sem nenhuma linha de código ter mudado.",
+ "frase": "Drift é quando o mundo muda e um modelo treinado no passado passa a errar, mesmo sem nenhuma linha de código ter mudado.",
  "explicacao": [
-  "Drift é a mudança, com o tempo, de algo de que o modelo depende. No drift de dados, mudam as entradas. No drift de conceito, a mesma entrada agora pede outra resposta.",
-  "O de dados costuma aparecer antes, comparando a distribuição atual com a do treino. O de conceito exige a resposta correta, que chega depois.",
-  "Por isso se acompanham as entradas e, quando os rótulos chegam, o erro. Um alarme de drift nem sempre quer dizer que o modelo está errado."
+  "Há dois tipos. No de dados, mudam as entradas. No de conceito, a mesma entrada pede outra resposta.",
+  "O de dados dá para ver sem saber a resposta certa. O teste Kolmogorov-Smirnov mede a maior distância entre as curvas acumuladas de duas amostras, e o PSI soma a mudança por faixa de valor. Em fluxo contínuo, o ADWIN acusa mudança de média.",
+  "O de conceito exige a resposta correta, que chega depois. Então acompanhe as entradas e, depois, o erro."
  ],
- "exemplo": "Um classificador de chamados foi treinado com chamados de 2024, quando 5% falavam de login. Em 2026, com um app novo, 30% falam de login e o erro sobe de 8% para 19%. Números inventados para o exemplo.",
+ "exemplo": "Um classificador de chamados foi treinado com dados de 2024, quando 5% falavam de login. Em 2026, com um app novo, 30% falam, e o erro sobe de 8% para 19%. Números inventados.",
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -23,11 +23,11 @@
   "exemploDaIA": true
  },
  "erros": [
-  "Achar que drift é só mudança de dados. O drift de conceito acontece mesmo com entradas parecidas.",
+  "Achar que drift é só mudança de dados. O de conceito acontece mesmo com entradas parecidas.",
   "Trocar o modelo a cada alarme sem conferir se o erro subiu de fato."
  ],
  "desafio": {
   "pergunta": "Agora o login segue em 5% e os textos não mudam, mas a empresa passa a tratar senha bloqueada como chamado de segurança. O erro sobe. Juntar mais chamados de 2024 resolve?",
-  "resposta": "Não. É drift de conceito: o mesmo texto agora pede outra resposta, e os chamados antigos ensinam a antiga. Treino com chamados rotulados pela regra nova. Comparar só a distribuição das entradas não teria avisado."
+  "resposta": "Não. É drift de conceito: o mesmo texto agora pede outra resposta. Comparar as entradas não teria avisado. Só chamados rotulados pela regra nova servem."
  }
 }

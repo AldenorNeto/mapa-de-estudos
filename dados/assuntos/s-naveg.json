@@ -14,7 +14,7 @@
   "As três não se trocam. A mesma origem não ajuda se o script estranho foi injetado no painel, porque ele já é da casa. E nenhuma vale para quem chama a API fora do navegador: ali só a autenticação e a autorização no servidor."
  ],
  "exemplo": {
-  "cena": "O painel do condomínio está no ar e a tela, em app, busca boletos numa API em api, outra origem.",
+  "cena": "O painel do condomínio está no ar e a tela, em app, busca boletos numa API em api, outra origem do mesmo domínio.",
   "passos": [
    "A API libera por CORS, com credenciais, apenas a origem exata de app.",
    "O cookie de sessão sai com Secure, HttpOnly e SameSite=Lax.",
@@ -54,7 +54,8 @@
  "partes": {
   "s-cors": "diz quais outras origens podem ler a API, sem afrouxar para todas",
   "s-csp": "é o reforço para o caso de um script estranho entrar na própria página",
-  "s-cookie": "controla a sessão, que é o que um ataque pelo navegador quer usar"
+  "s-cookie": "controla a sessão, que é o que um ataque pelo navegador quer usar",
+  "s-sri": "confere que um arquivo de terceiros não mudou antes de a página rodá-lo"
  },
  "erros": [
   "Achar que o navegador protege a API contra qualquer cliente.",
@@ -69,5 +70,14 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "7c45e0eb12",
+  "fontes": [
+   "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy",
+   "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+  ]
  }
 }

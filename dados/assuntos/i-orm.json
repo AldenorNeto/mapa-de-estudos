@@ -8,7 +8,7 @@
  "motivo": "O código parece mexer só em objetos, e quem não lê o SQL gerado não vê o que pede ao banco.",
  "frase": "ORM é a biblioteca que liga linhas de tabelas a objetos do programa e escreve boa parte do SQL por você.",
  "explicacao": [
-  "No ORM, a tabela pedidos vira a classe Pedido, e salvar um objeto vira INSERT ou UPDATE. Isso poupa código repetido no cadastro e na busca por chave.",
+  "No ORM, a tabela pedidos vira a classe Pedido, e salvar um objeto vira INSERT ou UPDATE. Isso poupa código repetido. Muitos ORMs acompanham o que leram e gravam o que mudou. Se é só leitura, desligue esse rastreio; no Entity Framework, com AsNoTracking.",
   "O preço é o SQL ficar escondido. Uma linha inocente pode trazer colunas demais, fazer uma consulta por item ou filtrar na memória o que o banco filtraria.",
   "Soma, agrupamento e atualização em massa são trabalho do banco: peça pelo ORM, ou escreva SQL, com parâmetros em vez de texto colado.",
   "Para conferir, ligue o registro de consultas e leia o que uma tela dispara, com volume parecido ao real."
@@ -47,6 +47,14 @@
  ],
  "desafio": {
   "pergunta": "O total agora precisa sair separado por vendedor. A IA sugere carregar os vendedores e somar os pedidos de cada um no código. O que pedir?",
-  "resposta": "Uma consulta com SUM e GROUP BY por vendedor, filtrando o mês. O banco devolve uma linha por vendedor, sem trazer os pedidos nem repetir consultas."
+  "resposta": "Uma consulta com SUM e GROUP BY por vendedor, filtrando o mês. O banco devolve uma linha por vendedor."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "164ca75967",
+  "fontes": [
+   "https://learn.microsoft.com/en-us/ef/core/querying/tracking"
+  ]
  }
 }

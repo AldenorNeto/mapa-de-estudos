@@ -1,0 +1,28 @@
+{
+ "id": "arq-capex",
+ "nome": "Investimento e despesa (CAPEX e OPEX)",
+ "pai": "arq-custo",
+ "ordem": 3,
+ "lugar": "É a divisão do custo entre comprar equipamento e pagar pelo uso.",
+ "patente": 4,
+ "motivo": "Quem decide o orçamento trata os dois de forma diferente, e a proposta precisa falar essa língua.",
+ "frase": "CAPEX é o investimento pago de uma vez em bens que duram, e OPEX é a despesa paga todo período para manter o sistema funcionando.",
+ "explicacao": [
+  "Comprar servidores para o próprio datacenter é CAPEX: o dinheiro sai de uma vez, o bem entra no balanço e perde valor com os anos. Alugar a mesma capacidade de um provedor é OPEX: a conta chega todo mês, junto com as outras despesas.",
+  "A diferença não é só contábil. Com CAPEX, a capacidade fica pronta antes da demanda e sobra ociosa até ela chegar. Com OPEX, a capacidade acompanha o uso, e o custo sobe e desce com ele, mas a conta fica sempre presente."
+ ],
+ "exemplo": "Um time precisa de 40 servidores para a campanha de fim de ano. Comprar os 40 custa 200 mil de uma vez, e sobram ociosos em janeiro. Alugar os 40 custa 6 mil por mês, ou 18 mil por 3 meses.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Dizer que OPEX é sempre mais barato, sem contar o uso constante por anos.",
+  "Tratar a compra de equipamento como despesa do mês, o que esconde o investimento."
+ ],
+ "desafio": {
+  "pergunta": "Se os 40 servidores forem usados o ano todo, por quatro anos, ainda vale alugar?",
+  "resposta": "Provavelmente não. O aluguel soma 6 mil vezes 48 meses, ou 288 mil, contra 200 mil da compra. Falta somar energia, espaço e operação dos comprados antes de decidir."
+ }
+}

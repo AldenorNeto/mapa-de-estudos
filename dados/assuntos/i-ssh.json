@@ -1,0 +1,37 @@
+{
+ "id": "i-ssh",
+ "nome": "SSH",
+ "pai": "redes",
+ "ordem": 10,
+ "lugar": "É o protocolo de rede usado para acessar e administrar máquinas à distância.",
+ "patente": 5,
+ "motivo": "Chave mal guardada ou host aceito sem conferir abre o servidor de produção a outra pessoa.",
+ "frase": "SSH é o protocolo que abre um canal cifrado para administrar uma máquina à distância, com login por chave ou senha.",
+ "explicacao": [
+  "O SSH cifra a conexão e serve para abrir um terminal, copiar arquivos e encaminhar portas.",
+  "O cliente confere o servidor pela chave pública dele, guardada na primeira conexão. Nessa hora, a pessoa compara a impressão digital, um resumo curto da chave. O servidor confere o cliente por um par de chaves, pública no servidor e privada só com quem se conecta. Se a chave do servidor mudar, o cliente avisa, porque alguém pode estar no meio."
+ ],
+ "exemplo": "Um desenvolvedor entra no servidor de produção com a chave dele. Ao trocar de computador, copia a chave privada e deixa uma cópia sem senha numa pasta compartilhada. Quem acessa a pasta passa a entrar como ele.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aceitar a chave do servidor na primeira conexão sem conferir a impressão digital por outro canal.",
+  "Deixar a chave privada sem senha ou numa pasta compartilhada.",
+  "Achar que o SSH já limita o que a conta faz. Isso depende de permissões e configuração."
+ ],
+ "desafio": {
+  "pergunta": "Um colega avisa que a chave do servidor mudou e sugere apagar a linha do known_hosts para seguir. O que fazer?",
+  "resposta": "Não apagar antes de conferir. Pode ser uma reinstalação legítima ou alguém no meio. Confira a nova impressão digital com quem administra o servidor."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "7b7c59b073",
+  "fontes": [
+   "https://man.openbsd.org/ssh.1"
+  ]
+ }
+}

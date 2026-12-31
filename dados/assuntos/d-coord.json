@@ -1,0 +1,37 @@
+{
+ "id": "d-coord",
+ "nome": "Serviços de coordenação (etcd, ZooKeeper)",
+ "pai": "d-consenso",
+ "ordem": 5,
+ "lugar": "São o consenso distribuído oferecido como serviço pronto.",
+ "patente": 4,
+ "motivo": "Eleger líder ou travar na mão costuma falhar, e apontar o serviço certo evita reinventar consenso.",
+ "frase": "Serviço de coordenação é um pequeno banco de dados replicado, usado para guardar configuração, eleger líder e marcar travas.",
+ "explicacao": [
+  "Ele guarda poucos dados, como configuração e quem é o líder agora. Cada escrita passa por consenso entre as cópias: o etcd usa Raft, e o ZooKeeper usa um protocolo próprio.",
+  "Quem usa não implementa consenso. Cria uma chave presa a um prazo ou a uma sessão e acompanha quando ela some. Se o dono cai, outro assume.",
+  "Roda em três ou cinco máquinas, número ímpar, para a maioria sobreviver a uma falha. Com dois nós, uma falha já para tudo."
+ ],
+ "exemplo": "Três réplicas de um serviço de envio de cobranças. Só uma pode rodar a tarefa. Cada uma tenta criar a chave lider-cobranca com validade de 10 segundos. A que cria vira o líder e renova a chave a cada 5 segundos. Se ela cai, a chave expira e outra assume.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que serve para guardar muitos dados. Ele é feito para pouca informação, como configuração e travas, não para arquivos.",
+  "Achar que trava distribuída dispensa cuidado. Ela vence por tempo, e um processo lento pode agir depois."
+ ],
+ "desafio": {
+  "pergunta": "O líder das cobranças travou por 15 segundos num coletor de lixo, e a validade era de 10. O que pode dar errado?",
+  "resposta": "Outra réplica assume, e a antiga, ao acordar, cobra de novo. Quem recebe o trabalho precisa recusar um número de liderança menor que o último visto."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "9c4e9fd4d6",
+  "fontes": [
+   "https://etcd.io/docs/v3.5/learning/why/"
+  ]
+ }
+}

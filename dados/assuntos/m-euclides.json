@@ -1,0 +1,29 @@
+{
+ "id": "m-euclides",
+ "nome": "Algoritmo de Euclides",
+ "pai": "m-modular",
+ "ordem": 3,
+ "lugar": "É um mecanismo da aritmética modular para achar o divisor comum e o inverso.",
+ "patente": 2,
+ "motivo": "Mostra de onde sai a chave privada do RSA a partir da pública e dos primos.",
+ "frase": "O algoritmo de Euclides acha o maior divisor comum de dois números por divisões sucessivas, sem fatorar nada.",
+ "explicacao": [
+  "Divida o maior pelo menor e guarde o resto. Repita com o menor e o resto. Quando o resto der zero, o divisor dessa última conta é o maior divisor comum.",
+  "Funciona porque os divisores comuns do par são os mesmos do menor número com o resto. Assim o par encolhe sem perder os divisores em comum.",
+  "A versão estendida faz as contas de volta e escreve o resultado como soma de múltiplos dos dois números. Se o resultado é 1, o número que multiplica a, reduzido módulo n, é o inverso de a."
+ ],
+ "exemplo": "Para 252 e 105: 252 dividido por 105 deixa resto 42. 105 dividido por 42 deixa resto 21. 42 dividido por 21 deixa resto 0. O maior divisor comum é 21.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que é preciso fatorar os números. O algoritmo dispensa isso, e por isso serve para números enormes.",
+  "Parar antes de o resto dar zero, usando um resto que ainda não é o último."
+ ],
+ "desafio": {
+  "pergunta": "Qual é o inverso de 3 módulo 11, achado pelas contas de Euclides?",
+  "resposta": "É 4. As divisões são 11 = 3 x 3 + 2 e 3 = 1 x 2 + 1. Voltando, 1 = 4 x 3 - 11. O número que multiplica o 3 é 4."
+ }
+}

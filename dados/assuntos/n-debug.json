@@ -5,7 +5,7 @@
  "ordem": 7,
  "lugar": "É a leitura dos sinais do treinamento para achar o que está errado.",
  "patente": 4,
- "motivo": "Diagnosticar é mais valioso que montar, mas só para quem treina redes.",
+ "motivo": "Quem treina redes usa para saber se o defeito está no gradiente, nas ativações ou nos dados. Quem só usa modelo pronto quase não precisa.",
  "padrao": true,
  "frase": "Diagnóstico da rede é ler gradientes, ativações e mapas de atenção para descobrir por que o treino não anda ou a resposta falha.",
  "problema": "Um treino roda por horas e a perda não sai de 2,3, o mesmo valor do começo. Trocar camadas e taxa às cegas gasta dias e não diz onde está o defeito.",
@@ -22,7 +22,8 @@
  "explicacao": [
   "Comece pelos gradientes. Muito pequenos nas primeiras camadas indicam vanishing gradient. Muito grandes, que fazem a perda saltar, indicam exploding gradient. Não há uma faixa boa que valha para toda rede, então compare camadas e passos entre si.",
   "Depois vêm as ativações, as saídas dos neurônios. Na saturação elas ficam nos extremos, onde o gradiente quase some. Na morte de neurônios, uma ReLU fica sempre em zero e para de aprender.",
-  "Se o treino vai bem e o uso real vai mal, suspeite dos dados. Covariate shift é a entrada de uso ter distribuição diferente da de treino. Para ver em que a rede se apoia, servem o Grad-CAM, em imagens, e a visualização de atenção, em Transformers."
+  "Se o treino vai bem e o uso real vai mal, suspeite dos dados. Covariate shift é a entrada de uso ter distribuição diferente da de treino. Para ver em que a rede se apoia, servem o Grad-CAM, em imagens, e a visualização de atenção, em Transformers.",
+  "Em aprendizado por reforço, a perda sozinha engana. Acompanhe o retorno médio por episódio e a perda da função de valor. Também a entropia da política, que cai quando ela deixa de explorar, e o log_std, o log do desvio padrão da ação. No TensorBoard, cada uma vira um gráfico na aba Scalars. Recompensa parada com entropia despencando cedo indica que a política travou."
  ],
  "figuras": [
   {
@@ -43,7 +44,7 @@
      2
     ]
    ],
-   "nota": "Cada camada multiplica por 0,25, o maior valor da derivada da sigmoide: 0,5 x 0,25 elevado a 9 dá 0,0000019. Números inventados."
+   "nota": "Supondo pesos perto de 1, cada camada multiplica por 0,25, o teto da derivada da sigmoide: 0,5 x 0,25 elevado a 9 dá 0,0000019. Números inventados."
   },
   {
    "tipo": "comparar",

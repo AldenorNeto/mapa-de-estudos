@@ -1,0 +1,29 @@
+{
+ "id": "d-chain",
+ "nome": "Blockchain e armazenamento por conteúdo",
+ "pai": "dist",
+ "ordem": 9,
+ "lugar": "É um sistema distribuído em que participantes sem confiança mútua guardam o mesmo registro.",
+ "patente": 2,
+ "motivo": "Saber o custo de cada participante guardar cópia e entrar em acordo permite recusar o uso onde um banco comum resolve.",
+ "frase": "Blockchain é uma lista de blocos em que cada um traz a impressão digital do anterior, para que mexer no passado seja notado.",
+ "explicacao": [
+  "Três empresas que não confiam uma na outra mantêm a mesma lista de entregas. Cada uma guarda uma cópia completa, e um bloco novo só entra depois que a rede aceita.",
+  "Cada bloco traz o hash do anterior, uma impressão digital de tamanho fixo. Mudar uma vírgula no passado muda o hash, e a cadeia deixa de bater.",
+  "No armazenamento por conteúdo, o endereço do dado é o próprio hash dele. Quem recebe o dado recalcula o hash e confere, sem precisar confiar em quem entregou."
+ ],
+ "exemplo": "Três empresas dividem uma lista de entregas. Uma delas tenta apagar uma entrega de março. O hash daquele ponto em diante deixa de bater com o das outras, que recusam a mudança.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que blockchain serve para qualquer banco de dados. Ele só compensa quando ninguém precisa confiar em quem guarda o registro.",
+  "Achar que o hash guarda o conteúdo. Ele só prova que o dado é o mesmo, não devolve o dado."
+ ],
+ "desafio": {
+  "pergunta": "As três empresas passam a confiar umas nas outras e em quem cuida de um servidor comum. Ainda vale usar blockchain?",
+  "resposta": "Em geral não. Um banco comum com permissões resolve a lista de entregas de forma mais simples e barata."
+ }
+}

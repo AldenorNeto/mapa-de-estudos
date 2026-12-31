@@ -1,0 +1,37 @@
+{
+ "id": "n-bayesnn",
+ "nome": "Incerteza em redes neurais (MC Dropout)",
+ "pai": "n-rede",
+ "ordem": 7,
+ "lugar": "É um jeito de usar a rede que devolve também o quanto ela hesita.",
+ "patente": 2,
+ "motivo": "Repetir a rede com o dropout ligado mostra em que casos ela hesita, sem treinar outro modelo.",
+ "frase": "MC Dropout é manter o dropout ligado na hora de usar a rede e repetir a previsão várias vezes para medir a incerteza.",
+ "explicacao": [
+  "O dropout desliga, ao acaso, parte dos neurônios durante o treino, para a rede não decorar os exemplos. Depois do treino, ele costuma ficar desligado.",
+  "No MC Dropout, ele continua ligado na hora de responder. Cada passada desliga neurônios diferentes e dá uma resposta um pouco diferente.",
+  "A média das respostas é a previsão. Quanto mais as respostas se espalham, menos certeza a rede tem daquele caso. É uma estimativa aproximada: respostas juntas não garantem acerto."
+ ],
+ "exemplo": "Uma rede olha uma radiografia e, numa passada, diz que há 90% de chance de fratura. Em 30 passadas, as respostas vão de 85% a 95%, pouco espalhadas. Em outra radiografia, vão de 20% a 80%, com média de 50%. Essa segunda pede revisão humana.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tratar uma saída de 90% como 90% de chance real, quando a rede pode estar muito errada.",
+  "Desligar o dropout na hora de usar e achar que assim se mede a incerteza."
+ ],
+ "desafio": {
+  "pergunta": "Uma terceira radiografia também tem média de 50%, mas todas as 30 passadas ficam entre 48% e 52%. Ela é o mesmo caso da segunda?",
+  "resposta": "Não. Na segunda, a rede discorda de si mesma. Na terceira, ela responde sempre meio a meio. Nenhuma das duas decide sozinha, então ambas vão para uma pessoa."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "6d0fd2b769",
+  "fontes": [
+   "https://arxiv.org/pdf/1506.02142"
+  ]
+ }
+}

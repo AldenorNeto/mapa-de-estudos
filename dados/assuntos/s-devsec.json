@@ -1,0 +1,28 @@
+{
+ "id": "s-devsec",
+ "nome": "DevSecOps e AppSec",
+ "pai": "s-teste",
+ "ordem": 4,
+ "lugar": "É a forma de encaixar os testes de segurança no ciclo de desenvolvimento.",
+ "patente": 5,
+ "motivo": "Decidir em que etapa cada verificação barra a entrega depende do risco do sistema e de quem responde por ele.",
+ "frase": "DevSecOps é levar verificações de segurança para dentro do ciclo de entrega, rodando a cada mudança, e não só no fim.",
+ "explicacao": [
+  "Antes, a segurança entrava no fim, quando o sistema já estava pronto para sair. A correção de uma falha achada ali volta para o começo e atrasa a entrega. AppSec é o nome da área que cuida da segurança da aplicação, e o DevSecOps coloca esse cuidado dentro da entrega.",
+  "Cada verificação tem seu lugar. Segredos e dependências rodam a cada mudança, porque são rápidos. Análise estática e teste dinâmico rodam em etapas maiores, e o pentest fica para marcos do sistema."
+ ],
+ "exemplo": "Um time define que segredo exposto e dependência com falha crítica bloqueiam a entrega. Um aviso de estilo só aparece no relatório. Numa semana, o pipeline barra um token colado no código, e o time troca a chave antes do deploy.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que uma ferramenta automática cobre toda a segurança. Ela só vê o que sabe procurar.",
+  "Deixar alerta sem dono. Sem um responsável, o achado vira ruído e ninguém corrige."
+ ],
+ "desafio": {
+  "pergunta": "Uma falha crítica aparece numa biblioteca usada só em um script interno de testes. Ela deve bloquear a entrega do produto?",
+  "resposta": "Depende do alcance. Se o script não vai para produção, não recebe dado de fora e não usa segredo, pode virar tarefa com prazo. A exceção fica registrada, com um dono. Se a biblioteca entra no produto, o bloqueio faz sentido."
+ }
+}

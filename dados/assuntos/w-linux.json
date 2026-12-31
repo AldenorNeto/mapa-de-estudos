@@ -3,7 +3,7 @@
  "nome": "Linux",
  "pai": "so",
  "ordem": 1,
- "lugar": "É um sistema operacional.",
+ "lugar": "É um sistema operacional, com o seu próprio kernel, por isso é um caso concreto de Sistemas operacionais.",
  "patente": 6,
  "motivo": "É onde servidores e containers rodam, então ajuda a investigar problemas em produção.",
  "padrao": true,
@@ -53,7 +53,8 @@
  ],
  "partes": {
   "w-epoll": "o recurso do kernel que deixa um único processo atender muitas conexões abertas",
-  "w-perml": "decide o que o usuário de cada processo pode ler, gravar e executar"
+  "w-perml": "decide o que o usuário de cada processo pode ler, gravar e executar",
+  "w-ebpf": "a forma de estender o kernel com código pequeno e verificado, sem mudar o código do kernel"
  },
  "erros": [
   "Olhar a memória livre do servidor e concluir que o container tinha memória de sobra.",
@@ -73,5 +74,13 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "0edaf484c5",
+  "fontes": [
+   "https://docs.docker.com/engine/containers/resource_constraints/"
+  ]
  }
 }

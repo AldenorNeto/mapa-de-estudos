@@ -1,0 +1,37 @@
+{
+ "id": "l-cemb",
+ "nome": "Cache de embedding da consulta",
+ "pai": "l-recup",
+ "ordem": 8,
+ "lugar": "É um atalho na recuperação para não recalcular o vetor da mesma pergunta.",
+ "patente": 3,
+ "motivo": "Cache que ignora a troca de modelo de embedding devolve resultado errado sem erro visível.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "frase": "Cache de embedding da consulta guarda o vetor de cada pergunta já vista, para não gerar o mesmo vetor de novo.",
+ "explicacao": [
+  "Gerar o vetor de uma pergunta custa uma chamada a um modelo de embedding. Se as mesmas perguntas chegam com frequência, guardar o vetor economiza tempo e dinheiro na busca.",
+  "O cache precisa de chave certa. Ela deve incluir o modelo de embedding e a versão dele, além do texto da pergunta. Em geral, vetores de modelos diferentes não podem ser comparados.",
+  "Com vetores do mesmo tamanho, o erro é silencioso: a busca roda, e nada avisa que a distância perdeu o sentido. Ao trocar o modelo, limpe ou separe o cache."
+ ],
+ "exemplo": "Um time troca o modelo de embedding da versão 1 para a 2 e refaz o índice dos documentos. O tamanho do vetor é o mesmo. O cache ainda guarda vetores antigos, só pelo texto da pergunta. A busca por prazo de entrega passa a devolver outro assunto, sem erro no log.",
+ "erros": [
+  "Usar só o texto da pergunta como chave do cache.",
+  "Trocar o modelo sem limpar o cache e achar que a busca piorou por acaso."
+ ],
+ "desafio": {
+  "pergunta": "O cache guarda cada vetor por 30 dias e o modelo de embedding não mudou. Ainda assim, vale incluir a versão do modelo na chave?",
+  "resposta": "Vale. A versão protege de uma troca futura e não custa nada agora. Sem ela, a primeira troca deixa o cache errado sem aviso."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "90264906e0",
+  "fontes": [
+   "https://developers.openai.com/api/docs/guides/embeddings"
+  ]
+ }
+}

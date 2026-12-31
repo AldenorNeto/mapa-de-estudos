@@ -83,7 +83,8 @@
   "sql-nulo": "explica por que as entregas sem cidade saíram do filtro sem aviso",
   "sql-agreg": "decide o que cada linha do total representa, por cidade, dia ou motorista",
   "sql-janela": "numera as tentativas de cada entrega, para ficar só com a última antes de juntar",
-  "sql-cte": "divide a pergunta em etapas com nome, para conferir cada uma antes de somar"
+  "sql-cte": "divide a pergunta em etapas com nome, para conferir cada uma antes de somar",
+  "sql-dial": "decide se a consulta ainda vale no banco de destino, já que cada um acrescenta funções e sintaxe próprias"
  },
  "erros": [
   "Aceitar o número porque a consulta rodou sem erro.",
@@ -98,5 +99,13 @@
  "origem": {
   "tipo": "criado",
   "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "a43d5d9003",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/sql-select.html"
+  ]
  }
 }

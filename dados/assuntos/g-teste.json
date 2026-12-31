@@ -3,12 +3,12 @@
  "nome": "Testes automatizados",
  "pai": "w-qual",
  "ordem": 4,
- "lugar": "É uma das formas de verificação automática de código. O linter lê o código sem executar; o teste executa e confere o resultado.",
+ "lugar": "É uma das formas de proteger a qualidade: executa o sistema e confere o resultado, o que só ler o código não faz.",
  "patente": 8,
  "motivo": "Código de IA chega rápido e parece certo. O teste repetível é o que mostra se ele faz o combinado.",
  "padrao": true,
  "frase": "Prática de escrever código que verifica o próprio sistema de forma repetível.",
- "problema": "Uma equipe mexe na regra de cancelamento de um app de agenda e publica sem testes. Ninguém conferia o horário cancelado, então ele continuou ocupado. O erro só apareceu no dia seguinte, quando os usuários começaram a reclamar.",
+ "problema": "Uma equipe mexe na regra de cancelamento de um app de agenda e publica sem testes. Ninguém conferiu o que acontecia ao cancelar, e o horário cancelado continuou ocupado. O erro só apareceu no dia seguinte, quando os usuários começaram a reclamar.",
  "exemplo": {
   "cena": "O mesmo app de agenda muda outra vez a regra de cancelamento. Agora o pipeline, que é a sequência automática antes de publicar, roda os testes a cada mudança.",
   "passos": [
@@ -123,7 +123,8 @@
   "g-cobert": "o mapa do que os testes executaram, para achar o que ficou de fora",
   "g-explor": "a busca com objetivo e tempo marcado pelo que ninguém pensou em automatizar",
   "g-massa": "o material dos testes, que decide quais casos aparecem e se há dado pessoal em risco",
-  "g-tconc": "força duas operações a disputar o mesmo dado, o caso que os testes de uma por vez não veem"
+  "g-tconc": "força duas operações a disputar o mesmo dado, o caso que os testes de uma por vez não veem",
+  "g-tfront": "a camada de teste mais próxima do usuário na tela, que pega o que os testes de dentro do código não veem"
  },
  "erros": [
   "Achar que cobertura alta de linhas prova que os testes são bons.",

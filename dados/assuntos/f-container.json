@@ -1,0 +1,29 @@
+{
+ "id": "f-container",
+ "nome": "Componentes de apresentação e de lógica",
+ "pai": "w-front",
+ "ordem": 10,
+ "lugar": "É uma forma de dividir o frontend entre o que mostra e o que decide.",
+ "patente": 3,
+ "motivo": "Regra de negócio espalhada em componente visual é difícil de testar e de conferir.",
+ "frase": "Separar o componente que só mostra a tela do componente que cuida das regras e dos dados que ela usa.",
+ "explicacao": [
+  "Um componente de apresentação recebe dados prontos e desenha. Ele não decide nada: só mostra o que chegou e avisa quando a pessoa clica.",
+  "Um componente de lógica calcula o que deve ser mostrado, como o total com desconto, e fala com o servidor. Ele não desenha botões nem cores.",
+  "Com essa divisão, a regra fica em código comum, sem tela. Dá para testá-la sem abrir o navegador, e a tela pode mudar sem mexer no cálculo."
+ ],
+ "exemplo": "Uma loja dá 10% de desconto em compras acima de 300 reais. O componente de lógica soma os itens, aplica o desconto e entrega o total pronto. O componente de apresentação só desenha esse total e um botão Finalizar.",
+ "erros": [
+  "Pôr a conta do desconto dentro do botão, onde ninguém a encontra para testar.",
+  "Separar em dois arquivos sem tirar a regra de dentro da tela não resolve."
+ ],
+ "desafio": {
+  "pergunta": "Se o desconto passar a valer só acima de 500 reais, onde está a mudança?",
+  "resposta": "Só no componente de lógica, na conta do total. O componente de apresentação continua igual, porque só mostra o número que recebe."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}

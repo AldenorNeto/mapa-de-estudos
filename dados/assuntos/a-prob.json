@@ -15,10 +15,10 @@
  "exemplo": {
   "cena": "Uma loja online recebe 50 milhões de cliques por dia. Ela quer três respostas rápidas: quantos clientes distintos entraram, quantas vezes cada produto foi visto e se um cliente está na lista de bloqueio.",
   "passos": [
-   "Cada clique chega ao servidor, que atualiza três estruturas pequenas, em vez de gravar tudo.",
-   "O HyperLogLog atualiza seus registradores com o código de cada cliente. No fim do dia, estima 2 milhões de clientes distintos.",
+   "A lista de bloqueio já foi carregada num Bloom filter. Cada clique atualiza outras duas estruturas pequenas, em vez de gravar tudo.",
+   "O HyperLogLog atualiza seus poucos contadores internos com o código de cada cliente. No fim do dia, estima 2 milhões de clientes distintos.",
    "O Count-Min Sketch soma 1 nas células de cada produto visto. Para saber quantas vezes um produto apareceu, pega-se o menor valor entre essas células.",
-   "Quando chega um pedido de bloqueio, o Bloom filter responde. Se disser não, o cliente certamente não está na lista. Se disser sim, a equipe confere a lista completa."
+   "Quando um cliente tenta comprar, o Bloom filter diz se ele pode estar na lista de bloqueio. Se disser não, ele certamente não está. Se disser sim, a equipe confere a lista completa."
   ]
  },
  "origem": {
@@ -45,7 +45,7 @@
     [
      "Estrutura probabilística",
      [
-      "Poucos kilobytes por pergunta",
+      "Memória pequena, definida antes",
       "Erro pequeno, conhecido",
       "Resposta rápida"
      ]
@@ -57,7 +57,11 @@
  "partes": {
   "a-bloom": "Responde se um item já foi visto, sem nunca dar falso não.",
   "a-hll": "Estima quantos itens distintos chegaram, com memória quase fixa.",
-  "a-cms": "Estima quantas vezes um item apareceu, nunca abaixo do real."
+  "a-cms": "Estima quantas vezes um item apareceu, nunca abaixo do real.",
+  "a-reserv": "guarda k itens sorteados de um fluxo sem fim, numa passada, sem a lista completa",
+  "a-quantil": "estima percentis, como a mediana e o p99, juntando resumos de várias máquinas sem a lista toda",
+  "a-cuckoo": "responde se um item está no conjunto e aceita apagar, o que o Bloom filter não faz",
+  "a-minhash": "acha textos quase iguais sem comparar todos com todos, usando assinaturas pequenas"
  },
  "erros": [
   "Achar que essas estruturas dão a resposta exata. Elas dão uma aproximação com erro conhecido.",

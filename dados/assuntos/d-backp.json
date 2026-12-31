@@ -9,8 +9,8 @@
  "frase": "Backpressure é o sinal que quem recebe manda de volta para quem envia, pedindo que diminua a velocidade quando não dá conta.",
  "explicacao": [
   "Se o produtor envia mais do que o consumidor processa, a fila cresce, a memória enche e o sistema cai.",
-  "Aplica-se limitando mensagens por vez, trabalho em paralelo ou o pool de conexões.",
-  "Backpressure é diferente de descartar carga. Ele segura a entrada e não joga nada fora. Quando não dá para esperar, a decisão é outra: descartar, amostrar ou gravar em disco. Essa escolha precisa ser feita de propósito."
+  "Aplica-se limitando mensagens por vez ou o pool de conexões. No RabbitMQ, esse limite é o prefetch: mensagens sem confirmação por consumidor. Sem limite, um consumidor pode receber mais do que processa.",
+  "Diferente de descartar carga, ele segura a entrada e não joga nada fora. Quando não dá para esperar, a decisão é outra: descartar, amostrar ou gravar em disco. Essa escolha precisa ser feita de propósito."
  ],
  "exemplo": "Um app gera 100 mil eventos de telemetria por segundo, e o coletor só processa 50 mil. A fila cresce 50 mil eventos a cada segundo. Com backpressure, o coletor avisa o app, que reduz a taxa de envio para o que o coletor aguenta.",
  "figuras": [
@@ -57,5 +57,13 @@
  "desafio": {
   "pergunta": "Agora os dados vêm de sensores que ignoram o pedido para reduzir, e toda leitura precisa ser guardada. O que fazer no pico?",
   "resposta": "Gravar o excesso em disco e processar depois: descartar ou amostrar perderia leituras. Isso só serve para pico; se o excesso não passa, falta capacidade no coletor."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "ecfe926e7f",
+  "fontes": [
+   "https://www.rabbitmq.com/docs/consumer-prefetch"
+  ]
  }
 }

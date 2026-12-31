@@ -1,0 +1,29 @@
+{
+ "id": "n-retreino",
+ "nome": "Gatilhos de retreino",
+ "pai": "neu",
+ "ordem": 24,
+ "lugar": "É a decisão de quando treinar de novo um modelo em uso.",
+ "patente": 5,
+ "motivo": "Retreinar sozinho com dado estragado piora o modelo, e o gatilho e a trava dependem do risco.",
+ "frase": "Gatilho de retreino é a regra que decide quando treinar o modelo de novo, com dados mais recentes.",
+ "explicacao": [
+  "Um modelo envelhece. O mundo muda, e o modelo passa a errar aos poucos. Retreinar resolve, mas é preciso escolher a hora certa.",
+  "O gatilho pode ser por calendário, a cada mês, ou por sinal, quando a qualidade medida em dados reais cai abaixo de um limite.",
+  "Antes do treino, uma trava confere se os dados novos estão bons. Depois dele, o modelo novo só entra se for melhor que o atual nos mesmos dados."
+ ],
+ "exemplo": "Um modelo prevê a demanda de sorvete e erra mais quando o calor sai do normal. O sistema mede o erro toda semana. Quando passa do limite por duas semanas, abre um pedido de retreino. A trava vê que a última semana tem vendas zeradas por falha de caixa e segura o treino.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Retreinar todo dia com qualquer dado que chegou.",
+  "Medir a qualidade só no treino, e não em dados que chegam depois."
+ ],
+ "desafio": {
+  "pergunta": "No modelo de sorvete, o erro passou do limite, mas metade dos dados novos está vazia. O que o gatilho deve fazer?",
+  "resposta": "Segurar o retreino e avisar. Treinar com dados vazios aprende o defeito da coleta, e não o comportamento real das vendas."
+ }
+}

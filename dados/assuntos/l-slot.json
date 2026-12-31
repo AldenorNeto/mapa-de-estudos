@@ -3,13 +3,13 @@
  "nome": "Slot filling",
  "pai": "l-dados",
  "ordem": 4,
- "lugar": "Fica dentro de dados porque a pergunta de esclarecimento impede que a consulta rode com um campo faltando.",
+ "lugar": "Fica em Conversar com dados porque a pergunta de esclarecimento impede que a consulta rode sem o período ou a região.",
  "patente": 3,
- "motivo": "É perguntar o que falta, prática de interface mais do que técnica.",
- "frase": "Slot filling é descobrir quais informações obrigatórias faltam num pedido e perguntar por elas antes de agir.",
+ "motivo": "Perguntar período ou região antes de consultar é uma regra curta de conversa, que se aplica logo depois de entendida.",
+ "frase": "Slot filling é preencher as informações obrigatórias de um pedido, aproveitando o que a pessoa já disse e perguntando o que falta.",
  "explicacao": [
-  "Cada tarefa tem campos obrigatórios, chamados slots. O agente preenche o que a conversa já disse e pergunta só o que falta, em vez de adivinhar.",
-  "Os valores ficam no estado do agente, num formato com tipos definidos, para que um período seja um período e não um texto solto. Espalhados em serviços diferentes, eles se perdem sem aviso.",
+  "Cada tarefa tem campos obrigatórios, chamados slots. Primeiro o agente tira do texto os valores já citados, como período e região: isso é extração. Depois pergunta só o que falta, em vez de adivinhar.",
+  "Os valores ficam no estado do agente, que é o registro do que a conversa já definiu, e valem nas próximas perguntas sobre o mesmo assunto.",
   "O cuidado compensa porque o número do período errado parece tão correto quanto o certo."
  ],
  "exemplo": "Numa transportadora, alguém pergunta quantas entregas atrasaram. A consulta exige período e região. O agente pergunta os dois, recebe este mês e Sul, e só então consulta.",
@@ -47,8 +47,9 @@
   }
  ],
  "erros": [
-  "Perguntar tudo de novo a cada mensagem, inclusive o que a pessoa já disse.",
-  "Preencher o campo com um valor padrão sem contar à pessoa."
+  "Perguntar de novo o que a pessoa já disse, em vez de extrair e usar.",
+  "Preencher o campo com um valor padrão sem contar à pessoa.",
+  "Levar um valor antigo para um pedido sobre outro assunto sem avisar nem confirmar."
  ],
  "desafio": {
   "pergunta": "Três mensagens antes a pessoa disse este mês. Agora pergunta: e no Norte, quantas atrasaram? O agente pergunta o período?",
@@ -63,5 +64,13 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "a2a5390b18",
+  "fontes": [
+   "https://docs.cloud.google.com/dialogflow/es/docs/intents-actions-parameters"
+  ]
  }
 }

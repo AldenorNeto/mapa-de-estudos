@@ -59,7 +59,8 @@
  ],
  "partes": {
   "w-gpipe": "leva os triângulos do osso até os pixels, de novo a cada quadro",
-  "m-march": "constrói a malha do osso a partir dos valores do exame, antes de desenhar"
+  "m-march": "constrói a malha do osso a partir dos valores do exame, antes de desenhar",
+  "g-brdf": "decide o brilho e a cor que cada superfície devolve à câmera, e é a conta que o shader faz em cada pixel"
  },
  "erros": [
   "Achar que a placa de vídeo desenha qualquer dado: volumes e fórmulas costumam precisar virar triângulos ou passar por código próprio.",

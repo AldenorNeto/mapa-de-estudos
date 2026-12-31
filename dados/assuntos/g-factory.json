@@ -1,0 +1,28 @@
+{
+ "id": "g-factory",
+ "nome": "Padrão Factory",
+ "pai": "g-padr",
+ "ordem": 6,
+ "lugar": "É um padrão de projeto que escolhe qual implementação criar.",
+ "patente": 4,
+ "motivo": "A IA cria fábricas onde um construtor bastava, e é preciso saber quando a escolha justifica a camada.",
+ "frase": "Padrão Factory, na forma mais simples, é uma função que escolhe qual objeto criar e devolve o objeto pronto, para quem pede não precisar saber a escolha.",
+ "explicacao": [
+  "Uma loja aceita Pix, cartão e boleto. Sem fábrica, a tela de pagamento tem um if para cada forma e cria o objeto ali mesmo. Uma quarta forma muda a tela, mesmo que a tela não tenha nada a ver com ela.",
+  "A fábrica junta essa escolha num lugar só. A tela passa o tipo e recebe um objeto que sabe cobrar. Uma forma nova vira mais um caso dentro da fábrica."
+ ],
+ "exemplo": "A loja cobra só por Pix, e a tela cria o cobrador direto. Quando o cartão entra, a tela passa a pedir o cobrador à fábrica e não muda quando o boleto chega.",
+ "erros": [
+  "Criar fábrica para uma escolha que nunca muda. Vira um arquivo a mais, sem ganho.",
+  "Pôr o cálculo da cobrança dentro da fábrica. Ela só escolhe a classe, e o cálculo fica nas classes."
+ ],
+ "desafio": {
+  "pergunta": "A loja vai aceitar Pix até 100 reais e cartão acima disso. Onde fica essa regra de escolha?",
+  "resposta": "Dentro da fábrica, que passa a receber o valor do pedido para escolher a classe. A tela continua recebendo um cobrador pronto. O cálculo da cobrança segue em cada classe."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ }
+}
