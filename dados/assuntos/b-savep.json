@@ -1,0 +1,40 @@
+{
+ "id": "b-savep",
+ "nome": "Savepoint",
+ "pai": "trans",
+ "ordem": 5,
+ "lugar": "É um recurso de dentro da transação, para desfazer só um pedaço dela.",
+ "patente": 4,
+ "motivo": "Aparece em importação em lote e em teste automatizado, e saber que ele não confirma nada evita surpresa.",
+ "frase": "Savepoint é uma marca dentro da transação para a qual dá para voltar sem desfazer o que veio antes dela.",
+ "explicacao": [
+  "SAVEPOINT cria a marca. ROLLBACK TO SAVEPOINT desfaz só o que veio depois dela e mantém a transação aberta. RELEASE SAVEPOINT apaga a marca e conserva o que foi feito.",
+  "No PostgreSQL, um erro deixa a transação inteira parada: os comandos seguintes falham. Voltar para uma marca criada antes do erro é o jeito de continuar. Nada disso confirma dados, porque quem confirma é o COMMIT do fim."
+ ],
+ "exemplo": "Uma importação grava o pedido 1, cria a marca e tenta o pedido 2, que repete um código e dá erro. O sistema volta para a marca, grava o pedido 3 e faz COMMIT. Ficam os pedidos 1 e 3.",
+ "erros": [
+  "Achar que RELEASE SAVEPOINT grava de vez. Um ROLLBACK da transação ainda desfaz tudo.",
+  "Capturar o erro no programa e seguir na mesma transação, sem voltar a nenhuma marca. No PostgreSQL o próximo comando falha."
+ ],
+ "desafio": {
+  "pergunta": "Depois de gravar o pedido 3, a energia cai antes do COMMIT. O que fica no banco?",
+  "resposta": "Nada dessa transação, nem o pedido 1. A marca só permite voltar um pedaço enquanto a transação está aberta."
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": [
+   46
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: documentação do PostgreSQL",
+  "marca": "03d6550021",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/sql-savepoint.html",
+   "https://www.postgresql.org/docs/current/sql-rollback-to.html",
+   "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+  ]
+ }
+}
