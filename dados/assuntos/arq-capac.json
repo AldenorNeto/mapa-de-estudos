@@ -64,6 +64,13 @@
   "pergunta": "O portal espera 20 por cento a mais no ano que vem. Quantos servidores, mantendo a folga e a reserva?",
   "resposta": "O pico vai a 360 por segundo. Dividido por 56 dá 6,4, ou seja, 7, mais 1 de reserva: 8. Antes, confiro se o banco aguenta os 360."
  },
+ "interativos": [
+  {
+   "arquivo": "calculadora-capacidade",
+   "titulo": "calculadora de capacidade",
+   "nota": "Estimativa de CPU, memória e rede de um serviço. Conta aproximada, criada pela IA e não conferida em fonte: meça antes de decidir."
+  }
+ ],
  "origem": {
   "tipo": "criado",
   "issues": []

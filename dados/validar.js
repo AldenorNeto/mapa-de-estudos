@@ -59,17 +59,23 @@ const FORMA={
  peca:{obrig:['frase','explicacao','exemplo'],palavras:[60,240]},
 };
 function conferirBase(p,no,arv,e){
- soCampos(p,['id','nome','ordem','frase','explicacao','exemplo','origem',...(p.pai==null?[]:['lugar','patente','motivo'])],['pai','padrao','valeConferir','conferido','duvidas',...FIXOS,...TEXTOS],'assunto',e);
+ soCampos(p,['id','nome','ordem','frase','explicacao','exemplo','origem',...(p.pai==null?[]:['lugar','patente','motivo'])],['pai','padrao','valeConferir','conferido','duvidas','interativos',...FIXOS,...TEXTOS],'assunto',e);
  if(typeof p.nome!=='string'||!p.nome.trim()||p.nome.length>60)e('nome: falta, ou passa de 60 letras');
  if(p.pai!=null&&!arv.has(p.pai))e(`pai "${p.pai}" não existe`);if(!Number.isInteger(p.ordem)||p.ordem<1)e('ordem: deve ser 1, 2, 3...');
  if(p.pai!=null&&(!Number.isInteger(p.patente)||p.patente<1||p.patente>10))e('patente: deve ser um número de 1 a 10');
  if(!Array.isArray(p.explicacao)||p.explicacao.some(t=>typeof t!=='string'))e('explicacao: deve ser uma lista de parágrafos');
  if(p.origem&&(soCampos(p.origem,['tipo','issues'],['exemploDaIA','completado'],'origem',e),!['anotacao','separado','criado'].includes(p.origem.tipo)||!Array.isArray(p.origem.issues)||p.origem.issues.some(n=>!Number.isInteger(n))))e('origem: tipo deve ser anotacao, separado ou criado, e issues uma lista de números');
  if(p.conferido)soCampos(p.conferido,['em','por','marca'],['fontes'],'conferido',e);
+ conferirInterativos(p,e);
  for(const k of ['nome','frase','lugar','motivo','problema','comecar','valeConferir'])if(p[k]!=null&&(typeof p[k]!=='string'||/undefined|\[object|NaN/.test(p[k])))e(k+': texto quebrado');
  // Página que aponta para o que não está nela: erro comum quando o texto vem de uma anotação maior.
  const solta=texto(p).match(/exemplo mostrado|mostrad[oa]s? (como|no) exemplo|(indicad|mostrad|citad|descrit|vist)[oa]s? (abaixo|acima)|(testes|ferramentas|exemplos|modelos|estilos|tipos) citad[oa]s|exemplos? citad[oa]s?/i);if(solta)e(`texto: "${solta[0]}" aponta para algo que não está na página`);
  if(p.padrao)return;const n=palavras(texto(p));if(n<8)e('texto: só '+n+' palavras');if(/—|undefined|\[object/.test(texto(p)))e('texto: tem travessão ou pedaço quebrado')}
+// Peça interativa: HTML próprio em dados/interativos, sem nada de fora.
+function conferirInterativos(p,e){if(p.interativos==null)return;if(!Array.isArray(p.interativos)||!p.interativos.length||p.interativos.length>2)return e('interativos: lista de 1 ou 2');
+ for(const x of p.interativos){soCampos(x,['arquivo','titulo'],['nota'],'interativo',e);if(!/^[a-z0-9-]+$/.test(x.arquivo||'')){e('interativo: arquivo só com letras minúsculas, números e hífen');continue}
+  const a=AQUI+'/interativos/'+x.arquivo+'.html';if(!fs.existsSync(a)){e('interativo: não existe '+x.arquivo+'.html');continue}const h=fs.readFileSync(a,'utf8');
+  if(h.length>60000)e('interativo: '+x.arquivo+' passa de 60 mil letras');if(/(src|href)\s*=\s*["']https?:|@import|localStorage|document\.cookie|[\w.]+@[\w-]+\.\w+/i.test(h))e('interativo: '+x.arquivo+' não pode usar endereço de fora, armazenamento ou e-mail')}}
 function conferirPadrao(p,no,e){const tipo=no.filhos.length?'visao':'peca',F=FORMA[tipo];
  for(const k of F.obrig)if(p[k]==null)e(`página ${tipo}: falta o campo ${k}`);
  for(const k of ['problema','partes','comecar'])if(tipo==='peca'&&p[k]!=null)e(`página peca: o campo ${k} é só de assunto com outros dentro`);

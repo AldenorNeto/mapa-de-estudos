@@ -100,6 +100,7 @@ dialog::backdrop{background:rgb(8 14 20/.45)}
 .total{font-size:18px}#listaRev>p.total{color:var(--tinta)}.total b{font-size:28px}#listaRev progress{display:block;width:100%;height:10px;margin-bottom:16px;accent-color:var(--latao)}.nivel.revisao ul{padding:10px 0}
 .legenda{margin-top:18px;font-size:13px;color:var(--suave)}.legenda span{display:block}.legenda i{display:inline-block;width:26px;margin-right:7px;vertical-align:middle;border-top:2px dashed currentColor}.legenda i.cheia{border-top:4px solid}
 @media(max-width:640px){.cabp{padding:10px 10px 8px 18px}#listaPend,#listaPat,#listaRev{padding-left:18px;padding-right:18px}.nivel ul{padding-left:0}.abre{gap:10px}}
+.interativo{margin:18px 0}.interativo>button{width:100%;min-height:46px;border:1px solid var(--linha);border-radius:12px;background:var(--fundo);font-weight:650}.interativo iframe{display:block;width:100%;height:600px;border:0;margin-top:10px}
 figure{overflow-wrap:anywhere;margin:18px 0;padding:14px;border:1px solid var(--linha);border-radius:12px}figcaption{font-weight:700;margin-bottom:12px;line-height:1.35}figure b{display:block;line-height:1.3}figure span{display:block;font-size:14px;color:var(--suave);line-height:1.4}figure ol,figure ul{list-style:none;margin:0;padding:0}figure .nota{margin:10px 0 0}
 .fluxo li{border:2px solid var(--linha);border-radius:10px;padding:9px 12px;text-align:center;position:relative}.fluxo li+li{margin-top:26px}.fluxo li+li::before{content:'↓';position:absolute;top:-27px;left:50%;transform:translateX(-50%);color:var(--suave);font-weight:700}
 .fluxo li.dado{border-style:dashed}.fluxo li.decisao{border-color:var(--latao);border-radius:24px}.fluxo li.decisao b::before{content:'◇ '}.fluxo li.fim{background:var(--fundo);border-color:var(--tinta)}figure .volta{margin:10px 0 0;font-size:14px;text-align:center;color:var(--suave)}
@@ -499,6 +500,13 @@ TIPOS_FIGURA.grafo=f=>{const NS='http://www.w3.org/2000/svg',sv=(t,at,p)=>{const
   antes.disabled=passo<0;depois.textContent=passo<0?'Seguir o caminho':passo+1<fim?'Próximo':'Ver tudo';bola()};
  ctl.append(antes,depois);d.append(area,fala,ctl);pintar();new ResizeObserver(medir).observe(area);return [d]};
 function figura(f){const g=el('figure');g.append(el('figcaption','',f.titulo),...TIPOS_FIGURA[f.tipo](f));if(f.nota)g.append(el('p','nota',f.nota));return g}
+/* Peça interativa: só carrega no toque e roda num quadro sem acesso ao mapa. Quem busca é o app, para o service worker guardar. */
+function interativo(x){const g=el('div','interativo'),b=botao('Abrir '+x.titulo,async()=>{
+  const q=g.querySelector('iframe');if(q){q.remove();b.textContent='Abrir '+x.titulo;return}
+  b.disabled=true;try{const r=await fetch('interativos/'+x.arquivo+'.html',{cache:'no-cache'});if(!r.ok)throw 0;const f=el('iframe');f.title=x.titulo;f.setAttribute('sandbox','allow-scripts');f.srcdoc=await r.text();g.append(f);b.textContent='Fechar '+x.titulo}
+  catch{mostrarErro('não consegui abrir '+x.titulo+'. Verifique a internet.')}b.disabled=false});
+ g.append(b);if(x.nota)g.append(el('p','nota',x.nota));return g}
+addEventListener('message',e=>{const h=e.data&&e.data.altura;if(!(h>0))return;for(const f of document.querySelectorAll('.interativo iframe'))if(f.contentWindow===e.source)f.style.height=Math.min(h,4000)+'px'});
 function abrir(i){aberto=marcado=i;foco=-1;tela.classList.remove('sobre');const a=ASSUNTOS[i],q=$('corpo');sujo=true;
  $('trilha').replaceChildren(...caminho(i).slice(0,-1).map(p=>botao(ASSUNTOS[p].nome,()=>abrir(p))));
  q.replaceChildren();const h=el('h1','',a.nome);h.id='titulo';q.append(h);
@@ -506,7 +514,7 @@ function abrir(i){aberto=marcado=i;foco=-1;tela.classList.remove('sobre');const 
  const itens=(t,cl,l)=>{const o=el(t,cl);l.forEach(x=>o.append(el('li','',x)));return o},passos=a.exemplo&&a.exemplo.passos;
  q.append(el('p','frase',a.frase));if(a.problema)q.append(el('p','',a.problema));
  if(passos)q.append(el('h2','','Um exemplo do começo ao fim'),el('p','',a.exemplo.cena),itens('ol','passos',passos),el('h2','','O que isso mostra'));
- q.append(...a.explicacao.map(t=>el('p','',t)),...(a.figuras||[]).map(figura));
+ q.append(...a.explicacao.map(t=>el('p','',t)),...(a.figuras||[]).map(figura),...(a.interativos||[]).map(interativo));
  if(a.exemplo&&!passos){q.append(el('h2','','Exemplo'),el('p','',a.exemplo));if(a.origem.exemploDaIA&&a.origem.tipo!=='criado'&&i!==RAIZ)q.append(el('p','nota','Exemplo criado pela IA.'))}
  if(a.erros)q.append(el('h2','','Erros comuns'),itens('ul','erros',a.erros));
  if(a.comecar)q.append(el('h2','','Por onde começar'),el('p','',a.comecar));

@@ -1,0 +1,208 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light dark;--border-radius-md:8px;--color-text-primary:#1b2630;--color-text-secondary:#51606d;--color-background-secondary:#e6eaee;--color-border-tertiary:#c3ccd4;
+--color-text-info:#0b4f79;--color-background-info:#e3f0f9;--color-border-info:#2b7bb0;--color-text-warning:#7a4b00;--color-background-warning:#fbf0d9;--color-border-warning:#b07a1a;--color-text-danger:#8f1d1d;--color-background-danger:#fbe5e5;--color-border-danger:#c24141}
+@media(prefers-color-scheme:dark){:root{--color-text-primary:#e6edf3;--color-text-secondary:#9fb0be;--color-background-secondary:#0d1319;--color-border-tertiary:#2f3d4a;
+--color-text-info:#a8d4f2;--color-background-info:#10283a;--color-text-warning:#f2d18f;--color-background-warning:#33270f;--color-text-danger:#f5b4b4;--color-background-danger:#3a1717}}
+html,body{margin:0;background:transparent}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+input[type=range]{width:100%;min-width:0;height:28px}
+</style></head><body><style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1rem 0;font-size:14px;color:var(--color-text-primary)}
+.step-header{font-size:13px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.row{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.row label{font-size:13px;color:var(--color-text-secondary);min-width:200px;flex-shrink:0}
+.row input[type=range]{flex:1}
+.val{font-size:13px;font-weight:500;min-width:80px;text-align:right;color:var(--color-text-primary)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:1.5rem 0}
+.metric{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.9rem 1rem}
+.metric-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.metric-value{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.metric-unit{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+.bar-wrap{margin:1.5rem 0}
+.bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--color-text-secondary);margin-bottom:6px}
+.bar-track{height:8px;background:var(--color-background-secondary);border-radius:4px;overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.bar-fill{height:100%;border-radius:4px;transition:width .4s ease}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:1.5rem 0}
+.formula{font-family:monospace;font-size:11px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.6rem .9rem;color:var(--color-text-secondary);line-height:1.8;margin-top:8px}
+.callout{border-left:2px solid var(--color-border-info);padding:.55rem .85rem;background:var(--color-background-info);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:12px;color:var(--color-text-info);margin:12px 0}
+.warn{border-left:2px solid var(--color-border-warning);padding:.55rem .85rem;background:var(--color-background-warning);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:12px;color:var(--color-text-warning);margin:12px 0}
+.danger{border-left:2px solid var(--color-border-danger);padding:.55rem .85rem;background:var(--color-background-danger);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;font-size:12px;color:var(--color-text-danger);margin:12px 0}
+.step-section{margin-bottom:1.5rem}
+</style>
+<div class="wrap">
+  <div class="step-section">
+    <div class="step-header">Passo 1–2 · Operação e volume</div>
+    <div class="row">
+      <label>Requisições por segundo (RPS)</label>
+      <input type="range" id="rps" min="1" max="5000" step="1" value="200" oninput="calc()">
+      <span class="val" id="rps-v">200 req/s</span>
+    </div>
+    <div class="row">
+      <label>Pico × baseline</label>
+      <input type="range" id="peak" min="1" max="10" step="0.5" value="3" oninput="calc()">
+      <span class="val" id="peak-v">3×</span>
+    </div>
+  </div>
+
+  <div class="step-section">
+    <div class="step-header">Passo 3 · Custo por operação</div>
+    <div class="row">
+      <label>CPU por req (ms de core)</label>
+      <input type="range" id="cpu_per" min="0.1" max="50" step="0.1" value="5" oninput="calc()">
+      <span class="val" id="cpu-v">5 ms</span>
+    </div>
+    <div class="row">
+      <label>RAM por req (KB)</label>
+      <input type="range" id="ram_per" min="1" max="2000" step="1" value="100" oninput="calc()">
+      <span class="val" id="ram-v">100 KB</span>
+    </div>
+    <div class="row">
+      <label>Payload médio (KB)</label>
+      <input type="range" id="payload" min="1" max="5000" step="1" value="20" oninput="calc()">
+      <span class="val" id="payload-v">20 KB</span>
+    </div>
+    <div class="row">
+      <label>Latência alvo p99 (ms)</label>
+      <input type="range" id="latency" min="10" max="2000" step="10" value="200" oninput="calc()">
+      <span class="val" id="latency-v">200 ms</span>
+    </div>
+  </div>
+
+  <div class="step-section">
+    <div class="step-header">Passo 5–6 · Headroom e crescimento</div>
+    <div class="row">
+      <label>Headroom factor (overhead + SO)</label>
+      <input type="range" id="headroom" min="1.2" max="4" step="0.1" value="2" oninput="calc()">
+      <span class="val" id="headroom-v">2×</span>
+    </div>
+    <div class="row">
+      <label>Crescimento mensal (%)</label>
+      <input type="range" id="growth" min="0" max="30" step="1" value="10" oninput="calc()">
+      <span class="val" id="growth-v">10%</span>
+    </div>
+    <div class="row">
+      <label>Horizonte de planejamento (meses)</label>
+      <input type="range" id="months" min="1" max="36" step="1" value="12" oninput="calc()">
+      <span class="val" id="months-v">12 meses</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="step-header">Resultado — capacidade necessária hoje (com headroom)</div>
+  <div class="grid4">
+    <div class="metric">
+      <div class="metric-label">vCPUs</div>
+      <div class="metric-value" id="r-vcpu">—</div>
+      <div class="metric-unit">núcleos</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">RAM</div>
+      <div class="metric-value" id="r-ram">—</div>
+      <div class="metric-unit">GB</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Rede</div>
+      <div class="metric-value" id="r-net">—</div>
+      <div class="metric-unit">Mbps</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Instâncias</div>
+      <div class="metric-value" id="r-inst">—</div>
+      <div class="metric-unit">×4 vCPU cada</div>
+    </div>
+  </div>
+
+  <div class="bar-wrap">
+    <div class="bar-label"><span>Quanto das vCPUs o pico usa</span><span id="cpu-pct-label">—</span></div>
+    <div class="bar-track"><div class="bar-fill" id="cpu-bar" style="width:0%;background:#378ADD"></div></div>
+  </div>
+  <div class="bar-wrap">
+    <div class="bar-label"><span>Crescimento projetado (<span id="months-label">12</span> meses)</span><span id="growth-pct-label">—</span></div>
+    <div class="bar-track"><div class="bar-fill" id="growth-bar" style="width:0%;background:#1D9E75"></div></div>
+  </div>
+
+  <div id="alert-box"></div>
+
+  <div class="divider"></div>
+  <div class="step-header" style="margin-bottom:10px">Fórmulas usadas</div>
+  <div class="formula" id="formula-box">—</div>
+
+  <div class="callout" style="margin-top:12px">Headroom recomendado: 2× para sistemas normais, 3× para sistemas críticos. O fator de pico é separado do headroom — pico representa demanda real, headroom representa margem operacional.</div>
+</div>
+
+<script>
+function fmt(n, dec=1) { return isNaN(n) ? '—' : Number(n.toFixed(dec)).toLocaleString('pt-BR'); }
+
+function calc() {
+  const rps       = +document.getElementById('rps').value;
+  const peak      = +document.getElementById('peak').value;
+  const cpu_per   = +document.getElementById('cpu_per').value;
+  const ram_per   = +document.getElementById('ram_per').value;
+  const payload   = +document.getElementById('payload').value;
+  const latency   = +document.getElementById('latency').value;
+  const headroom  = +document.getElementById('headroom').value;
+  const growth    = +document.getElementById('growth').value;
+  const months    = +document.getElementById('months').value;
+
+  document.getElementById('rps-v').textContent     = fmt(rps, 0) + ' req/s';
+  document.getElementById('peak-v').textContent    = fmt(peak, 1) + '×';
+  document.getElementById('cpu-v').textContent     = fmt(cpu_per, 1) + ' ms';
+  document.getElementById('ram-v').textContent     = fmt(ram_per, 0) + ' KB';
+  document.getElementById('payload-v').textContent = fmt(payload, 0) + ' KB';
+  document.getElementById('latency-v').textContent = fmt(latency, 0) + ' ms';
+  document.getElementById('headroom-v').textContent= fmt(headroom, 1) + '×';
+  document.getElementById('growth-v').textContent  = fmt(growth, 0) + '%';
+  document.getElementById('months-v').textContent  = fmt(months, 0) + ' meses';
+  document.getElementById('months-label').textContent = fmt(months, 0);
+
+  const rps_peak      = rps * peak;
+  const cpu_cores_raw = (rps_peak * cpu_per) / 1000;
+  const cpu_cores     = cpu_cores_raw * headroom;
+  const concurrent    = rps_peak * (latency / 1000);
+  const ram_gb_raw    = (concurrent * ram_per) / (1024 * 1024);
+  const ram_gb        = ram_gb_raw * headroom;
+  const net_mbps      = (rps_peak * payload * 8) / 1000;
+  const instances     = Math.ceil(cpu_cores / 4);
+  const growth_factor = Math.pow(1 + growth / 100, months);
+  const cpu_future    = cpu_cores * growth_factor;
+
+  document.getElementById('r-vcpu').textContent = fmt(cpu_cores, 1);
+  document.getElementById('r-ram').textContent  = fmt(ram_gb < 1 ? ram_gb : Math.ceil(ram_gb), ram_gb < 1 ? 2 : 0);
+  document.getElementById('r-net').textContent  = fmt(net_mbps, 0);
+  document.getElementById('r-inst').textContent = fmt(instances, 0);
+
+  const cpu_utilization = Math.min((cpu_cores_raw / cpu_cores) * 100, 100);
+  document.getElementById('cpu-pct-label').textContent = fmt(cpu_utilization, 0) + '% (o resto é folga)';
+  document.getElementById('cpu-bar').style.width = cpu_utilization + '%';
+  const bar_color = cpu_utilization > 80 ? '#E24B4A' : cpu_utilization > 60 ? '#BA7517' : '#378ADD';
+  document.getElementById('cpu-bar').style.background = bar_color;
+
+  const growth_display = Math.min((growth_factor - 1) * 100, 300);
+  document.getElementById('growth-pct-label').textContent = 'necessidade em ' + fmt(months,0) + ' meses: ' + fmt(cpu_future, 1) + ' vCPUs';
+  document.getElementById('growth-bar').style.width = Math.min(growth_display / 3, 100) + '%';
+
+  const alert = document.getElementById('alert-box');
+  if (net_mbps > 1000) {
+    alert.innerHTML = '<div class="danger">Rede: ' + fmt(net_mbps,0) + ' Mbps (' + fmt(net_mbps/1000,1) + ' Gbps). Avaliar CDN, compressão ou thin messages (Claim Check).</div>';
+  } else if (cpu_cores > 32) {
+    alert.innerHTML = '<div class="warn">Alto número de vCPUs (' + fmt(cpu_cores,1) + '). Confirmar se o custo por operação está correto — às vezes profiling reduz drasticamente.</div>';
+  } else {
+    alert.innerHTML = '<div class="callout">Capacidade viável. Monitore CPU no pico real e ajuste o headroom com dados de produção.</div>';
+  }
+
+  document.getElementById('formula-box').innerHTML =
+    'RPS no pico         = ' + fmt(rps,0) + ' × ' + fmt(peak,1) + ' = ' + fmt(rps_peak,0) + ' req/s\n' +
+    'CPU (cores bruto)   = ' + fmt(rps_peak,0) + ' × ' + fmt(cpu_per,1) + 'ms / 1000 = ' + fmt(cpu_cores_raw,2) + ' cores\n' +
+    'CPU com headroom    = ' + fmt(cpu_cores_raw,2) + ' × ' + fmt(headroom,1) + ' = ' + fmt(cpu_cores,1) + ' vCPUs\n' +
+    'Concorrentes ativos = ' + fmt(rps_peak,0) + ' × (' + fmt(latency,0) + 'ms / 1000) = ' + fmt(concurrent,0) + ' reqs\n' +
+    'RAM (bruta)         = ' + fmt(concurrent,0) + ' × ' + fmt(ram_per,0) + 'KB / 1M = ' + fmt(ram_gb_raw,2) + ' GB\n' +
+    'RAM com headroom    = ' + fmt(ram_gb_raw,2) + ' × ' + fmt(headroom,1) + ' = ' + fmt(ram_gb,1) + ' GB\n' +
+    'Rede                = ' + fmt(rps_peak,0) + ' × ' + fmt(payload,0) + 'KB × 8 / 1000 = ' + fmt(net_mbps,0) + ' Mbps\n' +
+    'Crescimento ×' + fmt(months,0) + 'm   = (1 + ' + fmt(growth,0) + '%)^' + fmt(months,0) + ' = ' + fmt(growth_factor,2) + '× → ' + fmt(cpu_future,1) + ' vCPUs';
+}
+calc();
+</script>
+<style>@media(max-width:520px){.row{flex-wrap:wrap;gap:4px 12px}.row label{min-width:100%}.grid4{grid-template-columns:repeat(2,1fr)}}
+.formula{white-space:pre-wrap;overflow-wrap:anywhere}
+body{padding:0 4px}.row input[type=range]{flex:1 1 0}.val{flex-shrink:0}
+</style><script>new ResizeObserver(()=>parent.postMessage({altura:document.body.scrollHeight},"*")).observe(document.body)</script></body></html>
