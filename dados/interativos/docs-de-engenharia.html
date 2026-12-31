@@ -1,0 +1,27 @@
+<div class="folha">
+<div class="section">
+    
+    <div class="code">PRD (Product Requirements Document)
+ └─ System Design Document
+     ├─ Architecture Diagram       ← componentes e fluxos
+     ├─ Data Model / ERD           ← esquema de dados
+     ├─ Capacity Planning          ← estimativa de recursos
+     ├─ Scaling Strategy           ← horizontal vs vertical
+     ├─ SLO/SLA Definitions        ← disponibilidade, latência
+     └─ ADR (Arch. Decision Record)← decisões pontuais (ex: Redis vs Kafka)</div>
+    <div class="gap-callout">A árvore acima é um exemplo de organização, não um padrão oficial. ADR ≠ Capacity Plan. O ADR responde "por que escolhemos X". O Capacity Plan responde "quanto de X precisamos".</div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="card">
+        <div class="card-title">Capacity Planning Document</div>
+        <div class="card-desc">Estima recursos necessários ao longo do tempo. Responde: quantas instâncias? Quanto de disco? Qual throughput aguentamos?</div>
+        <div class="pill-row"><span class="badge b-blue">CPU</span><span class="badge b-blue">RAM</span><span class="badge b-blue">Disco</span><span class="badge b-blue">Rede</span><span class="badge b-blue">Crescimento</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Architecture Decision Record (ADR)</div>
+        <div class="card-desc">Documenta decisões técnicas: contexto, opções consideradas, decisão tomada, consequências. Costuma viver no repositório, junto ao código.</div>
+        <div class="pill-row"><span class="badge b-gray">Decisão pontual</span><span class="badge b-gray">Não se reescreve, se substitui</span><span class="badge b-gray">Markdown</span></div>
+      </div>
+    </div>
+  </div>
+</div>

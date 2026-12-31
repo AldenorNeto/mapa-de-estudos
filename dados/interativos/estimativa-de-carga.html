@@ -1,0 +1,19 @@
+<div class="folha">
+<div class="section">
+    
+    <div class="card">
+      <div class="card-desc" style="margin-bottom:10px">Processo para estimar capacidade de um sistema novo:</div>
+      <div class="flow-step"><div class="flow-num">1</div><div class="flow-text"><span class="term">Identificar operações críticas</span> — quais requests/jobs acontecem? (ex: upload de vídeo, renderização, consulta)</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><div class="flow-num">2</div><div class="flow-text"><span class="term">Estimar volume</span> — quantas vezes por segundo/dia? (ex.: 100 uploads/h no pico)</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><span class="term">Medir custo por operação</span> — quanto de CPU/RAM/disco 1 operação usa? (via profiling ou benchmark)</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><div class="flow-num">4</div><div class="flow-text"><span class="term">Calcular capacidade total</span> — taxa de operações × custo de cada uma = recursos necessários (na mesma unidade de tempo)</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><div class="flow-num">5</div><div class="flow-text"><span class="term">Adicionar headroom</span> — deixar folga; por exemplo, 2× para picos e mais 20% para o SO e o monitoramento. Ajuste ao seu caso</div></div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-step"><div class="flow-num">6</div><div class="flow-text"><span class="term">Projetar crescimento</span> — repetir o cálculo para 6/12/24 meses com taxa de crescimento estimada</div></div>
+    </div>
+  </div>
+</div>

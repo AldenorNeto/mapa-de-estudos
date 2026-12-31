@@ -95,5 +95,17 @@
  "desafio": {
   "pergunta": "Agora cada mensagem é só um aviso de 2 KB com o número e o status do pedido. Vale usar claim check?",
   "resposta": "Não. O aviso já é leve e cabe na fila. O claim check só acrescentaria uma gravação, uma busca e o risco de o conteúdo sumir antes da leitura."
- }
+ },
+ "interativos": [
+  {
+   "arquivo": "estrategias-de-payload",
+   "titulo": "Estratégias de payload",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  },
+  {
+   "arquivo": "desenho-claim-check",
+   "titulo": "Desenho: claim check",
+   "nota": "Desenho feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }

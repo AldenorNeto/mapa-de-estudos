@@ -1,0 +1,23 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="g3">
+      <div class="card">
+        <div class="card-title">Métricas</div>
+        <div class="card-desc">Séries temporais numéricas. Latência p95/p99, throughput, error rate, saturação.</div>
+        <div class="pill-row"><span class="badge b-gray">Prometheus</span><span class="badge b-gray">Datadog</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Logs</div>
+        <div class="card-desc">Eventos discretos com contexto. Debug e auditoria. Caros em volume alto.</div>
+        <div class="pill-row"><span class="badge b-gray">Loki</span><span class="badge b-gray">Elasticsearch</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Traces</div>
+        <div class="card-desc">Rastreio de uma request por todos os serviços. Muito útil em microsserviços.</div>
+        <div class="pill-row"><span class="badge b-gray">Jaeger</span><span class="badge b-gray">Tempo</span></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:4px">Estruturas probabilísticas em observabilidade: HyperLogLog para contar usuários únicos por minuto, Quantile Sketch para p99 de latência, Count-Min Sketch para top endpoints com mais erros — tudo sem guardar cada evento individualmente.</div>
+  </div>
+</div>

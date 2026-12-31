@@ -1,0 +1,82 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light dark;--border-radius-md:8px;--color-text-primary:#1b2630;--color-text-secondary:#51606d;--color-background-secondary:#e6eaee;--color-border-tertiary:#c3ccd4;
+--color-text-info:#0b4f79;--color-background-info:#e3f0f9;--color-border-info:#2b7bb0;--color-text-warning:#7a4b00;--color-background-warning:#fbf0d9;--color-border-warning:#b07a1a;--color-text-danger:#8f1d1d;--color-background-danger:#fbe5e5;--color-border-danger:#c24141}
+@media(prefers-color-scheme:dark){:root{--color-text-primary:#e6edf3;--color-text-secondary:#9fb0be;--color-background-secondary:#0d1319;--color-border-tertiary:#2f3d4a;
+--color-text-info:#a8d4f2;--color-background-info:#10283a;--color-text-warning:#f2d18f;--color-background-warning:#33270f;--color-text-danger:#f5b4b4;--color-background-danger:#3a1717}}
+html,body{margin:0;background:transparent}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+input[type=range]{width:100%;min-width:0;height:28px}
+/* Folhas de estudo e desenhos */
+:root{--color-background-primary:#fff;--color-background-success:#e2f4e8;--color-text-success:#135c33;--color-text-tertiary:#748391;--color-border-secondary:#aab6c0;--border-radius-lg:12px;--font-mono:ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--color-background-primary:#151d25;--color-background-success:#10321f;--color-text-success:#aee3c2;--color-border-secondary:#45566a}}
+:where(.folha,.folha *){box-sizing:border-box;margin:0;padding:0}
+.folha{font-size:14px;line-height:1.5;color:var(--color-text-primary);overflow-wrap:anywhere}
+.folha .card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.folha .card-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.folha :is(.card-desc,.desc,.flow-text){font-size:13px;color:var(--color-text-secondary)}
+.folha :is(.grid2,.grid3,.g2,.g3){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:10px}
+.folha table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+.folha :is(th,td){text-align:left;padding:6px;border-bottom:1px solid var(--color-border-tertiary);vertical-align:top;overflow-wrap:anywhere}
+.folha th{font-size:11px;color:var(--color-text-secondary)}
+.folha .code{font-family:var(--font-mono);font-size:11px;line-height:1.8;white-space:pre;overflow-x:auto;overflow-wrap:normal;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:10px}
+.folha code{font-family:var(--font-mono);font-size:.92em}
+.folha .badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:12px}
+.folha .b-blue{background:var(--color-background-info);color:var(--color-text-info)}.folha .b-green{background:var(--color-background-success);color:var(--color-text-success)}
+.folha .b-warn{background:var(--color-background-warning);color:var(--color-text-warning)}.folha .b-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+.folha .b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.folha :is(.pill-row,.pills){display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.folha :is(.callout,.gap-callout,.callout-warn){border-left:3px solid var(--color-border-info);background:var(--color-background-info);color:var(--color-text-info);font-size:13px;padding:10px 12px;margin:8px 0 12px}
+.folha .callout-warn{border-color:var(--color-border-warning);background:var(--color-background-warning);color:var(--color-text-warning)}
+.folha .term{font-weight:600}.folha .highlight{background:var(--color-background-warning)}
+.folha .flow-step{display:flex;gap:10px;margin-bottom:8px}.folha .flow-num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--color-background-secondary);text-align:center;font-size:11px;line-height:22px}
+.folha :is(.vs-mid,.arrow-down){text-align:center;font-size:11px;color:var(--color-text-secondary)}
+.desenho{overflow-x:auto;background:#fff;border-radius:12px}.desenho svg{display:block;min-width:600px;height:auto}
+@media(max-width:520px){.folha table{display:block;overflow-x:auto}.folha :is(th,td){overflow-wrap:break-word;min-width:64px}}
+</style></head><body><div class="folha">
+<div class="sec">
+    
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">LSM Tree (Log-Structured Merge)</div>
+        <div class="card-desc" style="margin-bottom:8px">Escrita vai para memória (MemTable) → flush para disco em SSTables imutáveis → merge periódico (compaction).</div>
+        <div class="pill-row" style="margin-bottom:8px"><span class="badge b-green">escrita muito rápida</span><span class="badge b-warn">leitura pode ser lenta</span></div>
+        <table>
+          <thead><tr><th>Usa LSM</th><th>Usa B-Tree</th></tr></thead>
+          <tbody>
+            <tr><td>Cassandra, RocksDB, LevelDB, HBase</td><td>PostgreSQL, MySQL (InnoDB), SQLite</td></tr>
+            <tr><td>Cargas write-heavy</td><td>Leitura frequente, OLTP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Columnar Storage (Parquet / ORC)</div>
+        <div class="card-desc" style="margin-bottom:8px">Dados armazenados por coluna, não por linha. Leitura analítica lê só as colunas necessárias.</div>
+        <div class="code">Row store (OLTP):
+linha1: [id=1, nome="Ana", age=30]
+linha2: [id=2, nome="Bob", age=25]
+
+Columnar (OLAP):
+col_id:   [1, 2, 3, ...]
+col_nome: ["Ana","Bob",...]
+col_age:  [30, 25, ...]</div>
+        <div class="callout" style="margin-top:8px">SELECT age FROM users lê só col_age: uma fração dos bytes de um row store (depende das colunas e da compressão).</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <table>
+        <thead><tr><th>Tipo</th><th>Padrão de acesso</th><th>Otimizado para</th><th>Exemplos</th></tr></thead>
+        <tbody>
+          <tr><td class="term">OLTP</td><td>Muitas transações pequenas</td><td>Escrita, latência baixa</td><td>PostgreSQL, MySQL, MongoDB</td></tr>
+          <tr><td class="term">OLAP</td><td>Queries analíticas grandes</td><td>Leitura de colunas, throughput</td><td>BigQuery, Redshift, ClickHouse</td></tr>
+          <tr><td class="term">HTAP</td><td>Híbrido</td><td>Os dois ao mesmo tempo</td><td>TiDB, SingleStore</td></tr>
+          <tr><td class="term">Data Lake</td><td>Armazenamento bruto</td><td>Custo, flexibilidade</td><td>S3 + Delta Lake / Iceberg</td></tr>
+          <tr><td class="term">Data Warehouse</td><td>Dados estruturados / curados</td><td>BI, dashboards</td><td>Snowflake, BigQuery, Redshift</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<style>@media(max-width:520px){.row{flex-wrap:wrap;gap:4px 12px}.row label{min-width:100%}.grid4{grid-template-columns:repeat(2,1fr)}}
+.formula{white-space:pre-wrap;overflow-wrap:anywhere}
+body{padding:0 4px}.row input[type=range]{flex:1 1 0}.val{flex-shrink:0}
+@media(max-width:520px){.w .ctl,.w .stages{grid-template-columns:1fr}.w .st-m{min-height:0}}
+</style><script>new ResizeObserver(()=>parent.postMessage({altura:document.body.scrollHeight},"*")).observe(document.body)</script></body></html>

@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light dark;--border-radius-md:8px;--color-text-primary:#1b2630;--color-text-secondary:#51606d;--color-background-secondary:#e6eaee;--color-border-tertiary:#c3ccd4;
+--color-text-info:#0b4f79;--color-background-info:#e3f0f9;--color-border-info:#2b7bb0;--color-text-warning:#7a4b00;--color-background-warning:#fbf0d9;--color-border-warning:#b07a1a;--color-text-danger:#8f1d1d;--color-background-danger:#fbe5e5;--color-border-danger:#c24141}
+@media(prefers-color-scheme:dark){:root{--color-text-primary:#e6edf3;--color-text-secondary:#9fb0be;--color-background-secondary:#0d1319;--color-border-tertiary:#2f3d4a;
+--color-text-info:#a8d4f2;--color-background-info:#10283a;--color-text-warning:#f2d18f;--color-background-warning:#33270f;--color-text-danger:#f5b4b4;--color-background-danger:#3a1717}}
+html,body{margin:0;background:transparent}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+input[type=range]{width:100%;min-width:0;height:28px}
+/* Folhas de estudo e desenhos */
+:root{--color-background-primary:#fff;--color-background-success:#e2f4e8;--color-text-success:#135c33;--color-text-tertiary:#748391;--color-border-secondary:#aab6c0;--border-radius-lg:12px;--font-mono:ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--color-background-primary:#151d25;--color-background-success:#10321f;--color-text-success:#aee3c2;--color-border-secondary:#45566a}}
+:where(.folha,.folha *){box-sizing:border-box;margin:0;padding:0}
+.folha{font-size:14px;line-height:1.5;color:var(--color-text-primary);overflow-wrap:anywhere}
+.folha .card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.folha .card-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.folha :is(.card-desc,.desc,.flow-text){font-size:13px;color:var(--color-text-secondary)}
+.folha :is(.grid2,.grid3,.g2,.g3){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:10px}
+.folha table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+.folha :is(th,td){text-align:left;padding:6px;border-bottom:1px solid var(--color-border-tertiary);vertical-align:top;overflow-wrap:anywhere}
+.folha th{font-size:11px;color:var(--color-text-secondary)}
+.folha .code{font-family:var(--font-mono);font-size:11px;line-height:1.8;white-space:pre;overflow-x:auto;overflow-wrap:normal;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:10px}
+.folha code{font-family:var(--font-mono);font-size:.92em}
+.folha .badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:12px}
+.folha .b-blue{background:var(--color-background-info);color:var(--color-text-info)}.folha .b-green{background:var(--color-background-success);color:var(--color-text-success)}
+.folha .b-warn{background:var(--color-background-warning);color:var(--color-text-warning)}.folha .b-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+.folha .b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.folha :is(.pill-row,.pills){display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.folha :is(.callout,.gap-callout,.callout-warn){border-left:3px solid var(--color-border-info);background:var(--color-background-info);color:var(--color-text-info);font-size:13px;padding:10px 12px;margin:8px 0 12px}
+.folha .callout-warn{border-color:var(--color-border-warning);background:var(--color-background-warning);color:var(--color-text-warning)}
+.folha .term{font-weight:600}.folha .highlight{background:var(--color-background-warning)}
+.folha .flow-step{display:flex;gap:10px;margin-bottom:8px}.folha .flow-num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--color-background-secondary);text-align:center;font-size:11px;line-height:22px}
+.folha :is(.vs-mid,.arrow-down){text-align:center;font-size:11px;color:var(--color-text-secondary)}
+.desenho{overflow-x:auto;background:#fff;border-radius:12px}.desenho svg{display:block;min-width:600px;height:auto}
+@media(max-width:520px){.folha table{display:block;overflow-x:auto}.folha :is(th,td){overflow-wrap:break-word;min-width:64px}}
+</style></head><body><div class="folha">
+<div class="sec">
+    
+    <div class="callout">DSL de ações = vocabulário fechado de operações que o agente pode pedir, com schema e tipos. Troca linguagem natural por uma interface estruturada e validável.</div>
+    <div class="code">{
+  "action": "refund.create",
+  "args": { "order_id": "A123", "amount": 49.90, "currency": "BRL" },
+  "idempotency_key": "req-8f3a",
+  "dry_run": false
+}</div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="card-title">Validação de schema</div>
+        <div class="card-desc">Campos, tipos, ranges. JSON Schema, Pydantic, Zod.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Validação semântica</div>
+        <div class="card-desc">O pedido existe? O estado dele permite reembolso?</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Validação de política</div>
+        <div class="card-desc">Este agente pode, com este valor, agora?</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Interface de ação</th><th>Validável</th><th>Expressividade</th><th>Risco</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Linguagem natural livre</td><td><span class="badge b-red">não</span></td><td>máxima</td><td><span class="badge b-red">alto</span></td></tr>
+        <tr><td class="term">Function calling (JSON schema)</td><td><span class="badge b-warn">só argumentos</span></td><td>média</td><td><span class="badge b-warn">médio</span></td></tr>
+        <tr><td class="term">DSL de ações + política</td><td><span class="badge b-green">args + semântica</span></td><td>controlada</td><td><span class="badge b-green">baixo</span></td></tr>
+        <tr><td class="term">Código livre (Python/bash)</td><td><span class="badge b-red">quase não</span></td><td>máxima</td><td><span class="badge b-red">alto, exige sandbox</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card-title" style="margin:14px 0 8px">Zoom de abstração: onde colocar a DSL?</div>
+    <table>
+      <thead><tr><th>Nível</th><th>Exemplo</th><th>Política</th><th>Flexibilidade</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Baixo (primitivas)</td><td><code>http.request</code>, <code>fs.write</code>, <code>shell.exec</code></td><td><span class="badge b-red">frágil: filtra URL, caminho</span></td><td>alta</td></tr>
+        <tr><td class="term">Médio (ferramentas)</td><td><code>crm.update_contact</code>, <code>email.send</code></td><td><span class="badge b-warn">boa</span></td><td>média</td></tr>
+        <tr><td class="term">Alto (negócio)</td><td><code>refund.create</code>, <code>order.cancel</code></td><td><span class="badge b-green">ótima</span></td><td>baixa</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">Quanto mais perto da ação de negócio, mais simples a política. Primitivas obrigam a regular argumentos arbitrários. Nomes de ações e notas de risco das tabelas são exemplos e juízo aproximado, não uma classificação padrão.</div>
+    <div class="pills">
+      <span class="badge b-gray">vocabulário pequeno</span><span class="badge b-gray">tipos fortes</span><span class="badge b-gray">idempotency_key</span><span class="badge b-gray">dry_run</span><span class="badge b-gray">versionada</span><span class="badge b-gray">erros estruturados</span>
+    </div>
+  </div>
+</div>
+<style>@media(max-width:520px){.row{flex-wrap:wrap;gap:4px 12px}.row label{min-width:100%}.grid4{grid-template-columns:repeat(2,1fr)}}
+.formula{white-space:pre-wrap;overflow-wrap:anywhere}
+body{padding:0 4px}.row input[type=range]{flex:1 1 0}.val{flex-shrink:0}
+@media(max-width:520px){.w .ctl,.w .stages{grid-template-columns:1fr}.w .st-m{min-height:0}}
+</style><script>new ResizeObserver(()=>parent.postMessage({altura:document.body.scrollHeight},"*")).observe(document.body)</script></body></html>

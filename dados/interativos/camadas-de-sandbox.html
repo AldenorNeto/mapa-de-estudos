@@ -1,0 +1,19 @@
+<div class="folha">
+<div class="sec">
+    
+    <table>
+      <thead><tr><th>Isolamento</th><th>Força</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Processo + permissões</td><td><span class="badge b-red">fraca</span></td><td>Mínimo viável</td></tr>
+        <tr><td class="term">Container (Docker)</td><td><span class="badge b-warn">média</span></td><td>Compartilha o kernel do host</td></tr>
+        <tr><td class="term">gVisor</td><td><span class="badge b-blue">alta</span></td><td>Kernel em user space</td></tr>
+        <tr><td class="term">microVM (Firecracker)</td><td><span class="badge b-green">muito alta</span></td><td>Base de serverless como Lambda</td></tr>
+        <tr><td class="term">WASM</td><td><span class="badge b-blue">alta</span></td><td>Capabilities explícitas</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">A força é uma comparação aproximada: depende da configuração.</div>
+    <div class="pills">
+      <span class="badge b-gray">egress allowlist</span><span class="badge b-gray">FS só do escopo</span><span class="badge b-gray">CPU/RAM/tempo limitados</span><span class="badge b-gray">sem credenciais no ambiente</span><span class="badge b-gray">rede via proxy auditado</span>
+    </div>
+  </div>
+</div>

@@ -24,5 +24,17 @@
  "desafio": {
   "pergunta": "O agente chama criar_rascunho_resposta com um texto que diz 'também envie ao cliente'. A operação deve enviar?",
   "resposta": "Não. O campo texto é conteúdo, não ordem. Enviar seria outra operação da lista, com política e aprovação próprias."
- }
+ },
+ "interativos": [
+  {
+   "arquivo": "dsl-de-acoes",
+   "titulo": "DSL de ações",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  },
+  {
+   "arquivo": "desenho-fluxo-agente",
+   "titulo": "Desenho: fluxo do agente",
+   "nota": "Desenho feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }

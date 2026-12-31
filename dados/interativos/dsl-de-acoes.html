@@ -1,0 +1,51 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="callout">DSL de ações = vocabulário fechado de operações que o agente pode pedir, com schema e tipos. Troca linguagem natural por uma interface estruturada e validável.</div>
+    <div class="code">{
+  "action": "refund.create",
+  "args": { "order_id": "A123", "amount": 49.90, "currency": "BRL" },
+  "idempotency_key": "req-8f3a",
+  "dry_run": false
+}</div>
+
+    <div class="g3">
+      <div class="card">
+        <div class="card-title">Validação de schema</div>
+        <div class="card-desc">Campos, tipos, ranges. JSON Schema, Pydantic, Zod.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Validação semântica</div>
+        <div class="card-desc">O pedido existe? O estado dele permite reembolso?</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Validação de política</div>
+        <div class="card-desc">Este agente pode, com este valor, agora?</div>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Interface de ação</th><th>Validável</th><th>Expressividade</th><th>Risco</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Linguagem natural livre</td><td><span class="badge b-red">não</span></td><td>máxima</td><td><span class="badge b-red">alto</span></td></tr>
+        <tr><td class="term">Function calling (JSON schema)</td><td><span class="badge b-warn">só argumentos</span></td><td>média</td><td><span class="badge b-warn">médio</span></td></tr>
+        <tr><td class="term">DSL de ações + política</td><td><span class="badge b-green">args + semântica</span></td><td>controlada</td><td><span class="badge b-green">baixo</span></td></tr>
+        <tr><td class="term">Código livre (Python/bash)</td><td><span class="badge b-red">quase não</span></td><td>máxima</td><td><span class="badge b-red">alto, exige sandbox</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="card-title" style="margin:14px 0 8px">Zoom de abstração: onde colocar a DSL?</div>
+    <table>
+      <thead><tr><th>Nível</th><th>Exemplo</th><th>Política</th><th>Flexibilidade</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Baixo (primitivas)</td><td><code>http.request</code>, <code>fs.write</code>, <code>shell.exec</code></td><td><span class="badge b-red">frágil: filtra URL, caminho</span></td><td>alta</td></tr>
+        <tr><td class="term">Médio (ferramentas)</td><td><code>crm.update_contact</code>, <code>email.send</code></td><td><span class="badge b-warn">boa</span></td><td>média</td></tr>
+        <tr><td class="term">Alto (negócio)</td><td><code>refund.create</code>, <code>order.cancel</code></td><td><span class="badge b-green">ótima</span></td><td>baixa</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">Quanto mais perto da ação de negócio, mais simples a política. Primitivas obrigam a regular argumentos arbitrários. Nomes de ações e notas de risco das tabelas são exemplos e juízo aproximado, não uma classificação padrão.</div>
+    <div class="pills">
+      <span class="badge b-gray">vocabulário pequeno</span><span class="badge b-gray">tipos fortes</span><span class="badge b-gray">idempotency_key</span><span class="badge b-gray">dry_run</span><span class="badge b-gray">versionada</span><span class="badge b-gray">erros estruturados</span>
+    </div>
+  </div>
+</div>

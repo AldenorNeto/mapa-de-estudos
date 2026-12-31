@@ -1,0 +1,23 @@
+<div class="folha">
+<div class="section">
+    
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title">SLI — Indicator</div>
+        <div class="card-desc">Métrica real que você mede: latência p99, % de erros, disponibilidade.</div>
+        <div class="pill-row"><span class="badge b-gray">o número medido</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">SLO — Objective</div>
+        <div class="card-desc">Meta interna para o SLI: "p99 latência &lt; 300ms em 30 dias".</div>
+        <div class="pill-row"><span class="badge b-blue">meta do time</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">SLA — Agreement</div>
+        <div class="card-desc">Contrato com o cliente, com consequência se descumprido (ex.: crédito na fatura). Costuma ser mais frouxo que o SLO, então furar o SLO não é furar o SLA.</div>
+        <div class="pill-row"><span class="badge b-red">contrato externo</span></div>
+      </div>
+    </div>
+    <div class="gap-callout">Error budget = 100% − SLO. Ex.: SLO de 99,9% de disponibilidade em 30 dias → budget de 43,2 min fora do ar. Quando o budget acaba, a política usual é segurar lançamentos e priorizar confiabilidade.</div>
+  </div>
+</div>

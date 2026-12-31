@@ -1,0 +1,25 @@
+<div class="folha">
+<div class="section">
+    
+    <div class="vs-row">
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title">Fat message</div>
+        <div class="code" style="font-size:10px;padding:.5rem .75rem">{ "videoId": "abc",
+  "images": [...],
+  "audio": "base64...",
+  "options": { ... } }</div>
+        <div class="pill-row" style="margin-top:8px"><span class="badge b-green">sem busca extra</span><span class="badge b-warn">mensagem grande</span></div>
+        <div class="card-desc" style="margin-top:8px">Adequado para jobs pequenos, sistemas simples ou quando o worker não tem acesso ao DB. Binário em base64 cresce cerca de 33%.</div>
+      </div>
+      <div class="vs-mid">vs</div>
+      <div class="card" style="margin-bottom:0">
+        <div class="card-title">Thin message (claim check)</div>
+        <div class="code" style="font-size:10px;padding:.5rem .75rem">{ "jobId": "xyz" }
+// worker busca no DB/S3</div>
+        <div class="pill-row" style="margin-top:8px"><span class="badge b-green">mensagem pequena</span><span class="badge b-warn">+1 busca</span></div>
+        <div class="card-desc" style="margin-top:8px">Preferível em escala. O ID é o "cheque" — o worker vai buscar os dados onde estão.</div>
+      </div>
+    </div>
+    <div class="gap-callout" style="margin-top:10px">Padrão <strong style="font-weight:500">Claim Check</strong>: manda só o ID na fila, armazena o payload num objeto externo (S3, DB, Redis). Reduz pressão no broker e permite payloads grandes, limitados pelo armazenamento e não pelo broker.</div>
+  </div>
+</div>

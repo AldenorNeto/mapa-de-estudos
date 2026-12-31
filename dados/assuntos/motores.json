@@ -88,5 +88,12 @@
   "pergunta": "O painel agora precisa mostrar cada exibição com no máximo um minuto de atraso. O que muda no desenho das cópias por hora?",
   "resposta": "A cópia precisa rodar em intervalos menores que um minuto, ou o painel ler também os registros recentes. A cópia por hora já não atende."
  },
- "padrao": true
+ "padrao": true,
+ "interativos": [
+  {
+   "arquivo": "motores-no-disco",
+   "titulo": "O que acontece no disco",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }

@@ -1,0 +1,15 @@
+<div class="folha">
+<div class="sec">
+    
+    <table>
+      <thead><tr><th>Mecanismo</th><th>O que é</th><th>Garante</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Function calling</td><td>Modelo emite chamada com args em JSON</td><td>Formato de chamada; sem modo estrito, os args podem fugir do schema</td></tr>
+        <tr><td class="term">Structured outputs</td><td>Decodificação restrita ao schema</td><td>Saída no formato do schema (subconjunto de JSON Schema), salvo recusa ou corte; não garante valores corretos</td></tr>
+        <tr><td class="term">MCP</td><td>Protocolo aberto para expor ferramentas, recursos e prompts a aplicações com LLM</td><td>Interoperabilidade</td></tr>
+        <tr><td class="term">Code execution</td><td>Agente escreve e roda código</td><td>Flexibilidade, exige sandbox</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">MCP padroniza o encanamento, não a segurança. O policy engine deve ficar entre o agente e o servidor MCP.</div>
+  </div>
+</div>

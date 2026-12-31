@@ -1,0 +1,23 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="g3">
+      <div class="card">
+        <div class="card-title">EDA</div>
+        <div class="card-desc">Serviços se comunicam por eventos. Baixo acoplamento — produtor não sabe quem consome.</div>
+        <div class="pill-row"><span class="badge b-green">desacoplado</span><span class="badge b-gray">assíncrono</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Event Sourcing</div>
+        <div class="card-desc">Estado atual = aplicar os eventos em sequência. A fonte da verdade é um log de eventos append-only; snapshots encurtam o replay.</div>
+        <div class="pill-row"><span class="badge b-blue">auditoria total</span><span class="badge b-warn">replay caro</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">CQRS</div>
+        <div class="card-desc">Separa escrita (commands) de leitura (queries). Cada lado pode ter seu modelo e ser otimizado à parte.</div>
+        <div class="pill-row"><span class="badge b-green">escala separada</span><span class="badge b-warn">leitura pode atrasar</span></div>
+      </div>
+    </div>
+    <div class="callout">Os três combinam bem, mas nenhum exige os outros: Event Sourcing guarda os eventos → EDA os propaga → CQRS cria visões de leitura otimizadas.</div>
+  </div>
+</div>

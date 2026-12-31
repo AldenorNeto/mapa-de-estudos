@@ -1,0 +1,26 @@
+<div class="folha">
+<div class="sec">
+    
+    <table>
+      <thead><tr><th>Padrão</th><th>Ideia</th><th>Quando</th><th>Risco</th></tr></thead>
+      <tbody>
+        <tr><td class="term">ReAct</td><td>pensa → age → observa, em loop</td><td>Exploratório</td><td>Loops, custo</td></tr>
+        <tr><td class="term">Plan-and-Execute</td><td>planeja tudo, depois executa</td><td>Passos previsíveis</td><td>Plano rígido</td></tr>
+        <tr><td class="term">Reflexion</td><td>tenta, recebe avaliação, escreve o que errou e tenta de novo</td><td>Há sinal para avaliar (teste, verificador)</td><td>Custo cresce a cada tentativa</td></tr>
+        <tr><td class="term">Orchestrator-worker</td><td>coordenador delega a sub-agentes</td><td>Tarefas paralelizáveis</td><td>Perda de contexto</td></tr>
+        <tr><td class="term">Router</td><td>classifica e encaminha</td><td>Muitos domínios</td><td>Erro de roteamento</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">Plan-and-Execute combina bem com policy engine: dá para conferir o plano inteiro antes do primeiro passo. A política ainda roda em cada ação, porque argumentos podem depender de resultados anteriores.</div>
+    <table>
+      <thead><tr><th>Memória</th><th>Onde vive</th><th>Limite</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Curto prazo</td><td>Janela de contexto</td><td>Cara e finita</td></tr>
+        <tr><td class="term">Longo prazo (semântica)</td><td>Vector store ou DB</td><td>Recuperação imprecisa</td></tr>
+        <tr><td class="term">Episódica</td><td>Log de tarefas passadas</td><td>Precisa de curadoria</td></tr>
+        <tr><td class="term">Procedural</td><td>Skills e prompts versionados</td><td>Drift de versão</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">Episódica e procedural também duram além da conversa: são tipos de memória de longo prazo.</div>
+  </div>
+</div>

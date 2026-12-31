@@ -1,0 +1,18 @@
+<div class="folha">
+<div class="sec">
+    
+    <table>
+      <thead><tr><th>Ameaça</th><th>O que é</th><th>Mitigação</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Prompt injection direta</td><td>Usuário tenta sobrescrever instruções</td><td>Política fora do prompt; DSL fechada</td></tr>
+        <tr><td class="term">Prompt injection indireta</td><td>Instrução escondida em página, email ou doc lido pelo agente</td><td>Tratar como dado; isolar contexto não confiável; aprovação em ações sensíveis</td></tr>
+        <tr><td class="term">Confused deputy</td><td>Agente usa as próprias permissões a mando de terceiro</td><td>Credenciais do usuário (on-behalf-of)</td></tr>
+        <tr><td class="term">Exfiltração</td><td>Dado sai por URL, email, imagem markdown</td><td>Egress allowlist; política de destino</td></tr>
+        <tr><td class="term">Excesso de agência</td><td>Agente com poder demais</td><td>Menor privilégio; tokens curtos por tarefa</td></tr>
+        <tr><td class="term">Loop e custo</td><td>Agente repete sem fim</td><td>Limite de passos, orçamento de tokens, timeout</td></tr>
+      </tbody>
+    </table>
+    <div class="callout-warn">Trifeta letal: dados privados + conteúdo não confiável + canal de saída externo no mesmo agente. Remova ao menos uma das três.</div>
+    <div class="callout">As mitigações reduzem o risco; nenhuma elimina prompt injection sozinha.</div>
+  </div>
+</div>

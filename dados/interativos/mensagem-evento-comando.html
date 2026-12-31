@@ -1,0 +1,44 @@
+<div class="folha">
+<div class="section">
+    
+
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title">Comando <span class="badge b-blue" style="margin-left:4px">→ intenção</span></div>
+        <div class="card-desc" style="margin-bottom:8px">Pede que algo seja feito. Tem um destinatário específico. Pode ser rejeitado.</div>
+        <div class="code" style="font-size:10px;padding:.5rem .75rem">{ "action": "process_video",
+  "videoId": "abc123" }</div>
+        <div class="pill-row"><span class="badge b-gray">imperativo</span><span class="badge b-gray">1 consumer</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Evento <span class="badge b-green" style="margin-left:4px">→ fato</span></div>
+        <div class="card-desc" style="margin-bottom:8px">Algo que aconteceu. Imutável. Ninguém precisa ouvir — mas qualquer um pode.</div>
+        <div class="code" style="font-size:10px;padding:.5rem .75rem">{ "event": "order_placed",
+  "orderId": "xyz",
+  "at": 1719000000 }</div>
+        <div class="pill-row"><span class="badge b-gray">passado</span><span class="badge b-gray">N consumers</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Mensagem <span class="badge b-warn" style="margin-left:4px">→ envelope</span></div>
+        <div class="card-desc" style="margin-bottom:8px">O envelope genérico que carrega um evento ou comando. É o nível do broker — não semântico.</div>
+        <div class="code" style="font-size:10px;padding:.5rem .75rem">body:       bytes
+routing_key: "orders"
+headers: { type: "event" }</div>
+        <div class="pill-row"><span class="badge b-gray">nível broker</span><span class="badge b-gray">opaco</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <table>
+        <thead><tr><th>Dimensão</th><th>Comando</th><th>Evento</th></tr></thead>
+        <tbody>
+          <tr><td>Quem define o destino</td><td>Producer</td><td>Consumer escolhe se quer ouvir</td></tr>
+          <tr><td>Pode ser rejeitado</td><td>Sim (NACK, erro)</td><td>Não — já aconteceu</td></tr>
+          <tr><td>Número de consumers</td><td>Geralmente 1</td><td>0 a N</td></tr>
+          <tr><td>Exemplo de padrão</td><td>Work Queue</td><td>Pub/Sub (fanout/topic)</td></tr>
+          <tr><td>No RabbitMQ</td><td>Em geral, direct ou default exchange</td><td>Em geral, fanout ou topic exchange</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

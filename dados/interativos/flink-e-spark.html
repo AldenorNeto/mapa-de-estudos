@@ -1,0 +1,17 @@
+<div class="folha">
+<div class="sec">
+    
+    <table>
+      <thead><tr><th>Dimensão</th><th>Apache Flink</th><th>Spark Structured Streaming</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Modelo de execução</td><td>True streaming (evento a evento)</td><td>Micro-batch por padrão; há Real-time Mode desde o 4.1</td></tr>
+        <tr><td class="term">Latência</td><td>Milissegundos</td><td>~100 ms no mínimo em micro-batch; milissegundos no Real-time Mode (com restrições)</td></tr>
+        <tr><td class="term">Event time</td><td>Nativo, primeira classe</td><td>Suportado, com watermark</td></tr>
+        <tr><td class="term">State management</td><td>Rico, RocksDB nativo</td><td>RocksDB disponível; transformWithState desde o 4.0</td></tr>
+        <tr><td class="term">Batch unificado</td><td>Possível, mas foco é stream</td><td>Foco é batch + streaming</td></tr>
+        <tr><td class="term">Curva de aprendizado</td><td>Alta</td><td>Menor, pela API DataFrame (opinião)</td></tr>
+        <tr><td class="term">Quando usar</td><td>Latência crítica, estado complexo</td><td>Equipe já usa Spark, batch+stream</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+<div class="folha">
+<div class="sec">
+    
+    <table>
+      <thead><tr><th>Conceito</th><th>Resolve</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Idempotência</td><td>Retry sem duplicar efeito</td></tr>
+        <tr><td class="term">Retry + backoff + jitter</td><td>Falhas transitórias</td></tr>
+        <tr><td class="term">Saga / compensação</td><td>Compensar passos já feitos numa falha parcial (nem tudo tem volta)</td></tr>
+        <tr><td class="term">Workflow durável</td><td>Retomar agente após crash (Temporal, Step Functions)</td></tr>
+        <tr><td class="term">Outbox</td><td>Gravar estado e evento na mesma transação; a publicação vem depois e pode repetir</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Classe da ação</th><th>Exemplo</th><th>Política típica</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Leitura</td><td><code>db.query</code></td><td><span class="badge b-green">allow</span> com limite de linhas</td></tr>
+        <tr><td class="term">Escrita reversível</td><td>rascunho, tag</td><td><span class="badge b-green">allow</span> + log</td></tr>
+        <tr><td class="term">Escrita irreversível</td><td>enviar email, pagar, deletar</td><td><span class="badge b-warn">require_approval</span> ou limite</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">As classes e políticas acima são exemplo.</div>
+  </div>
+</div>

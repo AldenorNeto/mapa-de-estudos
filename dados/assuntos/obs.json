@@ -124,5 +124,12 @@
   "pergunta": "A taxa de erro do checkout subiu, e o log do checkout só mostra que a compra expirou. Qual sinal descobre em qual serviço a espera começa?",
   "resposta": "O trace. Ele segue a compra pelos serviços e mostra qual salto leva o tempo. A métrica confirma que o problema é recorrente, mas não aponta o serviço."
  },
- "padrao": true
+ "padrao": true,
+ "interativos": [
+  {
+   "arquivo": "tres-pilares",
+   "titulo": "Os três pilares",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }

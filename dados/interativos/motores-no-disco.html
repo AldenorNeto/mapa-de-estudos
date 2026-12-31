@@ -1,0 +1,45 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">LSM Tree (Log-Structured Merge)</div>
+        <div class="card-desc" style="margin-bottom:8px">Escrita vai para memória (MemTable) → flush para disco em SSTables imutáveis → merge periódico (compaction).</div>
+        <div class="pill-row" style="margin-bottom:8px"><span class="badge b-green">escrita muito rápida</span><span class="badge b-warn">leitura pode ser lenta</span></div>
+        <table>
+          <thead><tr><th>Usa LSM</th><th>Usa B-Tree</th></tr></thead>
+          <tbody>
+            <tr><td>Cassandra, RocksDB, LevelDB, HBase</td><td>PostgreSQL, MySQL (InnoDB), SQLite</td></tr>
+            <tr><td>Cargas write-heavy</td><td>Leitura frequente, OLTP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Columnar Storage (Parquet / ORC)</div>
+        <div class="card-desc" style="margin-bottom:8px">Dados armazenados por coluna, não por linha. Leitura analítica lê só as colunas necessárias.</div>
+        <div class="code">Row store (OLTP):
+linha1: [id=1, nome="Ana", age=30]
+linha2: [id=2, nome="Bob", age=25]
+
+Columnar (OLAP):
+col_id:   [1, 2, 3, ...]
+col_nome: ["Ana","Bob",...]
+col_age:  [30, 25, ...]</div>
+        <div class="callout" style="margin-top:8px">SELECT age FROM users lê só col_age: uma fração dos bytes de um row store (depende das colunas e da compressão).</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <table>
+        <thead><tr><th>Tipo</th><th>Padrão de acesso</th><th>Otimizado para</th><th>Exemplos</th></tr></thead>
+        <tbody>
+          <tr><td class="term">OLTP</td><td>Muitas transações pequenas</td><td>Escrita, latência baixa</td><td>PostgreSQL, MySQL, MongoDB</td></tr>
+          <tr><td class="term">OLAP</td><td>Queries analíticas grandes</td><td>Leitura de colunas, throughput</td><td>BigQuery, Redshift, ClickHouse</td></tr>
+          <tr><td class="term">HTAP</td><td>Híbrido</td><td>Os dois ao mesmo tempo</td><td>TiDB, SingleStore</td></tr>
+          <tr><td class="term">Data Lake</td><td>Armazenamento bruto</td><td>Custo, flexibilidade</td><td>S3 + Delta Lake / Iceberg</td></tr>
+          <tr><td class="term">Data Warehouse</td><td>Dados estruturados / curados</td><td>BI, dashboards</td><td>Snowflake, BigQuery, Redshift</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

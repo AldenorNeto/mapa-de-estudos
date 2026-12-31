@@ -1,0 +1,58 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="callout">Componente que decide o que é permitido antes de qualquer ação rodar. Separa o que o agente quer fazer (intenção/plano) do que ele pode fazer (políticas).</div>
+
+    <table>
+      <thead><tr><th>Sigla</th><th>Papel</th><th>No agente</th></tr></thead>
+      <tbody>
+        <tr><td class="term">PEP · Enforcement</td><td>Intercepta e aplica a decisão</td><td>Executor, antes da chamada</td></tr>
+        <tr><td class="term">PDP · Decision</td><td>Decide allow/deny</td><td>O policy engine</td></tr>
+        <tr><td class="term">PIP · Information</td><td>Fornece contexto</td><td>Papel do usuário, saldo, horário</td></tr>
+        <tr><td class="term">PAP · Administration</td><td>Onde se escrevem políticas</td><td>Repositório Git + CI</td></tr>
+      </tbody>
+    </table>
+
+    <div class="g2">
+      <div>
+        <table>
+          <thead><tr><th>Decisão</th><th>Efeito</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge b-green">allow</span></td><td>executa</td></tr>
+            <tr><td><span class="badge b-red">deny</span></td><td>bloqueia e devolve erro estruturado ao agente</td></tr>
+            <tr><td><span class="badge b-warn">require_approval</span></td><td>pausa até humano decidir</td></tr>
+            <tr><td><span class="badge b-blue">allow + constraints</span></td><td>executa com limites (max_rows, redação de PII)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code" style="margin-bottom:10px">// pseudo-código, não roda em nenhum motor
+default decision = deny
+
+allow  if role == "support"
+      and action == "refund.create"
+      and args.amount &lt;= 100
+
+review if role == "support"
+      and action == "refund.create"
+      and args.amount &gt; 100
+      and args.amount &lt;= 500</div>
+    </div>
+
+    <div class="callout">Os limites acima são exemplo. Cedar responde só allow ou deny (nega por padrão, e forbid vence permit): require_approval e constraints são desenhados por fora. Em OPA/Rego a decisão pode ser um valor qualquer, inclusive essas.</div>
+
+    <table>
+      <thead><tr><th>Modelo</th><th>Decide por</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td class="term">RBAC</td><td>papel</td><td>suporte pode reembolsar</td></tr>
+        <tr><td class="term">ABAC</td><td>atributos (valor, horário, risco)</td><td>reembolso ≤ 100 em horário comercial</td></tr>
+        <tr><td class="term">ReBAC</td><td>relação com o recurso</td><td>só o dono do pedido</td></tr>
+      </tbody>
+    </table>
+    <div class="pills">
+      <span class="badge b-blue">OPA / Rego</span><span class="badge b-blue">Cedar</span><span class="badge b-blue">Casbin</span><span class="badge b-blue">OpenFGA</span><span class="badge b-blue">Cerbos</span>
+    </div>
+    <div class="pills">
+      <span class="badge b-gray">default deny</span><span class="badge b-gray">fora do LLM</span><span class="badge b-gray">avalia antes do efeito</span><span class="badge b-gray">decisão logada</span><span class="badge b-gray">políticas testadas</span>
+    </div>
+  </div>
+</div>

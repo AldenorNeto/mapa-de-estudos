@@ -1,0 +1,31 @@
+<div class="folha">
+<div class="section">
+    
+
+    <div class="code">mensagem = {
+  body:       bytes[]          // conteúdo opaco — broker não lê
+  properties: {
+    headers:       {},         // metadados customizados
+    content_type:  "application/json",
+    delivery_mode: 2,          // 1=transient, 2=persistent (sobrevive a restart em fila durável)
+    expiration:    "60000",    // TTL em ms
+    message_id:    "uuid",
+    timestamp:     unix_ts,
+    reply_to:      "queue.name"
+  }
+}</div>
+
+    <div class="divider"></div>
+    <div class="card-title" style="margin-bottom:10px;font-size:13px;font-weight:500">Onde a mensagem pode estar</div>
+    <table>
+      <thead><tr><th>Estado</th><th>Onde</th><th>Como controlar</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-green">pronta</span></td><td>Na fila, esperando um consumer (RAM e/ou disco)</td><td>Limites da fila: <code>x-max-length</code>, TTL</td></tr>
+        <tr><td><span class="badge b-blue">persistida</span></td><td>Disco (arquivos da classic queue ou log Raft da quorum)</td><td>Classic: <code>delivery_mode: 2</code> + fila <code>durable: true</code>. Quorum: sempre grava em disco</td></tr>
+        <tr><td><span class="badge b-warn">sem ack</span></td><td>Entregue a um consumer; o broker guarda até a confirmação</td><td><code>basic.ack</code> e prefetch (<code>basic.qos</code>)</td></tr>
+        <tr><td><span class="badge b-gray">em trânsito</span></td><td>Buffers TCP</td><td>Publisher confirms; <code>frame_max</code> limita o tamanho de cada frame</td></tr>
+      </tbody>
+    </table>
+    <div class="gap-callout">Regra de ouro: <code>durable: true</code> na fila + <code>delivery_mode: 2</code> na mensagem = sobrevive a restart. Os dois precisam estar ativos. Para saber que o broker já assumiu a mensagem, use publisher confirms.</div>
+  </div>
+</div>

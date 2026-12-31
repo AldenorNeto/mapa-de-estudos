@@ -28,5 +28,12 @@
  "desafio": {
   "pergunta": "O assistente da loja erra o reembolso em 1 de cada 50 casos (número inventado). Qual nível manter, e que controle acrescentar antes de subir?",
   "resposta": "Manter o nível 3, com aprovação humana, e medir os erros por tipo de caso. Subir só quando o erro cair e houver limite de passos."
- }
+ },
+ "interativos": [
+  {
+   "arquivo": "humano-no-loop",
+   "titulo": "Autonomia e humano no circuito",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }

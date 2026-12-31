@@ -72,5 +72,12 @@
   "pergunta": "A loja quer contar clientes distintos de hoje, mas também precisa de cada compra registrada para o fiscal. Qual estrutura serve para a contagem, e ela substitui o registro?",
   "resposta": "O HyperLogLog serve para contar distintos. Ele não substitui o registro, porque não guarda nada individual. O registro das compras continua num banco comum."
  },
- "padrao": true
+ "padrao": true,
+ "interativos": [
+  {
+   "arquivo": "mapa-probabilisticas",
+   "titulo": "Mapa das estruturas",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }

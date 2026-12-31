@@ -1,0 +1,69 @@
+<div class="folha">
+<div class="sec">
+    
+
+    <div class="g2" style="margin-bottom:10px">
+      <div class="card">
+        <div class="card-title">Event time vs processing time</div>
+        <div class="card-desc" style="margin-bottom:10px">Dois relógios diferentes. Quando o resultado depende do momento do fato, use event time.</div>
+        <table>
+          <thead><tr><th>Tipo</th><th>Definição</th><th>Problema</th></tr></thead>
+          <tbody>
+            <tr><td class="term">Event time</td><td>Quando o evento ocorreu</td><td>Eventos chegam atrasados</td></tr>
+            <tr><td class="term">Processing time</td><td>Quando o operador processou (relógio da máquina)</td><td>Fácil, mas não determinístico</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:8px">Atraso típico: sensor IoT transmite às 14:00, chega ao broker às 14:02. Event time = 14:00.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Watermarks</div>
+        <div class="card-desc" style="margin-bottom:8px">Uma afirmação do sistema: "eventos com timestamp &lt; T não vão mais chegar". Permite fechar janelas.</div>
+        <div class="code">watermark = max_event_time_seen
+         − max_out_of_orderness
+
+ex: viu evento T=14:05
+    atraso máx = 30s
+    → watermark = 14:04:30</div>
+        <div class="callout" style="margin-top:8px">Watermark muito conservador = alta latência. Muito agressivo = mais eventos atrasados, que ficam fora da janela (no Flink, descartados por padrão).</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Windowing — três tipos</div>
+      <table>
+        <thead><tr><th>Tipo</th><th>Comportamento</th><th>Exemplo de uso</th><th>Sobreposição</th></tr></thead>
+        <tbody>
+          <tr><td class="term">Tumbling</td><td>Janelas fixas, sem overlap</td><td>Vendas por hora</td><td><span class="badge b-gray">não</span></td></tr>
+          <tr><td class="term">Sliding</td><td>Janelas fixas, com overlap</td><td>Média móvel de 5 min a cada 1 min</td><td><span class="badge b-warn">sim</span></td></tr>
+          <tr><td class="term">Session</td><td>Inatividade define fim da janela</td><td>Sessão de usuário (mais de 30 min parado = nova)</td><td><span class="badge b-gray">não</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">State management</div>
+        <div class="card-desc" style="margin-bottom:8px">Streams com agregação precisam de estado. O estado precisa ser:</div>
+        <div class="code">estado = {
+  persistido  → sobrevive a restart
+  durável     → cópia fora da máquina
+  recuperável → volta do checkpoint
+}</div>
+        <div class="pill-row"><span class="badge b-blue">RocksDB local (Flink)</span><span class="badge b-gray">checkpoint remoto</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Exactly-once semantics</div>
+        <div class="card-desc" style="margin-bottom:8px">Um dos problemas mais difíceis em streaming. Três peças:</div>
+        <table>
+          <thead><tr><th>Peça</th><th>Função</th></tr></thead>
+          <tbody>
+            <tr><td class="term">Checkpoint</td><td>Snapshot consistente do estado</td></tr>
+            <tr><td class="term">Replay</td><td>Reprocessar mensagens desde o checkpoint</td></tr>
+            <tr><td class="term">Saída idempotente ou transacional</td><td>Reprocessar não duplica o efeito externo</td></tr>
+          </tbody>
+        </table>
+        <div class="callout-warn" style="margin-top:8px">At-least-once + idempotência dá o efeito de exactly-once. O checkpoint sozinho garante só o estado interno.</div>
+      </div>
+    </div>
+  </div>
+</div>

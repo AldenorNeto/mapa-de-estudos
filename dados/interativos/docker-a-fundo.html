@@ -1,0 +1,21 @@
+<div class="folha">
+<div class="section">
+    
+    <div class="card">
+      <div class="card-desc" style="margin-bottom:10px"><strong style="font-weight:500">Drill-down</strong> = "furar camadas" para inspecionar algo específico. No contexto de Docker significa sair da visão geral e ir direto ao detalhe de um container, imagem ou recurso.</div>
+      <table>
+        <thead><tr><th>Nível</th><th>Comando / Ferramenta</th><th>O que você vê</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-gray">visão geral</span></td><td><code>docker ps</code></td><td>Todos os containers rodando</td></tr>
+          <tr><td><span class="badge b-blue">drill-down 1</span></td><td><code>docker stats &lt;id&gt;</code></td><td>CPU, RAM, rede e I/O de disco de 1 container, ao vivo</td></tr>
+          <tr><td><span class="badge b-blue">drill-down 2</span></td><td><code>docker inspect &lt;id&gt;</code></td><td>Config completa: mounts, env, redes</td></tr>
+          <tr><td><span class="badge b-blue">drill-down 3</span></td><td><code>docker exec -it &lt;id&gt; sh</code></td><td>Shell dentro do container, se a imagem tiver um</td></tr>
+          <tr><td><span class="badge b-green">nível imagem</span></td><td><code>docker history &lt;img&gt;</code></td><td>Cada layer da imagem + tamanho</td></tr>
+          <tr><td><span class="badge b-green">nível imagem</span></td><td><code>docker image inspect &lt;img&gt;</code></td><td>Configuração e metadados da imagem (o manifesto se vê com <code>docker buildx imagetools inspect</code>)</td></tr>
+          <tr><td><span class="badge b-warn">recursos do host</span></td><td><code>docker system df</code></td><td>Disco total: imagens, volumes, cache</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gap-callout">Regra: você começa amplo (<code>docker ps</code>) e fura camadas até chegar no problema. Isso é o drill-down.</div>
+  </div>
+</div>

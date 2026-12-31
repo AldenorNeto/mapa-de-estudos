@@ -1,0 +1,36 @@
+<div class="folha">
+<div class="section">
+    
+
+    <div class="grid3">
+      <div class="card">
+        <div class="card-title">CPU</div>
+        <div class="card-desc">Negociação SMB, ACLs, assinatura e criptografia (SMB3), cópia kernel↔userspace. Normalmente baixo sem assinatura nem criptografia.</div>
+        <div class="pill-row"><span class="badge b-gray">leve</span><span class="badge b-warn">criptografia pesa</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Disco</div>
+        <div class="card-desc">Costuma ser o gargalo. O IOPS pode esgotar com muitas leituras concorrentes (ex.: servidores de build). Page cache ameniza, mas não resolve com muitos clientes.</div>
+        <div class="pill-row"><span class="badge b-red">gargalo típico</span><span class="badge b-blue">IOPS / MB/s</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title">RAM</div>
+        <div class="card-desc">Page cache (kernel gerencia). Quanto mais RAM, mais arquivos ficam em cache e menos o disco é acessado.</div>
+        <div class="pill-row"><span class="badge b-green">cache = velocidade</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="card-title" style="margin-bottom:10px;font-size:13px;font-weight:500">Alternativas ao Samba por escala</div>
+    <table>
+      <thead><tr><th>Solução</th><th>Quando usar</th><th>Vantagem</th><th>Desvantagem</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Samba (SMB)</td><td>Rede local, compartilhamento simples</td><td>Compatível com Windows/Linux</td><td>Um servidor só tem limite; crescer exige cluster (CTDB)</td></tr>
+        <tr><td class="term">nginx (HTTP)</td><td>Distribuição de artefatos/builds</td><td>Muito eficiente, HTTP cache</td><td>Escrita só com módulo extra (WebDAV)</td></tr>
+        <tr><td class="term">Cache local</td><td>Máquinas que repetem downloads</td><td>Elimina tráfego de rede</td><td>Precisa cuidar de atualização e invalidação</td></tr>
+        <tr><td class="term">Object Storage (S3-like)</td><td>Grande escala, multi-region</td><td>Escala quase sem limite, durável</td><td>Maior latência por operação; não é um sistema de arquivos</td></tr>
+        <tr><td class="term">P2P interno</td><td>Distribuição de imagens grandes (Docker, OS)</td><td>Sem um único ponto de gargalo</td><td>Complexidade operacional alta</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

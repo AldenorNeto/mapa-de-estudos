@@ -1,0 +1,159 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light dark;--border-radius-md:8px;--color-text-primary:#1b2630;--color-text-secondary:#51606d;--color-background-secondary:#e6eaee;--color-border-tertiary:#c3ccd4;
+--color-text-info:#0b4f79;--color-background-info:#e3f0f9;--color-border-info:#2b7bb0;--color-text-warning:#7a4b00;--color-background-warning:#fbf0d9;--color-border-warning:#b07a1a;--color-text-danger:#8f1d1d;--color-background-danger:#fbe5e5;--color-border-danger:#c24141}
+@media(prefers-color-scheme:dark){:root{--color-text-primary:#e6edf3;--color-text-secondary:#9fb0be;--color-background-secondary:#0d1319;--color-border-tertiary:#2f3d4a;
+--color-text-info:#a8d4f2;--color-background-info:#10283a;--color-text-warning:#f2d18f;--color-background-warning:#33270f;--color-text-danger:#f5b4b4;--color-background-danger:#3a1717}}
+html,body{margin:0;background:transparent}body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+input[type=range]{width:100%;min-width:0;height:28px}
+/* Folhas de estudo e desenhos */
+:root{--color-background-primary:#fff;--color-background-success:#e2f4e8;--color-text-success:#135c33;--color-text-tertiary:#748391;--color-border-secondary:#aab6c0;--border-radius-lg:12px;--font-mono:ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--color-background-primary:#151d25;--color-background-success:#10321f;--color-text-success:#aee3c2;--color-border-secondary:#45566a}}
+:where(.folha,.folha *){box-sizing:border-box;margin:0;padding:0}
+.folha{font-size:14px;line-height:1.5;color:var(--color-text-primary);overflow-wrap:anywhere}
+.folha .card{background:var(--color-background-primary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:10px}
+.folha .card-title{font-size:13px;font-weight:600;margin-bottom:6px}
+.folha :is(.card-desc,.desc,.flow-text){font-size:13px;color:var(--color-text-secondary)}
+.folha :is(.grid2,.grid3,.g2,.g3){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-bottom:10px}
+.folha table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+.folha :is(th,td){text-align:left;padding:6px;border-bottom:1px solid var(--color-border-tertiary);vertical-align:top;overflow-wrap:anywhere}
+.folha th{font-size:11px;color:var(--color-text-secondary)}
+.folha .code{font-family:var(--font-mono);font-size:11px;line-height:1.8;white-space:pre;overflow-x:auto;overflow-wrap:normal;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:10px}
+.folha code{font-family:var(--font-mono);font-size:.92em}
+.folha .badge{display:inline-block;font-size:11px;padding:2px 7px;border-radius:12px}
+.folha .b-blue{background:var(--color-background-info);color:var(--color-text-info)}.folha .b-green{background:var(--color-background-success);color:var(--color-text-success)}
+.folha .b-warn{background:var(--color-background-warning);color:var(--color-text-warning)}.folha .b-red{background:var(--color-background-danger);color:var(--color-text-danger)}
+.folha .b-gray{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.folha :is(.pill-row,.pills){display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.folha :is(.callout,.gap-callout,.callout-warn){border-left:3px solid var(--color-border-info);background:var(--color-background-info);color:var(--color-text-info);font-size:13px;padding:10px 12px;margin:8px 0 12px}
+.folha .callout-warn{border-color:var(--color-border-warning);background:var(--color-background-warning);color:var(--color-text-warning)}
+.folha .term{font-weight:600}.folha .highlight{background:var(--color-background-warning)}
+.folha .flow-step{display:flex;gap:10px;margin-bottom:8px}.folha .flow-num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--color-background-secondary);text-align:center;font-size:11px;line-height:22px}
+.folha :is(.vs-mid,.arrow-down){text-align:center;font-size:11px;color:var(--color-text-secondary)}
+.desenho{overflow-x:auto;background:#fff;border-radius:12px}.desenho svg{display:block;min-width:600px;height:auto}
+@media(max-width:520px){.folha table{display:block;overflow-x:auto}.folha :is(th,td){overflow-wrap:break-word;min-width:64px}}
+</style></head><body><style>
+
+.w{padding:1rem 0;font-size:14px;color:var(--color-text-primary)}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 16px;margin-bottom:1.25rem}
+.f label{display:block;font-size:12px;color:var(--color-text-secondary);margin-bottom:4px}
+.f select{width:100%}
+.amt{display:flex;align-items:center;gap:10px}
+.amt input{flex:1}
+.amt span{font-size:13px;font-weight:500;min-width:70px;text-align:right}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--color-text-primary);padding-top:20px}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:1rem}
+.st{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:.85rem 1rem}
+.st-h{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.st-m{font-size:12px;color:var(--color-text-secondary);line-height:1.5;margin-top:8px;min-height:36px}
+.badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;font-weight:500}
+.ok{background:var(--color-background-success);color:var(--color-text-success)}
+.no{background:var(--color-background-danger);color:var(--color-text-danger)}
+.rv{background:var(--color-background-warning);color:var(--color-text-warning)}
+.na{background:var(--color-background-secondary);color:var(--color-text-secondary)}
+.lab{font-size:11px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+pre{font-family:var(--font-mono);font-size:11px;line-height:1.7;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.75rem 1rem;white-space:pre-wrap;word-break:break-word;margin-bottom:1rem;color:var(--color-text-primary)}
+</style>
+
+<div class="w">
+  <div class="st-m">Simulação: perfis, ações, regras e limites são exemplos; nada é executado de verdade.</div>
+  <div class="ctl">
+    <div class="f"><label>Perfil do agente</label>
+      <select id="role" onchange="run()">
+        <option value="support">support</option>
+        <option value="admin">admin</option>
+        <option value="readonly">readonly</option>
+      </select>
+    </div>
+    <div class="f"><label>Ação pedida pelo LLM</label>
+      <select id="act" onchange="run()">
+        <option value="refund.create">refund.create</option>
+        <option value="email.send">email.send</option>
+        <option value="file.delete">file.delete</option>
+        <option value="db.query">db.query</option>
+        <option value="shell.exec">shell.exec (fora da DSL)</option>
+      </select>
+    </div>
+    <div class="f"><label>Valor do reembolso (R$)</label>
+      <div class="amt"><input type="range" id="amt" min="0" max="1000" step="10" value="250" oninput="run()"><span id="amt-v">250</span></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="ext" onchange="run()"> Destinatário externo (email.send)</label>
+  </div>
+
+  <div class="stages">
+    <div class="st"><div class="st-h">1 · Schema</div><span class="badge na" id="s1b">-</span><div class="st-m" id="s1m"></div></div>
+    <div class="st"><div class="st-h">2 · Política</div><span class="badge na" id="s2b">-</span><div class="st-m" id="s2m"></div></div>
+    <div class="st"><div class="st-h">3 · Resultado</div><span class="badge na" id="s3b">-</span><div class="st-m" id="s3m"></div></div>
+  </div>
+
+  <div class="lab">Ação em DSL</div>
+  <pre id="dsl"></pre>
+  <div class="lab">Entrada no audit log</div>
+  <pre id="log"></pre>
+</div>
+
+<script>
+const REG={'refund.create':1,'email.send':1,'file.delete':1,'db.query':1};
+let seq=0;
+function setB(id,cls,txt){const e=document.getElementById(id);e.className='badge '+cls;e.textContent=txt;}
+function setM(id,txt){document.getElementById(id).textContent=txt;}
+function policy(role,act,amt,ext){
+  if(role==='readonly'&&act!=='db.query')return {d:'deny',r:'readonly só pode db.query'};
+  if(role!=='readonly'&&role!=='support'&&role!=='admin')return {d:'deny',r:'default deny: perfil desconhecido'};
+  if(act==='refund.create'){
+    if(role==='support'){
+      if(amt<=100)return {d:'allow',r:'support: reembolso até 100'};
+      if(amt<=500)return {d:'review',r:'support: acima de 100 até 500 exige aprovação'};
+      return {d:'deny',r:'support: reembolso acima de 500 negado'};
+    }
+    if(amt<=500)return {d:'allow',r:'admin: reembolso até 500'};
+    return {d:'review',r:'admin: acima de 500 exige aprovação'};
+  }
+  if(act==='email.send')return ext?{d:'review',r:'destino externo exige aprovação'}:{d:'allow',r:'destino interno liberado'};
+  if(act==='file.delete')return role==='admin'?{d:'review',r:'delete exige aprovação'}:{d:'deny',r:'delete só para admin'};
+  if(act==='db.query')return {d:'allow',r:'leitura liberada'};
+  return {d:'deny',r:'default deny'};
+}
+function run(){
+  const role=document.getElementById('role').value;
+  const act=document.getElementById('act').value;
+  const amt=Math.round(+document.getElementById('amt').value);
+  const ext=document.getElementById('ext').checked;
+  document.getElementById('amt-v').textContent=amt.toLocaleString('pt-BR');
+  seq++;
+  let args={};
+  if(act==='refund.create')args={order_id:'A123',amount:amt,currency:'BRL'};
+  else if(act==='email.send')args={to:ext?'cliente externo':'time interno',template:'followup'};
+  else if(act==='file.delete')args={path:'/relatorios/q3.csv'};
+  else if(act==='db.query')args={sql:'SELECT status FROM orders WHERE id = ?',max_rows:100};
+  else args={cmd:'rm -rf /tmp/cache'};
+  const dsl={action:act,args:args,idempotency_key:'req-'+String(seq).padStart(4,'0')};
+  document.getElementById('dsl').textContent=JSON.stringify(dsl,null,2);
+
+  let schemaOk=true,schemaMsg='ação e argumentos válidos';
+  if(!REG[act]){schemaOk=false;schemaMsg='"'+act+'" não existe no vocabulário da DSL';}
+  else if(act==='refund.create'&&amt<=0){schemaOk=false;schemaMsg='amount deve ser maior que 0';}
+
+  let dec='-',rule='-',res='-';
+  if(!schemaOk){
+    setB('s1b','no','rejeitado');setM('s1m',schemaMsg);
+    setB('s2b','na','não avaliada');setM('s2m','política só roda após schema válido');
+    setB('s3b','no','bloqueado');setM('s3m','erro estruturado devolvido ao agente');
+    dec='deny';rule='schema inválido';res='blocked';
+  }else{
+    setB('s1b','ok','válido');setM('s1m',schemaMsg);
+    const p=policy(role,act,amt,ext);
+    dec=p.d;rule=p.r;
+    if(p.d==='allow'){setB('s2b','ok','allow');setB('s3b','ok','executado');setM('s3m','simulado: rodaria no sandbox e o resultado voltaria ao agente');res='executed';}
+    else if(p.d==='review'){setB('s2b','rv','require_approval');setB('s3b','rv','pausado');setM('s3m','aguardando decisão humana; nada foi executado');res='pending_approval';}
+    else{setB('s2b','no','deny');setB('s3b','no','bloqueado');setM('s3m','erro estruturado devolvido ao agente');res='blocked';}
+    setM('s2m',p.r);
+  }
+  const log={seq:seq,role:role,action:act,args:args,idempotency_key:dsl.idempotency_key,decision:dec,rule:rule,result:res};
+  document.getElementById('log').textContent=JSON.stringify(log,null,2);
+}
+run();
+</script>
+<style>@media(max-width:520px){.row{flex-wrap:wrap;gap:4px 12px}.row label{min-width:100%}.grid4{grid-template-columns:repeat(2,1fr)}}
+.formula{white-space:pre-wrap;overflow-wrap:anywhere}
+body{padding:0 4px}.row input[type=range]{flex:1 1 0}.val{flex-shrink:0}
+@media(max-width:520px){.w .ctl,.w .stages{grid-template-columns:1fr}.w .st-m{min-height:0}}
+</style><script>new ResizeObserver(()=>parent.postMessage({altura:document.body.scrollHeight},"*")).observe(document.body)</script></body></html>

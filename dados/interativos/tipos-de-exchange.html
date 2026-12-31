@@ -1,0 +1,15 @@
+<div class="folha">
+<div class="section">
+    
+    <table>
+      <thead><tr><th>Exchange</th><th>Roteamento</th><th>Padrão</th><th>Exemplo</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Direct</td><td>routing_key exato</td><td>Comando / work queue</td><td><code>orders.create</code> → filas ligadas com essa chave</td></tr>
+        <tr><td class="term">Fanout</td><td>Broadcast — ignora routing_key</td><td>Notificações, eventos</td><td>Novo usuário → e-mail + chat + analytics</td></tr>
+        <tr><td class="term">Topic</td><td>Padrão por palavras: <code>*</code> = uma, <code>#</code> = zero ou mais. Ex.: <code>orders.*.created</code></td><td>Eventos com filtro</td><td><code>logs.error.*</code> vai para alerta</td></tr>
+        <tr><td class="term">Headers</td><td>Atributos do header, não routing_key (<code>x-match: all</code> ou <code>any</code>)</td><td>Menos comum; filtro por vários atributos</td><td>Filtrar por <code>region: br</code></td></tr>
+        <tr><td class="term">Default ("")</td><td>routing_key = nome da fila</td><td>Simples; toda fila já vem ligada a ele</td><td>Publish direto na fila</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

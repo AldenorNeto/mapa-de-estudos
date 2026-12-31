@@ -1,0 +1,19 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="callout-warn" style="margin-bottom:12px">Premissa comum: volume de dados &gt;&gt; memória disponível. Troca exatidão por eficiência.</div>
+    <table>
+      <thead><tr><th>Estrutura</th><th>Pergunta que responde</th><th>Erro</th><th>Onde aparece</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Bloom Filter</td><td>"Este item já foi visto?"</td><td>Falsos positivos apenas</td><td>Cache (evita busca no DB), dedup</td></tr>
+        <tr><td class="term">Cuckoo Filter</td><td>"Este item já foi visto?" (com remoção)</td><td>Falsos positivos (remova só o que foi inserido)</td><td>Alternativa ao Bloom quando delete é necessário</td></tr>
+        <tr><td class="term">HyperLogLog</td><td>"Quantos únicos existem?"</td><td>Erro padrão ≈ 1,04/√m (0,81% no Redis)</td><td>Contagem de usuários únicos, Redis PFCOUNT</td></tr>
+        <tr><td class="term">Count-Min Sketch</td><td>"Com que frequência item X aparece?"</td><td>Superestima, nunca subestima (só com incrementos)</td><td>Top-K, heavy hitters, antifraude</td></tr>
+        <tr><td class="term">Reservoir Sampling</td><td>"Amostra aleatória uniforme deste stream"</td><td>Amostra, não exato</td><td>Analytics, A/B testing em tempo real</td></tr>
+        <tr><td class="term">Quantile Sketch (DDSketch)</td><td>"Qual o p95/p99 desta métrica?"</td><td>Erro relativo garantido</td><td>Latência em observabilidade (DDSketch nasceu na Datadog; o Prometheus usa histogramas)</td></tr>
+        <tr><td class="term">MinHash / LSH</td><td>"Estes dois documentos são similares?"</td><td>Aproximação de similaridade</td><td>Deduplicação, recomendação</td></tr>
+      </tbody>
+    </table>
+    <div class="callout" style="margin-top:8px">Regra prática: se a pergunta é "talvez exista?" (o "não" é certo), use Bloom. "Quantos únicos?", use HLL. "Frequência?", use CMS. "Percentil?", use Quantile Sketch.</div>
+  </div>
+</div>

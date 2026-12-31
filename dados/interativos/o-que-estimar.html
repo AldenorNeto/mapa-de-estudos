@@ -1,0 +1,16 @@
+<div class="folha">
+<div class="section">
+    
+    <table>
+      <thead><tr><th>Dimensão</th><th>O que medir</th><th>Unidade típica</th><th>Alerta</th></tr></thead>
+      <tbody>
+        <tr><td class="term">CPU</td><td>% de utilização por núcleo, picos</td><td>vCPU / milliCPU</td><td><span class="badge b-warn">ex.: &gt; 70% contínuo = atenção</span></td></tr>
+        <tr><td class="term">RAM</td><td>Heap, cache (page cache), buffers</td><td>GB</td><td><span class="badge b-warn">swap constante = problema</span></td></tr>
+        <tr><td class="term">Disco</td><td>IOPS, throughput, espaço livre</td><td>MB/s, IOPS, GB</td><td><span class="badge b-red">gargalo clássico</span></td></tr>
+        <tr><td class="term">Rede</td><td>Largura de banda, latência, pacotes/s</td><td>Gbps, ms</td><td><span class="badge b-gray">NIC saturada</span></td></tr>
+        <tr><td class="term">Throughput</td><td>Req/s, jobs/s, msg/s</td><td>RPS / QPS</td><td><span class="badge b-blue">definir SLO</span></td></tr>
+        <tr><td class="term">Crescimento</td><td>Projeção 6/12/24 meses</td><td>% ao mês</td><td><span class="badge b-gray">folga, ex.: 2×</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

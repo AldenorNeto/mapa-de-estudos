@@ -1,0 +1,43 @@
+<div class="folha">
+<div class="sec">
+    
+    <div class="g2">
+      <div class="card">
+        <div class="card-title">CAP Theorem</div>
+        <div class="card-desc" style="margin-bottom:8px">Em uma partição de rede, você escolhe entre C ou A. P não é opcional em sistemas distribuídos reais.</div>
+        <table>
+          <thead><tr><th>Escolha</th><th>Garante</th><th>Perde</th><th>Ex</th></tr></thead>
+          <tbody>
+            <tr><td class="term">CP</td><td>Consistência</td><td>Disponibilidade</td><td>HBase, ZooKeeper</td></tr>
+            <tr><td class="term">AP</td><td>Disponibilidade</td><td>Consistência forte</td><td>Cassandra, DynamoDB (no padrão; ambos permitem ler com consistência forte)</td></tr>
+          </tbody>
+        </table>
+        <div class="callout-warn" style="margin-top:8px">PACELC complementa CAP: mesmo sem partição, há trade-off entre latência e consistência.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Modelos de consistência</div>
+        <div class="card-desc" style="margin-bottom:8px">Do mais forte ao mais fraco:</div>
+        <table>
+          <thead><tr><th>Modelo</th><th>Garantia</th><th>Custo</th></tr></thead>
+          <tbody>
+            <tr><td class="term">Strong (linearizável)</td><td>Leitura sempre atual</td><td>Alta latência</td></tr>
+            <tr><td class="term">Causal</td><td>Causa precede efeito</td><td>Médio</td></tr>
+            <tr><td class="term">Read-your-writes</td><td>Você lê o que escreveu</td><td>Baixo (sessão)</td></tr>
+            <tr><td class="term">Eventual</td><td>Eventualmente converge</td><td>Baixa latência</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="margin-top:10px">
+      <table>
+        <thead><tr><th>Tipo de replicação</th><th>Como funciona</th><th>Vantagem</th><th>Risco</th></tr></thead>
+        <tbody>
+          <tr><td class="term">Leader-follower</td><td>Escrita só no leader, followers replicam</td><td>Simples, sem conflito de escrita</td><td>Sem failover, a escrita para se o leader cai</td></tr>
+          <tr><td class="term">Multi-leader</td><td>Vários nodes aceitam escrita</td><td>Escrita local, baixa latência</td><td>Conflitos de merge complexos</td></tr>
+          <tr><td class="term">Leaderless (quorum)</td><td>W+R&gt;N faz leitura e escrita se cruzarem (maioria é o caso comum)</td><td>Tolerante a falhas parciais</td><td>Sozinho não garante linearizabilidade</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

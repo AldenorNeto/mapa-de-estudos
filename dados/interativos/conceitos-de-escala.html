@@ -1,0 +1,15 @@
+<div class="folha">
+<div class="section">
+    
+    <table>
+      <thead><tr><th>Tipo</th><th>O que é</th><th>Quando usar</th><th>Limitação</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Vertical (scale up)</td><td>Mais CPU/RAM na mesma máquina</td><td>Rápido de fazer, sem mudança de código</td><td>Limite físico + ponto único de falha</td></tr>
+        <tr><td class="term">Horizontal (scale out)</td><td>Mais instâncias idênticas</td><td>Quando uma máquina não basta ou é preciso redundância</td><td>Pede instâncias sem estado local + balanceador ou fila</td></tr>
+        <tr><td class="term">Auto-scaling</td><td>Instâncias criadas/destruídas por métrica</td><td>Carga variável (ex: horários de pico)</td><td>Cold start, custo de orquestração</td></tr>
+        <tr><td class="term">Sharding</td><td>Dividir dados entre nós por chave</td><td>Dados ou escritas que não cabem em 1 nó</td><td>Queries cross-shard são caras</td></tr>
+        <tr><td class="term">Caching</td><td>Resultado salvo para reutilização</td><td>Dados lidos frequentemente, escrita rara</td><td>Invalidação é o problema difícil</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

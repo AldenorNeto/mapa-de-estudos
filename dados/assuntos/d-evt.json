@@ -104,5 +104,12 @@
   "pergunta": "O cliente precisa ver o status do pedido em menos de um segundo, mas o envio só confirma depois de três minutos. Qual das duas ideias opcionais ajuda mais aqui?",
   "resposta": "CQRS, porque a tela pode ler de um modelo pronto para consulta, atualizado a partir dos fatos. A leitura pode estar um pouco atrasada, e a tela precisa mostrar isso. Event sourcing sozinho não garante a velocidade de leitura."
  },
- "padrao": true
+ "padrao": true,
+ "interativos": [
+  {
+   "arquivo": "padroes-de-eventos",
+   "titulo": "Padrões orientados a eventos",
+   "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
+  }
+ ]
 }
