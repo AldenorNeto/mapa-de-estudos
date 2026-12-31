@@ -8,11 +8,20 @@
  "motivo": "Mostra o que cada método centraliza no treino, que é a diferença entre eles. Essa escolha separa os métodos de RL multiagente uns dos outros.",
  "frase": "Algoritmos de RL multiagente são métodos para treinar vários agentes que aprendem ao mesmo tempo, em cooperação, em competição ou nas duas coisas.",
  "explicacao": [
-  "Com todos aprendendo, o ambiente parece mudar para cada agente, e estimar valor só pelo que se vê pode ficar instável.",
-  "O CTDE é o treino centralizado com execução descentralizada: no treino, um crítico ou rede de mistura usa o estado global; na execução, cada agente usa só a própria observação.",
-  "MADDPG dá a cada agente um crítico que vê as ações de todos. MAPPO usa PPO com crítico sobre o estado global. QMIX junta valores individuais de modo que a melhor escolha de cada um forme a melhor do grupo."
+  "Algoritmos desse tipo treinam vários agentes em cooperação, em competição ou nas duas coisas. Com todos aprendendo ao mesmo tempo, o ambiente parece mudar para cada um, e estimar valor só pelo que se vê pode ficar instável.",
+  "A saída usada aqui é o CTDE, o treino centralizado com execução descentralizada. No treino, um crítico ou uma rede de mistura usa informação de todos. Na execução, cada agente usa só a própria observação.",
+  "Os métodos diferem no que centralizam. MADDPG dá a cada agente um crítico que leva em conta as ações de todos. MAPPO usa o PPO, um método de ajustar a política aos poucos, com um crítico que usa informação global. QMIX junta valores individuais numa rede de mistura, de modo que a melhor escolha de cada um forme a melhor do grupo.",
+  "Escolhido o que centralizar, resta decidir como são as redes dos agentes: a mesma para todos ou uma para cada um."
  ],
- "exemplo": "Três robôs empurram uma caixa até um ponto. No treino, o crítico central vê os três e a caixa. Na execução, cada robô usa só os próprios sensores.",
+ "exemplo": {
+  "cena": "Três robôs empurram uma caixa até um ponto. Cada um só enxerga o que os próprios sensores mostram, mas o treino acontece num lugar que vê os três e a caixa.",
+  "passos": [
+   "Cada robô aprende sozinho. O que um aprendeu ontem deixa de valer quando os outros mudam o jeito de empurrar.",
+   "A equipe passa a treinar os três juntos, com um crítico, a parte que avalia as ações durante o treino.",
+   "O método escolhido define o que se centraliza: um crítico por agente, um crítico sobre o estado global ou uma rede que mistura valores.",
+   "Na execução, a parte central é deixada de lado. Cada robô age só com os próprios sensores."
+  ]
+ },
  "padrao": true,
  "origem": {
   "tipo": "anotacao",
@@ -59,5 +68,10 @@
  "desafio": {
   "pergunta": "Os robôs viram dois times que disputam a caixa, com recompensas opostas. Para treiná-los juntos, serve melhor MADDPG ou QMIX?",
   "resposta": "MADDPG: cada agente tem o próprio crítico, que aprende a recompensa do seu time. QMIX junta tudo num valor de equipe, o que supõe objetivo comum."
- }
+ },
+ "problema": "Três robôs precisam empurrar juntos uma caixa. Cada um aprende sozinho, só com os próprios sensores. Como os colegas também estão mudando, a mesma ação dá certo numa hora e errado na outra.",
+ "partes": {
+  "n-compart": "decide se os agentes usam a mesma rede, juntando a experiência de todos, ou uma rede para cada um"
+ },
+ "comecar": "Escreva o que cada agente enxerga na execução e o que só existe no treino. Depois diga se os agentes têm o mesmo objetivo ou objetivos opostos."
 }

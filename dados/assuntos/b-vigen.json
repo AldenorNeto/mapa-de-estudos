@@ -9,7 +9,8 @@
  "frase": "Vigência é o período em que um valor vale, guardado com uma data de início e uma de fim, para responder por qualquer dia.",
  "explicacao": [
   "Cada valor vira uma linha com início e fim. O valor atual tem fim vazio, e a consulta precisa aceitar esse vazio como ainda vale.",
-  "Duas linhas não podem se sobrepor, senão a mesma data teria dois preços. Também não pode haver buraco entre elas, senão uma data não teria preço nenhum."
+  "Duas linhas não podem se sobrepor, senão a mesma data teria dois preços. Também não pode haver buraco entre elas, senão uma data não teria preço nenhum.",
+  "Quando a regra vem de imposto, cada linha também guarda a lei ou tabela de origem e quem responde por ela no time. No Brasil, o imposto segue a lei que valia quando aconteceu o fato que o gerou."
  ],
  "exemplo": "A lavanderia cobra R$ 30 de 1 de janeiro até antes de 1 de março, e R$ 36 a partir daí. Uma consulta sobre 15 de fevereiro retorna R$ 30.",
  "padrao": true,
@@ -24,5 +25,14 @@
  "desafio": {
   "pergunta": "Um reajuste de R$ 36 para R$ 40 é digitado dia 5, mas vale desde dia 10 de abril. Qual linha muda?",
   "resposta": "A linha de R$ 36 passa a terminar no dia 10, e a nova começa no dia 10 com R$ 40. Assim não há sobreposição nem buraco."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "2d42151f73",
+  "fontes": [
+   "https://www.postgresql.org/docs/current/rangetypes.html",
+   "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm"
+  ]
  }
 }

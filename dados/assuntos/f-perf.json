@@ -56,7 +56,8 @@
  "partes": {
   "f-split": "ataca a demora de abrir, deixando para depois o que a primeira tela não usa",
   "f-virt": "ataca a lista enorme, desenhando só as linhas que aparecem",
-  "w-vitals": "as medidas que mostram, nos usuários reais, se abrir e responder melhoraram"
+  "w-vitals": "as medidas que mostram, nos usuários reais, se abrir e responder melhoraram",
+  "debounce": "ataca as chamadas a cada letra na busca, pedindo ao servidor só quando a pessoa para de digitar"
  },
  "erros": [
   "Otimizar sem medir e gastar dias no que não era o gargalo.",

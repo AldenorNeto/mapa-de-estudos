@@ -8,15 +8,14 @@
  "motivo": "Mudar a estrutura de um banco em uso numa única etapa pode parar o sistema ou perder dados, e é difícil de desfazer.",
  "frase": "Migração de banco compatível é mudar a estrutura de um banco em uso em etapas, para que a versão antiga e a nova do sistema funcionem juntas.",
  "explicacao": [
-  "Mudar um banco em uso de uma vez só é arriscado. A versão antiga continua lendo as mesmas tabelas, e se a leitura quebrar, o sistema para.",
-  "O caminho seguro tem fases. Primeiro, adiciona-se o que é novo sem remover nada. Depois, o sistema grava no formato novo sem abandonar o antigo, e os dados antigos são copiados. Só no fim, quando a leitura já usa o novo, o que sobrou é removido.",
-  "Cada etapa funciona com o código de antes e o de agora, e dá para voltar sem perder dados."
+  "Mudar um banco em uso de uma vez é arriscado: a versão antiga continua lendo as mesmas tabelas e pode parar.",
+  "Vá em fases. Adicione o novo sem remover nada. Grave nos dois formatos e copie os dados antigos. Remova o velho só quando ninguém mais o usa. Cada fase serve ao código antigo e ao novo.",
+  "Antes, ensaie numa cópia com volume real, para ver quanto demora e o que trava. Depois de copiar, compare contagens e uma amostra dos valores."
  ],
- "exemplo": "Uma tabela guarda o nome completo, e a equipe quer separar em nome e sobrenome. Primeiro cria as duas colunas novas. Depois o sistema grava nos dois formatos e copia os dados antigos. Por fim, a coluna antiga sai.",
+ "exemplo": "Uma tabela guarda o nome completo, e a equipe quer separar em nome e sobrenome. Cria as colunas, grava nos dois formatos, copia e só então apaga a antiga.",
  "erros": [
-  "Renomear ou apagar uma coluna numa única mudança, com o sistema no ar.",
-  "Copiar dados sem testar e ver o erro só depois da remoção.",
-  "Tratar a migração como um script simples, sem plano para voltar atrás."
+  "Renomear ou apagar uma coluna numa só mudança, com o sistema no ar.",
+  "Ensaiar com poucas linhas e descobrir a lentidão em produção."
  ],
  "padrao": true,
  "figuras": [
@@ -59,5 +58,14 @@
  "desafio": {
   "pergunta": "Todos já leem as colunas novas, mas um script noturno ainda grava só no nome completo. Pode apagar a antiga?",
   "resposta": "Não. O script falharia, e o que ele grava não chega às novas. Faça-o gravar nos dois, recopie o que ele alterou e então apague."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "268bfec039",
+  "fontes": [
+   "https://martinfowler.com/bliki/ParallelChange.html",
+   "https://docs.gitlab.com/development/database/database_migration_pipeline/"
+  ]
  }
 }

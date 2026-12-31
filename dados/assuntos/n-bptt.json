@@ -9,7 +9,8 @@
  "frase": "Retropropagação no tempo é o jeito de treinar uma rede recorrente: o erro é levado de volta pelos passos da sequência.",
  "explicacao": [
   "A rede lê um passo por vez, com os mesmos pesos em todos. No treino, ela é desenrolada no tempo, e o erro do fim volta pela cadeia ajustando os pesos.",
-  "O sinal pode sumir ou explodir a cada passo para trás. Por isso se trunca, voltando só alguns passos, por exemplo 32. LSTM e GRU, redes com portas, tentam proteger a memória."
+  "O sinal pode sumir ou explodir ao voltar, e voltar muito custa memória. Por isso se trunca, voltando só alguns passos, por exemplo 32. LSTM e GRU, redes com portas, tentam proteger a memória.",
+  "O estado recorrente é a memória que a rede leva de um passo ao outro. Entre trechos da mesma sequência, ele segue adiante. Numa sequência ou episódio novo, ele precisa ser zerado, senão a rede mistura dois casos sem relação."
  ],
  "exemplo": "Uma frase de 40 palavras começa com não e termina com gostei. Voltando só 10 passos, o erro não alcança o não. Números inventados.",
  "padrao": true,
@@ -77,5 +78,15 @@
  "desafio": {
   "pergunta": "O time passa o corte de 10 para 40 passos numa rede recorrente simples. O erro já alcança o não. Ela vai aprender a ligação?",
   "resposta": "Não há garantia: em 39 passos o gradiente pode quase sumir. Meça o gradiente nas primeiras palavras e o acerto em frases negadas. Se falhar, teste LSTM, GRU ou atenção."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "84f7d07dd5",
+  "fontes": [
+   "https://d2l.ai/chapter_recurrent-neural-networks/bptt.html",
+   "https://docs.pytorch.org/docs/2.9/generated/torch.nn.LSTM.html",
+   "https://sb3-contrib.readthedocs.io/en/master/modules/ppo_recurrent.html"
+  ]
  }
 }

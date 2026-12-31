@@ -9,7 +9,8 @@
  "frase": "O registro do que o agente fez guarda cada ação, com o alvo, a hora e o resultado, num lugar que o agente não altera.",
  "explicacao": [
   "Quando algo dá errado, a primeira pergunta é o que o agente fez. Sem registro, a pessoa precisa adivinhar, e não sabe se outros arquivos também foram mexidos. Cada linha do registro diz a ação, o alvo, a hora e o resultado.",
-  "O registro só serve se o agente não puder apagá-lo nem editá-lo. Ele fica fora do alcance do agente, em um lugar que só a pessoa responsável lê. Assim, um erro do modelo não consegue apagar a própria trilha."
+  "O registro só serve se o agente não puder apagá-lo nem editá-lo. Ele fica fora do alcance do agente, em um lugar que só a pessoa responsável lê. Assim, um erro do modelo não consegue apagar a própria trilha.",
+  "O registro deve ficar com quem usa, em formato aberto que se exporta para um arquivo comum. Assim ele continua legível se o fornecedor da ferramenta mudar ou sair do mercado."
  ],
  "exemplo": "Um agente de arquivos renomeia 12 pastas numa tarde. O registro mostra cada renomeação, com a hora e o nome antigo, e a pessoa desfaz tudo em minutos.",
  "padrao": true,
@@ -24,5 +25,13 @@
  "desafio": {
   "pergunta": "O agente apagou um arquivo e o registro diz só que a tarefa terminou. O que falta?",
   "resposta": "Falta a linha de cada ação: o arquivo apagado, a hora e o resultado. Sem ela, não dá para saber se o arquivo podia ser restaurado nem onde procurar."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "738f39ff96",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+  ]
  }
 }

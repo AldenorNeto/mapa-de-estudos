@@ -19,10 +19,10 @@
   ]
  },
  "explicacao": [
-  "A mesma entrada dá sempre o mesmo resumo, e mudar um único bit muda o resumo por completo. Por isso comparar 64 caracteres equivale, na prática, a comparar os 2 GB.",
-  "Três propriedades sustentam isso. Do resumo não se acha a entrada (pré-imagem). Dado um arquivo, não se acha outro com o mesmo resumo (segunda pré-imagem). E não se acha nenhum par com resumo igual (colisão).",
+  "A mesma entrada dá sempre o mesmo resumo, e mudar um único bit muda o resumo por completo. Por isso comparar 64 caracteres equivale, na prática, a comparar os 2 GB. Três propriedades sustentam isso. Do resumo não se acha a entrada (pré-imagem). Dado um arquivo, não se acha outro com o mesmo resumo (segunda pré-imagem). E não se acha nenhum par com resumo igual (colisão).",
   "Para uso novo, escolha SHA-256, SHA-384, SHA-512 ou SHA-3. MD5 e SHA-1 já tiveram colisões produzidas de verdade e não servem contra um adversário.",
-  "O hash não tem chave, então não diz quem criou o resumo. Quem consegue trocar o arquivo e o resumo publicado engana a conferência. Aí é preciso assinatura, ou HMAC quando os dois lados dividem um segredo. O mesmo resumo serve em assinaturas, na derivação de chaves e como chave de cache. Senha é caso à parte, porque pede uma função lenta."
+  "O hash não tem chave, então não diz quem criou o resumo. Quem consegue trocar o arquivo e o resumo publicado engana a conferência. Aí é preciso assinatura, ou HMAC quando os dois lados dividem um segredo. O mesmo resumo serve em assinaturas, na derivação de chaves e como chave de cache. Senha é caso à parte, porque pede uma função lenta.",
+  "O banco pode ainda ter senhas antigas em MD5, SHA-1 ou SHA-256 puro. No próximo login, confira com o hash antigo, grave um novo com Argon2id ou outra função lenta e apague o antigo. Para proteger quem não volta, aplique a função lenta sobre o hash antigo, ou expire a senha e peça outra."
  ],
  "figuras": [
   {
@@ -81,6 +81,15 @@
   "tipo": "anotacao",
   "issues": [
    2
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "a21844a192",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+   "https://csrc.nist.gov/projects/hash-functions"
   ]
  }
 }

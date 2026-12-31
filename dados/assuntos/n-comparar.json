@@ -1,0 +1,69 @@
+{
+ "id": "n-comparar",
+ "nome": "Comparar modelos com teste estatístico",
+ "pai": "n-aval",
+ "ordem": 5,
+ "lugar": "Fica dentro de Avaliação de modelos porque comparar dois modelos é uma medição que pede conta além da nota.",
+ "patente": 6,
+ "motivo": "Trocar um modelo por outro custa caro, e uma diferença de 1 ponto nem sempre é melhora real.",
+ "frase": "Comparar dois modelos com teste estatístico é checar se a diferença de nota é real ou só sorte da amostra.",
+ "explicacao": [
+  "Uma diferença de 1 ponto entre dois modelos pode ser melhora ou só efeito de quais exemplos caíram na prova.",
+  "O teste de McNemar olha só os exemplos em que os dois discordam. Ele dá o valor de p: a chance de tanto desequilíbrio se errassem igualmente. Com poucos desacordos, use a versão exata.",
+  "Para notas como F1, vale o bootstrap pareado: sortear exemplos com reposição muitas vezes e ver em quantas cada modelo vence.",
+  "Um p baixo não diz quanto o ganho vale nem se compensa a troca."
+ ],
+ "exemplo": "Nas mesmas 1000 mensagens, só o primeiro acerta 25 e só o segundo, 15: notas de 90,5% e 89,5%. O p fica perto de 0,15, sem prova de melhora. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Dizer que um é melhor só porque a nota dele é 1 ponto maior.",
+  "Testar muitas versões e publicar a que deu p baixo, sem corrigir a conta."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como decidir se a troca vale",
+   "passos": [
+    [
+     "passo",
+     "Mede os dois no mesmo teste",
+     "mesmos exemplos"
+    ],
+    [
+     "passo",
+     "Conta só os desacordos",
+     "casos que discordam"
+    ],
+    [
+     "decisao",
+     "A diferença passa no teste?",
+     "valor de p ou intervalo"
+    ],
+    [
+     "fim",
+     "Troca se houver ganho real",
+     "e o ganho compensar o custo"
+    ]
+   ]
+  }
+ ],
+ "desafio": {
+  "pergunta": "Agora só o modelo novo acerta 12 casos, e só o antigo, 2. O novo é melhor?",
+  "resposta": "Sim. Pela versão exata, 12 a 2 ou mais desigual tem chance de cerca de 0,013. Dificilmente é só sorte."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "60dc38e2e0",
+  "fontes": [
+   "https://web.engr.oregonstate.edu/~tgd/publications/dietterich-approximate-statistical-tests-nc1998.pdf",
+   "https://aclanthology.org/W04-3250.pdf",
+   "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html"
+  ]
+ }
+}

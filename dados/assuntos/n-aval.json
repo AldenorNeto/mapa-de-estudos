@@ -83,7 +83,8 @@
   "n-prec": "separa os dois erros: fraude que passa e cliente bom parado",
   "n-limiar": "transforma a nota em revisão ou liberação, pelo custo de cada erro",
   "n-validc": "mede várias vezes, para a escolha entre versões não depender de um sorteio",
-  "n-roc": "compara as versões em todos os cortes, antes de fixar um"
+  "n-roc": "compara as versões em todos os cortes, antes de fixar um",
+  "n-comparar": "confere se a diferença de nota entre dois modelos é melhora real ou sorte da amostra, antes da troca"
  },
  "comecar": "Escreva quem usa a resposta e quanto custa cada tipo de erro. Depois separe o teste imitando o que chegará no uso.",
  "desafio": {

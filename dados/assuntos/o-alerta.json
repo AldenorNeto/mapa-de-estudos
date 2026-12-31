@@ -11,9 +11,18 @@
  "explicacao": [
   "Alerte pelo sintoma, aquilo que o usuário sente, como erro ou demora. Causas, como processador alto, servem para investigar, porque muitas vezes sobem sem afetar ninguém, e há falhas que chegam sem elas. Uma exceção é o problema iminente e certo, como um disco que vai encher em horas.",
   "Todo alerta que acorda alguém precisa exigir julgamento e ter o que fazer. Se a resposta é sempre a mesma, automatize. Se pode esperar, vira item de fila, não chamada.",
-  "Excesso gera fadiga: a pessoa passa a silenciar sem ler. Revise de tempos em tempos quais avisos levaram a uma ação e apague ou ajuste os demais. Cada um deve apontar o impacto, o painel e o primeiro passo."
+  "Excesso gera fadiga: a pessoa passa a silenciar sem ler. Revise de tempos em tempos quais avisos levaram a uma ação e apague ou ajuste os demais. Cada um deve apontar o impacto, o painel e o primeiro passo.",
+  "Escolhido o sintoma, falta decidir quanta falha, e por quanto tempo, justifica a chamada. Um limite fixo é um começo. Com uma meta de sucesso definida, dá para avisar pela pressa com que a margem de falha está sendo gasta."
  ],
- "exemplo": "Um serviço de boletos acordava o plantão com CPU acima de 80%, sem cliente afetado. Numa noite, os pagamentos falharam com CPU baixa e ninguém foi chamado. Passou a alertar quando mais de 2% falham por 5 minutos. Números inventados.",
+ "exemplo": {
+  "cena": "A equipe do serviço de boletos revisa o alerta de CPU, que tocava muito e não avisou quando os pagamentos falharam. Os números são inventados.",
+  "passos": [
+   "Ela lista os avisos recentes e marca quais levaram alguém a fazer alguma coisa. Os de CPU não levaram.",
+   "Troca a causa pelo sintoma: chama o plantão quando mais de 2% dos pagamentos falham por 5 minutos.",
+   "A CPU sai da chamada e fica no painel, para ajudar a investigar depois que o alerta toca.",
+   "No novo aviso, escreve o impacto, o painel a abrir e o primeiro passo."
+  ]
+ },
  "figuras": [
   {
    "tipo": "matriz",
@@ -65,5 +74,10 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "Um serviço de boletos acorda o plantão toda vez que a CPU passa de 80%, sem cliente afetado. Numa noite, os pagamentos falham com CPU baixa e ninguém é chamado.",
+ "partes": {
+  "o-queima": "decide quando o sintoma justifica chamar alguém, pelo ritmo em que a margem de falha da meta está sendo gasta"
+ },
+ "comecar": "Pegue os avisos que chamaram alguém nas últimas semanas e anote o que foi feito em cada um. Os que não pediram ação são os primeiros a apagar ou ajustar."
 }

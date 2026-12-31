@@ -12,7 +12,8 @@
  "explicacao": [
   "A história repete uma só causa: o programa junta texto fixo e texto de fora, e quem interpreta o resultado não distingue os dois. Quem interpreta muda, e com ele o nome e o estrago: banco, navegador, sistema operacional.",
   "Há outros interpretadores. Um leitor de XML mal configurado pode obedecer a um documento que manda abrir arquivos do servidor, falha chamada XXE. Um agente de IA pode obedecer a uma frase escondida no texto que leu.",
-  "Por isso a proteção principal é a separação feita pelo mecanismo próprio de cada destino. Validar a entrada ajuda, mas filtros costumam ser contornados. O privilégio mínimo limita o dano quando algo escapa."
+  "Por isso a proteção principal é a separação feita pelo mecanismo próprio de cada destino. Validar a entrada ajuda, mas filtros costumam ser contornados. O privilégio mínimo limita o dano quando algo escapa.",
+  "Expressão regular também é um interpretador. Se o texto do usuário entra no padrão sem escape, sinais como ponto, asterisco e parênteses mudam a busca. Um padrão malicioso pode prender o servidor por muito tempo, ataque chamado ReDoS. Escape o texto com a função da linguagem, como RegExp.escape em JavaScript, ou busque texto literal."
  ],
  "exemplo": {
   "cena": "O site fictício da biblioteca usa o mesmo texto digitado em três lugares: na consulta ao banco, no título da página de resultados e no nome de um relatório em PDF.",
@@ -132,7 +133,8 @@
  "erros": [
   "Limpar o texto uma vez na entrada e achar que ele serve para qualquer destino.",
   "Proteger só campos de formulário e esquecer arquivos, cabeçalhos e respostas de outros sistemas.",
-  "Tratar um filtro de palavras como a defesa principal."
+  "Tratar um filtro de palavras como a defesa principal.",
+  "Montar uma expressão regular colando o texto do usuário dentro do padrão."
  ],
  "comecar": "Procure no código onde texto de fora é somado a uma consulta, a uma página ou a um comando. Troque cada ponto pelo mecanismo que separa os dois.",
  "desafio": {
@@ -146,5 +148,14 @@
   ],
   "exemploDaIA": true,
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "027824cafd",
+  "fontes": [
+   "https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS",
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/escape"
+  ]
  }
 }

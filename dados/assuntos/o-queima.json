@@ -1,0 +1,59 @@
+{
+ "id": "o-queima",
+ "nome": "Alerta pela velocidade de queima",
+ "pai": "o-alerta",
+ "ordem": 1,
+ "lugar": "Fica dentro de Alertas porque decide quando o aviso vale a pena, pelo gasto do orçamento e não pela falha do minuto.",
+ "patente": 6,
+ "motivo": "Avisar pelo gasto do orçamento separa o incidente real do pico que passa sozinho.",
+ "padrao": true,
+ "frase": "Alerta pela velocidade de queima avisa quando o orçamento de erro está sendo gasto depressa demais.",
+ "explicacao": [
+  "Orçamento de erro é o quanto ainda pode falhar sem descumprir a meta. Velocidade de queima, ou burn rate, é quantas vezes mais depressa que o ritmo certo ele é gasto.",
+  "Usam-se duas janelas. A longa, como uma hora, mostra que o gasto foi relevante. A curta, como 5 minutos, confirma que ele continua. O alerta exige as duas acima do limite."
+ ],
+ "exemplo": "Um serviço de cartões tem meta de 99,9%, folga de 0,1%. Falham 2% dos pedidos, 20 vezes a folga. As duas janelas passam do limite de 14,4 vezes, e a equipe é chamada. Números inventados.",
+ "figuras": [
+  {
+   "tipo": "barras",
+   "titulo": "Dias até o orçamento acabar, por velocidade de queima",
+   "unidade": "dias",
+   "max": 30,
+   "itens": [
+    [
+     "1 vez, ritmo certo",
+     30
+    ],
+    [
+     "6 vezes",
+     5
+    ],
+    [
+     "20 vezes",
+     1.5
+    ]
+   ],
+   "nota": "Conta: 30 dias divididos pela velocidade. Para um mês de 30 dias."
+  }
+ ],
+ "erros": [
+  "Alertar pela taxa do último minuto e chamar a equipe a cada pico.",
+  "Usar só a janela longa: o alerta segue tocando depois de a falha parar."
+ ],
+ "desafio": {
+  "pergunta": "No serviço de cartões, 5% falham por dois minutos e tudo volta. Só a janela de 5 minutos passa do limite. Chamar a equipe?",
+  "resposta": "Não. O alerta exige as duas. Na hora inteira a falha média é de 0,17%, abaixo de 1,44%, que é 14,4 vezes a folga."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet na revisão",
+  "marca": "05ac72edf8",
+  "fontes": [
+   "https://sre.google/workbook/alerting-on-slos/"
+  ]
+ }
+}

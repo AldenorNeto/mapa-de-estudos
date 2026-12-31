@@ -47,11 +47,20 @@
  ],
  "erros": [
   "Zerar o peso depois do softmax e não redistribuir. Os pesos deixam de somar 1.",
-  "Não testar. A soma dos pesos sobre entidades invisíveis deve ficar em zero ou muito perto."
+  "Não testar. A soma dos pesos sobre entidades invisíveis deve ficar em zero ou muito perto.",
+  "Usar menos infinito sem tratar a linha toda mascarada. O softmax faz uma conta inválida e os pesos viram NaN, que não é número."
  ],
  "desafio": {
   "pergunta": "Um erro no código marca como ocultas todas as entidades, inclusive o próprio agente. O que o softmax recebe, e como evitar?",
   "resposta": "Só notas muito negativas. Com menos infinito o resultado é inválido; com um número finito, os pesos se repartem entre as ocultas. Mantenha o agente sempre visível para si."
  },
- "padrao": true
+ "padrao": true,
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "cb4722bf8e",
+  "fontes": [
+   "https://docs.pytorch.org/maskedtensor/main/notebooks/safe_softmax.html"
+  ]
+ }
 }

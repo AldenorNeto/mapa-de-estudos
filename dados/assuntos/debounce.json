@@ -1,0 +1,38 @@
+{
+ "id": "debounce",
+ "nome": "Debounce na busca",
+ "pai": "f-perf",
+ "ordem": 4,
+ "lugar": "Fica dentro de Desempenho do frontend porque faz menos pedidos à rede e menos trabalho na tela sem a pessoa notar.",
+ "patente": 4,
+ "motivo": "Evita um pedido ao servidor a cada letra e a resposta velha que chega depois da nova.",
+ "padrao": true,
+ "frase": "Debounce na busca é esperar a pessoa parar de digitar por um instante antes de chamar o servidor, em vez de chamar a cada letra.",
+ "explicacao": [
+  "Sem debounce, cada letra digitada dispara uma busca. Quem digita camiseta manda 8 pedidos em poucos segundos, e quase todos já nascem velhos.",
+  "Com debounce, o campo espera uma pausa curta, por exemplo 300 milissegundos, e cada tecla nova reinicia a espera. A busca sai quando a pessoa para.",
+  "Isso não resolve a resposta atrasada. Se a pessoa volta a digitar, a busca antiga ainda pode chegar depois da nova. Cancele a antiga com AbortController, o recurso do navegador para desistir de um pedido. O servidor pode continuar processando, mas a tela ignora a resposta."
+ ],
+ "exemplo": "A pessoa digita camiseta numa loja, para 400 milissegundos e segue com azul. A primeira busca demora 2 segundos. Quando sai a busca de camiseta azul, o campo cancela a de camiseta. Números inventados.",
+ "erros": [
+  "Atrasar só no servidor: o pedido já saiu a cada letra.",
+  "Usar uma espera longa demais, de 2 segundos, que faz a busca parecer quebrada."
+ ],
+ "desafio": {
+  "pergunta": "A loja já usa debounce de 300 milissegundos e manda a busca só quando a pessoa para. Ainda precisa cancelar o pedido antigo?",
+  "resposta": "Sim. Quem faz uma pausa maior que 300 milissegundos e continua gera duas buscas. A antiga pode chegar depois da nova e sobrescrever a tela."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet na revisão",
+  "marca": "bea7b36dcb",
+  "fontes": [
+   "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+   "https://developer.mozilla.org/en-US/docs/Web/API/AbortController/abort"
+  ]
+ }
+}

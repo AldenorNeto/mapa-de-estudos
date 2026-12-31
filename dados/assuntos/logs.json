@@ -10,7 +10,8 @@
  "explicacao": [
   "Um log registra que um evento aconteceu, com timestamp (data e hora), severidade e contexto. Em texto livre, a consulta depende de adivinhar as palavras. Estruturado, ele vira dado que se filtra por campo.",
   "O modelo do OpenTelemetry, um padrão aberto de telemetria, acrescenta TraceId e SpanId. Com eles, a linha de log se liga ao trace, que é o caminho da mesma operação pelos serviços.",
-  "O log também é um sinal arriscado para a segurança, porque um logger que registra cabeçalhos pode gravar tokens. Por isso ele precisa de redaction, que é ocultar o dado sensível, e de um prazo de retenção definido."
+  "O log também é um sinal arriscado para a segurança, porque um logger que registra cabeçalhos pode gravar tokens. Por isso ele precisa de redaction, que é ocultar o dado sensível, e de um prazo de retenção definido.",
+  "Dado pessoal, como nome, CPF, telefone ou endereço, não deve ir para o log só porque ajuda a depurar. Quando a informação for necessária, mascare o dado: grave só uma parte, como os quatro últimos dígitos do telefone, ou troque o nome por um código interno. O dado mascarado continua pessoal enquanto der para ligá-lo à pessoa. Defina também por quanto tempo o log fica guardado e apague-o depois desse prazo, porque log antigo sem regra vira um arquivo de dados pessoais esquecido."
  ],
  "exemplo": {
   "cena": "O serviço de avisos envia o código de troca de senha por SMS. A equipe passa a gravar cada envio como um objeto JSON, um formato de campos com nome e valor.",
@@ -65,5 +66,15 @@
   "pergunta": "O suporte quer gravar no log o código de troca de senha enviado por SMS, para conferir reclamações. Você aceita?",
   "resposta": "Não. Quem lê o log poderia usar o código. Grave apenas que o envio ocorreu, o resultado, o reason e um identificador para buscar o caso."
  },
- "padrao": true
+ "padrao": true,
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "10d5231063",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+   "https://opentelemetry.io/docs/specs/otel/logs/data-model/",
+   "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm"
+  ]
+ }
 }

@@ -98,7 +98,8 @@
   "conter": "Reúne as defesas que impedem a falha de tomar conta do sistema, recusando ou degradando uma parte pequena da carga.",
   "d-dr": "Cobre o caso maior, em que se perde o sistema ou o local inteiro e é preciso voltar por cópias.",
   "d-caos": "Provoca uma falha controlada, como um banco lento, para conferir se as defesas funcionam de verdade.",
-  "d-offline": "Mantém o trabalho quando a rede cai, guardando no aparelho e enviando depois sem duplicar."
+  "d-offline": "Mantém o trabalho quando a rede cai, guardando no aparelho e enviando depois sem duplicar.",
+  "resposta-reduzida": "mantém parte do serviço de pé quando uma dependência cai, entregando algo menor em vez de erro"
  },
  "erros": [
   "Achar que a falha é rara e que basta corrigi-la quando acontecer.",
@@ -118,14 +119,15 @@
   ]
  },
  "conferido": {
-  "em": "2026-12-26",
-  "por": "Claude: Haiku nas fontes, Sonnet na revisão",
-  "marca": "2fe7a9ea89",
+  "em": "2026-12-31",
+  "por": "Claude Sonnet na revisão",
+  "marca": "6a8416358f",
   "fontes": [
    "https://sre.google/sre-book/addressing-cascading-failures/",
    "https://martinfowler.com/bliki/CircuitBreaker.html",
    "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
-   "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
+   "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+   "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html"
   ]
  }
 }

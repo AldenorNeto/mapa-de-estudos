@@ -1,0 +1,68 @@
+{
+ "id": "quadro-negro",
+ "nome": "Quadro-negro",
+ "pai": "l-mas",
+ "ordem": 8,
+ "lugar": "Fica dentro de Sistemas multiagente porque é uma forma de os agentes trabalharem juntos em que o quadro, e não um plano pronto, define quem age.",
+ "patente": 4,
+ "motivo": "Agentes que leem e escrevem no mesmo quadro dispensam mensagens diretas, mas um dado errado ali vale para todos.",
+ "frase": "Quadro-negro é um espaço comum onde os agentes escrevem o que sabem, e o que está escrito ali decide quem age em seguida.",
+ "explicacao": [
+  "Em vez de um agente dividir a tarefa de antemão, todos trabalham em volta de um quadro compartilhado. Quem tem algo a dizer escreve ali, e quem precisa de dados lê o que já foi escrito.",
+  "Um componente de controle olha o quadro e escolhe qual agente age em seguida. Assim cada um entra quando há material para ele, e o ciclo se repete até o quadro ter a resposta.",
+  "O quadro evita mensagens diretas entre os agentes. Mas o que está escrito ali é lido por todos, então um dado errado se espalha rápido."
+ ],
+ "exemplo": "Um pedido de reembolso passa por três agentes: um lê a data da compra, outro confere o valor e o terceiro escreve a resposta. O controle chama cada um quando o quadro já tem o que ele precisa.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que o quadro se organiza sozinho, sem um controle que diga quando agir.",
+  "Deixar dois agentes escreverem no mesmo campo sem regra de quem vale."
+ ],
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o quadro leva à resposta",
+   "passos": [
+    [
+     "dado",
+     "Quadro compartilhado",
+     "o que já foi escrito"
+    ],
+    [
+     "passo",
+     "Controle escolhe um agente",
+     "ele escreve o seu resultado"
+    ],
+    [
+     "decisao",
+     "Já há resposta?",
+     "o controle confere o quadro"
+    ],
+    [
+     "fim",
+     "Resposta final",
+     "sai do quadro"
+    ]
+   ],
+   "volta": "Se não há, o controle escolhe o próximo agente."
+  }
+ ],
+ "desafio": {
+  "pergunta": "O agente que confere o valor escreve um número no quadro, e a nota fiscal diz outro. O que o controle deve fazer antes de decidir?",
+  "resposta": "Não seguir com o campo disputado. O controle marca o valor como em dúvida e chama um agente para conferir a nota antes que a resposta seja escrita."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "bf0f7cd803",
+  "fontes": [
+   "https://arxiv.org/html/2507.01701",
+   "https://en.wikipedia.org/wiki/Blackboard_system"
+  ]
+ }
+}

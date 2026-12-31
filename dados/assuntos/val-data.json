@@ -8,9 +8,10 @@
  "motivo": "Um fuso ou um limite de turno errado muda o total de cada dia, sem erro na tela, e a conta só diverge na conferência.",
  "frase": "Trabalhar com datas é separar o instante em que algo aconteceu do dia em que aquilo conta para o negócio.",
  "explicacao": [
-  "Instante é um ponto no tempo, igual no mundo todo. Guarde em UTC, a referência sem fuso local, e converta antes de agrupar por dia.",
-  "Vencimento é só data de calendário, sem hora. Compromisso futuro pede hora local e nome do fuso, como America/Sao_Paulo, porque a regra pode mudar. O Brasil encerrou o horário de verão em 2019.",
-  "Para um período, inclua o início e exclua o fim. Assim nada conta duas vezes nem cai num vão."
+  "Instante é um ponto no tempo, igual no mundo todo. Guarde em UTC, sem fuso local, e converta antes de agrupar por dia.",
+  "Vencimento é só data, sem hora. Compromisso futuro pede hora local e fuso, como America/Sao_Paulo, porque a regra pode mudar. O Brasil encerrou o horário de verão em 2019.",
+  "Num período, inclua o início e exclua o fim.",
+  "Processo retomado noutro fuso mantém o fuso da regra: 22h30 do dia 31 em São Paulo já é dia 1 em UTC, mas o mês é o velho."
  ],
  "exemplo": "Numa transportadora, o turno da noite vai das 22h do dia 4 às 6h do dia 5. A entrega de 0h40 sumiu do relatório do dia 4, que filtrava pela data do calendário. O correto é buscar das 22h do dia 4 até antes das 6h do dia 5.",
  "padrao": true,
@@ -20,11 +21,11 @@
  },
  "erros": [
   "Somar ou tirar 3 horas à mão em vez de converter pelo nome do fuso.",
-  "Em JavaScript, achar que new Date com 2027-03-05, sem hora, é hora local: vale como UTC e, no Brasil, cai no dia 4."
+  "Em JavaScript, achar que new Date com 2027-03-05 é local: vale como UTC e, no Brasil, cai no dia 4."
  ],
  "desafio": {
   "pergunta": "Na transportadora, uma entrega é registrada exatamente às 6h00 do dia 5, quando o turno da manhã começa. Em qual turno ela entra?",
-  "resposta": "No da manhã: o da noite não inclui as 6h. Se os dois incluíssem, a entrega contaria duas vezes. Confirme a regra com quem opera."
+  "resposta": "No da manhã: o da noite não inclui as 6h, senão a entrega contaria duas vezes. Confirme a regra com quem opera."
  },
  "figuras": [
   {
@@ -57,5 +58,14 @@
     ]
    ]
   }
- ]
+ ],
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "1ab56cf639",
+  "fontes": [
+   "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse",
+   "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/decreto/D9772.htm"
+  ]
+ }
 }

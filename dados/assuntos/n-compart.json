@@ -1,0 +1,64 @@
+{
+ "id": "n-compart",
+ "nome": "Compartilhar parâmetros entre agentes",
+ "pai": "n-marl",
+ "ordem": 1,
+ "lugar": "Fica dentro de Algoritmos de RL multiagente porque decide como as redes desses métodos são organizadas: uma para todos ou uma por agente.",
+ "patente": 2,
+ "motivo": "Uma rede para todos usa menos pesos e junta a experiência de todos, mas pode atrapalhar quando os papéis são muito diferentes.",
+ "frase": "Compartilhar parâmetros é usar uma só rede neural para todos os agentes, em vez de uma rede para cada um.",
+ "explicacao": [
+  "Num grupo de agentes parecidos, cada um aprende com a própria experiência. Com uma rede só, a experiência de todos atualiza os mesmos pesos, e cada agente se beneficia do que os outros viveram.",
+  "Para os agentes agirem de jeitos diferentes, a observação costuma trazer um número de identidade. A mesma rede responde de modo diferente conforme esse número.",
+  "A rede compartilhada tem menos pesos para treinar e costuma ir bem com agentes parecidos. Se os papéis forem muito diferentes, ela pode atrapalhar o aprendizado, e aí vale uma rede para cada grupo parecido."
+ ],
+ "exemplo": "Dez robôs iguais empilham caixas num armazém, todos com a mesma rede. Cada um recebe um número de identidade junto com os sensores.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": [],
+  "exemploDaIA": true
+ },
+ "erros": [
+  "Achar que uma rede só serve para qualquer time, mesmo com papéis muito diferentes.",
+  "Esquecer a identidade do agente quando a rede deve agir de forma diferente em cada um."
+ ],
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Uma rede para todos ou uma por agente",
+   "colunas": [
+    [
+     "Uma rede para todos",
+     [
+      "menos pesos para treinar",
+      "a experiência de todos conta",
+      "vai melhor com agentes parecidos"
+     ]
+    ],
+    [
+     "Uma rede por agente",
+     [
+      "cada um pode ser diferente",
+      "mais pesos para treinar",
+      "aprende só com a própria experiência"
+     ]
+    ]
+   ],
+   "nota": "Nos dois casos, cada agente age só com o que observa."
+  }
+ ],
+ "desafio": {
+  "pergunta": "Agora um dos dez tem pinça e os outros, não. Ainda dá para usar uma rede só?",
+  "resposta": "Pode ser. A identidade diz qual robô tem pinça, e a rede ganha a ação de pinçar, bloqueada nos outros nove. Se as tarefas forem muito diferentes, compare com uma rede separada para ele."
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte, só os resumos",
+  "marca": "4fea736d96",
+  "fontes": [
+   "https://arxiv.org/abs/2005.13625",
+   "https://arxiv.org/abs/2102.07475"
+  ]
+ }
+}

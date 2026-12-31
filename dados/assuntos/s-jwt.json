@@ -10,10 +10,10 @@
  "frase": "JWT é um token em formato padrão que leva dados sobre a pessoa e uma assinatura, para a API conferir sem consultar uma sessão guardada.",
  "problema": "Uma plataforma de cursos fictícia tem uma API que lê o papel da pessoa dentro do token, mas só decodifica o texto. Quem trocar aluno por professor no próprio token passa a lançar notas.",
  "explicacao": [
-  "Um JWT assinado tem três partes: cabeçalho, dados e assinatura. Os dados são as claims, como sub, validade e papel. Eles vão apenas codificados, então quem tem o token consegue ler.",
-  "A assinatura é o que impede a alteração. A API fixa qual algoritmo e qual chave aceita, recusa token sem assinatura e confere emissor, destinatário e validade. Só então lê o papel.",
+  "Um JWT assinado tem três partes: cabeçalho, dados e assinatura. Os dados são as claims, como sub, validade e papel. Eles vão apenas codificados, então quem tem o token consegue ler. A assinatura é o que impede a alteração. A API fixa qual algoritmo e qual chave aceita, recusa token sem assinatura e confere emissor, destinatário e validade. Só então lê o papel.",
   "Como a conferência dispensa a sessão guardada, várias APIs validam o mesmo token sozinhas. O preço é a revogação: antes do prazo, é preciso uma lista de bloqueio, que volta a exigir consulta.",
-  "Por isso se usa acesso curto, de 15 a 30 minutos, com um refresh token que troca a cada uso para renovar. Aplicativos instalados, que não guardam segredo, fazem o login OAuth com PKCE."
+  "Por isso se usa acesso curto, por exemplo 15 minutos, com um refresh token que troca a cada uso para renovar. Aplicativos instalados, que não guardam segredo, fazem o login OAuth com PKCE.",
+  "Onde o token fica também pesa. No localStorage, qualquer script da página o lê, e uma falha de XSS basta para levá-lo. Num cookie HttpOnly o script não o lê, mas ainda pode fazer pedidos em nome da pessoa. E o cookie vai sozinho no pedido, então proteja contra CSRF, o pedido forjado por outro site."
  ],
  "exemplo": {
   "cena": "Depois do login, a plataforma entrega a uma aluna um token com sub aluna-42, papel aluno e validade de 15 minutos.",
@@ -85,7 +85,8 @@
  "erros": [
   "Decodificar o token e tratar isso como validação.",
   "Deixar o token escolher sozinho o algoritmo que a API vai aceitar.",
-  "Dar validade de semanas a um token de acesso e não ter como revogar."
+  "Dar validade de semanas a um token de acesso e não ter como revogar.",
+  "Guardar o token no localStorage sem contar que qualquer script da página o lê."
  ],
  "comecar": "Use uma biblioteca mantida para validar, fixe o algoritmo, o emissor e o destinatário, e teste que um token alterado, um vencido e um sem assinatura são recusados.",
  "desafio": {
@@ -98,5 +99,16 @@
    2
   ],
   "completado": true
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet: revisão do trecho acrescentado",
+  "marca": "a160d226c0",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html",
+   "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+   "https://www.rfc-editor.org/rfc/rfc8725.html",
+   "https://www.rfc-editor.org/rfc/rfc9700.html"
+  ]
  }
 }

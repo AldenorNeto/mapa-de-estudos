@@ -1,0 +1,36 @@
+{
+ "id": "resposta-reduzida",
+ "nome": "Resposta reduzida",
+ "pai": "resil",
+ "ordem": 6,
+ "lugar": "Fica dentro de Resiliência porque é uma das formas de continuar de pé quando uma dependência cai.",
+ "patente": 7,
+ "motivo": "Mostrar uma tela um pouco menor costuma ser melhor que mostrar erro, mas só quando a pessoa sabe o que falta.",
+ "padrao": true,
+ "frase": "Resposta reduzida é devolver algo útil e menor, como um dado antigo ou uma parte da página, quando a fonte completa não está disponível.",
+ "explicacao": [
+  "Também se chama degradação graciosa. Decida antes o que a pessoa ainda pode ver sem a dependência, e essa escolha é de produto. A reserva pode ser um valor padrão, o último dado guardado ou a tela sem uma parte.",
+  "Quem usa precisa saber que recebeu menos: dado guardado mostra a idade. O sistema registra a resposta reduzida, senão a queda pode passar despercebida. A reserva deve ser simples e testada."
+ ],
+ "exemplo": "Um app de delivery mostra restaurantes com o tempo de entrega. O serviço desse tempo cai. O app mostra a lista com o último tempo conhecido e há quanto tempo foi medido. A pessoa ainda pede.",
+ "erros": [
+  "Tratar a falha como erro de tela, mesmo com dado útil guardado.",
+  "Mostrar o dado antigo como se fosse atual, sem dizer a idade dele."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de tempo de entrega caiu. O último tempo guardado de um restaurante tem três dias. Mostrar esse tempo ou não?",
+  "resposta": "Depende do prazo de validade decidido antes. Se três dias passam desse prazo, mostre a lista sem o tempo, com a legenda tempo a confirmar. A lista nunca some por causa dessa parte."
+ },
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude Sonnet na revisão",
+  "marca": "b419d1cfb3",
+  "fontes": [
+   "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html"
+  ]
+ }
+}

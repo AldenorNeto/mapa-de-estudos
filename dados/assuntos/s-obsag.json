@@ -10,8 +10,9 @@
  "frase": "Monitorar o agente registra o que ele fez e detecta desvios de comportamento.",
  "explicacao": [
   "Nenhuma camada, isoladamente, garante que o sistema continue seguro. Por isso é preciso observar continuamente as atividades dos agentes e os efeitos de suas operações. O registro deve permitir reconstruir o que aconteceu: instruções recebidas, ferramentas acionadas, argumentos, recursos acessados e resultados produzidos.",
+  "O registro das instruções e das ferramentas pode conter dado pessoal, como CPF e e-mail. Se ele vai a um fornecedor, o dado sai da organização. Mascare antes de gravar ou enviar.",
   "Além do log, valem políticas de detecção de comportamento anômalo. Um agente que sempre consulta um diretório específico e, de repente, tenta acessar outros recursos deve gerar alerta. Também convém observar padrões de falha, como tentativas repetidas de acesso negado e alterações inesperadas no ambiente.",
-  "Em operações de maior impacto, o monitoramento se combina com aprovação humana, o chamado human-in-the-loop, que interrompe a execução até que a ação seja autorizada. O objetivo é detectar, interromper e investigar, e não apenas registrar o incidente depois que ele acontece."
+  "Em operações de maior impacto, o monitoramento se combina com aprovação humana, o chamado human-in-the-loop, que interrompe a execução até que a ação seja autorizada. O objetivo é interromper a tempo, e não só registrar depois."
  ],
  "exemplo": "Um agente que costuma consultar a pasta de um projeto gera alerta ao tentar acessar recursos fora desse escopo.",
  "desafio": {
@@ -22,6 +23,15 @@
   "tipo": "anotacao",
   "issues": [
    68
+  ]
+ },
+ "conferido": {
+  "em": "2026-12-31",
+  "por": "Claude: revisão com fonte",
+  "marca": "d8efcd82e7",
+  "fontes": [
+   "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+   "https://opentelemetry.io/docs/specs/semconv/attributes-registry/gen-ai/"
   ]
  }
 }
