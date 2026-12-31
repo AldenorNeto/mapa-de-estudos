@@ -10,7 +10,8 @@
  "explicacao": [
   "O treino só tenta baixar esse número. O que ele não mede, a rede não tem motivo para aprender.",
   "Para prever um valor, como um preço, é comum o erro quadrático: a diferença ao quadrado. Errar por 10 custa 100, e errar por 1 custa 1.",
-  "Para escolher uma classe, é comum a entropia cruzada: menos o logaritmo natural da probabilidade dada à classe certa. Ela cobra caro de quem quase descarta a resposta certa."
+  "Para escolher uma classe entre várias, é comum a entropia cruzada categórica: menos o logaritmo natural da probabilidade dada à classe certa. Com duas opções, usa-se a binária. Ela cobra caro de quem quase descarta a resposta certa.",
+  "Para valores com erros grandes de vez em quando, a perda de Huber é quadrática no erro pequeno e linear no grande, então um valor atípico pesa menos."
  ],
  "exemplo": "A foto é de um gato. Se a rede dá 0,8 para gato, a entropia cruzada é cerca de 0,22. Se dá 0,2, é cerca de 1,61.",
  "origem": {

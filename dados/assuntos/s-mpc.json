@@ -1,0 +1,29 @@
+{
+ "id": "s-mpc",
+ "nome": "Computação multiparte",
+ "pai": "s-privcomp",
+ "ordem": 2,
+ "lugar": "É um dos tipos de cálculo sobre dados secretos: várias partes calculam juntas e nenhuma vê o dado da outra.",
+ "patente": 1,
+ "motivo": "É curioso ver um total calculado sem ninguém abrir a sua parcela; no trabalho comum quase não aparece.",
+ "frase": "Computação multiparte deixa várias partes calcular juntas um resultado, sem que nenhuma veja o dado secreto de outra.",
+ "explicacao": [
+  "Cada parte divide o seu dado em pedaços aleatórios, um para cada participante. Ninguém vê o valor inteiro: cada um tem pedaços que, sozinhos, parecem ruído.",
+  "Cada participante soma os pedaços que recebeu e publica essa soma. A soma das somas dá o total certo, e nenhum valor individual aparece.",
+  "Outro uso é a assinatura com limiar: a chave é dividida em cinco partes, e três precisam participar para assinar. Com menos de três em conluio, a chave continua guardada."
+ ],
+ "exemplo": "Ana tem 6 mil reais de salário, Bruno 4 mil e Carla 5 mil. Cada um divide o seu em três pedaços aleatórios, guarda um e manda um a cada colega. As somas publicadas dão 15 mil no total, e a média sai 5 mil, sem que ninguém revele o próprio salário. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Confundir a sigla MPC com MCP, que é outro protocolo, ou com controle preditivo.",
+  "Achar que o segredo resiste a qualquer conluio: se as partes combinadas atingem o limiar, ele cai."
+ ],
+ "desafio": {
+  "pergunta": "São cinco partes com limiar de três. Dois participantes combinam de abrir os seus pedaços. O segredo vaza?",
+  "resposta": "Não. Dois pedaços não reconstroem o segredo; o vazamento só acontece com três ou mais combinando."
+ }
+}

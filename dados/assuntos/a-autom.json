@@ -1,0 +1,70 @@
+{
+ "id": "a-autom",
+ "nome": "Autômatos finitos",
+ "pai": "alg",
+ "ordem": 14,
+ "lugar": "É um tipo de algoritmo que lê a entrada símbolo por símbolo e guarda só em que estado está.",
+ "patente": 3,
+ "motivo": "É a base da expressão regular e da máquina de estados, e mostra o que não dá para fazer sem memória.",
+ "frase": "Autômato finito é uma máquina de estados que lê a entrada um símbolo por vez e aceita ou rejeita no fim, sem memória além do estado atual.",
+ "explicacao": [
+  "O autômato não guarda o número. Guarda só o estado, que resume o que importa do que já foi lido. Aqui basta saber se o último bit foi zero e se o anterior também foi.",
+  "Um autômato tem estados, um inicial, um conjunto de finais e as transições, que dizem para onde ir a cada símbolo. Como o número de estados é fixo, a máquina não cresce com a entrada.",
+  "O limite está em contar. Um autômato finito não consegue conferir se parênteses abertos e fechados batem sem limite, porque isso pediria memória ilimitada. Por isso validar JSON ou código exige uma máquina com pilha.",
+  "Um detalhe de borda: o 0 sozinho é rejeitado, porque tem só um zero. Aceitá-lo exige um estado a mais, e a decisão sobre a entrada vazia também entra na especificação."
+ ],
+ "exemplo": {
+  "cena": "Uma máquina recebe um número em binário, um bit por vez, e precisa dizer se ele termina em dois zeros, ou seja, se é múltiplo de 4. Ela não guarda o número, só o estado em que está.",
+  "passos": [
+   "Começa em q0, sem zero no fim. Ao ler 1, continua em q0.",
+   "Ao ler 0 em q0, vai para q1: viu um zero no fim.",
+   "Em q1, outro 0 leva a q2, o estado final: os dois últimos bits são zeros.",
+   "Um 0 em q2 fica em q2, e um 1 em qualquer estado volta a q0. Assim, 100 termina em q2 e é aceito, e 110 termina em q1 e é rejeitado."
+  ]
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "Um leitor recebe um número binário longo, um bit por vez, e precisa dizer se é múltiplo de 4. Guardar o número inteiro gasta memória que cresce com a entrada.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Os três estados da máquina",
+   "passos": [
+    [
+     "passo",
+     "q0",
+     "começo; lê 1 e fica aqui"
+    ],
+    [
+     "passo",
+     "q1",
+     "leu um 0 no fim"
+    ],
+    [
+     "fim",
+     "q2",
+     "dois zeros no fim: aceita"
+    ]
+   ],
+   "volta": "Um 0 em q2 fica em q2. Um 1 em qualquer estado volta a q0."
+  }
+ ],
+ "partes": {
+  "a-nfa": "permite mais de um caminho para o mesmo símbolo, e simula todos ao mesmo tempo",
+  "a-lexico": "usa autômatos para quebrar o texto em tokens, sempre pegando o maior trecho que casa",
+  "a-regex": "é a notação que descreve esses padrões; alguns motores a compilam para autômato, outros testam por tentativa e volta"
+ },
+ "erros": [
+  "Achar que o autômato precisa guardar o número inteiro para decidir.",
+  "Dar o estado inicial como final sem perceber que a entrada vazia passa a ser aceita.",
+  "Achar que um autômato finito basta para validar parênteses aninhados sem limite."
+ ],
+ "comecar": "Desenhe os estados antes de escrever código: um para cada situação que importa para decidir. Depois confira cada transição com uma entrada que passa e uma que falha.",
+ "desafio": {
+  "pergunta": "Quero aceitar binário que termina em 01. Quantos estados, e qual é o final?",
+  "resposta": "Três: um sem zero no fim, um com zero no fim e um que acabou de ler 01. O último é o final."
+ }
+}

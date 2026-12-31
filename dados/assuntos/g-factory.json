@@ -9,7 +9,7 @@
  "frase": "Padrão Factory, na forma mais simples, é uma função que escolhe qual objeto criar e devolve o objeto pronto, para quem pede não precisar saber a escolha.",
  "explicacao": [
   "Uma loja aceita Pix, cartão e boleto. Sem fábrica, a tela de pagamento tem um if para cada forma e cria o objeto ali mesmo. Uma quarta forma muda a tela, mesmo que a tela não tenha nada a ver com ela.",
-  "A fábrica junta essa escolha num lugar só. A tela passa o tipo e recebe um objeto que sabe cobrar. Uma forma nova vira mais um caso dentro da fábrica."
+  "A fábrica junta essa escolha num lugar só. A tela passa o tipo e recebe um objeto que sabe cobrar. Para peças que precisam combinar, como cobrador e recibo do mesmo banco, a Abstract Factory cria a família inteira, sem misturar pares. Uma forma nova vira mais um caso dentro da fábrica."
  ],
  "exemplo": "A loja cobra só por Pix, e a tela cria o cobrador direto. Quando o cartão entra, a tela passa a pedir o cobrador à fábrica e não muda quando o boleto chega.",
  "erros": [

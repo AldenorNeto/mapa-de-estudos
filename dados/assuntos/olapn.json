@@ -7,19 +7,30 @@
  "patente": 4,
  "motivo": "Importa em relatórios e IA sobre dados, mais para quem trabalha com análise.",
  "padrao": true,
- "frase": "OLAP é o trabalho de responder perguntas de análise, lendo muitas linhas de um período longo para somar e comparar.",
+ "frase": "OLAP é o trabalho de responder perguntas de análise, lendo muitas linhas de um período longo para somar, comparar e resumir.",
  "explicacao": [
-  "São poucas consultas, mas cada uma percorre milhões de linhas e devolve um resumo, como total por bairro e por ano. Quem pergunta aceita esperar segundos ou minutos.",
-  "Bancos feitos para isso costumam guardar cada coluna separada, o armazenamento colunar. Assim a consulta lê só as colunas que usa. Os dados em geral chegam copiados do banco das operações, em intervalos."
+  "Uma pergunta de análise lê milhões de linhas e devolve um resumo, como o total por região. Em geral são poucas consultas pesadas, e quem pergunta aceita esperar segundos ou minutos.",
+  "Para ler rápido, o banco guarda cada coluna separada, o armazenamento colunar. A consulta de vendas lê só região, data e valor, e o resto do disco nem é tocado. É isso que torna a pergunta viável.",
+  "Quando o dado vem copiado do caixa em intervalos, a análise olha o passado, não o último segundo. Essa cópia não serve para decidir o estoque do minuto.",
+  "Quando a pergunta fica mais exigente, entram o cubo, que organiza medidas por dimensões, e a análise em tempo real, que recebe eventos e responde em segundos. Cada um responde a uma pergunta diferente."
  ],
- "exemplo": "Uma empresa de energia pergunta o consumo médio por bairro nos últimos cinco anos. A tabela de medições tem 40 colunas, e a consulta usa só bairro, data e consumo.",
+ "exemplo": {
+  "cena": "Uma rede de farmácias tem 120 lojas e três anos de vendas, com 90 milhões de linhas. Na reunião de segunda, a diretoria quer o total por região e a loja que mais caiu. Caso inventado.",
+  "passos": [
+   "A consulta lê só as colunas de região, data e valor, e ignora as outras 30 colunas da tabela de vendas.",
+   "Como o dado chega copiado do caixa toda noite, o número é de ontem à noite. A diretoria aceita isso para análise.",
+   "A consulta soma por região e por mês, e compara cada loja com a média da sua região.",
+   "A loja que mais caiu aparece no topo. Só depois alguém abre o detalhe, com o cubo, para ver os produtos dela."
+  ]
+ },
  "erros": [
-  "Esperar o dado do último segundo numa cópia que é carregada uma vez por noite.",
-  "Fazer a análise no banco que recebe as operações e deixar quem está usando o sistema esperando."
+  "Esperar o dado do último segundo numa cópia carregada uma vez por noite.",
+  "Fazer a análise no banco que recebe as operações e deixar o caixa esperando.",
+  "Comparar um número de análise com um do caixa sem olhar a data de cada um."
  ],
  "desafio": {
-  "pergunta": "A empresa quer avisar o morador no instante em que o consumo dele passa do limite. A base de análise é carregada à noite. O aviso deve sair dela?",
-  "resposta": "Não. Ela só teria o dado no dia seguinte. O aviso deve sair de onde a medição chega, e a base de análise segue para médias e comparações."
+  "pergunta": "A rede quer avisar a gerente no instante em que uma loja zera o estoque de um produto. A carga da noite serve para isso?",
+  "resposta": "Não. Ela só teria o dado no dia seguinte. O aviso sai do fluxo de operações, e a análise segue para médias e comparações."
  },
  "origem": {
   "tipo": "separado",
@@ -29,5 +40,37 @@
   ],
   "exemploDaIA": true,
   "completado": true
- }
+ },
+ "problema": "Uma diretora pede o total vendido por região nos últimos três anos. O sistema de caixa, feito para registrar cada venda, leva minutos para responder e não mostra resumo algum.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Análise e operação",
+   "colunas": [
+    [
+     "Análise (OLAP)",
+     [
+      "lê milhões de linhas",
+      "poucas consultas longas",
+      "aceita segundos de espera",
+      "dado de ontem à noite"
+     ]
+    ],
+    [
+     "Operação (OLTP)",
+     [
+      "registra cada venda",
+      "muitas gravações pequenas",
+      "resposta em milissegundos",
+      "dado do último segundo"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "b-cubo": "organiza as medidas por dimensões e define como subir, abrir, fatiar e filtrar o resumo",
+  "b-olaprt": "leva o dado do último minuto para a análise, em vez de esperar a carga da noite"
+ },
+ "comecar": "Anote a pergunta que a análise precisa responder e com que frequência o dado pode atrasar. Com isso, decida se basta a carga da noite ou se algum painel exige o dado em tempo real."
 }

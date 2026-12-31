@@ -8,9 +8,9 @@
  "motivo": "Sessão, contador e cache costumam parar em um Redis, e sem configurar persistência e memória eles somem ou recusam gravação.",
  "frase": "Banco chave-valor guarda cada valor sob um nome, a chave, e o busca direto por ele; o Redis é um exemplo muito usado.",
  "explicacao": [
-  "No Redis, a busca é rápida porque é em memória e direta pela chave. Em troca, listar as sessões de um usuário exige uma chave criada para isso.",
+  "No Redis, a busca é rápida porque é em memória e direta pela chave. Listar as sessões de um usuário pede uma chave própria.",
   "O Redis também guarda listas, conjuntos e hashes, que são campos dentro de uma chave. Cada chave pode ter um prazo, o TTL, e some quando ele vence.",
-  "Memória se perde na queda. Por padrão o Redis grava fotos em disco de tempos em tempos, e pode perder os últimos minutos. Com o registro de operações ligado, gravado a cada segundo, perde cerca de um segundo.",
+  "Memória se perde na queda. Diferente do Memcached, que é só cache em memória, o Redis pode gravar em disco. Por padrão grava fotos periódicas e pode perder os últimos minutos. Com o registro de operações ligado, gravado a cada segundo, perde cerca de um segundo.",
   "Quando a memória enche, a política configurada decide: recusar gravações novas ou descartar chaves, mesmo antes do prazo."
  ],
  "exemplo": "Um app guarda no Redis a sessão com prazo de 30 minutos. O servidor reinicia sem nada gravado em disco, e todos os usuários precisam entrar de novo.",

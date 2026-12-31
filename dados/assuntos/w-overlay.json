@@ -1,0 +1,50 @@
+{
+ "id": "w-overlay",
+ "nome": "Camadas de imagem e OverlayFS",
+ "pai": "w-cont",
+ "ordem": 1,
+ "lugar": "É o mecanismo que monta o disco do container: camadas só de leitura embaixo e uma de escrita em cima.",
+ "patente": 5,
+ "motivo": "Explica por que apagar um segredo numa camada nova não o tira da imagem e por que a ordem do Dockerfile muda o tempo.",
+ "frase": "Camadas de imagem são pedaços de sistema de arquivos somados em uma leitura só, e o container ganha por cima uma camada de escrita própria.",
+ "explicacao": [
+  "A imagem é feita de camadas somente de leitura, reutilizadas por imagens da mesma base. No build, camada sem mudança vem do cache, então o que muda pouco vem antes.",
+  "Ao rodar, o container ganha uma camada de escrita. Para mudar um arquivo da base, ele é copiado para cima antes: é a cópia na escrita.",
+  "Essa camada some quando o container é removido; dados vão num volume. Segredo apagado numa camada posterior continua na de baixo.",
+  "O OverlayFS faz essa soma no Linux. O AUFS, fora do kernel oficial, teve papel parecido no começo do Docker."
+ ],
+ "exemplo": "Duas imagens partem de uma mesma base de Linux. Cada uma acrescenta a sua aplicação, por cima. A base fica no disco uma vez só.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "camadas",
+   "titulo": "O que o container enxerga",
+   "camadas": [
+    [
+     "Camada de escrita",
+     "só deste container, some com ele"
+    ],
+    [
+     "Imagem da aplicação",
+     "somente leitura"
+    ],
+    [
+     "Base Linux",
+     "somente leitura, compartilhada"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Gravar o banco de dados na camada do container e perder tudo ao recriar.",
+  "Apagar um segredo numa linha seguinte e achar que ele sumiu da imagem."
+ ],
+ "desafio": {
+  "pergunta": "Um segredo foi colocado na imagem numa linha, e na linha seguinte foi apagado. A imagem está limpa?",
+  "resposta": "Não. A linha apagada continua na camada anterior, e quem baixar a imagem consegue lê-la. O segredo tem que ficar de fora da imagem."
+ }
+}

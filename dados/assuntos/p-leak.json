@@ -1,0 +1,29 @@
+{
+ "id": "p-leak",
+ "nome": "Vazamento de memória",
+ "pai": "p-mem",
+ "ordem": 2,
+ "lugar": "É a falha do gerenciamento: memória que não serve mais e continua ocupada.",
+ "patente": 6,
+ "motivo": "Acontece mesmo com coleta de lixo, por cache sem limite ou ouvinte esquecido, e passa em teste curto.",
+ "frase": "Vazamento de memória é guardar objetos que o programa não usa mais, mas que continuam alcançáveis por uma referência esquecida.",
+ "explicacao": [
+  "O coletor só libera o que ninguém alcança. Então um vazamento é uma referência que sobrevive sem motivo, e não um erro de sintaxe. Três lugares costumam guardar isso sem perceber.",
+  "O cache sem limite cresce a cada pedido e nunca apaga nada. O ouvinte ou timer registrado e nunca removido continua vivo depois que a tela saiu. A closure pode prender um objeto grande de que já não precisa.",
+  "Para achar, tire duas fotos do heap com alguns minutos de intervalo e compare o que cresceu. O tipo que mais aumenta indica onde olhar, e a cadeia de referências mostra quem o segura."
+ ],
+ "exemplo": "Uma tela de mapa adiciona um ouvinte de movimento ao abrir e não o remove ao fechar. Depois de cem aberturas, há cem ouvintes vivos, cada um segurando a tela antiga. A segunda foto do heap mostra cem telas a mais.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Culpar o coletor pelo vazamento, quando a referência é do próprio código.",
+  "Limpar o cache só ao reiniciar, sem limite de tamanho nem prazo de validade."
+ ],
+ "desafio": {
+  "pergunta": "O heap cresce só com os objetos de um cache de imagens. Qual é o primeiro conserto que você faria?",
+  "resposta": "Colocar um limite de tamanho no cache, com remoção dos menos usados. Assim ele não cresce para sempre, e a foto seguinte mostra se o problema sumiu."
+ }
+}

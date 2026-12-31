@@ -1,0 +1,28 @@
+{
+ "id": "n-mpc",
+ "nome": "Controle preditivo (MPC)",
+ "pai": "n-mundo",
+ "ordem": 3,
+ "lugar": "É um jeito de usar o modelo de mundo: planejar alguns passos, executar só o primeiro e planejar de novo.",
+ "patente": 2,
+ "motivo": "Replanejar a cada passo limita o estrago de um modelo impreciso, ideia útil em robótica e controle.",
+ "frase": "Controle preditivo (MPC) é planejar vários passos à frente com um modelo, executar só a primeira ação e replanejar no passo seguinte.",
+ "explicacao": [
+  "A cada passo, o controlador simula com o modelo várias sequências de N ações, escolhe a de melhor resultado total e executa só a primeira. Na leitura seguinte, recalcula tudo com a observação nova.",
+  "Replanejar corrige o erro acumulado, mas o erro do modelo cresce com o horizonte: quanto mais passos imaginados, menos confiável o fim da previsão. A sigla não tem relação com computação multiparte, que é outro assunto."
+ ],
+ "exemplo": "Um carro planeja 20 passos à frente, cada um de 0,1 segundo, e manda para o volante só a primeira direção. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a sequência inteira é executada. Só a primeira ação sai; o resto é descartado.",
+  "Aumentar o horizonte sem limite. Com mais passos, o erro do modelo cresce e a escolha piora."
+ ],
+ "desafio": {
+  "pergunta": "O carro encontra uma poça que o modelo não previu, e a previsão de 20 passos erra depois do quinto. Ele deve seguir o plano inteiro até o fim?",
+  "resposta": "Não. Executa só a primeira ação e replaneja com o sensor. Um horizonte menor reduz o erro que se acumula."
+ }
+}

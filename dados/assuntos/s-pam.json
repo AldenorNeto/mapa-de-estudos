@@ -1,0 +1,29 @@
+{
+ "id": "s-pam",
+ "nome": "Acesso privilegiado (PAM)",
+ "pai": "s-acesso",
+ "ordem": 4,
+ "lugar": "É a parte do controle de acesso que cuida das contas de administrador, com prazo, aprovação e gravação.",
+ "patente": 6,
+ "motivo": "Uma conta de administrador permanente e compartilhada entrega tudo de uma vez e não deixa saber quem agiu.",
+ "frase": "Acesso privilegiado é o controle das contas de administrador, com prazo, aprovação, troca de senha e gravação da sessão.",
+ "explicacao": [
+  "Conta de administrador permanente e compartilhada dá acesso a tudo, o tempo todo, e ninguém sabe quem agiu. O PAM troca isso por acesso por tempo: a conta vale só para a tarefa e expira.",
+  "A senha fica num cofre que a troca depois de cada uso, então ninguém a decora nem a anota. O pedido passa por aprovação, e a sessão fica gravada para conferir o que foi feito.",
+  "Uma conta de emergência existe para o caso de o cofre cair. Ela fica guardada fechada, e cada uso dispara alerta."
+ ],
+ "exemplo": "Um analista precisa mexer no banco de produção às 22h. Pede acesso de uma hora, o chefe aprova pelo celular, o cofre entrega a senha e a sessão fica gravada. Ao sair, a senha troca. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Dar acesso permanente para acabar com a fila de pedidos: a conta fica exposta o tempo todo.",
+  "Guardar a senha de administrador em planilha ou em chat, onde ninguém controla quem lê."
+ ],
+ "desafio": {
+  "pergunta": "A aprovação demora e a equipe pede a senha de administrador por telefone. O que fazer?",
+  "resposta": "Não entregar a senha. Seguir o caminho normal, com prazo curto; se a urgência for real, usar a conta de emergência, que dispara alerta e fica registrada."
+ }
+}

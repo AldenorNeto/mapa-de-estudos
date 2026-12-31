@@ -1,0 +1,30 @@
+{
+ "id": "n-qmix",
+ "nome": "QMIX",
+ "pai": "n-marl",
+ "ordem": 2,
+ "lugar": "É um dos algoritmos de RL multiagente, da família que junta os valores individuais numa rede de mistura.",
+ "patente": 2,
+ "motivo": "A exigência de monotonicidade explica quando a escolha de cada agente serve ao grupo e quando o método falha.",
+ "frase": "QMIX é um método cooperativo em que cada agente tem um valor Q próprio, e uma rede de mistura combina esses valores num valor do time.",
+ "explicacao": [
+  "No treino, a rede de mistura combina os Qi num Q_tot do time. Os pesos saem de uma hypernetwork, uma rede que gera os pesos de outra, a partir do estado global, e nunca são negativos.",
+  "Pesos não negativos tornam a mistura monotônica: se o Qi de um agente sobe, o Q_tot não cai. Por isso, cada agente escolhe sozinho a ação de maior Qi.",
+  "O limite está nessa regra. Se a melhor ação de um agente muda conforme a ação do colega, a mistura não consegue representar o valor do time."
+ ],
+ "exemplo": "Dois robôs empurram uma caixa. Com os dois, ela anda. Com um só, ela gira no lugar, o que vale o mesmo que ficar parado. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que cada agente usa o Q_tot na execução. Ele usa só o seu Qi.",
+  "Achar que QMIX é actor-critic. Ele é baseado em valor, como um Q-learning estendido."
+ ],
+ "desafio": {
+  "pergunta": "Agora os robôs ganham se ambos empurram ou ambos puxam, e nada se fazem ações diferentes. A mistura monotônica dá conta?",
+  "resposta": "Não. Empurrar é bom quando o colega empurra e ruim quando ele puxa. Uma mistura que nunca cai quando um Qi sobe não representa isso. Vale um método sem essa restrição."
+ },
+ "duvidas": []
+}

@@ -5,7 +5,7 @@
  "ordem": 11,
  "lugar": "É uma área da matemática, a que estuda decisões estratégicas. Não trata de desenvolver jogos.",
  "patente": 2,
- "motivo": "É boa para pensar em agentes que competem, mas bem teórica.",
+ "motivo": "Explica por que a melhor escolha depende da dos outros, base para agentes que competem, mas pouco usada no código do dia a dia.",
  "padrao": true,
  "frase": "Teoria dos jogos estuda decisões em que o que você ganha depende também do que os outros escolhem.",
  "problema": "Uma padaria dá desconto para vender mais que a vizinha. A vizinha faz o mesmo, e as duas passam a lucrar menos do que antes. A conta feita olhando só para si deu errado.",
@@ -68,7 +68,8 @@
  "partes": {
   "m-minimax": "escolhe a jogada quando o adversário quer o contrário de você e dá para calcular a árvore de respostas",
   "m-repl": "sai da decisão de um jogador e mostra como uma estratégia se espalha ou encolhe numa população",
-  "a-mcts": "escolhe jogadas por simulação quando a árvore é grande demais para calcular por inteiro"
+  "a-mcts": "escolhe jogadas por simulação quando a árvore é grande demais para calcular por inteiro",
+  "m-nash": "é o caso em que nenhum jogador ganha mudando sozinho, e o resultado pode ser ruim para todos"
  },
  "erros": [
   "Decidir como se os outros não fossem reagir à sua escolha.",

@@ -1,0 +1,28 @@
+{
+ "id": "g-chain",
+ "nome": "Cadeia de responsabilidade e middleware",
+ "pai": "g-padr",
+ "ordem": 13,
+ "lugar": "É um padrão de comportamento em que o pedido passa por uma fila de etapas, e cada uma pode encerrar.",
+ "patente": 5,
+ "motivo": "A ordem dos middlewares decide se a autenticação roda antes ou depois da rota que ela devia proteger.",
+ "frase": "Chain of Responsibility é passar o pedido por uma fila de etapas, em que cada uma trata o pedido, passa adiante ou encerra a fila.",
+ "explicacao": [
+  "Um pedido HTTP passa por verificações em sequência: primeiro o log, depois a autenticação, depois a validação. Cada etapa conhece a próxima, e pode responder sem chegar ao fim.",
+  "A ordem importa. Se a autenticação roda depois da rota que deveria proteger, a proteção não vale nada. O tratamento de erro também tem lugar fixo, no fim da fila."
+ ],
+ "exemplo": "Um pedido chega sem token. O middleware de autenticação responde 401 e encerra a fila; a rota de pedidos nunca roda.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pôr a autenticação depois das rotas, o que deixa a rota aberta.",
+  "Esquecer que uma etapa que não chama a próxima encerra a fila, e o pedido fica sem resposta."
+ ],
+ "desafio": {
+  "pergunta": "Uma etapa de log precisa registrar também os pedidos que a autenticação recusa. Onde ela entra na fila?",
+  "resposta": "Antes da autenticação, para registrar tudo, inclusive o que será recusado. Ela só passa adiante e não encerra a fila."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "m-lsys",
+ "nome": "Sistemas de Lindenmayer",
+ "pai": "m-terr",
+ "ordem": 5,
+ "lugar": "É um tipo de geração procedural que faz crescer plantas e ruas reescrevendo um texto com regras.",
+ "patente": 1,
+ "motivo": "Uma regra de uma linha vira uma árvore desenhada, divertido de ver e raro fora de jogos.",
+ "frase": "Sistema de Lindenmayer, ou L-system, é uma gramática de reescrita: começa com um axioma e aplica regras em paralelo a cada geração.",
+ "explicacao": [
+  "O axioma é o texto inicial. A cada geração, cada letra é trocada pela sua regra, e todas são trocadas ao mesmo tempo. Letra sem regra fica como está.",
+  "Para desenhar, cada símbolo vira uma ação: F anda e deixa traço, + gira num sentido e - no outro. A string final é um programa de tartaruga.",
+  "Com A para AB e B para A, o tamanho segue 1, 2, 3, 5, 8, a sequência de Fibonacci. Regras pequenas geram formas grandes, como plantas e ramificações."
+ ],
+ "exemplo": "Axioma A. A regra troca A por AB, e B por A. Geração 1: AB. Geração 2: ABA. Geração 3: ABAAB. Geração 4: ABAABABA. Cada letra é trocada pela sua regra, e a quarta geração tem 8 símbolos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar as letras uma por uma, em sequência, em vez de em paralelo.",
+  "Achar que a letra sem regra some. Ela permanece igual."
+ ],
+ "desafio": {
+  "pergunta": "Com axioma A e as mesmas regras, quantos símbolos tem a geração 5?",
+  "resposta": "Treze. Os tamanhos seguem 1, 2, 3, 5, 8, 13, e cada geração é a soma das duas anteriores."
+ }
+}

@@ -58,7 +58,8 @@
   "w-iac": "aplica a ideia à nuvem: banco, rede e servidores descritos em arquivo",
   "w-recon": "mantém o real igual ao descrito, conferindo a diferença repetidamente",
   "i-verscfg": "permite mudar o formato das 20 descrições sem quebrar as antigas",
-  "i-motor": "o caso em que a descrição é uma lista de condições e ações de negócio"
+  "i-motor": "o caso em que a descrição é uma lista de condições e ações de negócio",
+  "w-gitops": "faz o repositório ser a fonte e um agente corrigir o desvio"
  },
  "erros": [
   "Enfiar laços e condições na configuração até ela virar um programa difícil de testar.",

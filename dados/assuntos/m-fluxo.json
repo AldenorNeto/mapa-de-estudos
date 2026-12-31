@@ -1,0 +1,29 @@
+{
+ "id": "m-fluxo",
+ "nome": "Fluxo máximo",
+ "pai": "m-cam",
+ "ordem": 6,
+ "lugar": "É um problema de grafos: quanto dá para passar da origem ao destino respeitando a capacidade de cada ligação.",
+ "patente": 2,
+ "motivo": "Serve para enxergar que o corte mais estreito limita a rede inteira, e um solucionador faz a conta.",
+ "frase": "Fluxo máximo é a maior quantidade que pode sair de uma origem e chegar a um destino, quando cada conexão tem uma capacidade.",
+ "explicacao": [
+  "Cada aresta tem uma capacidade, e o fluxo nela não pode passar desse limite. Em cada nó intermediário, o que entra tem que sair.",
+  "Um caminho de aumento tem capacidade sobrando da origem ao destino. Nele também vale andar uma aresta ao contrário, desfazendo fluxo já enviado. Enviar fluxo por ele aumenta o total. Sem caminho, o fluxo é máximo.",
+  "Um corte divide os nós em dois lados, separando origem e destino. Sua capacidade é a soma das arestas que cruzam do lado da origem para o outro. O corte mínimo é igual ao fluxo máximo. Edmonds-Karp escolhe os caminhos por busca em largura, BFS."
+ ],
+ "exemplo": "Origem O, destino D. Arestas: O-A com 3, O-B com 2, A-D com 2, B-D com 4 e A-B com 1. Caminhos: O-A-D passa 2, O-B-D passa 2 e O-A-B-D passa 1. Total 5, igual ao corte {O}: 3 + 2.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o fluxo máximo é a soma de todas as capacidades.",
+  "Escolher caminhos de aumento sem regra, o que pode demorar demais."
+ ],
+ "desafio": {
+  "pergunta": "Se a aresta O-A subir para capacidade 10, o fluxo máximo passa a 12?",
+  "resposta": "Não. O corte {O, A} vale 2 de A-D, 1 de A-B e 2 de O-B: total 5. Esse corte continua limitando, então o fluxo segue 5."
+ }
+}

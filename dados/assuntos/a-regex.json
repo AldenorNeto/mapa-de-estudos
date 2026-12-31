@@ -1,0 +1,29 @@
+{
+ "id": "a-regex",
+ "nome": "Expressão regular",
+ "pai": "a-autom",
+ "ordem": 3,
+ "lugar": "É uma forma escrita de descrever um autômato: um padrão que o texto precisa seguir.",
+ "patente": 6,
+ "motivo": "A IA escreve padrões que ninguém lê, e um deles pode aceitar demais ou travar o servidor com um texto feito para isso.",
+ "frase": "Expressão regular é uma notação curta para descrever um conjunto de textos, com classes de caracteres, repetição, grupos e âncoras.",
+ "explicacao": [
+  "Âncoras fixam o padrão no início (^) ou no fim ($). Sem elas, a busca acha o padrão em qualquer ponto, e uma validação passa a aceitar lixo antes ou depois.",
+  "Classes como [0-9] escolhem um caractere. Quantificadores como +, * e ? dizem quantas vezes. Parênteses agrupam e permitem repetir um trecho.",
+  "Repetição aninhada pode travar. É o retrocesso catastrófico: o motor testa uma quantidade exponencial de divisões antes de desistir. A retrorreferência vai além do que um autômato finito reconhece e pode custar muito mais."
+ ],
+ "exemplo": "Um código de pedido tem duas letras, um hífen e quatro dígitos: ^[A-Z]{2}-[0-9]{4}$. Aceita AB-1234 e rejeita XAB-1234 e AB-12345.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Esquecer as âncoras e validar um texto que só tem o padrão no meio.",
+  "Usar (a+)+ para casar letras e travar numa entrada longa que falha no fim."
+ ],
+ "desafio": {
+  "pergunta": "Alguém troca os quatro dígitos do código por ([0-9]+)+. Com AB-, trinta dígitos e uma letra no fim, a validação trava. Por quê?",
+  "resposta": "O motor testa todas as formas de dividir os dígitos entre os grupos antes de falhar, e elas dobram a cada dígito. Voltar a [0-9]{4} resolve."
+ }
+}

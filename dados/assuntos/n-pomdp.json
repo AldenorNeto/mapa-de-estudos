@@ -3,13 +3,13 @@
  "nome": "Observação parcial",
  "pai": "n-obs",
  "ordem": 1,
- "lugar": "Fica dentro de Observação porque é o problema que aparece quando a observação não traz o estado completo. Este assunto explica o que acontece quando essa parte é só um recorte.",
+ "lugar": "Fica dentro de Observação porque é o caso em que a observação mostra só um recorte do ambiente, e não o estado completo.",
  "patente": 3,
  "motivo": "Muitos robôs e jogos têm informação escondida. Por isso uma rede sem histórico erra em cenas em que o obstáculo está fora da vista.",
  "frase": "Observação parcial é a situação em que o agente vê só um recorte do ambiente, muitas vezes com ruído, e não o estado completo.",
  "explicacao": [
   "O agente recebe uma observação, o que os sensores captam agora, e não o estado inteiro. Um obstáculo atrás da parede não aparece.",
-  "Com parte do estado escondida, o MDP vira um POMDP. A boa ação pode depender do passado, então o agente precisa de memória ou de uma crença, uma estimativa do escondido.",
+  "Com parte do estado escondida, o MDP vira um POMDP. A boa ação pode depender do passado, então o agente precisa de memória ou de uma crença, uma estimativa do escondido. Com vários agentes, cada um com a própria observação e objetivo comum, o caso é um Dec-POMDP.",
   "Há três saídas comuns: rede com memória, como LSTM, GRU ou Transformer; filtro de partículas, com várias hipóteses; e mapa construído no tempo, como em SLAM. Todas estimam."
  ],
  "exemplo": "Um robô aspirador só mede à frente. No corredor, não sabe se há um cômodo atrás da porta. Com memória das últimas 20 leituras, a rede estima que há e volta para checar. Números inventados.",

@@ -1,0 +1,29 @@
+{
+ "id": "in-erp",
+ "nome": "ERP e CRM",
+ "pai": "integ",
+ "ordem": 6,
+ "lugar": "São os sistemas comprados que mais aparecem do outro lado de uma integração, com regras e cadastros próprios.",
+ "patente": 6,
+ "motivo": "Antes de sincronizar, é preciso decidir qual dos dois manda em cada campo, ou um sobrescreve o outro.",
+ "frase": "ERP cuida da operação interna, como estoque, financeiro e compras, e CRM cuida do relacionamento e das vendas com o cliente.",
+ "explicacao": [
+  "Os dois guardam cadastros parecidos, como cliente, produto e preço, mas cada um é dono de campos diferentes. O ERP manda no estoque e no financeiro; o CRM manda no histórico de contato e na oportunidade de venda.",
+  "Para integrar, é preciso uma chave comum, como o código do cliente, e uma regra de quem manda em cada campo. Sem isso, a sincronização sobrescreve o dado certo com o errado.",
+  "Também é preciso combinar o prazo. Uma integração diária deixa o CRM com preço velho por horas. Tempo real custa mais, então o prazo depende de quanto atraso o negócio aceita."
+ ],
+ "exemplo": "Um vendedor muda o endereço de um cliente no CRM. O ERP tem o mesmo cliente, código 1042, com o endereço antigo. A regra diz que o endereço vem do CRM, e a troca vai em até uma hora. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Deixar os dois sistemas gravarem o mesmo campo sem dizer qual manda.",
+  "Usar o nome do cliente como chave: nomes repetem e mudam, o código não."
+ ],
+ "desafio": {
+  "pergunta": "O preço muda no ERP às 10h, e o CRM mostra o antigo até as 18h. Isso é erro?",
+  "resposta": "Só se a regra combinada for mais curta. Com sincronização diária às 18h, é o esperado; se a regra era de uma hora, há falha a investigar."
+ }
+}

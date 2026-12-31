@@ -1,0 +1,29 @@
+{
+ "id": "w-mvc",
+ "nome": "MVC",
+ "pai": "eng",
+ "ordem": 19,
+ "lugar": "É um jeito de organizar o código de uma aplicação em modelo, visão e controlador.",
+ "patente": 4,
+ "motivo": "É a organização padrão de muitos frameworks, e o controlador que acumula regra é o desvio mais comum.",
+ "frase": "MVC separa a aplicação em modelo, visão e controlador: o modelo guarda os dados e as regras, a visão mostra, e o controlador recebe o pedido e coordena.",
+ "explicacao": [
+  "O controlador recebe a requisição, chama o modelo e escolhe a resposta. Ele deve ser magro. Se calcula preço e grava no banco, a regra está no lugar errado.",
+  "A regra mora no modelo, onde todas as entradas a encontram. Numa API a visão quase não existe: a resposta é o JSON.",
+  "MVC não é o mesmo que arquitetura em camadas: olha o caminho de um pedido, e não o nível de cada parte. Também não é DDD, que trata de como modelar as regras do negócio dentro do modelo."
+ ],
+ "exemplo": "Um pedido de compra chega ao controlador. Ele pede ao modelo para validar o estoque e gravar o pedido. A resposta sai como JSON com o número do pedido, sem regra de estoque no controlador.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pôr a regra de negócio no controlador, o que deixa o modelo vazio e a regra repetida.",
+  "Achar que API não tem MVC: a visão vira a resposta, e o modelo e o controlador continuam."
+ ],
+ "desafio": {
+  "pergunta": "Uma regra de desconto está no controlador de pedidos e também numa tela de checkout. Onde deve morar e por quê?",
+  "resposta": "No modelo do pedido, porque é regra do pedido e toda entrada passa por ele. O controlador só chama, e a tela só mostra o resultado."
+ }
+}

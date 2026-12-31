@@ -5,7 +5,7 @@
  "ordem": 4,
  "lugar": "É o cuidado com uma das partes do agente: o texto que o modelo recebe a cada passo.",
  "patente": 8,
- "motivo": "O que entra no contexto muda o resultado mais do que quase qualquer outro ajuste.",
+ "motivo": "Cada passo reenvia a janela, então o que entra nela pesa no custo, no tempo e no acerto de todas as chamadas do agente.",
  "padrao": true,
  "frase": "Context engineering é o trabalho de decidir o que entra na janela do modelo a cada passo, porque ela é limitada e custa caro.",
  "problema": "Um agente recebe o resultado inteiro de uma consulta, com centenas de linhas, e esse texto é reenviado a cada passo. A conta cresce, a resposta demora e a parte que importava pode se perder no meio de tanto texto.",
@@ -111,7 +111,8 @@
   "l-lost": "mostra que um contexto maior não garante que o modelo use tudo o que tem nele",
   "l-pcache": "mostra que a ordem do prompt decide o que pode ser reaproveitado entre uma chamada e outra",
   "l-compac": "troca o histórico longo por um resumo que não pode perder decisões",
-  "l-suba": "deixa a leitura volumosa na janela de um subagente e traz só a conclusão"
+  "l-suba": "deixa a leitura volumosa na janela de um subagente e traz só a conclusão",
+  "l-vfs": "é o lugar onde o resultado grande fica guardado fora da janela do modelo, e de onde ele é relido aos pedaços"
  },
  "erros": [
   "Enviar o resultado bruto de toda ferramenta, achando que o modelo vai separar sozinho o que importa.",

@@ -1,0 +1,29 @@
+{
+ "id": "b-driver",
+ "nome": "Driver e conexão com o banco",
+ "pai": "dados",
+ "ordem": 19,
+ "lugar": "É a parte que liga o programa ao banco: a biblioteca que fala o protocolo e os dados da conexão.",
+ "patente": 4,
+ "motivo": "Boa parte dos erros de conexão é driver, porta ou criptografia errados, e a senha mora nessa configuração.",
+ "frase": "Driver é a biblioteca que fala com um tipo de banco, e a string de conexão junta o endereço e as opções que dizem onde e como entrar.",
+ "explicacao": [
+  "O SGBD, o sistema que gerencia o banco, tem protocolo próprio. O programa chama um driver, uma biblioteca que traduz as chamadas. Cada banco tem o seu, e versão errada causa erro estranho.",
+  "A string de conexão reúne o host, a porta, o nome do banco, o usuário e se a conexão usa TLS. A senha também pode estar ali, e não deve ficar no código.",
+  "O ODBC é uma interface padrão: o programa fala ODBC e o driver de cada banco traduz. O DSN é a configuração com nome guardada no computador, que reúne driver, endereço e usuário sob um apelido."
+ ],
+ "exemplo": "Uma planilha se conecta ao banco de vendas por um DSN chamado vendas_maio. Ele aponta para o servidor db.empresa.local, na porta 5432, com TLS ligado. A senha fica no cofre do sistema, não na planilha. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar o driver sem conferir a versão do banco: o erro pode ser de protocolo, e não de senha.",
+  "Colar a senha na string de conexão dentro do código, que acaba indo para o repositório."
+ ],
+ "desafio": {
+  "pergunta": "A conexão dá timeout, mas a senha está certa. Qual item da string conferir primeiro?",
+  "resposta": "O host e a porta. Timeout costuma ser endereço ou porta errados, ou firewall bloqueando; senha errada dá erro de autenticação."
+ }
+}

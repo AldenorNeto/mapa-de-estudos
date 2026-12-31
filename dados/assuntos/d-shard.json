@@ -9,8 +9,8 @@
  "frase": "Sharding é dividir os dados entre várias máquinas, para que cada uma guarde e atenda só uma parte.",
  "explicacao": [
   "Sharding separa os dados por uma chave, chamada chave de partição, e manda cada grupo de registros para uma máquina. Um pedido de um cliente vai ao servidor escolhido pela regra. Assim, cada máquina cuida de uma fatia, e o volume total cresce somando servidores.",
-  "Escolher a chave é a decisão mais difícil. Se a chave for o país, um país grande vira partição quente, que recebe a maior parte do tráfego. Se for o id do cliente, as consultas que atravessam clientes precisam olhar várias máquinas.",
-  "Quando o sistema precisa reorganizar as fatias, como ao acrescentar uma máquina, é preciso mover dados sem parar o serviço. O hash consistente reduz esse movimento. Sharding também não é cópia: ele separa o dado. Para ter cópias, usa-se replicação, que é outro assunto."
+  "Escolher a chave é a decisão mais difícil. Se a chave for o país, um país grande vira partição quente, que recebe a maior parte do tráfego. Se for o id do cliente, as consultas que atravessam clientes precisam olhar várias máquinas. Faixa de datas ajuda consultas por período, mas concentra o tráfego na faixa atual; o hash espalha melhor.",
+  "Ao acrescentar uma máquina, o sistema rebalanceia: move algumas fatias para ela sem parar o serviço. O hash consistente reduz esse movimento. Sharding também não é cópia: ele separa o dado. Para ter cópias, usa-se replicação, que é outro assunto."
  ],
  "exemplo": {
   "cena": "Uma loja tem 90 milhões de pedidos guardados num único banco. Um servidor maior já está no limite, e as consultas da madrugada travam a tela. Números inventados para o exemplo.",

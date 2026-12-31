@@ -1,0 +1,29 @@
+{
+ "id": "a-avl",
+ "nome": "Árvore AVL",
+ "pai": "a-arv",
+ "ordem": 2,
+ "lugar": "É um tipo de árvore balanceada, que corrige a altura com rotações a cada mudança.",
+ "patente": 2,
+ "motivo": "Os quatro casos de rotação caem em entrevista, mas no trabalho a biblioteca faz isso.",
+ "frase": "Árvore AVL é uma árvore binária de busca que se reajusta após cada inserção ou remoção, para que as subárvores de cada nó difiram em altura no máximo 1.",
+ "explicacao": [
+  "Cada nó tem um fator de balanceamento: a altura da subárvore esquerda menos a da direita. Ele deve ficar entre -1 e 1.",
+  "Quando uma inserção quebra a regra, a árvore faz rotações: trocas de pai e filho que mantêm a ordem e reduzem a altura do lado pesado.",
+  "Há quatro casos. Esquerda-esquerda gira à direita. Direita-direita gira à esquerda. Esquerda-direita gira primeiro o filho à esquerda e depois o nó à direita. Direita-esquerda faz o contrário."
+ ],
+ "exemplo": "Inserir 1, 2 e 3 em ordem. Com o 3, o nó 1 fica com a subárvore direita dois níveis mais alta: é o caso direita-direita. Gira-se o 1 para a esquerda, e o 2 sobe à raiz, com 1 e 3 como filhos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Trocar os nomes dos casos e girar para o lado oposto.",
+  "Conferir só a raiz, sem checar o fator de cada nó do caminho."
+ ],
+ "desafio": {
+  "pergunta": "Insiro 3, depois 1 e depois 2 numa árvore vazia. Qual rotação resolve?",
+  "resposta": "Esquerda-direita: o 1 tem filho direito, o 2. Gira-se o 1 para a esquerda e depois o 3 para a direita. O 2 vira a raiz."
+ }
+}

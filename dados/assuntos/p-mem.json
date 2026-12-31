@@ -1,0 +1,76 @@
+{
+ "id": "p-mem",
+ "nome": "Gerenciamento de memória",
+ "pai": "prog",
+ "ordem": 7,
+ "lugar": "É a parte da programação que decide quando a memória pedida é devolvida, e por quem.",
+ "patente": 6,
+ "motivo": "O serviço que cai a cada três dias por falta de memória só se resolve sabendo quem ainda segura os objetos.",
+ "frase": "Gerenciamento de memória é decidir quando a memória pedida volta a ficar livre, e quem é responsável por isso.",
+ "explicacao": [
+  "A pilha guarda o que dura uma chamada de função e some sozinha ao terminar. O heap guarda objetos de tamanho variável e tempo de vida incerto, e é nele que o vazamento acontece. Toda memória alocada precisa de um fim. Pode ser o programa que libera (manual), a regra do dono que libera ao sair do escopo (posse), ou o ambiente que acha o que ninguém usa e libera (coleta). Nos três casos a pergunta é a mesma: quem ainda segura o objeto?",
+  "O manual dá controle fino, mas erra quando o caminho de erro esquece a liberação, e usar depois de liberar corrompe a memória. A posse troca a lembrança por uma regra que a linguagem aplica sozinha. A coleta tira a responsabilidade do programador, mas não impede o vazamento: um objeto que ainda é alcançável nunca é liberado.",
+  "Por isso o vazamento do serviço não é culpa do coletor. A referência da lista global é do código, e trocar de linguagem não resolve isso. O que muda entre os três jeitos é quem fica responsável pelo fim de cada objeto.",
+  "A primeira medição é o heap: duas fotos com intervalo mostram o que cresce. Depois, para cada tipo que cresceu, pergunta-se quem o segura. Só então se escolhe o conserto: apagar a referência, limitar o cache ou mudar a forma de posse."
+ ],
+ "exemplo": {
+  "cena": "Um serviço de relatórios roda 24 horas. A memória sai de 300 MB de manhã e chega a 2 GB em três dias. O time reinicia sempre que chega aí e quer saber por quê.",
+  "passos": [
+   "Ninguém decidiu quando a memória de cada relatório volta. O primeiro passo é olhar quem a está segurando, e não quem a pediu.",
+   "O programa guarda os relatórios prontos numa lista global, para responder mais rápido. Cada relatório entra e a lista nunca os solta.",
+   "A lista cresce a cada pedido. O coletor não apaga nada, porque a lista ainda alcança cada relatório.",
+   "Sem a lista, o resto é liberado sozinho. O problema é uma referência, e não a coleta em si.",
+   "Com a regra de posse, cada relatório teria um dono, liberado ao fim do pedido. A lista guardaria só o que ainda faz sentido."
+  ]
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "Um serviço sobe de memória a cada dia e só para quando é reiniciado. O time reinicia a cada três dias sem saber se o problema é do código ou da infraestrutura.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três jeitos de devolver a memória",
+   "colunas": [
+    [
+     "Manual",
+     [
+      "quem pede libera",
+      "o caminho de erro pode esquecer"
+     ]
+    ],
+    [
+     "Posse",
+     [
+      "um dono por valor",
+      "libera ao sair do escopo"
+     ]
+    ],
+    [
+     "Coleta",
+     [
+      "o ambiente acha o que sobra",
+      "referência esquecida fica"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "p-gc": "varre os objetos que ninguém alcança, quando a linguagem decide que a memória é do ambiente",
+  "p-leak": "mostra o que ainda é alcançável sem ser usado, e onde a referência esquecida está",
+  "p-posse": "faz a liberação acontecer no fim do escopo, sem depender de lembrar"
+ },
+ "erros": [
+  "Tratar a coleta como solução para vazamento, quando o objeto ainda está alcançável.",
+  "Trocar de linguagem antes de medir o heap e descobrir quem segura a memória.",
+  "Reiniciar o serviço como conserto, o que só esconde o crescimento."
+ ],
+ "comecar": "Tire duas fotos do heap do serviço, com alguns minutos de intervalo, e liste os tipos que mais cresceram.",
+ "desafio": {
+  "pergunta": "O time propõe trocar de coletor para ver se a memória estabiliza. Que pergunta deve ser feita antes?",
+  "resposta": "Quem ainda segura a lista de relatórios, e se essa referência deveria existir. Sem isso, qualquer coletor mantém a memória alta."
+ }
+}

@@ -20,6 +20,16 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
+  // Biblioteca do Supabase: cache primeiro (versão fixa na URL), num cache que sobrevive às versões do app.
+  if (req.method === "GET" && url.hostname === "cdn.jsdelivr.net") {
+    e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      const copia = res.clone();
+      caches.open("lib-mapa").then((c) => c.put(req, copia));
+      return res;
+    })));
+    return;
+  }
+  // Os dados do Supabase (outra origem) vão sempre direto para a rede.
   if (req.method !== "GET" || url.origin !== self.location.origin || url.pathname.endsWith("versao.txt")) return;
   e.respondWith(
     fetch(req, { cache: "no-cache" })

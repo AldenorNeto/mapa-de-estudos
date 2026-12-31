@@ -1,0 +1,29 @@
+{
+ "id": "a-celular",
+ "nome": "Autômato celular",
+ "pai": "a-abm",
+ "ordem": 2,
+ "lugar": "É um tipo de simulação em que cada agente é uma célula parada, que muda conforme as vizinhas.",
+ "patente": 2,
+ "motivo": "O Jogo da Vida mostra padrão complexo saindo de regra curta, e serve para fogo, tráfego e mapas de jogo.",
+ "frase": "Autômato celular é uma grade de células em que cada uma muda de estado segundo uma regra e os estados dos vizinhos, todas ao mesmo tempo.",
+ "explicacao": [
+  "Uma célula tem um estado, como vivo ou morto. Seus vizinhos são as células em volta, e a regra decide o próximo estado com base neles.",
+  "A atualização é simultânea: todas são calculadas a partir da geração anterior e só então trocadas. Se fosse célula por célula, o resultado dependeria da ordem.",
+  "No Jogo da Vida, uma viva com 2 ou 3 vizinhas vivas continua viva. Uma morta com exatamente 3 vizinhas vivas nasce. Nos outros casos, morre ou fica morta."
+ ],
+ "exemplo": "Um bloco 2x2 de células vivas não muda: cada uma tem três vizinhas vivas e sobrevive, e nenhuma célula vazia tem três. Três células em linha, porém, oscilam entre horizontal e vertical.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Atualizar as células uma a uma e obter um resultado diferente da regra.",
+  "Contar só os vizinhos de frente e esquecer as diagonais."
+ ],
+ "desafio": {
+  "pergunta": "Uma célula morta tem duas vizinhas vivas. Nasce na próxima geração?",
+  "resposta": "Não. Nasce só com exatamente três vizinhas vivas. Com duas, continua morta."
+ }
+}

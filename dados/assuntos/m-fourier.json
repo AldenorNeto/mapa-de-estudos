@@ -6,11 +6,11 @@
  "lugar": "Fica dentro de cálculo porque é uma integral que mede quanto um sinal combina com cada onda. Difere da derivada, que mede a variação instantânea de uma função, por tratar de frequência.",
  "patente": 2,
  "motivo": "Mostra como separar um sinal em frequências, passo inicial de muitos filtros e análises de som e imagem.",
- "frase": "Transformação que mostra quais frequências existem em um sinal e com que força cada uma aparece.",
+ "frase": "Transformação que mostra quais frequências há num sinal e com que força. A DCT é uma parente que usa só cossenos.",
  "explicacao": [
-  "Um sinal, como um som, é uma função do tempo. A transformada de Fourier o reescreve como soma de ondas senoidais, cada uma com frequência, amplitude e fase. Vê-se quais notas estão presentes e com que força.",
-  "A conta multiplica o sinal por uma onda de cada frequência e mede quanto combinam. Em computador, usa-se a versão discreta, sobre amostras.",
-  "A FFT, transformada rápida de Fourier, faz essa conta em tempo proporcional a N vezes log de N, em vez de N ao quadrado. O limite: a força de cada frequência não diz em que momento ela aparece. Por isso existem variantes de curta duração."
+  "Um sinal, como um som, varia no tempo. A transformada de Fourier o reescreve como soma de senoides, cada uma com frequência, amplitude e fase.",
+  "A conta multiplica o sinal por uma onda de cada frequência e mede quanto combinam. Em computador, usa-se a versão discreta, sobre amostras. A DCT é a base do JPEG, onde a perda vem da quantização.",
+  "A FFT, transformada rápida de Fourier, faz essa conta em tempo proporcional a N log N, não a N ao quadrado. A força de cada frequência não diz quando ela aparece; para isso há variantes de curta duração."
  ],
  "exemplo": "Um som tem 1.024 amostras. A forma direta exige cerca de 1 milhão de multiplicações, 1.024 vezes 1.024. A FFT faz o mesmo com cerca de 10 mil, 1.024 vezes 10. Aproximado.",
  "padrao": true,
@@ -23,7 +23,7 @@
  },
  "erros": [
   "Achar que a força das frequências mostra quando cada uma acontece.",
-  "Achar que a FFT é outra transformada. Ela é um algoritmo rápido para a versão discreta."
+  "Achar que a FFT é outra transformada. Ela é um algoritmo rápido."
  ],
  "desafio": {
   "pergunta": "O som agora tem 1.048.576 amostras, 1.024 vezes mais. Um colega diz que o custo, na forma direta ou na FFT, cresce 1.024 vezes. Confere?",

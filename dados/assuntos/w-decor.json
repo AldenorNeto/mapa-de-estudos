@@ -1,0 +1,28 @@
+{
+ "id": "w-decor",
+ "nome": "Decorators e metaprogramação",
+ "pai": "w-ts",
+ "ordem": 1,
+ "lugar": "É um recurso do TypeScript que anota classes e métodos para outro código ler e mudar o comportamento.",
+ "patente": 4,
+ "motivo": "Rota, validação e permissão ficam escondidas atrás de um arroba, e esquecer um deles abre a rota.",
+ "frase": "Decorator é uma função que recebe uma classe, método ou propriedade e acrescenta informação ou comportamento, escrita com arroba antes.",
+ "explicacao": [
+  "Com @Rota(\"/pedidos\") acima de um método, o framework entende que aquele método responde a essa rota. O decorator recebe o método e registra a regra, e quem lê essa marca é outro código, em execução.",
+  "Quando o decorator aceita parâmetro, ele é uma fábrica. @Dec1() chama Dec1() primeiro, que devolve o decorator de fato, e só então ele recebe o alvo: Dec1()(alvo). O padrão antigo do TypeScript e a proposta nova do ECMAScript são diferentes, então confira qual está ligado antes de copiar um exemplo."
+ ],
+ "exemplo": "Um método de pedidos com @UseGuards(AuthGuard) só responde a quem tem login. Sem o decorator, a rota abre para qualquer visitante e nenhum erro aparece.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Escrever @UseGuard, no singular: o nome certo é UseGuards, e o compilador acusa.",
+  "Esquecer os parênteses de um decorator com parâmetro: sem eles, a função recebe o alvo no lugar do parâmetro."
+ ],
+ "desafio": {
+  "pergunta": "Uma rota perdeu o @UseGuards e voltou a aceitar visitantes, sem erro de compilação. Por que nada avisou, e onde conferir?",
+  "resposta": "A regra é lida em execução, então a compilação não percebe a falta. Conferir a lista de rotas e o guard de cada uma, com um teste que tenta acessar sem login."
+ }
+}

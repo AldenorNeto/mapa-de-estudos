@@ -1,0 +1,30 @@
+{
+ "id": "m-pfixo",
+ "nome": "Ponto fixo e contração",
+ "pai": "m-func",
+ "ordem": 6,
+ "lugar": "É um valor que a função devolve igual, e a contração é o tipo de função que garante chegar até ele repetindo a conta.",
+ "patente": 2,
+ "motivo": "É o que garante que certos cálculos repetidos, como a iteração de valor, cheguem sempre ao mesmo resultado.",
+ "frase": "Ponto fixo é um valor que a função devolve para si mesma, e o teorema de Banach garante um único desses pontos quando a função contrai.",
+ "explicacao": [
+  "Uma função T tem ponto fixo x* quando T(x*) = x*. Em x = 0,5x + 3, o ponto fixo é 6, porque 0,5 vezes 6 mais 3 dá 6.",
+  "Contrair é aproximar quaisquer dois pontos por um fator menor que 1. Banach diz que uma contração nos números reais, ou em outro espaço sem buracos, tem um único ponto fixo. Repetir x, T(x), T(T(x)) chega nele partindo de qualquer valor.",
+  "Gauss-Seidel, que resolve sistemas lineares, também é uma iteração em busca de um ponto fixo. Ele só converge em certas matrizes, como as de diagonal dominante."
+ ],
+ "exemplo": "Com T(x) = 0,5x + 3, começando em 0 a sequência é 3; 4,5; 5,25; 5,625 e segue para 6. Começando em 100, ela desce até 6. A constante é 0,5.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que toda iteração converge. A contração garante a convergência; sem ela, a sequência pode se afastar.",
+  "Achar que Gauss-Seidel é o teorema do ponto fixo. Ele é um método de cálculo; o teorema é o que garante a chegada."
+ ],
+ "desafio": {
+  "pergunta": "Se a equação fosse x = 2x - 3, a iteração partindo de 0 chegaria ao ponto fixo 3?",
+  "resposta": "Não. A constante é 2, maior que 1. A sequência 0, -3, -9, -21 se afasta do ponto fixo 3."
+ },
+ "duvidas": []
+}

@@ -1,0 +1,28 @@
+{
+ "id": "val-ref",
+ "nome": "Referência ou cópia",
+ "pai": "val",
+ "ordem": 5,
+ "lugar": "É um valor que engana: duas variáveis parecem ter dados separados e apontam para o mesmo objeto.",
+ "patente": 6,
+ "motivo": "O spread copia só o primeiro nível, e a mudança num item aninhado aparece onde ninguém esperava.",
+ "frase": "Atribuir um objeto não copia o objeto: as duas variáveis passam a apontar para o mesmo dado.",
+ "explicacao": [
+  "Em JavaScript, uma variável que guarda objeto guarda uma referência a ele, e não ele próprio. Atribuir a outra variável copia a referência, e não o conteúdo. Mudar pelo nome novo muda o original, e o nome antigo mostra a mudança.",
+  "O spread faz uma cópia rasa: copia o primeiro nível, mas um objeto aninhado continua compartilhado. Para copiar os dados em todos os níveis, use structuredClone, que não copia funções nem mantém a classe. Comparar dois objetos com igualdade compara só a referência, por isso dois objetos iguais em conteúdo podem parecer diferentes."
+ ],
+ "exemplo": "Um pedido copiado para editar o endereço altera também o pedido original, porque a cópia era só uma referência. Com spread, o endereço aninhado continua compartilhado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que const impede a mudança do objeto: const só impede trocar a variável, e não mexer dentro dele.",
+  "Usar spread achando que a cópia é completa, sem perceber que o objeto aninhado continua sendo o mesmo."
+ ],
+ "desafio": {
+  "pergunta": "Um carrinho é copiado com spread para simular um desconto, mas o item aninhado muda no original também. Qual é o conserto?",
+  "resposta": "Usar structuredClone para copiar tudo, ou copiar também o item aninhado antes de mudar. Assim a mudança fica só na cópia."
+ }
+}

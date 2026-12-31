@@ -1,0 +1,30 @@
+{
+ "id": "m-invar",
+ "nome": "Invariância e equivariância",
+ "pai": "m-func",
+ "ordem": 5,
+ "lugar": "É uma propriedade de funções: o que acontece com a saída quando a entrada é trocada de ordem, girada ou deslocada.",
+ "patente": 3,
+ "motivo": "Ajuda a escolher a rede certa, porque uma lista de entidades sem ordem não pode mudar a resposta ao ser embaralhada.",
+ "frase": "Invariante é uma saída que não muda quando a entrada é reorganizada; equivariante é uma saída que se reorganiza junto com a entrada.",
+ "explicacao": [
+  "O total das três compras não depende da ordem: embaralhar a lista deixa o total em 75. Isso é invariância.",
+  "A lista com desconto tem um valor por compra e muda junto com a entrada: se as compras trocam de lugar, os descontos trocam do mesmo jeito. Isso é equivariância.",
+  "Alguns textos, principalmente de física, chamam essa mudança junto de covariância. Não é a covariância da estatística, que mede como duas variáveis variam juntas."
+ ],
+ "exemplo": "Três compras custam 40, 25 e 10 reais. Embaralhada a lista, o total continua 75 reais. Já a lista de preços com 10% de desconto, 36, 22,50 e 9, é embaralhada junto. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que equivariante é o mesmo que invariante. Na equivariante a saída se move com a entrada.",
+  "Chamar de covariância uma saída que não muda. Isso é invariância."
+ ],
+ "desafio": {
+  "pergunta": "Uma função devolve o maior valor da lista de compras. Ela é invariante ou equivariante à ordem da lista?",
+  "resposta": "Invariante. O maior valor é o mesmo com a lista embaralhada, e a saída não se move com a entrada."
+ },
+ "duvidas": []
+}

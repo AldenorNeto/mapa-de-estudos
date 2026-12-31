@@ -57,7 +57,9 @@
   "a-hasht": "acha o chamado pelo número, sem percorrer os outros",
   "a-lista": "é a sequência simples de onde a central partiu; o array é bom por posição, e ambos são fracos para procurar",
   "a-arv": "mantém os chamados por data e responde os de um período",
-  "a-heap": "deixa o chamado mais urgente sempre no topo"
+  "a-heap": "deixa o chamado mais urgente sempre no topo",
+  "a-ring": "é a fila de tamanho fixo que dá a volta, útil para dados que chegam sem parar",
+  "a-trie": "guarda palavras por prefixo e responde sugestões sem olhar o resto"
  },
  "erros": [
   "Escolher a estrutura pelo nome, sem listar o que o sistema vai perguntar a ela.",

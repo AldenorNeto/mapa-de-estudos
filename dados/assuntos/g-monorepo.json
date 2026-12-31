@@ -1,0 +1,29 @@
+{
+ "id": "g-monorepo",
+ "nome": "Monorepo",
+ "pai": "g-git",
+ "ordem": 7,
+ "lugar": "É um jeito de usar o controle de versão: vários projetos no mesmo repositório.",
+ "patente": 4,
+ "motivo": "Muda uma biblioteca e quem a usa num commit só, mas exige pipeline que construa apenas o afetado.",
+ "frase": "Monorepo é guardar vários projetos num único repositório de código. Não é o mesmo que monólito, que é uma aplicação só.",
+ "explicacao": [
+  "Num monorepo, a biblioteca compartilhada e os apps que a usam vivem no mesmo commit. Uma mudança na biblioteca mostra logo quais apps quebram, e não quando alguém publica uma versão.",
+  "Monorepo convive com microsserviços: cada serviço pode ser um projeto da mesma árvore, com configuração própria. A diferença está em como o código se divide, e não no número de serviços em produção.",
+  "Para não construir tudo a cada mudança, o pipeline deve construir e testar só o que foi afetado."
+ ],
+ "exemplo": "Um monorepo tem três apps, de vendas, estoque e blog, e uma biblioteca de datas que só os dois primeiros usam. Mudar a biblioteca não roda os testes do blog.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que monorepo é monólito: os projetos podem ser separados e publicados um a um.",
+  "Rodar a construção inteira a cada commit, o que deixa o repositório lento."
+ ],
+ "desafio": {
+  "pergunta": "A biblioteca de datas mudou, e o pipeline levou 40 minutos rodando tudo. O que fazer?",
+  "resposta": "Construir e testar só os projetos que dependem da biblioteca, usando o grafo de dependências. O restante fica de fora da rodada."
+ }
+}

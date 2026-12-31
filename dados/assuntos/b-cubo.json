@@ -1,0 +1,29 @@
+{
+ "id": "b-cubo",
+ "nome": "Cubo e operações de análise",
+ "pai": "olapn",
+ "ordem": 1,
+ "lugar": "É a parte do OLAP que organiza medidas por dimensões e define como resumir, detalhar e recortar.",
+ "patente": 4,
+ "motivo": "É o vocabulário de quem monta painel: subir um nível, abrir o detalhe e filtrar uma fatia.",
+ "frase": "Cubo é um conjunto de medidas, como o valor vendido, organizado por dimensões, como data, região e produto, para resumir e detalhar.",
+ "explicacao": [
+  "A medida é o número que interessa, como o valor de cada venda. A dimensão é a forma de olhar para ele: o mês, a região, o produto. Cada combinação de valores, como março, Sul e TV, é uma célula do cubo.",
+  "Roll-up sobe um nível: de dias para meses, somando os valores. Drill-down faz o caminho inverso e abre o detalhe. Slice fixa uma dimensão, como região igual a Sul. Dice filtra várias ao mesmo tempo, como Sul e eletrônicos.",
+  "Pivot gira a tabela: troca o que fica nas linhas pelo que fica nas colunas, sem mudar os números."
+ ],
+ "exemplo": "Vendas de março: Sul, 1.000 reais em TV e 600 em celular; Norte, 400 em TV e 200 em celular. Total de 2.200. Roll-up por região dá Sul 1.600 e Norte 600. Slice no Sul dá 1.600. Dice no Sul e TV dá 1.000. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Confundir slice com dice: o slice fixa uma dimensão, o dice filtra várias.",
+  "Somar médias ou porcentagens como se fossem valores aditivos."
+ ],
+ "desafio": {
+  "pergunta": "Um gerente quer ver só o Norte e, depois, só celular no Norte. Qual operação faz cada passo?",
+  "resposta": "O primeiro é um slice por região. Filtrar também o produto junta mais uma dimensão, e isso já é dice, com dois filtros ao mesmo tempo."
+ }
+}

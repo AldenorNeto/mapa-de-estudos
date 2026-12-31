@@ -1,0 +1,30 @@
+{
+ "id": "n-dreamer",
+ "nome": "Dreamer",
+ "pai": "n-mundo",
+ "ordem": 1,
+ "lugar": "É um tipo de modelo de mundo: aprende um resumo do ambiente e treina a política dentro da própria previsão.",
+ "patente": 2,
+ "motivo": "Mostra por que treinar na imaginação poupa interações reais, mas só pesa para quem treina agentes.",
+ "frase": "Dreamer é um agente que aprende um modelo do ambiente num espaço latente compacto e treina a política só com trajetórias imaginadas por esse modelo.",
+ "explicacao": [
+  "Um encoder, a parte que resume a entrada, comprime cada observação num estado latente curto. O modelo tem memória, uma rede recorrente, e prevê o próximo estado latente, a recompensa e se o episódio continua.",
+  "A política treina só nas trajetórias imaginadas no espaço latente. Na hora de agir, ela recebe o estado latente calculado da observação real, e os dados novos voltam a treinar o modelo.",
+  "Para um só conjunto de hiperparâmetros servir em tarefas de escalas diferentes, o DreamerV3 usa symlog, que comprime valores grandes, e two-hot, que codifica números numa grade fixa."
+ ],
+ "exemplo": "Um robô de quatro patas aprende a andar. Em vez de cair milhares de vezes, ele junta um pouco de experiência, o modelo imagina sequências de 15 passos e a política aprende com elas. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a política lê a imagem. Ela recebe o estado latente.",
+  "Achar que a imaginação é perfeita. O erro cresce a cada passo imaginado."
+ ],
+ "desafio": {
+  "pergunta": "O robô passa a andar num piso escorregadio que não apareceu nos dados. A política deve confiar nas trajetórias imaginadas?",
+  "resposta": "Não às cegas. O modelo erra fora do que viu. Colete dados desse piso, atualize o modelo e compare as trajetórias imaginadas com o que acontece."
+ },
+ "duvidas": []
+}

@@ -5,7 +5,7 @@
  "ordem": 1,
  "lugar": "É a estrutura básica do aprendizado por reforço, que todos os métodos usam.",
  "patente": 4,
- "motivo": "É a base do reforço e ajuda a pensar em agentes.",
+ "motivo": "Todo problema de reforço começa definindo o que o agente observa, faz e ganha, e um erro aí não se conserta trocando o algoritmo.",
  "padrao": true,
  "frase": "É o ciclo em que o agente escolhe uma ação e o ambiente responde com uma nova situação e uma recompensa, até o episódio acabar.",
  "problema": "Uma equipe tem um simulador de corrida e quer que um programa aprenda a pilotar. Sem definir o que ele vê, o que pode fazer e o que ganha, não há de onde aprender.",
@@ -81,7 +81,8 @@
  "partes": {
   "n-obs": "é o que chega ao agente para decidir, como a velocidade e a curva",
   "n-recomp": "diz se o que aconteceu foi bom, e com isso define o que o agente vai aprender",
-  "n-contr": "é o formato de código que liga agente e simulador"
+  "n-contr": "é o formato de código que liga agente e simulador",
+  "n-fisica": "é o motor que calcula, a cada passo de tempo, o que acontece no mundo físico em que o agente age"
  },
  "erros": [
   "Achar que o agente controla o resultado da ação. Ele só a pede, e o ambiente decide o que acontece.",

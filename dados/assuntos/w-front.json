@@ -113,7 +113,9 @@
   "w-render": "a escolha de onde o HTML da busca é montado, no navegador ou antes dele",
   "w-reatm": "o que decide quando lista e contador são refeitos em cada framework",
   "ux": "o cuidado para Ana conseguir buscar sem errar e sem precisar lembrar de tudo",
-  "f-container": "o padrão que separa o componente que só mostra do que cuida das regras, para mudar uma regra sem refazer a tela"
+  "f-container": "o padrão que separa o componente que só mostra do que cuida das regras, para mudar uma regra sem refazer a tela",
+  "f-micro": "divide a tela em partes que times publicam sozinhos, com custo de carga e de versão",
+  "f-angular": "organiza componentes, serviços e rotas num framework com injeção já incluída"
  },
  "erros": [
   "Guardar chave secreta no código do frontend, que qualquer visitante pode ler.",

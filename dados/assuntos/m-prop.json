@@ -1,0 +1,29 @@
+{
+ "id": "m-prop",
+ "nome": "Lógica proposicional",
+ "pai": "m-logica",
+ "ordem": 1,
+ "lugar": "É o tipo de lógica que combina frases inteiras, verdadeiras ou falsas, com e, ou, não e se então.",
+ "patente": 3,
+ "motivo": "Condição negada errada num if é defeito comum, e a tabela-verdade mostra o erro sem rodar o programa.",
+ "frase": "Proposição é uma frase que pode ser verdadeira ou falsa, e os conectivos E, OU, NÃO, SE ENTÃO e SE E SOMENTE SE formam proposições compostas a partir delas.",
+ "explicacao": [
+  "Cada conectivo tem uma tabela-verdade. E e OU dependem das partes; o NÃO inverte o valor. A implicação p → q é falsa em um único caso: p verdadeiro e q falso.",
+  "A regra da implicação segue do uso. Dizer que se chover levo guarda-chuva só é quebrado se chover e eu não levar.",
+  "Negar 'p e q' dá 'não p ou não q' (De Morgan). Uma tautologia é uma proposição verdadeira em todas as linhas da tabela, como p ou não p."
+ ],
+ "exemplo": "Se chover, levo guarda-chuva. A negação é: choveu e eu não levei guarda-chuva. Não é: não choveu e não levei.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Negar 'se p, então q' como 'se p, então não q'. A negação certa é p e não q.",
+  "Achar que a implicação é falsa quando p é falso. Com p falso, ela é verdadeira."
+ ],
+ "desafio": {
+  "pergunta": "O plano diz: se chover, levo guarda-chuva. Num dia sem chuva, levei guarda-chuva. O plano foi quebrado?",
+  "resposta": "Não. Com p falso a implicação é verdadeira. O plano só seria quebrado se chovesse e eu não levasse guarda-chuva."
+ }
+}

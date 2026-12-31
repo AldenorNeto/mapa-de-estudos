@@ -81,7 +81,8 @@
   "s-jwt": "o token assinado que leva os dados de quem entrou e é conferido sem consultar um registro",
   "s-idp": "o serviço que faz o login por várias aplicações, para a loja não guardar senhas sozinha",
   "s-passk": "a forma de entrar sem senha que resiste à página falsa da história",
-  "s-mfa": "a segunda prova no login, para a senha vazada de Lia não bastar sozinha"
+  "s-mfa": "a segunda prova no login, para a senha vazada de Lia não bastar sozinha",
+  "s-sso": "faz uma entrada única valer em vários sistemas, com a prova vinda do provedor"
  },
  "erros": [
   "Achar que o login correto já permite a ação. Isso é decidido pela autorização.",

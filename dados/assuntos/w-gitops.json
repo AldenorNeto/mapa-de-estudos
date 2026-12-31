@@ -1,0 +1,30 @@
+{
+ "id": "w-gitops",
+ "nome": "GitOps",
+ "pai": "w-decl",
+ "ordem": 5,
+ "lugar": "É um jeito de aplicar configuração declarativa: o repositório guarda o desejado e um agente leva o ambiente até ele.",
+ "patente": 4,
+ "motivo": "Dá histórico e volta por commit, mas uma correção feita à mão no servidor é desfeita sem aviso.",
+ "frase": "GitOps é manter o sistema igual ao que está escrito num repositório Git, que vira a fonte da verdade sobre como ele deve ser.",
+ "explicacao": [
+  "Um agente dentro do ambiente compara o estado real com o do repositório e puxa as mudanças. Quando alguém altera a máquina à mão, aparece um desvio, e o agente avisa ou volta ao que está escrito, conforme a configuração.",
+  "Segredo não vai em texto claro no repositório. Senha e chave ficam num cofre, e o repositório guarda só a referência a elas ou o valor já cifrado.",
+  "Na diferença para um pipeline que empurra: o pipeline roda de fora e envia a mudança. No GitOps, o agente de dentro puxa e confere, sem precisar de acesso de fora.",
+  "Como toda mudança é um commit, fica o histórico, e reverter o commit desfaz a mudança."
+ ],
+ "exemplo": "Um time guarda no repositório quantas réplicas o serviço tem. Alguém aumenta a réplica direto no servidor, às pressas. Na checagem seguinte, o agente vê o desvio e volta o número escrito.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Guardar senha em arquivo de configuração do repositório, mesmo que privado.",
+  "Mudar o ambiente direto e achar que o repositório reflete a mudança sozinho."
+ ],
+ "desafio": {
+  "pergunta": "Alguém aumentou a memória do servidor pelo painel, e não pelo repositório. O agente deve manter o aumento?",
+  "resposta": "Não, pela regra de repositório como fonte. O agente volta ao valor escrito. Se o aumento for necessário, ele entra pelo repositório."
+ }
+}

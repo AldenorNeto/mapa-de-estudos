@@ -1,0 +1,29 @@
+{
+ "id": "b-newsql",
+ "nome": "SQL distribuído (NewSQL)",
+ "pai": "modelos",
+ "ordem": 8,
+ "lugar": "É um tipo de banco: guarda tabelas e aceita SQL com transações, mas reparte os dados entre máquinas sozinho.",
+ "patente": 4,
+ "motivo": "Promete escala sem abrir mão de transação, e a conta chega na latência de cada gravação.",
+ "frase": "NewSQL é um banco com SQL e transação que reparte os dados entre máquinas e replica cada parte com consenso entre as cópias.",
+ "explicacao": [
+  "Um banco relacional comum recebe as gravações numa máquina só. Os NewSQL dividem as tabelas em partes e guardam cópias de cada parte em várias máquinas. Uma gravação vale quando a maioria das cópias concorda.",
+  "A transação continua valendo entre as partes, e o SQL segue igual. Spanner e CockroachDB são exemplos. O CockroachDB quebra cada consulta e a executa onde estão os dados, pelo motor DistSQL.",
+  "O custo aparece na latência. Quando as cópias ficam em regiões distantes, cada gravação espera a ida e volta até a maioria, o que pode levar dezenas de milissegundos."
+ ],
+ "exemplo": "Uma loja tem cópias do banco em São Paulo, Rio e Recife. Um pedido vale quando duas das três cópias confirmam. Quem coordena está em São Paulo: quando o Rio confirma, o pedido é gravado, após uma ida e volta. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o banco distribuído é rápido em qualquer lugar: a gravação espera a maioria, e a distância soma.",
+  "Tratar NewSQL como NoSQL: ele mantém SQL e transação."
+ ],
+ "desafio": {
+  "pergunta": "Um sistema de pedidos precisa de transação entre tabelas e quer escalar. Vale um NewSQL com cópias em três regiões?",
+  "resposta": "Vale se a aplicação aceita a espera de gravar com a maioria entre regiões. Se a gravação precisa ser quase instantânea, uma região com réplica de leitura resolve melhor."
+ }
+}

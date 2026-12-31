@@ -1,0 +1,29 @@
+{
+ "id": "p-poli",
+ "nome": "Polimorfismo",
+ "pai": "p-oo",
+ "ordem": 3,
+ "lugar": "É o mecanismo da orientação a objetos em que a mesma chamada faz coisas diferentes conforme o objeto.",
+ "patente": 4,
+ "motivo": "Troca uma pilha de ifs por tipo por uma chamada só, desde que todo tipo cumpra o mesmo combinado.",
+ "frase": "Polimorfismo é a mesma chamada produzir resultados diferentes conforme o tipo do objeto que a recebe.",
+ "explicacao": [
+  "Sem polimorfismo, o código teria um if para cada tipo, e cada tipo novo obriga a editar a função. Com ele, a chamada é uma só e cada tipo responde à sua maneira.",
+  "Para funcionar, todo tipo precisa cumprir o combinado da interface. Se um tipo promete devolver um número e devolve um texto, quem chama quebra. É a substituição de Liskov em linguagem simples: o filho entra no lugar do pai sem surpreender quem usa.",
+  "O padrão Strategy usa esse mesmo mecanismo: o comportamento vira um objeto separado, que quem monta o sistema pode trocar."
+ ],
+ "exemplo": "Três tipos de entrega, Correios, moto e retirada, respondem à mesma chamada calcularFrete(). A tela chama uma vez e recebe um número, sem saber qual é o tipo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Criar um tipo que devolve resultado em outro formato, o que quebra quem chama.",
+  "Achar que houve polimorfismo quando a função testa o tipo com if antes de decidir."
+ ],
+ "desafio": {
+  "pergunta": "Um tipo novo, entrega por drone, cobra frete mas não funciona em áreas sem sinal. Como não quebrar quem chama calcularFrete()?",
+  "resposta": "Cumprir o contrato: devolver um frete ou uma recusa do jeito combinado na interface, e não um erro inesperado. Quem chama só trata o que a interface promete."
+ }
+}

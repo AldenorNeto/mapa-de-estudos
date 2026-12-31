@@ -1,0 +1,28 @@
+{
+ "id": "f-angular",
+ "nome": "Angular",
+ "pai": "w-front",
+ "ordem": 12,
+ "lugar": "É um dos frameworks de frontend, com rotas, formulários e injeção de dependência já incluídos.",
+ "patente": 3,
+ "motivo": "Aparece em sistemas de empresa grande, e saber como ele se organiza basta para ler um projeto.",
+ "frase": "Angular é um framework de frontend com componentes, templates, serviços, rotas e injeção de dependência já incluídos.",
+ "explicacao": [
+  "Um componente é uma classe TypeScript marcada com um decorator, com o template HTML que mostra e o estilo que cuida da aparência. Serviços guardam a lógica e são injetados onde são usados, sem o componente criá-los na mão.",
+  "Diretivas mudam o comportamento de um elemento, e rotas ligam cada endereço a um componente. Nas versões novas, componentes standalone são o padrão: declaram o que importam, sem precisar de um módulo central."
+ ],
+ "exemplo": "A tela de perfil é um componente standalone. O template mostra o nome, e um serviço injetado busca os dados na API. A rota /perfil aponta para o componente.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Criar um módulo central para tudo, quando componentes standalone bastariam.",
+  "Criar o serviço com new dentro do componente, o que perde a injeção e dificulta o teste."
+ ],
+ "desafio": {
+  "pergunta": "O componente de perfil cria o serviço com new, e os testes não conseguem trocar a API. Qual é o conserto?",
+  "resposta": "Declarar o serviço como injetável e receber a instância pelo construtor ou pela função inject. Nos testes, entra uma versão falsa no lugar da real."
+ }
+}

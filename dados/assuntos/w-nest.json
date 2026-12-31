@@ -1,0 +1,29 @@
+{
+ "id": "w-nest",
+ "nome": "NestJS",
+ "pai": "w-back",
+ "ordem": 5,
+ "lugar": "É um framework de backend em Node.js que organiza a aplicação em módulos, controladores e serviços.",
+ "patente": 4,
+ "motivo": "Os erros de dependência não resolvida vêm do módulo que não exporta ou não importa a peça.",
+ "frase": "NestJS é um framework de backend em Node.js que organiza a aplicação em módulos, controllers e providers ligados por injeção.",
+ "explicacao": [
+  "Um módulo agrupa controllers e providers de uma área. O provider é o serviço que faz o trabalho, e o controller só recebe o pedido e chama o serviço. O que o módulo exporta fica disponível para quem o importa, e o resto fica escondido.",
+  "Quando uma dependência não é resolvida, o erro quase sempre está no módulo: o provider não foi exportado, ou o módulo que o usa não importou o módulo dele.",
+  "O pedido passa por middleware, guard, interceptor, pipe e controller, nessa ordem. Cada um faz uma tarefa só: conferir, transformar ou medir."
+ ],
+ "exemplo": "Um módulo de categorias exporta o CategoriesService. O módulo de produtos o importa e recebe o serviço pronto no construtor. Sem o export, a aplicação não sobe, com erro de dependência não resolvida.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pôr a regra de negócio no controller, em vez de no provider.",
+  "Procurar o erro no controller, quando o problema é o export do módulo que tem o serviço."
+ ],
+ "desafio": {
+  "pergunta": "A aplicação não sobe e diz que o ProdutosService não foi resolvido, mas ele está num módulo. Onde conferir?",
+  "resposta": "No módulo que usa o serviço, se ele importa o módulo do ProdutosService, e no módulo dele, se exporta o provider."
+ }
+}

@@ -81,7 +81,10 @@
   "w-cache": "evita refazer o que já foi calculado, como as miniaturas guardadas",
   "escopo": "decide se um objeto é um por app, um por pedido ou um por uso, e com isso quem o divide",
   "val": "cuida de datas, números e textos, como a data de uma foto, que podem sair errados sem aviso",
-  "p-erro": "decide se um passo que falha para tudo, é pulado ou avisa alguém, como uma foto que não abre"
+  "p-erro": "decide se um passo que falha para tudo, é pulado ou avisa alguém, como uma foto que não abre",
+  "p-mem": "decide quando a memória pedida volta a ficar livre, e quem responde por isso",
+  "p-oo": "junta dados e regras em classes, para que cada objeto cuide do que é seu",
+  "p-closure": "faz a função guardar acesso às variáveis de onde nasceu, o que pode prender ou alterar um valor"
  },
  "erros": [
   "Otimizar antes de medir e gastar dias na parte que quase não pesa.",

@@ -1,0 +1,29 @@
+{
+ "id": "g-composite",
+ "nome": "Padrão Composite",
+ "pai": "g-padr",
+ "ordem": 11,
+ "lugar": "É um padrão de estrutura que trata um item e um grupo de itens da mesma forma.",
+ "patente": 2,
+ "motivo": "Serve para menus, pastas e regras aninhadas, casos que se reconhecem pela forma de árvore.",
+ "frase": "Composite é um padrão de estrutura que trata um item e um grupo de itens da mesma forma, para o código não distinguir os dois.",
+ "explicacao": [
+  "Um kit contém produtos e também outros kits. Se o preço do kit fosse calculado à parte, cada nível exigiria um if próprio. Com Composite, produto e kit respondem à mesma operação, preco(), e o kit soma o preço de cada item chamando a mesma operação.",
+  "A recursão é o efeito: um kit que contém outro pede o preço dele, e quem pede não precisa saber a profundidade.",
+  "O cuidado é a conta. Se o kit soma os itens e aplica desconto, o total precisa fechar: soma dos itens, menos o desconto, igual ao preço mostrado."
+ ],
+ "exemplo": "Um kit de cozinha tem uma panela de 80 e um kit de facas com três facas de 30. Com 10% de desconto sobre os itens, 170 viram 153. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tratar o grupo com um if separado: o ganho do padrão some quando o código volta a distinguir os dois.",
+  "Aplicar desconto sem conferir se o total ainda fecha com a soma dos itens."
+ ],
+ "desafio": {
+  "pergunta": "Um kit passa a conter outro kit com desconto próprio. Como garantir que a conta continua fechando?",
+  "resposta": "A forma continua a mesma: o kit de cima chama o preço do de dentro, que já tem o próprio desconto. Um teste compara o total com a soma dos itens de cada nível."
+ }
+}

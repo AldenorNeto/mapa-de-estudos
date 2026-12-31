@@ -10,7 +10,7 @@
  "explicacao": [
   "Algoritmos desse tipo treinam vários agentes em cooperação, em competição ou nas duas coisas. Com todos aprendendo ao mesmo tempo, o ambiente parece mudar para cada um, e estimar valor só pelo que se vê pode ficar instável.",
   "A saída usada aqui é o CTDE, o treino centralizado com execução descentralizada. No treino, um crítico ou uma rede de mistura usa informação de todos. Na execução, cada agente usa só a própria observação.",
-  "Os métodos diferem no que centralizam. MADDPG dá a cada agente um crítico que leva em conta as ações de todos. MAPPO usa o PPO, um método de ajustar a política aos poucos, com um crítico que usa informação global. QMIX junta valores individuais numa rede de mistura, de modo que a melhor escolha de cada um forme a melhor do grupo.",
+  "Os métodos diferem no que centralizam. MADDPG dá a cada agente um crítico que leva em conta as ações de todos. MAPPO usa o PPO, um método de ajustar a política aos poucos, com um crítico que usa informação global. QMIX junta valores individuais numa rede de mistura, de modo que a melhor escolha de cada um forme a melhor do grupo. IPPO é o caso mais simples: cada agente roda um PPO independente, sem crítico central.",
   "Escolhido o que centralizar, resta decidir como são as redes dos agentes: a mesma para todos ou uma para cada um."
  ],
  "exemplo": {
@@ -67,11 +67,12 @@
  ],
  "desafio": {
   "pergunta": "Os robôs viram dois times que disputam a caixa, com recompensas opostas. Para treiná-los juntos, serve melhor MADDPG ou QMIX?",
-  "resposta": "MADDPG: cada agente tem o próprio crítico, que aprende a recompensa do seu time. QMIX junta tudo num valor de equipe, o que supõe objetivo comum."
+  "resposta": "MADDPG: cada agente tem o próprio crítico, que aprende a recompensa do seu time. QMIX junta tudo num valor de equipe, o que supõe recompensa comum, e sozinho não cobre dois times rivais."
  },
  "problema": "Três robôs precisam empurrar juntos uma caixa. Cada um aprende sozinho, só com os próprios sensores. Como os colegas também estão mudando, a mesma ação dá certo numa hora e errado na outra.",
  "partes": {
-  "n-compart": "decide se os agentes usam a mesma rede, juntando a experiência de todos, ou uma rede para cada um"
+  "n-compart": "decide se os agentes usam a mesma rede, juntando a experiência de todos, ou uma rede para cada um",
+  "n-qmix": "junta os valores de cada agente numa rede de mistura, com a regra de que o time nunca piora quando um valor individual sobe"
  },
  "comecar": "Escreva o que cada agente enxerga na execução e o que só existe no treino. Depois diga se os agentes têm o mesmo objetivo ou objetivos opostos."
 }

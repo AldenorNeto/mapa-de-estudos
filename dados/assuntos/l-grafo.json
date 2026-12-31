@@ -1,0 +1,29 @@
+{
+ "id": "l-grafo",
+ "nome": "Fluxo em grafo com estado",
+ "pai": "l-fluxos",
+ "ordem": 4,
+ "lugar": "É um tipo de workflow: etapas são nós, o código define os caminhos e um estado comum passa por todos.",
+ "patente": 5,
+ "motivo": "É como bibliotecas de agentes montam fluxos com volta, e um estado mal definido faz uma etapa apagar o dado da outra.",
+ "frase": "Fluxo em grafo com estado é uma sequência de etapas que pode voltar atrás. As etapas leem e escrevem num estado comum, e um ciclo se repete até uma condição parar.",
+ "explicacao": [
+  "Num DAG, um grafo sem ciclos, as etapas seguem em frente e nunca voltam. Num grafo com ciclo, uma etapa pode mandar o fluxo de volta, por exemplo quando um revisor reprova um texto.",
+  "As etapas compartilham o estado, como o rascunho e a lista de faltas. Quando dois caminhos se juntam, é preciso uma regra de junção que diga qual valor do estado vale.",
+  "Um ciclo precisa de limite de voltas, senão pode rodar sem fim. O LangGraph é uma biblioteca que monta fluxos assim."
+ ],
+ "exemplo": "Um agente escreve um resumo. Um revisor reprova se faltar fonte, e o fluxo volta à escrita com a lista de faltas no estado. Depois de três voltas, a tarefa para e avisa a pessoa.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a volta é só repetir. A etapa precisa ler o que a revisão deixou no estado.",
+  "Esquecer o limite de voltas. Sem ele, o ciclo gasta chamadas ao modelo sem chegar a lugar nenhum."
+ ],
+ "desafio": {
+  "pergunta": "Na terceira volta, o revisor ainda reprova o resumo por falta de fonte. O que o fluxo deve fazer?",
+  "resposta": "Parar no limite de três voltas e entregar o resumo com aviso de fonte faltante. Repetir sem mudar o estado gasta tempo e tende a dar o mesmo resultado."
+ }
+}

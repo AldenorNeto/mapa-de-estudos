@@ -1,0 +1,29 @@
+{
+ "id": "l-cove",
+ "nome": "Chain-of-Verification",
+ "pai": "l-refl",
+ "ordem": 2,
+ "lugar": "É uma forma de reflexão em que o modelo cria perguntas de checagem e responde cada uma separada do rascunho.",
+ "patente": 4,
+ "motivo": "Reduz fatos inventados em listas, mas as respostas ainda saem do mesmo modelo e não substituem uma fonte.",
+ "frase": "Chain-of-Verification é checar a própria resposta: o modelo escreve um rascunho, cria perguntas de checagem, responde cada uma sem ver o rascunho e escreve a versão final.",
+ "explicacao": [
+  "São quatro etapas: rascunho, perguntas, respostas e versão final. Não é só reler: cada pergunta é respondida à parte, sem o rascunho à vista, para que o modelo não repita o erro por inércia.",
+  "Diferente do Self-refine, que critica e corrige o próprio texto em ciclos, aqui há uma passada de checagem e uma escrita final. Diferente da verificação externa, não há fonte de fora: o próprio modelo responde as perguntas."
+ ],
+ "exemplo": "Um assistente diz que um rio fictício tem 1.200 quilômetros. A checagem pergunta o comprimento do rio, e a resposta, sem o rascunho, é 980 quilômetros. A versão final corrige o número. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a checagem vale com o rascunho à vista. Assim o erro se repete.",
+  "Confundir com verificação externa. Aqui o modelo confere a si mesmo."
+ ],
+ "desafio": {
+  "pergunta": "Na checagem, o modelo responde 980 e o rascunho diz 1.200. Qual número vai para a versão final?",
+  "resposta": "Pelo método, tende a ir 980, respondido sem o rascunho. Mas são duas respostas do mesmo modelo que discordam, então vale avisar que o número não está confirmado ou buscar uma fonte."
+ },
+ "duvidas": []
+}

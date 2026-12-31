@@ -1,0 +1,29 @@
+{
+ "id": "a-lexico",
+ "nome": "Analisador léxico",
+ "pai": "a-autom",
+ "ordem": 2,
+ "lugar": "É um uso direto dos autômatos: cortar um texto de código em palavras com tipo, os tokens.",
+ "patente": 2,
+ "motivo": "Só escreve um quem cria linguagem ou filtro próprio; para os demais, explica a primeira etapa do compilador.",
+ "frase": "Analisador léxico transforma o texto em uma sequência de tokens, cada um com seu tipo, e aponta o ponto em que a entrada não casa com nada.",
+ "explicacao": [
+  "Ele agrupa caracteres em lexemas que casam com padrões, como identificador, número ou sinal de igual. Cada lexema vira um token com tipo e posição.",
+  "Se mais de um padrão casa, escolhe o maior trecho possível. Em ifx, pega ifx como identificador, e não if seguido de x. Se nada casa, relata o erro com linha e coluna.",
+  "Depois vem o analisador sintático, que confere se os tokens formam um programa válido. Token de compilador não é token de LLM: aquele é uma palavra da linguagem, este é um pedaço de texto."
+ ],
+ "exemplo": "A linha total = preco * 2; vira seis tokens: total, =, preco, *, 2 e o ponto e vírgula. Cada um com tipo e posição na linha.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Pôr a regra de palavra reservada depois da de identificador, e perder o if para o identificador.",
+  "Achar que o léxico detecta erro de sintaxe, como um parêntese faltando."
+ ],
+ "desafio": {
+  "pergunta": "A entrada tem um # no meio de um nome, como nome#um. Onde o léxico reporta o erro?",
+  "resposta": "No caractere #, que não casa com nenhum padrão. Ele reporta a posição desse caractere. O que vem depois depende de como se recupera do erro."
+ }
+}

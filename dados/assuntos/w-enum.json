@@ -1,0 +1,29 @@
+{
+ "id": "w-enum",
+ "nome": "Interface, type e enum",
+ "pai": "w-ts",
+ "ordem": 2,
+ "lugar": "São as formas que o TypeScript oferece para dar nome a um formato de dado ou a uma lista de opções.",
+ "patente": 4,
+ "motivo": "Só o enum vira código em execução, e contar com a interface para validar dado externo não funciona.",
+ "frase": "Interface, type e enum são formas de dar nome a um formato de dado ou a um conjunto de opções no TypeScript.",
+ "explicacao": [
+  "Interface e type descrevem a forma de um objeto ou de uma união, e somem na compilação. Não existe código deles em execução, por isso nada confere o dado que chega de fora do programa.",
+  "O enum comum gera um objeto em execução, então pode ser conferido. O const enum é apagado na compilação, como uma interface, e é a exceção que convém conhecer.",
+  "Para opções fixas, uma união de textos, como pendente ou pago, costuma bastar. Ela some na compilação como o type, mas a validação na borda continua necessária."
+ ],
+ "exemplo": "Um pedido chega com status \"enviado\", que não está na lista de opções. A interface aceita o formato, o código roda, e a tela mostra um estado que ninguém tratou.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que uma interface valida o dado que chega pela rede: ela só existe na compilação.",
+  "Usar enum por hábito, quando uma união de textos resolveria sem gerar código."
+ ],
+ "desafio": {
+  "pergunta": "A API passa a mandar o status em minúsculas, e o enum de status deixa de bater. Quais são as duas formas de tratar isso?",
+  "resposta": "Converter o texto na borda e recusar o que não estiver na lista, ou usar uma união de textos validada na entrada. Nos dois casos o valor é conferido antes do resto do código."
+ }
+}

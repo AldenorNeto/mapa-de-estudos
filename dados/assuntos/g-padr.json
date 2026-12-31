@@ -18,7 +18,7 @@
   ]
  },
  "explicacao": [
-  "Um padrão não é código pronto. É um nome que resume uma estrutura, o problema que a pede e o que ela custa. Dizer Adapter num pedido poupa um parágrafo.",
+  "Um padrão não é código pronto. É um nome que resume uma estrutura, o problema que a pede e o que ela custa. Dizer Adapter num pedido poupa um parágrafo. Os nomes se dividem em três grupos: os de criação, que cuidam de como o objeto nasce; os de estrutura, que organizam como as peças se encaixam; e os de comportamento, que dizem como elas conversam.",
   "Na academia, cada um entrou por um sintoma: variação, avisos, interface alheia, dependência que atrapalha o teste. Sem o sintoma, o mesmo desenho é só indireção, um salto a mais para quem lê.",
   "Comece pelo código direto e mude quando a segunda variação mostrar o que de fato varia. Ao revisar código gerado, pergunte o que ficaria pior sem aquela camada. Se a resposta for nada, peça para tirar."
  ],
@@ -129,7 +129,12 @@
   "g-factory": "o ponto que escolhe qual peça criar, para quem pede o objeto não precisar saber qual foi escolhida",
   "g-interp": "a forma de escrever uma regra que muda com o tempo como dado, e não como mais um if no código",
   "g-plugin": "o jeito de crescer o sistema por fora, sem que cada função nova entre no núcleo",
-  "g-repo": "a porta única por onde o resto do código busca e grava um tipo de dado, sem saber do banco"
+  "g-repo": "a porta única por onde o resto do código busca e grava um tipo de dado, sem saber do banco",
+  "g-ioc": "deixa o container montar as peças e entregá-las prontas, o que tira das classes a escolha de qual usar",
+  "g-builder": "monta um objeto complexo por etapas com nome, e confere as regras só no fim",
+  "g-composite": "trata produto e kit da mesma forma, para o preço ser calculado do mesmo jeito em qualquer profundidade",
+  "g-proxyp": "embrulham o objeto com a mesma interface: o proxy controla o acesso, o decorator soma comportamento",
+  "g-chain": "faz o pedido passar por etapas em fila, e a ordem delas decide o que vale"
  },
  "erros": [
   "Escolher o padrão antes de saber o problema.",

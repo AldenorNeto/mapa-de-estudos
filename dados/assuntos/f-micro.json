@@ -1,0 +1,29 @@
+{
+ "id": "f-micro",
+ "nome": "Micro-frontend",
+ "pai": "w-front",
+ "ordem": 11,
+ "lugar": "É um jeito de dividir o frontend em partes que times diferentes publicam sozinhos.",
+ "patente": 4,
+ "motivo": "Resolve problema de organização, não de código, e cobra em tamanho de página e versões em conflito.",
+ "frase": "Micro-frontend é dividir a tela em partes que times diferentes publicam sozinhos, cada uma no seu ritmo.",
+ "explicacao": [
+  "O custo aparece em três lugares. Cada parte precisa de um jeito de carregar, rotear e subir no pipeline. Quando duas partes trazem a mesma biblioteca, o usuário baixa duas vezes, e é preciso acertar uma versão compartilhada.",
+  "Estilo e estado também viram problema: um CSS global de uma parte afeta as outras. Com renderização no servidor, sincronizar o que o servidor e o cliente mostram fica mais difícil, e bugs podem aparecer só no cliente.",
+  "Se o problema é de organização de equipe, e não de código, módulos com fronteira clara no mesmo projeto costumam bastar."
+ ],
+ "exemplo": "Uma loja tem vitrine, carrinho e checkout em times diferentes. O time do carrinho publica às terças, sem esperar o checkout. O custo é uma biblioteca de botões carregada duas vezes, até as partes combinarem a mesma versão.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Dividir em micro-frontends para resolver código misturado, quando o problema era a arquitetura do projeto.",
+  "Esquecer a biblioteca compartilhada: cada parte traz a sua, e o usuário baixa tudo de novo."
+ ],
+ "desafio": {
+  "pergunta": "Um time de três pessoas quer publicar o carrinho sozinho. Vale dividir em micro-frontends?",
+  "resposta": "Provavelmente não. Módulos com fronteira clara no mesmo projeto dão quase a mesma independência, sem o custo de vários pipelines."
+ }
+}

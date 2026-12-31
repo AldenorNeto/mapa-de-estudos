@@ -1,0 +1,30 @@
+{
+ "id": "m-lagr",
+ "nome": "Multiplicadores de Lagrange",
+ "pai": "m-otim",
+ "ordem": 3,
+ "lugar": "É o mecanismo da otimização para quando há uma restrição que a resposta tem de cumprir.",
+ "patente": 2,
+ "motivo": "O multiplicador diz quanto vale afrouxar um limite; a conta em si uma biblioteca resolve.",
+ "frase": "Multiplicador de Lagrange acha o máximo ou o mínimo de uma função sujeita a um limite, e mede quanto vale afrouxar esse limite.",
+ "explicacao": [
+  "Um retângulo com lados x e y e x + y = 10 tem área x vezes y, máxima em x = y = 5, com área 25.",
+  "No máximo, o gradiente da área, (y, x), fica paralelo ao do limite, (1, 1). O fator que une os dois é o multiplicador, aqui 5.",
+  "O multiplicador é o ganho por afrouxar o limite: com x + y = 11, a área máxima vai a 30,25, cerca de 5 a mais.",
+  "Se o limite é desigualdade, entram as condições KKT: com o limite folgado, o multiplicador é zero; ele só pode pesar quando o limite está ativo, ou seja, encostado."
+ ],
+ "exemplo": "Retângulo com x + y = 10. Área máxima com x = y = 5, que dá 25. Com x + y = 11, a área máxima sobe para 30,25.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o multiplicador é uma variável do problema. Ele mede o efeito de mexer no limite.",
+  "Tratar a desigualdade como igualdade. A resposta é forçada até o limite, mesmo quando o melhor está dentro."
+ ],
+ "desafio": {
+  "pergunta": "E se o limite fosse x + y no máximo 12? A área máxima ainda ficaria no limite?",
+  "resposta": "Sim. A área cresce com a soma, então o máximo fica na borda, com x = y = 6, área 36 e multiplicador 6."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "m-pred",
+ "nome": "Lógica de primeira ordem",
+ "pai": "m-logica",
+ "ordem": 2,
+ "lugar": "É o tipo de lógica que fala de objetos e suas relações, com para todo e existe.",
+ "patente": 2,
+ "motivo": "Um NOT EXISTS em SQL é esta lógica, e trocar todo por algum muda a resposta da consulta.",
+ "frase": "Predicado é uma propriedade ou relação atribuída a objetos, e os quantificadores para todo e existe dizem quantos objetos a cumprem.",
+ "explicacao": [
+  "Em 'todo cliente tem cadastro', tem cadastro é um predicado. Em primeira ordem, fica: para todo x, se x é cliente, então x tem cadastro.",
+  "A negação troca para todo por existe e nega o predicado. Não é verdade que todo cliente tem cadastro se existe um cliente sem ele.",
+  "Em bancos de dados, essa ideia aparece no NOT EXISTS, que é o existe negado: não existe linha que cumpra a condição.",
+  "Gödel provou que essa lógica é completa: toda fórmula válida tem prova. Sua incompletude fala de outra coisa, de teorias consistentes, com axiomas listáveis por um programa, que expressam a aritmética."
+ ],
+ "exemplo": "Todo cliente tem cadastro. A negação é: existe cliente sem cadastro. Numa consulta SQL, procurar esse cliente usa um WHERE NOT EXISTS sobre a tabela de cadastros.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a negação de para todo é para todo, não. Ela vira existe, não.",
+  "Dizer que Gödel provou que a lógica de primeira ordem é incompleta. A completude vale para ela."
+ ],
+ "desafio": {
+  "pergunta": "Qual é a negação de: para todo aluno, a nota é maior que 6?",
+  "resposta": "Existe um aluno cuja nota não é maior que 6, ou seja, com nota no máximo 6."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "b-olaprt",
+ "nome": "OLAP em tempo real",
+ "pai": "olapn",
+ "ordem": 2,
+ "lugar": "É um tipo de OLAP em que o dado recém-chegado já entra na consulta e a resposta sai em segundos ou menos.",
+ "patente": 4,
+ "motivo": "Só compensa quando alguém age sobre o dado do último minuto, porque é mais um sistema para manter.",
+ "frase": "OLAP em tempo real recebe eventos em fluxo e responde perguntas analíticas sobre o dado recém-chegado em segundos.",
+ "explicacao": [
+  "O dado chega por fluxo, como cliques ou leituras de sensores, e já pode ser consultado. Em Druid e Pinot, o recém-chegado fica em memória, o antigo em arquivos colunares, e a consulta junta os dois.",
+  "A pré-agregação calcula de antemão somas por minuto e por hora, para a consulta não ler cada evento. Assim o painel responde rápido mesmo com muito volume.",
+  "Druid, Pinot e ClickHouse são exemplos desse tipo de banco. Um segundo é prazo típico, não garantia: depende do volume e do tamanho dos grupos."
+ ],
+ "exemplo": "Um painel de uma rede de lojas mostra vendas por minuto. Um pedido chega às 14h02:10. Ele aparece no painel por volta das 14h02:12, porque entra na memória e na soma do minuto. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que tempo real garante resposta em um segundo: o prazo é típico e varia com o volume.",
+  "Montar esse sistema sem precisar: se o painel roda uma vez por dia, um banco comum resolve."
+ ],
+ "desafio": {
+  "pergunta": "Um painel de fraude reage em segundos, e o relatório mensal pode esperar a noite. Vale um OLAP em tempo real para os dois?",
+  "resposta": "Só para o painel de fraude, que age sobre o dado do último minuto. O relatório pode ficar num armazém comum, atualizado à noite, mais simples de manter."
+ }
+}

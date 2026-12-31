@@ -1,0 +1,29 @@
+{
+ "id": "w-appserv",
+ "nome": "Servidor de aplicação",
+ "pai": "w-serv",
+ "ordem": 4,
+ "lugar": "É um tipo de servidor que, em vez de entregar arquivos, hospeda e executa a aplicação, como o Tomcat.",
+ "patente": 2,
+ "motivo": "Aparece em sistema Java antigo, e basta reconhecer o papel dele atrás do servidor web.",
+ "frase": "Servidor de aplicação é o programa que executa a lógica da aplicação, como o Tomcat, que roda servlets escritos em Java.",
+ "explicacao": [
+  "Um servlet é um trecho de código Java que recebe uma requisição HTTP e devolve uma resposta. O Tomcat carrega os servlets, controla as threads e responde ao cliente. Ele é chamado de contêiner de servlets, e há servidores Java com mais serviços que ele.",
+  "O NGINX é servidor web e proxy: entrega arquivos prontos e repassa pedidos, mas não executa Java. Os dois costumam trabalhar juntos, com o NGINX na frente.",
+  "Hoje muitos frameworks embutem o servidor na própria aplicação. Um programa Spring Boot sobe o servidor sozinho, por padrão um Tomcat embutido, sem instalar nada à parte."
+ ],
+ "exemplo": "Um sistema de matrícula em Java. O NGINX entrega a página estática e repassa as chamadas de API ao Tomcat, que executa o servlet e devolve o JSON.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o NGINX executa código Java.",
+  "Instalar um Tomcat à parte num projeto que já traz o servidor embutido."
+ ],
+ "desafio": {
+  "pergunta": "Uma API Java nova vem com servidor embutido. Ainda precisa de Tomcat instalado?",
+  "resposta": "Não. O servidor já vai no próprio programa. Ainda pode fazer sentido um NGINX na frente, para arquivos e para proxy."
+ }
+}

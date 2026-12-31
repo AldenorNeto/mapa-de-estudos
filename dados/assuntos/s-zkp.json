@@ -1,0 +1,29 @@
+{
+ "id": "s-zkp",
+ "nome": "Prova de conhecimento zero",
+ "pai": "s-privcomp",
+ "ordem": 1,
+ "lugar": "É um dos tipos de cálculo sobre dados secretos: prova que uma afirmação é verdadeira sem mostrar o porquê.",
+ "patente": 2,
+ "motivo": "Aparece em identidade digital e blockchain, sempre por biblioteca pronta e nunca escrita à mão.",
+ "frase": "Prova de conhecimento zero convence alguém de que uma afirmação é verdadeira sem revelar nada além dessa verdade.",
+ "explicacao": [
+  "Uma prova tem três propriedades. Completude: quem sabe a verdade sempre convence. Solidez: quem mente quase nunca convence. Conhecimento zero: quem verifica não aprende nada além de que a afirmação vale.",
+  "Na caverna do exemplo, quem não conhece a porta acerta metade das vezes. Repetir a rodada muitas vezes faz o chute perder força, e isso dá convicção sem revelar a senha.",
+  "Em blockchain, o rollup com essas provas confere um lote de transações de uma vez, mais pela rapidez que pelo sigilo. Não tem relação com o roll-up do cubo, que sobe um nível de agregação."
+ ],
+ "exemplo": "Uma caverna se divide em dois caminhos, ligados no fundo por uma porta com senha. Ana entra por um deles sem Bruno ver qual, e só então ele grita por qual lado ela deve voltar. Após dez acertos seguidos, ele se convence sem ouvir a senha. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que uma rodada basta: na caverna, quem mente acerta metade das vezes.",
+  "Tratar a prova como cifra: ela não guarda o dado, só convence."
+ ],
+ "desafio": {
+  "pergunta": "Bruno passa a gritar a saída antes de Ana entrar. A prova ainda convence?",
+  "resposta": "Não. Ana sabe de antemão o lado, entra por ele e sai sem a senha. O desafio precisa ser imprevisível para quem prova."
+ }
+}

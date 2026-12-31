@@ -5,7 +5,7 @@
  "ordem": 2,
  "lugar": "Fica dentro de raciocínio porque é a família de técnicas que revisa o resultado, em vez de só planejar antes dele.",
  "patente": 4,
- "motivo": "Ajuda um pouco, mas o modelo revisando a si mesmo falha nos mesmos pontos.",
+ "motivo": "A volta de revisão pega o que dá para conferir contra algo à vista, como o bloco esquecido, mas não o que falta na fonte.",
  "frase": "Reflexão é o modelo revisar e avaliar o que ele mesmo escreveu, ou está escrevendo, e corrigir antes de entregar.",
  "explicacao": [
   "A revisão achou o bloco esquecido porque as anotações estavam à vista. O ciclo é gerar, criticar, refinar e repetir até não haver mais mudança útil ou até um limite.",
@@ -98,7 +98,8 @@
   }
  ],
  "partes": {
-  "l-selfr": "faz a crítica e a correção do aviso se repetirem em voltas, com regra para parar"
+  "l-selfr": "faz a crítica e a correção do aviso se repetirem em voltas, com regra para parar",
+  "l-cove": "é uma revisão em que as perguntas de checagem são respondidas sem o rascunho à vista"
  },
  "erros": [
   "Perguntar só se está certo, sem dizer contra o que comparar.",

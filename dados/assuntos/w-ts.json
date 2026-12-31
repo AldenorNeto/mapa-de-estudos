@@ -13,7 +13,16 @@
   "Valor de tipo any desliga a conferência e aceita qualquer operação. Valor unknown também recebe qualquer coisa, mas obriga a testar o que é antes de usar.",
   "Na borda, o ponto onde o dado entra, trate-o como unknown e valide em execução. Depois disso, o resto do código pode confiar no tipo."
  ],
- "exemplo": "A loja declara que preco é número. A API manda o texto \"30\" e frete vale 5. O total sai \"305\", e o compilador não reclamou de nada.",
+ "exemplo": {
+  "cena": "A loja declara que preco é número. A API manda o texto \"30\" e o frete vale 5. A soma sai \"305\", e o compilador não reclamou de nada.",
+  "passos": [
+   "O código recebe a resposta e usa o preço como se já fosse número, sem conferir nada.",
+   "No compilador, o tipo está certo, porque a declaração diz número. Ele não sabe o que a rede trouxe.",
+   "Em execução, o JavaScript soma texto com número e concatena: 30 mais 5 vira \"305\".",
+   "O time passa a tratar a resposta, que chegava como any, como unknown, e o compilador passa a exigir um teste antes de usar o valor.",
+   "Um validador confere o dado da API, converte o preço para número e recusa o que não for número."
+  ]
+ },
  "padrao": true,
  "origem": {
   "tipo": "criado",
@@ -21,10 +30,45 @@
  },
  "erros": [
   "Escrever as Preco sobre uma resposta e achar que o valor foi convertido ou conferido.",
-  "Calar um erro de tipo com any, o que também cala os erros seguintes daquele valor."
+  "Calar um erro de tipo com any, o que também cala os erros seguintes daquele valor.",
+  "Confiar que um tipo garante o valor quando o dado veio de fora do programa."
  ],
  "desafio": {
   "pergunta": "Para consertar o total, a IA trocou o tipo de preco para any e avisou que o projeto compila. O que você pede no lugar?",
   "resposta": "Que a resposta da API entre como unknown, seja validada e o preço convertido para número, recusando o que não for. O any só esconde o problema."
- }
+ },
+ "problema": "Um checkout soma preços vindos de uma API. O código diz que são números, o compilador aceita tudo, e a tela mostra um total errado sem nenhum aviso.",
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como o preço entra no código",
+   "passos": [
+    [
+     "dado",
+     "Resposta da API",
+     "o preço chega como texto"
+    ],
+    [
+     "passo",
+     "Validar e converter",
+     "na borda, antes do resto"
+    ],
+    [
+     "decisao",
+     "É número válido?",
+     "se não, recusa com motivo"
+    ],
+    [
+     "fim",
+     "Preço seguro",
+     "o resto do código confia no tipo"
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "w-decor": "anota classes e métodos com regras que outro código lê em execução, como rota e permissão",
+  "w-enum": "dá nome aos formatos e às opções; só o enum comum sobrevive até a execução, e o resto some na compilação"
+ },
+ "comecar": "Ache a primeira resposta de API ou arquivo do seu código e trate o que chega como unknown, até validar."
 }

@@ -1,0 +1,29 @@
+{
+ "id": "p-posse",
+ "nome": "Posse e RAII",
+ "pai": "p-mem",
+ "ordem": 3,
+ "lugar": "É o tipo de gerenciamento em que cada recurso tem um dono e é liberado quando o dono sai de cena.",
+ "patente": 3,
+ "motivo": "É a ideia por trás de Rust e do C++ moderno, e do hábito de fechar arquivo e conexão no mesmo bloco.",
+ "frase": "Posse é a regra de que cada recurso tem um único dono, que o libera ao sair do escopo, mesmo que algo dê errado no meio.",
+ "explicacao": [
+  "Em C, cada malloc pede um free. Se o caminho de erro esquece o free, o recurso vaza. Se o free roda duas vezes, ou o dado é usado depois de liberado, a memória é corrompida.",
+  "Com posse, o recurso fica preso a uma variável. Ao sair do escopo, ele é liberado sozinho, pelo destrutor em C++ ou pela regra do Rust, inclusive no caminho de erro.",
+  "Rust confere isso na compilação: um valor tem um dono, e passá-lo para outra variável move a posse. Em outras linguagens a ideia aparece como using em C#, with em Python ou try-with-resources em Java."
+ ],
+ "exemplo": "Uma função abre um arquivo, lê uma linha e falha antes de fechar. Com try-finally, o arquivo fecha de qualquer jeito, e o sistema não fica com o descritor preso.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a posse só importa em C: sem fechar arquivo e conexão, o problema aparece em qualquer linguagem.",
+  "Esquecer o caminho de erro, que é onde o recurso mais vaza."
+ ],
+ "desafio": {
+  "pergunta": "Uma função abre uma conexão, faz duas consultas e, se a segunda falhar, lança erro sem fechar a conexão. Como evitar isso?",
+  "resposta": "Abrir a conexão dentro de um bloco com liberação garantida, como using ou try-finally, para o fechamento rodar mesmo com o erro."
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "p-gc",
+ "nome": "Coleta de lixo",
+ "pai": "p-mem",
+ "ordem": 1,
+ "lugar": "É o tipo de gerenciamento em que o ambiente acha sozinho os objetos que ninguém alcança e os apaga.",
+ "patente": 5,
+ "motivo": "As pausas dela aparecem na latência, e escolher o coletor troca pausa curta por mais processamento.",
+ "frase": "Coleta de lixo é o ambiente achar sozinho os objetos que nada mais alcança e liberá-los.",
+ "explicacao": [
+  "O coletor por rastreamento parte das raízes, como variáveis em uso, globais e a pilha de chamadas. Segue cada referência e marca o que alcança. O que sobra sem marca é liberado.",
+  "A maioria dos objetos morre cedo. Por isso o coletor geracional varre os recém-criados com frequência e deixa os antigos para raramente.",
+  "Cada coleta pode pausar o programa, e a pausa aparece na latência. Coletores concorrentes trabalham junto com o programa, com pausas menores e mais processamento no total. O marcador tricolor separa os objetos em brancos, cinzas e pretos para fazer isso sem parar tudo."
+ ],
+ "exemplo": "Um servidor de chat cria um objeto por conexão. Quando o cliente sai, a conexão deixa de ser alcançável e a coleta a libera. Já a conexão guardada numa lista global esquecida nunca sai, porque continua alcançável.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o coletor libera tudo que o programa parou de usar: o que a lista global segura continua vivo.",
+  "Tratar a coleta como custo zero, sem olhar a pausa que ela causa na latência."
+ ],
+ "desafio": {
+  "pergunta": "O chat ganha pausas a cada coleta e a latência sobe. O time troca para um coletor concorrente. O que muda, e o que pode piorar?",
+  "resposta": "A pausa diminui, porque o coletor trabalha junto com o programa. Mas gasta mais processamento no total, então vale medir o uso de CPU depois da troca."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "sql-visao",
+ "nome": "Visão e visão materializada",
+ "pai": "sql",
+ "ordem": 7,
+ "lugar": "É um mecanismo do SQL: dar nome a uma consulta e, na forma materializada, guardar o resultado dela.",
+ "patente": 5,
+ "motivo": "Confundir as duas leva a painel com número velho ou a uma consulta pesada escondida atrás de um nome simples.",
+ "frase": "Visão é uma consulta com nome guardado no banco, que roda de novo a cada uso. A visão materializada guarda o resultado e precisa ser atualizada.",
+ "explicacao": [
+  "Uma visão comum guarda só a consulta. Quando alguém pede a visão, o banco roda a consulta de novo, com os dados do momento. O resultado é sempre atual, mas pode ser lento se a consulta for pesada.",
+  "A visão materializada faz o contrário: guarda o resultado já calculado numa tabela. A leitura fica rápida, mas o resultado envelhece até alguém atualizá-lo.",
+  "No PostgreSQL a atualização é pedida com REFRESH MATERIALIZED VIEW. Alguns bancos também atualizam sozinhos, por agenda ou quando a origem muda."
+ ],
+ "exemplo": "Um painel de vendas lê a visão materializada de vendas por região. Às 9h a visão foi atualizada e marca 500 pedidos. Às 10h entram mais 40. O painel mostra 500 até o REFRESH rodar. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [],
+ "erros": [
+  "Achar que a visão comum deixa a consulta mais rápida: ela só dá um nome, e a consulta roda de novo.",
+  "Esquecer de atualizar a materializada e mostrar número velho sem aviso."
+ ],
+ "desafio": {
+  "pergunta": "Um relatório lê a visão materializada e precisa mostrar os pedidos de agora. A visão serve, ou a comum resolve?",
+  "resposta": "A materializada só serve se for atualizada antes. Se o dado de agora é obrigatório e a consulta é leve, a visão comum resolve, porque roda de novo a cada uso."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "p-encaps",
+ "nome": "Encapsulamento",
+ "pai": "p-oo",
+ "ordem": 1,
+ "lugar": "É a parte da orientação a objetos que esconde o dado e só deixa mudá-lo por operações com regra.",
+ "patente": 6,
+ "motivo": "Um campo aberto deixa qualquer tela gravar saldo negativo, e código gerado costuma abrir tudo com get e set.",
+ "frase": "Encapsulamento é esconder o dado de uma classe e deixar que ele mude só por operações com regra.",
+ "explicacao": [
+  "Se o campo do saldo é público, qualquer código pode gravar nele e pular a regra. Por isso o campo fica privado, e a mudança passa por uma operação, como resgatar ou creditar, que confere o valor antes.",
+  "Em TypeScript a palavra private só vale na compilação: o compilador reclama, mas o JavaScript gerado deixa o campo acessível. O # vale em execução, porque o JavaScript impede o acesso de fora mesmo depois de gerado."
+ ],
+ "exemplo": "Uma carteira de pontos não pode ficar negativa. Resgatar 500 com 300 é recusado pela operação. Um campo público deixaria qualquer tela gravar menos 200 sem aviso.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o private do TypeScript protege em execução: ele some na geração do JavaScript.",
+  "Criar get e set para todo campo, o que devolve o campo aberto com outro nome."
+ ],
+ "desafio": {
+  "pergunta": "O campo saldo é private no TypeScript, e um ajuste faz carteira.saldo = -200 usando um cast para any. O compilador deixa passar? E a regra?",
+  "resposta": "Deixa, porque o cast desliga a conferência. Em execução o campo aceita -200. A regra é pulada. Para barrar também em execução, o campo vira #saldo, que o cast não alcança."
+ }
+}

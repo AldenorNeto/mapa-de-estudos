@@ -1,0 +1,29 @@
+{
+ "id": "g-proxyp",
+ "nome": "Padrões Proxy e Decorator",
+ "pai": "g-padr",
+ "ordem": 12,
+ "lugar": "São padrões de estrutura que embrulham um objeto sem mudar a interface dele.",
+ "patente": 4,
+ "motivo": "É assim que cache, log e permissão entram sem tocar na regra, e a ordem dos embrulhos muda o resultado.",
+ "frase": "Proxy e Decorator são padrões que embrulham um objeto com a mesma interface: o Proxy controla o acesso, e o Decorator soma comportamento.",
+ "explicacao": [
+  "O Proxy fica no lugar do objeto real e decide se, quando e como o acesso acontece: pode checar permissão, guardar em cache ou criar o objeto só na primeira vez. Quem chama não percebe a troca.",
+  "O Decorator também embrulha, mas o foco é somar: um log, uma medição, um formato extra. Facade é outra coisa: não tem a mesma interface, e simplifica várias partes de um subsistema numa porta só.",
+  "Não é o proxy de rede, que encaminha pedidos entre máquinas, nem o decorator do TypeScript, que anota classes e métodos."
+ ],
+ "exemplo": "Um cadastro de clientes é embrulhado por um proxy que confere a permissão de quem chama. Um leitor sem permissão recebe recusa, e o cadastro real nem é tocado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Chamar qualquer embrulho de proxy: o nome vale para controlar o acesso, e o decorator só soma comportamento.",
+  "Achar que Facade é um proxy: ele muda a interface, e o proxy mantém a mesma."
+ ],
+ "desafio": {
+  "pergunta": "O cadastro de clientes passa a medir o tempo de cada chamada, além de bloquear quem não tem permissão. Qual padrão é cada parte?",
+  "resposta": "Medir o tempo soma comportamento, então é Decorator. Bloquear quem não tem permissão controla o acesso, então é Proxy."
+ }
+}

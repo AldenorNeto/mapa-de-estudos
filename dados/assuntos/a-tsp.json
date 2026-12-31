@@ -1,0 +1,29 @@
+{
+ "id": "a-tsp",
+ "nome": "Caixeiro viajante",
+ "pai": "m-cam",
+ "ordem": 5,
+ "lugar": "É um problema clássico em grafos: visitar todos os pontos uma vez e voltar pelo menor custo.",
+ "patente": 3,
+ "motivo": "Ensina a aceitar uma rota boa em vez da perfeita quando os pontos passam de poucas dezenas.",
+ "frase": "Caixeiro viajante é o problema de achar o menor percurso que passa por todas as cidades e volta à inicial, uma vez em cada.",
+ "explicacao": [
+  "Com n cidades e ponto inicial fixo, há (n-1)! ordens possíveis. Testar todas é força bruta, e esse número cresce mais rápido que qualquer potência de n.",
+  "Held-Karp é um método de programação dinâmica que gasta tempo da ordem de n² vezes 2 elevado a n. Ainda cresce muito, mas bem mais devagar que o fatorial.",
+  "A heurística do vizinho mais próximo sempre vai à cidade mais perto ainda não visitada. É rápida, mas não garante o melhor percurso."
+ ],
+ "exemplo": "Quatro pontos, A, B, C e D, com distâncias inventadas para o exemplo. A rota A-B-C-D-A soma 10 + 4 + 6 + 3 = 23. A rota A-C-B-D-A soma 5 + 4 + 7 + 3 = 19. São seis ordens, e dá para testar todas. A de 19 é a menor.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar o vizinho mais próximo e achar que ele trouxe o melhor percurso.",
+  "Confundir o número de estados do Held-Karp com o tempo, que é n² vezes 2 elevado a n."
+ ],
+ "desafio": {
+  "pergunta": "Agora são 15 pontos, e não 4. O Held-Karp ainda responde em segundos? E com 50 pontos?",
+  "resposta": "Com 15, sim: 15² vezes 2 elevado a 15 dá uns 7 milhões, contra 14! de uns 87 bilhões na força bruta. Com 50, não: a conta passa de 10 elevado a 18."
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "id": "p-closure",
+ "nome": "Closure",
+ "pai": "prog",
+ "ordem": 9,
+ "lugar": "É um mecanismo das linguagens: a função continua enxergando as variáveis de onde nasceu.",
+ "patente": 5,
+ "motivo": "Explica o valor antigo preso num efeito do React e a memória que um callback não deixa liberar.",
+ "frase": "Closure é uma função que continua enxergando as variáveis do lugar onde foi criada, mesmo depois que esse lugar terminou.",
+ "explicacao": [
+  "Em JavaScript, a função interna guarda uma referência às variáveis da externa, e não uma cópia. Por isso ela vê o valor atual e pode alterá-lo.",
+  "Um contador mostra o efeito: a variável sobrevive entre as chamadas porque a função guarda o acesso a ela. Em um laço com var, todas as funções criadas dividem a mesma variável, e todas veem o valor final. Com let, cada volta do laço tem a sua."
+ ],
+ "exemplo": "Um laço cria três funções que devolvem o número do laço. Com var, as três devolvem 3. Com let, devolvem 0, 1 e 2.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a closure guarda uma foto do valor na hora da criação: ela vê as mudanças feitas depois.",
+  "Criar funções dentro de um laço com var e esperar um valor diferente em cada uma."
+ ],
+ "desafio": {
+  "pergunta": "Uma função é criada com uma variável de fora, e depois a variável muda de 1 para 99. O que a função devolve, e como congelar o valor de antes?",
+  "resposta": "Devolve 99, porque guarda a referência. Para congelar, copie o valor para uma constante antes de criar a função, e ela verá só a cópia."
+ }
+}

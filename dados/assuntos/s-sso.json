@@ -1,0 +1,29 @@
+{
+ "id": "s-sso",
+ "nome": "Login único (SSO)",
+ "pai": "s-autn",
+ "ordem": 6,
+ "lugar": "É um mecanismo de autenticação: entrar uma vez e ser aceito por vários sistemas, por SAML ou OpenID Connect.",
+ "patente": 5,
+ "motivo": "Cliente empresarial costuma pedir, e escolher entre SAML e OpenID Connect muda o trabalho da integração.",
+ "frase": "Login único, ou SSO, é entrar uma vez num provedor de identidade e ser aceito por vários sistemas que confiam nele.",
+ "explicacao": [
+  "O provedor é a peça que confirma quem é a pessoa. O sistema não pede senha: redireciona o usuário ao provedor, que devolve uma prova assinada, e o sistema aceita sem guardar a senha.",
+  "SAML usa XML, comum em sistemas de empresa mais antigos. OpenID Connect fica sobre OAuth2 e usa tokens JWT, em JSON, mais comum em apps novos. A escolha muda o trabalho da integração.",
+  "Dois pontos pedem atenção. Sair de tudo é difícil, porque cada sistema mantém a sua sessão. E se o provedor cai, nenhum sistema deixa ninguém entrar."
+ ],
+ "exemplo": "Um funcionário entra no sistema de compras, que o manda ao provedor da empresa. Ele digita a senha e o código do celular, e volta uma prova assinada. Depois abre o sistema de férias: o provedor já o reconhece e não pede senha. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que SSO é um produto: é o resultado de vários sistemas confiando no mesmo provedor.",
+  "Esquecer que a queda do provedor derruba o acesso a todos os sistemas de uma vez."
+ ],
+ "desafio": {
+  "pergunta": "Os apps da empresa usam OpenID Connect, e um fornecedor só fala SAML. Dá para exigir um padrão único?",
+  "resposta": "Só se o fornecedor passar a suportar. Muitos provedores de identidade falam os dois, então ele entra por SAML e os outros seguem em OpenID Connect."
+ }
+}

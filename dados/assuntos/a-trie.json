@@ -1,0 +1,29 @@
+{
+ "id": "a-trie",
+ "nome": "Trie",
+ "pai": "a-estr",
+ "ordem": 5,
+ "lugar": "É uma estrutura de dados em árvore em que cada caminho a partir da raiz soletra um prefixo.",
+ "patente": 3,
+ "motivo": "Está por trás do autocompletar e das rotas, e uma biblioteca costuma trazê-la pronta.",
+ "frase": "Trie é uma árvore em que cada caminho a partir da raiz soletra o começo de uma palavra, e palavras com o mesmo prefixo dividem os mesmos nós.",
+ "explicacao": [
+  "Cada nó guarda uma letra. O caminho c, a, s soletra o começo de casa, e o nó final marca onde termina uma palavra. Casamento e casa dividem o caminho inicial.",
+  "Para verificar uma palavra, o custo depende do tamanho dela, e não da quantidade de palavras guardadas. Com um milhão de palavras guardadas, a busca dá os mesmos passos que com dez.",
+  "O preço é memória. Cada letra pode virar um nó com ponteiros, então a trie fica grande quando as palavras têm pouco prefixo em comum."
+ ],
+ "exemplo": "Um campo de busca mostra sugestões enquanto a pessoa digita. Ao digitar ca, a trie desce até o caminho c, a e lista as palavras de lá, como casa e carro. Não olha o resto do dicionário.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar trie para guardar números ou textos sem prefixo comum, e gastar memória à toa.",
+  "Achar que a trie é mais rápida que a tabela hash em toda busca."
+ ],
+ "desafio": {
+  "pergunta": "Preciso só saber se um e-mail existe numa lista de dez mil. Trie ou tabela hash?",
+  "resposta": "Tabela hash. A busca exata é rápida nela e gasta menos memória. A trie compensa quando preciso de prefixo, como nas sugestões."
+ }
+}

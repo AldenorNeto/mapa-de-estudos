@@ -1,0 +1,29 @@
+{
+ "id": "w-worker",
+ "nome": "Web workers e service worker",
+ "pai": "w-js",
+ "ordem": 4,
+ "lugar": "São as threads que o JavaScript do navegador oferece fora da principal, uma para cálculo e outra para a rede.",
+ "patente": 4,
+ "motivo": "Service worker com cache mal feito prende usuários numa versão velha, e publicar de novo não resolve sozinho.",
+ "frase": "Web Worker roda um script em outra thread do navegador, para cálculo pesado sem travar a tela. Service worker fica entre a página e a rede.",
+ "explicacao": [
+  "Um web worker não mexe no DOM. Ele recebe dados por postMessage, calcula e devolve o resultado por outra mensagem. A tela continua respondendo enquanto o cálculo roda.",
+  "Um service worker é outra coisa: fica entre a página e a rede e pode servir arquivos do cache, mesmo sem internet. Por isso um cache mal feito prende o usuário numa versão antiga, e publicar de novo não resolve sozinho.",
+  "A saída é versionar o cache e trocar o service worker quando o app muda, para o navegador usar a versão nova."
+ ],
+ "exemplo": "Um app ordena 20 mil linhas de uma planilha num worker, e a tela continua rolando. Depois de publicar uma versão nova, um service worker que olha primeiro o cache continua servindo o app velho até o cache ser trocado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tentar acessar o DOM dentro de um web worker: ele não tem acesso, e a resposta precisa voltar à página.",
+  "Deixar o cache sem versão: o usuário continua vendo o app antigo mesmo após publicar."
+ ],
+ "desafio": {
+  "pergunta": "Depois de publicar, alguns usuários continuam vendo a tela antiga. O que conferir primeiro?",
+  "resposta": "Se o arquivo do service worker mudou, com nome de cache novo, e se a versão nova já assumiu. Ela espera as abas antigas fecharem, a menos que o código force."
+ }
+}

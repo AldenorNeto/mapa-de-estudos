@@ -1,0 +1,29 @@
+{
+ "id": "w-navauto",
+ "nome": "Automação de navegador",
+ "pai": "web",
+ "ordem": 6,
+ "lugar": "É o controle de um navegador por código, para testar telas ou repetir tarefas da web.",
+ "patente": 4,
+ "motivo": "Serve ao teste de ponta a ponta e ao agente que usa a tela, e quebra quando o seletor depende do visual.",
+ "frase": "Automação de navegador é controlar uma página por código, com Puppeteer ou Playwright, para testar telas ou repetir tarefas da web.",
+ "explicacao": [
+  "O código espera pelo elemento aparecer, e não por um tempo fixo. Tempo fixo quebra em máquina lenta e desperdiça espera em máquina rápida. Esperar pelo elemento deixa o teste estável.",
+  "Seletor estável depende de atributo de teste ou de papel do elemento, e não de posição ou de classe de estilo. Trocar um botão de lugar não deve quebrar o script.",
+  "Antes de automatizar a tela, veja se uma API resolve, ou se basta ler o HTML. Abrir um navegador é mais pesado e mais frágil."
+ ],
+ "exemplo": "Um teste de compra abre o carrinho, espera o botão de pagar aparecer e clica. Se o seletor for a terceira div da página, quebra no dia em que o layout mudar.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar pausa fixa de três segundos achando que é espera: o teste passa numa máquina e falha na outra.",
+  "Escolher seletor pela classe de estilo, que muda com o visual."
+ ],
+ "desafio": {
+  "pergunta": "O botão demora mais que o normal para aparecer e o teste falha. Qual é a correção?",
+  "resposta": "Esperar pelo elemento com um limite de tempo, e não aumentar a pausa fixa. Se ele nunca aparece, o teste falha com a mensagem certa."
+ }
+}

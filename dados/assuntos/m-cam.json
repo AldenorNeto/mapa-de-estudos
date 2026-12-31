@@ -89,7 +89,9 @@
   "m-perc": "é a base: define em que ordem os nós são visitados, o que basta para saber o que é alcançável",
   "m-cmin": "entra quando importa o preço da rota, como a lama do mensageiro",
   "a-campo": "calcula as direções uma vez para muitos viajantes que vão ao mesmo destino",
-  "a-rrt": "serve quando não há casas prontas, e o grafo é criado sorteando pontos no espaço livre"
+  "a-rrt": "serve quando não há casas prontas, e o grafo é criado sorteando pontos no espaço livre",
+  "a-tsp": "pede a menor volta por todas as cidades, em que testar todas as rotas fica inviável depressa",
+  "m-fluxo": "trata de quanto pode passar pela rede, e não de qual caminho é o menor"
  },
  "erros": [
   "Achar que a rota com menos passos é sempre a mais barata. Só vale quando todos os passos custam igual.",

@@ -1,0 +1,29 @@
+{
+ "id": "a-bst",
+ "nome": "Árvore binária de busca",
+ "pai": "a-arv",
+ "ordem": 1,
+ "lugar": "É a forma simples, da qual as balanceadas partem: menores à esquerda e maiores à direita.",
+ "patente": 3,
+ "motivo": "Ver a árvore virar uma fila com dados já ordenados explica por que o balanceamento existe.",
+ "frase": "Árvore binária de busca guarda números com o menor à esquerda e o maior à direita de cada nó, e busca descendo a árvore.",
+ "explicacao": [
+  "Para inserir, desce comparando com cada nó: menor vai para a esquerda, maior para a direita, e o valor novo vira folha.",
+  "A ordem de chegada muda a forma. Inserir 2, 1 e 3 dá dois níveis. Inserir 1, 2 e 3 dá uma linha reta de três níveis, a pior forma possível.",
+  "Com a forma torta, buscar custa quase o mesmo que varrer a lista. Por isso a árvore simples só serve bem quando os dados chegam em ordem aleatória."
+ ],
+ "exemplo": "Sequência 5, 3, 8, 1, 4. O 5 é a raiz. O 3 vai à esquerda e o 8 à direita. O 1 desce à esquerda do 3, e o 4 à direita dele. Para achar o 4, a busca passa por 5, 3 e 4.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Inserir em ordem crescente e achar que a árvore continua equilibrada.",
+  "Confundir buscar com percorrer: visitar todos os nós não é buscar."
+ ],
+ "desafio": {
+  "pergunta": "Insiro 1, 2, 3, 4 e 5 numa árvore simples. Quantos níveis ela tem?",
+  "resposta": "Cinco, em linha reta. Cada número vai para a direita do anterior, então buscar o 5 passa por todos os outros."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "id": "n-fisica",
+ "nome": "Simulador de física",
+ "pai": "n-amb",
+ "ordem": 4,
+ "lugar": "É a parte do ambiente que calcula movimento, contato e atrito depois de cada ação do agente.",
+ "patente": 2,
+ "motivo": "Agente treinado em simulação explora falhas do cálculo de contato, e só quem treina robôs lida com isso.",
+ "frase": "Simulação física é o motor que, a cada passo de tempo, calcula como o mundo se move sob forças, contato, atrito e juntas, e devolve o novo estado ao agente.",
+ "explicacao": [
+  "O mundo é descrito por posições e velocidades que mudam em tempo contínuo. O motor divide o tempo em passos pequenos e resolve o movimento em cada um.",
+  "Contato, atrito e juntas entram como restrições. Quando duas peças se encostam, o motor impede que atravessem uma à outra, e o atrito freia o deslizar. Uma junta limita o movimento a um eixo.",
+  "O agente não manda pegar a caixa. Ele aplica torques e forças, e o motor transforma isso em resultado."
+ ],
+ "exemplo": "Um braço empurra um bloco sobre uma mesa. A cada passo de 2 milésimos de segundo, o motor calcula a força e o atrito que freia o bloco. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o motor é o agente. Ele só calcula o efeito das ações.",
+  "Achar que o passo de tempo é detalhe. Passo grande demais deixa o objeto atravessar uma peça fina.",
+  "Achar que o agente só aprende a tarefa. Ele também explora falhas do contato."
+ ],
+ "desafio": {
+  "pergunta": "Um bloco leve, empurrado com força alta, às vezes atravessa a parede fina. O que pode ter errado?",
+  "resposta": "O passo de tempo pode estar grande demais para o contato. Diminua o passo e confira se a colisão passa a ser detectada, mesmo com mais cálculo."
+ }
+}

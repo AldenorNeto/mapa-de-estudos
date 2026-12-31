@@ -9,8 +9,7 @@
  "frase": "Hash consistente é um jeito de distribuir chaves entre servidores de modo que, ao mudar um servidor, só uma parte das chaves troca de lugar.",
  "explicacao": [
   "Na regra do resto, o servidor é o hash da chave módulo a quantidade de servidores. De 4 para 5, a maioria das chaves muda de lugar.",
-  "No hash consistente, servidores e chaves são colocados num anel de valores. Cada chave é atendida pelo primeiro servidor encontrado andando no sentido do anel. Ao entrar ou sair um servidor, só as chaves entre ele e o vizinho mudam de dono.",
-  "Ele só decide quem guarda o quê. Não copia dados nem evita partição quente, uma chave com tráfego demais."
+  "No hash consistente, servidores e chaves ficam num anel. Cada chave é atendida pelo primeiro servidor encontrado andando no sentido do anel. Cada servidor ocupa vários pontos do anel, os nós virtuais, para equilibrar a carga. Ao entrar ou sair um servidor, só as chaves entre ele e o vizinho mudam de dono. Não copia dados nem alivia chave quente."
  ],
  "exemplo": "Um cache de sessões roda em 4 servidores. Passando para 5, o resto da divisão move cerca de 4 em cada 5 chaves. O anel move cerca de 1 em cada 5, porque só o trecho do novo servidor muda de dono.",
  "padrao": true,

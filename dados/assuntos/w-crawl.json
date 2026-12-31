@@ -1,0 +1,29 @@
+{
+ "id": "w-crawl",
+ "nome": "Web crawler",
+ "pai": "web",
+ "ordem": 5,
+ "lugar": "É um programa que usa a web como leitor: descobre endereços, baixa páginas e segue os links.",
+ "patente": 4,
+ "motivo": "Sem limite por site ele derruba o servidor alheio, e coletar dado pessoal ou protegido tem consequência legal.",
+ "frase": "Crawler é um programa que usa a web como leitor: descobre endereços, baixa páginas e segue os links que encontra.",
+ "explicacao": [
+  "A fila de endereços, chamada frontier, guarda o que falta visitar, com prioridade. Um conjunto de já vistos impede visitar a mesma página em loop.",
+  "Antes de baixar, o crawler lê o robots.txt do site, que lista os caminhos que o dono pede para não visitar. Esse arquivo é um pedido, não uma trava técnica, e ler não dá autorização legal para coletar.",
+  "Um limite por site, com intervalo entre pedidos, evita sobrecarregar o servidor. Para revisitar, manda o ETag guardado, uma marca da versão. Se nada mudou, o servidor responde 304, sem o conteúdo. Crawling acha páginas; scraping extrai um dado delas."
+ ],
+ "exemplo": "Um crawler começa com dez endereços de uma loja e espera dois segundos entre pedidos. Dias depois, manda o ETag guardado e baixa só as páginas que mudaram. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Tratar o robots.txt como proteção técnica: ele pede, mas não impede o acesso.",
+  "Achar que tudo que está público pode ser coletado: dado pessoal tem regras legais."
+ ],
+ "desafio": {
+  "pergunta": "Um site responde com erro 429, de muitos pedidos, e o crawler insiste no mesmo ritmo. O que muda no desenho?",
+  "resposta": "Diminuir o ritmo para esse site, esperar o tempo que o cabeçalho Retry-After pedir, se vier, e parar de pedir se o erro continuar. Insistir mais rápido é o contrário do que o servidor pede."
+ }
+}

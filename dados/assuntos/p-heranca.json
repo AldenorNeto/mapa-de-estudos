@@ -1,0 +1,29 @@
+{
+ "id": "p-heranca",
+ "nome": "Herança ou composição",
+ "pai": "p-oo",
+ "ordem": 2,
+ "lugar": "São os dois mecanismos da orientação a objetos para reaproveitar: ser um tipo do outro ou ter o outro como peça.",
+ "patente": 5,
+ "motivo": "Herança usada só para reaproveitar prende as classes, e uma mudança no pai quebra filhos que ninguém olhou.",
+ "frase": "Herança é fazer uma classe ser um tipo de outra, e composição é ter outra classe como peça dela.",
+ "explicacao": [
+  "Na herança, a classe filha é um tipo do pai e herda o que ele tem. Na composição, a classe guarda um objeto de outra e delega o trabalho. Ao ler o código, pergunte se é um tipo ou se tem uma peça.",
+  "A herança prende as classes. Uma mudança no pai pode quebrar um filho que ninguém olhou, o que se chama classe base frágil. Reaproveitar código só por herança costuma sair caro.",
+  "Em TypeScript, extends herda uma classe, e implements só promete cumprir uma interface. Uma classe estende apenas uma, mas pode implementar várias."
+ ],
+ "exemplo": "Um carro tem um motor: ele guarda um objeto Motor e pede que ele ligue. Trocar por um motor elétrico não muda o que é o carro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Usar extends só para pegar código, quando o certo seria ter uma peça dentro da classe.",
+  "Achar que implements herda código: ele só obriga a classe a ter os métodos."
+ ],
+ "desafio": {
+  "pergunta": "Pato herda de Ave, que tem voar(). Depois Pinguim também herda de Ave, e não voa. O que muda na hierarquia?",
+  "resposta": "Tirar voar() da Ave e levar para uma classe que só os voadores herdam, ou trocar por uma interface. Herdar um método e depois quebrá-lo é sinal de hierarquia errada."
+ }
+}

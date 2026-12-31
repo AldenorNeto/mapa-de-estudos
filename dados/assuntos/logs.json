@@ -54,7 +54,8 @@
   }
  ],
  "partes": {
-  "s-audit": "o tipo de registro que prova quem fez o quê, guardado à parte dos logs usados para depurar"
+  "s-audit": "o tipo de registro que prova quem fez o quê, guardado à parte dos logs usados para depurar",
+  "o-coleta": "leva as linhas de cada máquina a um lugar em que dá para pesquisar e guardar"
  },
  "erros": [
   "Gravar senha, token ou cabeçalho inteiro porque pode ajudar a depurar.",

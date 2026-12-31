@@ -3,9 +3,9 @@
  "nome": "Otimização",
  "pai": "mat",
  "ordem": 7,
- "lugar": "Fica dentro de Matemática porque depende de cálculo, ou seja, de derivadas e gradientes, para encontrar pontos ótimos.",
+ "lugar": "Fica dentro de Matemática porque é o estudo de como achar o maior ou o menor valor de uma função, com ferramentas como a derivada.",
  "patente": 4,
- "motivo": "É a ideia por trás do treino de modelos, mais para compreender do que para calcular.",
+ "motivo": "É a ideia por trás do treino de modelos: procurar os valores que deixam o erro o menor possível.",
  "frase": "Otimização é procurar o valor que torna uma função a menor ou a maior possível, como o menor erro ou o maior lucro.",
  "explicacao": [
   "Otimizar pede três coisas: o que se pode mudar, aqui o preço; a função que mede o resultado, o lucro; e as restrições, como o teto. Minimizar um erro é o mesmo problema de cabeça para baixo.",
@@ -66,7 +66,8 @@
  ],
  "partes": {
   "m-grad": "o caminho quando não dá para resolver direto: andar aos poucos contra a derivada até o erro parar de cair",
-  "m-multiobj": "entra quando lucro e número de clientes puxam para lados diferentes e é preciso escolher o que ceder"
+  "m-multiobj": "entra quando lucro e número de clientes puxam para lados diferentes e é preciso escolher o que ceder",
+  "m-lagr": "acha o ótimo sob um limite, e o multiplicador mede quanto esse limite custa"
  },
  "erros": [
   "Otimizar a função errada: o preço de maior lucro não é o que atrai mais clientes.",

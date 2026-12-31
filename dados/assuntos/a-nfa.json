@@ -1,0 +1,29 @@
+{
+ "id": "a-nfa",
+ "nome": "Autômato não determinístico",
+ "pai": "a-autom",
+ "ordem": 1,
+ "lugar": "É o tipo de autômato que pode seguir vários caminhos com o mesmo símbolo.",
+ "patente": 1,
+ "motivo": "Vale pela surpresa de que adivinhar o caminho não aumenta o que um autômato finito reconhece.",
+ "frase": "Autômato finito não determinístico (AFN) permite mais de uma transição para o mesmo símbolo, e a máquina segue todos os caminhos ao mesmo tempo.",
+ "explicacao": [
+  "Na simulação, a máquina guarda o conjunto de estados atuais. A cada símbolo, calcula o conjunto de destinos de todos eles. Aceita se algum final estiver no conjunto ao fim.",
+  "Esse modelo é mais fácil de escrever, porque uma regra como terminar em 01 se traduz direto. Ele não reconhece mais linguagens que o determinístico, só descreve de forma mais simples.",
+  "Converter para determinístico pode crescer exponencialmente: n estados viram até 2 elevado a n conjuntos. Na prática, simular com conjuntos basta."
+ ],
+ "exemplo": "Um padrão que termina em 01, lido em binário. No estado inicial, um 0 leva a dois lugares: ao próprio inicial e a um estado que espera o 1. A máquina segue os dois caminhos juntos.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o não determinístico reconhece mais linguagens que o determinístico.",
+  "Seguir um só caminho e perder a chance de aceitar pelo outro."
+ ],
+ "desafio": {
+  "pergunta": "Na máquina do final 01, o que a simulação guarda depois de ler um 0? E depois de ler 1 em seguida?",
+  "resposta": "Depois do 0, o inicial e o que espera o 1. Depois do 1, o inicial e o final, então a entrada 01 é aceita."
+ }
+}

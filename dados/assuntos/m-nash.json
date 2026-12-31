@@ -1,0 +1,70 @@
+{
+ "id": "m-nash",
+ "nome": "Equilíbrio de Nash",
+ "pai": "m-jogo",
+ "ordem": 4,
+ "lugar": "É a parte da teoria dos jogos que diz quando ninguém ganha mudando de escolha sozinho.",
+ "patente": 3,
+ "motivo": "Explica por que pessoas sensatas ficam presas num resultado ruim para todas, como numa guerra de preços.",
+ "frase": "Equilíbrio de Nash é um resultado em que nenhum jogador ganha mudando sozinho a sua escolha, dado o que os outros escolhem.",
+ "explicacao": [
+  "No dilema do prisioneiro, cada um prefere confessar, não importa o que o outro faça. Por isso os dois confessam e pegam cinco anos, quando calar os dois daria um ano cada.",
+  "Esse resultado é um equilíbrio de Nash, mas não é o melhor para todos. Ninguém sai ganhando sozinho ao mudar, e mesmo assim o grupo perde.",
+  "Um jogo pode ter mais de um equilíbrio, e a teoria não diz qual deles vai acontecer."
+ ],
+ "exemplo": "Ana e Bia são interrogadas em salas separadas. Se só uma confessa, ela sai livre e a outra pega nove anos. Se as duas calam, pegam um ano cada. Se as duas confessam, cinco anos cada. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "matriz",
+   "titulo": "Confessar ou calar",
+   "linhas": [
+    "Ana confessa",
+    "Ana cala"
+   ],
+   "colunas": [
+    "Bia confessa",
+    "Bia cala"
+   ],
+   "celulas": [
+    [
+     [
+      "erro",
+      "Ambas confessam",
+      "5 anos cada; é o equilíbrio"
+     ],
+     [
+      "erro",
+      "Bia cala e pega 9 anos",
+      "Ana sai livre"
+     ]
+    ],
+    [
+     [
+      "erro",
+      "Ana cala e pega 9 anos",
+      "Bia sai livre"
+     ],
+     [
+      "certo",
+      "Ambas calam",
+      "1 ano cada"
+     ]
+    ]
+   ],
+   "nota": "Números inventados para o exemplo."
+  }
+ ],
+ "erros": [
+  "Achar que equilíbrio é o melhor resultado. Aqui ele é pior para as duas do que calar.",
+  "Achar que o equilíbrio é um acordo. Ninguém se compromete; cada um só não quer mudar sozinho."
+ ],
+ "desafio": {
+  "pergunta": "Ana tem certeza de que Bia vai calar. Ainda assim ela deve confessar?",
+  "resposta": "Sim. Se Bia cala, confessar dá liberdade em vez de um ano. Confessar continua sendo a melhor escolha para Ana, e o resultado do grupo não muda."
+ }
+}

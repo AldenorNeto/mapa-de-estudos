@@ -61,7 +61,8 @@
  "partes": {
   "l-rota": "escolhe o caminho certo para cada pedido, antes de qualquer outro passo",
   "l-paral": "roda passos independentes ao mesmo tempo, ou repete uma tarefa e vota",
-  "l-avotim": "faz um ciclo de geração e crítica, que para quando a resposta passa ou bate o limite"
+  "l-avotim": "faz um ciclo de geração e crítica, que para quando a resposta passa ou bate o limite",
+  "l-grafo": "é o fluxo que pode voltar atrás e compartilha um estado, para quando o caminho depende do que a etapa anterior achou"
  },
  "erros": [
   "Escolher um padrão pela moda, e não pelo tipo de tarefa.",
@@ -70,7 +71,7 @@
  ],
  "comecar": "Desenhe o caminho em papel, com os passos fixos, e marque onde o modelo entra. Depois escreva um teste para cada ponto de decisão, com mensagens reais, antes de escolher um padrão.",
  "desafio": {
-  "pergunta": "O caso de troca depende de três passos: classificar, consultar a política e responder. Quais podem rodar em paralelo, e quais precisam esperar o anterior?",
+  "pergunta": "O caso de troca tem quatro passos: classificar, consultar a política, consultar o estoque e responder. Quais podem rodar em paralelo, e quais precisam esperar?",
   "resposta": "Classificar vem primeiro, porque define o caminho. A consulta da política e a checagem do estoque podem rodar ao mesmo tempo, pois não dependem uma da outra. A resposta só é escrita depois delas."
  },
  "padrao": true

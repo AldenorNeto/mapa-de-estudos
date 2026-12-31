@@ -100,7 +100,8 @@
  "partes": {
   "w-apache": "o servidor de módulos, que deixa escolher como atender e aceita ajuste por pasta",
   "w-nginx": "o servidor de eventos, muito usado na frente da aplicação para entregar arquivos e repassar pedidos",
-  "w-c10k": "a dificuldade de manter muitas conexões abertas, que explica a escolha do modelo"
+  "w-c10k": "a dificuldade de manter muitas conexões abertas, que explica a escolha do modelo",
+  "w-appserv": "é o programa que roda a aplicação, como o Tomcat com servlets Java"
  },
  "erros": [
   "Pôr regra de negócio na configuração do servidor web, onde é difícil testar.",

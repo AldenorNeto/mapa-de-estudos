@@ -1,0 +1,59 @@
+{
+ "id": "vi-itsm",
+ "nome": "Gestão de serviços de TI (ITIL)",
+ "pai": "vida",
+ "ordem": 10,
+ "lugar": "É o conjunto de práticas que organiza pedidos, incidentes, problemas e mudanças de um sistema em uso.",
+ "patente": 4,
+ "motivo": "Muita empresa trabalha com esse vocabulário, e incidente e problema não são a mesma fila.",
+ "frase": "ITSM é a prática de gerir serviços de TI para quem usa, e o ITIL é um conjunto de recomendações sobre como fazer isso.",
+ "explicacao": [
+  "Gestão de serviços é o jeito de atender pedido, resolver falha e mudar o sistema sem bagunça. A ferramenta de chamados só registra esse jeito.",
+  "Incidente é a falha que parou ou atrapalhou um serviço, e o objetivo é restaurar. Problema é a causa por trás de incidentes repetidos, e o objetivo é eliminá-la.",
+  "O ITIL v3 organiza o ciclo em cinco fases: estratégia, desenho, transição, operação e melhoria contínua. O ITIL 4 troca esse ciclo por um sistema de valor, com uma cadeia de valor e práticas.",
+  "Num time pequeno, basta registrar incidente e mudança e revisar a causa dos repetidos. Processo completo, com comitês, pesa mais do que ajuda."
+ ],
+ "exemplo": "Um time de quatro pessoas registra cada falha numa planilha. Quando o mesmo erro de login aparece três vezes na semana, abre um problema para achar a causa, em vez de reiniciar o serviço toda vez.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Incidente, problema e mudança",
+   "colunas": [
+    [
+     "Incidente",
+     [
+      "serviço parou ou falhou",
+      "objetivo: voltar logo"
+     ]
+    ],
+    [
+     "Problema",
+     [
+      "causa por trás de repetidos",
+      "objetivo: eliminar a causa"
+     ]
+    ],
+    [
+     "Mudança",
+     [
+      "alteração em produção",
+      "avalia o risco antes"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Tratar o ITIL como lei e copiar todos os processos de uma vez.",
+  "Usar a ferramenta de chamados sem definir o que é incidente e o que é pedido."
+ ],
+ "desafio": {
+  "pergunta": "O serviço caiu e voltou sozinho em dez minutos. Isso é incidente, problema ou mudança?",
+  "resposta": "Incidente: houve uma interrupção que foi restaurada. Se ela se repetir, vira problema, e a causa precisa ser investigada."
+ }
+}

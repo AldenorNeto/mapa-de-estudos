@@ -8,8 +8,9 @@
  "motivo": "Explica por que consultas analíticas são rápidas. Escolha pontual.",
  "frase": "Armazenamento colunar grava juntos os valores de cada coluna, para a consulta ler só as colunas de que precisa.",
  "explicacao": [
-  "Um banco comum grava a linha inteira junta, o que é bom para abrir ou alterar um cadastro. O formato colunar grava junto todos os valores de uma coluna, depois todos os da outra. Valores do mesmo tipo e parecidos também se comprimem melhor. Parquet e ORC são formatos assim.",
-  "A consequência é que somas e médias sobre muitas linhas e poucas colunas leem bem menos disco. Já inserir ou alterar uma linha mexe em vários lugares. Por isso o colunar é associado a análise, e não a transações."
+  "Um banco comum grava a linha inteira junta, bom para alterar um cadastro. O formato colunar grava junto os valores de uma coluna. Valores do mesmo tipo se comprimem melhor, e Parquet e ORC são formatos assim.",
+  "Somas e médias sobre poucas colunas leem bem menos disco. Já alterar uma linha mexe em vários lugares, por isso o colunar combina com análise, e não com transações.",
+  "Cada bloco de valores guarda o mínimo e o máximo da coluna, o zone map. Se a consulta pede vendas acima de 500 e o bloco tem máximo 300, o bloco inteiro é pulado sem ser lido."
  ],
  "exemplo": "Uma tabela tem 1 milhão de vendas e 10 colunas. Para a média de valor por região, o formato colunar lê 2 colunas, ou 2 milhões de valores, e não os 10 milhões.",
  "origem": {

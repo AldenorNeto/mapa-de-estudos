@@ -1,0 +1,29 @@
+{
+ "id": "g-builder",
+ "nome": "Padrão Builder",
+ "pai": "g-padr",
+ "ordem": 10,
+ "lugar": "É um padrão de criação que monta um objeto complexo por etapas com nome.",
+ "patente": 3,
+ "motivo": "Resolve o construtor com dez argumentos trocáveis, embora muitas linguagens já tenham parâmetros nomeados.",
+ "frase": "Builder é um padrão de criação que monta um objeto complexo por etapas com nome, e valida tudo no fim.",
+ "explicacao": [
+  "Um pedido tem muitos campos, e alguns são opcionais. Com um construtor de dez argumentos, a ordem vira armadilha: é fácil trocar o endereço pelo telefone, e o código ainda compila.",
+  "No Builder, cada etapa tem um nome e recebe um valor. O objeto só nasce no build(), que confere as regras de uma vez: pedido sem item, ou com frete negativo, é recusado ali.",
+  "Parâmetros nomeados, que muitas linguagens já têm, resolvem parte disso com menos código. O Builder compensa quando as etapas têm validação própria."
+ ],
+ "exemplo": "Um pedido se monta com cliente, três itens, endereço e frete. O build() recusa o pedido se o endereço ficou vazio, e aponta o campo que faltou.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Criar um builder para um objeto de dois campos, quando um construtor simples bastava.",
+  "Deixar o build aceitar objeto incompleto, o que empurra o erro para longe da montagem."
+ ],
+ "desafio": {
+  "pergunta": "O builder aceita o frete antes do endereço, e a regra do frete exige o endereço. Onde a regra deve ser conferida?",
+  "resposta": "No build(), com o pedido inteiro montado, e não na etapa do frete, que pode chegar antes do endereço. Assim a ordem das etapas não quebra a regra."
+ }
+}

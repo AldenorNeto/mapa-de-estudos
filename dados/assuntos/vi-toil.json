@@ -1,0 +1,30 @@
+{
+ "id": "vi-toil",
+ "nome": "Trabalho repetitivo de operação (toil)",
+ "pai": "vida",
+ "ordem": 11,
+ "lugar": "É a parte da vida do sistema feita à mão, que se repete e cresce junto com o uso.",
+ "patente": 6,
+ "motivo": "Se não for medido, toma o tempo de consertar a causa, e automatizar às cegas repete o erro mais rápido.",
+ "frase": "Toil é o trabalho manual e repetitivo que não deixa valor duradouro, cresce junto com o sistema e costuma dar para automatizar.",
+ "explicacao": [
+  "Nem toda tarefa chata é toil. Escrever relatório é chato, mas deixa algo que fica. Toil é o que se repete sem deixar nada para depois.",
+  "Ele é manual, repetitivo, automatizável e sem valor que fique. Cada novo cliente ou servidor soma mais uma dessas tarefas, sem que ninguém perceba.",
+  "Antes de automatizar, meça as horas de um mês. Uma tarefa de dez minutos feita dez vezes por semana costuma valer a pena. Uma feita duas vezes por ano, em geral não.",
+  "O livro de SRE do Google propõe como meta que o toil ocupe menos da metade do tempo de cada pessoa de SRE."
+ ],
+ "exemplo": "Uma equipe cria contas de acesso à mão. Cada conta leva vinte minutos, e são quarenta contas por mês. Números de exemplo: são cerca de treze horas mensais de trabalho repetido.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Automatizar uma tarefa que roda uma vez por ano e nunca mais volta.",
+  "Chamar de toil qualquer trabalho chato, e deixar de lado o que tem valor."
+ ],
+ "desafio": {
+  "pergunta": "A equipe gasta duas horas por mês reiniciando um serviço que trava. Vale automatizar o reinício ou corrigir a causa?",
+  "resposta": "Corrigir a causa elimina o toil de vez. Se a correção for cara, um reinício automático e seguro é o paliativo que faz sentido."
+ }
+}

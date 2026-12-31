@@ -10,7 +10,7 @@
  "explicacao": [
   "O esquema, que são as tabelas, colunas e tipos, é definido antes de gravar. Isso se chama esquema na escrita: o dado fora do formato é tratado antes de entrar.",
   "Por isso a consulta de BI, os relatórios e painéis do negócio, fica simples e rápida. O preço é que mudar a estrutura dá mais trabalho.",
-  "Em muitos serviços, armazenamento e consulta são separados. A capacidade para sozinha sem consultas (auto-stop) e religa quando chega uma. Assim o processamento é pago pelo tempo ligado, e o dado guardado é cobrado à parte. A primeira consulta depois da pausa costuma ser mais lenta."
+  "Em muitos serviços, armazenamento e consulta são separados. No modelo MPP, muitas máquinas dividem a mesma consulta. Cobra-se o tempo ligado e o dado guardado à parte; a capacidade ociosa pode pausar e religar na próxima consulta, que costuma ser mais lenta."
  ],
  "exemplo": "O time comercial de uma rede de livrarias consulta a tabela vendas_mensais, com mês, loja e total. A soma já chega pronta, sem vasculhar cada venda.",
  "padrao": true,

@@ -1,0 +1,29 @@
+{
+ "id": "b-externa",
+ "nome": "Consulta a dados externos",
+ "pai": "analise",
+ "ordem": 9,
+ "lugar": "É um mecanismo dos repositórios analíticos: consultar arquivos e outros bancos no lugar, sem carregar antes.",
+ "patente": 4,
+ "motivo": "Evita copiar tudo para uma pergunta só, mas o custo por volume lido surpreende quem não particiona os arquivos.",
+ "frase": "Tabela externa é uma definição que aponta para arquivos ou para outro banco, e a consulta lê ali sem carregar os dados antes.",
+ "explicacao": [
+  "O catálogo, chamado metastore, guarda as colunas, o tipo de cada uma e o caminho dos arquivos. Os dados ficam onde estão, em arquivos num armazenamento de objetos ou no outro banco. Athena e Trino são exemplos de motores que consultam assim.",
+  "Uma consulta federada junta uma tabela local com outra de outro banco, e o motor tenta trazer de cada lado só o necessário.",
+  "O custo cresce com o volume lido. Particionar os arquivos por data e guardá-los em Parquet, um formato colunar, faz o motor ler só as pastas e as colunas pedidas."
+ ],
+ "exemplo": "Os arquivos de vendas ficam num armazenamento de objetos, com uma pasta por mês, num total de 40 GB. A consulta de março pede só a pasta de março e as colunas valor e região, e lê uns 2 GB. Números inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Esquecer que arquivo sem partição obriga a ler tudo, mesmo para uma consulta de um dia.",
+  "Achar que consulta externa é grátis porque não há cópia: quem paga é o volume lido."
+ ],
+ "desafio": {
+  "pergunta": "A consulta de março lê os 40 GB mesmo com uma pasta por mês. O que falta na organização?",
+  "resposta": "Falta filtrar pela coluna da partição. Com o mês como partição e o filtro no WHERE, o motor ignora as outras pastas; sem o filtro, ele lê tudo."
+ }
+}

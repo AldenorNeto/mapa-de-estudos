@@ -1,0 +1,29 @@
+{
+ "id": "b-mapred",
+ "nome": "Processamento distribuído em lote",
+ "pai": "analise",
+ "ordem": 10,
+ "lugar": "É o mecanismo que calcula sobre arquivos grandes demais para uma máquina, levando a conta até os dados.",
+ "patente": 4,
+ "motivo": "O embaralhamento entre máquinas é o que deixa um job de Spark lento, e muitas vezes o volume nem pede um cluster.",
+ "frase": "Processamento em lote distribuído divide um cálculo grande em partes, roda cada parte perto dos dados e junta os resultados.",
+ "explicacao": [
+  "O modelo tem três etapas. O map lê cada registro e produz pares de chave e valor. O embaralhamento leva os pares de uma mesma chave para a mesma máquina. O reduce junta esses pares num resultado.",
+  "A ideia é levar a conta até o dado. Mover um arquivo de 1 TB pela rede custa mais que calcular onde ele está. Se uma máquina cai, só a sua parte roda de novo, porque cada pedaço é independente.",
+  "O Hadoop grava cada etapa no disco, o que dá segurança e custa tempo. O Spark mantém os dados na memória quando cabem. HDFS guarda os arquivos e YARN distribui as tarefas."
+ ],
+ "exemplo": "Um log de 2 TB tem uma linha por clique. Cada máquina conta cliques por página no seu pedaço. O embaralhamento junta a página de vendas de todas, e o reduce soma. Se a máquina 7 cai, só o pedaço dela roda de novo. Caso inventado.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que mais máquinas sempre acelera: o embaralhamento entre elas pode ser o gargalo.",
+  "Montar um cluster para um volume que um banco comum aguenta."
+ ],
+ "desafio": {
+  "pergunta": "Um job de Spark leva três horas, e 80% do tempo é embaralhamento. Mais máquinas resolvem?",
+  "resposta": "Não é certo. Antes, vale filtrar e agregar para embaralhar menos, e ver se uma chave concentra quase tudo."
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "i-bastion",
+ "nome": "Bastion host",
+ "pai": "w-entrada",
+ "ordem": 6,
+ "lugar": "É um intermediário de rede: a única porta de entrada para administrar máquinas que não ficam expostas.",
+ "patente": 5,
+ "motivo": "Porta de administração aberta para a internet é alvo constante, e existem opções sem abrir nenhuma porta.",
+ "frase": "Bastion host é uma máquina de salto: a única entrada aberta para administrar servidores que não ficam expostos à internet.",
+ "explicacao": [
+  "Sem ela, cada servidor teria a porta de administração aberta para a internet, alvo de senha fraca e de robôs.",
+  "Com ela, quem administra passa antes por uma máquina só, com registro de quem entrou e segundo fator de autenticação.",
+  "Os servidores de dentro aceitam conexão só vinda dela. Como concentra risco, ela fica pequena, atualizada e monitorada.",
+  "Há uma alternativa sem porta de entrada: um agente nos servidores abre conexão de saída para um serviço de acesso, como o Session Manager da AWS. O serviço passa a ser o ponto de confiança."
+ ],
+ "exemplo": "Uma equipe tem quarenta máquinas em rede privada. Antes, cada uma tinha SSH aberto para a internet. Agora só a máquina de salto aceita conexão de fora, com chave e código no celular.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Como a administração chega ao servidor",
+   "passos": [
+    [
+     "passo",
+     "Administrador",
+     "pede a conexão"
+    ],
+    [
+     "decisao",
+     "Segundo fator certo?",
+     "confere antes de abrir"
+    ],
+    [
+     "passo",
+     "Máquina de salto",
+     "registra quem entrou"
+    ],
+    [
+     "fim",
+     "Servidor interno",
+     "só aceita vinda da salto"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Deixar a máquina de salto com senha simples e sem segundo fator.",
+  "Achar que a rede privada basta e não registrar quem entrou."
+ ],
+ "desafio": {
+  "pergunta": "A equipe quer tirar a porta de entrada por completo. Basta trocar a máquina de salto por um agente que abre conexão de saída?",
+  "resposta": "Tira a porta aberta, mas não tira o ponto de confiança. O serviço que recebe a conexão vira o alvo, e precisa de registro e de controle de acesso."
+ }
+}

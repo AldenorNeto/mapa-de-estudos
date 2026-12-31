@@ -8,8 +8,8 @@
  "motivo": "Explica bancos de escrita rápida. É bom para escolher, longe do dia a dia.",
  "frase": "LSM Tree é um jeito de gravar que junta as escritas na memória e depois as descarrega no disco em arquivos ordenados.",
  "explicacao": [
-  "Gravar cada mudança no seu lugar exato do disco espalha escritas. A LSM Tree anota a escrita em um log, para não perdê-la numa queda, e a guarda em uma tabela ordenada na memória. Quando ela enche, vai para o disco de uma vez, como um arquivo ordenado que não muda mais.",
-  "A leitura procura primeiro na memória e depois nos arquivos, do mais novo para o mais antigo. Uma mesclagem em segundo plano, a compactação, junta arquivos e descarta versões velhas. Filtros de Bloom ajudam a pular arquivos que não têm a chave.",
+  "Gravar no lugar exato espalha escritas no disco. A LSM Tree anota a escrita num log, contra queda, e a guarda numa tabela ordenada na memória, a memtable. Quando ela enche, vai para o disco de uma vez, como uma SSTable: um arquivo ordenado que não muda mais.",
+  "A leitura procura primeiro na memória e depois nos arquivos, do mais novo para o mais antigo. A compactação, em segundo plano, junta arquivos e descarta versões velhas. Filtros de Bloom ajudam a pular arquivos que não têm a chave.",
   "Cassandra, RocksDB e LevelDB usam essa estrutura. O ganho é na escrita; o custo aparece na leitura e no trabalho da compactação."
  ],
  "exemplo": "Um app de entregas grava a posição de cada moto a cada segundo. A moto 7 aparece em dois arquivos: às 13h50 na praça e às 14h05 na ponte. Vale o mais novo: ponte.",
@@ -29,22 +29,22 @@
     [
      "passo",
      "Anota no log",
-     "protege contra queda"
+     "WAL, protege contra queda"
     ],
     [
      "dado",
-     "Tabela na memória",
-     "fica ordenada"
+     "Memtable",
+     "tabela ordenada na memória"
     ],
     [
      "passo",
-     "Descarrega no disco",
-     "um arquivo novo quando enche"
+     "Vira SSTable",
+     "arquivo no disco, quando enche"
     ],
     [
      "fim",
      "Compacta",
-     "junta arquivos em segundo plano"
+     "junta SSTables em segundo plano"
     ]
    ]
   }

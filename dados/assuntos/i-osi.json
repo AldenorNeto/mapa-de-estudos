@@ -1,0 +1,56 @@
+{
+ "id": "i-osi",
+ "nome": "Modelo OSI e TCP/IP",
+ "pai": "redes",
+ "ordem": 11,
+ "lugar": "É o modelo que separa a rede em camadas e dá nome a cada parte do caminho de um dado.",
+ "patente": 4,
+ "motivo": "Saber a camada diz onde procurar a falha e por que um balanceador L4 não enxerga a URL.",
+ "frase": "O modelo OSI descreve a comunicação em rede em sete camadas, cada uma com um papel, para servir de referência e de vocabulário comum.",
+ "explicacao": [
+  "As sete camadas vão da física, que transmite bits, até a aplicação, que é o programa que a pessoa usa. Cada uma só conversa com a vizinha.",
+  "Ao enviar, cada camada envolve o que recebeu da de cima, em geral com um cabeçalho próprio. Ao receber, cada uma lê o seu e repassa o resto. Isso se chama encapsulamento.",
+  "A internet segue o TCP/IP, de quatro camadas, e não o OSI. A porta é da camada 4 e o endereço IP é da camada 3. Um balanceador L4 olha os dois. Ler o caminho da URL é trabalho da camada 7."
+ ],
+ "exemplo": "Uma pessoa abre um site. O navegador monta a requisição HTTP, na aplicação. Depois ela ganha uma porta e um endereço IP, e a placa de rede envia os bits.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Sete camadas do OSI, quatro do TCP/IP",
+   "colunas": [
+    [
+     "OSI (7)",
+     [
+      "aplicação, apresentação e sessão",
+      "transporte",
+      "rede",
+      "enlace e física"
+     ]
+    ],
+    [
+     "TCP/IP (4)",
+     [
+      "aplicação",
+      "transporte",
+      "internet",
+      "acesso à rede"
+     ]
+    ]
+   ],
+   "nota": "A camada de transporte aparece nos dois modelos: é ela que escolhe a porta."
+  }
+ ],
+ "erros": [
+  "Dizer que a internet roda no modelo OSI, quando ela segue o TCP/IP.",
+  "Confundir a porta, que é trabalho da camada 4, com o caminho da URL, que é da camada 7."
+ ],
+ "desafio": {
+  "pergunta": "Um balanceador só repassa pacotes olhando endereço e porta. Em que camada ele trabalha?",
+  "resposta": "Na 4, a de transporte, porque não lê o conteúdo. Se ele olhasse o caminho da URL para escolher o servidor, trabalharia na 7."
+ }
+}

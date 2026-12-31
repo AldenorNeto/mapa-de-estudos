@@ -1,0 +1,28 @@
+{
+ "id": "l-decomp",
+ "nome": "Decomposição do problema",
+ "pai": "l-cot",
+ "ordem": 5,
+ "lugar": "É uma forma de chain-of-thought que separa a pergunta em perguntas menores, resolvidas em ordem ou em paralelo.",
+ "patente": 4,
+ "motivo": "Perguntas menores deixam ver em qual delas o modelo errou, e definem o que pode rodar em paralelo.",
+ "frase": "Decomposição é pedir ao modelo que quebre a tarefa em partes antes de resolver, em sequência (least-to-most) ou em paralelo (skeleton-of-thought).",
+ "explicacao": [
+  "No least-to-most, o modelo resolve primeiro o subproblema mais simples. Cada resposta entra na pergunta seguinte, então a ordem importa e um erro numa etapa contamina as próximas.",
+  "No skeleton-of-thought, o modelo escreve primeiro um esqueleto de tópicos e depois preenche cada um. Os tópicos só podem ser preenchidos em paralelo quando são independentes."
+ ],
+ "exemplo": "Quanto custa uma compra de 3 produtos a 40 reais cada, com frete de 15? Primeiro: os produtos custam 120 reais. Depois: com o frete, o total é 135 reais.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que todo problema se divide em paralelo. Só partes independentes podem ir juntas.",
+  "Achar que decompor dispensa conferir. Um passo errado se propaga ao seguinte."
+ ],
+ "desafio": {
+  "pergunta": "O frete passa a ser 20 reais, e a segunda pergunta depende do resultado da primeira. Dá para responder as duas ao mesmo tempo?",
+  "resposta": "Não. A segunda depende do custo dos produtos, então é least-to-most: primeiro os 120 reais, depois o total com 20 de frete, 140 reais."
+ }
+}

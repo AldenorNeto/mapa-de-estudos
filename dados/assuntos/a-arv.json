@@ -8,12 +8,20 @@
  "motivo": "Atende o pedido por faixa e por vizinho que a tabela hash não responde sem olhar tudo.",
  "padrao": true,
  "frase": "Árvore balanceada guarda chaves em ordem e se reorganiza para que nenhum caminho fique comprido demais.",
- "exemplo": "Um leilão recebe lances o tempo todo e precisa responder qual é o primeiro lance acima de R$ 500, entre um milhão de lances.",
+ "exemplo": {
+  "cena": "O leilão recebe lances o dia todo, em ordem de chegada. A cada pedido, o sistema precisa achar o primeiro lance acima de R$ 500, entre um milhão de lances.",
+  "passos": [
+   "Os lances entram numa árvore de busca, em que cada valor fica depois dos menores e antes dos maiores.",
+   "Para achar R$ 500, o sistema desce pela árvore e descarta um lado a cada nível.",
+   "Quando a árvore cresce em linha reta, cada busca vira uma fila. A balanceada gira os nós para manter a altura baixa.",
+   "Ao fechar o leilão, a faixa de lances sai em ordem, sem reordenar nada."
+  ]
+ },
  "explicacao": [
   "Numa árvore de busca, menores ficam à esquerda de cada valor e maiores à direita. Procurar 500 é descer, descartando um lado a cada passo.",
   "Isso só é rápido se a árvore for baixa. Na árvore simples, lances que chegam em ordem crescente vão sempre para a direita. Ela vira uma fila de até um milhão de passos.",
   "A balanceada faz rotações, pequenas trocas de pai e filho, ao inserir ou remover. A altura fica proporcional a log n: cerca de 20 níveis no ideal, até 40 na rubro-negra.",
-  "Achar, inserir e remover custam O(log n), e a faixa sai em ordem. Você quase nunca escreve uma: o TreeMap do Java é rubro-negro, e os índices de banco usam uma parente, a B-tree. O Python padrão não traz uma."
+  "Achar, inserir e remover custam O(log n), e a faixa sai em ordem. Você quase nunca escreve uma: o TreeMap do Java já é rubro-negro, e os índices de banco usam uma parente, a B-tree. O Python padrão não traz árvore balanceada."
  ],
  "figuras": [
   {
@@ -49,5 +57,11 @@
  "origem": {
   "tipo": "criado",
   "issues": []
- }
+ },
+ "problema": "A casa de leilão recebe um milhão de lances e precisa, a cada pedido, achar o primeiro acima de um valor. Olhar todos os lances a cada pedido é lento demais.",
+ "partes": {
+  "a-bst": "mostra a árvore sem regra de equilíbrio e por que a ordem de chegada a deforma",
+  "a-avl": "é a versão que reequilibra a cada inserção, com rotações pelos quatro casos"
+ },
+ "comecar": "Liste as perguntas que o sistema faz: busca exata, faixa ou vizinho mais próximo. Se só houver busca exata, uma tabela hash costuma bastar."
 }

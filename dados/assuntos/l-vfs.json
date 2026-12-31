@@ -1,0 +1,29 @@
+{
+ "id": "l-vfs",
+ "nome": "Arquivos como contexto do agente",
+ "pai": "l-context",
+ "ordem": 5,
+ "lugar": "É um mecanismo de contexto: o resultado grande vai para um arquivo e só o caminho e um resumo ficam na janela.",
+ "patente": 5,
+ "motivo": "Evita encher a janela com resultados longos sem perdê-los, e o agente volta a ler só o trecho de que precisa.",
+ "frase": "Sistema de arquivos virtual é um jeito de o agente guardar resultados fora da conversa: grava em um arquivo, guarda o caminho e um resumo, e relê só o trecho de que precisa.",
+ "explicacao": [
+  "O resultado de uma ferramenta pode ser grande demais para a janela do modelo. Gravado num arquivo, ele sai da conversa, e o agente guarda só o caminho e um resumo curto.",
+  "O arquivo pode ser virtual: um espaço em memória, um campo do estado ou uma tabela. O agente usa comandos conhecidos, como listar e ler trechos, sem saber onde o dado está.",
+  "Como o espaço é compartilhado, precisa de limpeza e de limite de acesso. Arquivos antigos se acumulam, e cada agente deve ver só o que lhe cabe."
+ ],
+ "exemplo": "Um agente pesquisa um relatório de 300 páginas. Ele grava o texto em relatorio.txt, guarda no estado o caminho e um resumo de três linhas, e depois lê só a seção de custos. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o arquivo virtual é um arquivo de verdade. Pode ser só memória.",
+  "Reler o arquivo inteiro a cada passo. Isso gasta o contexto que o arquivo deveria poupar."
+ ],
+ "desafio": {
+  "pergunta": "Um segundo agente precisa do relatório, mas o primeiro apagou o arquivo ao terminar a sua parte. O que deveria ter acontecido?",
+  "resposta": "O arquivo deveria ser apagado só depois do último uso, com acesso limitado a quem precisa. Apagar cedo perde o trecho que outro agente usaria."
+ }
+}

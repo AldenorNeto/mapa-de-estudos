@@ -1,0 +1,29 @@
+{
+ "id": "a-ring",
+ "nome": "Buffer circular",
+ "pai": "a-estr",
+ "ordem": 6,
+ "lugar": "É uma estrutura de dados de tamanho fixo em que o fim volta para o começo.",
+ "patente": 4,
+ "motivo": "Limita a memória por construção e obriga a decidir se o dado novo espera ou apaga o mais antigo.",
+ "frase": "Buffer circular é um vetor de tamanho fixo em que as posições de escrita e leitura dão a volta ao chegar no fim, usando o resto da divisão.",
+ "explicacao": [
+  "Há duas posições, uma para escrever e outra para ler. Ao avançar, cada uma recebe o resto da divisão pelo tamanho do vetor, e volta ao começo.",
+  "Com tamanho fixo, não há alocação a cada item. Por isso o buffer aparece em fila de áudio, em log de alta taxa e em comunicação com dispositivos.",
+  "Quando a escrita alcança a leitura, o buffer está cheio. Há três escolhas: bloquear quem escreve, descartar o item novo ou sobrescrever o mais antigo. Cada uma muda o que o leitor vê."
+ ],
+ "exemplo": "Um buffer de 4 posições recebe os números 1 a 4 sem leitura. Se o código sobrescrever, o 5 cai na posição 0 e apaga o 1, ainda não lido. O leitor perde o dado, então essa escolha vem antes.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Não tratar o caso cheio e deixar a escrita passar por cima de dados ainda não lidos.",
+  "Confundir vazio com cheio, porque nos dois casos escrita e leitura podem apontar a mesma posição."
+ ],
+ "desafio": {
+  "pergunta": "As 4 posições agora recebem leituras de um sensor, uma a cada milissegundo, e o leitor atrasou. Segurar o sensor ou sobrescrever?",
+  "resposta": "Depende do dado. Se cada leitura vale, segurar o sensor, se ele puder esperar, ou usar um buffer maior. Se só a recente importa, sobrescrever a mais antiga."
+ }
+}

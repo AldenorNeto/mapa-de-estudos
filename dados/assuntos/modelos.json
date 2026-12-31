@@ -68,7 +68,8 @@
   "b-norm": "como dividir as tabelas dos pedidos para cada fato ficar gravado em um só lugar",
   "b-busca": "a cópia feita para achar as fichas por palavras, que pode atrasar em relação ao banco",
   "b-ledger": "o modelo em que só se acrescenta, para quando a auditoria exige provar que nada foi alterado",
-  "b-desnorm": "a cópia repetida de propósito, que acelera a leitura e obriga a manter todas as cópias iguais"
+  "b-desnorm": "a cópia repetida de propósito, que acelera a leitura e obriga a manter todas as cópias iguais",
+  "b-newsql": "é o tipo de banco que une SQL e transação a dados repartidos entre máquinas"
  },
  "erros": [
   "Escolher o banco pela fama ou só pelo volume, sem listar como o dado será lido e escrito.",

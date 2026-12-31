@@ -8,12 +8,20 @@
  "motivo": "É o formato comum de entrega e a base de muito isolamento de agentes.",
  "frase": "Container é um processo isolado, com suas próprias dependências, que usa o kernel do host em vez de ser uma máquina virtual.",
  "explicacao": [
-  "A imagem empacota a aplicação com o que ela precisa. No Linux, namespaces limitam o que o processo enxerga, e cgroups limitam quanto de CPU e memória ele usa. Não há hardware emulado.",
-  "Docker é o conjunto de ferramentas que constrói e executa containers. No Windows e no macOS, o Docker Desktop roda containers Linux numa máquina virtual.",
-  "Se um container falha, investigue em ordem: docker ps mostra se ele está de pé, docker logs o que escreveu, docker inspect a configuração e docker exec um shell, só enquanto roda.",
-  "Com muitos containers, distribuir, escalar e recuperar vira orquestração, papel do Kubernetes."
+  "A imagem empacota a aplicação com o que ela precisa. No Linux, namespaces limitam o que o processo enxerga, e cgroups limitam quanto de CPU e memória ele usa. Não há hardware emulado, e por isso ele sobe em segundos.",
+  "Container não é uma máquina virtual pequena. Ele usa o kernel do host e não tem sistema operacional próprio. Por isso o isolamento é menor: uma falha no kernel atinge todos os containers.",
+  "Docker é o conjunto de ferramentas que constrói e executa containers. No Windows e no macOS, o Docker Desktop roda containers Linux numa máquina virtual. Se um container falha, investigue em ordem. O docker ps mostra se ele está de pé, e o docker logs, o que escreveu. O docker inspect mostra a configuração. O docker exec abre um shell, só enquanto ele roda.",
+  "Com muitos containers, distribuir, escalar e recuperar vira orquestração, papel do Kubernetes. Os dados que importam não ficam na camada do container: ficam em volumes ou em serviços externos."
  ],
- "exemplo": "Uma API em Node.js funciona no notebook e falha no servidor, que tem outra versão do Node. Numa imagem, a versão vai junto. O cache Redis roda em outro container, no mesmo host.",
+ "exemplo": {
+  "cena": "Uma equipe tem uma API em Node.js, um cache Redis e um banco de dados. Precisa que os três rodem igual no notebook, no teste e no servidor, sem instalar nada à mão em cada máquina.",
+  "passos": [
+   "A API vai numa imagem com a versão exata do Node e das bibliotecas, e roda como container.",
+   "O Redis roda em outro container, na mesma máquina, com a porta que a API espera.",
+   "O banco fica num volume, porque os dados precisam sobreviver ao container.",
+   "Ao subir uma versão nova, a imagem muda e o container é recriado. Se algo der errado, volta-se à imagem anterior."
+  ]
+ },
  "origem": {
   "tipo": "anotacao",
   "issues": [
@@ -68,5 +76,10 @@
    "titulo": "Docker a fundo",
    "nota": "Folha de estudo feita com IA: confira na fonte antes de decidir."
   }
- ]
+ ],
+ "problema": "Uma API roda sem erro no notebook e falha no servidor, porque cada máquina tem outra versão de Node e de bibliotecas. Ninguém sabe qual ambiente rodou os testes, e a produção vira uma caixa-preta.",
+ "partes": {
+  "w-overlay": "explica por que o que o container grava na própria camada some com ele, e por que segredo não pode entrar na imagem"
+ },
+ "comecar": "Escreva a imagem e rode o container com as portas e os volumes que a aplicação usa. Depois confirme que os dados sobrevivem ao recriar o container."
 }

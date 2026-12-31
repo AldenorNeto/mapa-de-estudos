@@ -1,0 +1,62 @@
+{
+ "id": "w-hiperv",
+ "nome": "Virtualização e hipervisor",
+ "pai": "so",
+ "ordem": 6,
+ "lugar": "É o mecanismo que deixa vários sistemas operacionais dividirem a mesma máquina física.",
+ "patente": 4,
+ "motivo": "Decidir entre máquina virtual, container e servidor físico depende do isolamento que cada um dá.",
+ "frase": "Hipervisor é o programa que divide um computador físico em máquinas virtuais, cada uma com o seu sistema operacional.",
+ "explicacao": [
+  "No tipo 1, o hipervisor roda direto sobre o hardware, sem sistema operacional por baixo. É o usado em servidores e na nuvem.",
+  "No tipo 2, ele roda como programa sobre um sistema operacional comum. É o usado para testar sistemas no próprio computador.",
+  "Uma máquina virtual tem um sistema operacional inteiro, com o seu núcleo. Um container compartilha o núcleo do sistema que o hospeda e isola só os processos.",
+  "Um servidor dedicado na nuvem é uma máquina física inteira, alugada só para um cliente. Não divide o hardware com outros clientes."
+ ],
+ "exemplo": "Um time quer testar uma atualização de sistema sem mexer no servidor real. Cria uma máquina virtual com o mesmo sistema, aplica a atualização nela e só depois repete o passo no servidor.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Três formas de separar a carga",
+   "colunas": [
+    [
+     "Máquina virtual",
+     [
+      "sistema próprio",
+      "isolamento forte",
+      "sobe mais devagar"
+     ]
+    ],
+    [
+     "Container",
+     [
+      "compartilha o núcleo",
+      "leve",
+      "sobe em pouco tempo"
+     ]
+    ],
+    [
+     "Servidor dedicado",
+     [
+      "máquina física inteira",
+      "sem vizinhos",
+      "hardware só do cliente"
+     ]
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Achar que container é uma máquina virtual mais leve, com o mesmo isolamento.",
+  "Somar nas máquinas virtuais muito mais memória do que o servidor tem e esperar o mesmo desempenho."
+ ],
+ "desafio": {
+  "pergunta": "Preciso de Linux, Windows e BSD isolados num único servidor. Um container basta?",
+  "resposta": "Não. Containers compartilham o núcleo do servidor. Para sistemas diferentes, preciso de máquinas virtuais, cada uma com o seu sistema."
+ }
+}

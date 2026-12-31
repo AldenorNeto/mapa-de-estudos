@@ -1,0 +1,29 @@
+{
+ "id": "a-guloso",
+ "nome": "Algoritmos gulosos",
+ "pai": "alg",
+ "ordem": 13,
+ "lugar": "É um tipo de algoritmo que pega a melhor opção de cada passo e não volta atrás.",
+ "patente": 3,
+ "motivo": "É a solução que parece certa e às vezes não é, então pede um contraexemplo antes de confiar.",
+ "frase": "Algoritmo guloso faz, a cada passo, a escolha que parece melhor naquele momento, sem voltar atrás, e às vezes acerta o total.",
+ "explicacao": [
+  "Funciona quando a escolha local não atrapalha as seguintes. Em seleção de atividades, pegar a que termina primeiro deixa o máximo de tempo para as demais.",
+  "Nem sempre dá certo. Com moedas de 1, 6 e 10 e troco de 12, o guloso pega 10, depois 1 e 1: três moedas. Com duas, 6 e 6, dá para fazer melhor.",
+  "Antes de confiar num guloso, procure um contraexemplo pequeno. Se achar um, o método está errado, e a programação dinâmica costuma ser a saída."
+ ],
+ "exemplo": "Seis atividades, cada uma com início e fim. A vai da 1 às 4 e B da 3 às 5. C vai da 0 às 6 e D da 5 às 7. E vai da 8 às 9 e F da 5 às 9. Pegando a que termina primeiro, saem A, D e E: três, sem sobreposição. Não há como encaixar quatro.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Aceitar o guloso só porque passa nos testes simples.",
+  "Escolher pela duração em vez do fim: é outro critério, e não tem a mesma garantia."
+ ],
+ "desafio": {
+  "pergunta": "Por que o critério do fim mais cedo é o certo na seleção de atividades?",
+  "resposta": "Porque sobra o máximo de tempo depois dela. Numa solução ótima, a primeira atividade pode ser trocada pela que termina antes sem perder nada."
+ }
+}

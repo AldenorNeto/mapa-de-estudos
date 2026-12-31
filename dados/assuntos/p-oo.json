@@ -1,0 +1,69 @@
+{
+ "id": "p-oo",
+ "nome": "Orientação a objetos",
+ "pai": "prog",
+ "ordem": 8,
+ "lugar": "É um tipo de programação que junta dados e as funções que mexem neles em objetos.",
+ "patente": 5,
+ "motivo": "Quase todo sistema de empresa usa classes, e o ganho está em proteger regras, não em criar hierarquias.",
+ "frase": "Orientação a objetos é juntar dados e as funções que mexem neles numa classe, e deixar cada objeto cuidar das próprias regras.",
+ "explicacao": [
+  "Uma classe é o molde, e o objeto é cada coisa feita a partir dele. A bicicleta da rua 7 é um objeto da classe Bicicleta, com a própria bateria e o próprio estado. O construtor prepara o objeto no nascimento. Membro estático pertence à classe, e não a cada objeto.",
+  "A vantagem está em concentrar a regra. Em vez de cada tela conferir a bateria, a classe confere antes de qualquer mudança. Quem chama a operação não precisa saber como a regra funciona por dentro.",
+  "Nem todo problema pede classe. Uma função simples, que recebe um valor e devolve outro, basta quando não há estado para guardar. A classe compensa quando vários dados mudam juntos e precisam obedecer às mesmas regras.",
+  "Os três mecanismos seguintes resolvem partes disso. O encapsulamento esconde o dado para que só as operações mexam nele. A herança e a composição reaproveitam código de jeitos opostos. O polimorfismo faz a mesma chamada agir de formas diferentes."
+ ],
+ "exemplo": {
+  "cena": "Um app de aluguel de bicicletas. Cada bicicleta tem um estado, disponível ou alugada, e uma bateria. Só pode ser alugada se estiver disponível e com bateria acima de 20%.",
+  "passos": [
+   "Na versão antiga, qualquer tela altera o estado da bicicleta, e a regra da bateria fica copiada em três telas.",
+   "O time cria uma classe Bicicleta. Os dados ficam dentro dela, e as operações são alugar e devolver.",
+   "Alugar confere a bateria e o estado antes de mudar qualquer coisa. Se não puder, a operação recusa com um motivo.",
+   "Quando a regra muda para 30%, o time altera um lugar só, e todas as telas seguem.",
+   "Uma bicicleta sem bateria é recusada em qualquer tela, porque a regra mora na classe e não nas telas."
+  ]
+ },
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "problema": "Uma função solta muda o estado de uma bicicleta a partir de qualquer tela. Um dia alguém marca como alugada uma bicicleta sem bateria, e ninguém sabe em qual tela isso aconteceu.",
+ "figuras": [
+  {
+   "tipo": "comparar",
+   "titulo": "Função solta ou classe",
+   "colunas": [
+    [
+     "Funções soltas",
+     [
+      "qualquer tela muda o estado",
+      "a regra se espalha pelas telas"
+     ]
+    ],
+    [
+     "Classe",
+     [
+      "só as operações mexem nos dados",
+      "a regra mora num lugar só"
+     ]
+    ]
+   ]
+  }
+ ],
+ "partes": {
+  "p-encaps": "esconde o dado e deixa mudá-lo só por operações com regra, como alugar",
+  "p-heranca": "decide entre ser um tipo de outro e ter outro como peça, o que pesa na manutenção",
+  "p-poli": "faz a mesma chamada agir de jeitos diferentes conforme o tipo do objeto"
+ },
+ "erros": [
+  "Criar uma classe para cada coisa, mesmo quando uma função simples bastaria.",
+  "Tratar a classe como saco de funções, sem guardar regra nenhuma dentro dela.",
+  "Deixar todos os dados públicos, o que faz a classe ser só um nome para o mesmo problema."
+ ],
+ "comecar": "Ache uma regra copiada em duas telas e mova-a para a classe que é dona desses dados.",
+ "desafio": {
+  "pergunta": "A equipe quer que o app de manutenção também troque a bateria. Onde a regra deve ficar?",
+  "resposta": "Na própria classe, numa operação que confere a regra. O app de manutenção chama essa operação, e não altera o campo direto."
+ }
+}

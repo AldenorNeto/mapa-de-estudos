@@ -5,9 +5,9 @@
  "ordem": 6,
  "lugar": "Função é um objeto matemático próprio. O cálculo e a IA usam funções, mas não são donos delas.",
  "patente": 3,
- "motivo": "São blocos de apoio para ler fórmulas de modelos.",
+ "motivo": "Sigmoide, softmax e corte aparecem em fórmulas de modelos, e trocar um pelo outro muda o que a saída significa.",
  "padrao": true,
- "frase": "Uma função é uma regra que dá a cada entrada uma única saída. Em IA, algumas viram números soltos em chances ou os prendem em um intervalo.",
+ "frase": "Uma função é uma regra que dá a cada entrada uma única saída. Em IA, algumas transformam números soltos em chances ou os prendem em um intervalo.",
  "problema": "Um app de fotos recebe números crus do modelo: uma nota para saber se há gato, três notas de bicho e um brilho que passou de 255. Nenhum deles pode ir para a tela do jeito que está.",
  "explicacao": [
   "A escolha começa pela pergunta sobre a saída. Uma chance de sim ou não pede uma curva em S. Uma divisão de chance entre opções que se excluem pede softmax. Um limite que só não pode ser ultrapassado pede corte.",
@@ -59,7 +59,9 @@
   "m-euler": "o ingrediente que transforma qualquer nota em um número positivo, usado dentro da sigmoide e do softmax",
   "m-logis": "responde às perguntas de sim ou não do app, uma nota de cada vez",
   "m-softm": "reparte a chance entre os bichos quando só um pode ser o principal",
-  "m-clip": "segura o brilho dentro da faixa que a imagem aceita"
+  "m-clip": "segura o brilho dentro da faixa que a imagem aceita",
+  "m-invar": "diz quando uma função mantém a saída ou a muda junto com a entrada reorganizada",
+  "m-pfixo": "trata das funções que devolvem o próprio valor e de como iterar até chegar nele"
  },
  "erros": [
   "Usar softmax para etiquetas que podem valer juntas: uma rouba chance da outra.",

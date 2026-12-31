@@ -20,7 +20,7 @@
   ]
  },
  "explicacao": [
-  "Um índice troca trabalho de leitura por trabalho de gravação. Ele guarda os valores organizados e a posição de cada linha, ocupa espaço e precisa ser atualizado quando a tabela muda.",
+  "Um índice troca trabalho de leitura por trabalho de gravação. Ele guarda os valores organizados e a posição de cada linha, ocupa espaço e precisa ser atualizado quando a tabela muda. Chave primária e UNIQUE já criam índice; chave estrangeira não cria no PostgreSQL, mas cria no MySQL com InnoDB.",
   "O tipo mais comum é a B-tree, que mantém os valores em ordem. Com mais de uma coluna, a ordem delas decide quais buscas o índice atende. Se ele já traz tudo o que foi pedido, o banco pode nem abrir a tabela.",
   "Criar não garante uso. O banco escolhe pelo custo estimado, e filtros pouco seletivos ou funções na coluna deixam o índice de lado. Por isso a ordem é olhar a consulta, criar o índice que ela pede e conferir o plano.",
   "Em um banco em uso, criar o índice pode bloquear gravações enquanto ele é montado. O PostgreSQL tem a opção CONCURRENTLY, que demora mais e não bloqueia as gravações."

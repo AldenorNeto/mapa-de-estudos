@@ -69,7 +69,8 @@
   "w-proxy": "é a ideia de base: alguém no meio que repassa o pedido em nome de um dos lados",
   "w-lb": "reparte o tráfego entre cópias do mesmo serviço e desvia das que caíram",
   "w-gw": "é a porta única da API, onde se confere quem chama, quanto pode e para onde vai",
-  "w-mesh": "cuida das chamadas internas entre serviços, com um proxy ao lado de cada um"
+  "w-mesh": "cuida das chamadas internas entre serviços, com um proxy ao lado de cada um",
+  "i-bastion": "é a máquina de salto, a porta única para administrar servidores que não ficam expostos"
  },
  "erros": [
   "Montar todas as camadas num sistema pequeno, que ganha mais peças para quebrar do que proteção.",

@@ -63,7 +63,9 @@
   "a-estr": "organiza os dados de modo que os passos frequentes custem pouco",
   "a-ord": "põe os dados na ordem de que buscas e relatórios dependem",
   "a-dp": "guarda respostas de partes menores para não calcular de novo",
-  "a-recur": "resolve um problema chamando a mesma função em um pedaço menor dele"
+  "a-recur": "resolve um problema chamando a mesma função em um pedaço menor dele",
+  "a-guloso": "pegam a melhor escolha de cada passo, o que é rápido mas nem sempre dá o melhor total",
+  "a-autom": "é o modelo de máquina que reconhece padrões, por trás de validação e compiladores"
  },
  "erros": [
   "Testar só com poucos dados e concluir que o código é rápido.",

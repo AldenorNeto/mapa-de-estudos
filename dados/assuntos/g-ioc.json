@@ -1,0 +1,29 @@
+{
+ "id": "g-ioc",
+ "nome": "Inversão de controle e container",
+ "pai": "g-padr",
+ "ordem": 9,
+ "lugar": "É o princípio por trás de vários padrões: o framework chama o seu código e monta as peças dele.",
+ "patente": 4,
+ "motivo": "O container esconde quem cria o quê, e um ciclo ou um escopo errado só aparece com o sistema rodando.",
+ "frase": "Inversão de controle é deixar um framework ou um container chamar o seu código e montar as peças, em vez de criar tudo na mão.",
+ "explicacao": [
+  "Sem ela, o serviço de pedidos cria o próprio repositório com new. O teste precisa do banco real, e trocar de banco exige editar o serviço. Com ela, o serviço recebe o repositório pronto, e quem monta o sistema decide qual usar.",
+  "Injeção de dependência é a forma mais comum. O container registra cada peça, resolve as dependências na hora de usar e decide quantas instâncias existem.",
+  "O risco é o ciclo: A precisa de B e B precisa de A. Se os dois pedem o outro no construtor, o container não monta nenhum, e o erro aparece na subida."
+ ],
+ "exemplo": "Um serviço de pedidos depende de um repositório. No teste, o container entrega um repositório falso no lugar do banco, sem editar uma linha do serviço.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que inversão de controle é só injeção: um framework que chama o seu código também inverte.",
+  "Esperar que a compilação avise o ciclo de dependência: o erro costuma aparecer só na subida."
+ ],
+ "desafio": {
+  "pergunta": "O serviço de pedidos e o de estoque precisam um do outro para se montar, e o sistema não sobe. O que muda, além da ordem das linhas?",
+  "resposta": "Quebrar o ciclo: levar a parte comum para um terceiro serviço que os dois usam, ou um deles avisar por evento em vez de chamar o outro."
+ }
+}

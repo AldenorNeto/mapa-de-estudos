@@ -1,0 +1,29 @@
+{
+ "id": "s-fhe",
+ "nome": "Criptografia homomórfica",
+ "pai": "s-privcomp",
+ "ordem": 3,
+ "lugar": "É um dos tipos de cálculo sobre dados secretos: faz a conta com o dado ainda cifrado.",
+ "patente": 1,
+ "motivo": "Calcular sem decifrar ainda é caro demais para a maioria dos sistemas, então fica como curiosidade.",
+ "frase": "Criptografia homomórfica permite somar e multiplicar dados que continuam cifrados, e o resultado, decifrado, bate com a conta feita nos valores reais.",
+ "explicacao": [
+  "Há um tipo parcial, que aceita só soma ou só multiplicação. O total aceita as duas, e com elas dá para montar qualquer conta. Hoje o total é bem mais lento que o parcial.",
+  "Cada operação deixa um ruído na cifra. Somar mexe pouco nele, mas multiplicar faz o ruído crescer. Passado um limite, o resultado não decifra mais, por isso é preciso reduzi-lo, por exemplo com o bootstrapping, que renova a cifra sem abrir o dado.",
+  "O custo de tempo e de espaço é alto. Por isso a técnica aparece em casos específicos, e não em todo sistema."
+ ],
+ "exemplo": "Um hospital envia as doses cifradas de três pacientes, de 60, 80 e 100 mg, para um servidor que soma sem ver nenhuma delas. Quem tem a chave decifra o total: 240 mg. Os valores são inventados.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que a técnica já é prática para qualquer conta: o custo ainda é alto para a maioria dos sistemas.",
+  "Esquecer que a multiplicação faz o ruído crescer, e o resultado pode ficar ilegível."
+ ],
+ "desafio": {
+  "pergunta": "O servidor multiplica um preço cifrado por uma quantidade cifrada. Depois quer fazer vinte multiplicações seguidas. O risco é o mesmo?",
+  "resposta": "Não. Uma costuma caber, se o esquema aceita multiplicar. Vinte em sequência acumulam ruído: é preciso parâmetros para essa profundidade ou bootstrapping."
+ }
+}

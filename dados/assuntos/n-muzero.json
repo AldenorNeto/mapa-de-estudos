@@ -1,0 +1,30 @@
+{
+ "id": "n-muzero",
+ "nome": "MuZero",
+ "pai": "n-mundo",
+ "ordem": 2,
+ "lugar": "É um tipo de modelo de mundo que prevê só recompensa, valor e política, e planeja com busca em árvore.",
+ "patente": 2,
+ "motivo": "É a prova de que planejar não exige receber as regras do jogo, uma ideia para reconhecer em leituras.",
+ "frase": "MuZero é um agente que aprende sozinho o modelo de que precisa para planejar, sem receber as regras do jogo.",
+ "explicacao": [
+  "Uma rede de representação transforma a observação num estado latente. Uma rede de dinâmica recebe esse estado e uma ação e devolve o próximo estado latente e a recompensa. Uma rede de previsão devolve a política, para onde a busca deve ir, e o valor, quão bom é o estado.",
+  "Na hora de decidir, uma busca em árvore (MCTS) roda no espaço latente e testa caminhos imaginados. Nenhuma imagem é reconstruída."
+ ],
+ "exemplo": "Num jogo de Atari, a rede de representação resume a tela num estado latente. A dinâmica prevê como ele muda ao apertar um botão, e a busca compara três caminhos imaginados de dez passos. Números inventados para o exemplo.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "erros": [
+  "Achar que o MuZero conhece as regras. Ele aprende a dinâmica com a experiência.",
+  "Achar que o estado latente é a imagem comprimida. Ele serve para prever, e ninguém o desenha de volta.",
+  "Confundir com o AlphaZero, que simula com as regras reais do jogo."
+ ],
+ "desafio": {
+  "pergunta": "Um jogo tem uma regra que só aparece depois de cinquenta jogadas, e o modelo nunca a viu. A busca ainda pode confiar nas previsões desses caminhos?",
+  "resposta": "Não totalmente. Fora do que o modelo viu, a dinâmica erra e a busca herda o erro. Vale comparar as previsões com o que acontece e treinar com esses casos novos."
+ },
+ "duvidas": []
+}

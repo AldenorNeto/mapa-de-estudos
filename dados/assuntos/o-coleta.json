@@ -1,0 +1,61 @@
+{
+ "id": "o-coleta",
+ "nome": "Coleta e centralização de logs",
+ "pai": "logs",
+ "ordem": 2,
+ "lugar": "É a parte dos logs que os tira de cada máquina, transforma em campos e junta num lugar pesquisável.",
+ "patente": 5,
+ "motivo": "Log que fica só no container some com ele, justamente quando o incidente precisa ser explicado.",
+ "frase": "Coleta de logs leva as linhas de cada máquina até um lugar em que dá para pesquisar, guardar e acompanhar em painel.",
+ "explicacao": [
+  "Um agente lê os arquivos em cada máquina e envia as linhas. Um transformador separa os campos, como hora, nível e mensagem. Um motor de indexação deixa a busca rápida, e um painel mostra e filtra. Beats, Logstash, Elasticsearch e Kibana são um exemplo, não a única escolha.",
+  "O custo cresce com o volume e com o tempo de retenção. Quando há pico, uma fila no meio segura o excesso, senão o transformador ou o motor não dão conta e linhas se perdem."
+ ],
+ "exemplo": "Uma loja online tem seis servidores, e um agente em cada um envia as linhas de erro. Numa sexta de promoção, os pedidos sobem e geram muito mais linhas. A fila segura o excesso até o motor dar conta.",
+ "padrao": true,
+ "origem": {
+  "tipo": "criado",
+  "issues": []
+ },
+ "figuras": [
+  {
+   "tipo": "fluxo",
+   "titulo": "Do arquivo de log ao painel",
+   "passos": [
+    [
+     "passo",
+     "Agente",
+     "lê os arquivos da máquina"
+    ],
+    [
+     "passo",
+     "Fila",
+     "segura o pico"
+    ],
+    [
+     "passo",
+     "Transformador",
+     "separa hora, nível e mensagem"
+    ],
+    [
+     "passo",
+     "Motor de busca",
+     "indexa para pesquisar"
+    ],
+    [
+     "fim",
+     "Painel",
+     "mostra e filtra"
+    ]
+   ]
+  }
+ ],
+ "erros": [
+  "Guardar todo log para sempre, sem decidir o que vale a pena guardar.",
+  "Mandar dado pessoal para o log sem filtrar antes."
+ ],
+ "desafio": {
+  "pergunta": "A loja quer guardar o log de depuração de todos os servidores por um ano. Que decisão vem antes da ferramenta?",
+  "resposta": "Decidir o que vale guardar e por quanto tempo. Depois, filtrar na origem o que não serve, porque o custo cresce com cada linha."
+ }
+}
